@@ -917,16 +917,40 @@ def main() -> None:
                     fail(f"line {line}: section 75(2)(c) must require the presiding delegate's casting vote on equality")
         if row["section"] == "74":
             required_by_clause = {
+                "1.1": {
+                    "section74_1_exact_75_percent_boundary_is_valid",
+                    "section74_1_below_75_percent_is_invalid",
+                },
+                "1.2": {
+                    "section74_exact_six_provinces_boundary_is_valid",
+                    "section74_five_provinces_is_invalid",
+                },
+                "2.1": {
+                    "section74_2_exact_two_thirds_boundary_is_valid",
+                    "section74_2_below_two_thirds_is_invalid",
+                },
+                "2.2": {
+                    "section74_exact_six_provinces_boundary_is_valid",
+                    "section74_five_provinces_is_invalid",
+                },
+                "3.1": {
+                    "section74_3_exact_two_thirds_boundary_is_valid",
+                    "section74_3_below_two_thirds_is_invalid",
+                },
                 "4": {
                     "AmendmentPublicProcess.valid",
                     "section74_4_amendment_bill_contains_only_connected_matters",
                     "section74_4_unconnected_provision_countermodel",
                     "section74_4_unconnected_provision_is_noncompliant",
+                    "section74_4_connected_amendment_witness",
+                    "section74_4_connected_amendment_witness_is_valid",
                 },
                 "3.2": {
                     "ConstitutionalAmendmentVote.otherAmendmentNCOPApprovalTrigger",
                     "ConstitutionalAmendmentVote.provinceApprovalRequired",
                     "section74_3_other_amendment_without_listed_trigger_does_not_require_ncop_approval",
+                    "section74_3_b_exact_six_provinces_boundary_is_valid",
+                    "section74_3_b_five_provinces_is_invalid",
                 },
                 "3.2.1": {"section74_3_b_council_matter_trigger_requires_ncop_approval"},
                 "3.2.2": {
@@ -939,6 +963,8 @@ def main() -> None:
                 "5": {
                     "Section74DetailedPublicProcess",
                     "Section74DetailedPublicProcess.valid",
+                    "section74_detailed_public_process_baseline_is_valid",
+                    "section74_detailed_ncop_approval_process_baseline_is_valid",
                     "Section74DetailedPublicProcess.ncopApprovalRequired",
                     "section74_5_6_ncop_routes_share_amendment_classification",
                     "section74_5_publication_and_provincial_consultation_precede_introduction",
@@ -1007,7 +1033,10 @@ def main() -> None:
                 },
                 "8": {
                     "ConstitutionalAmendmentVote.affectedProvinceApprovalRequired",
+                    "ConstitutionalAmendmentVote.billOrRelevantPartConcernsOnlySpecificProvinceOrProvinces",
                     "section74_8_specific_province_approval_is_obligatory",
+                    "section74_8_specific_province_approval_witness",
+                    "section74_8_specific_province_approval_witness_is_valid",
                     "section74_8_missing_affected_province_approval_countermodel",
                     "section74_8_ncop_cannot_pass_without_affected_province_approval",
                 },
@@ -1017,6 +1046,10 @@ def main() -> None:
                     "section74_9_qualifying_passed_amendment_is_referred_for_assent",
                     "section74_9_missing_assent_referral_countermodel",
                     "section74_9_qualifying_amendment_must_be_referred",
+                    "section74_9_assent_referral_with_ncop_witness",
+                    "section74_9_assent_referral_with_ncop_witness_is_valid",
+                    "section74_9_assent_referral_without_ncop_witness",
+                    "section74_9_assent_referral_without_ncop_witness_is_valid",
                 },
             }
             required = required_by_clause.get(row["clause_path"], set())
