@@ -9422,3 +9422,12 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - Updated all seven Section 117 audit and remediation rows (audit 440271e60f6e0ef033b9c1ea458a1c6f69baf2ab; queue 8b85d1e133d9af704b8033e01da92cd1bf902dc7).
 - Code commit: 311a267f2ed871d0aff5410dab4787085a81931a. Exact-head Lean CI after audit/queue/documentation synchronisation remains pending.
 - Section 117 remains PARTIAL / HISTORICAL_SOURCE_ONLY for the scope of particular protected material, factual causation, applicable rules and current-law review.
+
+## 26 December 2026 — Section 118 enacted duties separated from judicial overlay
+
+- Re-audited section 118(1)–(2). Corrected the open-sittings description so it applies to sittings of the legislature and its committees, including the media, rather than suggesting that all business outside sittings must be open.
+- Preserved the reasonable access/security measures, the "where appropriate" qualifications for refusal of entry and removal, and the rule that public/media exclusion from a committee sitting requires reasonable and justifiable grounds in an open and democratic society.
+- Split section 118(2)'s enacted duty to facilitate public involvement from the Doctors for Life procedural overlay requiring a meaningful opportunity and measures enabling the public to use it. The case-law floor is no longer presented as additional wording in the constitutional sentence.
+- Updated the section 118 aggregate and the affected audit/queue records (audit 943515f1c030f3fc4691792b1a099b052ddd70c3; queue 8bb10b1371322d196363073e3939a5be74cd0f97).
+- Code commits: c9f96379dcd718740884021556a4bd3cae8dba3d, with the doctrine binding corrected in 1bddb788b2ed399a1aaafd931d372020f1c6b6ed. Exact-head CI after audit/queue/documentation synchronisation remains pending.
+- Section 118 remains PARTIAL / HISTORICAL_SOURCE_ONLY for adequacy of public involvement, reasonableness/justifiability, and factual application.
