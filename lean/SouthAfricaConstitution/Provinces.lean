@@ -5064,9 +5064,10 @@ def LegislativeConflict.necessityDisputeProperlyConsidered
     c.courtGivesDueRegardToNCOPDecision
 
 /-- Section 146(5) is keyed to the absence of both subsection (2) and
-subsection (3) substantive grounds. Section 146(6) separately limits the
-prevalence of a law made under an Act of Parliament or provincial Act to one
-approved by the NCOP; the model applies that condition to either level's law. -/
+subsection (3) substantive grounds. Section 146(6)'s NCOP approval condition
+is a condition on national legislation that would otherwise prevail under
+subsection (2) or (3); it does not impose an approval gate on provincial
+legislation prevailing under subsection (5). -/
 def LegislativeConflict.provincialLawPrevails
     (c : LegislativeConflict) : Prop :=
   c.schedule4FunctionalArea ∧
@@ -7146,15 +7147,6 @@ theorem section146_5_provincial_law_prevails_only_when_subsections_2_and_3_do_no
       ¬ c.subsection2GroundApplies ∧
       ¬ c.subsection3GroundApplies :=
   ⟨h.1, h.2.1, h.2.2.1⟩
-
-theorem section146_6_act_based_provincial_law_precedence_requires_ncop_approval
-    (c : NationalProvincialConflictTest)
-    (h : c.provincialLawPrevails)
-    (hActBased : c.isDelegatedLegislationMadeUnderActOfParliamentOrProvincialAct) :
-    c.ncopApprovalCondition := by
-  rcases h.2.2.2 with hNotActBased | hApproved
-  · exact False.elim (hNotActBased hActBased)
-  · exact hApproved
 
 /-- An Act-based national law with an established section 146(2) ground
 but no NCOP approval and no deemed approval does not automatically confer
