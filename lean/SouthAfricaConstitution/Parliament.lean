@@ -12349,12 +12349,12 @@ theorem section74_6_ncop_chairperson_tabling_is_required :
   intro h
   have hCovered : section74_6_missing_ncop_chairperson_tabling_countermodel.ncopApprovalRequired := by
     simp [Section74DetailedPublicProcess.ncopApprovalRequired,
+      section74_6_missing_ncop_chairperson_tabling_countermodel,
       section74_detailed_ncop_approval_process_baseline,
       section74_detailed_public_process_baseline,
       ConstitutionalAmendmentVote.provinceApprovalRequired,
       ConstitutionalAmendmentVote.otherAmendmentNCOPApprovalTrigger]
-  have hPublic :
-      Section74CommentOrigin.publicComment = Section74CommentOrigin.provincialLegislatureComment :=
+  have hPublic : False :=
     h.2.2.2.1 True.intro Section74CommentOrigin.publicComment ⟨hCovered, True.intro⟩
   exact hPublic
 
@@ -12372,6 +12372,7 @@ theorem section74_6_public_comments_must_be_tabled_with_chairperson :
   intro h
   have hCovered : section74_6_missing_public_comments_chairperson_tabling_countermodel.ncopApprovalRequired := by
     simp [Section74DetailedPublicProcess.ncopApprovalRequired,
+      section74_6_missing_public_comments_chairperson_tabling_countermodel,
       section74_detailed_ncop_approval_process_baseline,
       section74_detailed_public_process_baseline,
       ConstitutionalAmendmentVote.provinceApprovalRequired,
@@ -12394,6 +12395,7 @@ theorem section74_6_provincial_comments_must_be_tabled_with_chairperson :
   intro h
   have hCovered : section74_6_missing_provincial_comments_chairperson_tabling_countermodel.ncopApprovalRequired := by
     simp [Section74DetailedPublicProcess.ncopApprovalRequired,
+      section74_6_missing_provincial_comments_chairperson_tabling_countermodel,
       section74_detailed_ncop_approval_process_baseline,
       section74_detailed_public_process_baseline,
       ConstitutionalAmendmentVote.provinceApprovalRequired,
