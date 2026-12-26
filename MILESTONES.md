@@ -4838,3 +4838,10 @@ Next canonical work: section 46.
 - Added the structural invariant that supporting votes cannot exceed Assembly membership, with a derived theorem and a countermodel for an impossible vote count.
 - Preserved the original threshold theorem's public interface through explicit projections.
 - Commits 68a69b33916741b9216d1010e04743ab2a3fdda0 and 28b2405c5e53edf2286baeac2800e9f857c27420. Exact-head verification pending; synchronise Section 89 audit/queue references after the build.
+
+
+## 26 December 2026 — Section 89 audit/queue synchronised
+
+- All five Section 89 clause audit and remediation rows now reference the new vote-count invariant theorem and countermodel, with updated operative assessment and external gap.
+- Audit/queue commits d141f1e8ed6eade98b1e2b51eb0d4461bc21a65c and cfa5e0527bae2d1bfbf205373ec7b6858e34b083.
+- Exact-head workflow 8074 is queued; workflow 8072 remains in progress on the prior synchronised head. Final exact-head verification pending.
