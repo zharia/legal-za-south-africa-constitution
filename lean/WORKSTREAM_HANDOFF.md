@@ -1897,3 +1897,11 @@ Section 210 now has an explicit separate Assembly-resolution approval field for 
 The integrated CI failure was not in the Section 210 module: it compiled. CI exposed two defects in the Public Administration module: a Section 195 no-appointments witness omitted the new actual-appointments field and wrongly set policy appointments as precluded; a Section 196 safeguards theorem had a duplicated implication and malformed syntax. Both corrected in `f97a4aecb6405ac4c2f0157b4f31de3cd940f2df`. Confirm exact-head CI after the subsequent audit/queue commits before continuing.
 
 Chapter 11 source review has covered Sections 198–210; all 72 current audit entries are PARTIAL, so the chapter is not complete. Section 207's model includes appointment, concurrence, mediation, control hierarchy, annual reporting and the permissive loss-of-confidence route, but remains partial pending current-law and statutory review. Continue with Chapter 11's source/legislation reconciliation and Chapter 12 only after the Chapter 11 gaps are resolved.
+
+## Chapter 11 — Sections 199 and 206 safeguards, 26 December 2026
+
+Section 199(8) now distinguishes the duty to provide oversight, its multi-party parliamentary committee form, and the requirement that the manner be determined by national legislation or parliamentary rules/orders. Its clause audit/remediation row is updated.
+
+Section 206(6) now models the complaint subject matter (alleged misconduct or offence by a police-service member in the province) as a condition on the independent body's duty following a provincial executive complaint. Section 206(9) links actual exercise of the provincial legislature's power to require the provincial commissioner to appear to the existence of that power. Added countermodels for an out-of-scope complaint and an unauthorised appearance demand. The Section 206(6)/(9) audit and queue entries are updated.
+
+CI first caught stale projections after the predicate expansion; corrected them in commit `eaea8135de8a7eecdf8865c5accbe1ea138f5a0c`, whose integrated Lean workflow passed. The subsequent Section 199(8) code and audit/queue changes require exact-head CI. Chapter 11's audit remains PARTIAL/HISTORICAL_SOURCE_ONLY; do not claim legal completion based on these formal proof increments.
