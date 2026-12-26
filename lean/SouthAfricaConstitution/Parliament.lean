@@ -16518,6 +16518,27 @@ theorem section77_2_every_included_matter_is_permitted
     s.authorisationOfDirectChargeAgainstNationalRevenueFund matter :=
   h matter hm
 
+/-- Positive scope witness covering each of the four and only
+four categories permitted by section 77(2). Each included matter is typed
+to its corresponding permitted category. -/
+def section77_2_all_four_categories_witness :
+    Section77UniversalPermittedScope MoneyBillPermittedMatter where
+  includedInMoneyBill := fun _ => True
+  subordinateMatterIncidentalToAppropriation :=
+    fun matter => matter = .subordinateMatterIncidentalToAppropriation
+  impositionAbolitionOrReductionOfNationalTax :=
+    fun matter => matter = .impositionAbolitionOrReductionOfNationalTax
+  exemptionFromNationalTax :=
+    fun matter => matter = .exemptionFromNationalTax
+  authorisationOfDirectChargeAgainstNationalRevenueFund :=
+    fun matter => matter = .authorisationOfDirectCharge
+
+theorem section77_2_all_four_categories_witness_is_compliant :
+    section77_2_all_four_categories_witness.compliant := by
+  intro matter hIncluded
+  cases matter <;> simp [section77_2_all_four_categories_witness]
+
+
 def section77_2_unpermitted_matter_countermodel :
     Section77UniversalPermittedScope Unit where
   includedInMoneyBill := fun _ => True
@@ -16553,6 +16574,39 @@ structure Section77MoneyBillProcedure where
 
 def Section77MoneyBillProcedure.valid (p : Section77MoneyBillProcedure) : Prop :=
   p.usesSection75Procedure ∧ p.ActProvidesPreParliamentAmendmentProcedure
+
+/-- Positive section 77(3) witness: the Bill uses section 75 and an Act
+provides the required pre-Parliament amendment procedure. -/
+def section77_3_compliant_procedure_witness : Section77MoneyBillProcedure where
+  usesSection75Procedure := True
+  ActProvidesPreParliamentAmendmentProcedure := True
+
+theorem section77_3_compliant_procedure_is_valid :
+    section77_3_compliant_procedure_witness.valid := by
+  simp [Section77MoneyBillProcedure.valid,
+    section77_3_compliant_procedure_witness]
+
+/-- Countermodel: a money Bill is not considered under section 75. -/
+def section77_3_missing_section75_countermodel : Section77MoneyBillProcedure where
+  usesSection75Procedure := False
+  ActProvidesPreParliamentAmendmentProcedure := True
+
+theorem section77_3_requires_section75_procedure :
+    ¬ section77_3_missing_section75_countermodel.valid := by
+  simp [Section77MoneyBillProcedure.valid,
+    section77_3_missing_section75_countermodel]
+
+/-- Countermodel: no Act provides a procedure to amend money Bills before
+Parliament. -/
+def section77_3_missing_amendment_procedure_countermodel :
+    Section77MoneyBillProcedure where
+  usesSection75Procedure := True
+  ActProvidesPreParliamentAmendmentProcedure := False
+
+theorem section77_3_requires_act_amendment_procedure :
+    ¬ section77_3_missing_amendment_procedure_countermodel.valid := by
+  simp [Section77MoneyBillProcedure.valid,
+    section77_3_missing_amendment_procedure_countermodel]
 
 theorem section77_money_bills_use_section75
     (p : Section77MoneyBillProcedure) (h : p.valid) :
