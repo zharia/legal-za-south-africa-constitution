@@ -1686,3 +1686,11 @@ Workflow 8129 passed all 37 Lean targets and guards on code commit 906804097b26c
 
 Next: continue the Chapter 5 provision-by-provision review (Sections 92–102), prioritising genuine semantic omissions over adding redundant theorems. Then continue the remaining chapters, schedules, amendment/commencement reconciliation, unassessed provisions and binding-authority review. Overall constitutional formalisation is not complete.
 
+## Current continuation — Section 94 onward (26 December 2026)
+
+Section 93 now explicitly models the President's power to appoint Deputy Ministers and the constitutional purpose that appointed Deputy Ministers assist Cabinet members. The assistance condition applies only where appointments exist; the model does not invent a duty to appoint a positive number. It reconciles the total, permits every natural-number Assembly-selected count, accepts two outside-Assembly appointees and rejects three. Workflow 8137 passed all 37 targets and guards on code commit ff76d69a2115884ad105f525c0dce5d0464d7255.
+
+The four Section 93 audit rows and four remediation rows cite the expanded model (audit 812aaead60c917671713ed4c0b775a4e51115dc1; queue 2e674f00c845e79c1c174f0fc9cdae49dfda97a1). Exact-head CI after record/documentation updates remains required. Section 93 remains PARTIAL / HISTORICAL_SOURCE_ONLY for factual, doctrinal and current-law reasons.
+
+Section 92 was re-audited: its existing model already separately captures assigned-function responsibility, collective and individual accountability, constitutional conduct, and full/regular reports concerning matters under control, with positive and negative witnesses. No redundant code was added. Continue Sections 94–102, then the remaining chapters, schedules, amendment/commencement reconciliation, unassessed provisions and binding-authority review. Overall constitutional formalisation remains incomplete.
+
