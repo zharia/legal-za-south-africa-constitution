@@ -4952,3 +4952,12 @@ Next canonical work: section 46.
 - Added theorem projections for office/commitment matching and compliance with the Schedule 2 commitment record.
 - Synchronized the single section 107 Chapter 6 audit row and remediation record (audit 8702862583f5bf0f1304417cc820409a26bf0eae; queue 74173c9a0e3f089ce497cebcde15eb3b3d9b58a2).
 - Code commit b92390167630087fec63bb47b046494bbb97ec4f. Exact-head CI after documentation synchronisation is pending. Section 107 remains PARTIAL / HISTORICAL_SOURCE_ONLY for event evidence and legal-currency review.
+
+## 26 December 2026 — Section 109 mandatory dissolution routes
+
+- Made the Premier and Acting Premier dissolution rules biconditional, not merely one-way precondition checks.
+- Premier route: a resolution, strict majority of the full legislature and at least three elapsed years are jointly necessary and sufficient.
+- Acting Premier route: a Premier-office vacancy, expiry of 30 days and failure to elect a successor within that period are jointly necessary and sufficient.
+- Added exact-half, day-29 and day-30 witnesses to test the principal numerical boundaries.
+- Updated all six Section 109 audit and remediation records (audit f762210c430cec306d4882b93d8e659049dde81b; queue 151d80cab4b35e61511079a1828c1347434493c3).
+- Code commit 58805118afaa01d3e5ae70c7ca4d5a485547ce84. Workflow 51953763433 was in progress; final exact-head CI is pending. Section 109 remains PARTIAL / HISTORICAL_SOURCE_ONLY for factual and legal-currency review.
