@@ -14184,6 +14184,54 @@ theorem section76_5_e_i_j_mediation_below_two_thirds_is_invalid :
   simp [Section76ConstitutionalOfficeBearerVote.valid,
     section76_5_e_i_j_mediation_below_two_thirds_countermodel] at h
 
+/-- Section 76(5)(a): six of ten Assembly members is the smallest
+integer majority and satisfies the initial section 42(6) vote threshold. -/
+def section76_5_initial_member_majority_witness :
+    Section76ConstitutionalOfficeBearerVote where
+  billEnvisagedInSection42_6 := True
+  totalMembers := 10
+  votesFor := 6
+  assemblyBillPassedOnInitialVote := True
+  mediationCommitteeRoute := .subsection1_g_or_h
+  assemblyBillPassedAfterMediationReferral := False
+
+theorem section76_5_initial_member_majority_is_valid :
+    section76_5_initial_member_majority_witness.valid := by
+  simp [Section76ConstitutionalOfficeBearerVote.valid,
+    section76_5_initial_member_majority_witness]
+
+/-- Section 76(5)(b): the subsection (1)(g)/(h) mediation route retains
+the strict majority-of-members threshold. -/
+def section76_5_g_h_member_majority_witness :
+    Section76ConstitutionalOfficeBearerVote where
+  billEnvisagedInSection42_6 := True
+  totalMembers := 10
+  votesFor := 6
+  assemblyBillPassedOnInitialVote := False
+  mediationCommitteeRoute := .subsection1_g_or_h
+  assemblyBillPassedAfterMediationReferral := True
+
+theorem section76_5_g_h_member_majority_is_valid :
+    section76_5_g_h_member_majority_witness.valid := by
+  simp [Section76ConstitutionalOfficeBearerVote.valid,
+    section76_5_g_h_member_majority_witness]
+
+/-- Section 76(5)(b): six of nine is the exact two-thirds boundary for
+the subsection (1)(e)/(i)/(j) mediation route. -/
+def section76_5_e_i_j_exact_two_thirds_witness :
+    Section76ConstitutionalOfficeBearerVote where
+  billEnvisagedInSection42_6 := True
+  totalMembers := 9
+  votesFor := 6
+  assemblyBillPassedOnInitialVote := False
+  mediationCommitteeRoute := .subsection1_e_i_or_j
+  assemblyBillPassedAfterMediationReferral := True
+
+theorem section76_5_e_i_j_exact_two_thirds_is_valid :
+    section76_5_e_i_j_exact_two_thirds_witness.valid := by
+  simp [Section76ConstitutionalOfficeBearerVote.valid,
+    section76_5_e_i_j_exact_two_thirds_witness]
+
 /-- Section 76 mediation outcomes and the distinct Assembly-originated
 two-thirds fallback versus the NCOP-originated lapse rule. -/
 inductive MediatedBillVersion where
