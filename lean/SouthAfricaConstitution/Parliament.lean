@@ -14877,24 +14877,6 @@ theorem section76_2_h_j_alternative_version_requires_both_houses_or_fallback
       using hRule
   exact hRule'.2 hSomeHouseDidNotPass
 
-/-- Positive subsection (2)(g) witness: the Council does not pass
-the Assembly-amended version. Assent is unavailable, but the text does not
-expressly deem this Council non-passage to cause lapse. -/
-/-- The same subsection (2)(g) state cannot be submitted for assent. -/
-def section76_2_g_council_failure_no_assent_witness :
-    Section76BillAssent where
-  mediation := section76_2_g_council_failure_no_lapse_witness
-  submittedToPresidentForAssent := False
-
-theorem section76_2_g_council_failure_no_assent_is_valid :
-    section76_2_g_council_failure_no_assent_witness.valid := by
-  simp [Section76BillAssent.valid,
-    section76_2_g_council_failure_no_assent_witness,
-    section76_2_g_council_failure_no_lapse_witness,
-    Section76BillMediation.valid,
-    Section76BillMediation.outcomeRule,
-    Section76BillMediation.assentCondition]
-
 /-- Countermodel: the Assembly fails to pass the Council version, no
 original-Bill two-thirds fallback occurs, but the Bill does not lapse. -/
 def section76_2_i_council_version_without_fallback_countermodel :
