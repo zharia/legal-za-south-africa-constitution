@@ -141,7 +141,7 @@ def main() -> None:
             fail(f"line {line}: source range outside en/04.md")
         if row["source_file"] != "en/04.md":
             fail(f"line {line}: unexpected source file")
-        expected_class = "MODELLED" if row["section"] in {"42", "43", "44", "45", "46", "47", "49", "50", "51", "53", "58", "63"} or (row["section"] == "64" and row["clause_path"] in {"6", "7"}) or (row["section"] == "65" and row["clause_path"] in {"1", "1.1", "1.2", "2"}) or (row["section"] == "66" and row["clause_path"] in {"1", "2"}) or (row["section"] == "68" and row["clause_path"] in {"1.1", "1.2"}) or (row["section"] == "69" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "1.4"}) or (row["section"] == "70" and row["clause_path"] in {"1.1", "1.2", "2.1", "2.2", "2.3"}) or (row["section"] == "71" and row["clause_path"] in {"1.1", "1.2.1", "1.2.2", "2", "3"}) or (row["section"] == "72" and row["clause_path"] == "2") or (row["section"] == "72" and row["clause_path"] == "1.1") or (row["section"] == "52" and row["clause_path"] in {"1", "2", "3", "4", "5"}) or (row["section"] == "55" and row["clause_path"] in {"1", "1.1", "1.2", "2", "2.1", "2.2", "2.2.1", "2.2.2"}) or (row["section"] == "56" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "1.4"}) or (row["section"] == "57" and row["clause_path"] in {"1", "1.1", "1.2", "2", "2.1", "2.2", "2.3", "2.4"}) or (row["section"] == "59" and row["clause_path"] in {"1", "1.1", "1.2", "1.2.1", "1.2.2", "2"}) or (row["section"] == "60" and row["clause_path"] in {"1", "2", "2.1", "2.1.1", "2.1.2", "2.2", "3"}) or (row["section"] == "61" and row["clause_path"] in {"1", "2.1", "2.1.1", "2.1.2", "3", "4"}) else "PARTIAL"
+        expected_class = "MODELLED" if row["section"] in {"42", "43", "44", "45", "46", "47", "49", "50", "51", "53", "58", "63"} or (row["section"] == "64" and row["clause_path"] in {"6", "7"}) or (row["section"] == "65" and row["clause_path"] in {"1", "1.1", "1.2", "2"}) or (row["section"] == "66" and row["clause_path"] in {"1", "2"}) or (row["section"] == "68" and row["clause_path"] in {"1.1", "1.2"}) or (row["section"] == "69" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "1.4"}) or (row["section"] == "70" and row["clause_path"] in {"1.1", "1.2", "2.1", "2.2", "2.3"}) or (row["section"] == "71" and row["clause_path"] in {"1.1", "1.2.1", "1.2.2", "2", "3"}) or (row["section"] == "72" and row["clause_path"] in {"1.1", "1.2", "1.2.1", "1.2.2", "2"}) or (row["section"] == "52" and row["clause_path"] in {"1", "2", "3", "4", "5"}) or (row["section"] == "55" and row["clause_path"] in {"1", "1.1", "1.2", "2", "2.1", "2.2", "2.2.1", "2.2.2"}) or (row["section"] == "56" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "1.4"}) or (row["section"] == "57" and row["clause_path"] in {"1", "1.1", "1.2", "2", "2.1", "2.2", "2.3", "2.4"}) or (row["section"] == "59" and row["clause_path"] in {"1", "1.1", "1.2", "1.2.1", "1.2.2", "2"}) or (row["section"] == "60" and row["clause_path"] in {"1", "2", "2.1", "2.1.1", "2.1.2", "2.2", "3"}) or (row["section"] == "61" and row["clause_path"] in {"1", "2.1", "2.1.1", "2.1.2", "3", "4"}) else "PARTIAL"
         if row["coverage_class"] != expected_class:
             fail(f"line {line}: Chapter 4 coverage class differs from the source-bounded model status")
         if row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
@@ -1118,6 +1118,49 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 72(1)(a) must guard universal involvement and meaningful participation")
+        if row["section"] == "72" and row["clause_path"] == "1.2":
+            required = {
+                "Section72UniversalPublicProcess", "Section72UniversalPublicProcess.compliant",
+                "section72_1_2_open_business_and_public_sittings_witness",
+                "section72_1_2_open_business_and_public_sittings_is_compliant",
+                "section72_1_2_closed_council_business_countermodel", "section72_1_2_council_business_must_be_open",
+                "section72_1_2_nonpublic_committee_sitting_countermodel",
+                "section72_1_2_council_and_committee_sittings_must_be_public",
+                "Section72AccessMeasure", "Section72AccessMeasure.valid",
+                "Section72AccessMeasureExercise", "Section72AccessMeasureExercise.valid",
+                "section72_1_b_every_access_measure_is_reasonable",
+                "section72_1_b_refusal_or_removal_requires_appropriateness",
+                "section72_1_b_access_measure_is_permissive",
+                "section72_1_b_non_exercise_of_access_power_is_compliant",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 72(1)(b) must preserve open business, public sittings and conditional access powers")
+        if row["section"] == "72" and row["clause_path"] == "1.2.1":
+            required = {
+                "section72_1_2_1_reasonable_access_regulation_witness",
+                "section72_1_2_1_reasonable_access_regulation_is_valid",
+                "section72_1_2_1_reasonable_person_search_witness",
+                "section72_1_2_1_reasonable_person_search_is_valid",
+                "section72_1_2_1_unreasonable_access_regulation_countermodel",
+                "section72_1_2_1_access_regulation_must_be_reasonable",
+                "section72_1_2_1_unreasonable_search_countermodel",
+                "section72_1_2_1_search_must_be_reasonable",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 72(1)(b)(i) must guard reasonable access regulation and searches")
+        if row["section"] == "72" and row["clause_path"] == "1.2.2":
+            required = {
+                "section72_1_2_2_appropriate_refusal_witness",
+                "section72_1_2_2_appropriate_refusal_is_valid",
+                "section72_1_2_2_appropriate_removal_witness",
+                "section72_1_2_2_appropriate_removal_is_valid",
+                "section72_1_2_2_refusal_without_appropriateness_countermodel",
+                "section72_1_2_2_refusal_requires_appropriateness",
+                "section72_1_2_2_removal_without_appropriateness_countermodel",
+                "section72_1_2_2_removal_requires_appropriateness",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 72(1)(b)(ii) must require appropriateness for refusal and removal")
         if row["section"] == "72" and row["clause_path"] == "2":
             required = {
                 "section72_2_unjustified_committee_exclusion_countermodel",
@@ -1811,7 +1854,7 @@ def main() -> None:
 
     if seen != set(index_by_key):
         fail("audit does not cover the exact indexed Chapter 4 clause set, including section 48 text")
-    print("Validated all 320 Chapter 4 numbered clauses: 161 MODELLED, 159 PARTIAL; historical-source-only.")
+    print("Validated all 320 Chapter 4 numbered clauses: 164 MODELLED, 156 PARTIAL; historical-source-only.")
 
 
 if __name__ == "__main__":
