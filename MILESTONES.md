@@ -4936,3 +4936,11 @@ Next canonical work: section 46.
 - Updated all 14 Section 103 audit and remediation rows (audit 92496339ab329d8038cd78a42e619bd275169fff; queue bbd3b1d765c9a7838f22168857a64cb905476a34).
 - Section 103 remains PARTIAL / HISTORICAL_SOURCE_ONLY pending exact-head CI and source/evidential review.
 
+## 26 December 2026 — Section 106 membership-loss rule
+
+- Strengthened Section 106(3) from one-way sufficiency to an iff: membership is lost exactly on one of the three listed grounds.
+- Added a theorem proving loss requires a listed ground and a countermodel for unlisted termination; preserved the rule-dependent unauthorised-absence condition.
+- Updated all 14 Section 106 audit and remediation rows; the four subsection (3) rows cite the new proofs (audit 0f59c191a4a38a721c609953f0fb1f0e3184d8e4; queue 035176a3da7eb41575d5995efd3d8fd88285348a).
+- Code commit d45de1dd23adbb0bcd26a9364b38ae36b2afe11c; workflow 8161 pending at time of entry.
+- Section 106 remains PARTIAL / HISTORICAL_SOURCE_ONLY pending build verification and external factual/current-law review.
+
