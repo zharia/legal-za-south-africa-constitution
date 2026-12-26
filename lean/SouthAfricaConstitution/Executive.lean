@@ -580,7 +580,8 @@ preserved: satisfaction of the conditions does not compel removal. Section
 def PresidentialRemoval.valid (r : PresidentialRemoval) : Prop :=
   (r.removalOccurs →
     r.resolutionAdopted ∧ r.groundEstablished ∧
-      r.votesFor * 3 ≥ r.totalAssemblyMembers * 2) ∧
+      r.votesFor * 3 ≥ r.totalAssemblyMembers * 2 ∧
+      r.votesFor ≤ r.totalAssemblyMembers) ∧
   r.consequences.valid ∧
   r.consequences.removedFromOffice = r.removalOccurs ∧
   r.consequences.ground = r.ground
@@ -2626,6 +2627,35 @@ theorem section89_removal_requires_resolution_ground_and_two_thirds
     r.resolutionAdopted ∧ r.groundEstablished ∧
       r.votesFor * 3 ≥ r.totalAssemblyMembers * 2 :=
   h.1 hRemoval
+
+/-- Vote counts are bounded by the total membership denominator; a
+supporting-vote record cannot contain more votes than members. -/
+theorem section89_removal_votes_do_not_exceed_members
+    (r : PresidentialRemoval) (h : r.valid)
+    (hRemoval : r.removalOccurs) :
+    r.votesFor ≤ r.totalAssemblyMembers :=
+  (h.1 hRemoval).2.2.2
+
+/-- Countermodel: even a nominal two-thirds supporting vote is invalid
+when the recorded number of votes exceeds the Assembly's membership. -/
+def section89_votes_exceed_assembly_members : PresidentialRemoval where
+  resolutionAdopted := True
+  votesFor := 4
+  totalAssemblyMembers := 3
+  ground := .seriousMisconduct
+  groundEstablished := True
+  removalOccurs := True
+  consequences := {
+    ground := .seriousMisconduct
+    removedFromOffice := True
+    receivesBenefitsOfOffice := False
+    servesInPublicOffice := False
+  }
+
+theorem section89_votes_exceed_assembly_members_is_invalid :
+    ¬ section89_votes_exceed_assembly_members.valid := by
+  simp [PresidentialRemoval.valid, PresidentialRemovalConsequences.valid,
+    section89_votes_exceed_assembly_members]
 
 theorem section89_removal_consequences_apply_only_to_grounds_a_and_b
     (r : PresidentialRemoval) (h : r.valid)
