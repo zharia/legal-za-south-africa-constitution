@@ -98,7 +98,7 @@ def render() -> str:
     if len(chapter4_audit) != 320:
         raise SystemExit(f"Expected 320 Chapter 4 clause audit rows, found {len(chapter4_audit)}")
     chapter4_classes = Counter(r["coverage_class"] for r in chapter4_audit)
-    if chapter4_classes != Counter({"MODELLED": 193, "PARTIAL": 127}):
+    if chapter4_classes != Counter({"MODELLED": 196, "PARTIAL": 124}):
         raise SystemExit(f"Unexpected Chapter 4 clause audit classification: {chapter4_classes}")
     if len(chapter5_audit) != 97:
         raise SystemExit(f"Expected 97 Chapter 5 clause audit rows, found {len(chapter5_audit)}")
@@ -361,7 +361,7 @@ def render() -> str:
         f"| Partially modelled | {chapter14_classes['PARTIAL']} |",
         f"| Unmodelled | {chapter14_classes['UNMODELLED']} |",
         "",
-        "The generated source register incorporates all fourteen clause audits. Chapter 1 has 16 MODELLED and eight PARTIAL records; Chapter 2 has 226 MODELLED and 13 PARTIAL records; Chapter 3 has 22 MODELLED records; Chapter 4 has 193 MODELLED and 127 PARTIAL records; Chapters 5–13 retain 950 PARTIAL records; Chapter 14 has 24 MODELLED records. All remain HISTORICAL_SOURCE_ONLY and do not establish current law.",
+        "The generated source register incorporates all fourteen clause audits. Chapter 1 has 16 MODELLED and eight PARTIAL records; Chapter 2 has 226 MODELLED and 13 PARTIAL records; Chapter 3 has 22 MODELLED records; Chapter 4 has 196 MODELLED and 124 PARTIAL records; Chapters 5–13 retain 950 PARTIAL records; Chapter 14 has 24 MODELLED records. All remain HISTORICAL_SOURCE_ONLY and do not establish current law.",
         "",
         "## Interpretation",
         "",
