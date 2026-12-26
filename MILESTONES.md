@@ -5182,3 +5182,10 @@ Next canonical work: section 46.
 - Added witnesses for non-exercise of the discretion and an appointment attempted without a vacancy/absence. Preserved the section 174(4) eligibility condition only for an acting Deputy Chief Justice and the separate other-court ministerial consultation route.
 - Updated Section 175(1) audit and remediation records. Rows remain PARTIAL / HISTORICAL_SOURCE_ONLY.
 - Repaired two Section 177 arithmetic witness proofs after CI identified unavailable tactic use. Current exact-head verification is pending.
+
+## 26 December 2026 — Sections 176 and 178
+
+- Section 176(3) now has independent positive and negative witnesses for the prohibition on reducing judicial salaries, allowances and benefits; the audit/queue row is synchronised.
+- Section 178(1)(d) now has an explicit ministerial alternate model and a counterexample against simultaneous principal/alternate membership.
+- Section 178(1)(k) now conditions alternate designation on an alternate actually participating in a Division-specific matter, rather than requiring both alternates unconditionally. Proof projections and the two relevant audit/queue rows were synchronised.
+- All Section 176 and 178 records remain PARTIAL / HISTORICAL_SOURCE_ONLY. Exact-head CI is pending.
