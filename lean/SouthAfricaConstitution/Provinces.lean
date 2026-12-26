@@ -458,9 +458,15 @@ def section128_vacancy_election_on_day_30 : PremierElection where
 theorem section128_vacancy_election_on_day_30_is_valid :
     section128_vacancy_election_on_day_30.valid := by
   simp [PremierElection.valid, section128_vacancy_election_on_day_30,
+    Schedule3ElectionProcess.valid,
+    Schedule3NominationFormalities.valid,
+    Schedule3NominationFormalities.signatureRouteValid,
+    ElectionNomination.valid,
+    Schedule3SingleCandidateElection.valid,
+    Schedule3CoveredElection.forum,
+    Schedule3Rulemaking.valid,
     section128_valid_premier_schedule3_process,
-    section128_valid_premier_schedule3_process_is_valid,
-    section128_valid_premier_schedule3_rules_are_valid]
+    section128_valid_premier_schedule3_rules]
 
 /-- A vacancy election on day 31 exceeds the constitutional deadline. -/
 def section128_vacancy_election_on_day_31 : PremierElection where
@@ -502,9 +508,10 @@ theorem section128_vacancy_election_without_chief_justice_date_is_invalid :
 /-- The six subsection (2) Premier functions are distinct entries; the
 general subsection (1) source of additional powers remains non-exhaustive. -/
 theorem section127_premier_function_catalogue_is_closed_and_distinct :
-    SouthAfricaConstitution.Provinces.premierEnumeratedFunctions.length = 6 ∧
-    SouthAfricaConstitution.Provinces.premierEnumeratedFunctions.Nodup := by
-  constructor <;> decide
+    premier_has_six_enumerated_function_classes ∧
+    premier_enumerated_function_classes_are_distinct :=
+  ⟨premier_has_six_enumerated_function_classes,
+    premier_enumerated_function_classes_are_distinct⟩
 
 /-- Section 129: five-day assumption, oath/affirmation and Schedule 2 form. -/
 theorem section129_assumption_within_five_days
@@ -1358,6 +1365,9 @@ def premierEnumeratedFunctions : List PremierFunction :=
 theorem premier_has_six_enumerated_function_classes :
     premierEnumeratedFunctions.length = 6 := by rfl
 
+theorem premier_enumerated_function_classes_are_distinct :
+    premierEnumeratedFunctions.Nodup := by decide
+
 /-- Section 127(1)–(2): an exercised Premier function must have a
 constitutional or legislative source. The referendum function additionally
 must be exercised in accordance with national legislation. -/
@@ -2113,6 +2123,9 @@ def section132_five_mec_council : ProvincialExecutiveCouncilGovernance where
 theorem section132_five_mec_council_is_valid :
     section132_five_mec_council.valid := by
   simp [ProvincialExecutiveCouncilGovernance.valid,
+    provincialMECsWithCount, provincialMECsWithIds,
+    mkProvincialMECAppointment, section135_valid_mec_appointment,
+    section135_valid_mec_schedule2_oath_event_is_valid,
     section132_five_mec_council]
 
 /-- Four MECs are insufficient, even if every listed member otherwise
@@ -2140,6 +2153,9 @@ def section132_four_mec_council : ProvincialExecutiveCouncilGovernance where
 theorem section132_four_mec_council_is_invalid :
     ¬ section132_four_mec_council.valid := by
   simp [ProvincialExecutiveCouncilGovernance.valid,
+    provincialMECsWithCount, provincialMECsWithIds,
+    mkProvincialMECAppointment, section135_valid_mec_appointment,
+    section135_valid_mec_schedule2_oath_event_is_valid,
     section132_four_mec_council]
 
 /-- Eleven MECs exceed the upper boundary under section 132(1). -/
@@ -2166,6 +2182,9 @@ def section132_eleven_mec_council : ProvincialExecutiveCouncilGovernance where
 theorem section132_eleven_mec_council_is_invalid :
     ¬ section132_eleven_mec_council.valid := by
   simp [ProvincialExecutiveCouncilGovernance.valid,
+    provincialMECsWithCount, provincialMECsWithIds,
+    mkProvincialMECAppointment, section135_valid_mec_appointment,
+    section135_valid_mec_schedule2_oath_event_is_valid,
     section132_eleven_mec_council]
 
 /-- Five records do not constitute five MECs if they all carry the same
@@ -2178,6 +2197,9 @@ def section132_duplicate_mec_identity_council :
 theorem section132_duplicate_mec_identity_council_is_invalid :
     ¬ section132_duplicate_mec_identity_council.valid := by
   simp [ProvincialExecutiveCouncilGovernance.valid,
+    provincialMECsWithCount, provincialMECsWithIds,
+    mkProvincialMECAppointment, section135_valid_mec_appointment,
+    section135_valid_mec_schedule2_oath_event_is_valid,
     ProvincialMECAppointment.governanceValid,
     section132_duplicate_mec_identity_council,
     section132_five_mec_council,
@@ -2208,6 +2230,9 @@ def section132_non_legislator_mec_council : ProvincialExecutiveCouncilGovernance
 theorem section132_non_legislator_mec_council_is_invalid :
     ¬ section132_non_legislator_mec_council.valid := by
   simp [ProvincialExecutiveCouncilGovernance.valid,
+    provincialMECsWithCount, provincialMECsWithIds,
+    mkProvincialMECAppointment, section135_valid_mec_appointment,
+    section135_valid_mec_schedule2_oath_event_is_valid,
     section132_non_legislator_mec_council]
 
 /-- A council of the correct size is invalid if a listed MEC was not
@@ -2235,6 +2260,9 @@ def section132_unappointed_mec_council : ProvincialExecutiveCouncilGovernance wh
 theorem section132_unappointed_mec_council_is_invalid :
     ¬ section132_unappointed_mec_council.valid := by
   simp [ProvincialExecutiveCouncilGovernance.valid,
+    provincialMECsWithCount, provincialMECsWithIds,
+    mkProvincialMECAppointment, section135_valid_mec_appointment,
+    section135_valid_mec_schedule2_oath_event_is_valid,
     section132_unappointed_mec_council]
 
 /-- Section 133(1): a MEC's assigned executive responsibilities attach
@@ -2263,6 +2291,9 @@ def section133_member_not_responsible_council : ProvincialExecutiveCouncilGovern
 theorem section133_member_not_responsible_council_is_invalid :
     ¬ section133_member_not_responsible_council.valid := by
   simp [ProvincialExecutiveCouncilGovernance.valid,
+    provincialMECsWithCount, provincialMECsWithIds,
+    mkProvincialMECAppointment, section135_valid_mec_appointment,
+    section135_valid_mec_schedule2_oath_event_is_valid,
     section133_member_not_responsible_council]
 
 /-- Section 133(2): individual accountability is checked for each MEC,
@@ -2291,6 +2322,9 @@ def section133_member_not_individually_accountable_council :
 theorem section133_member_not_individually_accountable_council_is_invalid :
     ¬ section133_member_not_individually_accountable_council.valid := by
   simp [ProvincialExecutiveCouncilGovernance.valid,
+    provincialMECsWithCount, provincialMECsWithIds,
+    mkProvincialMECAppointment, section135_valid_mec_appointment,
+    section135_valid_mec_schedule2_oath_event_is_valid,
     section133_member_not_individually_accountable_council]
 
 /-- Section 133(3)(a): the provincial-constitution limb is conditional on
@@ -2319,6 +2353,9 @@ def section133_no_provincial_constitution_council :
 theorem section133_no_provincial_constitution_council_is_valid :
     section133_no_provincial_constitution_council.valid := by
   simp [ProvincialExecutiveCouncilGovernance.valid,
+    provincialMECsWithCount, provincialMECsWithIds,
+    mkProvincialMECAppointment, section135_valid_mec_appointment,
+    section135_valid_mec_schedule2_oath_event_is_valid,
     section133_no_provincial_constitution_council]
 
 /-- Where a provincial constitution has been passed, failure to act in
@@ -2347,6 +2384,9 @@ def section133_passed_provincial_constitution_but_noncompliant_council :
 theorem section133_passed_provincial_constitution_but_noncompliant_council_is_invalid :
     ¬ section133_passed_provincial_constitution_but_noncompliant_council.valid := by
   simp [ProvincialExecutiveCouncilGovernance.valid,
+    provincialMECsWithCount, provincialMECsWithIds,
+    mkProvincialMECAppointment, section135_valid_mec_appointment,
+    section135_valid_mec_schedule2_oath_event_is_valid,
     section133_passed_provincial_constitution_but_noncompliant_council]
 
 /-- Section 134: the outgoing Executive Council remains competent
@@ -2376,6 +2416,9 @@ def section134_transition_council_remains_competent :
 theorem section134_transition_council_remains_competent_is_valid :
     section134_transition_council_remains_competent.valid := by
   simp [ProvincialExecutiveCouncilGovernance.valid,
+    provincialMECsWithCount, provincialMECsWithIds,
+    mkProvincialMECAppointment, section135_valid_mec_appointment,
+    section135_valid_mec_schedule2_oath_event_is_valid,
     section134_transition_council_remains_competent]
 
 /-- Once the newly elected Premier has assumed office, section 134 no
@@ -2404,6 +2447,9 @@ def section134_new_premier_assumed_outgoing_council_ended :
 theorem section134_new_premier_assumed_outgoing_council_ended_is_valid :
     section134_new_premier_assumed_outgoing_council_ended.valid := by
   simp [ProvincialExecutiveCouncilGovernance.valid,
+    provincialMECsWithCount, provincialMECsWithIds,
+    mkProvincialMECAppointment, section135_valid_mec_appointment,
+    section135_valid_mec_schedule2_oath_event_is_valid,
     section134_new_premier_assumed_outgoing_council_ended]
 
 /-- An outgoing Executive Council cannot cease functioning in the
@@ -2432,6 +2478,9 @@ def section134_transition_council_wrongly_ceases :
 theorem section134_transition_council_wrongly_ceases_is_invalid :
     ¬ section134_transition_council_wrongly_ceases.valid := by
   simp [ProvincialExecutiveCouncilGovernance.valid,
+    provincialMECsWithCount, provincialMECsWithIds,
+    mkProvincialMECAppointment, section135_valid_mec_appointment,
+    section135_valid_mec_schedule2_oath_event_is_valid,
     section134_transition_council_wrongly_ceases]
 
 /-- A MEC who has not yet begun performing functions need not already
@@ -2460,6 +2509,9 @@ def section135_mec_not_yet_started_functions :
 theorem section135_mec_not_yet_started_functions_is_valid :
     section135_mec_not_yet_started_functions.valid := by
   simp [ProvincialExecutiveCouncilGovernance.valid,
+    provincialMECsWithCount, provincialMECsWithIds,
+    mkProvincialMECAppointment, section135_valid_mec_appointment,
+    section135_valid_mec_schedule2_oath_event_is_valid,
     section135_mec_not_yet_started_functions]
 
 /-- A MEC who begins performing functions without first taking the
@@ -2489,6 +2541,9 @@ def section135_mec_begins_without_oath :
 theorem section135_mec_begins_without_oath_is_invalid :
     ¬ section135_mec_begins_without_oath.valid := by
   simp [ProvincialExecutiveCouncilGovernance.valid,
+    provincialMECsWithCount, provincialMECsWithIds,
+    mkProvincialMECAppointment, section135_valid_mec_appointment,
+    section135_valid_mec_schedule2_oath_event_is_valid,
     section135_mec_begins_without_oath]
 
 /-- A council-wide assertion that the Premier assigns functions cannot
@@ -2503,6 +2558,9 @@ def section132_one_mec_without_assigned_functions :
 theorem section132_one_mec_without_assigned_functions_is_invalid :
     ¬ section132_one_mec_without_assigned_functions.valid := by
   simp [ProvincialExecutiveCouncilGovernance.valid,
+    provincialMECsWithCount, provincialMECsWithIds,
+    mkProvincialMECAppointment, section135_valid_mec_appointment,
+    section135_valid_mec_schedule2_oath_event_is_valid,
     ProvincialMECAppointment.governanceValid,
     section132_one_mec_without_assigned_functions,
     section132_five_mec_council,
@@ -2646,6 +2704,9 @@ def section135_mec_begins_after_invalid_oath_event :
 theorem section135_mec_begins_after_invalid_oath_event_is_invalid :
     ¬ section135_mec_begins_after_invalid_oath_event.valid := by
   simp [ProvincialExecutiveCouncilGovernance.valid,
+    provincialMECsWithCount, provincialMECsWithIds,
+    mkProvincialMECAppointment, section135_valid_mec_appointment,
+    section135_valid_mec_schedule2_oath_event_is_valid,
     section135_mec_begins_after_invalid_oath_event,
     section135_valid_mec_appointment,
     section135_mec_oath_event_wrong_authority,
@@ -2703,7 +2764,7 @@ theorem section136_members_must_not_misuse_entrusted_information_for_improper_be
     (h : c.valid) :
     c.doesNotUseEntrustedInformationForImproperBenefit := by
   rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hInformation⟩
-  exact hInformation
+  exact hInformation.1
 
 /-- A council cannot satisfy section 136(1) merely by claiming to
 follow an ethics code: the code must itself be prescribed by national
@@ -2715,6 +2776,9 @@ def section136_ethics_code_not_legislated : ProvincialExecutiveCouncilGovernance
 theorem section136_ethics_code_not_legislated_is_invalid :
     ¬ section136_ethics_code_not_legislated.valid := by
   simp [ProvincialExecutiveCouncilGovernance.valid,
+    provincialMECsWithCount, provincialMECsWithIds,
+    mkProvincialMECAppointment, section135_valid_mec_appointment,
+    section135_valid_mec_schedule2_oath_event_is_valid,
     section136_ethics_code_not_legislated, section132_five_mec_council]
 
 /-- Section 136(2)(a): any other paid work by a MEC is prohibited. -/
@@ -2724,6 +2788,9 @@ def section136_mec_undertakes_other_paid_work : ProvincialExecutiveCouncilGovern
 theorem section136_mec_undertakes_other_paid_work_is_invalid :
     ¬ section136_mec_undertakes_other_paid_work.valid := by
   simp [ProvincialExecutiveCouncilGovernance.valid,
+    provincialMECsWithCount, provincialMECsWithIds,
+    mkProvincialMECAppointment, section135_valid_mec_appointment,
+    section135_valid_mec_schedule2_oath_event_is_valid,
     section136_mec_undertakes_other_paid_work, section132_five_mec_council]
 
 /-- The ethics prohibitions apply to each MEC, not merely to an
@@ -2738,6 +2805,9 @@ def section136_one_mec_undertakes_other_paid_work :
 theorem section136_one_mec_undertakes_other_paid_work_is_invalid :
     ¬ section136_one_mec_undertakes_other_paid_work.valid := by
   simp [ProvincialExecutiveCouncilGovernance.valid,
+    provincialMECsWithCount, provincialMECsWithIds,
+    mkProvincialMECAppointment, section135_valid_mec_appointment,
+    section135_valid_mec_schedule2_oath_event_is_valid,
     ProvincialMECAppointment.governanceValid,
     section136_one_mec_undertakes_other_paid_work,
     section132_five_mec_council,
@@ -2759,6 +2829,9 @@ def section136_mec_acts_inconsistently_with_office :
 theorem section136_mec_acts_inconsistently_with_office_is_invalid :
     ¬ section136_mec_acts_inconsistently_with_office.valid := by
   simp [ProvincialExecutiveCouncilGovernance.valid,
+    provincialMECsWithCount, provincialMECsWithIds,
+    mkProvincialMECAppointment, section135_valid_mec_appointment,
+    section135_valid_mec_schedule2_oath_event_is_valid,
     section136_mec_acts_inconsistently_with_office,
     section132_five_mec_council]
 
@@ -2773,6 +2846,9 @@ def section136_mec_exposes_conflict_risk :
 theorem section136_mec_exposes_conflict_risk_is_invalid :
     ¬ section136_mec_exposes_conflict_risk.valid := by
   simp [ProvincialExecutiveCouncilGovernance.valid,
+    provincialMECsWithCount, provincialMECsWithIds,
+    mkProvincialMECAppointment, section135_valid_mec_appointment,
+    section135_valid_mec_schedule2_oath_event_is_valid,
     section136_mec_exposes_conflict_risk, section132_five_mec_council]
 
 /-- Section 136(2)(c): misuse of the MEC's position for self-enrichment
@@ -2785,6 +2861,9 @@ def section136_mec_misuses_position_for_benefit :
 theorem section136_mec_misuses_position_for_benefit_is_invalid :
     ¬ section136_mec_misuses_position_for_benefit.valid := by
   simp [ProvincialExecutiveCouncilGovernance.valid,
+    provincialMECsWithCount, provincialMECsWithIds,
+    mkProvincialMECAppointment, section135_valid_mec_appointment,
+    section135_valid_mec_schedule2_oath_event_is_valid,
     section136_mec_misuses_position_for_benefit,
     section132_five_mec_council]
 
@@ -2799,6 +2878,9 @@ def section136_mec_misuses_entrusted_information :
 theorem section136_mec_misuses_entrusted_information_is_invalid :
     ¬ section136_mec_misuses_entrusted_information.valid := by
   simp [ProvincialExecutiveCouncilGovernance.valid,
+    provincialMECsWithCount, provincialMECsWithIds,
+    mkProvincialMECAppointment, section135_valid_mec_appointment,
+    section135_valid_mec_schedule2_oath_event_is_valid,
     section136_mec_misuses_entrusted_information,
     section132_five_mec_council]
 
