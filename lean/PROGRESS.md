@@ -9431,3 +9431,10 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - Updated the section 118 aggregate and the affected audit/queue records (audit 943515f1c030f3fc4691792b1a099b052ddd70c3; queue 8bb10b1371322d196363073e3939a5be74cd0f97).
 - Code commits: c9f96379dcd718740884021556a4bd3cae8dba3d, with the doctrine binding corrected in 1bddb788b2ed399a1aaafd931d372020f1c6b6ed. Exact-head CI after audit/queue/documentation synchronisation remains pending.
 - Section 118 remains PARTIAL / HISTORICAL_SOURCE_ONLY for adequacy of public involvement, reasonableness/justifiability, and factual application.
+
+## 26 December 2026 — Section 118 scope and exclusion refinement
+
+- A second review found two further precision issues: the public-sittings field name could imply that all business outside sittings was open, and the committee-exclusion predicate did not separately represent the "open and democratic society" justification standard.
+- Renamed the baseline to legislature/committee sittings open to the public including media. Committee exclusion now requires both reasonableness and justification in an open and democratic society.
+- Added the public-involvement record to the aggregate Chapter 6 openness model so section 118(2) is not omitted from the aggregate validity predicate.
+- Code commit: 24c492152ad2940a9568ba873eabb0284b1b70ed. Updated affected audit/queue rows (audit 3f246b0bc7e238a35e85195e8c69a7f661dded22; queue ec35f49ac0e78d2961b024a4f5c1f3472535e3fb). Exact-head CI remains pending.
