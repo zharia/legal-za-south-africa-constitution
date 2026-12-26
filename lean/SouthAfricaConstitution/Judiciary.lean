@@ -2999,4 +2999,22 @@ theorem seventeenth_amendment_sections166_168_169_175_conditions
     s.section175ActingDeputyChiefJusticeChosenFromSection1744ConstitutionalCourtJudges ∧
     s.section175OtherActingJudgesAppointedAfterConsultingSeniorJudge := h
 
+/-- Seventeenth Amendment baseline mapping. The legacy amendment
+anchor is section178_one_k_allows_each_officeholder_to_designate_alternate;
+the current primary model strengthens it with the Division-specific trigger
+and exclusive principal/alternate representation for each office. -/
+theorem seventeenth_amendment_section178_division_membership_baseline
+    (j : JudicialServiceCommissionComposition) (h : j.valid)
+    (hDivisionMatter : j.divisionMatterUnderConsideration) :
+    (j.judgePresidentParticipatesWhenRelevant ∨
+      j.judgePresidentAlternateParticipatesWhenRelevant) ∧
+    (j.judgePresidentAlternateParticipatesWhenRelevant →
+      j.judgePresidentAlternateDesignatedByJudgePresident) ∧
+    (j.provincialPremierParticipatesWhenRelevant ∨
+      j.provincialPremierAlternateParticipatesWhenRelevant) ∧
+    (j.provincialPremierAlternateParticipatesWhenRelevant →
+      j.provincialPremierAlternateDesignatedByPremier) :=
+  section178_one_k_allows_each_officeholder_to_designate_alternate
+    j h hDivisionMatter
+
 end SouthAfricaConstitution.Judiciary
