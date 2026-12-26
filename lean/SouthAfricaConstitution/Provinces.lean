@@ -4780,9 +4780,7 @@ def NationalProvincialConflictTest.provincialLawPrevails
     (c : NationalProvincialConflictTest) : Prop :=
   c.schedule4FunctionalArea ∧
     ¬ c.subsection2GroundApplies ∧
-    ¬ c.subsection3GroundApplies ∧
-    (¬ c.isDelegatedLegislationMadeUnderActOfParliamentOrProvincialAct ∨
-      c.ncopApprovalCondition)
+    ¬ c.subsection3GroundApplies
 
 /-- A substantive national-precedence ground exists, but an Act-based law
 has not obtained NCOP approval and the deemed-approval period has not run.
@@ -4885,15 +4883,12 @@ theorem section146_primary_national_act_not_subject_to_subsection6_gate
 their precedence under subsection (5) is not conditional on NCOP approval
 merely because they are Acts. -/
 theorem section146_primary_provincial_act_not_subject_to_subsection6_gate
-    (c : NationalProvincialConflictTest)
-    (hNotDelegated :
-      ¬ c.isDelegatedLegislationMadeUnderActOfParliamentOrProvincialAct) :
+    (c : NationalProvincialConflictTest) :
     c.provincialLawPrevails ↔
       (c.schedule4FunctionalArea ∧
         ¬ c.subsection2GroundApplies ∧
         ¬ c.subsection3GroundApplies) := by
-  simp [NationalProvincialConflictTest.provincialLawPrevails,
-    hNotDelegated]
+  rfl
 
 theorem section146_ncop_approval_condition_requires_referral
     (c : NationalProvincialConflictTest)
@@ -5076,18 +5071,44 @@ def LegislativeConflict.provincialLawPrevails
     (c : LegislativeConflict) : Prop :=
   c.schedule4FunctionalArea ∧
     ¬ c.subsection2GroundApplies ∧
-    ¬ c.subsection3GroundApplies ∧
-    (¬ c.isDelegatedLegislationMadeUnderActOfParliamentOrProvincialAct ∨
-      c.ncopApprovalCondition)
+    ¬ c.subsection3GroundApplies
+
+def LegislativeConflict.noPrecedenceEstablished
+    (c : LegislativeConflict) : Prop :=
+  c.schedule4FunctionalArea ∧
+    (c.subsection2GroundApplies ∨ c.subsection3GroundApplies) ∧
+    c.isDelegatedLegislationMadeUnderActOfParliamentOrProvincialAct ∧
+    ¬ c.ncopApprovalCondition
+
+theorem section146_delegated_national_law_without_ncop_approval_establishes_no_precedence
+    (c : LegislativeConflict) (h : c.noPrecedenceEstablished) :
+    ¬ c.nationalLawPrevails ∧ ¬ c.provincialLawPrevails := by
+  constructor
+  · intro hNational
+    rcases hNational.2 with hNotActBased | hApproved
+    · exact h.2.2.1 hNotActBased
+    · exact h.2.2.2 hApproved
+  · intro hProvincial
+    rcases h.2.1 with hSub2 | hSub3
+    · exact hProvincial.2.1 hSub2
+    · exact hProvincial.2.2 hSub3
 
 theorem section146_6_act_based_law_precedence_requires_ncop_approval
     (c : LegislativeConflict)
-    (h : c.provincialLawPrevails)
+    (h : c.nationalLawPrevails)
     (hActBased : c.isDelegatedLegislationMadeUnderActOfParliamentOrProvincialAct) :
     c.ncopApprovalCondition := by
-  rcases h.2.2.2 with hNotActBased | hApproved
+  rcases h.2 with hNotActBased | hApproved
   · exact False.elim (hNotActBased hActBased)
   · exact hApproved
+
+theorem section146_6_act_based_national_law_precedence_requires_ncop_approval
+    (c : LegislativeConflict)
+    (h : c.nationalLawPrevails)
+    (hActBased : c.isDelegatedLegislationMadeUnderActOfParliamentOrProvincialAct) :
+    c.ncopApprovalCondition :=
+  section146_6_act_based_law_precedence_requires_ncop_approval
+    c h hActBased
 
 theorem section146_legislative_conflict_requires_schedule4_scope
     (c : LegislativeConflict)
