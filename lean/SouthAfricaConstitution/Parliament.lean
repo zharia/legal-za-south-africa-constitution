@@ -10584,6 +10584,25 @@ theorem section72_2_no_exclusion_does_not_require_justification :
   simp [Section72PublicAccessAndParticipation.valid,
     section72_2_no_exclusion_no_justification_trigger_countermodel]
 
+
+/-- Positive witness: exclusion of the public and media from a committee
+sitting is permissible in the model only when the exclusion is reasonable
+and justifiable in an open and democratic society. -/
+def section72_2_justified_committee_exclusion_witness :
+    Section72PublicAccessAndParticipation where
+  councilMustFacilitatePublicInvolvementInItsAndCommitteeProcesses := True
+  councilMustConductBusinessOpenly := True
+  councilAndCommitteeSittingsMustBePublic := True
+  reasonableMeasuresMayRegulatePublicAndMediaAccess := True
+  reasonableMeasuresMayProvideForSearchAndRefusalOrRemoval := True
+  publicOrMediaExcludedFromCommitteeSitting := True
+  committeeExclusionReasonableAndJustifiableInOpenDemocraticSociety := True
+
+theorem section72_2_justified_committee_exclusion_is_compliant :
+    section72_2_justified_committee_exclusion_witness.valid := by
+  simp [Section72PublicAccessAndParticipation.valid,
+    section72_2_justified_committee_exclusion_witness]
+
 /-- Section 72(1)(a)–(b): public involvement applies to every
 Council and committee process; Council business is conducted openly and
 every Council or committee sitting is public. -/
