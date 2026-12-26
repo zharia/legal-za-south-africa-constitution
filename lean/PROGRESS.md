@@ -9134,3 +9134,13 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - Synchronised all seven Section 85 clause-audit rows and seven remediation-queue rows with the updated assessment, bounded gap and 20 Lean declaration references. Status remains PARTIAL; no semantic promotion is claimed.
 - Exact-head workflow 8018 is verifying the expanded countermodel suite on commit 0d02ab18b7526d1161aec7a0e837711d33638f2d. Deployment workflow 8356 succeeded. The subsequent audit/queue trace updates are in commits b894980001bee702c0fe25968347f268fd2490a3 and fc86a7ee2ef00ff5e2a069d87562de7723c8b2ad; a final exact-head run including those synchronised records is still required.
 - Keep Section 85 PARTIAL until the final exact-head run passes and the clause-specific review confirms the model's boundaries. Next provision: section 86.
+
+
+## 26 December 2026 — Section 85 verified; Section 86 source-model refinement begun
+
+- Exact-head Lean workflow 8025 passed all 37 targets and repository guards on the synchronised head. The run validated the expanded Section 85 proof/witness suite, all 97 Chapter 5 audit records, the 997-entry remediation queue with exact audit parity, and the current global coverage guards.
+- Section 85 remains PARTIAL by the explicit Chapter 5 audit policy pending doctrinal review; no status promotion was made. Its model now has an exhaustive five-class function enumeration, a class-to-obligation mapping equivalence, the local implementation exception, three additional mandatory-function omission countermodels, a residual-function source countermodel and a positive witness proving the residual category optional.
+- Began the next source unit, section 86. A direct comparison with en/05.md identified two omitted express conditions in the existing election model: the candidate must be a woman or a man from among Assembly members, and a vacancy election's time and date must be determined by the Chief Justice (separate from the thirty-day maximum).
+- Added both conditions to PresidentialElection.valid, preserving existing theorem projections by appending the new fields/conditions; updated all six existing election witnesses/countermodels; added theorems exposing both duties and independent countermodels for an out-of-category candidate and a vacancy election not scheduled by the Chief Justice.
+- Section 86's three audit rows remain PARTIAL pending exact-head verification and trace updates. Code commit: 9ae12f8b5748e3544fa74d00b7d0539d12123b50. Exact-head CI is pending.
+- Legal currency remains HISTORICAL_SOURCE_ONLY. The source text and formal predicates do not establish the validity of a particular election or the current operative status of amendment instruments.
