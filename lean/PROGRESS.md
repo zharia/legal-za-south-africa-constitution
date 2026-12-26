@@ -8871,3 +8871,12 @@ The second section 6(1) verification run passed the Lean build and Chapter 14 au
 - Promoted both numbered provisions to MODELLED; updated the Chapter 4 audit, source coverage, remediation queue, declaration/classification guard, global semantic baseline, report generator and coverage report.
 - Current expected inventory: Chapter 4 159 MODELLED / 161 PARTIAL across 320 numbered clauses; global 487 MODELLED / 1,133 PARTIAL / 80 UNASSESSED across 1,700 clause/text records; remediation queue 1132 PARTIAL entries.
 - The preceding section 71(1)(c) exact-head Lean and deployment workflows passed (runs 7691 and 8019). Exact-head CI for this new section 71(2)/(3) increment is pending. All classifications remain HISTORICAL_SOURCE_ONLY.
+
+
+## 26 December 2026 — Section 72(2), qualified committee exclusion
+
+- Added a positive witness in which exclusion of the public and media from a committee sitting is reasonable and justifiable in an open and democratic society.
+- Retained the independent unjustified-exclusion countermodel and the no-exclusion witness, making the conditional nature of the justification requirement explicit.
+- Promoted section 72(2) to MODELLED and synchronised the Chapter 4 audit, source coverage, remediation queue, declaration/classification guard, global semantic baseline, coverage generator and report.
+- Current expected inventory: Chapter 4 160 MODELLED / 160 PARTIAL across 320 numbered clauses; global 488 MODELLED / 1,132 PARTIAL / 80 UNASSESSED across 1,700 clause/text records; remediation queue 1131 PARTIAL entries.
+- Section 71(2)/(3) exact-head Lean and deployment workflows passed (run 7713 and deployment 8041). Exact-head CI for this section 72(2) increment is pending. All classifications remain HISTORICAL_SOURCE_ONLY.
