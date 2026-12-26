@@ -15929,17 +15929,141 @@ def section77MoneyBillSubjects : List MoneyBillSubject :=
   , .abolishReduceOrExemptNationalTaxLevyDutyOrSurcharge
   , .directChargeAgainstNationalRevenueFund ]
 
+/-- Classification inputs are kept separate from the section 77(2)
+restriction on what else a money Bill may contain. The section 214 exception
+removes only the direct-charge classification ground; it does not cancel
+another independently satisfied ground. -/
 structure MoneyBillClassification where
-  subject : MoneyBillSubject
-  onlyPermittedIncidentalOrTaxAndDirectChargeMatters : Prop
-  directChargeIsNotSection214Exception : Prop
+  appropriatesMoney : Prop
+  imposesNationalTaxesLeviesDutiesOrSurcharges : Prop
+  abolishesReducesOrGrantsExemptionsFromNationalTaxesLeviesDutiesOrSurcharges : Prop
+  authorisesDirectChargesAgainstNationalRevenueFund : Prop
+  isBillEnvisagedBySection214 : Prop
+  classifiedAsMoneyBill : Prop
+
+def MoneyBillSubject.applies
+    (subject : MoneyBillSubject) (b : MoneyBillClassification) : Prop :=
+  match subject with
+  | .appropriation => b.appropriatesMoney
+  | .imposeNationalTaxLevyDutyOrSurcharge =>
+      b.imposesNationalTaxesLeviesDutiesOrSurcharges
+  | .abolishReduceOrExemptNationalTaxLevyDutyOrSurcharge =>
+      b.abolishesReducesOrGrantsExemptionsFromNationalTaxesLeviesDutiesOrSurcharges
+  | .directChargeAgainstNationalRevenueFund =>
+      b.authorisesDirectChargesAgainstNationalRevenueFund ∧
+        ¬ b.isBillEnvisagedBySection214
+
+def MoneyBillClassification.hasConstitutionalSubject
+    (b : MoneyBillClassification) : Prop :=
+  ∃ subject, subject ∈ section77MoneyBillSubjects ∧ subject.applies b
 
 def MoneyBillClassification.valid (b : MoneyBillClassification) : Prop :=
-  b.onlyPermittedIncidentalOrTaxAndDirectChargeMatters ∧
-  (match b.subject with
-   | .directChargeAgainstNationalRevenueFund =>
-       b.directChargeIsNotSection214Exception
-   | _ => True)
+  b.classifiedAsMoneyBill ↔ b.hasConstitutionalSubject
+
+/-- Section 77(1)(a): an appropriation is independently sufficient for
+money-Bill classification. -/
+def section77_1_appropriation_witness : MoneyBillClassification where
+  appropriatesMoney := True
+  imposesNationalTaxesLeviesDutiesOrSurcharges := False
+  abolishesReducesOrGrantsExemptionsFromNationalTaxesLeviesDutiesOrSurcharges := False
+  authorisesDirectChargesAgainstNationalRevenueFund := False
+  isBillEnvisagedBySection214 := False
+  classifiedAsMoneyBill := True
+
+theorem section77_1_appropriation_classifies_money_bill :
+    section77_1_appropriation_witness.valid := by
+  simp [MoneyBillClassification.valid,
+    MoneyBillClassification.hasConstitutionalSubject,
+    MoneyBillSubject.applies, section77MoneyBillSubjects,
+    section77_1_appropriation_witness]
+
+/-- Section 77(1)(b): imposition of national taxes, levies, duties or
+surcharges is independently sufficient. -/
+def section77_1_tax_imposition_witness : MoneyBillClassification where
+  appropriatesMoney := False
+  imposesNationalTaxesLeviesDutiesOrSurcharges := True
+  abolishesReducesOrGrantsExemptionsFromNationalTaxesLeviesDutiesOrSurcharges := False
+  authorisesDirectChargesAgainstNationalRevenueFund := False
+  isBillEnvisagedBySection214 := False
+  classifiedAsMoneyBill := True
+
+theorem section77_1_tax_imposition_classifies_money_bill :
+    section77_1_tax_imposition_witness.valid := by
+  simp [MoneyBillClassification.valid,
+    MoneyBillClassification.hasConstitutionalSubject,
+    MoneyBillSubject.applies, section77MoneyBillSubjects,
+    section77_1_tax_imposition_witness]
+
+/-- Section 77(1)(c): abolition, reduction or exemption from national
+taxes, levies, duties or surcharges is independently sufficient. -/
+def section77_1_tax_reduction_or_exemption_witness :
+    MoneyBillClassification where
+  appropriatesMoney := False
+  imposesNationalTaxesLeviesDutiesOrSurcharges := False
+  abolishesReducesOrGrantsExemptionsFromNationalTaxesLeviesDutiesOrSurcharges := True
+  authorisesDirectChargesAgainstNationalRevenueFund := False
+  isBillEnvisagedBySection214 := False
+  classifiedAsMoneyBill := True
+
+theorem section77_1_tax_reduction_or_exemption_classifies_money_bill :
+    section77_1_tax_reduction_or_exemption_witness.valid := by
+  simp [MoneyBillClassification.valid,
+    MoneyBillClassification.hasConstitutionalSubject,
+    MoneyBillSubject.applies, section77MoneyBillSubjects,
+    section77_1_tax_reduction_or_exemption_witness]
+
+/-- Section 77(1)(d): a direct charge is a classification ground unless
+the Bill is one envisaged by section 214 authorising direct charges. -/
+def section77_1_non_section214_direct_charge_witness :
+    MoneyBillClassification where
+  appropriatesMoney := False
+  imposesNationalTaxesLeviesDutiesOrSurcharges := False
+  abolishesReducesOrGrantsExemptionsFromNationalTaxesLeviesDutiesOrSurcharges := False
+  authorisesDirectChargesAgainstNationalRevenueFund := True
+  isBillEnvisagedBySection214 := False
+  classifiedAsMoneyBill := True
+
+theorem section77_1_non_section214_direct_charge_classifies_money_bill :
+    section77_1_non_section214_direct_charge_witness.valid := by
+  simp [MoneyBillClassification.valid,
+    MoneyBillClassification.hasConstitutionalSubject,
+    MoneyBillSubject.applies, section77MoneyBillSubjects,
+    section77_1_non_section214_direct_charge_witness]
+
+/-- The section 214 exception removes only the direct-charge ground. -/
+def section77_1_section214_direct_charge_exception_witness :
+    MoneyBillClassification where
+  appropriatesMoney := False
+  imposesNationalTaxesLeviesDutiesOrSurcharges := False
+  abolishesReducesOrGrantsExemptionsFromNationalTaxesLeviesDutiesOrSurcharges := False
+  authorisesDirectChargesAgainstNationalRevenueFund := True
+  isBillEnvisagedBySection214 := True
+  classifiedAsMoneyBill := False
+
+theorem section77_1_section214_direct_charge_is_not_money_bill :
+    section77_1_section214_direct_charge_exception_witness.valid := by
+  simp [MoneyBillClassification.valid,
+    MoneyBillClassification.hasConstitutionalSubject,
+    MoneyBillSubject.applies, section77MoneyBillSubjects,
+    section77_1_section214_direct_charge_exception_witness]
+
+/-- The section 214 exception does not erase a separate appropriation
+ground satisfied by the same Bill. -/
+def section77_1_section214_bill_with_appropriation_witness :
+    MoneyBillClassification where
+  appropriatesMoney := True
+  imposesNationalTaxesLeviesDutiesOrSurcharges := False
+  abolishesReducesOrGrantsExemptionsFromNationalTaxesLeviesDutiesOrSurcharges := False
+  authorisesDirectChargesAgainstNationalRevenueFund := True
+  isBillEnvisagedBySection214 := True
+  classifiedAsMoneyBill := True
+
+theorem section77_1_section214_exception_does_not_erase_other_ground :
+    section77_1_section214_bill_with_appropriation_witness.valid := by
+  simp [MoneyBillClassification.valid,
+    MoneyBillClassification.hasConstitutionalSubject,
+    MoneyBillSubject.applies, section77MoneyBillSubjects,
+    section77_1_section214_bill_with_appropriation_witness]
 
 /-- Section 78: the Mediation Committee has nine National Assembly members
 and one NCOP delegate from each province. A version or question is agreed
