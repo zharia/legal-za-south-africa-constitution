@@ -11292,6 +11292,65 @@ theorem section73_1_every_bill_may_be_introduced_in_assembly
     b.mayBeIntroducedInAssembly bill :=
   h.1 bill
 
+/-- Positive universal witness: every Bill is permitted to be introduced
+in the National Assembly. No Bill is required to be introduced merely
+because the Constitution grants this permission. -/
+def section73_1_universal_assembly_introduction_permission_witness :
+    Section73UniversalBillIntroduction Unit Unit where
+  mayBeIntroducedInAssembly := fun _ => True
+  isSection76_3Bill := fun _ => False
+  isMoneyBill := fun _ => False
+  providesSection214Legislation := fun _ => False
+  mayBeIntroducedInNCOP := fun _ => False
+  introducedInAssembly := fun _ _ => False
+  introducedInNCOP := fun _ _ => False
+  isCabinetMember := fun _ => False
+  isDeputyMinister := fun _ => False
+  isAssemblyMember := fun _ => False
+  isAssemblyCommittee := fun _ => False
+  isResponsibleNationalFinanceCabinetMember := fun _ => False
+  isNCOPMember := fun _ => False
+  isNCOPCommittee := fun _ => False
+  assemblyPassed := fun _ => False
+  mustBeConsideredByNCOP := fun _ => False
+  referredToNCOP := fun _ => False
+  councilPassed := fun _ => False
+  referredToAssembly := fun _ => False
+
+theorem section73_1_universal_assembly_introduction_permission_is_compliant :
+    section73_1_universal_assembly_introduction_permission_witness.compliant := by
+  simp [Section73UniversalBillIntroduction.compliant,
+    section73_1_universal_assembly_introduction_permission_witness]
+
+/-- Countermodel: a model which withholds Assembly-introduction permission
+from a Bill violates the universal permission in section 73(1). -/
+def section73_1_withheld_assembly_introduction_permission_countermodel :
+    Section73UniversalBillIntroduction Unit Unit where
+  mayBeIntroducedInAssembly := fun _ => False
+  isSection76_3Bill := fun _ => False
+  isMoneyBill := fun _ => False
+  providesSection214Legislation := fun _ => False
+  mayBeIntroducedInNCOP := fun _ => False
+  introducedInAssembly := fun _ _ => False
+  introducedInNCOP := fun _ _ => False
+  isCabinetMember := fun _ => False
+  isDeputyMinister := fun _ => False
+  isAssemblyMember := fun _ => False
+  isAssemblyCommittee := fun _ => False
+  isResponsibleNationalFinanceCabinetMember := fun _ => False
+  isNCOPMember := fun _ => False
+  isNCOPCommittee := fun _ => False
+  assemblyPassed := fun _ => False
+  mustBeConsideredByNCOP := fun _ => False
+  referredToNCOP := fun _ => False
+  councilPassed := fun _ => False
+  referredToAssembly := fun _ => False
+
+theorem section73_1_every_bill_must_have_assembly_introduction_permission :
+    ¬ section73_1_withheld_assembly_introduction_permission_countermodel.compliant := by
+  simp [Section73UniversalBillIntroduction.compliant,
+    section73_1_withheld_assembly_introduction_permission_countermodel]
+
 theorem section73_2_every_assembly_introduction_has_authorised_introducer
     {Bill Person : Type}
     (b : Section73UniversalBillIntroduction Bill Person)
