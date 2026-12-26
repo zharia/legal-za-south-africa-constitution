@@ -3124,8 +3124,10 @@ structure ProvincialLocalGovernmentIntervention where
   directiveIssued : Prop
   directiveDescribesFailureAndRequiredSteps : Prop
   responsibilityAssumed : Prop
-  maintainsNationalOrMinimumServiceStandards : Prop
-  preventsUnreasonablePrejudiceToMunicipalityOrProvince : Prop
+  maintainsEssentialNationalStandards : Prop
+  meetsEstablishedMinimumServiceStandards : Prop
+  preventsUnreasonablePrejudiceToAnotherMunicipality : Prop
+  preventsUnreasonablePrejudiceToProvinceAsWhole : Prop
   maintainsEconomicUnity : Prop
   dissolvesCouncilUnderExceptionalCircumstances : Prop
   administratorAppointedUntilNewCouncil : Prop
@@ -3182,8 +3184,10 @@ def ProvincialLocalGovernmentIntervention.valid
     i.municipalityFailsExecutiveObligation) ∧
   (i.directiveIssued → i.directiveDescribesFailureAndRequiredSteps) ∧
   (i.responsibilityAssumed →
-    (i.maintainsNationalOrMinimumServiceStandards ∨
-      i.preventsUnreasonablePrejudiceToMunicipalityOrProvince ∨
+    (i.maintainsEssentialNationalStandards ∨
+      i.meetsEstablishedMinimumServiceStandards ∨
+      i.preventsUnreasonablePrejudiceToAnotherMunicipality ∨
+      i.preventsUnreasonablePrejudiceToProvinceAsWhole ∨
       i.maintainsEconomicUnity)) ∧
   (i.dissolvesCouncilUnderExceptionalCircumstances →
     i.administratorAppointedUntilNewCouncil) ∧
@@ -3249,8 +3253,10 @@ def section139_no_intervention : ProvincialLocalGovernmentIntervention where
   directiveIssued := False
   directiveDescribesFailureAndRequiredSteps := False
   responsibilityAssumed := False
-  maintainsNationalOrMinimumServiceStandards := False
-  preventsUnreasonablePrejudiceToMunicipalityOrProvince := False
+  maintainsEssentialNationalStandards := False
+  meetsEstablishedMinimumServiceStandards := False
+  preventsUnreasonablePrejudiceToAnotherMunicipality := False
+  preventsUnreasonablePrejudiceToProvinceAsWhole := False
   maintainsEconomicUnity := False
   dissolvesCouncilUnderExceptionalCircumstances := False
   administratorAppointedUntilNewCouncil := False
@@ -3771,9 +3777,11 @@ theorem section139_directive_must_describe_failure_and_required_steps
 theorem section139_assumed_responsibility_requires_constitutional_purpose
     (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
     (hAssume : i.responsibilityAssumed) :
-    i.maintainsNationalOrMinimumServiceStandards ∨
-      i.preventsUnreasonablePrejudiceToMunicipalityOrProvince ∨
-      i.maintainsEconomicUnity := by
+    i.maintainsEssentialNationalStandards ∨
+    i.meetsEstablishedMinimumServiceStandards ∨
+    i.preventsUnreasonablePrejudiceToAnotherMunicipality ∨
+    i.preventsUnreasonablePrejudiceToProvinceAsWhole ∨
+    i.maintainsEconomicUnity := by
   rcases h with ⟨_, _, hPurpose, _, _, _, _, _, _, _, _, _, _⟩
   exact hPurpose hAssume
 
