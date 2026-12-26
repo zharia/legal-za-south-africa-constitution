@@ -9596,3 +9596,12 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - Added a negative countermodel showing that omission of accessibility defeats the complete Section 165(4) model even where both means and the other four ends are present.
 - Updated all six Section 165 clause-audit and remediation rows with clause-specific declarations, operative assessments and bounded external gaps (audit cb82ae034c808265f1670ede3a5c8c9701932b7a; queue 03b0fde9f1bfcbd96c382845bbc5d7333fc12530). Coverage remains PARTIAL / HISTORICAL_SOURCE_ONLY; institutional adequacy, actual measures, concrete interference and order scope are not inferred.
 - Code commit: 32d03530963b6b6bfd0177b81eb1965a9c231d5a. Lean workflow 51972480694 was still running when this entry was written; exact-head verification after audit/queue synchronisation is pending.
+
+
+## 26 December 2026 — Section 166 court catalogue refined
+
+- Rechecked the five enumerated court categories against section 166(1). The prior list counted five categories but failed to represent the additional statutory high-court-of-appeal route embedded within paragraph (c).
+- Added a separate high-court-of-appeal model requiring both establishment by an Act of Parliament and appellate jurisdiction over a court of status similar to the High Court of South Africa. Added a valid witness and a negative witness lacking the qualifying appellate source.
+- Added a separate residual-court model requiring establishment or recognition under an Act of Parliament. Similar-status courts to the High Court or Magistrates' Courts are represented as expressly included examples, not as a universal condition on every residual court; positive witnesses cover both readings.
+- Updated all six Section 166 clause-audit and remediation rows with clause-specific model references and bounded external gaps (audit 256a1db25ea55eb03d50fdae3a3544a533b37849; queue 71534f49325c1394a9e46473f77526b05274a85e).
+- Code commit: c7d18242fca93c778aec68713ecdd2a97c75ff3e. Exact-head Lean verification after the code, audit and queue updates is pending.
