@@ -9358,3 +9358,12 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - Updated all six Section 109 Chapter 6 audit rows and all six remediation rows with the new converse proofs, numeric boundary and countermodels (audit f762210c430cec306d4882b93d8e659049dde81b; queue 151d80cab4b35e61511079a1828c1347434493c3).
 - Code commit: 58805118afaa01d3e5ae70c7ca4d5a485547ce84. Lean workflow 51953763433 was still in progress when recorded; exact-head verification after audit/queue/documentation synchronisation remains required.
 - Section 109 remains PARTIAL / HISTORICAL_SOURCE_ONLY: the model does not decide actual resolution validity, office-vacancy evidence, election events, or legal calendar computation.
+
+## 26 December 2026 — Section 111 removal quorum strengthened
+
+- Rechecked section 111(4)'s attendance rule. The existing strict-majority test had the correct inequality but did not bound the number present by the full membership or require a positive membership count.
+- Strengthened the removal-resolution condition to require a positive full membership, attendance no greater than that membership, and strictly more than half of all members present. The distinction between attendance quorum and votes supporting removal is preserved.
+- Replaced the former projection theorem with a complete quorum projection and added an exact-half countermodel.
+- Updated the section 111(4) clause-audit row and its remediation record (audit b722d5901c8d5c1b4e132e7801fc6cf60250aae0; queue ab5be59fe4d3964317f0d3956b93c8db4907c79a).
+- Code commit: 1de0694acc7f7f8010a68d1aba8d4b5ec370c98e. Workflow 51953960788 was in progress; exact-head CI after audit/queue/documentation synchronisation remains pending.
+- Section 111 remains PARTIAL / HISTORICAL_SOURCE_ONLY for actual membership, attendance, resolution and procedural evidence.
