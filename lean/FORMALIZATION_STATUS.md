@@ -471,3 +471,13 @@ Workflow 8129 passed all 37 targets and repository guards on code commit 9068040
 
 Classification remains PARTIAL / HISTORICAL_SOURCE_ONLY. Actual provincial failure, intervention merits and appropriateness, factual dates/decisions, actual NCOP action, and the content/commencement of any implementing legislation remain evidence-dependent or subject to doctrinal/current-law review.
 
+## Section 93 — formalisation status (26 December 2026)
+
+DeputyMinisterAppointments now represents the President's appointment power, the total/Assembly/outside-Assembly count partition, the purpose of assisting Cabinet members when appointments are made, presidential dismissal power, the two-person outside-Assembly ceiling and conditional Parliament accountability for outside-Assembly appointees.
+
+Proofs include arbitrary natural-number Assembly-selected counts, a valid two-outside-Assembly boundary witness, and the existing invalid three-outside-Assembly countermodel. Theorems expose the appointment authority, assistance condition, dismissal power, count partition, outside ceiling and accountability duty.
+
+Workflow 8137 passed all 37 targets and guards on code commit ff76d69a2115884ad105f525c0dce5d0464d7255. All four Section 93 audit rows and four remediation rows were updated (audit 812aaead60c917671713ed4c0b775a4e51115dc1; queue 2e674f00c845e79c1c174f0fc9cdae49dfda97a1). Exact-head CI after synchronisation/documentation remains required.
+
+Classification remains PARTIAL / HISTORICAL_SOURCE_ONLY. Real appointment facts, the lawfulness of presidential discretion, the practical content of assistance and case-specific accountability remain external.
+
