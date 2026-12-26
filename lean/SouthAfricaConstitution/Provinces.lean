@@ -2805,6 +2805,7 @@ theorem section136_mec_misuses_entrusted_information_is_invalid :
 /-- Sections 137–138: distinguish proclamation-based transfer from
 temporary assignment triggered by absence or inability. -/
 structure ProvincialExecutiveFunctionTransfer where
+  executiveCouncilMECs : List Nat
   sourceMEC : Nat
   recipientMEC : Nat
   transferredByPremierProclamation : Prop
@@ -2816,9 +2817,12 @@ def ProvincialExecutiveFunctionTransfer.valid
   t.transferredByPremierProclamation ∧
   (t.administrationOfLegislationEntrustedToAnotherMEC ∨
     t.powerOrFunctionConferredByLegislationEntrustedToAnotherMEC) ∧
+  t.sourceMEC ∈ t.executiveCouncilMECs ∧
+  t.recipientMEC ∈ t.executiveCouncilMECs ∧
   t.sourceMEC ≠ t.recipientMEC
 
 structure ProvincialTemporaryFunctionAssignment where
+  executiveCouncilMECs : List Nat
   sourceMEC : Nat
   recipientMEC : Nat
   otherMECAbsent : Prop
@@ -2830,6 +2834,8 @@ def ProvincialTemporaryFunctionAssignment.valid
     (a : ProvincialTemporaryFunctionAssignment) : Prop :=
   (a.otherMECAbsent ∨ a.otherMECUnableToAct) ∧
   a.functionBelongsToOtherMEC ∧ a.assignedToMEC ∧
+  a.sourceMEC ∈ a.executiveCouncilMECs ∧
+  a.recipientMEC ∈ a.executiveCouncilMECs ∧
   a.sourceMEC ≠ a.recipientMEC
 
 /-- Section 139(2): continuation of a subsection (1)(b) intervention
@@ -3111,9 +3117,15 @@ theorem section137_transfer_covers_administration_or_legislative_function
     t.administrationOfLegislationEntrustedToAnotherMEC ∨
       t.powerOrFunctionConferredByLegislationEntrustedToAnotherMEC := h.2.1
 
+theorem section137_transfer_both_actors_are_executive_council_members
+    (t : ProvincialExecutiveFunctionTransfer) (h : t.valid) :
+    t.sourceMEC ∈ t.executiveCouncilMECs ∧
+    t.recipientMEC ∈ t.executiveCouncilMECs :=
+  ⟨h.2.2.1, h.2.2.2.1⟩
+
 theorem section137_transfer_must_be_to_another_mec
     (t : ProvincialExecutiveFunctionTransfer) (h : t.valid) :
-    t.sourceMEC ≠ t.recipientMEC := h.2.2
+    t.sourceMEC ≠ t.recipientMEC := h.2.2.2.2
 
 theorem section138_temporary_assignment_requires_absence_or_inability
     (a : ProvincialTemporaryFunctionAssignment) (h : a.valid) :
@@ -3127,9 +3139,15 @@ theorem section138_temporary_assignment_is_to_an_mec
     (a : ProvincialTemporaryFunctionAssignment) (h : a.valid) :
     a.assignedToMEC := h.2.2.1
 
+theorem section138_temporary_assignment_both_actors_are_executive_council_members
+    (a : ProvincialTemporaryFunctionAssignment) (h : a.valid) :
+    a.sourceMEC ∈ a.executiveCouncilMECs ∧
+    a.recipientMEC ∈ a.executiveCouncilMECs :=
+  ⟨h.2.2.2.1, h.2.2.2.2.1⟩
+
 theorem section138_temporary_assignment_is_to_a_different_mec
     (a : ProvincialTemporaryFunctionAssignment) (h : a.valid) :
-    a.sourceMEC ≠ a.recipientMEC := h.2.2.2
+    a.sourceMEC ≠ a.recipientMEC := h.2.2.2.2.2
 
 /-- Section 137: a Premier proclamation may transfer the administration
 of legislation entrusted to one MEC to a different MEC. -/
