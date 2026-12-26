@@ -4210,6 +4210,9 @@ structure ProvincialConstitutionProcedure where
   commencementOnPublicationOrLaterConstitutionalDate : Prop
   signedTextConclusiveEvidence : Prop
   signedTextEntrustedToConstitutionalCourt : Prop
+  publicationDay : Nat
+  constitutionSpecifiedEffectiveDay : Option Nat
+  actualEffectiveDay : Nat
 
 def ProvincialConstitutionProcedure.valid
     (p : ProvincialConstitutionProcedure) : Prop :=
@@ -4229,7 +4232,10 @@ def ProvincialConstitutionProcedure.valid
   p.commencementOnPublicationOrLaterConstitutionalDate ∧
   p.signedTextConclusiveEvidence ∧
   (p.publishedInNationalGovernmentGazette →
-    p.signedTextEntrustedToConstitutionalCourt)
+    p.signedTextEntrustedToConstitutionalCourt) ∧
+  (p.publishedInNationalGovernmentGazette →
+    p.actualEffectiveDay =
+      (p.constitutionSpecifiedEffectiveDay.getD p.publicationDay))
 
 /-- Sections 144(2) and 145: certification is a necessary gate, but
 not by itself the point at which the provincial constitution takes effect.
@@ -4241,7 +4247,9 @@ def ProvincialConstitutionProcedure.lawHasTakenEffect
   p.courtCertifiesWholeTextCompliesWithSection143 ∧
   p.premierAssentsAndSigns ∧
   p.publishedInNationalGovernmentGazette ∧
-  p.commencementOnPublicationOrLaterConstitutionalDate
+  p.commencementOnPublicationOrLaterConstitutionalDate ∧
+  p.actualEffectiveDay =
+    (p.constitutionSpecifiedEffectiveDay.getD p.publicationDay)
 
 theorem section144_145_effect_requires_both_constitutional_court_certifications
     (p : ProvincialConstitutionProcedure)
@@ -4257,6 +4265,13 @@ theorem section145_effect_requires_premier_assent_publication_and_commencement
       p.publishedInNationalGovernmentGazette ∧
       p.commencementOnPublicationOrLaterConstitutionalDate :=
   ⟨h.2.2.1, h.2.2.2.1, h.2.2.2.2⟩
+
+theorem section145_effective_date_matches_publication_or_later_specified_date
+    (p : ProvincialConstitutionProcedure)
+    (h : p.lawHasTakenEffect) :
+    p.actualEffectiveDay =
+      (p.constitutionSpecifiedEffectiveDay.getD p.publicationDay) :=
+  h.2.2.2.2.2
 
 /-- A text certified under section 144(2)(a) but not under 144(2)(b)
 cannot pass the certification gate or take effect. -/
@@ -4278,6 +4293,9 @@ def section144_only_section142_certified :
   commencementOnPublicationOrLaterConstitutionalDate := True
   signedTextConclusiveEvidence := True
   signedTextEntrustedToConstitutionalCourt := True
+  publicationDay := 100
+  constitutionSpecifiedEffectiveDay := none
+  actualEffectiveDay := 100
 
 theorem section144_missing_second_certification_prevents_effect :
     ¬ section144_only_section142_certified.lawHasTakenEffect := by
@@ -4304,10 +4322,131 @@ def section145_certified_but_unpublished :
   commencementOnPublicationOrLaterConstitutionalDate := False
   signedTextConclusiveEvidence := True
   signedTextEntrustedToConstitutionalCourt := False
+  publicationDay := 100
+  constitutionSpecifiedEffectiveDay := none
+  actualEffectiveDay := 100
 
 theorem section145_nonpublication_prevents_effect :
     ¬ section145_certified_but_unpublished.lawHasTakenEffect := by
   simp [ProvincialConstitutionProcedure.lawHasTakenEffect,
+    section145_certified_but_unpublished]
+
+/-- Publication-day commencement applies when the provincial constitution
+does not specify a later date. -/
+def section145_publication_default_commencement :
+    ProvincialConstitutionProcedure :=
+  { section145_certified_but_unpublished with
+    publishedInNationalGovernmentGazette := True
+    commencementOnPublicationOrLaterConstitutionalDate := True
+    signedTextEntrustedToConstitutionalCourt := True
+    publicationDay := 100
+    constitutionSpecifiedEffectiveDay := none
+    actualEffectiveDay := 100 }
+
+theorem section145_publication_default_commencement_is_valid_and_effective :
+    section145_publication_default_commencement.valid ∧
+    section145_publication_default_commencement.lawHasTakenEffect := by
+  constructor
+  · simp [ProvincialConstitutionProcedure.valid,
+      section145_publication_default_commencement,
+      section145_certified_but_unpublished]
+  · simp [ProvincialConstitutionProcedure.lawHasTakenEffect,
+      section145_publication_default_commencement,
+      section145_certified_but_unpublished]
+
+/-- A later date expressly specified by the provincial constitution
+displaces the publication-day default. -/
+def section145_later_specified_commencement :
+    ProvincialConstitutionProcedure :=
+  { section145_publication_default_commencement with
+    constitutionSpecifiedEffectiveDay := some 120
+    actualEffectiveDay := 120 }
+
+theorem section145_later_specified_commencement_is_valid_and_effective :
+    section145_later_specified_commencement.valid ∧
+    section145_later_specified_commencement.lawHasTakenEffect := by
+  constructor
+  · simp [ProvincialConstitutionProcedure.valid,
+      section145_later_specified_commencement,
+      section145_publication_default_commencement,
+      section145_certified_but_unpublished]
+  · simp [ProvincialConstitutionProcedure.lawHasTakenEffect,
+      section145_later_specified_commencement,
+      section145_publication_default_commencement,
+      section145_certified_but_unpublished]
+
+/-- The model rejects an effective date inconsistent with the publication
+default or the later date specified by the provincial constitution. -/
+def section145_wrong_effective_date :
+    ProvincialConstitutionProcedure :=
+  { section145_later_specified_commencement with
+    actualEffectiveDay := 121 }
+
+theorem section145_wrong_effective_date_is_invalid :
+    ¬ section145_wrong_effective_date.valid := by
+  simp [ProvincialConstitutionProcedure.valid,
+    section145_wrong_effective_date,
+    section145_later_specified_commencement,
+    section145_publication_default_commencement,
+    section145_certified_but_unpublished]
+
+/-- Exact two-thirds adoption by a non-empty legislature is a valid
+Section 142 threshold boundary. -/
+def section142_exact_two_thirds_adoption :
+    ProvincialConstitutionProcedure :=
+  { section145_publication_default_commencement with
+    votesFor := 6
+    totalLegislatureMembers := 9 }
+
+theorem section142_exact_two_thirds_adoption_is_valid :
+    section142_exact_two_thirds_adoption.valid := by
+  simp [ProvincialConstitutionProcedure.valid,
+    section142_exact_two_thirds_adoption,
+    section145_publication_default_commencement,
+    section145_certified_but_unpublished]
+
+/-- One vote below the two-thirds threshold is insufficient. -/
+def section142_below_two_thirds_adoption :
+    ProvincialConstitutionProcedure :=
+  { section142_exact_two_thirds_adoption with votesFor := 5 }
+
+theorem section142_below_two_thirds_adoption_is_invalid :
+    ¬ section142_below_two_thirds_adoption.valid := by
+  simp [ProvincialConstitutionProcedure.valid,
+    section142_below_two_thirds_adoption,
+    section142_exact_two_thirds_adoption,
+    section145_publication_default_commencement,
+    section145_certified_but_unpublished]
+
+/-- A provincial constitution inconsistent with the national Constitution
+is invalid even if the other procedural gates are satisfied. -/
+def section143_inconsistent_with_national_constitution :
+    ProvincialConstitutionProcedure :=
+  { section142_exact_two_thirds_adoption with
+    consistentWithNationalConstitution := False }
+
+theorem section143_inconsistent_with_national_constitution_is_invalid :
+    ¬ section143_inconsistent_with_national_constitution.valid := by
+  simp [ProvincialConstitutionProcedure.valid,
+    section143_inconsistent_with_national_constitution,
+    section142_exact_two_thirds_adoption,
+    section145_publication_default_commencement,
+    section145_certified_but_unpublished]
+
+/-- Alternative provincial structures cannot confer competence beyond
+Schedules 4 and 5. -/
+def section143_alternative_structure_outside_competence :
+    ProvincialConstitutionProcedure :=
+  { section142_exact_two_thirds_adoption with
+    mayVaryProvincialStructuresAndProcedures := True
+    withinSchedules4And5Competence := False }
+
+theorem section143_alternative_structure_outside_competence_is_invalid :
+    ¬ section143_alternative_structure_outside_competence.valid := by
+  simp [ProvincialConstitutionProcedure.valid,
+    section143_alternative_structure_outside_competence,
+    section142_exact_two_thirds_adoption,
+    section145_publication_default_commencement,
     section145_certified_but_unpublished]
 
 /-- Sections 142–145: direct clause-level proof anchors for the provincial
@@ -4344,6 +4483,9 @@ def section142_empty_legislature_procedure :
   commencementOnPublicationOrLaterConstitutionalDate := False
   signedTextConclusiveEvidence := False
   signedTextEntrustedToConstitutionalCourt := False
+  publicationDay := 0
+  constitutionSpecifiedEffectiveDay := none
+  actualEffectiveDay := 0
 
 theorem section142_empty_legislature_procedure_is_invalid :
     ¬ section142_empty_legislature_procedure.valid := by
