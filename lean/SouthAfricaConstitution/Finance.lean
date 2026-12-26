@@ -249,46 +249,151 @@ theorem section214_enactment_requires_consultation :
   simp [EquitableRevenueAllocation.valid,
     section214_invalid_enactment_without_consultation]
 
+/-- Section 218 applies to each of the three specified government
+categories. The annual-report duty is owed by every category, independently
+of whether that government granted a guarantee during the reporting year. -/
 structure GovernmentLoanGuarantee where
-  guaranteeGranted : Prop
-  compliesWithNationalLegislationConditions : Prop
-  annualGuaranteeReportPublishedByGovernment : Prop
+  nationalGuaranteeGranted : Prop
+  nationalGuaranteeCompliesWithLegislationConditions : Prop
+  provincialGuaranteeGranted : Prop
+  provincialGuaranteeCompliesWithLegislationConditions : Prop
+  municipalGuaranteeGranted : Prop
+  municipalGuaranteeCompliesWithLegislationConditions : Prop
+  nationalAnnualGuaranteeReportPublished : Prop
+  provincialAnnualGuaranteeReportPublished : Prop
+  municipalAnnualGuaranteeReportPublished : Prop
   nationalLegislationEnactedForGuaranteeConditions : Prop
   FFCRecommendationsConsideredBeforeNationalLegislation : Prop
 
 def GovernmentLoanGuarantee.valid (g : GovernmentLoanGuarantee) : Prop :=
-  (g.guaranteeGranted →
-    g.compliesWithNationalLegislationConditions) ∧
-  g.annualGuaranteeReportPublishedByGovernment ∧
+  (g.nationalGuaranteeGranted →
+    g.nationalGuaranteeCompliesWithLegislationConditions) ∧
+  (g.provincialGuaranteeGranted →
+    g.provincialGuaranteeCompliesWithLegislationConditions) ∧
+  (g.municipalGuaranteeGranted →
+    g.municipalGuaranteeCompliesWithLegislationConditions) ∧
+  g.nationalAnnualGuaranteeReportPublished ∧
+  g.provincialAnnualGuaranteeReportPublished ∧
+  g.municipalAnnualGuaranteeReportPublished ∧
   (g.nationalLegislationEnactedForGuaranteeConditions →
     g.FFCRecommendationsConsideredBeforeNationalLegislation)
 
-def section218_annual_report_when_no_guarantees :
+def section218_annual_reports_when_no_guarantees :
     GovernmentLoanGuarantee where
-  guaranteeGranted := False
-  compliesWithNationalLegislationConditions := False
-  annualGuaranteeReportPublishedByGovernment := True
+  nationalGuaranteeGranted := False
+  nationalGuaranteeCompliesWithLegislationConditions := False
+  provincialGuaranteeGranted := False
+  provincialGuaranteeCompliesWithLegislationConditions := False
+  municipalGuaranteeGranted := False
+  municipalGuaranteeCompliesWithLegislationConditions := False
+  nationalAnnualGuaranteeReportPublished := True
+  provincialAnnualGuaranteeReportPublished := True
+  municipalAnnualGuaranteeReportPublished := True
   nationalLegislationEnactedForGuaranteeConditions := False
   FFCRecommendationsConsideredBeforeNationalLegislation := False
 
 theorem section218_annual_reporting_is_not_conditional_on_a_grant :
-    section218_annual_report_when_no_guarantees.valid ∧
-    ¬ section218_annual_report_when_no_guarantees.guaranteeGranted := by
+    section218_annual_reports_when_no_guarantees.valid ∧
+    ¬ section218_annual_reports_when_no_guarantees.nationalGuaranteeGranted ∧
+    ¬ section218_annual_reports_when_no_guarantees.provincialGuaranteeGranted ∧
+    ¬ section218_annual_reports_when_no_guarantees.municipalGuaranteeGranted := by
   simp [GovernmentLoanGuarantee.valid,
-    section218_annual_report_when_no_guarantees]
+    section218_annual_reports_when_no_guarantees]
 
-def section218_missing_annual_report :
+def section218_invalid_national_guarantee :
     GovernmentLoanGuarantee where
-  guaranteeGranted := False
-  compliesWithNationalLegislationConditions := False
-  annualGuaranteeReportPublishedByGovernment := False
+  nationalGuaranteeGranted := True
+  nationalGuaranteeCompliesWithLegislationConditions := False
+  provincialGuaranteeGranted := False
+  provincialGuaranteeCompliesWithLegislationConditions := True
+  municipalGuaranteeGranted := False
+  municipalGuaranteeCompliesWithLegislationConditions := True
+  nationalAnnualGuaranteeReportPublished := True
+  provincialAnnualGuaranteeReportPublished := True
+  municipalAnnualGuaranteeReportPublished := True
   nationalLegislationEnactedForGuaranteeConditions := False
   FFCRecommendationsConsideredBeforeNationalLegislation := False
 
-theorem section218_government_must_publish_annual_report :
-    ¬ section218_missing_annual_report.valid := by
+theorem section218_national_guarantee_must_meet_legislative_conditions :
+    ¬ section218_invalid_national_guarantee.valid := by
   simp [GovernmentLoanGuarantee.valid,
-    section218_missing_annual_report]
+    section218_invalid_national_guarantee]
+
+def section218_invalid_provincial_guarantee :
+    GovernmentLoanGuarantee where
+  nationalGuaranteeGranted := False
+  nationalGuaranteeCompliesWithLegislationConditions := True
+  provincialGuaranteeGranted := True
+  provincialGuaranteeCompliesWithLegislationConditions := False
+  municipalGuaranteeGranted := False
+  municipalGuaranteeCompliesWithLegislationConditions := True
+  nationalAnnualGuaranteeReportPublished := True
+  provincialAnnualGuaranteeReportPublished := True
+  municipalAnnualGuaranteeReportPublished := True
+  nationalLegislationEnactedForGuaranteeConditions := False
+  FFCRecommendationsConsideredBeforeNationalLegislation := False
+
+theorem section218_provincial_guarantee_must_meet_legislative_conditions :
+    ¬ section218_invalid_provincial_guarantee.valid := by
+  simp [GovernmentLoanGuarantee.valid,
+    section218_invalid_provincial_guarantee]
+
+def section218_invalid_municipal_guarantee :
+    GovernmentLoanGuarantee where
+  nationalGuaranteeGranted := False
+  nationalGuaranteeCompliesWithLegislationConditions := True
+  provincialGuaranteeGranted := False
+  provincialGuaranteeCompliesWithLegislationConditions := True
+  municipalGuaranteeGranted := True
+  municipalGuaranteeCompliesWithLegislationConditions := False
+  nationalAnnualGuaranteeReportPublished := True
+  provincialAnnualGuaranteeReportPublished := True
+  municipalAnnualGuaranteeReportPublished := True
+  nationalLegislationEnactedForGuaranteeConditions := False
+  FFCRecommendationsConsideredBeforeNationalLegislation := False
+
+theorem section218_municipal_guarantee_must_meet_legislative_conditions :
+    ¬ section218_invalid_municipal_guarantee.valid := by
+  simp [GovernmentLoanGuarantee.valid,
+    section218_invalid_municipal_guarantee]
+
+def section218_invalid_legislation_without_FFC_consideration :
+    GovernmentLoanGuarantee where
+  nationalGuaranteeGranted := False
+  nationalGuaranteeCompliesWithLegislationConditions := True
+  provincialGuaranteeGranted := False
+  provincialGuaranteeCompliesWithLegislationConditions := True
+  municipalGuaranteeGranted := False
+  municipalGuaranteeCompliesWithLegislationConditions := True
+  nationalAnnualGuaranteeReportPublished := True
+  provincialAnnualGuaranteeReportPublished := True
+  municipalAnnualGuaranteeReportPublished := True
+  nationalLegislationEnactedForGuaranteeConditions := True
+  FFCRecommendationsConsideredBeforeNationalLegislation := False
+
+theorem section218_FFC_recommendations_precede_guarantee_legislation :
+    ¬ section218_invalid_legislation_without_FFC_consideration.valid := by
+  simp [GovernmentLoanGuarantee.valid,
+    section218_invalid_legislation_without_FFC_consideration]
+
+def section218_valid_legislation_with_FFC_consideration :
+    GovernmentLoanGuarantee where
+  nationalGuaranteeGranted := False
+  nationalGuaranteeCompliesWithLegislationConditions := True
+  provincialGuaranteeGranted := False
+  provincialGuaranteeCompliesWithLegislationConditions := True
+  municipalGuaranteeGranted := False
+  municipalGuaranteeCompliesWithLegislationConditions := True
+  nationalAnnualGuaranteeReportPublished := True
+  provincialAnnualGuaranteeReportPublished := True
+  municipalAnnualGuaranteeReportPublished := True
+  nationalLegislationEnactedForGuaranteeConditions := True
+  FFCRecommendationsConsideredBeforeNationalLegislation := True
+
+theorem section218_FFC_compliant_legislation_is_permitted :
+    section218_valid_legislation_with_FFC_consideration.valid := by
+  simp [GovernmentLoanGuarantee.valid,
+    section218_valid_legislation_with_FFC_consideration]
 
 structure PublicOfficeRemunerationFramework where
   frameworkEstablishedByAct : Prop
