@@ -3563,7 +3563,7 @@ theorem section139_assumed_responsibility_requires_constitutional_purpose
     i.maintainsNationalOrMinimumServiceStandards ∨
       i.preventsUnreasonablePrejudiceToMunicipalityOrProvince ∨
       i.maintainsEconomicUnity := by
-  rcases h with ⟨_, _, hPurpose, _, _, _, _, _, _, _, _⟩
+  rcases h with ⟨_, _, hPurpose, _, _, _, _, _, _, _, _, _, _⟩
   exact hPurpose hAssume
 
 theorem section139_assumed_responsibility_requires_written_notice_within_14_days
@@ -3673,7 +3673,7 @@ theorem section139_financial_crisis_or_admitted_inability_requires_recovery_plan
       i.municipalityAdmitsInabilityToMeetObligations) :
     i.recoveryPlanImposed ∧ i.recoveryPlanPreparedUnderNationalLaw ∧
       i.recoveryPlanBindsOnlyToExtentNecessary := by
-  rcases h with ⟨_, _, _, _, _, _, _, hCrisisRule, _, _, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, hCrisisRule, _, _, _, _, _⟩
   exact hCrisisRule hCrisis
 
 /-- Section 139(5)(b): the dissolution route carries the administrator
@@ -3685,7 +3685,7 @@ theorem section139_recovery_plan_dissolution_requires_follow_on_measures
     i.councilDissolvedForRecoveryPlan ∧
       i.recoveryPlanAdministratorUntilNewCouncil ∧
       i.recoveryPlanTemporaryBudgetOrRevenueOrOtherMeasuresApproved := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, hRecoveryRules, _, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, hRecoveryRules, _, _, _, _⟩
   exact hRecoveryRules.1 hTrigger
 
 /-- Section 139(5)(c) cannot be used as an alternative to the
@@ -3709,7 +3709,7 @@ theorem section139_recovery_implementation_preserves_extent_limit
       i.municipalityCannotOrDoesNotOtherwiseImplementRecoveryPlan) :
     i.provincialExecutiveAssumesRecoveryImplementation ∧
       i.recoveryImplementationLimitedToMunicipalInabilityOrNonImplementation := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, hRecoveryRules, _, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, hRecoveryRules, _, _, _, _⟩
   exact hRecoveryRules.2 ⟨hNotDissolved, hImplementationFailure⟩
 
 theorem section139_recovery_plan_requires_notice_within_seven_days
