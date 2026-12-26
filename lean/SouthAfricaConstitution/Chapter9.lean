@@ -997,7 +997,7 @@ theorem section185_three_primary_objects
     c.recommendsCouncilsInAccordanceWithNationalLegislation := by
   rcases h with ⟨hRespect, hPeace, hFriendship, hHumanity, hTolerance,
     hUnity, hEquality, hNonDiscrimination, hFreeAssociation, hCouncils,
-    _, _, _, _, _, _, _, _⟩
+    _, _, _, _, _, _, _, _, _⟩
   exact ⟨hRespect, hPeace, hFriendship, hHumanity, hTolerance, hUnity,
     hEquality, hNonDiscrimination, hFreeAssociation, hCouncils⟩
 
@@ -1005,7 +1005,7 @@ theorem section185_council_recommendation_is_legislation_bounded
     (c : CulturalReligiousLinguisticCommissionFunctions)
     (h : c.compliant) :
     c.recommendsCouncilsInAccordanceWithNationalLegislation := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, hCouncils, _, _, _, _, _, _, _, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, hCouncils, _, _, _, _, _, _, _, _, _⟩
   exact hCouncils
 
 
