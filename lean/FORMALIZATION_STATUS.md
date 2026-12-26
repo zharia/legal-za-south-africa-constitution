@@ -378,3 +378,10 @@ Exact-head workflow [7154](https://github.com/zharia/legal-za-south-africa-const
 - Exact-head workflow [7171](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51794658690) passed all 37 Lean targets, all chapter audits, generated-report reproducibility and exact remediation-queue parity (1,279 numbered PARTIAL records).
 - Chapter 4 now has 39 MODELLED / 281 PARTIAL across 320 numbered records; overall 367 MODELLED / 1,253 PARTIAL / 80 UNASSESSED; numbered 327 MODELLED / 1,252 PARTIAL. All classifications remain HISTORICAL_SOURCE_ONLY.
 - Sections 44–45 are complete at source-bounded clause scope. Next canonical tranche: section 46, then section 47. Preserve electoral-system qualifications, voter-roll scope, age threshold and statutory formula as distinct requirements.
+
+
+## Current continuation checkpoint — 26 December 2026
+
+Chapter 5 section 85 is the active source unit. The five executive-function classes are enumerated exhaustively and each class is linked to its own normative predicate. The validity equivalence theorem separates presidential vesting and Cabinet exercise from satisfaction of every enumerated function. The default national-legislation implementation duty retains its express constitutional/Act exception; that exception is not imported into the other functions. The residual-function source condition is conditional, not a sixth mandatory duty. Independent countermodels now test omission of each mandatory function and unsupported residual function; a positive witness confirms that the residual category may be absent.
+
+The seven Section 85 clause records remain PARTIAL pending final exact-head verification and clause-level semantic review. Workflows 8012 and 8015 passed all 37 targets and repository guards. Workflow 8018 checks the expanded witness suite; the audit and remediation queue now carry matching updated declaration traces. All statuses remain HISTORICAL_SOURCE_ONLY. Do not claim constitutional completion from Lean build success alone.
