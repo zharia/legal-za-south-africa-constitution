@@ -620,7 +620,7 @@ theorem section206_complaint_triggers_investigation
     p.independentComplaintsBodyEstablishedByNationalLegislation ∧
     p.independentComplaintsBodyInvestigatesProvincialComplaint :=
   by
-    rcases h with ⟨_, _, _, _, _, _, _, _, hEstablished, hComplaintRule, _, _, _⟩
+    rcases h with ⟨_, _, _, _, _, _, _, _, _, hEstablished, hComplaintRule, _, _, _⟩
     exact ⟨hEstablished, hComplaintRule hComplaint⟩
 
 /-- Section 207: national and provincial commissioner appointment, command,
