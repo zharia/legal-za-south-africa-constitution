@@ -397,22 +397,29 @@ structure NationalRevenueFundControl where
   allNationalGovernmentMoneyPaidIntoFund : Prop
   moneyExcludedByActOfParliament : Prop
   exclusionIsReasonable : Prop
+  actualWithdrawalOccurs : Prop
   withdrawalsByParliamentaryAppropriation : Prop
   withdrawalsByConstitutionalOrStatutoryDirectCharge : Prop
   provincialEquitableShareIsDirectCharge : Prop
 
+/-- Section 213(1)–(3): all national-government receipts enter the Fund
+unless reasonably excluded by Act; each actual withdrawal must use one of
+the two constitutional routes. The provincial equitable share is itself a
+direct charge. No withdrawal is constitutionally required to occur. -/
 def NationalRevenueFundControl.valid
     (f : NationalRevenueFundControl) : Prop :=
   f.allNationalGovernmentMoneyPaidIntoFund ∧
   (f.moneyExcludedByActOfParliament → f.exclusionIsReasonable) ∧
-  (f.withdrawalsByParliamentaryAppropriation ∨
-    f.withdrawalsByConstitutionalOrStatutoryDirectCharge) ∧
+  (f.actualWithdrawalOccurs →
+    (f.withdrawalsByParliamentaryAppropriation ∨
+      f.withdrawalsByConstitutionalOrStatutoryDirectCharge)) ∧
   f.provincialEquitableShareIsDirectCharge
 
 structure ProvincialRevenueFundControl where
   allProvincialGovernmentMoneyPaidIntoFund : Prop
   moneyExcludedByActOfParliament : Prop
   exclusionIsReasonable : Prop
+  actualWithdrawalOccurs : Prop
   withdrawalsByProvincialAppropriation : Prop
   withdrawalsByConstitutionalOrProvincialActDirectCharge : Prop
   localGovernmentAllocationIsDirectCharge : Prop
@@ -421,12 +428,16 @@ structure ProvincialRevenueFundControl where
   frameworkProvidesForProvincialDirectChargeAuthorisation : Prop
   frameworkRequiresPaymentOfAllocatedRevenueToMunicipalities : Prop
 
+/-- Section 226(1)–(4): the Fund receipt/exclusion and direct-charge
+framework is distinct from the rule governing each actual withdrawal.
+The optional national framework is conditional on enactment. -/
 def ProvincialRevenueFundControl.valid
     (f : ProvincialRevenueFundControl) : Prop :=
   f.allProvincialGovernmentMoneyPaidIntoFund ∧
   (f.moneyExcludedByActOfParliament → f.exclusionIsReasonable) ∧
-  (f.withdrawalsByProvincialAppropriation ∨
-    f.withdrawalsByConstitutionalOrProvincialActDirectCharge) ∧
+  (f.actualWithdrawalOccurs →
+    (f.withdrawalsByProvincialAppropriation ∨
+      f.withdrawalsByConstitutionalOrProvincialActDirectCharge)) ∧
   f.localGovernmentAllocationIsDirectCharge ∧
   f.nationalLegislationMayDetermineFramework ∧
   (f.frameworkActuallyEnacted →
@@ -441,7 +452,8 @@ def section226_no_optional_framework_enacted :
   allProvincialGovernmentMoneyPaidIntoFund := True
   moneyExcludedByActOfParliament := False
   exclusionIsReasonable := False
-  withdrawalsByProvincialAppropriation := True
+  actualWithdrawalOccurs := False
+  withdrawalsByProvincialAppropriation := False
   withdrawalsByConstitutionalOrProvincialActDirectCharge := False
   localGovernmentAllocationIsDirectCharge := True
   nationalLegislationMayDetermineFramework := True
@@ -832,15 +844,17 @@ appropriation route or an authorised direct-charge route, not both
 cumulatively for each withdrawal. -/
 theorem section213_national_revenue_withdrawal_alternatives
     (f : NationalRevenueFundControl) (h : f.valid) :
-    f.withdrawalsByParliamentaryAppropriation ∨
-    f.withdrawalsByConstitutionalOrStatutoryDirectCharge := h.2.2.1
+    f.actualWithdrawalOccurs →
+      (f.withdrawalsByParliamentaryAppropriation ∨
+        f.withdrawalsByConstitutionalOrStatutoryDirectCharge) := h.2.2.1
 
 /-- Section 226(2): Provincial Revenue Fund withdrawals likewise use
 appropriation or a constitutionally/statutorily authorised direct charge. -/
 theorem section226_provincial_revenue_withdrawal_alternatives
     (f : ProvincialRevenueFundControl) (h : f.valid) :
-    f.withdrawalsByProvincialAppropriation ∨
-    f.withdrawalsByConstitutionalOrProvincialActDirectCharge := h.2.2.1
+    f.actualWithdrawalOccurs →
+      (f.withdrawalsByProvincialAppropriation ∨
+        f.withdrawalsByConstitutionalOrProvincialActDirectCharge) := h.2.2.1
 
 /-- Section 229(3): where two municipalities have the same fiscal powers
 and functions in the same area, national legislation must divide them after
