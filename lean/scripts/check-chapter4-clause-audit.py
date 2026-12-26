@@ -102,6 +102,12 @@ def main() -> None:
                     "section81_unrelated_commencement_date_is_invalid",
                     "section81_act_determined_commencement_witness",
                     "section81_act_determined_commencement_is_valid",
+                    "ActCommencement.becomesAct",
+                    "section81_assent_and_signature_create_act",
+                    "section81_publication_commencement_witness",
+                    "section81_publication_commencement_is_valid",
+                    "section81_late_publication_countermodel",
+                    "section81_prompt_publication_is_required",
                 }
                 if not required.issubset(set(declarations)):
                     fail(f"line {line}: section 81 must bind commencement to publication or the Act-determined date")
@@ -117,6 +123,8 @@ def main() -> None:
                     "section82_nonconclusive_signed_copy_is_invalid",
                     "section82_wrong_custodian_countermodel",
                     "section82_wrong_custodian_is_invalid",
+                    "section82_valid_safekeeping_witness",
+                    "section82_valid_safekeeping_is_compliant",
                 }
                 if not required.issubset(set(declarations)):
                     fail(f"line {line}: section 82 must preserve conclusive evidence and Constitutional Court custody")
