@@ -3232,8 +3232,7 @@ theorem section139_budget_failure_without_dissolution_is_valid :
 
 theorem section139_4_budget_intervention_without_dissolution :
     ¬ section139_budget_failure_without_dissolution.budgetInterventionDissolvesCouncil := by
-  classical
-  decide
+  simp [section139_budget_failure_without_dissolution]
 
 theorem section139_4_budget_failure_does_not_itself_require_dissolution :
     section139_budget_failure_without_dissolution.valid ∧
