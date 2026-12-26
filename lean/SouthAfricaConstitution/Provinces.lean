@@ -3730,8 +3730,9 @@ def ProvincialBoundaryRedetermination.valid
   (r.implementingActEnactedBeforeAmendmentTakesEffect →
     (r.actProvidesForConsequenceMeasures ∧ r.implementingActEnacted)) ∧
   (r.implementingActImplementedBeforeAmendmentTakesEffect →
-    (r.actProvidesForConsequenceMeasures ∧ r.implementingActEnacted ∧
-      r.implementingActImplemented)) ∧
+    (r.actProvidesForConsequenceMeasures ∧
+      r.implementingActEnactedBeforeAmendmentTakesEffect ∧
+      r.implementingActEnacted ∧ r.implementingActImplemented)) ∧
   (r.hasTransfer →
     (r.actProvidesForConsequenceMeasures ∧
       r.transferInTermsOfImplementingAct ∧
