@@ -9438,3 +9438,12 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - Renamed the baseline to legislature/committee sittings open to the public including media. Committee exclusion now requires both reasonableness and justification in an open and democratic society.
 - Added the public-involvement record to the aggregate Chapter 6 openness model so section 118(2) is not omitted from the aggregate validity predicate.
 - Code commit: 24c492152ad2940a9568ba873eabb0284b1b70ed. Updated affected audit/queue rows (audit 3f246b0bc7e238a35e85195e8c69a7f661dded22; queue ec35f49ac0e78d2961b024a4f5c1f3472535e3fb). Exact-head CI remains pending.
+
+## 26 December 2026 — Sections 119–120 Bill controls strengthened
+
+- Section 119 now has explicit positive and negative cases for the conditional money-Bill introducer restriction. A non-money Bill may be introduced by a legislature member without the finance-MEC condition; a committee cannot introduce a money Bill. The closed introducer enum remains the exhaustive class catalogue.
+- Section 120 retains the four independent money-Bill classification grounds and the four-category ancillary enum, but now represents the Bill's ancillary items as a list constrained to the permitted catalogue. It separately prohibits other matter and requires a provincial Act to provide an amendment procedure.
+- Added a theorem proving each included ancillary item belongs to the closed catalogue; this closes the gap between merely listing permitted classes and constraining the Bill's represented contents.
+- Updated all 12 Section 119–120 audit and remediation rows (audit 03d426e02761d09226d2db03483f3288eb7e959e; queue af102ecb7f2433899fd82551e9efd37259735493).
+- Code commit: a44238c8e48bb702debe1db758b8d82b8d10b132. Exact-head Lean CI after audit/queue/documentation synchronisation remains pending.
+- Sections 119–120 remain PARTIAL / HISTORICAL_SOURCE_ONLY for actual introducer status, classification of real Bill provisions, and legal questions of incidental matter.
