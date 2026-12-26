@@ -5253,3 +5253,10 @@ Next canonical work: section 46.
 - Added positive and negative Lean witnesses: a complete compliant election deadline, and a counterexample in which election duties are otherwise satisfied but the prescribed period is not reasonably short.
 - Synchronized Section 190(1) and 190(1.3) clause-audit and remediation entries.
 - Documentation CI had passed before this code change; exact-head CI for the Section 190 changes remained in progress.
+
+## 26 December 2026 — Section 196 appointment and removal vote integrity
+
+- Actual national and provincial Public Service Commission appointments now require their respective proportional committee recommendation, a positive membership denominator, votes not exceeding membership and a strict majority.
+- Added a positive witness for both appointment routes (201/400 and 41/80), plus counterexamples for an overcounted vote and an appointment without the required national committee recommendation.
+- Commissioner removal now also rejects zero denominators and vote overcounts; the staged committee, legislature and presidential roles remain distinct.
+- Updated the corresponding Section 196 audit and remediation rows. Exact-head CI was retried after a transient HTTP 503 prevented Lean toolchain installation; verify the rerun before declaring this milestone CI-verified.
