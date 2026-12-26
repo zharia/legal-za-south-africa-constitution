@@ -5119,3 +5119,10 @@ Next canonical work: section 46.
 - Sections 140–145 were reconciled against the source, including Premier decisions, no-confidence thresholds/consequences, provincial constitution adoption/content/competence, dual certification, assent, publication, commencement and custody.
 - The complete Chapter 6 audit now has 288/288 declaration references resolving to Lean source and 288/288 matching remediation declarations.
 - Latest exact-head Lean workflow for 425630333655b1ee7c006f6209bd2457bd0eff8c remains pending; formal verification is not yet claimed.
+
+## 26 December 2026 — Section 146 national/provincial precedence correction
+
+- Removed the erroneous application of subsection (6)'s NCOP approval gate to provincial legislation prevailing under subsection (5).
+- Subsection (5) now depends only on the absence of subsection (2) and (3) substantive grounds. Subsection (6) conditions national delegated legislation on NCOP approval; primary Acts are not gated merely because they are Acts.
+- Added an explicit no-precedence state where a substantive national ground applies but the delegated national instrument lacks approval/deemed approval.
+- Updated Section 146(5)–(6) audit and remediation entries (audit 2b9a30f8c42a456a97073760ece9ebc40e59b64b; queue 2cd7457c96106853a62f56bbd983214b47dfaf8a). Exact-head Lean CI for d30937058fc5b16a459414d925eb7916472659c3 remains in progress.
