@@ -11232,6 +11232,17 @@ theorem section75_valid_vote_has_pass_or_reject_outcome
     v.passed ∨ v.rejected :=
   h.2
 
+theorem section75_any_valid_tied_question_requires_presiding_delegate
+    (v : Section75CouncilVote) (h : v.valid)
+    (hTie : v.votesFor = v.votesAgainst) :
+    v.tieResolvedByPresidingDelegate := by
+  rcases h.2 with hPassed | hRejected
+  · exact section75_tied_question_requires_presiding_delegate_casting_vote
+      v hPassed hTie
+  · rcases hRejected with hMajority | ⟨hEqual, hCastingVote, hAgainst⟩
+    · simp [hTie] at hMajority
+    · exact hCastingVote
+
 
 /-- Section 73: Bill introduction is constrained by House, Bill type
 and the special money-Bill/section 214 finance-Bill reservation. -/
@@ -13091,6 +13102,49 @@ theorem section75_reconsideration_is_exclusive_to_rejected_or_amended_route :
     ¬ section75_unamended_council_route_cannot_reconsider_countermodel.valid := by
   simp [Section75OrdinaryBillProcess.valid,
     section75_unamended_council_route_cannot_reconsider_countermodel]
+
+
+/-- Countermodel: the Council proposes amendments, but the Assembly does
+not reconsider the Bill before choosing to discontinue it. -/
+def section75_amended_bill_without_assembly_reconsideration_countermodel :
+    Section75OrdinaryBillProcess where
+  billSubjectToSection74Procedure := False
+  billSubjectToSection76Procedure := False
+  assemblyPassedBill := True
+  referredToNCOP := True
+  councilDecision := .passedWithAmendments
+  billSubmittedForAssentWithoutAmendment := False
+  assemblyReconsidersBill := False
+  assemblyTakesCouncilAmendmentsIntoAccount := True
+  assemblyPassesAgainWithOrWithoutAmendments := False
+  assemblyDecidesNotToProceed := True
+  passedBillSubmittedForAssent := False
+
+theorem section75_amended_bill_requires_assembly_reconsideration :
+    ¬ section75_amended_bill_without_assembly_reconsideration_countermodel.valid := by
+  simp [Section75OrdinaryBillProcess.valid,
+    section75_amended_bill_without_assembly_reconsideration_countermodel]
+
+/-- Countermodel: the Council rejects the Bill, yet the Assembly submits it
+through the route reserved for a Bill passed without Council amendment. -/
+def section75_assent_without_unamended_council_passage_countermodel :
+    Section75OrdinaryBillProcess where
+  billSubjectToSection74Procedure := False
+  billSubjectToSection76Procedure := False
+  assemblyPassedBill := True
+  referredToNCOP := True
+  councilDecision := .rejected
+  billSubmittedForAssentWithoutAmendment := True
+  assemblyReconsidersBill := True
+  assemblyTakesCouncilAmendmentsIntoAccount := False
+  assemblyPassesAgainWithOrWithoutAmendments := False
+  assemblyDecidesNotToProceed := True
+  passedBillSubmittedForAssent := False
+
+theorem section75_assent_without_unamended_council_passage_is_invalid :
+    ¬ section75_assent_without_unamended_council_passage_countermodel.valid := by
+  simp [Section75OrdinaryBillProcess.valid,
+    section75_assent_without_unamended_council_passage_countermodel]
 
 /-- Countermodel: the Assembly both passes again and decides not to proceed.
 Those outcomes are mutually exclusive. -/
