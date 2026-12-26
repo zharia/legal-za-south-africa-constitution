@@ -1555,3 +1555,10 @@ Current inventory: Chapter 4 157 MODELLED / 163 PARTIAL; global 485 MODELLED / 1
 Section 71(2) now has a positive witness for national-legislation prescription, a valid non-prescription witness and a countermodel rejecting prescription from a non-national source. Section 71(3) retains its universal direct-charge rule and now has a positive qualifying remuneration witness plus a countermodel rejecting a qualifying payment not charged to the National Revenue Fund.
 
 Current inventory: Chapter 4 159 MODELLED / 161 PARTIAL across 320 numbered clauses; global 487 MODELLED / 1,133 PARTIAL / 80 UNASSESSED; remediation queue 1132. The previous section 71(1)(c) exact-head Lean and deployment workflows passed (runs 7691 and 8019); exact-head CI for this increment is pending. All statuses remain HISTORICAL_SOURCE_ONLY.
+
+
+## Active tranche — Section 72(2)
+
+Section 72(2) now has three explicit states: justified exclusion (positive witness), unjustified exclusion (countermodel), and no exclusion (the conditional justification trigger is inactive). The model does not decide contextual reasonableness or factual justifiability.
+
+Current inventory: Chapter 4 160 MODELLED / 160 PARTIAL across 320 numbered clauses; global 488 MODELLED / 1,132 PARTIAL / 80 UNASSESSED; remediation queue 1131. Section 71(2)/(3) exact-head Lean and deployment workflows passed (run 7713 and deployment 8041); exact-head CI for this increment is pending. All statuses remain HISTORICAL_SOURCE_ONLY.
