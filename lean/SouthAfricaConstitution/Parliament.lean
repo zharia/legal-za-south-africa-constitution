@@ -11237,8 +11237,9 @@ theorem section75_any_valid_tied_question_requires_presiding_delegate
     (hTie : v.votesFor = v.votesAgainst) :
     v.tieResolvedByPresidingDelegate := by
   rcases h.2 with hPassed | hRejected
-  · exact section75_tied_question_requires_presiding_delegate_casting_vote
-      v hPassed hTie
+  · rcases hPassed with hMajority | ⟨hEqual, hInFavour, hCastingVote⟩
+    · simp [hTie] at hMajority
+    · exact hCastingVote
   · rcases hRejected with hMajority | ⟨hEqual, hCastingVote, hAgainst⟩
     · simp [hTie] at hMajority
     · exact hCastingVote
