@@ -5343,3 +5343,10 @@ Next canonical work: section 46.
 - Added positive and negative boundary cases (267/400 and 266/400) and a counterexample for appointment without Assembly approval.
 - Synchronised the Section 210 audit and remediation records. They remain PARTIAL pending detailed statutory and current-law reconciliation.
 - Integrated CI found unrelated Section 195 and Section 196 defects in PublicAdministration.lean; corrected in commit `f97a4aecb6405ac4c2f0157b4f31de3cd940f2df`. Exact-head verification for the subsequent audit/queue head is pending.
+
+## 26 December 2026 — Chapter 11 oversight safeguards
+
+- Section 199(8): formalised the multi-party parliamentary committee form of security-service oversight and its regulation by national legislation or parliamentary rules/orders.
+- Section 206(6): formalised the constitutional complaint subject matter and added an out-of-scope complaint countermodel.
+- Section 206(9): linked an actual appearance requirement to the legislature's constitutional power and added an unauthorised-demand countermodel.
+- Corrected CI-detected theorem projections; integrated Lean workflow passed at `eaea8135de8a7eecdf8865c5accbe1ea138f5a0c`. Exact-head verification of subsequent Section 199/206 updates remains pending.
