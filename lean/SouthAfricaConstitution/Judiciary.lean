@@ -544,7 +544,7 @@ structure ConstitutionalMatterRemedy where
   justAndEquitableOrderMade : Prop
   retrospectiveEffectLimited : Prop
   declarationSuspended : Prop
-  suspensionPeriodDays : Nat
+  suspensionPeriodSpecified : Prop
   suspensionConditionsSpecified : Prop
 
 def ConstitutionalMatterRemedy.compliant
@@ -553,7 +553,7 @@ def ConstitutionalMatterRemedy.compliant
     r.declaredInvalidToExtentOfInconsistency) ∧
   (r.retrospectiveEffectLimited → r.justAndEquitableOrderMade) ∧
   (r.declarationSuspended →
-    r.justAndEquitableOrderMade ∧ r.suspensionPeriodDays > 0 ∧
+    r.justAndEquitableOrderMade ∧ r.suspensionPeriodSpecified ∧
     r.suspensionConditionsSpecified)
 
 /-- Section 174: judicial appointments require appropriately qualified and
@@ -628,29 +628,69 @@ def CourtProcedureFramework.valid
   p.allCourtsFunctionUnderNationalLegislation ∧
   p.rulesAndProceduresProvidedByNationalLegislation
 
-/-- Section 172(2): lower superior courts may grant temporary relief or
-adjourn while Constitutional Court confirmation is pending; national law
-must provide the referral route. -/
+/-- Section 172(2)(a): the Supreme Court of Appeal, High Court of
+South Africa or a court of similar status has permission to make orders
+concerning the constitutional validity of Acts of Parliament, provincial
+Acts or conduct of the President. -/
+structure ConstitutionalValidityOrderAuthority where
+  issuingCourtIsSupremeCourtOfAppealHighCourtOrSimilarStatus : Prop
+  orderConcernsActOfParliament : Prop
+  orderConcernsProvincialAct : Prop
+  orderConcernsPresidentialConduct : Prop
+  mayMakeOrderConcerningConstitutionalValidity : Prop
+
+def ConstitutionalValidityOrderAuthority.permitted
+    (a : ConstitutionalValidityOrderAuthority) : Prop :=
+  ((a.orderConcernsActOfParliament ∨ a.orderConcernsProvincialAct ∨
+      a.orderConcernsPresidentialConduct) ∧
+    a.issuingCourtIsSupremeCourtOfAppealHighCourtOrSimilarStatus) →
+    a.mayMakeOrderConcerningConstitutionalValidity
+
+theorem section172_specified_superior_courts_may_make_validity_orders
+    (a : ConstitutionalValidityOrderAuthority) (h : a.permitted)
+    (hCourt : a.issuingCourtIsSupremeCourtOfAppealHighCourtOrSimilarStatus)
+    (hSubject : a.orderConcernsActOfParliament ∨
+      a.orderConcernsProvincialAct ∨ a.orderConcernsPresidentialConduct) :
+    a.mayMakeOrderConcerningConstitutionalValidity :=
+  h ⟨hSubject, hCourt⟩
+
+/-- Section 172(2)(b)–(d): national law must provide referral of invalidity
+orders to the Constitutional Court; interim relief/adjournment is optional;
+and a person or organ of state with sufficient interest may appeal or apply
+directly to confirm or vary an order made under subsection (2). -/
 structure ConstitutionalInvalidityReferral where
-  orderByHighCourtOrSupremeCourtOfAppealOrSimilarStatus : Prop
-  orderOfConstitutionalInvalidity : Prop
-  temporaryInterdictOrReliefGranted : Prop
-  proceedingsAdjournedPendingConfirmation : Prop
+  orderMadeBySpecifiedSuperiorCourt : Prop
+  orderIsConstitutionallyInvalid : Prop
   nationalLawProvidesReferralToConstitutionalCourt : Prop
-  sufficientInterestedPersonOrOrganAppliesDirectly : Prop
+  orderReferredToConstitutionalCourt : Prop
+  temporaryInterdictOrOtherReliefGrantedToParty : Prop
+  proceedingsAdjournedPendingConstitutionalCourtDecision : Prop
+  directAppealOccurs : Prop
+  directApplicationOccurs : Prop
+  applicantHasSufficientInterest : Prop
+  directAppealSeeksConfirmationOrVariation : Prop
   directApplicationSeeksConfirmationOrVariation : Prop
 
 def ConstitutionalInvalidityReferral.valid
     (r : ConstitutionalInvalidityReferral) : Prop :=
-  (r.orderByHighCourtOrSupremeCourtOfAppealOrSimilarStatus ∧
-    r.orderOfConstitutionalInvalidity →
-    r.nationalLawProvidesReferralToConstitutionalCourt) ∧
-  (r.temporaryInterdictOrReliefGranted →
-    r.orderOfConstitutionalInvalidity) ∧
-  (r.proceedingsAdjournedPendingConfirmation →
-    r.orderOfConstitutionalInvalidity) ∧
-  (r.sufficientInterestedPersonOrOrganAppliesDirectly →
-    r.directApplicationSeeksConfirmationOrVariation)
+  r.nationalLawProvidesReferralToConstitutionalCourt ∧
+  ((r.orderMadeBySpecifiedSuperiorCourt ∧
+      r.orderIsConstitutionallyInvalid) →
+    r.orderReferredToConstitutionalCourt) ∧
+  (r.temporaryInterdictOrOtherReliefGrantedToParty →
+    r.orderIsConstitutionallyInvalid) ∧
+  (r.proceedingsAdjournedPendingConstitutionalCourtDecision →
+    r.orderIsConstitutionallyInvalid) ∧
+  (r.directAppealOccurs →
+    r.orderMadeBySpecifiedSuperiorCourt ∧
+      r.orderIsConstitutionallyInvalid ∧
+      r.applicantHasSufficientInterest ∧
+      r.directAppealSeeksConfirmationOrVariation) ∧
+  (r.directApplicationOccurs →
+    r.orderMadeBySpecifiedSuperiorCourt ∧
+      r.orderIsConstitutionallyInvalid ∧
+      r.applicantHasSufficientInterest ∧
+      r.directApplicationSeeksConfirmationOrVariation)
 
 /-- Section 173: the Constitutional Court, SCA and High Court retain
 inherent process-regulation and common-law development powers, guided by
@@ -1467,7 +1507,7 @@ theorem section172_constitutional_remedy_obligations
       r.declaredInvalidToExtentOfInconsistency) ∧
     (r.retrospectiveEffectLimited → r.justAndEquitableOrderMade) ∧
     (r.declarationSuspended →
-      r.justAndEquitableOrderMade ∧ r.suspensionPeriodDays > 0 ∧
+      r.justAndEquitableOrderMade ∧ r.suspensionPeriodSpecified ∧
         r.suspensionConditionsSpecified) := h
 
 /-- Section 172(2): specified invalidity orders acquire force only after
@@ -1480,8 +1520,57 @@ theorem section172_invalidity_order_requires_confirmation
 
 /-- Section 172(2): referral, interim relief and direct application routes
 are constrained by the invalidity-order and sufficient-interest predicates. -/
+theorem section172_national_legislation_must_provide_for_referral
+    (r : ConstitutionalInvalidityReferral) (h : r.valid) :
+    r.nationalLawProvidesReferralToConstitutionalCourt := h.1
+
+theorem section172_invalidity_order_must_be_referred
+    (r : ConstitutionalInvalidityReferral) (h : r.valid)
+    (hOrder : r.orderMadeBySpecifiedSuperiorCourt ∧
+      r.orderIsConstitutionallyInvalid) :
+    r.orderReferredToConstitutionalCourt := h.2.1 hOrder
+
 theorem section172_invalidity_referral_and_interim_relief
-    (r : ConstitutionalInvalidityReferral) (h : r.valid) : r.valid := h
+    (r : ConstitutionalInvalidityReferral) (h : r.valid) :
+    (r.orderMadeBySpecifiedSuperiorCourt ∧
+      r.orderIsConstitutionallyInvalid →
+      r.orderReferredToConstitutionalCourt) ∧
+    (r.temporaryInterdictOrOtherReliefGrantedToParty →
+      r.orderIsConstitutionallyInvalid) ∧
+    (r.proceedingsAdjournedPendingConstitutionalCourtDecision →
+      r.orderIsConstitutionallyInvalid) ∧
+    (r.directAppealOccurs →
+      r.orderMadeBySpecifiedSuperiorCourt ∧
+        r.orderIsConstitutionallyInvalid ∧
+        r.applicantHasSufficientInterest ∧
+        r.directAppealSeeksConfirmationOrVariation) ∧
+    (r.directApplicationOccurs →
+      r.orderMadeBySpecifiedSuperiorCourt ∧
+        r.orderIsConstitutionallyInvalid ∧
+        r.applicantHasSufficientInterest ∧
+        r.directApplicationSeeksConfirmationOrVariation) := by
+  rcases h with ⟨hLaw, hReferral, hRelief, hAdjourn, hAppeal, hApplication⟩
+  exact ⟨hReferral, hRelief, hAdjourn, hAppeal, hApplication⟩
+
+theorem section172_direct_appeal_requires_sufficient_interest_and_proper_object
+    (r : ConstitutionalInvalidityReferral) (h : r.valid)
+    (hAppeal : r.directAppealOccurs) :
+    r.orderMadeBySpecifiedSuperiorCourt ∧
+      r.orderIsConstitutionallyInvalid ∧
+      r.applicantHasSufficientInterest ∧
+      r.directAppealSeeksConfirmationOrVariation := by
+  rcases h with ⟨_, _, _, _, _, hAppealRule, _⟩
+  exact hAppealRule hAppeal
+
+theorem section172_direct_application_requires_sufficient_interest_and_proper_object
+    (r : ConstitutionalInvalidityReferral) (h : r.valid)
+    (hApplication : r.directApplicationOccurs) :
+    r.orderMadeBySpecifiedSuperiorCourt ∧
+      r.orderIsConstitutionallyInvalid ∧
+      r.applicantHasSufficientInterest ∧
+      r.directApplicationSeeksConfirmationOrVariation := by
+  rcases h with ⟨_, _, _, _, _, _, hApplicationRule⟩
+  exact hApplicationRule hApplication
 
 /-- Section 173: the specified superior courts retain inherent process and
 common-law powers, taking the interests of justice into account. -/
