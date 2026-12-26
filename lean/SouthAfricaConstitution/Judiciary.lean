@@ -270,19 +270,13 @@ structure ConstitutionalInvalidityConfirmation where
   orderBySupremeCourtOfAppeal : Prop
   orderByHighCourtOfSouthAfrica : Prop
   orderByCourtOfSimilarStatus : Prop
-  orderDeclaresActOfParliamentInvalid : Prop
-  orderDeclaresProvincialActInvalid : Prop
-  orderDeclaresPresidentialConductInvalid : Prop
   confirmedByConstitutionalCourt : Prop
 
 def ConstitutionalInvalidityConfirmation.hasForce
     (c : ConstitutionalInvalidityConfirmation) : Prop :=
-  ((c.orderBySupremeCourtOfAppeal ∨
-      c.orderByHighCourtOfSouthAfrica ∨
-      c.orderByCourtOfSimilarStatus) ∧
-    (c.orderDeclaresActOfParliamentInvalid ∨
-      c.orderDeclaresProvincialActInvalid ∨
-      c.orderDeclaresPresidentialConductInvalid)) →
+  (c.orderBySupremeCourtOfAppeal ∨
+    c.orderByHighCourtOfSouthAfrica ∨
+    c.orderByCourtOfSimilarStatus) →
     c.confirmedByConstitutionalCourt
 
 /-- Section 168: the Supreme Court of Appeal's ordinary jurisdiction is
@@ -1184,11 +1178,8 @@ theorem section167_invalidity_order_requires_confirmation
     (c : ConstitutionalInvalidityConfirmation)
     (hForce : c.hasForce)
     (hSource : c.orderBySupremeCourtOfAppeal ∨
-      c.orderByHighCourtOfSouthAfrica ∨ c.orderByCourtOfSimilarStatus)
-    (hObject : c.orderDeclaresActOfParliamentInvalid ∨
-      c.orderDeclaresProvincialActInvalid ∨
-      c.orderDeclaresPresidentialConductInvalid) :
-    c.confirmedByConstitutionalCourt := hForce ⟨hSource, hObject⟩
+      c.orderByHighCourtOfSouthAfrica ∨ c.orderByCourtOfSimilarStatus) :
+    c.confirmedByConstitutionalCourt := hForce hSource
 
 /-- Section 167(6): national legislation or Constitutional Court rules must
 provide both direct-access and direct-appeal routes. -/
