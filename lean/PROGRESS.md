@@ -9195,3 +9195,11 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - Added a theorem deriving that any counted partial-vacancy period entails election to fill a vacancy, plus a countermodel rejecting a counted partial period without that election.
 - Exact-head workflow 8061 compiled the Lean targets but exposed a stale projection in the pre-existing theorem extracting the exclusion rule: the new conjunction changed the projection from h.2.2 to h.2.2.1. Corrected in commit c051f17750359547fd7099ae42c83a237531f834. Exact-head verification is pending.
 - Section 88's two audit rows remain PARTIAL pending proof verification and audit/queue declaration synchronisation.
+
+
+## 26 December 2026 — Section 88 vacancy-period model verified and audited
+
+- Exact-head workflow 8061 passed all 37 Lean targets and repository guards after correcting the stale projection in the pre-existing vacancy-exclusion theorem.
+- The Section 88 model now requires any purported counted partial-vacancy interval to relate to an election to fill a vacancy, and separately prohibits that interval from counting as a term. A theorem derives the vacancy-election condition; a countermodel rejects an interval counted without a vacancy-filling election.
+- Updated both Section 88 audit rows and remediation entries with the new theorem/countermodel and precise semantic assessment. Audit commit 98b3f02de821b98a23bd87bdfa91b58edb79c3c9; queue commit d9d16e282b3f22b23f1c574dbf40617ca579136d.
+- Section 88 remains PARTIAL under the Chapter 5 doctrinal-review gate. Final exact-head verification of the synchronised audit/queue and documentation head is pending. Next provision: section 89.
