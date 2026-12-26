@@ -183,6 +183,84 @@ def PublicProtectorFunctions.compliant
   p.accessibleToAllPersonsAndCommunities ∧
   p.reportsOpenToPublicUnlessExceptionalStatutoryConfidentiality
 
+/-- Section 182(1)(a) and (3): a particular investigation must concern
+conduct in state affairs or public administration in any sphere; the conduct
+must be alleged or suspected to be improper or to result in impropriety or
+prejudice; court decisions are outside the investigative power. -/
+structure PublicProtectorInvestigationScope where
+  conductInStateAffairs : Prop
+  publicAdministrationInAnySphereOfGovernment : Prop
+  conductAllegedOrSuspected : Prop
+  conductImproperOrResultsInImproprietyOrPrejudice : Prop
+  conductIsCourtDecision : Prop
+  mayInvestigateThisConduct : Prop
+  investigationActuallyOccurs : Prop
+
+def PublicProtectorInvestigationScope.withinPower
+    (s : PublicProtectorInvestigationScope) : Prop :=
+  (s.mayInvestigateThisConduct →
+    (s.conductInStateAffairs ∨
+      s.publicAdministrationInAnySphereOfGovernment) ∧
+    s.conductAllegedOrSuspected ∧
+    s.conductImproperOrResultsInImproprietyOrPrejudice ∧
+    ¬ s.conductIsCourtDecision) ∧
+  (s.investigationActuallyOccurs → s.mayInvestigateThisConduct)
+
+theorem section182_investigation_scope_is_limited
+    (s : PublicProtectorInvestigationScope) (h : s.withinPower) :
+    (s.mayInvestigateThisConduct →
+      (s.conductInStateAffairs ∨
+        s.publicAdministrationInAnySphereOfGovernment) ∧
+      s.conductAllegedOrSuspected ∧
+      s.conductImproperOrResultsInImproprietyOrPrejudice ∧
+      ¬ s.conductIsCourtDecision) ∧
+    (s.investigationActuallyOccurs → s.mayInvestigateThisConduct) := h
+
+def section182_investigation_of_provincial_administration :
+    PublicProtectorInvestigationScope where
+  conductInStateAffairs := False
+  publicAdministrationInAnySphereOfGovernment := True
+  conductAllegedOrSuspected := True
+  conductImproperOrResultsInImproprietyOrPrejudice := True
+  conductIsCourtDecision := False
+  mayInvestigateThisConduct := True
+  investigationActuallyOccurs := True
+
+theorem section182_provincial_public_administration_is_within_scope :
+    section182_investigation_of_provincial_administration.withinPower := by
+  simp [PublicProtectorInvestigationScope.withinPower,
+    section182_investigation_of_provincial_administration]
+
+def section182_court_decision_investigation_attempt :
+    PublicProtectorInvestigationScope where
+  conductInStateAffairs := True
+  publicAdministrationInAnySphereOfGovernment := False
+  conductAllegedOrSuspected := True
+  conductImproperOrResultsInImproprietyOrPrejudice := True
+  conductIsCourtDecision := True
+  mayInvestigateThisConduct := True
+  investigationActuallyOccurs := False
+
+theorem section182_court_decisions_are_excluded_from_investigative_power :
+    ¬ section182_court_decision_investigation_attempt.withinPower := by
+  simp [PublicProtectorInvestigationScope.withinPower,
+    section182_court_decision_investigation_attempt]
+
+def section182_unalleged_conduct_investigation_attempt :
+    PublicProtectorInvestigationScope where
+  conductInStateAffairs := True
+  publicAdministrationInAnySphereOfGovernment := False
+  conductAllegedOrSuspected := False
+  conductImproperOrResultsInImproprietyOrPrejudice := True
+  conductIsCourtDecision := False
+  mayInvestigateThisConduct := True
+  investigationActuallyOccurs := False
+
+theorem section182_alleged_or_suspected_condition_is_required :
+    ¬ section182_unalleged_conduct_investigation_attempt.withinPower := by
+  simp [PublicProtectorInvestigationScope.withinPower,
+    section182_unalleged_conduct_investigation_attempt]
+
 /-- Section 182(2): additional powers prescribed by national legislation
 attach when such legislation prescribes them; the Constitution does not
 require Parliament to prescribe additional powers in every instance. -/
