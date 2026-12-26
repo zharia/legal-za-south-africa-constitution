@@ -410,3 +410,8 @@ Exact-head workflow 8061 passed all 37 targets and repository guards. The term-l
 ## Section 89 verification checkpoint — 26 December 2026
 
 Exact-head workflow 8082 passed all 37 Lean targets and repository guards on commit `eaff9779e15feb92d9d46361728d73ffcbbac7b5`; deployment workflow 8420 succeeded. The supporting-vote count is bounded by total Assembly membership, with a derived theorem and impossible-vote countermodel. All five Section 89 audit and remediation rows are synchronised. Section 89 remains PARTIAL under the Chapter 5 doctrinal-review gate and HISTORICAL_SOURCE_ONLY. Section 90 is the active source unit.
+
+
+## Section 90 formalisation checkpoint — 26 December 2026
+
+The Section 90 model now explicitly covers prior swearing or solemn affirmation for subsection (4)'s non-repetition dispensation. Added positive witnesses for all four succession tiers, a no-trigger countermodel, and a Schedule 2 affirmation witness with the oath-only closing words false. Lean workflow 8087 passed all 37 targets and guards on code commit `7f385725fa4f32fca4a0aea19929f4641139cc4b`. All eight audit rows and eight remediation entries are synchronised (audit `c1e2aa3ca6c75db9188febb9d777bf6151b1b195`; queue `c9956b968bc75d5f028d2dfd23d86257f7c6791b`). Exact-head CI after documentation updates remains required. Section 90 remains PARTIAL under the Chapter 5 doctrinal-review gate and HISTORICAL_SOURCE_ONLY.
