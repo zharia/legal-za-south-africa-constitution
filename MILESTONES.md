@@ -4790,3 +4790,12 @@ Next canonical work: section 46.
 - Section 86 source audit found two omitted express conditions: candidate eligibility as a woman or man from among Assembly members, and Chief Justice determination of the time/date for a vacancy election, in addition to the thirty-day maximum.
 - Added both predicates, updated all six election witnesses/countermodels, and added independent omission countermodels. Section 86 remains PARTIAL pending exact-head CI and audit/queue trace synchronisation.
 - Code commit 9ae12f8b5748e3544fa74d00b7d0539d12123b50; exact-head CI pending. Legal currency remains HISTORICAL_SOURCE_ONLY.
+
+
+## 26 December 2026 — Section 86 source refinement (verification pending)
+
+- Exact-head workflow 8034 passed after correcting the Schedule 3 proof projection.
+- Added the candidate category from section 86(1) and the Chief Justice's determination of vacancy-election time/date under section 86(3), distinct from the thirty-day maximum.
+- Added independent countermodels for both omissions and a positive ordinary first-sitting witness showing that the vacancy-only time/date requirement is not imported into ordinary elections.
+- Workflow 8035 is queued on commit 0bfa7b30f26e3a6c35ba6bd4ab59b4a6130ca75c; deployment 8373 is running. Audit/queue declaration traces remain to be synchronised.
+- Section 86 remains PARTIAL and HISTORICAL_SOURCE_ONLY.
