@@ -2057,7 +2057,7 @@ theorem section86_schedule3_process_is_bound_and_valid
     (e : PresidentialElection) (h : e.valid) :
     e.schedule3Process.coveredElection = .nationalAssemblyPresident ∧
     e.schedule3Process.valid ∧ e.schedule3Rules.valid :=
-  ⟨h.2.2.2.2.2.1, h.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2⟩
+  ⟨h.2.2.2.2.2.1, h.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.1⟩
 
 /-- A vacancy election within the 30-day period is valid independently of
 whether it is the Assembly's first sitting. -/
