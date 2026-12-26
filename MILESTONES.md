@@ -4944,3 +4944,11 @@ Next canonical work: section 46.
 - Code commit d45de1dd23adbb0bcd26a9364b38ae36b2afe11c initially failed on reversed Iff proof directions in workflow 8161; corrected in 35b989cec8d3bc54ee9aefc5c20b445899110729; workflow 8168 is queued.
 - Section 106 remains PARTIAL / HISTORICAL_SOURCE_ONLY pending build verification and external factual/current-law review.
 
+
+## 26 December 2026 — Section 107 Schedule 2 event binding
+
+- Strengthened the section 107 model so a provincial legislator cannot begin legislative functions without a completed oath or solemn affirmation beforehand.
+- Bound the oath to a valid `Schedule2OathEvent` in the precise legislative-member office category, inheriting office-specific commitments, oath/affirmation form and administering-authority constraints.
+- Added theorem projections for office/commitment matching and compliance with the Schedule 2 commitment record.
+- Synchronized the single section 107 Chapter 6 audit row and remediation record (audit 8702862583f5bf0f1304417cc820409a26bf0eae; queue 74173c9a0e3f089ce497cebcde15eb3b3d9b58a2).
+- Code commit b92390167630087fec63bb47b046494bbb97ec4f. Exact-head CI after documentation synchronisation is pending. Section 107 remains PARTIAL / HISTORICAL_SOURCE_ONLY for event evidence and legal-currency review.
