@@ -110,12 +110,17 @@ theorem section181_all_six_guarantees_have_a_consistent_witness :
 structure Chapter9AppointmentQualifications where
   southAfricanCitizen : Prop
   fitAndProperForOffice : Prop
-  meetsOtherStatutoryRequirements : Prop
+  otherStatutoryRequirementsPrescribed : Prop
+  compliesWithOtherStatutoryRequirements : Prop
 
+/-- Section 193(1): citizenship and fitness are unconditional baseline
+requirements; additional national-law qualifications apply only when
+national legislation actually prescribes them. -/
 def Chapter9AppointmentQualifications.valid
     (q : Chapter9AppointmentQualifications) : Prop :=
   q.southAfricanCitizen ∧ q.fitAndProperForOffice ∧
-  q.meetsOtherStatutoryRequirements
+  (q.otherStatutoryRequirementsPrescribed →
+    q.compliesWithOtherStatutoryRequirements)
 
 inductive AppointmentCategory where
   | publicProtectorOrAuditorGeneral
@@ -1538,7 +1543,33 @@ are cumulative requirements for the covered offices. -/
 theorem section193_baseline_qualifications
     (q : Chapter9AppointmentQualifications) (h : q.valid) :
     q.southAfricanCitizen ∧ q.fitAndProperForOffice ∧
-    q.meetsOtherStatutoryRequirements := h
+    (q.otherStatutoryRequirementsPrescribed →
+      q.compliesWithOtherStatutoryRequirements) := h
+
+def section193_no_additional_statutory_qualification_required :
+    Chapter9AppointmentQualifications where
+  southAfricanCitizen := True
+  fitAndProperForOffice := True
+  otherStatutoryRequirementsPrescribed := False
+  compliesWithOtherStatutoryRequirements := False
+
+theorem section193_additional_qualification_is_conditional :
+    section193_no_additional_statutory_qualification_required.valid ∧
+    ¬ section193_no_additional_statutory_qualification_required.otherStatutoryRequirementsPrescribed := by
+  simp [Chapter9AppointmentQualifications.valid,
+    section193_no_additional_statutory_qualification_required]
+
+def section193_prescribed_qualification_not_met :
+    Chapter9AppointmentQualifications where
+  southAfricanCitizen := True
+  fitAndProperForOffice := True
+  otherStatutoryRequirementsPrescribed := True
+  compliesWithOtherStatutoryRequirements := False
+
+theorem section193_prescribed_qualification_must_be_met :
+    ¬ section193_prescribed_qualification_not_met.valid := by
+  simp [Chapter9AppointmentQualifications.valid,
+    section193_prescribed_qualification_not_met]
 
 /-- Section 193(2): broad racial and gender composition are considerations,
 not mechanically imposed quotas. -/
