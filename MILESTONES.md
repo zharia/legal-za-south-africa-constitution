@@ -5167,3 +5167,11 @@ Next canonical work: section 46.
 - Section 170 covers all courts outside sections 167–169 and separately prohibits lower-status courts from enquiring into legislation constitutionality or ruling on presidential conduct constitutionality. U074 now maps the expanded model. Section 171 retains separate national-law rules for court operation and procedure.
 - Section 172 separates the invalidity duty, just-and-equitable discretion, superior-court order permission, mandatory referral legislation, actual referral, optional interim relief/adjournment and direct appeal/application routes. Removed the arbitrary days-based suspension period.
 - Exact-head workflow 51974983801 passed all 37 Lean targets and repository integrity checks on commit 7c349f89e95696cbe112be0ea0eafbf47bb604ca. The progress, milestone, status and handoff documentation changes require their own exact-head verification.
+
+## 26 December 2026 — Section 174 appointment-route refinements
+
+- Added exact natural-number semantics for the Constitutional Court nominee list: precisely three more names than appointments, arbitrary-count witness, and under/over-list counterexamples.
+- Added explicit presidential capacity and distinct consultation routes for Chief Justice/Deputy Chief Justice versus SCA President/Deputy President appointments.
+- Preserved the conditional supplementary-list process and existing requirements for qualification, citizenship, representivity consideration, JSC advice, fair treatment of other judicial officers and the pre-function constitutional oath.
+- Updated the Section 174(3) and 174(4)(a) audit and remediation rows. All Section 174 rows remain PARTIAL / HISTORICAL_SOURCE_ONLY.
+- Code `edd3ca016a38ef2dd3b129df7fe110f241b94382`; audit `516007959842a5978c2ac8db6cfbf36befc00a37`; queue `d7ce81db2fbb05413a003d80597dbd3c0eaa4323`. Exact-head verification is pending.
