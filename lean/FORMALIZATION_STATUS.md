@@ -509,3 +509,9 @@ Code commit d45de1dd23adbb0bcd26a9364b38ae36b2afe11c initially had reversed Iff 
 
 Classification remains PARTIAL / HISTORICAL_SOURCE_ONLY. Actual eligibility, applicable rules/orders, national legislation, party membership and other evidence-dependent determinations remain external.
 
+
+## Latest sequential work — Chapter 6, section 107 (26 December 2026)
+
+Section 107 now binds the prerequisite oath/affirmation to the shared Schedule 2 event model. Beginning legislative functions requires a completed event beforehand, a valid Schedule 2 record and the exact legislative-member office category. The shared event model supplies the office-specific commitments, oath/affirmation invocation and administering-authority constraints. The section 107 audit and queue records have been synchronised. Code commit b92390167630087fec63bb47b046494bbb97ec4f; audit 8702862583f5bf0f1304417cc820409a26bf0eae; queue 74173c9a0e3f089ce497cebcde15eb3b3d9b58a2. Exact-head CI after documentation updates remains pending. Status remains PARTIAL / HISTORICAL_SOURCE_ONLY.
+
+Section 108 already has a four-clause model in `ProvincialLegislatureElectionCycle` and four corresponding Chapter 6 audit/remediation rows: five-year term; Premier's 90-day election call after dissolution/expiry and proclamation timing; distinct presidential repeat-election triggers and their separate 90-day anchors; and caretaker competence until the day before polling. It is not the next missing model. Continue by inspecting section 109 and subsequent Chapter 6 provisions in canonical order, verifying each model against its source and audit trace before moving on.
