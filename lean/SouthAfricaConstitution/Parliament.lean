@@ -16813,6 +16813,49 @@ theorem section81_act_determined_commencement_is_valid :
   simp [ActCommencement.effective,
     section81_act_determined_commencement_witness]
 
+/-- Assent and signature convert the Bill into an Act of Parliament. -/
+def ActCommencement.becomesAct (a : ActCommencement) : Prop :=
+  a.assentedAndSigned
+
+theorem section81_assent_and_signature_create_act
+    (a : ActCommencement) (h : a.effective) :
+    a.becomesAct := h.1
+
+/-- Positive witness: an Act may take effect on its publication date. -/
+def section81_publication_commencement_witness :
+    ActCommencement where
+  assentedAndSigned := True
+  published := True
+  publishedPromptly := True
+  publicationDate := 100
+  commencementDate := 100
+  takesEffectOnPublication := True
+  commencementDateDeterminedByAct := False
+  dateDeterminedByAct := 200
+
+theorem section81_publication_commencement_is_valid :
+    section81_publication_commencement_witness.effective := by
+  simp [ActCommencement.effective,
+    section81_publication_commencement_witness]
+
+/-- Countermodel: an assented Act is not published promptly. -/
+def section81_late_publication_countermodel :
+    ActCommencement where
+  assentedAndSigned := True
+  published := True
+  publishedPromptly := False
+  publicationDate := 100
+  commencementDate := 100
+  takesEffectOnPublication := True
+  commencementDateDeterminedByAct := False
+  dateDeterminedByAct := 200
+
+theorem section81_prompt_publication_is_required :
+    ¬ section81_late_publication_countermodel.effective := by
+  simp [ActCommencement.effective,
+    section81_late_publication_countermodel]
+
+
 /-- Section 82: the signed copy of an Act is conclusive evidence of its
 provisions and, after publication, must be entrusted to the Constitutional
 Court for safekeeping. The custodian is the Court, not the President. -/
