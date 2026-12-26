@@ -9348,3 +9348,13 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - Updated the section 107 Chapter 6 audit row and its remediation-queue record. The row remains PARTIAL / HISTORICAL_SOURCE_ONLY because actual event completion, timing, evidence and legal-currency review remain external.
 - Code commit: b92390167630087fec63bb47b046494bbb97ec4f. Audit commit: 8702862583f5bf0f1304417cc820409a26bf0eae. Queue commit: 74173c9a0e3f089ce497cebcde15eb3b3d9b58a2.
 - Exact-head CI for the final code + audit + queue + documentation head is pending; no build-success claim is made for this increment.
+
+## 26 December 2026 — Section 109 dissolution duties made exact
+
+- Re-audited both dissolution routes. The previous model only stated that a dissolution decision implied its preconditions; it did not prove the Constitution's converse mandatory duty when all conditions were met.
+- Replaced the one-way implications with biconditionals. The Premier's route now requires a dissolution resolution, a strict majority of the full membership (votesFor × 2 > totalMembers), and at least three elapsed years. Vote counts are bounded by a positive full-membership count.
+- Replaced the Acting Premier's opaque 30-day Boolean with an explicit elapsed-day count and a separate proposition recording whether a new Premier was elected within the period. The vacancy, expiry of 30 days and failure to elect are jointly necessary and sufficient for the duty.
+- Added boundary witnesses: exactly half the full membership is not a majority; day 29 does not trigger the Acting Premier route; day 30 with no election does.
+- Updated all six Section 109 Chapter 6 audit rows and all six remediation rows with the new converse proofs, numeric boundary and countermodels (audit f762210c430cec306d4882b93d8e659049dde81b; queue 151d80cab4b35e61511079a1828c1347434493c3).
+- Code commit: 58805118afaa01d3e5ae70c7ca4d5a485547ce84. Lean workflow 51953763433 was still in progress when recorded; exact-head verification after audit/queue/documentation synchronisation remains required.
+- Section 109 remains PARTIAL / HISTORICAL_SOURCE_ONLY: the model does not decide actual resolution validity, office-vacancy evidence, election events, or legal calendar computation.
