@@ -220,6 +220,7 @@ structure PublicServiceCommissionSafeguards where
   noInterferenceWithCommission : Prop
   accountableToNationalAssembly : Prop
   reportsAtLeastAnnuallyToNationalAssembly : Prop
+  activitiesInProvince : Prop
   annualReportsToProvincialLegislatureForProvincialActivities : Prop
 
 def PublicServiceCommissionSafeguards.valid
@@ -230,7 +231,8 @@ def PublicServiceCommissionSafeguards.valid
   c.regulatedByNationalLegislation ∧ c.stateAssistsAndProtectsCommission ∧
   c.noInterferenceWithCommission ∧ c.accountableToNationalAssembly ∧
   c.reportsAtLeastAnnuallyToNationalAssembly ∧
-  c.annualReportsToProvincialLegislatureForProvincialActivities
+  (c.activitiesInProvince →
+    c.annualReportsToProvincialLegislatureForProvincialActivities)
 
 /-- Section 196(4): the Commission's constitutional functions, including
 directions, reports, grievance remedies and personnel-practice advice. -/
@@ -515,7 +517,8 @@ theorem section195_legislative_framework
     f.appliesToEverySphere ∧ f.appliesToOrgansOfState ∧
     f.appliesToPublicEnterprises ∧
     f.nationalLegislationEnsuresPromotionOfValues ∧
-    (f.policyAppointmentsNotPrecluded →
+    f.policyAppointmentsNotPrecluded ∧
+    (f.policyAppointmentsActuallyMadeInPublicService →
       f.policyAppointmentsInPublicServiceRegulatedByNationalLaw) ∧
     f.natureAndFunctionsTakenIntoAccountWhenRegulating := h
 
@@ -529,7 +532,48 @@ theorem section196_commission_safeguards
     c.regulatedByNationalLegislation ∧ c.stateAssistsAndProtectsCommission ∧
     c.noInterferenceWithCommission ∧ c.accountableToNationalAssembly ∧
     c.reportsAtLeastAnnuallyToNationalAssembly ∧
-    c.annualReportsToProvincialLegislatureForProvincialActivities := h
+    (c.activitiesInProvince →
+      (c.activitiesInProvince →
+      c.annualReportsToProvincialLegislatureForProvincialActivities) := h
+
+def section196_no_provincial_activities_no_local_report :
+    PublicServiceCommissionSafeguards where
+  singleCommissionForRepublic := True
+  independentAndImpartial := True
+  actsWithoutFearFavourOrPrejudice := True
+  servesEffectiveEfficientAdministrationAndProfessionalEthics := True
+  regulatedByNationalLegislation := True
+  stateAssistsAndProtectsCommission := True
+  noInterferenceWithCommission := True
+  accountableToNationalAssembly := True
+  reportsAtLeastAnnuallyToNationalAssembly := True
+  activitiesInProvince := False
+  annualReportsToProvincialLegislatureForProvincialActivities := False
+
+theorem section196_provincial_reporting_is_triggered_by_activities :
+    section196_no_provincial_activities_no_local_report.valid ∧
+    ¬ section196_no_provincial_activities_no_local_report.activitiesInProvince := by
+  simp [PublicServiceCommissionSafeguards.valid,
+    section196_no_provincial_activities_no_local_report]
+
+def section196_provincial_activities_without_report :
+    PublicServiceCommissionSafeguards where
+  singleCommissionForRepublic := True
+  independentAndImpartial := True
+  actsWithoutFearFavourOrPrejudice := True
+  servesEffectiveEfficientAdministrationAndProfessionalEthics := True
+  regulatedByNationalLegislation := True
+  stateAssistsAndProtectsCommission := True
+  noInterferenceWithCommission := True
+  accountableToNationalAssembly := True
+  reportsAtLeastAnnuallyToNationalAssembly := True
+  activitiesInProvince := True
+  annualReportsToProvincialLegislatureForProvincialActivities := False
+
+theorem section196_provincial_activity_requires_annual_report :
+    ¬ section196_provincial_activities_without_report.valid := by
+  simp [PublicServiceCommissionSafeguards.valid,
+    section196_provincial_activities_without_report]
 
 /-- Section 196(4): the listed oversight, investigation, direction, reporting,
 grievance and advisory functions remain separately represented. -/
