@@ -4903,3 +4903,11 @@ Next canonical work: section 46.
 - Updated the eight Section 91 clause-audit rows and eight remediation rows. Audit 9833e5930087abfdb37f2eb3e398eee8471d8d88; queue 4882d77c86efd768c5ee66f22205ece7ccd21059.
 - Section 91 remains PARTIAL / HISTORICAL_SOURCE_ONLY pending exact-head verification of the synchronised records and separate evidential, doctrinal and current-law review. Overall constitutional formalisation remains incomplete.
 
+## 26 December 2026 — Section 100 permissive powers added
+
+- Re-audited the existing intervention model and identified omitted express permissions in subsections (2)(c) and (3).
+- Added separate formal models for NCOP recommendations and national legislation regulating the section 100 process. Both distinguish a constitutional power from a duty to exercise it; witnesses and countermodels capture the boundaries.
+- Workflow 8129 passed all 37 Lean targets and repository guards on 906804097b26c7437f4cb09fcf55c8bf28e8cd99.
+- Updated all 12 Section 100 audit rows and 12 remediation rows: audit 1e5f3026ced98731a89c05c19540d21f00f9a235; queue b521c6acb440645ce5f946d56d6ffbf4cfdc3aba.
+- Section 100 remains PARTIAL / HISTORICAL_SOURCE_ONLY pending exact-head verification and separate factual, doctrinal and current-law review.
+
