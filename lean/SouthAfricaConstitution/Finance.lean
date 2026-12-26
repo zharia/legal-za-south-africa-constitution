@@ -1374,6 +1374,79 @@ theorem section221_actual_removal_requires_constitutional_ground
   rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, hPower, hGround⟩
   exact ⟨hPower, hGround hRemoved⟩
 
+def section221_valid_commission_composition :
+    FinancialAndFiscalCommissionComposition where
+  chairpersonAndDeputyChairperson := 2
+  premierConsultationAppointments := 3
+  organisedLocalGovernmentConsultationAppointments := 2
+  otherAppointments := 2
+  allAppointedByPresident := True
+  listsCompiledUnderNationalLaw := True
+  nationalLawProvidesForPremiersParticipationInListCompilation := True
+  nationalLawProvidesForOrganisedLocalGovernmentParticipationInListCompilation := True
+  premiersConsultedOnTheirThreeNominees := True
+  organisedLocalGovernmentConsultedOnItsTwoNominees := True
+  appropriateExpertise := True
+  termsEstablishedByNationalLegislation := True
+  presidentMayRemoveForMisconductIncapacityOrIncompetence := True
+  memberActuallyRemoved := False
+  removalGroundIsMisconductIncapacityOrIncompetence := False
+
+theorem section221_valid_composition_has_nine_members :
+    section221_valid_commission_composition.valid ∧
+    section221_valid_commission_composition.chairpersonAndDeputyChairperson +
+      section221_valid_commission_composition.premierConsultationAppointments +
+      section221_valid_commission_composition.organisedLocalGovernmentConsultationAppointments +
+      section221_valid_commission_composition.otherAppointments = 9 := by
+  simp [FinancialAndFiscalCommissionComposition.valid,
+    section221_valid_commission_composition]
+
+def section221_invalid_commission_composition_overcounts_premier_nominees :
+    FinancialAndFiscalCommissionComposition where
+  chairpersonAndDeputyChairperson := 2
+  premierConsultationAppointments := 4
+  organisedLocalGovernmentConsultationAppointments := 2
+  otherAppointments := 2
+  allAppointedByPresident := True
+  listsCompiledUnderNationalLaw := True
+  nationalLawProvidesForPremiersParticipationInListCompilation := True
+  nationalLawProvidesForOrganisedLocalGovernmentParticipationInListCompilation := True
+  premiersConsultedOnTheirThreeNominees := True
+  organisedLocalGovernmentConsultedOnItsTwoNominees := True
+  appropriateExpertise := True
+  termsEstablishedByNationalLegislation := True
+  presidentMayRemoveForMisconductIncapacityOrIncompetence := True
+  memberActuallyRemoved := False
+  removalGroundIsMisconductIncapacityOrIncompetence := False
+
+theorem section221_commission_composition_must_match_nine_member_allocation :
+    ¬ section221_invalid_commission_composition_overcounts_premier_nominees.valid := by
+  simp [FinancialAndFiscalCommissionComposition.valid,
+    section221_invalid_commission_composition_overcounts_premier_nominees]
+
+def section221_invalid_removal_without_constitutional_ground :
+    FinancialAndFiscalCommissionComposition where
+  chairpersonAndDeputyChairperson := 2
+  premierConsultationAppointments := 3
+  organisedLocalGovernmentConsultationAppointments := 2
+  otherAppointments := 2
+  allAppointedByPresident := True
+  listsCompiledUnderNationalLaw := True
+  nationalLawProvidesForPremiersParticipationInListCompilation := True
+  nationalLawProvidesForOrganisedLocalGovernmentParticipationInListCompilation := True
+  premiersConsultedOnTheirThreeNominees := True
+  organisedLocalGovernmentConsultedOnItsTwoNominees := True
+  appropriateExpertise := True
+  termsEstablishedByNationalLegislation := True
+  presidentMayRemoveForMisconductIncapacityOrIncompetence := True
+  memberActuallyRemoved := True
+  removalGroundIsMisconductIncapacityOrIncompetence := False
+
+theorem section221_actual_removal_requires_one_of_three_grounds :
+    ¬ section221_invalid_removal_without_constitutional_ground.valid := by
+  simp [FinancialAndFiscalCommissionComposition.valid,
+    section221_invalid_removal_without_constitutional_ground]
+
 /-- Section 222: regular FFC reports to Parliament and provincial
 legislatures. -/
 structure FinancialAndFiscalCommissionReporting where
