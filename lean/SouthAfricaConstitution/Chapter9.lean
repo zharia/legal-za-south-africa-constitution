@@ -502,7 +502,6 @@ structure AuditorGeneralFunctions where
   auditsNationalAndProvincialDepartments : Prop
   auditsMunicipalities : Prop
   auditsOtherStatutorilyRequiredEntities : Prop
-  mayAuditPubliclyFundedOrPublicPurposeEntities : Prop
   reportsToInterestedLegislatures : Prop
   reportsMadePublic : Prop
   nationalLegislationPrescribesAdditionalPowers : Prop
@@ -769,12 +768,14 @@ def CulturalCommissionComposition.valid
 /-- Section 188(2): discretionary audits extend to publicly funded and
 public-purpose money-receiving institutions. -/
 structure AuditorGeneralDiscretionaryAudit where
+  subjectToAnyLegislation : Prop
   institutionFundedByNationalOrProvincialRevenueFundOrMunicipality : Prop
   institutionAuthorisedByLawToReceivePublicPurposeMoney : Prop
   auditAndReportOnAccountsAndFinancialManagement : Prop
 
 def AuditorGeneralDiscretionaryAudit.withinPower
     (a : AuditorGeneralDiscretionaryAudit) : Prop :=
+  a.subjectToAnyLegislation ∧
   (a.institutionFundedByNationalOrProvincialRevenueFundOrMunicipality ∨
     a.institutionAuthorisedByLawToReceivePublicPurposeMoney) ∧
   a.auditAndReportOnAccountsAndFinancialManagement
@@ -1075,9 +1076,22 @@ theorem section188_mandatory_audit_scope
 remain alternatives, and the audit is discretionary. -/
 theorem section188_discretionary_audit_scope
     (a : AuditorGeneralDiscretionaryAudit) (h : a.withinPower) :
+    a.subjectToAnyLegislation ∧
     (a.institutionFundedByNationalOrProvincialRevenueFundOrMunicipality ∨
       a.institutionAuthorisedByLawToReceivePublicPurposeMoney) ∧
     a.auditAndReportOnAccountsAndFinancialManagement := h
+
+def section188_discretionary_audit_without_legislative_compliance :
+    AuditorGeneralDiscretionaryAudit where
+  subjectToAnyLegislation := False
+  institutionFundedByNationalOrProvincialRevenueFundOrMunicipality := True
+  institutionAuthorisedByLawToReceivePublicPurposeMoney := False
+  auditAndReportOnAccountsAndFinancialManagement := True
+
+theorem section188_discretionary_audit_is_subject_to_legislation :
+    ¬ section188_discretionary_audit_without_legislative_compliance.withinPower := by
+  simp [AuditorGeneralDiscretionaryAudit.withinPower,
+    section188_discretionary_audit_without_legislative_compliance]
 
 /-- Section 188(3): reports are directed to legislatures with a direct interest,
 other nationally prescribed authorities, and the public. -/
