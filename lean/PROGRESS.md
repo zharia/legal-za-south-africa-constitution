@@ -9187,3 +9187,11 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - Updated the Section 87 audit and remediation row to include the affirmation witnesses and to distinguish the oath-only closing clause from solemn affirmation. Audit commit 989c58ce13c76ed3f1ed95548ee829026d710eca; queue commit 33804e509be73aee935a4237cb277a6415b30ec8. Both provisions remain PARTIAL under the Chapter 5 doctrinal-review gate.
 - Exact-head verification including the latest Section 87 audit/queue and documentation commits is pending. Next sequential source unit: section 88.
 - Legal currency remains HISTORICAL_SOURCE_ONLY; actual election/oath events and day-counting evidence remain external.
+
+
+## 26 December 2026 — Section 88 vacancy-period scope and proof correction
+
+- Section 88's term-limit model now explicitly constrains a counted partial-vacancy period to a person elected to fill a presidential vacancy. This prevents an internally incoherent record from counting a supposed vacancy interval when no vacancy-filling election occurred.
+- Added a theorem deriving that any counted partial-vacancy period entails election to fill a vacancy, plus a countermodel rejecting a counted partial period without that election.
+- Exact-head workflow 8061 compiled the Lean targets but exposed a stale projection in the pre-existing theorem extracting the exclusion rule: the new conjunction changed the projection from h.2.2 to h.2.2.1. Corrected in commit c051f17750359547fd7099ae42c83a237531f834. Exact-head verification is pending.
+- Section 88's two audit rows remain PARTIAL pending proof verification and audit/queue declaration synchronisation.
