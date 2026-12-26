@@ -2777,13 +2777,13 @@ dealt with in the Constitution; the listed subjects remain permissive. -/
 def OtherAdministrationOfJusticeMatters.permitted
     (m : OtherAdministrationOfJusticeMatters) : Prop :=
   m.valid ∧
-    (m.matterNotDealtWithInConstitution →
-      m.nationalLegislationMayProvideForMatter)
+    (m.nationalLegislationMayProvideForMatter ↔
+      m.matterNotDealtWithInConstitution)
 
 theorem section180_residual_legislation_requires_unaddressed_matter
     (m : OtherAdministrationOfJusticeMatters) (h : m.permitted)
     (hUnaddressed : m.matterNotDealtWithInConstitution) :
-    m.nationalLegislationMayProvideForMatter := h.2 hUnaddressed
+    m.nationalLegislationMayProvideForMatter := h.2.mpr hUnaddressed
 
 /-- A residual administration-of-justice matter may remain unlegislated:
 section 180 grants legislative competence but does not impose a duty to
@@ -2805,6 +2805,22 @@ theorem section180_residual_legislative_permission_does_not_compel_enactment :
   simp [OtherAdministrationOfJusticeMatters.permitted,
     OtherAdministrationOfJusticeMatters.valid,
     section180_residual_matter_left_unlegislated]
+
+def section180_matter_already_dealt_with_but_claims_residual_power :
+    OtherAdministrationOfJusticeMatters where
+  matterConcerningAdministrationOfJustice := True
+  matterNotDealtWithInConstitution := False
+  nationalLegislationMayProvideForMatter := True
+  nationalLegislationEnactedForMatter := False
+  mayProvideForJudicialTraining := True
+  mayProvideForJudicialComplaintsProcedures := True
+  mayProvideForNonJudicialParticipationInCourtDecisions := True
+
+theorem section180_residual_power_unavailable_for_matter_already_dealt_with :
+    ¬ section180_matter_already_dealt_with_but_claims_residual_power.permitted := by
+  simp [OtherAdministrationOfJusticeMatters.permitted,
+    OtherAdministrationOfJusticeMatters.valid,
+    section180_matter_already_dealt_with_but_claims_residual_power]
 
 
 /-! ## Seventeenth Amendment: judicial-system restructuring
