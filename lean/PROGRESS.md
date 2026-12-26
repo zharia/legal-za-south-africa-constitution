@@ -9513,3 +9513,12 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - Corrected the clause-audit trace: the prior 131(1)(b) row referenced the Speaker-tier theorem rather than the second-tier theorem. Updated all six section 131 audit and remediation rows (audit 080882464a3cdc5ffd448f4ff7c7c5924054cf00; queue 2e7186686f476b7886a6a3951614b0b935df31d0).
 - Code commits: model refinement 99c4e17d705d2d68624b32d7ddf69bb93ffb3929; witness refinement b42d05b5d1dc07d1b56047e61184a0e4aabdc0c3. Exact-head Lean CI after the final audit/queue/documentation synchronisation remains pending.
 - Section 131 remains PARTIAL / HISTORICAL_SOURCE_ONLY for the identity, availability, designation, provincial-law compliance and oath facts of a real succession.
+
+## 26 December 2026 — Sections 127–128 Premier powers and election boundaries
+
+- Section 127's six subsection (2) Premier function classes are now proved to form a closed, distinct catalogue, while preserving subsection (1)'s non-exhaustive source of additional powers in the Constitution and legislation.
+- Retained the source requirement for each exercised Premier function and the separate requirement that a provincial referendum comply with national legislation.
+- Section 128's existing full Schedule 3 Part A process and correct provincial-legislature forum are retained. Added vacancy-election boundary witnesses: day 30 is valid; day 31 is invalid; a vacancy election without a date determined by the Chief Justice is invalid.
+- Updated all 11 Section 127–128 audit and remediation rows (audit 51377d5d8f4893a73c4fcd5e86d0ee2769ff8d39; queue 1bd605f4e465eab7ea38cfda966227424c8074a8).
+- Code commit: e13eaf9332261921eb0d17e1885db75f3e1b62ef. Exact-head Lean CI after audit/queue/documentation synchronisation remains pending.
+- Sections 127–128 remain PARTIAL / HISTORICAL_SOURCE_ONLY for the source and validity of particular Premier functions, election events, candidate eligibility and real-world compliance.
