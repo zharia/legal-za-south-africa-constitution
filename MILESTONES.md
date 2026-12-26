@@ -5394,3 +5394,11 @@ Sections 213, 214 and 217 were advanced to MODELLED across 25 numbered clause re
 - Repaired brittle actor-specific theorem projections; updated all seven audit and remediation records and the canonical coverage register.
 - Updated the Chapter 13 coverage generator and report. Chapter 13 is 61 MODELLED / 51 PARTIAL; aggregate is 691 MODELLED / 929 PARTIAL / 80 UNASSESSED.
 - Legal currency remains HISTORICAL_SOURCE_ONLY. Exact-head CI pending. Next target: Section 220.
+
+## 27 December 2026 — Sections 220–221 source-bounded completion
+
+- Section 220: formalised FFC remit and recipients, independence, impartiality, statutory operation and consideration of relevant factors, with three negative boundary cases.
+- Section 221: formalised the nine-member composition, Presidential appointment, consultation and list-compilation participation, expertise, statutory tenure and limited removal grounds. Added a positive witness and negative overcount/removal witnesses.
+- Updated three Section 220 and nine Section 221 audit/queue records, canonical coverage, Chapter 13 generator and report. The unnumbered Section 221(1A) lead-in remains separately modelled.
+- Chapter 13: 73 MODELLED / 39 PARTIAL. Aggregate: 703 MODELLED / 917 PARTIAL / 80 UNASSESSED. Legal currency remains HISTORICAL_SOURCE_ONLY.
+- Exact-head CI pending. Next target: Section 222.
