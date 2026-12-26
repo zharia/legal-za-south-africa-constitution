@@ -4869,3 +4869,11 @@ Next canonical work: section 46.
 - Workflow 8093 compiled the Lean model and passed all checks through coverage, then found a queue-column alignment error in the eight Section 90 remediation rows.
 - Restored each row's line range, summary and declaration-reference field from its matching Chapter 5 audit row; preserved evidence gaps, currency and OPEN status. Correction commit `01766deae69775cc89fd4d18be4f3e60d5fc673a`.
 - Exact-head CI on the corrected queue and documentation head remains required.
+
+
+## 26 December 2026 — Section 90 queue trace repair (exact-head verification pending)
+
+- Workflow 8099 built all 37 Lean targets and passed source, coverage, amendment, schedule, chapter-audit and generated-report checks.
+- The only failure was remediation-queue parity: the evidence-gap field for Section 90 clause 90(1) did not match its Chapter 5 audit row.
+- Corrected that single queue field from the audit record verbatim in commit `b34defa8b90908cd5c1ac212ea33c01df89efaab`; no model or status changes were made.
+- Exact-head CI on the corrected commit is still required. Section 90 remains PARTIAL / HISTORICAL_SOURCE_ONLY. Section 91 is next only after the correction passes.
