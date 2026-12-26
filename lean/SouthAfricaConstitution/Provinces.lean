@@ -4286,7 +4286,10 @@ def section109_exact_half_vote_is_not_a_majority :
 theorem section109_exact_half_vote_does_not_trigger_dissolution :
     section109_exact_half_vote_is_not_a_majority.valid ∧
     ¬ section109_exact_half_vote_is_not_a_majority.premierMustDissolve := by
-  constructor <;> decide
+  constructor
+  · simp [ProvincialLegislatureDissolution.valid,
+      section109_exact_half_vote_is_not_a_majority]
+  · simp [section109_exact_half_vote_is_not_a_majority]
 
 /-- A vacancy that has existed for only 29 days has not yet reached the
 constitutional 30-day failure trigger. -/
@@ -4305,7 +4308,10 @@ def section109_vacancy_at_day_29 :
 theorem section109_day_29_does_not_trigger_acting_premier_dissolution :
     section109_vacancy_at_day_29.valid ∧
     ¬ section109_vacancy_at_day_29.actingPremierMustDissolve := by
-  constructor <;> decide
+  constructor
+  · simp [ProvincialLegislatureDissolution.valid,
+      section109_vacancy_at_day_29]
+  · simp [section109_vacancy_at_day_29]
 
 /-- At day 30, a vacancy still unfilled within the constitutional period
 activates the Acting Premier's mandatory dissolution duty. -/
@@ -4324,7 +4330,10 @@ def section109_vacancy_at_day_30 :
 theorem section109_day_30_failure_triggers_acting_premier_dissolution :
     section109_vacancy_at_day_30.valid ∧
     section109_vacancy_at_day_30.actingPremierMustDissolve := by
-  constructor <;> decide
+  constructor
+  · simp [ProvincialLegislatureDissolution.valid,
+      section109_vacancy_at_day_30]
+  · simp [section109_vacancy_at_day_30]
 
 /-- Sections 110–111: first sitting, ordinary and extraordinary sittings,
 Speaker/Deputy Speaker elections, presiding authority, Schedule 3 procedure,
