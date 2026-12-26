@@ -95,6 +95,75 @@ def section85ExecutiveFunctions : List ExecutiveFunction :=
   , .coordinateDepartmentsAndAdministrations, .prepareAndInitiateLegislation
   , .otherConstitutionalOrStatutoryExecutiveFunction ]
 
+/-- The five executive-function classes form an exhaustive,
+duplicate-free enumeration. -/
+theorem section85_executive_functions_are_nodup :
+    section85ExecutiveFunctions.Nodup := by
+  decide
+
+theorem section85_every_executive_function_is_enumerated
+    (f : ExecutiveFunction) :
+    f ∈ section85ExecutiveFunctions := by
+  cases f <;> simp [section85ExecutiveFunctions]
+
+/-- Positive witness: the President holds executive authority, exercises
+it with Cabinet, and the default implementation duty and all four other
+listed function classes are present. -/
+def section85_complete_authority_witness : NationalExecutiveAuthority where
+  authorityVestedInPresident := True
+  exercisedWithOtherCabinetMembers := True
+  constitutionProvidesOtherwiseForLegislationImplementation := False
+  actProvidesOtherwiseForLegislationImplementation := False
+  nationalLegislationImplementation := True
+  policyDevelopmentAndImplementation := True
+  departmentalCoordination := True
+  preparationAndInitiationOfLegislation := True
+  otherConstitutionalOrStatutoryExecutiveFunction := True
+  otherExecutiveFunctionProvidedByConstitutionOrNationalLegislation := True
+
+theorem section85_complete_authority_witness_is_valid :
+    section85_complete_authority_witness.valid := by
+  simp [NationalExecutiveAuthority.valid,
+    section85_complete_authority_witness]
+
+/-- Countermodel: the executive authority is not vested in the President. -/
+def section85_authority_without_presidential_vesting :
+    NationalExecutiveAuthority :=
+  { section85_complete_authority_witness with
+    authorityVestedInPresident := False }
+
+theorem section85_presidential_vesting_is_required :
+    ¬ section85_authority_without_presidential_vesting.valid := by
+  simp [NationalExecutiveAuthority.valid,
+    section85_authority_without_presidential_vesting,
+    section85_complete_authority_witness]
+
+/-- Countermodel: executive authority is not exercised together with
+the other members of Cabinet. -/
+def section85_authority_without_cabinet_exercise :
+    NationalExecutiveAuthority :=
+  { section85_complete_authority_witness with
+    exercisedWithOtherCabinetMembers := False }
+
+theorem section85_cabinet_exercise_is_required :
+    ¬ section85_authority_without_cabinet_exercise.valid := by
+  simp [NationalExecutiveAuthority.valid,
+    section85_authority_without_cabinet_exercise,
+    section85_complete_authority_witness]
+
+/-- Countermodel: an asserted additional executive function has no
+constitutional or national-legislation source. -/
+def section85_other_function_without_source :
+    NationalExecutiveAuthority :=
+  { section85_complete_authority_witness with
+    otherExecutiveFunctionProvidedByConstitutionOrNationalLegislation := False }
+
+theorem section85_other_function_requires_constitutional_or_national_source :
+    ¬ section85_other_function_without_source.valid := by
+  simp [NationalExecutiveAuthority.valid,
+    section85_other_function_without_source,
+    section85_complete_authority_witness]
+
 /-- A positive witness schema for every enumerated presidential function.
 The constitutional/legislative source is explicit; the two special
 conditions are supplied without being imposed on unrelated functions. -/
@@ -137,6 +206,7 @@ structure NationalExecutiveAuthority where
   departmentalCoordination : Prop
   preparationAndInitiationOfLegislation : Prop
   otherConstitutionalOrStatutoryExecutiveFunction : Prop
+  otherExecutiveFunctionProvidedByConstitutionOrNationalLegislation : Prop
 
 def NationalExecutiveAuthority.valid
     (a : NationalExecutiveAuthority) : Prop :=
@@ -146,7 +216,8 @@ def NationalExecutiveAuthority.valid
     a.nationalLegislationImplementation) ∧
   a.policyDevelopmentAndImplementation ∧ a.departmentalCoordination ∧
   a.preparationAndInitiationOfLegislation ∧
-  a.otherConstitutionalOrStatutoryExecutiveFunction
+  a.otherConstitutionalOrStatutoryExecutiveFunction →
+    a.otherExecutiveFunctionProvidedByConstitutionOrNationalLegislation
 
 /-- A concrete valid Schedule 3 Part A process for a presidential
 single-candidate election. The reusable process supplies the detailed
@@ -1776,10 +1847,13 @@ theorem section85_exception_preserves_other_executive_functions
     a.policyDevelopmentAndImplementation ∧
     a.departmentalCoordination ∧
     a.preparationAndInitiationOfLegislation ∧
-    a.otherConstitutionalOrStatutoryExecutiveFunction := by
+    a.otherConstitutionalOrStatutoryExecutiveFunction ∧
+    (a.otherConstitutionalOrStatutoryExecutiveFunction →
+      a.otherExecutiveFunctionProvidedByConstitutionOrNationalLegislation) := by
   rcases h with ⟨hVested, hTogether, _hImplementation, hPolicy,
-    hCoordination, hPreparation, hOther⟩
-  exact ⟨hVested, hTogether, hPolicy, hCoordination, hPreparation, hOther⟩
+    hCoordination, hPreparation, hOther, hOtherSource⟩
+  exact ⟨hVested, hTogether, hPolicy, hCoordination, hPreparation,
+    hOther, hOtherSource⟩
 
 /-- A constitutional exception may displace the default implementation
 duty without displacing the President's other section 85 functions. -/
@@ -1794,6 +1868,7 @@ def section85_constitutional_implementation_exception :
   departmentalCoordination := True
   preparationAndInitiationOfLegislation := True
   otherConstitutionalOrStatutoryExecutiveFunction := True
+  otherExecutiveFunctionProvidedByConstitutionOrNationalLegislation := True
 
 theorem section85_constitutional_exception_is_valid :
     section85_constitutional_implementation_exception.valid := by
