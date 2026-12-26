@@ -12876,6 +12876,27 @@ theorem section75_assembly_passage_requires_ncop_referral
     p.assemblyPassedBill ∧ p.referredToNCOP :=
   ⟨h.2.2.1, h.2.2.2.1⟩
 
+/-- Countermodel: a constitutional-amendment Bill is incorrectly
+routed through the ordinary section 75 procedure. -/
+def section75_section74_bill_wrongly_routed_countermodel :
+    Section75OrdinaryBillProcess where
+  billSubjectToSection74Procedure := True
+  billSubjectToSection76Procedure := False
+  assemblyPassedBill := True
+  referredToNCOP := True
+  councilDecision := .passedWithoutAmendment
+  billSubmittedForAssentWithoutAmendment := True
+  assemblyReconsidersBill := False
+  assemblyTakesCouncilAmendmentsIntoAccount := False
+  assemblyPassesAgainWithOrWithoutAmendments := False
+  assemblyDecidesNotToProceed := False
+  passedBillSubmittedForAssent := False
+
+theorem section75_section74_bill_cannot_use_section75_route :
+    ¬ section75_section74_bill_wrongly_routed_countermodel.valid := by
+  simp [Section75OrdinaryBillProcess.valid,
+    section75_section74_bill_wrongly_routed_countermodel]
+
 def section75_section76_bill_wrongly_routed_countermodel :
     Section75OrdinaryBillProcess where
   billSubjectToSection74Procedure := False
@@ -13146,6 +13167,27 @@ theorem section75_assent_without_unamended_council_passage_is_invalid :
     ¬ section75_assent_without_unamended_council_passage_countermodel.valid := by
   simp [Section75OrdinaryBillProcess.valid,
     section75_assent_without_unamended_council_passage_countermodel]
+
+/-- Countermodel: after reconsideration, the Assembly passes the Bill
+again but it is not submitted to the President for assent. -/
+def section75_missing_assent_after_assembly_passage_countermodel :
+    Section75OrdinaryBillProcess where
+  billSubjectToSection74Procedure := False
+  billSubjectToSection76Procedure := False
+  assemblyPassedBill := True
+  referredToNCOP := True
+  councilDecision := .rejected
+  billSubmittedForAssentWithoutAmendment := False
+  assemblyReconsidersBill := True
+  assemblyTakesCouncilAmendmentsIntoAccount := False
+  assemblyPassesAgainWithOrWithoutAmendments := True
+  assemblyDecidesNotToProceed := False
+  passedBillSubmittedForAssent := False
+
+theorem section75_assembly_passage_under_paragraph_c_requires_assent :
+    ¬ section75_missing_assent_after_assembly_passage_countermodel.valid := by
+  simp [Section75OrdinaryBillProcess.valid,
+    section75_missing_assent_after_assembly_passage_countermodel]
 
 /-- Countermodel: the Assembly both passes again and decides not to proceed.
 Those outcomes are mutually exclusive. -/
