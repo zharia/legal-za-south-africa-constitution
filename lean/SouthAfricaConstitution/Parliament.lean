@@ -12067,6 +12067,13 @@ inductive Section74IntroductionContext where
   | assemblyInRecess
   deriving DecidableEq, Repr
 
+/-- Section 74(6) distinguishes written comments received from the public
+from those received from provincial legislatures. -/
+inductive Section74WrittenCommentSource where
+  | public
+  | provincialLegislature
+  deriving DecidableEq, Repr
+
 /-- Section 74(5)–(7): detailed publication, consultation, comment-tabling
 and cooling-off duties. The timing origin depends on whether the Assembly
 is sitting or in recess when the Bill is introduced. -/
@@ -12074,6 +12081,7 @@ structure Section74DetailedPublicProcess where
   amendmentVote : ConstitutionalAmendmentVote
   intendedToIntroduceUnderSection73_2 : Prop
   particularsPublishedInNationalGovernmentGazette : Prop
+  particularsPublishedForPublicComment : Prop
   publicationCompliesWithAssemblyRules : Prop
   daysBetweenPublicationAndIntroduction : Nat
   particularsSubmittedToProvincialLegislaturesForViews : Prop
@@ -12081,9 +12089,9 @@ structure Section74DetailedPublicProcess where
   particularsSubmittedToNCOPForPublicDebate : Prop
   submissionCompliesWithNCOPRules : Prop
   billIntroduced : Prop
-  writtenCommentsReceived : Prop
-  writtenCommentsSubmittedToSpeakerForTabling : Prop
-  writtenCommentsSubmittedToNCOPChairpersonForTabling : Prop
+  writtenCommentsReceived : Section74WrittenCommentSource → Prop
+  writtenCommentsSubmittedToSpeakerForTabling : Section74WrittenCommentSource → Prop
+  writtenCommentsSubmittedToNCOPChairpersonForTabling : Section74WrittenCommentSource → Prop
   introductionContext : Section74IntroductionContext
   daysFromIntroductionToAssemblyVote : Nat
   daysFromTablingToAssemblyVote : Nat
@@ -12104,6 +12112,7 @@ def Section74DetailedPublicProcess.valid
     (p : Section74DetailedPublicProcess) : Prop :=
   (p.intendedToIntroduceUnderSection73_2 →
     p.particularsPublishedInNationalGovernmentGazette ∧
+    p.particularsPublishedForPublicComment ∧
     p.publicationCompliesWithAssemblyRules ∧
     p.daysBetweenPublicationAndIntroduction ≥ 30 ∧
     p.particularsSubmittedToProvincialLegislaturesForViews ∧
@@ -12113,11 +12122,11 @@ def Section74DetailedPublicProcess.valid
       p.particularsSubmittedToNCOPForPublicDebate ∧
       p.submissionCompliesWithNCOPRules)) ∧
   (p.billIntroduced →
-    (p.writtenCommentsReceived →
-      p.writtenCommentsSubmittedToSpeakerForTabling)) ∧
+    ∀ source, p.writtenCommentsReceived source →
+      p.writtenCommentsSubmittedToSpeakerForTabling source) ∧
   (p.billIntroduced →
-    (p.ncopApprovalRequired ∧ p.writtenCommentsReceived →
-      p.writtenCommentsSubmittedToNCOPChairpersonForTabling)) ∧
+    ∀ source, p.ncopApprovalRequired ∧ p.writtenCommentsReceived source →
+      p.writtenCommentsSubmittedToNCOPChairpersonForTabling source) ∧
   (p.billIntroduced →
     match p.introductionContext with
     | .assemblySitting => p.daysFromIntroductionToAssemblyVote ≥ 30
@@ -12142,6 +12151,7 @@ def section74_detailed_public_process_baseline : Section74DetailedPublicProcess 
       affectedProvinceApprovalObtained := False }
   intendedToIntroduceUnderSection73_2 := True
   particularsPublishedInNationalGovernmentGazette := True
+  particularsPublishedForPublicComment := True
   publicationCompliesWithAssemblyRules := True
   daysBetweenPublicationAndIntroduction := 30
   particularsSubmittedToProvincialLegislaturesForViews := True
@@ -12149,9 +12159,9 @@ def section74_detailed_public_process_baseline : Section74DetailedPublicProcess 
   particularsSubmittedToNCOPForPublicDebate := True
   submissionCompliesWithNCOPRules := True
   billIntroduced := True
-  writtenCommentsReceived := True
-  writtenCommentsSubmittedToSpeakerForTabling := True
-  writtenCommentsSubmittedToNCOPChairpersonForTabling := True
+  writtenCommentsReceived := fun _ => True
+  writtenCommentsSubmittedToSpeakerForTabling := fun _ => True
+  writtenCommentsSubmittedToNCOPChairpersonForTabling := fun _ => True
   introductionContext := .assemblySitting
   daysFromIntroductionToAssemblyVote := 30
   daysFromTablingToAssemblyVote := 30
@@ -12241,12 +12251,28 @@ theorem section74_5_public_debate_is_required_when_approval_is_not :
     ConstitutionalAmendmentVote.provinceApprovalRequired,
     ConstitutionalAmendmentVote.otherAmendmentNCOPApprovalTrigger]
 
+/-- Section 74(5)(a): Gazette publication must be made for public
+comment, not merely published in the correct medium. -/
+def section74_5_publication_not_for_public_comment_countermodel :
+    Section74DetailedPublicProcess :=
+  { section74_detailed_public_process_baseline with
+    particularsPublishedForPublicComment := False }
+
+theorem section74_5_publication_must_invite_public_comment :
+    ¬ section74_5_publication_not_for_public_comment_countermodel.valid := by
+  simp [Section74DetailedPublicProcess.valid,
+    section74_5_publication_not_for_public_comment_countermodel,
+    section74_detailed_public_process_baseline,
+    Section74DetailedPublicProcess.ncopApprovalRequired,
+    ConstitutionalAmendmentVote.provinceApprovalRequired,
+    ConstitutionalAmendmentVote.otherAmendmentNCOPApprovalTrigger]
+
 /-- Section 74(6)(a): received written comments must be submitted to the
 Speaker for tabling when the Bill is introduced. -/
 def section74_6_missing_speaker_tabling_countermodel :
     Section74DetailedPublicProcess :=
   { section74_detailed_public_process_baseline with
-    writtenCommentsSubmittedToSpeakerForTabling := False }
+    writtenCommentsSubmittedToSpeakerForTabling := fun _ => False }
 
 theorem section74_6_speaker_tabling_is_required :
     ¬ section74_6_missing_speaker_tabling_countermodel.valid := by
@@ -12257,12 +12283,41 @@ theorem section74_6_speaker_tabling_is_required :
     ConstitutionalAmendmentVote.provinceApprovalRequired,
     ConstitutionalAmendmentVote.otherAmendmentNCOPApprovalTrigger]
 
+
+/-- Independent countermodel: public comments are received but not
+submitted to the Speaker for tabling. -/
+def section74_6_missing_public_comments_speaker_tabling_countermodel :
+    Section74DetailedPublicProcess :=
+  { section74_detailed_public_process_baseline with
+    writtenCommentsSubmittedToSpeakerForTabling :=
+      fun source => source = .provincialLegislature }
+
+theorem section74_6_public_comments_must_be_tabled_with_speaker :
+    ¬ section74_6_missing_public_comments_speaker_tabling_countermodel.valid := by
+  intro h
+  have hPublic := h.2.2.1 True.intro .public True.intro
+  exact hPublic
+
+/-- Independent countermodel: provincial-legislature comments are received
+but not submitted to the Speaker for tabling. -/
+def section74_6_missing_provincial_comments_speaker_tabling_countermodel :
+    Section74DetailedPublicProcess :=
+  { section74_detailed_public_process_baseline with
+    writtenCommentsSubmittedToSpeakerForTabling :=
+      fun source => source = .public }
+
+theorem section74_6_provincial_comments_must_be_tabled_with_speaker :
+    ¬ section74_6_missing_provincial_comments_speaker_tabling_countermodel.valid := by
+  intro h
+  have hProvincial := h.2.2.1 True.intro .provincialLegislature True.intro
+  exact hProvincial
+
 /-- Section 74(6)(b): for amendments requiring NCOP approval, received
 written comments must also be submitted to the Council Chairperson. -/
 def section74_6_missing_ncop_chairperson_tabling_countermodel :
     Section74DetailedPublicProcess :=
   { section74_detailed_ncop_approval_process_baseline with
-    writtenCommentsSubmittedToNCOPChairpersonForTabling := False }
+    writtenCommentsSubmittedToNCOPChairpersonForTabling := fun _ => False }
 
 theorem section74_6_ncop_chairperson_tabling_is_required :
     ¬ section74_6_missing_ncop_chairperson_tabling_countermodel.valid := by
@@ -12273,6 +12328,35 @@ theorem section74_6_ncop_chairperson_tabling_is_required :
     Section74DetailedPublicProcess.ncopApprovalRequired,
     ConstitutionalAmendmentVote.provinceApprovalRequired,
     ConstitutionalAmendmentVote.otherAmendmentNCOPApprovalTrigger]
+
+
+/-- Independent countermodel: public comments are received but not
+submitted to the NCOP Chairperson where Council approval is required. -/
+def section74_6_missing_public_comments_chairperson_tabling_countermodel :
+    Section74DetailedPublicProcess :=
+  { section74_detailed_ncop_approval_process_baseline with
+    writtenCommentsSubmittedToNCOPChairpersonForTabling :=
+      fun source => source = .provincialLegislature }
+
+theorem section74_6_public_comments_must_be_tabled_with_chairperson :
+    ¬ section74_6_missing_public_comments_chairperson_tabling_countermodel.valid := by
+  intro h
+  have hPublic := h.2.2.2.1 True.intro .public ⟨True.intro, True.intro⟩
+  exact hPublic
+
+/-- Independent countermodel: provincial-legislature comments are received
+but not submitted to the NCOP Chairperson where Council approval is required. -/
+def section74_6_missing_provincial_comments_chairperson_tabling_countermodel :
+    Section74DetailedPublicProcess :=
+  { section74_detailed_ncop_approval_process_baseline with
+    writtenCommentsSubmittedToNCOPChairpersonForTabling :=
+      fun source => source = .public }
+
+theorem section74_6_provincial_comments_must_be_tabled_with_chairperson :
+    ¬ section74_6_missing_provincial_comments_chairperson_tabling_countermodel.valid := by
+  intro h
+  have hProvincial := h.2.2.2.1 True.intro .provincialLegislature ⟨True.intro, True.intro⟩
+  exact hProvincial
 
 /-- Section 74(7): a Bill introduced while the Assembly is sitting
 cannot be put to a vote within the 30-day period from introduction. -/
@@ -12330,17 +12414,19 @@ theorem section74_5_public_debate_is_required_when_ncop_approval_is_not
 theorem section74_6_written_comments_are_tabled
     (p : Section74DetailedPublicProcess) (h : p.valid)
     (hIntroduced : p.billIntroduced)
-    (hComments : p.writtenCommentsReceived) :
-    p.writtenCommentsSubmittedToSpeakerForTabling :=
-  h.2.2.1 hIntroduced hComments
+    (source : Section74WrittenCommentSource)
+    (hComments : p.writtenCommentsReceived source) :
+    p.writtenCommentsSubmittedToSpeakerForTabling source :=
+  h.2.2.1 hIntroduced source hComments
 
 theorem section74_6_covered_comments_are_tabled_with_ncop_chairperson
     (p : Section74DetailedPublicProcess) (h : p.valid)
     (hIntroduced : p.billIntroduced)
     (hCovered : p.ncopApprovalRequired)
-    (hComments : p.writtenCommentsReceived) :
-    p.writtenCommentsSubmittedToNCOPChairpersonForTabling :=
-  h.2.2.2.1 hIntroduced ⟨hCovered, hComments⟩
+    (source : Section74WrittenCommentSource)
+    (hComments : p.writtenCommentsReceived source) :
+    p.writtenCommentsSubmittedToNCOPChairpersonForTabling source :=
+  h.2.2.2.1 hIntroduced source ⟨hCovered, hComments⟩
 
 theorem section74_7_vote_cooling_off_period_is_at_least_30_days
     (p : Section74DetailedPublicProcess) (h : p.valid)
@@ -12375,9 +12461,9 @@ def section74_7_vote_within_29_days_countermodel :
   particularsSubmittedToNCOPForPublicDebate := False
   submissionCompliesWithNCOPRules := False
   billIntroduced := True
-  writtenCommentsReceived := False
-  writtenCommentsSubmittedToSpeakerForTabling := False
-  writtenCommentsSubmittedToNCOPChairpersonForTabling := False
+  writtenCommentsReceived := fun _ => False
+  writtenCommentsSubmittedToSpeakerForTabling := fun _ => False
+  writtenCommentsSubmittedToNCOPChairpersonForTabling := fun _ => False
   introductionContext := .assemblySitting
   daysFromIntroductionToAssemblyVote := 29
   daysFromTablingToAssemblyVote := 30
