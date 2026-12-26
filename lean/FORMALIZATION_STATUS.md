@@ -390,3 +390,8 @@ The seven Section 85 clause records remain PARTIAL pending final exact-head veri
 ## Section 86 continuation checkpoint — 26 December 2026
 
 The existing presidential-election model is being tightened against the pinned source. It now explicitly requires the candidate category stated in section 86(1), and separately requires the Chief Justice to determine the time and date of a vacancy election under section 86(3), in addition to the thirty-day maximum. All six existing election witnesses/countermodels were updated; two independent countermodels reject omission of the new requirements. The three Section 86 audit rows remain PARTIAL pending exact-head verification and trace synchronisation. Legal currency remains HISTORICAL_SOURCE_ONLY.
+
+
+## Section 86 verification checkpoint — 26 December 2026
+
+Exact-head workflow 8035 passed all 37 Lean targets and repository guards, including the expanded Section 86 election model, all 97 Chapter 5 clause audit rows and exact remediation-queue parity. The audit and queue now reference the candidate-category and Chief Justice vacancy-scheduling requirements, their positive/negative witnesses and the ordinary first-sitting boundary witness. All three Section 86 records remain PARTIAL under the Chapter 5 doctrinal-review policy and HISTORICAL_SOURCE_ONLY. A final exact-head run on the fully synchronised documentation/audit head is required before advancing to section 87.
