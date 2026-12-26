@@ -141,7 +141,7 @@ def main() -> None:
             fail(f"line {line}: source range outside en/04.md")
         if row["source_file"] != "en/04.md":
             fail(f"line {line}: unexpected source file")
-        expected_class = "MODELLED" if row["section"] in {"42", "43", "44", "45", "46", "47", "49", "50", "51", "53", "58", "63"} or (row["section"] == "64" and row["clause_path"] in {"6", "7"}) or (row["section"] == "65" and row["clause_path"] in {"1", "1.1", "1.2", "2"}) or (row["section"] == "66" and row["clause_path"] in {"1", "2"}) or (row["section"] == "68" and row["clause_path"] in {"1.1", "1.2"}) or (row["section"] == "69" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "1.4"}) or (row["section"] == "70" and row["clause_path"] in {"1.1", "1.2", "2.1", "2.2", "2.3"}) or (row["section"] == "71" and row["clause_path"] in {"1.1", "1.2.1", "1.2.2", "2", "3"}) or (row["section"] == "72" and row["clause_path"] in {"1.1", "1.2", "1.2.1", "1.2.2", "2"}) or (row["section"] == "52" and row["clause_path"] in {"1", "2", "3", "4", "5"}) or (row["section"] == "55" and row["clause_path"] in {"1", "1.1", "1.2", "2", "2.1", "2.2", "2.2.1", "2.2.2"}) or (row["section"] == "56" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "1.4"}) or (row["section"] == "57" and row["clause_path"] in {"1", "1.1", "1.2", "2", "2.1", "2.2", "2.3", "2.4"}) or (row["section"] == "59" and row["clause_path"] in {"1", "1.1", "1.2", "1.2.1", "1.2.2", "2"}) or (row["section"] == "60" and row["clause_path"] in {"1", "2", "2.1", "2.1.1", "2.1.2", "2.2", "3"}) or (row["section"] == "61" and row["clause_path"] in {"1", "2.1", "2.1.1", "2.1.2", "3", "4"}) else "PARTIAL"
+        expected_class = "MODELLED" if row["section"] in {"42", "43", "44", "45", "46", "47", "49", "50", "51", "53", "58", "63"} or (row["section"] == "64" and row["clause_path"] in {"6", "7"}) or (row["section"] == "65" and row["clause_path"] in {"1", "1.1", "1.2", "2"}) or (row["section"] == "66" and row["clause_path"] in {"1", "2"}) or (row["section"] == "68" and row["clause_path"] in {"1.1", "1.2"}) or (row["section"] == "69" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "1.4"}) or (row["section"] == "70" and row["clause_path"] in {"1.1", "1.2", "2.1", "2.2", "2.3"}) or (row["section"] == "71" and row["clause_path"] in {"1.1", "1.2.1", "1.2.2", "2", "3"}) or (row["section"] == "72" and row["clause_path"] in {"1.1", "1.2", "1.2.1", "1.2.2", "2"}) or (row["section"] == "73" and row["clause_path"] == "1") or (row["section"] == "52" and row["clause_path"] in {"1", "2", "3", "4", "5"}) or (row["section"] == "55" and row["clause_path"] in {"1", "1.1", "1.2", "2", "2.1", "2.2", "2.2.1", "2.2.2"}) or (row["section"] == "56" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "1.4"}) or (row["section"] == "57" and row["clause_path"] in {"1", "1.1", "1.2", "2", "2.1", "2.2", "2.3", "2.4"}) or (row["section"] == "59" and row["clause_path"] in {"1", "1.1", "1.2", "1.2.1", "1.2.2", "2"}) or (row["section"] == "60" and row["clause_path"] in {"1", "2", "2.1", "2.1.1", "2.1.2", "2.2", "3"}) or (row["section"] == "61" and row["clause_path"] in {"1", "2.1", "2.1.1", "2.1.2", "3", "4"}) else "PARTIAL"
         if row["coverage_class"] != expected_class:
             fail(f"line {line}: Chapter 4 coverage class differs from the source-bounded model status")
         if row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
@@ -1028,6 +1028,10 @@ def main() -> None:
                     "Section73UniversalBillIntroduction",
                     "Section73UniversalBillIntroduction.compliant",
                     "section73_1_every_bill_may_be_introduced_in_assembly",
+                    "section73_1_universal_assembly_introduction_permission_witness",
+                    "section73_1_universal_assembly_introduction_permission_is_compliant",
+                    "section73_1_withheld_assembly_introduction_permission_countermodel",
+                    "section73_1_every_bill_must_have_assembly_introduction_permission",
                 },
                 "2": {
                     "section73_2_every_assembly_introduction_has_authorised_introducer",
@@ -1854,7 +1858,7 @@ def main() -> None:
 
     if seen != set(index_by_key):
         fail("audit does not cover the exact indexed Chapter 4 clause set, including section 48 text")
-    print("Validated all 320 Chapter 4 numbered clauses: 164 MODELLED, 156 PARTIAL; historical-source-only.")
+    print("Validated all 320 Chapter 4 numbered clauses: 165 MODELLED, 155 PARTIAL; historical-source-only.")
 
 
 if __name__ == "__main__":
