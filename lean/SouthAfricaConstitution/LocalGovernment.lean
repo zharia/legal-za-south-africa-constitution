@@ -546,16 +546,12 @@ def municipal_non_delegable_budget_vote_by_votes_cast :
 
 theorem municipal_non_delegable_budget_vote_by_votes_cast_is_valid :
     municipal_non_delegable_budget_vote_by_votes_cast.validDecision := by
-  norm_num [MunicipalCouncilVote.validDecision,
-    MunicipalCouncilVote.quorumSatisfied,
-    MunicipalCouncilVote.ballotWithinAttendance,
-    MunicipalCouncilVote.passed,
-    municipal_non_delegable_budget_vote_by_votes_cast]
+  decide
 
 theorem municipal_non_delegable_budget_vote_need_not_have_majority_of_all_members :
     ¬ (municipal_non_delegable_budget_vote_by_votes_cast.votesFor * 2 >
       municipal_non_delegable_budget_vote_by_votes_cast.totalMembers) := by
-  norm_num [municipal_non_delegable_budget_vote_by_votes_cast]
+  decide
 
 theorem municipal_vote_requires_ballot_within_attendance
     (v : MunicipalCouncilVote) (h : v.validDecision) :
@@ -1869,7 +1865,7 @@ service provision. -/
 theorem section155_subsection3_legislation_accounts_for_equitable_sustainable_services
     (f : MunicipalEstablishmentFramework) (h : f.valid) :
     f.subsection3LegislationTakesIntoAccountEquitableAndSustainableServices := by
-  rcases h with ⟨_, _, _, _, hServices, _, _, _, _⟩
+  rcases h with ⟨_, _, _, _, _, hServices, _, _, _, _⟩
   exact hServices
 
 /-- Section 155(6)–(7): provincial establishment and support functions
@@ -1880,7 +1876,7 @@ theorem section155_requires_provincial_establishment_and_support
       f.provincialMonitoringAndSupportProvided ∧
       f.provincialCapacityDevelopmentPromoted :=
   by
-    rcases h with ⟨_, _, _, _, _, hProvincialLaw, hEstablish, hMonitor, hCapacity⟩
+    rcases h with ⟨_, _, _, _, _, _, hProvincialLaw, hEstablish, hMonitor, hCapacity⟩
     exact ⟨hEstablish, hMonitor, hCapacity⟩
 
 /-- Section 155(5): provincial legislation determines the types of
@@ -1888,7 +1884,7 @@ municipality to be established in the province. -/
 theorem section155_provincial_law_determines_municipality_types
     (f : MunicipalEstablishmentFramework) (h : f.valid) :
     f.provincialLawDeterminesMunicipalityTypes := by
-  rcases h with ⟨_, _, _, _, _, hProvincialLaw, _, _, _⟩
+  rcases h with ⟨_, _, _, _, _, _, hProvincialLaw, _, _, _⟩
   exact hProvincialLaw
 
 /-- Section 156: a municipality must satisfy the competence condition
@@ -1910,7 +1906,10 @@ theorem section156_assignment_requires_agreement_and_conditions
     (hNecessary : a.relatesNecessarilyToLocalGovernment)
     (hEffective : a.mostEffectivelyAdministeredLocally)
     (hCapacity : a.municipalityHasAdministrativeCapacity) :
-    a.agreementAndConditionsProvided ∧ a.assignmentMade :=
+    a.nationalGovernmentAgrees ∧
+      a.provincialGovernmentAgrees ∧
+      a.agreementAndConditionsProvided ∧
+      a.assignmentMadeByNationalAndProvincialGovernments :=
   h ⟨hNecessary, hEffective, hCapacity⟩
 
 /-- A missing section 156(4)(a)–(c) condition does not trigger the
@@ -1922,8 +1921,10 @@ def section156_assignment_without_capacity_countermodel :
   { relatesNecessarilyToLocalGovernment := True
     mostEffectivelyAdministeredLocally := True
     municipalityHasAdministrativeCapacity := False
-    agreementAndConditionsProvided := False
-    assignmentMade := False }
+     nationalGovernmentAgrees := False
+     provincialGovernmentAgrees := False
+     agreementAndConditionsProvided := False
+     assignmentMadeByNationalAndProvincialGovernments := False }
 
 theorem section156_assignment_without_capacity_is_valid_countermodel :
     section156_assignment_without_capacity_countermodel.valid := by
@@ -1933,7 +1934,7 @@ theorem section156_assignment_without_capacity_is_valid_countermodel :
   exact False.elim h.2.2
 
 theorem section156_absent_capacity_does_not_entail_assignment :
-    ¬ section156_assignment_without_capacity_countermodel.assignmentMade := by
+    ¬ section156_assignment_without_capacity_countermodel.assignmentMadeByNationalAndProvincialGovernments := by
   simp [section156_assignment_without_capacity_countermodel]
 
 theorem section156_absent_capacity_does_not_entail_agreement :
