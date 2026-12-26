@@ -9320,3 +9320,13 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - Updated all 12 Section 100 audit rows and all 12 remediation rows with the new theorem and countermodel. Audit commit f63ef89d68342f4665b98c07da755ca8ce451303; queue commit 07ac5ba6188954f87ded3a8126dafb8f9728a50e.
 - Section 100 remains PARTIAL / HISTORICAL_SOURCE_ONLY pending factual and merits evidence, legal/doctrinal review, current-law reconciliation and exact-head CI after record/documentation updates.
 
+## 26 December 2026 — Section 103 transfer-gate correction
+
+- Re-audited the existing Section 103(3)(b) model and found a genuine bypass: its prior antecedent required both a transfer-in-terms-of-the-Act flag and an actual transfer. An actual transfer with the flag false therefore escaped the timing gate.
+- Corrected the invariant so any transfer of provincial functions, assets, rights, obligations, duties or liabilities requires (i) a constitutional amendment redetermining the geographical area, (ii) the envisaged consequence-measures Act, (iii) that Act to be enacted and implemented, (iv) the transfer to be in terms of that Act, and (v) the amendment to have taken effect.
+- Split the advance-enactment and advance-implementation facts. Implementation before amendment effectiveness now requires prior enactment before effectiveness. This preserves the subsection's express permission to enact/implement early while preventing premature transfers.
+- Added a valid witness for an Act enacted and implemented before the amendment takes effect without any transfer, plus countermodels for a transfer before the amendment takes effect and a transfer outside the implementing Act.
+- Lean workflow 8154 passed all 37 targets and repository guards on code commit c91048b8042368cd85e1c531d566f9eeb496c27e.
+- Updated all 14 Section 103 clause-audit rows and 14 remediation rows with the stronger transfer-gate proofs. Audit commit 92496339ab329d8038cd78a42e619bd275169fff; queue commit bbd3b1d765c9a7838f22168857a64cb905476a34.
+- Section 103 remains PARTIAL / HISTORICAL_SOURCE_ONLY: actual implementing legislation, amendment commencement, and the facts/legal classification of any transfer require source and evidential review. Exact-head CI after audit/queue/documentation synchronisation remains required.
+
