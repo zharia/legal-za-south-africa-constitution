@@ -9403,3 +9403,13 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - The first Section 115 build exposed two incorrect projections in the new conditional compulsion proofs: the proof selected the remaining conjunction rather than the conditional rule itself.
 - Corrected both projections in commit d9df6d4a43ad5dcaf1dbd58a971313a42eca9916. The semantic model and audit scope are unchanged; the correction extracts the actual-exercise implication before applying or returning it.
 - The first code build for commit 7c37114f3f10f5c3ec8d4eaaef67762dd7c624a4 failed on those two proof projections. Do not treat Section 115 as verified until the corrected code and synchronised documentation pass exact-head CI.
+
+## 26 December 2026 — Section 116 constitutional limits and due-regard criteria
+
+- Re-audited section 116(1). The previous model did not explicitly bind internal arrangements and rules to the Constitution and compressed five due-regard considerations into two broad propositions.
+- Added explicit constitutional-subjection and conformity predicates for internal arrangements/rules.
+- Split the five due-regard considerations into representative democracy, participatory democracy, accountability, transparency and public involvement. This avoids turning the text's "due regard" formulation into a single undifferentiated requirement.
+- Retained the six committee-framework subjects, minority-party participation in legislature and committee proceedings, proportional financial and administrative assistance to each represented party, effectiveness for the party and its leader, and recognition of the largest opposition party's leader.
+- Updated all eight Section 116 audit and remediation rows (audit f5febe50c2670300c2a518cd4c6c5a4d93b5cdd3; queue 7cd7d8c0507d8aa705e3570f78574c8a5e5e7c9d).
+- Code commit: be05b98c77d44105d8cd21b7ab53e8181f479b8a. Exact-head Lean CI after audit/queue/documentation synchronisation remains pending.
+- Section 116 remains PARTIAL / HISTORICAL_SOURCE_ONLY: the model does not assess the adequacy of particular rules, committee systems, participation mechanisms or assistance allocations.
