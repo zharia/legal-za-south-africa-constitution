@@ -674,3 +674,9 @@ Section 179(1)(a) now explicitly models the President's appointment of the NDPP 
 Section 180's residual legislative competence is now expressed as an exact equivalence: the subject must concern administration of justice and must not be dealt with in the Constitution. The model separately records whether legislation is actually enacted. Positive and negative witnesses distinguish unused legislative permission from a claimed residual power over a subject already addressed by the Constitution. The listed examples—judicial training, complaints procedures and non-judicial participation in decisions—remain permissive and non-exhaustive. The Section 180(1) audit/remediation row is synchronised.
 
 The canonical Section 165–180 Chapter 8 sequence has been reviewed. This is a modelling milestone, not a legal-completion claim: the records remain PARTIAL / HISTORICAL_SOURCE_ONLY pending authoritative current-law reconciliation, evidence-dependent application, statutory and amendment/commencement checks, doctrinal review and independent legal review. Exact-head CI is pending. Next target: Chapter 9, Section 181.
+
+## Chapter 9 Section 181 and Section 184 follow-up — 26 December 2026
+
+Section 181's common guarantees are now quantified over all six constitutional institution types through AllInstitutionalIndependence; a universal theorem applies the compliance predicate to any institution. A consistency witness demonstrates the model is satisfiable, while existing countermodels independently reject omitted effectiveness protection and interference by either persons or organs of state. Section 181(2)–(5) audit/remediation rows are synchronised. The witness is not evidence that current institutions comply in practice.
+
+CI also identified a Section 184 annual-information theorem with an over-deep conjunction projection and a nested request validity predicate omitted from a simplification proof. Both have been corrected. Exact-head verification is pending.
