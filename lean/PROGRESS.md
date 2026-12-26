@@ -9311,3 +9311,12 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - Updated all four Section 93 clause-audit rows and four remediation rows with the expanded model and references. Audit commit 812aaead60c917671713ed4c0b775a4e51115dc1; queue commit 2e674f00c845e79c1c174f0fc9cdae49dfda97a1.
 - Section 93 remains PARTIAL / HISTORICAL_SOURCE_ONLY: actual appointment facts, lawful exercise of presidential discretion, practical assistance and case-specific accountability remain evidential/doctrinal/current-law matters. Exact-head CI after audit/queue/documentation synchronisation remains required.
 
+## 26 December 2026 — Section 100 intervention appropriateness constraint
+
+- Further re-audited Section 100(1). The existing model captured the provincial failure trigger and legal source, but did not explicitly require the intervention steps themselves to be appropriate and directed to ensuring fulfilment of the executive obligation.
+- Added interventionStepsAreAppropriateAndEnsureFulfilment to NationalProvincialIntervention.procedurallyValid, a theorem exposing the condition, and a countermodel showing that a valid failure/source trigger does not validate inappropriate intervention steps.
+- Updated all six NationalProvincialIntervention records, preserving the earlier no-source, disapproval, and 180-day countermodels. The two permissive-power models for subsections (2)(c) and (3) remain separate.
+- Lean workflow 8144 passed all 37 targets and repository guards on code commit 1862580b4e99d997030ae80e55241693cd94e58f.
+- Updated all 12 Section 100 audit rows and all 12 remediation rows with the new theorem and countermodel. Audit commit f63ef89d68342f4665b98c07da755ca8ce451303; queue commit 07ac5ba6188954f87ded3a8126dafb8f9728a50e.
+- Section 100 remains PARTIAL / HISTORICAL_SOURCE_ONLY pending factual and merits evidence, legal/doctrinal review, current-law reconciliation and exact-head CI after record/documentation updates.
+
