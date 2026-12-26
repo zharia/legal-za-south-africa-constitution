@@ -4537,7 +4537,28 @@ def ProvincialLegislatureDecision.valid
   (d.presidingMemberMayCastDeliberativeVote →
     d.presidingMember ∧ d.questionRequiresTwoThirdsOfLegislature) ∧
   (d.presidingMemberCastsDeliberativeVote →
-    d.presidingMember ∧ d.questionRequiresTwoThirdsOfLegislature)
+    d.presidingMember ∧ d.questionRequiresTwoThirdsOfLegislature) ∧
+  (0 < d.totalMembers ∧
+   d.membersPresent ≤ d.totalMembers ∧
+   d.votesFor + d.votesAgainst ≤ d.membersPresent)
+
+theorem section112_counts_are_bounded_by_full_membership_and_attendance
+    (d : ProvincialLegislatureDecision) (h : d.valid) :
+    0 < d.totalMembers ∧
+    d.membersPresent ≤ d.totalMembers ∧
+    d.votesFor + d.votesAgainst ≤ d.membersPresent :=
+  h.2.2.2.2.2.2.2.2.2.2
+
+theorem section112_bill_quorum_rejects_exactly_half
+    (d : ProvincialLegislatureDecision)
+    (h : d.valid)
+    (hNoException : ¬ d.constitutionProvidesOtherwise)
+    (hBill : d.isBillOrBillAmendment)
+    (hHalf : d.membersPresent * 2 = d.totalMembers) :
+    False := by
+  have hStrict := section112_bill_quorum_requires_strict_majority
+    d h hNoException hBill
+  omega
 
 theorem section112_bill_quorum_requires_strict_majority
     (d : ProvincialLegislatureDecision)
@@ -4597,7 +4618,7 @@ theorem section112_two_thirds_question_permits_deliberative_vote
     (h : d.valid)
     (hTwoThirds : d.questionRequiresTwoThirdsOfLegislature) :
     d.presidingMemberMayCastDeliberativeVote := by
-  rcases h with ⟨_, _, _, _, _, _, _, hMayWhenTwoThirds, _, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, hMayWhenTwoThirds, _, _, _⟩
   exact hMayWhenTwoThirds hTwoThirds
 
 theorem section112_deliberative_vote_is_limited_to_two_thirds_question
@@ -4605,7 +4626,7 @@ theorem section112_deliberative_vote_is_limited_to_two_thirds_question
     (h : d.valid)
     (hCasts : d.presidingMemberCastsDeliberativeVote) :
     d.presidingMember ∧ d.questionRequiresTwoThirdsOfLegislature :=
-  h.2.2.2.2.2.2.2.2.2 hCasts
+  h.2.2.2.2.2.2.2.2.2.1 hCasts
 
 /-- Section 113: permanent NCOP delegates may attend and speak in the
 provincial legislature and its committees, may not vote, and may be
