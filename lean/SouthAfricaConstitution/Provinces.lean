@@ -4549,6 +4549,15 @@ theorem section112_counts_are_bounded_by_full_membership_and_attendance
     d.votesFor + d.votesAgainst ≤ d.membersPresent :=
   h.2.2.2.2.2.2.2.2.2.2
 
+theorem section112_bill_quorum_requires_strict_majority
+    (d : ProvincialLegislatureDecision)
+    (h : d.valid)
+    (hNoException : ¬ d.constitutionProvidesOtherwise)
+    (hBill : d.isBillOrBillAmendment) :
+    d.membersPresent * 2 > d.totalMembers := by
+  rcases h.1 hNoException with ⟨hBillRule, _, _⟩
+  exact hBillRule hBill
+
 theorem section112_bill_quorum_rejects_exactly_half
     (d : ProvincialLegislatureDecision)
     (h : d.valid)
@@ -4559,15 +4568,6 @@ theorem section112_bill_quorum_rejects_exactly_half
   have hStrict := section112_bill_quorum_requires_strict_majority
     d h hNoException hBill
   omega
-
-theorem section112_bill_quorum_requires_strict_majority
-    (d : ProvincialLegislatureDecision)
-    (h : d.valid)
-    (hNoException : ¬ d.constitutionProvidesOtherwise)
-    (hBill : d.isBillOrBillAmendment) :
-    d.membersPresent * 2 > d.totalMembers := by
-  rcases h.1 hNoException with ⟨hBillRule, _, _⟩
-  exact hBillRule hBill
 
 theorem section112_other_question_quorum_requires_one_third
     (d : ProvincialLegislatureDecision)
