@@ -5175,3 +5175,10 @@ Next canonical work: section 46.
 - Preserved the conditional supplementary-list process and existing requirements for qualification, citizenship, representivity consideration, JSC advice, fair treatment of other judicial officers and the pre-function constitutional oath.
 - Updated the Section 174(3) and 174(4)(a) audit and remediation rows. All Section 174 rows remain PARTIAL / HISTORICAL_SOURCE_ONLY.
 - Code `edd3ca016a38ef2dd3b129df7fe110f241b94382`; audit `516007959842a5978c2ac8db6cfbf36befc00a37`; queue `d7ce81db2fbb05413a003d80597dbd3c0eaa4323`. Exact-head verification is pending.
+
+## 26 December 2026 — Section 175 permissive appointment power
+
+- Corrected the model to represent the President's permissive authority to appoint acting senior-court judges, rather than treating the power as a mandatory appointment.
+- Added witnesses for non-exercise of the discretion and an appointment attempted without a vacancy/absence. Preserved the section 174(4) eligibility condition only for an acting Deputy Chief Justice and the separate other-court ministerial consultation route.
+- Updated Section 175(1) audit and remediation records. Rows remain PARTIAL / HISTORICAL_SOURCE_ONLY.
+- Repaired two Section 177 arithmetic witness proofs after CI identified unavailable tactic use. Current exact-head verification is pending.
