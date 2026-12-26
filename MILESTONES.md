@@ -5149,3 +5149,11 @@ Next canonical work: section 46.
 - Added an omission countermodel for accessibility under section 165(4).
 - Updated all six Section 165 audit and remediation rows (audit cb82ae034c808265f1670ede3a5c8c9701932b7a; queue 03b0fde9f1bfcbd96c382845bbc5d7333fc12530).
 - Code commit 32d03530963b6b6bfd0177b81eb1965a9c231d5a. Exact-head Lean verification is pending.
+
+
+## 26 December 2026 — Section 166 court catalogue
+
+- Preserved the five source-enumerated categories while separately modelling the high-court-of-appeal subtype in paragraph (c), with its Act-of-Parliament and qualifying appellate-jurisdiction requirements.
+- Modelled paragraph (e)'s residual Act-established/recognised court route and preserved similar-status courts as included examples rather than a condition applying to every residual court.
+- Added positive and negative boundary witnesses and synchronised all six audit/queue rows (audit 256a1db25ea55eb03d50fdae3a3544a533b37849; queue 71534f49325c1394a9e46473f77526b05274a85e).
+- Code commit c7d18242fca93c778aec68713ecdd2a97c75ff3e; exact-head CI pending.
