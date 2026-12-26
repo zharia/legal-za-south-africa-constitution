@@ -105,7 +105,7 @@ theorem section215_budget_contents
     b.capitalAndCurrentExpenditureDifferentiated ∧
     b.anticipatedDeficitFinancingShown ∧
     b.borrowingAndPublicLiabilityIntentionsShown :=
-  h.2.2.2.2.2.2
+  h.2
 
 structure TreasuryFramework where
   nationalTreasuryEstablishedByAct : Prop
