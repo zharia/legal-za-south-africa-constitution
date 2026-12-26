@@ -1577,4 +1577,4 @@ The NCOP's public-business and sitting duties are now represented with a positiv
 
 The section 72(1)(a) BHF theorem traceability defect was corrected in the clause audit; the existing strict declaration guard now sees the theorem on the correct clause record.
 
-Current inventory: Chapter 4 164 MODELLED / 156 PARTIAL across 320 numbered clauses; global 492 MODELLED / 1,128 PARTIAL / 80 UNASSESSED; remediation queue 1127. Exact-head Lean workflow 7741 (commit `8d9eb9d`) and deployment 8069 are pending/recorded respectively; check the workflow before relying on the Lean build. All statuses remain HISTORICAL_SOURCE_ONLY.
+Current inventory: Chapter 4 164 MODELLED / 156 PARTIAL across 320 numbered clauses; global 492 MODELLED / 1,128 PARTIAL / 80 UNASSESSED; remediation queue 1127. Exact-head Lean workflow 7749 (commit `2f480ea`) and deployment workflow 8077 passed. Earlier audit traceability and generated-report synchronisation failures were corrected; the final exact-head run passed. All statuses remain HISTORICAL_SOURCE_ONLY.
