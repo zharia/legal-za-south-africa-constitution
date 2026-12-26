@@ -1634,3 +1634,8 @@ Section 86's corrected source model and audit passed workflow 8052; Section 87's
 ## Current continuation — Chapter 5, Section 89
 
 Section 88's tightened term-limit model passed exact-head workflow 8061; its two audit and remediation rows now carry the new vacancy-period theorem and countermodel. Section 89 is the next source unit. Existing model already represents the three removal grounds, the two-thirds Assembly threshold, the permissive “may”, and the subsection (1)(a)/(b)-specific loss of benefits and public-office disqualification. Audit it against the exact source and strengthen only where a concrete omission or counterexample is found. The final exact-head run on the Section 88 synchronised head is still pending.
+
+
+## Section 89 vote-count integrity refinement
+
+The existing model already represents the three removal grounds, two-thirds threshold, permissive removal modality and subsection (1)(a)/(b) consequences. A source/model audit found that the numeric representation did not prevent votesFor exceeding totalAssemblyMembers. Added the structural bound, a derived theorem and a countermodel for an impossible vote count. The original threshold theorem's interface is preserved by explicit projections. Commits 68a69b33916741b9216d1010e04743ab2a3fdda0 and 28b2405c5e53edf2286baeac2800e9f857c27420; exact-head verification pending. Update the Section 89 audit/queue after the build.
