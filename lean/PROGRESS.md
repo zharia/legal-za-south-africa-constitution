@@ -9494,3 +9494,11 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - Updated all 15 Section 125 audit and remediation rows (audit 07afbc80b31273ac81a71400ab4ea65cf1a31ff6; queue 5cf0b80505b138e1b5dc30c198126c81873fb1d6).
 - Code commits: 7c72793f8a9b6929f7340ad03839693e08fc0893 (capacity predicates and catalogue), 91f048691bfce970e696b525de1d68ab83bcaac2 (positive/negative exception cases). Exact-head CI after audit/queue/documentation synchronisation remains pending.
 - Section 125 remains PARTIAL / HISTORICAL_SOURCE_ONLY for actual function classification, provincial capacity, assistance adequacy, assignments and disputes.
+
+## 26 December 2026 — Section 126 assignment negative cases completed
+
+- Re-audited the Municipal Council assignment chain: assigning provincial Executive Council member, Municipal Council recipient, Act-based power/function, agreement, consistency with the enabling Act, and Premier's proclamation.
+- The existing model already had positive coverage and negative cases for actor, recipient, agreement and proclamation. Added the two remaining material negative cases: no enabling Act, and an assignment inconsistent with the enabling Act.
+- Updated all four Section 126 audit and remediation rows (audit 27c4d215a80d4624df890220048ff654266bbd73; queue bf949d9c69f4ec4aed76a8b84385dfee465f817f).
+- Code commit: 67e8d2aa53decf58c3667097cd12d533086f76b0. Exact-head Lean CI after audit/queue/documentation synchronisation remains pending.
+- Section 126 remains PARTIAL / HISTORICAL_SOURCE_ONLY because the specific enabling Act, agreement, proclamation and factual authority must be checked in a real assignment.
