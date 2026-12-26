@@ -3386,6 +3386,24 @@ theorem section93_at_most_two_deputy_ministers_from_outside
     (d : DeputyMinisterAppointments) (h : d.valid) :
     d.appointedFromOutsideAssembly ≤ 2 := h.2.2.1
 
+/-- Section 93(1): the appointment authority belongs to the President. -/
+theorem section93_president_has_deputy_minister_appointment_power
+    (d : DeputyMinisterAppointments) (h : d.valid) :
+    d.presidentHasPowerToAppoint := h.1
+
+/-- Section 93(1): appointed Deputy Ministers assist members of Cabinet;
+this condition attaches only when appointments are actually made. -/
+theorem section93_deputy_ministers_assist_cabinet_members
+    (d : DeputyMinisterAppointments) (h : d.valid)
+    (hAppointed : 0 < d.totalDeputyMinistersAppointed) :
+    d.appointmentsAreForAssistingCabinetMembers :=
+  h.2.2.2.2.1 hAppointed
+
+/-- Section 93(1): the President has the power to dismiss Deputy Ministers. -/
+theorem section93_president_may_dismiss_deputy_ministers
+    (d : DeputyMinisterAppointments) (h : d.valid) :
+    d.mayBeDismissedByPresident := h.2.2.2.1
+
 theorem section93_outside_deputy_ministers_are_accountable
     (d : DeputyMinisterAppointments) (h : d.valid)
     (hOutside : 0 < d.appointedFromOutsideAssembly) :
