@@ -1875,3 +1875,9 @@ Continue Chapter 9 with Section 193 (appointments) and Section 194 (removal), ch
 ### Section 193(1) and (6) conditionality correction
 
 Section 193(1)'s extra statutory qualifications are now conditional: citizenship and fitness/propriety remain baseline requirements, but an additional qualification is required only if national legislation actually prescribes one. Added a no-additional-requirement witness and a countermodel for failure to meet a prescribed requirement. Section 193(6)'s civil-society involvement is now demonstrated as permissive by valid recommendation witnesses both with and without such involvement. Updated the affected Section 193 audit/queue rows. Code commits `9d9370ab82b6879213b97676ca444db30f435e22` and `91edbd1872cf6a0fdb45d2feb8b55a25ab940619`; audit/queue commits `bdf3805f5c9cf28ccba152bded1af03b4b3b8ee8` and `8c0fdc6adc868d1bf8ae47ae8613d62e054cc1fc`; exact-head CI pending.
+
+### Section 194 office-specific vote boundary completion
+
+Added direct witnesses for both constitutional removal thresholds: 267/400 is valid for the Public Protector/Auditor-General two-thirds threshold; 266/400 is rejected. For a Commission member, 201/400 is valid under the majority threshold; 200/400 is rejected. Existing zero-denominator and overcount countermodels remain. Updated Section 194(2), (2.1) and (2.2) audit/queue traces. Code `5bbdf14df48e97a11526f75c3d2186016a9af675`; audit `a2f66a11f1e9d02532d344960011f1743f562159`; queue `12cfb334dbf3dba66445c8a5f60d436e71eec09a`; progress `45a142b1ca96869ec794e8277828d18f5ecfc3d1`. Exact-head CI pending.
+
+The Chapter 9 sequential review has now reached Section 194. Before moving into Chapter 10, verify the full Chapter 9 exact-head workflow and reconcile the 84 numbered audit rows, the unnumbered-text register and the known Section 192 heading defect. Do not upgrade the Chapter 9 clauses from PARTIAL solely because the Lean predicates compile.
