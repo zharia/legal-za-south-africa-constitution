@@ -4781,3 +4781,12 @@ Next canonical work: section 46.
 - Updated all seven Section 85 audit rows and remediation-queue rows with the 20 current Lean declaration references and corrected semantic assessment/gap. All seven remain PARTIAL.
 - Workflow 8018 is checking the expanded witness suite; deployment 8356 succeeded. Audit/queue trace commits are b894980001bee702c0fe25968347f268fd2490a3 and fc86a7ee2ef00ff5e2a069d87562de7723c8b2ad. Final exact-head verification of the synchronised head remains required.
 - Legal currency remains HISTORICAL_SOURCE_ONLY. Next source unit: section 86.
+
+
+## 26 December 2026 — Section 85 verified; Section 86 active
+
+- Exact-head workflow 8025 passed all 37 Lean targets and repository guards, including the expanded Section 85 witness suite, all 97 Chapter 5 audit records and remediation-queue parity.
+- Section 85 remains PARTIAL under the explicit Chapter 5 doctrinal-review gate; no promotion was made.
+- Section 86 source audit found two omitted express conditions: candidate eligibility as a woman or man from among Assembly members, and Chief Justice determination of the time/date for a vacancy election, in addition to the thirty-day maximum.
+- Added both predicates, updated all six election witnesses/countermodels, and added independent omission countermodels. Section 86 remains PARTIAL pending exact-head CI and audit/queue trace synchronisation.
+- Code commit 9ae12f8b5748e3544fa74d00b7d0539d12123b50; exact-head CI pending. Legal currency remains HISTORICAL_SOURCE_ONLY.
