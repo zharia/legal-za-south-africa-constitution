@@ -4862,3 +4862,10 @@ Next canonical work: section 46.
 - Added a valid Schedule 2 solemn-affirmation witness, with the oath-only closing words false, and a same-period affirmation/non-repetition witness.
 - Lean workflow 8087 passed all 37 targets and repository guards on the code commit. All eight Section 90 audit rows and remediation entries are synchronised.
 - Exact-head CI after documentation updates remains required. Section 90 remains PARTIAL under the Chapter 5 doctrinal-review gate; status remains HISTORICAL_SOURCE_ONLY.
+
+
+## 26 December 2026 — Section 90 remediation-queue correction
+
+- Workflow 8093 compiled the Lean model and passed all checks through coverage, then found a queue-column alignment error in the eight Section 90 remediation rows.
+- Restored each row's line range, summary and declaration-reference field from its matching Chapter 5 audit row; preserved evidence gaps, currency and OPEN status. Correction commit `01766deae69775cc89fd4d18be4f3e60d5fc673a`.
+- Exact-head CI on the corrected queue and documentation head remains required.
