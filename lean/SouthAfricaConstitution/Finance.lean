@@ -414,64 +414,144 @@ theorem section218_FFC_compliant_legislation_is_permitted :
   simp [GovernmentLoanGuarantee.valid,
     section218_valid_legislation_with_FFC_consideration]
 
+/-- Section 219(1)–(5): an Act establishes the remuneration framework;
+national legislation establishes an independent recommendations commission;
+and recommendation consideration constrains the distinct legislative and
+implementation actors. -/
 structure PublicOfficeRemunerationFramework where
-  frameworkEstablishedByAct : Prop
+  frameworkEstablishedByActOfParliament : Prop
+  commissionEstablishedByNationalLegislation : Prop
   independentRecommendationsCommissionEstablished : Prop
+  commissionRecommendationsCoverSubsection1Remuneration : Prop
   legislationActuallyPassed : Prop
   recommendationsConsideredBeforeLegislation : Prop
-  implementationActuallyOccurs : Prop
-  recommendationsConsideredBeforeImplementation : Prop
+  nationalExecutiveImplementsLegislation : Prop
+  nationalExecutiveConsideredRecommendations : Prop
+  provincialExecutiveImplementsLegislation : Prop
+  provincialExecutiveConsideredRecommendations : Prop
+  municipalityImplementsLegislation : Prop
+  municipalityConsideredRecommendations : Prop
+  otherRelevantAuthorityImplementsLegislation : Prop
+  otherRelevantAuthorityConsideredRecommendations : Prop
+  subsection5FrameworksEstablishedByNationalLegislation : Prop
 
-/-- Section 219(3)–(4): recommendations are procedural preconditions to
-the relevant legislative or implementation act, not free-standing duties
-when neither act occurs. -/
 def PublicOfficeRemunerationFramework.valid
     (r : PublicOfficeRemunerationFramework) : Prop :=
-  r.frameworkEstablishedByAct ∧
+  r.frameworkEstablishedByActOfParliament ∧
+  r.commissionEstablishedByNationalLegislation ∧
   r.independentRecommendationsCommissionEstablished ∧
+  r.commissionRecommendationsCoverSubsection1Remuneration ∧
   (r.legislationActuallyPassed →
     r.recommendationsConsideredBeforeLegislation) ∧
-  (r.implementationActuallyOccurs →
-    r.recommendationsConsideredBeforeImplementation)
+  ((r.nationalExecutiveImplementsLegislation →
+      r.nationalExecutiveConsideredRecommendations) ∧
+    (r.provincialExecutiveImplementsLegislation →
+      r.provincialExecutiveConsideredRecommendations) ∧
+    (r.municipalityImplementsLegislation →
+      r.municipalityConsideredRecommendations) ∧
+    (r.otherRelevantAuthorityImplementsLegislation →
+      r.otherRelevantAuthorityConsideredRecommendations)) ∧
+  r.subsection5FrameworksEstablishedByNationalLegislation
 
-/-- Section 219(3)–(4): where neither legislation nor implementation is
-undertaken, the recommendation preconditions are not converted into
-untriggered duties. -/
+/-- No legislation or implementation event means no recommendation
+precondition is triggered; the framework and commission duties remain. -/
 def section219_no_legislation_or_implementation :
     PublicOfficeRemunerationFramework where
-  frameworkEstablishedByAct := True
+  frameworkEstablishedByActOfParliament := True
+  commissionEstablishedByNationalLegislation := True
   independentRecommendationsCommissionEstablished := True
+  commissionRecommendationsCoverSubsection1Remuneration := True
   legislationActuallyPassed := False
   recommendationsConsideredBeforeLegislation := False
-  implementationActuallyOccurs := False
-  recommendationsConsideredBeforeImplementation := False
+  nationalExecutiveImplementsLegislation := False
+  nationalExecutiveConsideredRecommendations := False
+  provincialExecutiveImplementsLegislation := False
+  provincialExecutiveConsideredRecommendations := False
+  municipalityImplementsLegislation := False
+  municipalityConsideredRecommendations := False
+  otherRelevantAuthorityImplementsLegislation := False
+  otherRelevantAuthorityConsideredRecommendations := False
+  subsection5FrameworksEstablishedByNationalLegislation := True
 
 theorem section219_recommendation_preconditions_are_conditional :
     section219_no_legislation_or_implementation.valid ∧
     ¬ section219_no_legislation_or_implementation.legislationActuallyPassed ∧
-    ¬ section219_no_legislation_or_implementation.implementationActuallyOccurs := by
+    ¬ section219_no_legislation_or_implementation.nationalExecutiveImplementsLegislation ∧
+    ¬ section219_no_legislation_or_implementation.provincialExecutiveImplementsLegislation ∧
+    ¬ section219_no_legislation_or_implementation.municipalityImplementsLegislation ∧
+    ¬ section219_no_legislation_or_implementation.otherRelevantAuthorityImplementsLegislation := by
   simp [PublicOfficeRemunerationFramework.valid,
     section219_no_legislation_or_implementation]
 
 def section219_legislation_without_commission_consideration :
     PublicOfficeRemunerationFramework where
-  frameworkEstablishedByAct := True
+  frameworkEstablishedByActOfParliament := True
+  commissionEstablishedByNationalLegislation := True
   independentRecommendationsCommissionEstablished := True
+  commissionRecommendationsCoverSubsection1Remuneration := True
   legislationActuallyPassed := True
   recommendationsConsideredBeforeLegislation := False
-  implementationActuallyOccurs := False
-  recommendationsConsideredBeforeImplementation := False
+  nationalExecutiveImplementsLegislation := False
+  nationalExecutiveConsideredRecommendations := False
+  provincialExecutiveImplementsLegislation := False
+  provincialExecutiveConsideredRecommendations := False
+  municipalityImplementsLegislation := False
+  municipalityConsideredRecommendations := False
+  otherRelevantAuthorityImplementsLegislation := False
+  otherRelevantAuthorityConsideredRecommendations := False
+  subsection5FrameworksEstablishedByNationalLegislation := True
 
 theorem section219_legislation_requires_prior_recommendation_consideration :
     ¬ section219_legislation_without_commission_consideration.valid := by
   simp [PublicOfficeRemunerationFramework.valid,
     section219_legislation_without_commission_consideration]
 
-theorem section219_implementation_requires_prior_recommendation_consideration
+def section219_implementation_without_recommendation_consideration :
+    PublicOfficeRemunerationFramework where
+  frameworkEstablishedByActOfParliament := True
+  commissionEstablishedByNationalLegislation := True
+  independentRecommendationsCommissionEstablished := True
+  commissionRecommendationsCoverSubsection1Remuneration := True
+  legislationActuallyPassed := False
+  recommendationsConsideredBeforeLegislation := False
+  nationalExecutiveImplementsLegislation := True
+  nationalExecutiveConsideredRecommendations := False
+  provincialExecutiveImplementsLegislation := True
+  provincialExecutiveConsideredRecommendations := False
+  municipalityImplementsLegislation := True
+  municipalityConsideredRecommendations := False
+  otherRelevantAuthorityImplementsLegislation := True
+  otherRelevantAuthorityConsideredRecommendations := False
+  subsection5FrameworksEstablishedByNationalLegislation := True
+
+theorem section219_implementation_requires_prior_recommendation_consideration :
+    ¬ section219_implementation_without_recommendation_consideration.valid := by
+  simp [PublicOfficeRemunerationFramework.valid,
+    section219_implementation_without_recommendation_consideration]
+
+theorem section219_national_executive_implementation_requires_prior_consideration
     (r : PublicOfficeRemunerationFramework) (h : r.valid)
-    (hImplemented : r.implementationActuallyOccurs) :
-    r.recommendationsConsideredBeforeImplementation :=
-  h.2.2.2 hImplemented
+    (hImplemented : r.nationalExecutiveImplementsLegislation) :
+    r.nationalExecutiveConsideredRecommendations :=
+  h.2.2.2.2.2.1.1 hImplemented
+
+theorem section219_provincial_executive_implementation_requires_prior_consideration
+    (r : PublicOfficeRemunerationFramework) (h : r.valid)
+    (hImplemented : r.provincialExecutiveImplementsLegislation) :
+    r.provincialExecutiveConsideredRecommendations :=
+  h.2.2.2.2.2.1.2.1 hImplemented
+
+theorem section219_municipal_implementation_requires_prior_consideration
+    (r : PublicOfficeRemunerationFramework) (h : r.valid)
+    (hImplemented : r.municipalityImplementsLegislation) :
+    r.municipalityConsideredRecommendations :=
+  h.2.2.2.2.2.1.2.2.1 hImplemented
+
+theorem section219_other_authority_implementation_requires_prior_consideration
+    (r : PublicOfficeRemunerationFramework) (h : r.valid)
+    (hImplemented : r.otherRelevantAuthorityImplementsLegislation) :
+    r.otherRelevantAuthorityConsideredRecommendations :=
+  h.2.2.2.2.2.1.2.2.2.1 hImplemented
 
 structure FinancialAndFiscalCommission where
   independentAndImpartial : Prop
@@ -917,35 +997,102 @@ theorem section216_approval_requires_process_and_hearing
 /-- Section 219: public-office remuneration frameworks cover political and
 traditional offices, upper limits for subnational elected offices, and
 separate frameworks for constitutional office-holders and judges. -/
+/-- Section 219(1) and (5): each constitutional office-holder category
+is represented separately, rather than hidden inside one grouped flag. -/
 structure RemunerationFrameworkScope where
-  frameworkForNationalAssemblyNCOPCabinetDeputiesAndTraditionalLeaders : Prop
-  includesMembersOfTraditionalLeadershipCouncils : Prop
-  upperLimitsForProvincialAndMunicipalElectedMembers : Prop
-  frameworkForJudgesPublicProtectorAndAuditorGeneral : Prop
-  frameworkForMembersOfConstitutionalCommissions : Prop
+  frameworkForNationalAssemblyMembers : Prop
+  frameworkForPermanentNCOPDelegates : Prop
+  frameworkForCabinetMembers : Prop
+  frameworkForDeputyMinisters : Prop
+  frameworkForTraditionalLeaders : Prop
+  frameworkForTraditionalLeadershipCouncilMembers : Prop
+  upperLimitsForProvincialLegislatureMembers : Prop
+  upperLimitsForExecutiveCouncilMembers : Prop
+  upperLimitsForMunicipalCouncilMembers : Prop
+  frameworkForJudges : Prop
+  frameworkForPublicProtector : Prop
+  frameworkForAuditorGeneral : Prop
+  frameworkForConstitutionalCommissionMembers : Prop
   includesBroadcastingAuthorityMembers : Prop
 
 def RemunerationFrameworkScope.valid
     (r : RemunerationFrameworkScope) : Prop :=
-  r.frameworkForNationalAssemblyNCOPCabinetDeputiesAndTraditionalLeaders ∧
-  r.includesMembersOfTraditionalLeadershipCouncils ∧
-  r.upperLimitsForProvincialAndMunicipalElectedMembers ∧
-  r.frameworkForJudgesPublicProtectorAndAuditorGeneral ∧
-  r.frameworkForMembersOfConstitutionalCommissions ∧
+  r.frameworkForNationalAssemblyMembers ∧
+  r.frameworkForPermanentNCOPDelegates ∧
+  r.frameworkForCabinetMembers ∧
+  r.frameworkForDeputyMinisters ∧
+  r.frameworkForTraditionalLeaders ∧
+  r.frameworkForTraditionalLeadershipCouncilMembers ∧
+  r.upperLimitsForProvincialLegislatureMembers ∧
+  r.upperLimitsForExecutiveCouncilMembers ∧
+  r.upperLimitsForMunicipalCouncilMembers ∧
+  r.frameworkForJudges ∧
+  r.frameworkForPublicProtector ∧
+  r.frameworkForAuditorGeneral ∧
+  r.frameworkForConstitutionalCommissionMembers ∧
   r.includesBroadcastingAuthorityMembers
 
-theorem section219_framework_scope_covers_each_constitutional_group
+def section219_complete_remuneration_scope :
+    RemunerationFrameworkScope where
+  frameworkForNationalAssemblyMembers := True
+  frameworkForPermanentNCOPDelegates := True
+  frameworkForCabinetMembers := True
+  frameworkForDeputyMinisters := True
+  frameworkForTraditionalLeaders := True
+  frameworkForTraditionalLeadershipCouncilMembers := True
+  upperLimitsForProvincialLegislatureMembers := True
+  upperLimitsForExecutiveCouncilMembers := True
+  upperLimitsForMunicipalCouncilMembers := True
+  frameworkForJudges := True
+  frameworkForPublicProtector := True
+  frameworkForAuditorGeneral := True
+  frameworkForConstitutionalCommissionMembers := True
+  includesBroadcastingAuthorityMembers := True
+
+theorem section219_framework_scope_covers_each_constitutional_group :
+    section219_complete_remuneration_scope.valid := by
+  simp [RemunerationFrameworkScope.valid,
+    section219_complete_remuneration_scope]
+
+theorem section219_scope_requires_all_constitutional_groups
     (r : RemunerationFrameworkScope) (h : r.valid) :
-    r.frameworkForNationalAssemblyNCOPCabinetDeputiesAndTraditionalLeaders ∧
-    r.includesMembersOfTraditionalLeadershipCouncils ∧
-    r.upperLimitsForProvincialAndMunicipalElectedMembers ∧
-    r.frameworkForJudgesPublicProtectorAndAuditorGeneral ∧
-    r.frameworkForMembersOfConstitutionalCommissions ∧
+    r.frameworkForNationalAssemblyMembers ∧
+    r.frameworkForPermanentNCOPDelegates ∧
+    r.frameworkForCabinetMembers ∧
+    r.frameworkForDeputyMinisters ∧
+    r.frameworkForTraditionalLeaders ∧
+    r.frameworkForTraditionalLeadershipCouncilMembers ∧
+    r.upperLimitsForProvincialLegislatureMembers ∧
+    r.upperLimitsForExecutiveCouncilMembers ∧
+    r.upperLimitsForMunicipalCouncilMembers ∧
+    r.frameworkForJudges ∧
+    r.frameworkForPublicProtector ∧
+    r.frameworkForAuditorGeneral ∧
+    r.frameworkForConstitutionalCommissionMembers ∧
     r.includesBroadcastingAuthorityMembers := h
 
+def section219_scope_missing_broadcasting_authority :
+    RemunerationFrameworkScope where
+  frameworkForNationalAssemblyMembers := True
+  frameworkForPermanentNCOPDelegates := True
+  frameworkForCabinetMembers := True
+  frameworkForDeputyMinisters := True
+  frameworkForTraditionalLeaders := True
+  frameworkForTraditionalLeadershipCouncilMembers := True
+  upperLimitsForProvincialLegislatureMembers := True
+  upperLimitsForExecutiveCouncilMembers := True
+  upperLimitsForMunicipalCouncilMembers := True
+  frameworkForJudges := True
+  frameworkForPublicProtector := True
+  frameworkForAuditorGeneral := True
+  frameworkForConstitutionalCommissionMembers := True
+  includesBroadcastingAuthorityMembers := False
 
-/-- Section 220: FFC independence, statutory operation and its
-recommendation role. -/
+theorem section219_broadcasting_authority_requires_framework :
+    ¬ section219_scope_missing_broadcasting_authority.valid := by
+  simp [RemunerationFrameworkScope.valid,
+    section219_scope_missing_broadcasting_authority]
+
 structure FinancialAndFiscalCommissionFramework where
   establishedForRepublic : Prop
   independentAndSubjectOnlyToConstitutionAndLaw : Prop
