@@ -16,7 +16,7 @@
 
 ---
 
-> **Formalisation continuation:** the current state, verified baseline, ordered remaining work and explicit next task for the next work session are maintained in the [workstream handoff](lean/WORKSTREAM_HANDOFF.md). The handoff is the authoritative restart point; sections 73–76 are complete at source-bounded semantic scope. The current sequential task is section 77. Continue through the remaining provisions in constitutional order without waiting for another prompt.
+> **Formalisation continuation:** the current state, verified baseline, ordered remaining work and explicit next task for the next work session are maintained in the [workstream handoff](lean/WORKSTREAM_HANDOFF.md). The handoff is the authoritative restart point; sections 73–80 are complete at source-bounded semantic scope. Sections 81–82 (publication and safekeeping of Acts) are the current Chapter 4 close-out task; then continue in constitutional order with Chapter 5, section 83. Continue through the remaining provisions in constitutional order without waiting for another prompt.
 
 ## Welcome
 
@@ -32,7 +32,7 @@ The ambition is straightforward, but substantial: make the Constitution not only
 
 > **A constitutional rule should be possible to trace from its source, through its interpretation and assumptions, to the conclusions claimed on its authority.**
 
-## Formalisation status — 23 December 2026
+## Formalisation status — 26 December 2026
 
 The Section 22 occupational-regime audit has since advanced through a further Gazette-level source increment. HPA Notice 8101 (2026) is recorded as an operative biokinetics scope regulation; HPA Notice 8166 is correctly treated as a proposal, not operative law. The Pharmacy Act register now includes the 2026 supervision amendment and the December 2026 Good Pharmacy Practice, pharmacist-fee and prospective CPD notices. The SAFLII Pharmacy Act consolidation is now correctly described as updated to 22 August 2025, not 1 July 2005. See `lean/SECTION22_OCCUPATIONAL_REGIME_AUDIT.md` and `lean/SECTION22_OCCUPATIONAL_REGIME_REGISTER.tsv`. These source updates do not close the HPA or Pharmacy Act ledgers, and Section 22 remains partial; the current instrument review is not a constitutional validity finding.
 
@@ -45,7 +45,7 @@ The chronological amendment replay is complete at **101 recorded effects across 
 
 This is an instrument-level replay milestone, not a claim that every amendment has been exhaustively reconciled against every affected declaration, transitional provision or later authority. The Eighteenth Amendment's March signature / June Gazette-publication commencement discrepancy remains explicitly qualified; the model uses 26 June 2026 provisionally and preserves the Department of Justice index's 26 March entry for legal review.
 
-The formalisation remains partial: the historical English corpus has 1,700 clause/text records (238 MODELLED, 1,382 PARTIAL and 80 UNASSESSED), in addition to 243 section-heading records. Of the 1,579 numbered clauses, 198 are MODELLED and 1,381 remain PARTIAL; the 121 standalone unnumbered records comprise 40 MODELLED, one PARTIAL and 80 UNASSESSED. The three separately audited unnumbered operative spans in sections 67, 81 and 82 remain in the Chapter 4 audit and unnumbered register, but are excluded from numbered-clause totals and the numbered remediation queue. Exact-head CI on 25 December is being used to verify the aligned report generator and 1,394-row queue; successful Lean compilation alone is not a completion claim.
+The formalisation remains partial: the historical English corpus has 1,700 clause/text records (**622 MODELLED, 998 PARTIAL and 80 UNASSESSED**), in addition to 243 separately indexed section headings. Of the 1,579 numbered clauses, **582 are MODELLED and 997 remain PARTIAL**. The 121 standalone unnumbered records comprise 40 MODELLED, one PARTIAL and 80 UNASSESSED; three separately audited operative spans overlap numbered audit spans and are counted only once in the canonical inventory. Chapter 4 now has **291 MODELLED and 29 PARTIAL numbered clauses**. Sections 73–80 are complete at source-bounded semantic scope. Sections 81–82 have received additional modelling and remain pending exact-head CI. The 26 December exact-head Lean workflow [7952](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51937907171) passed all 37 Lean targets and repository guards for Sections 77–80.
 
 The second-pass semantic review of Chapter 2 has reached sections 7–39. Of the 239 numbered Chapter 2 records, 169 are MODELLED at source-bounded textual scope and 70 remain PARTIAL; all remain historical-source-only. Recent refinements include clause-specific proofs for the Section 35 silence-notice and protected-visitor duties; factor-by-factor projections for Section 36; emergency declaration, duration, judicial-review and derogation safeguards for Section 37; and grounded actor-capacity proofs for all five Section 38 standing bases. The remaining PARTIAL records still require clause-level semantic work, legal interpretation and current-law reconciliation.
 
