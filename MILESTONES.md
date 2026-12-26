@@ -5019,3 +5019,10 @@ Next canonical work: section 46.
 - Separated section 118(2)'s enacted facilitation duty from the Doctors for Life meaningful-opportunity/enabling-measures procedural floor.
 - Updated affected Section 118 audit and remediation records (audit 943515f1c030f3fc4691792b1a099b052ddd70c3; queue 8bb10b1371322d196363073e3939a5be74cd0f97).
 - Code commits c9f96379dcd718740884021556a4bd3cae8dba3d and 1bddb788b2ed399a1aaafd931d372020f1c6b6ed. Exact-head CI remains pending.
+
+## 26 December 2026 — Section 118 open-sitting and exclusion precision
+
+- Clarified that the open-access rule concerns legislature and committee sittings, including media, not all business outside sittings.
+- Made committee exclusion require both reasonableness and justification in an open and democratic society.
+- Added the section 118(2) public-involvement model to the aggregate Chapter 6 openness predicate.
+- Code commit 24c492152ad2940a9568ba873eabb0284b1b70ed; audit 3f246b0bc7e238a35e85195e8c69a7f661dded22; queue ec35f49ac0e78d2961b024a4f5c1f3472535e3fb. Exact-head CI remains pending.
