@@ -1789,3 +1789,9 @@ The latest code, audit and queue changes are documented in `lean/PROGRESS.md`. C
 ### Completion boundary
 
 The global inventory still reports 1,700 canonical clause/text records: 623 MODELLED, 997 PARTIAL and 80 UNASSESSED. The current Chapter 8 and Chapter 9 audit rows remain PARTIAL / HISTORICAL_SOURCE_ONLY. The entire Constitution is not yet formalised. Remaining work includes semantic completion, all source-heading and unnumbered-text reconciliation, schedules and annexures, amendment and commencement concordance, current legislation and binding authority, evidence-dependent application, and independent legal review. Never relabel a clause MODELLED merely because a Lean module compiles.
+
+## Section 190 follow-up — 26 December 2026
+
+A composition gap was found between the Electoral Commission's general duty to declare results within the statutory period and the separate model of that period as one that must be as short as reasonably possible. Added `ElectoralCommissionFunctions.fullCompliance` to join both predicates and link the deadline declaration to the Commission's own result-declaration duty. Added a positive witness and a counterexample for an unreasonably long statutory period. Section 190(1) and (1.3) audit/queue rows are synchronised.
+
+The documentation-head CI passed. The code/audit/queue workflow for Section 190 was running when this entry was written; verify the exact current head before proceeding. Continue with the remaining Section 9 audit in canonical order, then Chapter 10. Do not upgrade any clause's status merely because the Lean build succeeds.
