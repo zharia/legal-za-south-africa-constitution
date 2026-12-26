@@ -541,6 +541,9 @@ structure AuditorGeneralFunctions where
   auditsNationalAndProvincialDepartments : Prop
   auditsMunicipalities : Prop
   auditsOtherStatutorilyRequiredEntities : Prop
+  reportsOnNationalAndProvincialDepartments : Prop
+  reportsOnMunicipalities : Prop
+  reportsOnOtherStatutorilyRequiredEntities : Prop
   reportsToInterestedLegislatures : Prop
   reportsMadePublic : Prop
   nationalLegislationPrescribesAdditionalPowers : Prop
@@ -553,6 +556,9 @@ def AuditorGeneralFunctions.compliant
     (a : AuditorGeneralFunctions) : Prop :=
   a.auditsNationalAndProvincialDepartments ∧ a.auditsMunicipalities ∧
   a.auditsOtherStatutorilyRequiredEntities ∧
+  a.reportsOnNationalAndProvincialDepartments ∧
+  a.reportsOnMunicipalities ∧
+  a.reportsOnOtherStatutorilyRequiredEntities ∧
   a.reportsToInterestedLegislatures ∧ a.reportsMadePublic
 
 def AuditorGeneralFunctions.additionalPowersRule
@@ -1235,8 +1241,31 @@ theorem section187_each_listed_power_is_separately_required :
 theorem section188_mandatory_audit_scope
     (a : AuditorGeneralFunctions) (h : a.compliant) :
     a.auditsNationalAndProvincialDepartments ∧
-    a.auditsMunicipalities ∧ a.auditsOtherStatutorilyRequiredEntities := by
-  exact ⟨h.1, h.2.1, h.2.2.1⟩
+    a.auditsMunicipalities ∧
+    a.auditsOtherStatutorilyRequiredEntities ∧
+    a.reportsOnNationalAndProvincialDepartments ∧
+    a.reportsOnMunicipalities ∧
+    a.reportsOnOtherStatutorilyRequiredEntities := by
+  rcases h with ⟨h1, h2, h3, h4, h5, h6, h7, h8⟩
+  exact ⟨h1, h2, h3, h4, h5, h6⟩
+
+def section188_ag_omits_municipal_audit_report :
+    AuditorGeneralFunctions where
+  auditsNationalAndProvincialDepartments := True
+  auditsMunicipalities := True
+  auditsOtherStatutorilyRequiredEntities := True
+  reportsOnNationalAndProvincialDepartments := True
+  reportsOnMunicipalities := False
+  reportsOnOtherStatutorilyRequiredEntities := True
+  reportsToInterestedLegislatures := True
+  reportsMadePublic := True
+  nationalLegislationPrescribesAdditionalPowers := False
+  hasAdditionalPowersPrescribedByNationalLegislation := False
+
+theorem section188_mandatory_audit_remit_includes_reports_for_each_class :
+    ¬ section188_ag_omits_municipal_audit_report.compliant := by
+  simp [AuditorGeneralFunctions.compliant,
+    section188_ag_omits_municipal_audit_report]
 
 /-- Section 188(2): the two alternative public-funding/public-purpose gateways
 remain alternatives, and the audit is discretionary. -/
