@@ -16,19 +16,42 @@ structure JudicialAuthority where
   courtsIndependent : Prop
   subjectOnlyToConstitutionAndLaw : Prop
   appliesLawImpartiallyWithoutFearFavourOrPrejudice : Prop
-  noInterferenceWithCourtFunctioning : Prop
-  stateAssistsAndProtectsJudicialIndependence : Prop
-  courtOrdersBindPersonsAndOrgansToWhichTheyApply : Prop
-  chiefJusticeHeadsJudiciaryAndMonitorsNorms : Prop
+  noPersonMayInterfereWithCourtFunctioning : Prop
+  noOrganOfStateMayInterfereWithCourtFunctioning : Prop
+  organsOfStateUseLegislativeMeasuresToAssistAndProtectCourts : Prop
+  organsOfStateUseOtherMeasuresToAssistAndProtectCourts : Prop
+  measuresEnsureJudicialIndependence : Prop
+  measuresEnsureJudicialImpartiality : Prop
+  measuresEnsureJudicialDignity : Prop
+  measuresEnsureJudicialAccessibility : Prop
+  measuresEnsureJudicialEffectiveness : Prop
+  courtOrdersBindAllPersonsToWhomTheyApply : Prop
+  courtOrdersBindAllOrgansOfStateToWhichTheyApply : Prop
+  chiefJusticeIsHeadOfJudiciary : Prop
+  chiefJusticeResponsibleForEstablishmentOfNormsAndStandards : Prop
+  chiefJusticeResponsibleForMonitoringNormsAndStandards : Prop
+  normsAndStandardsCoverJudicialFunctionsOfAllCourts : Prop
 
 def JudicialAuthority.compliant (j : JudicialAuthority) : Prop :=
-  j.vestedInCourts ∧ j.courtsIndependent ∧
+  j.vestedInCourts ∧
+  j.courtsIndependent ∧
   j.subjectOnlyToConstitutionAndLaw ∧
   j.appliesLawImpartiallyWithoutFearFavourOrPrejudice ∧
-  j.noInterferenceWithCourtFunctioning ∧
-  j.stateAssistsAndProtectsJudicialIndependence ∧
-  j.courtOrdersBindPersonsAndOrgansToWhichTheyApply ∧
-  j.chiefJusticeHeadsJudiciaryAndMonitorsNorms
+  j.noPersonMayInterfereWithCourtFunctioning ∧
+  j.noOrganOfStateMayInterfereWithCourtFunctioning ∧
+  j.organsOfStateUseLegislativeMeasuresToAssistAndProtectCourts ∧
+  j.organsOfStateUseOtherMeasuresToAssistAndProtectCourts ∧
+  j.measuresEnsureJudicialIndependence ∧
+  j.measuresEnsureJudicialImpartiality ∧
+  j.measuresEnsureJudicialDignity ∧
+  j.measuresEnsureJudicialAccessibility ∧
+  j.measuresEnsureJudicialEffectiveness ∧
+  j.courtOrdersBindAllPersonsToWhomTheyApply ∧
+  j.courtOrdersBindAllOrgansOfStateToWhichTheyApply ∧
+  j.chiefJusticeIsHeadOfJudiciary ∧
+  j.chiefJusticeResponsibleForEstablishmentOfNormsAndStandards ∧
+  j.chiefJusticeResponsibleForMonitoringNormsAndStandards ∧
+  j.normsAndStandardsCoverJudicialFunctionsOfAllCourts
 
 /-- Ontology: `ZA-CONST:Institution`. -/
 inductive Court where
@@ -871,32 +894,92 @@ structure OtherAdministrationOfJusticeMatters where
 theorem section165_judicial_authority_vested_in_courts
     (j : JudicialAuthority) (h : j.compliant) : j.vestedInCourts := h.1
 
-/-- Section 165(2): judicial independence and impartial application. -/
+/-- Section 165(2): courts are independent, subject only to the Constitution
+and law, and required to apply the law impartially without fear, favour or
+prejudice. -/
 theorem section165_judicial_independence_and_impartiality
     (j : JudicialAuthority) (h : j.compliant) :
     j.courtsIndependent ∧ j.subjectOnlyToConstitutionAndLaw ∧
-      j.appliesLawImpartiallyWithoutFearFavourOrPrejudice :=
-  ⟨h.2.1, h.2.2.1, h.2.2.2.1⟩
+      j.appliesLawImpartiallyWithoutFearFavourOrPrejudice := by
+  rcases h with ⟨_, hIndependent, hSubject, hImpartial, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _⟩
+  exact ⟨hIndependent, hSubject, hImpartial⟩
 
-/-- Section 165(3): non-interference with court functioning. -/
+/-- Section 165(3): the non-interference prohibition separately covers every
+person and every organ of state. -/
 theorem section165_prohibits_interference_with_courts
     (j : JudicialAuthority) (h : j.compliant) :
-    j.noInterferenceWithCourtFunctioning := h.2.2.2.2.1
+    j.noPersonMayInterfereWithCourtFunctioning ∧
+      j.noOrganOfStateMayInterfereWithCourtFunctioning := by
+  rcases h with ⟨_, _, _, _, hPerson, hOrgan, _, _, _, _, _, _, _, _, _, _, _, _, _⟩
+  exact ⟨hPerson, hOrgan⟩
 
-/-- Section 165(4): state assistance and protection of courts. -/
+/-- Section 165(4): the State's positive duty has two means (legislative and
+other measures) and five distinct ends (independence, impartiality, dignity,
+accessibility and effectiveness). -/
 theorem section165_state_must_assist_and_protect_courts
     (j : JudicialAuthority) (h : j.compliant) :
-    j.stateAssistsAndProtectsJudicialIndependence := h.2.2.2.2.2.1
+    j.organsOfStateUseLegislativeMeasuresToAssistAndProtectCourts ∧
+    j.organsOfStateUseOtherMeasuresToAssistAndProtectCourts ∧
+    j.measuresEnsureJudicialIndependence ∧
+    j.measuresEnsureJudicialImpartiality ∧
+    j.measuresEnsureJudicialDignity ∧
+    j.measuresEnsureJudicialAccessibility ∧
+    j.measuresEnsureJudicialEffectiveness := by
+  rcases h with ⟨_, _, _, _, _, _, hLegislative, hOther, hIndependence,
+    hImpartiality, hDignity, hAccessibility, hEffectiveness, _, _, _, _, _, _⟩
+  exact ⟨hLegislative, hOther, hIndependence, hImpartiality, hDignity,
+    hAccessibility, hEffectiveness⟩
 
-/-- Section 165(5): binding force of court orders. -/
+/-- Section 165(5): court orders bind both natural/legal persons and organs
+of state within the order's own scope of application. -/
 theorem section165_court_orders_are_binding
     (j : JudicialAuthority) (h : j.compliant) :
-    j.courtOrdersBindPersonsAndOrgansToWhichTheyApply := h.2.2.2.2.2.2.1
+    j.courtOrdersBindAllPersonsToWhomTheyApply ∧
+      j.courtOrdersBindAllOrgansOfStateToWhichTheyApply := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, hPersons,
+    hOrgans, _, _, _, _⟩
+  exact ⟨hPersons, hOrgans⟩
 
-/-- Section 165(6): Chief Justice heads judiciary and monitors norms. -/
+/-- Section 165(6): the Chief Justice is head of the judiciary and is
+responsible for establishing and monitoring norms and standards for the
+judicial functions of all courts. -/
 theorem section165_chief_justice_heads_judiciary
     (j : JudicialAuthority) (h : j.compliant) :
-    j.chiefJusticeHeadsJudiciaryAndMonitorsNorms := h.2.2.2.2.2.2.2
+    j.chiefJusticeIsHeadOfJudiciary ∧
+    j.chiefJusticeResponsibleForEstablishmentOfNormsAndStandards ∧
+    j.chiefJusticeResponsibleForMonitoringNormsAndStandards ∧
+    j.normsAndStandardsCoverJudicialFunctionsOfAllCourts := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
+    hHead, hEstablish, hMonitor, hAllCourts⟩
+  exact ⟨hHead, hEstablish, hMonitor, hAllCourts⟩
+
+/-- Omitting accessibility from the positive State duty fails Section 165(4)
+even when the other four ends and both means are present. -/
+def section165_4_missing_accessibility_countermodel : JudicialAuthority where
+  vestedInCourts := True
+  courtsIndependent := True
+  subjectOnlyToConstitutionAndLaw := True
+  appliesLawImpartiallyWithoutFearFavourOrPrejudice := True
+  noPersonMayInterfereWithCourtFunctioning := True
+  noOrganOfStateMayInterfereWithCourtFunctioning := True
+  organsOfStateUseLegislativeMeasuresToAssistAndProtectCourts := True
+  organsOfStateUseOtherMeasuresToAssistAndProtectCourts := True
+  measuresEnsureJudicialIndependence := True
+  measuresEnsureJudicialImpartiality := True
+  measuresEnsureJudicialDignity := True
+  measuresEnsureJudicialAccessibility := False
+  measuresEnsureJudicialEffectiveness := True
+  courtOrdersBindAllPersonsToWhomTheyApply := True
+  courtOrdersBindAllOrgansOfStateToWhichTheyApply := True
+  chiefJusticeIsHeadOfJudiciary := True
+  chiefJusticeResponsibleForEstablishmentOfNormsAndStandards := True
+  chiefJusticeResponsibleForMonitoringNormsAndStandards := True
+  normsAndStandardsCoverJudicialFunctionsOfAllCourts := True
+
+theorem section165_4_accessibility_is_a_distinct_required_end :
+    ¬ section165_4_missing_accessibility_countermodel.compliant := by
+  simp [JudicialAuthority.compliant,
+    section165_4_missing_accessibility_countermodel]
 
 /-- Section 166: all five court classes are explicitly enumerated. -/
 theorem section166_five_constitutional_court_classes_are_enumerated :
