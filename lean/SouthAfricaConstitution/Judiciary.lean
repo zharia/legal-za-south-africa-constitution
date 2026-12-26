@@ -1197,6 +1197,7 @@ structure JudicialRemoval where
   removalResolutionAdopted : Prop
   presidentRemovesJudge : Prop
   JSCProcedurePending : Prop
+  JSCAdvisesSuspension : Prop
   presidentSuspendsJudge : Prop
 
 def JudicialRemoval.valid (r : JudicialRemoval) : Prop :=
@@ -1216,7 +1217,8 @@ def JudicialRemoval.valid (r : JudicialRemoval) : Prop :=
       r.nationalAssemblyVotesForRemoval ≤ r.totalNationalAssemblyMembers ∧
       r.nationalAssemblyVotesForRemoval * 3 ≥
         r.totalNationalAssemblyMembers * 2)) ∧
-  (r.presidentSuspendsJudge → r.JSCProcedurePending)
+  (r.presidentSuspendsJudge →
+    r.JSCProcedurePending ∧ r.JSCAdvisesSuspension)
 
 /-- Section 178: Judicial Service Commission composition and decision
 rules, including the NCOP provincial support threshold. -/
@@ -2057,6 +2059,7 @@ def section177_zero_member_assembly_removal : JudicialRemoval where
   removalResolutionAdopted := True
   presidentRemovesJudge := True
   JSCProcedurePending := False
+  JSCAdvisesSuspension := False
   presidentSuspendsJudge := False
 
 theorem section177_zero_member_assembly_removal_is_invalid :
@@ -2094,12 +2097,12 @@ theorem section177_below_two_thirds_is_insufficient :
     ¬ section177_below_two_thirds_removal_boundary.valid := by
   norm_num [JudicialRemoval.valid, section177_below_two_thirds_removal_boundary]
 
-/-- Section 177(3): suspension is discretionary and requires that the
-judge is the subject of a JSC procedure; no JSC advice requirement is added. -/
-theorem section177_suspension_requires_pending_jsc_procedure
+/-- Section 177(3): suspension is discretionary and requires both a
+pending subsection (1) procedure and advice from the JSC. -/
+theorem section177_suspension_requires_jsc_procedure_and_advice
     (r : JudicialRemoval) (h : r.valid)
     (hSuspend : r.presidentSuspendsJudge) :
-    r.JSCProcedurePending := h.2.2 hSuspend
+    r.JSCProcedurePending ∧ r.JSCAdvisesSuspension := h.2.2 hSuspend
 
 
 
@@ -2117,8 +2120,8 @@ theorem section177_president_cannot_remove_without_constitutional_predicates
           r.totalNationalAssemblyMembers * 2) :=
   h.2.1 hRemoval
 
-/-- Section 177(3) is discretionary: a pending JSC procedure permits
-suspension but does not compel the President to suspend. -/
+/-- Section 177(3) is discretionary: JSC advice and a pending procedure
+permit suspension but do not compel the President to suspend. -/
 def section177_procedure_without_suspension : JudicialRemoval where
   JSCFindsIncapacity := False
   JSCFindsGrossIncompetence := False
@@ -2128,11 +2131,13 @@ def section177_procedure_without_suspension : JudicialRemoval where
   removalResolutionAdopted := False
   presidentRemovesJudge := False
   JSCProcedurePending := True
+  JSCAdvisesSuspension := True
   presidentSuspendsJudge := False
 
-theorem section177_procedure_does_not_compel_suspension :
+theorem section177_advice_does_not_compel_suspension :
     section177_procedure_without_suspension.valid ∧
       section177_procedure_without_suspension.JSCProcedurePending ∧
+      section177_procedure_without_suspension.JSCAdvisesSuspension ∧
       ¬ section177_procedure_without_suspension.presidentSuspendsJudge := by
   simp [JudicialRemoval.valid, section177_procedure_without_suspension]
 
@@ -2145,6 +2150,7 @@ def section177_suspension_during_pending_jsc_procedure : JudicialRemoval where
   removalResolutionAdopted := False
   presidentRemovesJudge := False
   JSCProcedurePending := True
+  JSCAdvisesSuspension := True
   presidentSuspendsJudge := True
 
 theorem section177_suspension_is_permitted_during_jsc_procedure :
