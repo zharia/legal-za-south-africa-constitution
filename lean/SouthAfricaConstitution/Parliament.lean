@@ -16342,6 +16342,45 @@ theorem section79_joint_rules_provide_reconsideration_and_ncop_participation
     p.ncopParticipationInReconsiderationProvided :=
   ⟨h.2.1, h.2.2⟩
 
+/-- Positive witness: the joint rules and orders provide both required
+components of the reconsideration procedure. -/
+def section79_complete_reconsideration_procedure_witness :
+    Section79ReconsiderationProcedure where
+  jointRulesAndOrdersProvideForReconsideration := True
+  nationalAssemblyReconsiderationProcedureProvided := True
+  ncopParticipationInReconsiderationProvided := True
+
+theorem section79_complete_reconsideration_procedure_is_valid :
+    section79_complete_reconsideration_procedure_witness.valid := by
+  simp [Section79ReconsiderationProcedure.valid,
+    section79_complete_reconsideration_procedure_witness]
+
+/-- Countermodel: joint rules omit the National Assembly reconsideration
+procedure. -/
+def section79_missing_assembly_reconsideration_procedure_countermodel :
+    Section79ReconsiderationProcedure where
+  jointRulesAndOrdersProvideForReconsideration := True
+  nationalAssemblyReconsiderationProcedureProvided := False
+  ncopParticipationInReconsiderationProvided := True
+
+theorem section79_joint_rules_must_provide_assembly_procedure :
+    ¬ section79_missing_assembly_reconsideration_procedure_countermodel.valid := by
+  simp [Section79ReconsiderationProcedure.valid,
+    section79_missing_assembly_reconsideration_procedure_countermodel]
+
+/-- Countermodel: joint rules omit NCOP participation. -/
+def section79_missing_ncop_reconsideration_participation_countermodel :
+    Section79ReconsiderationProcedure where
+  jointRulesAndOrdersProvideForReconsideration := True
+  nationalAssemblyReconsiderationProcedureProvided := True
+  ncopParticipationInReconsiderationProvided := False
+
+theorem section79_joint_rules_must_provide_ncop_participation :
+    ¬ section79_missing_ncop_reconsideration_participation_countermodel.valid := by
+  simp [Section79ReconsiderationProcedure.valid,
+    section79_missing_ncop_reconsideration_participation_countermodel]
+
+
 /-- Section 79: the NCOP participates in reconsideration when the
 President's reservations concern an NCOP procedural matter or the original
 Bill followed one of the constitutionally specified routes. -/
