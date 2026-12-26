@@ -4814,3 +4814,11 @@ Next canonical work: section 46.
 - Workflow 8046 built all Lean targets but the Chapter 5 audit guard rejected qualified field references that did not appear literally in the Lean source.
 - Replaced those two references with the actual field identifiers in the three Section 86 audit rows and remediation entries. No model semantics changed.
 - Audit/queue commits 2ec7ffe4585a313bb518ce8fb2e17be19dd36478 and 3cd1ea6ea4252c894cf190742db2cf3a903acd35. Corrected exact-head CI pending.
+
+
+## 26 December 2026 — Section 86 verified; Section 87 affirmation model added
+
+- Exact-head workflow 8052 passed all 37 targets and guards, including Chapter 5 audit and remediation parity. Section 86's candidate-category and vacancy-only Chief Justice scheduling rules are explicit; ordinary and vacancy witnesses are distinct.
+- Section 87 now has positive oath and solemn-affirmation witnesses. The affirmation witness leaves the oath-only “So help me God” condition false and still validates the five-day assumption.
+- Exact-head workflow 8053 passed all 37 targets and guards. Updated the single Section 87 audit/queue row with affirmation references and a precise oath/affirmation assessment.
+- Audit/queue commits: 989c58ce13c76ed3f1ed95548ee829026d710eca and 33804e509be73aee935a4237cb277a6415b30ec8. Final exact-head verification of the latest synchronised head remains pending. Section 88 is next.
