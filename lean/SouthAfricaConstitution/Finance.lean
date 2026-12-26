@@ -414,199 +414,211 @@ theorem section218_FFC_compliant_legislation_is_permitted :
   simp [GovernmentLoanGuarantee.valid,
     section218_valid_legislation_with_FFC_consideration]
 
-/-- Section 219(1)–(5): the Act-created remuneration framework,
-nationally established independent commission, recommendation scope and
-preconditions on the distinct legislative/implementation actors. -/
 structure PublicOfficeRemunerationFramework where
-  frameworkEstablishedByActOfParliament : Prop
-  commissionEstablishedByNationalLegislation : Prop
+  frameworkEstablishedByAct : Prop
   independentRecommendationsCommissionEstablished : Prop
-  commissionRecommendationsCoverSubsection1Remuneration : Prop
   legislationActuallyPassed : Prop
   recommendationsConsideredBeforeLegislation : Prop
-  nationalExecutiveImplementsLegislation : Prop
-  nationalExecutiveConsideredRecommendations : Prop
-  provincialExecutiveImplementsLegislation : Prop
-  provincialExecutiveConsideredRecommendations : Prop
-  municipalityImplementsLegislation : Prop
-  municipalityConsideredRecommendations : Prop
-  otherRelevantAuthorityImplementsLegislation : Prop
-  otherRelevantAuthorityConsideredRecommendations : Prop
-  subsection5FrameworksEstablishedByNationalLegislation : Prop
+  implementationActuallyOccurs : Prop
+  recommendationsConsideredBeforeImplementation : Prop
 
+/-- Section 219(3)–(4): recommendations are procedural preconditions to
+the relevant legislative or implementation act, not free-standing duties
+when neither act occurs. -/
 def PublicOfficeRemunerationFramework.valid
     (r : PublicOfficeRemunerationFramework) : Prop :=
-  r.frameworkEstablishedByActOfParliament ∧
-  r.commissionEstablishedByNationalLegislation ∧
+  r.frameworkEstablishedByAct ∧
   r.independentRecommendationsCommissionEstablished ∧
-  r.commissionRecommendationsCoverSubsection1Remuneration ∧
   (r.legislationActuallyPassed →
     r.recommendationsConsideredBeforeLegislation) ∧
-  (r.nationalExecutiveImplementsLegislation →
-    r.nationalExecutiveConsideredRecommendations) ∧
-  (r.provincialExecutiveImplementsLegislation →
-    r.provincialExecutiveConsideredRecommendations) ∧
-  (r.municipalityImplementsLegislation →
-    r.municipalityConsideredRecommendations) ∧
-  (r.otherRelevantAuthorityImplementsLegislation →
-    r.otherRelevantAuthorityConsideredRecommendations) ∧
-  r.subsection5FrameworksEstablishedByNationalLegislation
+  (r.implementationActuallyOccurs →
+    r.recommendationsConsideredBeforeImplementation)
 
-/-- No legislation or implementation event means no recommendation
-precondition is triggered; the framework and commission duties remain. -/
+/-- Section 219(3)–(4): where neither legislation nor implementation is
+undertaken, the recommendation preconditions are not converted into
+untriggered duties. -/
 def section219_no_legislation_or_implementation :
     PublicOfficeRemunerationFramework where
-  frameworkEstablishedByActOfParliament := True
-  commissionEstablishedByNationalLegislation := True
+  frameworkEstablishedByAct := True
   independentRecommendationsCommissionEstablished := True
-  commissionRecommendationsCoverSubsection1Remuneration := True
   legislationActuallyPassed := False
   recommendationsConsideredBeforeLegislation := False
-  nationalExecutiveImplementsLegislation := False
-  nationalExecutiveConsideredRecommendations := False
-  provincialExecutiveImplementsLegislation := False
-  provincialExecutiveConsideredRecommendations := False
-  municipalityImplementsLegislation := False
-  municipalityConsideredRecommendations := False
-  otherRelevantAuthorityImplementsLegislation := False
-  otherRelevantAuthorityConsideredRecommendations := False
-  subsection5FrameworksEstablishedByNationalLegislation := True
+  implementationActuallyOccurs := False
+  recommendationsConsideredBeforeImplementation := False
 
 theorem section219_recommendation_preconditions_are_conditional :
     section219_no_legislation_or_implementation.valid ∧
     ¬ section219_no_legislation_or_implementation.legislationActuallyPassed ∧
-    ¬ section219_no_legislation_or_implementation.nationalExecutiveImplementsLegislation ∧
-    ¬ section219_no_legislation_or_implementation.provincialExecutiveImplementsLegislation ∧
-    ¬ section219_no_legislation_or_implementation.municipalityImplementsLegislation ∧
-    ¬ section219_no_legislation_or_implementation.otherRelevantAuthorityImplementsLegislation := by
+    ¬ section219_no_legislation_or_implementation.implementationActuallyOccurs := by
   simp [PublicOfficeRemunerationFramework.valid,
     section219_no_legislation_or_implementation]
 
 def section219_legislation_without_commission_consideration :
     PublicOfficeRemunerationFramework where
-  frameworkEstablishedByActOfParliament := True
-  commissionEstablishedByNationalLegislation := True
+  frameworkEstablishedByAct := True
   independentRecommendationsCommissionEstablished := True
-  commissionRecommendationsCoverSubsection1Remuneration := True
   legislationActuallyPassed := True
   recommendationsConsideredBeforeLegislation := False
-  nationalExecutiveImplementsLegislation := False
-  nationalExecutiveConsideredRecommendations := False
-  provincialExecutiveImplementsLegislation := False
-  provincialExecutiveConsideredRecommendations := False
-  municipalityImplementsLegislation := False
-  municipalityConsideredRecommendations := False
-  otherRelevantAuthorityImplementsLegislation := False
-  otherRelevantAuthorityConsideredRecommendations := False
-  subsection5FrameworksEstablishedByNationalLegislation := True
+  implementationActuallyOccurs := False
+  recommendationsConsideredBeforeImplementation := False
 
 theorem section219_legislation_requires_prior_recommendation_consideration :
     ¬ section219_legislation_without_commission_consideration.valid := by
   simp [PublicOfficeRemunerationFramework.valid,
     section219_legislation_without_commission_consideration]
 
-theorem section219_national_executive_implementation_requires_prior_consideration
+theorem section219_implementation_requires_prior_recommendation_consideration
     (r : PublicOfficeRemunerationFramework) (h : r.valid)
-    (hImplemented : r.nationalExecutiveImplementsLegislation) :
-    r.nationalExecutiveConsideredRecommendations :=
-  h.2.2.2.2.2.1 hImplemented
+    (hImplemented : r.implementationActuallyOccurs) :
+    r.recommendationsConsideredBeforeImplementation :=
+  h.2.2.2 hImplemented
 
-theorem section219_provincial_executive_implementation_requires_prior_consideration
-    (r : PublicOfficeRemunerationFramework) (h : r.valid)
-    (hImplemented : r.provincialExecutiveImplementsLegislation) :
-    r.provincialExecutiveConsideredRecommendations :=
-  h.2.2.2.2.2.2.1 hImplemented
+structure FinancialAndFiscalCommission where
+  independentAndImpartial : Prop
+  recommendsToParliamentAndProvincialLegislatures : Prop
+  considersAllRelevantSection214Factors : Prop
+  reportsRegularlyToParliamentAndProvinces : Prop
 
-theorem section219_municipal_implementation_requires_prior_consideration
-    (r : PublicOfficeRemunerationFramework) (h : r.valid)
-    (hImplemented : r.municipalityImplementsLegislation) :
-    r.municipalityConsideredRecommendations :=
-  h.2.2.2.2.2.2.2.1 hImplemented
+def FinancialAndFiscalCommission.compliant
+    (c : FinancialAndFiscalCommission) : Prop :=
+  c.independentAndImpartial ∧
+  c.recommendsToParliamentAndProvincialLegislatures ∧
+  c.considersAllRelevantSection214Factors ∧
+  c.reportsRegularlyToParliamentAndProvinces
 
-theorem section219_other_authority_implementation_requires_prior_consideration
-    (r : PublicOfficeRemunerationFramework) (h : r.valid)
-    (hImplemented : r.otherRelevantAuthorityImplementsLegislation) :
-    r.otherRelevantAuthorityConsideredRecommendations :=
-  h.2.2.2.2.2.2.2.2.1 hImplemented
+structure ReserveBankMandate where
+  centralBankEstablishedByAct : Prop
+  protectsCurrencyValue : Prop
+  interestOfBalancedAndSustainableEconomicGrowth : Prop
+  performsFunctionsIndependentlyWithoutFearFavourOrPrejudice : Prop
+  regularConsultationWithResponsibleCabinetMember : Prop
 
-/-- The subsection (1) and (5) framework content is exhaustive at the
-level of constitutional office-holder categories; statutory criteria and
-actual remuneration amounts remain outside this source-level model. -/
-structure RemunerationFrameworkScope where
-  frameworkForNationalAssemblyMembers : Prop
-  frameworkForPermanentNCOPDelegates : Prop
-  frameworkForCabinetMembers : Prop
-  frameworkForDeputyMinisters : Prop
-  frameworkForTraditionalLeaders : Prop
-  frameworkForTraditionalLeadershipCouncilMembers : Prop
-  upperLimitsForProvincialLegislatureMembers : Prop
-  upperLimitsForExecutiveCouncilMembers : Prop
-  upperLimitsForMunicipalCouncilMembers : Prop
-  frameworkForJudges : Prop
-  frameworkForPublicProtector : Prop
-  frameworkForAuditorGeneral : Prop
-  frameworkForConstitutionalCommissionMembers : Prop
-  includesBroadcastingAuthorityMembers : Prop
+def ReserveBankMandate.compliant (r : ReserveBankMandate) : Prop :=
+  r.centralBankEstablishedByAct ∧ r.protectsCurrencyValue ∧
+  r.interestOfBalancedAndSustainableEconomicGrowth ∧
+  r.performsFunctionsIndependentlyWithoutFearFavourOrPrejudice ∧
+  r.regularConsultationWithResponsibleCabinetMember
 
-def RemunerationFrameworkScope.valid
-    (r : RemunerationFrameworkScope) : Prop :=
-  r.frameworkForNationalAssemblyMembers ∧
-  r.frameworkForPermanentNCOPDelegates ∧
-  r.frameworkForCabinetMembers ∧
-  r.frameworkForDeputyMinisters ∧
-  r.frameworkForTraditionalLeaders ∧
-  r.frameworkForTraditionalLeadershipCouncilMembers ∧
-  r.upperLimitsForProvincialLegislatureMembers ∧
-  r.upperLimitsForExecutiveCouncilMembers ∧
-  r.upperLimitsForMunicipalCouncilMembers ∧
-  r.frameworkForJudges ∧
-  r.frameworkForPublicProtector ∧
-  r.frameworkForAuditorGeneral ∧
-  r.frameworkForConstitutionalCommissionMembers ∧
-  r.includesBroadcastingAuthorityMembers
+/-- Section 225: the Reserve Bank's customary central-bank powers and
+functions are determined by an Act and exercised subject to its conditions. -/
+structure ReserveBankStatutoryPowers where
+  powersAndFunctionsDeterminedByNationalAct : Prop
+  powersAndFunctionsCustomarilyExercisedByCentralBanks : Prop
+  exercisesPowersSubjectToStatutoryConditions : Prop
 
-def section219_complete_remuneration_scope :
-    RemunerationFrameworkScope where
-  frameworkForNationalAssemblyMembers := True
-  frameworkForPermanentNCOPDelegates := True
-  frameworkForCabinetMembers := True
-  frameworkForDeputyMinisters := True
-  frameworkForTraditionalLeaders := True
-  frameworkForTraditionalLeadershipCouncilMembers := True
-  upperLimitsForProvincialLegislatureMembers := True
-  upperLimitsForExecutiveCouncilMembers := True
-  upperLimitsForMunicipalCouncilMembers := True
-  frameworkForJudges := True
-  frameworkForPublicProtector := True
-  frameworkForAuditorGeneral := True
-  frameworkForConstitutionalCommissionMembers := True
-  includesBroadcastingAuthorityMembers := True
+def ReserveBankStatutoryPowers.valid
+    (p : ReserveBankStatutoryPowers) : Prop :=
+  p.powersAndFunctionsDeterminedByNationalAct ∧
+  p.powersAndFunctionsCustomarilyExercisedByCentralBanks ∧
+  p.exercisesPowersSubjectToStatutoryConditions
 
-theorem section219_framework_scope_covers_each_constitutional_group :
-    section219_complete_remuneration_scope.valid := by
-  simp [RemunerationFrameworkScope.valid,
-    section219_complete_remuneration_scope]
+/-- Provincial and municipal fiscal powers are constitutionally bounded. -/
+inductive ProvincialProhibitedTax where
+  | personalOrCorporateIncomeTax
+  | valueAddedTax
+  | generalSalesTax
+  | ratesOnProperty
+  | customsDuty
+  deriving DecidableEq, Repr
 
-theorem section219_scope_requires_all_constitutional_groups
-    (r : RemunerationFrameworkScope) (h : r.valid) :
-    r.frameworkForNationalAssemblyMembers ∧
-    r.frameworkForPermanentNCOPDelegates ∧
-    r.frameworkForCabinetMembers ∧
-    r.frameworkForDeputyMinisters ∧
-    r.frameworkForTraditionalLeaders ∧
-    r.frameworkForTraditionalLeadershipCouncilMembers ∧
-    r.upperLimitsForProvincialLegislatureMembers ∧
-    r.upperLimitsForExecutiveCouncilMembers ∧
-    r.upperLimitsForMunicipalCouncilMembers ∧
-    r.frameworkForJudges ∧
-    r.frameworkForPublicProtector ∧
-    r.frameworkForAuditorGeneral ∧
-    r.frameworkForConstitutionalCommissionMembers ∧
-    r.includesBroadcastingAuthorityMembers := h
+inductive MunicipalProhibitedTax where
+  | personalOrCorporateIncomeTax
+  | valueAddedTax
+  | generalSalesTax
+  | customsDuty
+  deriving DecidableEq, Repr
 
-/-- Section 213(1)–(3): National Revenue Fund receipts, reasonable
-statutory exclusions, conditional withdrawal routes and the provincial
-equitable-share direct charge. -/
+structure ProvincialTaxPower where
+  prohibitedTax : Option ProvincialProhibitedTax
+  doesNotMateriallyAndUnreasonablyPrejudiceNationalEconomicPolicyOrCrossBoundaryMobility : Prop
+  regulatedByNationalActAfterFFCRecommendationsConsidered : Prop
+
+def ProvincialTaxPower.valid (t : ProvincialTaxPower) : Prop :=
+  t.prohibitedTax = none ∧
+  t.doesNotMateriallyAndUnreasonablyPrejudiceNationalEconomicPolicyOrCrossBoundaryMobility ∧
+  t.regulatedByNationalActAfterFFCRecommendationsConsidered
+
+structure MunicipalFiscalPower where
+  propertyRatesOrServiceFeeSurcharge : Prop
+  otherTaxAuthorisedByNationalLegislation : Prop
+  prohibitedTax : Option MunicipalProhibitedTax
+  doesNotMateriallyAndUnreasonablyPrejudiceNationalEconomicPolicyOrCrossBoundaryMobility : Prop
+  FFCAndOrganisedLocalGovernmentConsultedWhereRequired : Prop
+  nationalLegislationMayRegulateMunicipalFiscalPower : Prop
+
+def MunicipalFiscalPower.valid (m : MunicipalFiscalPower) : Prop :=
+  (m.propertyRatesOrServiceFeeSurcharge ∨ m.otherTaxAuthorisedByNationalLegislation) ∧
+  m.prohibitedTax = none ∧
+  m.doesNotMateriallyAndUnreasonablyPrejudiceNationalEconomicPolicyOrCrossBoundaryMobility ∧
+  m.FFCAndOrganisedLocalGovernmentConsultedWhereRequired ∧
+  m.nationalLegislationMayRegulateMunicipalFiscalPower
+
+/-- Section 230: a province may raise capital or current-expenditure
+loans under national legislation. Current-expenditure loans are restricted to
+fiscal-year bridging, and the enabling national legislation follows
+consideration of Financial and Fiscal Commission recommendations. -/
+structure ProvincialLoan where
+  loanForCapitalOrCurrentExpenditure : Prop
+  isCurrentExpenditureLoan : Prop
+  currentExpenditureLoanOnlyForFiscalYearBridging : Prop
+  compliesWithNationalLegislation : Prop
+  FFCRecommendationsConsideredBeforeEnablingLegislation : Prop
+
+def ProvincialLoan.valid (l : ProvincialLoan) : Prop :=
+  l.loanForCapitalOrCurrentExpenditure ∧
+  (l.isCurrentExpenditureLoan →
+    l.currentExpenditureLoanOnlyForFiscalYearBridging) ∧
+  l.compliesWithNationalLegislation ∧
+  l.FFCRecommendationsConsideredBeforeEnablingLegislation
+
+/-- Section 230A: a Municipal Council may raise capital or current-expenditure
+loans under national legislation. It may bind itself and a future Council only
+in the exercise of legislative and executive authority to secure loans or
+investments for the municipality. The enabling national legislation may be
+enacted only after Financial and Fiscal Commission recommendations have been
+considered. -/
+structure MunicipalLoan where
+  loanForCapitalOrCurrentExpenditure : Prop
+  isCurrentExpenditureLoan : Prop
+  currentExpenditureLoanOnlyForFiscalYearBridging : Prop
+  compliesWithNationalLegislation : Prop
+  mayBindItselfAndFutureCouncilToSecureLoansOrInvestments : Prop
+  futureCouncilCommitmentLimitedToSecuringMunicipalLoansOrInvestments : Prop
+  FFCRecommendationsConsideredBeforeEnablingLegislation : Prop
+
+def MunicipalLoan.valid (l : MunicipalLoan) : Prop :=
+  l.loanForCapitalOrCurrentExpenditure ∧
+  (l.isCurrentExpenditureLoan →
+    l.currentExpenditureLoanOnlyForFiscalYearBridging) ∧
+  l.compliesWithNationalLegislation ∧
+  (l.mayBindItselfAndFutureCouncilToSecureLoansOrInvestments →
+    l.futureCouncilCommitmentLimitedToSecuringMunicipalLoansOrInvestments) ∧
+  l.FFCRecommendationsConsideredBeforeEnablingLegislation
+
+theorem provincial_current_expenditure_loan_is_bridging_only
+    (l : ProvincialLoan) (h : l.valid)
+    (hCurrent : l.isCurrentExpenditureLoan) :
+    l.currentExpenditureLoanOnlyForFiscalYearBridging :=
+  h.2.1 hCurrent
+
+theorem municipal_current_expenditure_loan_is_bridging_only
+    (l : MunicipalLoan) (h : l.valid)
+    (hCurrent : l.isCurrentExpenditureLoan) :
+    l.currentExpenditureLoanOnlyForFiscalYearBridging :=
+  h.2.1 hCurrent
+
+theorem municipal_future_council_commitment_is_limited_to_loan_security
+    (l : MunicipalLoan) (h : l.valid)
+    (hBinds : l.mayBindItselfAndFutureCouncilToSecureLoansOrInvestments) :
+    l.futureCouncilCommitmentLimitedToSecuringMunicipalLoansOrInvestments :=
+  h.2.2.2.1 hBinds
+
+
+/-! ## Detailed revenue-fund, budget, treasury and fiscal safeguards -/
+
+/-- Sections 213 and 226: national and provincial receipts enter the
+respective Revenue Fund, subject only to reasonable statutory exclusions;
+withdrawals require appropriation or an authorised direct charge. -/
 structure NationalRevenueFundControl where
   allNationalGovernmentMoneyPaidIntoFund : Prop
   moneyExcludedByActOfParliament : Prop
@@ -616,6 +628,10 @@ structure NationalRevenueFundControl where
   withdrawalsByConstitutionalOrStatutoryDirectCharge : Prop
   provincialEquitableShareIsDirectCharge : Prop
 
+/-- Section 213(1)–(3): all national-government receipts enter the Fund
+unless reasonably excluded by Act; each actual withdrawal must use one of
+the two constitutional routes. The provincial equitable share is itself a
+direct charge. No withdrawal is constitutionally required to occur. -/
 def NationalRevenueFundControl.valid
     (f : NationalRevenueFundControl) : Prop :=
   f.allNationalGovernmentMoneyPaidIntoFund ∧
@@ -625,9 +641,6 @@ def NationalRevenueFundControl.valid
       f.withdrawalsByConstitutionalOrStatutoryDirectCharge)) ∧
   f.provincialEquitableShareIsDirectCharge
 
-/-- Section 226(1)–(4): Provincial Revenue Fund receipts, reasonable
-statutory exclusions, conditional withdrawal routes, local-government
-direct charge and the conditional national legislative framework. -/
 structure ProvincialRevenueFundControl where
   allProvincialGovernmentMoneyPaidIntoFund : Prop
   moneyExcludedByActOfParliament : Prop
@@ -641,6 +654,9 @@ structure ProvincialRevenueFundControl where
   frameworkProvidesForProvincialDirectChargeAuthorisation : Prop
   frameworkRequiresPaymentOfAllocatedRevenueToMunicipalities : Prop
 
+/-- Section 226(1)–(4): the Fund receipt/exclusion and direct-charge
+framework is distinct from the rule governing each actual withdrawal.
+The optional national framework is conditional on enactment. -/
 def ProvincialRevenueFundControl.valid
     (f : ProvincialRevenueFundControl) : Prop :=
   f.allProvincialGovernmentMoneyPaidIntoFund ∧
@@ -653,6 +669,280 @@ def ProvincialRevenueFundControl.valid
   (f.frameworkActuallyEnacted →
     f.frameworkProvidesForProvincialDirectChargeAuthorisation ∧
     f.frameworkRequiresPaymentOfAllocatedRevenueToMunicipalities)
+
+/-- Section 226(4): Parliament may enact a framework for the two specified
+provincial-fund/local-government mechanisms, but the Constitution does not
+require that optional framework to have been enacted. -/
+def section226_no_optional_framework_enacted :
+    ProvincialRevenueFundControl where
+  allProvincialGovernmentMoneyPaidIntoFund := True
+  moneyExcludedByActOfParliament := False
+  exclusionIsReasonable := False
+  actualWithdrawalOccurs := False
+  withdrawalsByProvincialAppropriation := False
+  withdrawalsByConstitutionalOrProvincialActDirectCharge := False
+  localGovernmentAllocationIsDirectCharge := True
+  nationalLegislationMayDetermineFramework := True
+  frameworkActuallyEnacted := False
+  frameworkProvidesForProvincialDirectChargeAuthorisation := False
+  frameworkRequiresPaymentOfAllocatedRevenueToMunicipalities := False
+
+theorem section226_optional_framework_need_not_be_enacted :
+    section226_no_optional_framework_enacted.valid ∧
+    ¬ section226_no_optional_framework_enacted.frameworkActuallyEnacted := by
+  simp [ProvincialRevenueFundControl.valid,
+    section226_no_optional_framework_enacted]
+
+/-- Section 215(2): national legislation specifies budget form, tabling
+deadlines and revenue/expenditure compliance disclosures. -/
+structure BudgetLegislativeFramework where
+  budgetFormPrescribedForAllSpheres : Prop
+  nationalAndProvincialTablingDatesPrescribed : Prop
+  revenueSourcesShown : Prop
+  proposedExpenditureComplianceWithNationalLawShown : Prop
+
+def BudgetLegislativeFramework.valid
+    (b : BudgetLegislativeFramework) : Prop :=
+  b.budgetFormPrescribedForAllSpheres ∧
+  b.nationalAndProvincialTablingDatesPrescribed ∧
+  b.revenueSourcesShown ∧
+  b.proposedExpenditureComplianceWithNationalLawShown
+
+/-- Section 216(2)–(5): a stop decision is discretionary, may be
+enforced immediately, is capped at 120 days, and lapses retrospectively
+unless Parliament approves it through the required process completed within
+30 days. The Auditor-General report and provincial hearing are prerequisites
+to parliamentary approval or renewal, not duties triggered by a stop that
+Parliament never considers. -/
+def section215_valid_budget_legislative_framework :
+    BudgetLegislativeFramework where
+  budgetFormPrescribedForAllSpheres := True
+  nationalAndProvincialTablingDatesPrescribed := True
+  revenueSourcesShown := True
+  proposedExpenditureComplianceWithNationalLawShown := True
+
+theorem section215_national_legislation_must_prescribe_budget_framework :
+    section215_valid_budget_legislative_framework.valid := by
+  simp [BudgetLegislativeFramework.valid,
+    section215_valid_budget_legislative_framework]
+
+def section215_invalid_framework_without_tabling_dates :
+    BudgetLegislativeFramework where
+  budgetFormPrescribedForAllSpheres := True
+  nationalAndProvincialTablingDatesPrescribed := False
+  revenueSourcesShown := True
+  proposedExpenditureComplianceWithNationalLawShown := True
+
+theorem section215_framework_must_prescribe_tabling_dates :
+    ¬ section215_invalid_framework_without_tabling_dates.valid := by
+  simp [BudgetLegislativeFramework.valid,
+    section215_invalid_framework_without_tabling_dates]
+
+structure TreasuryTransferStopProcedure where
+  seriousOrPersistentMaterialBreach : Prop
+  treasuryHasPowerToStopTransfer : Prop
+  stopDecisionMade : Prop
+  immediateEnforcementPermitted : Prop
+  stopActuallyEnforcedImmediately : Prop
+  daysTransferStopped : Nat
+  parliamentaryApprovalProcessSubstantiallyLikeSection76 : Prop
+  processCompletedWithin30Days : Prop
+  parliamentApprovesStop : Prop
+  stopLapsesRetrospectivelyUnlessApproved : Prop
+  renewalDays : Nat
+  renewalFollowsSubsection3Process : Prop
+  renewalProcessCompletedWithin30Days : Prop
+  parliamentApprovesRenewal : Prop
+  auditorGeneralReportsBeforeApprovalOrRenewal : Prop
+  provinceGivenOpportunityToAnswerBeforeCommittee : Prop
+
+def TreasuryTransferStopProcedure.valid
+    (s : TreasuryTransferStopProcedure) : Prop :=
+  s.treasuryHasPowerToStopTransfer ∧
+  (s.stopActuallyEnforcedImmediately → s.stopDecisionMade) ∧
+  (s.parliamentApprovesStop → s.stopDecisionMade) ∧
+  (s.parliamentApprovesRenewal →
+    s.stopDecisionMade ∧
+    s.renewalDays ≤ 120 ∧
+    s.renewalFollowsSubsection3Process ∧
+    s.renewalProcessCompletedWithin30Days ∧
+    s.auditorGeneralReportsBeforeApprovalOrRenewal ∧
+    s.provinceGivenOpportunityToAnswerBeforeCommittee) ∧
+  (s.stopDecisionMade →
+    s.seriousOrPersistentMaterialBreach ∧
+    s.immediateEnforcementPermitted ∧
+    s.daysTransferStopped ≤ 120 ∧
+    (s.stopActuallyEnforcedImmediately → s.immediateEnforcementPermitted) ∧
+    (s.parliamentApprovesStop →
+      s.parliamentaryApprovalProcessSubstantiallyLikeSection76 ∧
+      s.processCompletedWithin30Days ∧
+      s.auditorGeneralReportsBeforeApprovalOrRenewal ∧
+      s.provinceGivenOpportunityToAnswerBeforeCommittee) ∧
+    (¬ s.parliamentApprovesStop →
+      s.stopLapsesRetrospectivelyUnlessApproved))
+
+/-- A stop decision need not be enforced immediately. If Parliament does
+not approve it through the required process, it lapses retrospectively. -/
+def section216_stop_not_immediately_enforced_and_lapsed :
+    TreasuryTransferStopProcedure where
+  seriousOrPersistentMaterialBreach := True
+  treasuryHasPowerToStopTransfer := True
+  stopDecisionMade := True
+  immediateEnforcementPermitted := True
+  stopActuallyEnforcedImmediately := False
+  daysTransferStopped := 20
+  parliamentaryApprovalProcessSubstantiallyLikeSection76 := False
+  processCompletedWithin30Days := False
+  parliamentApprovesStop := False
+  stopLapsesRetrospectivelyUnlessApproved := True
+  renewalDays := 0
+  renewalFollowsSubsection3Process := False
+  renewalProcessCompletedWithin30Days := False
+  parliamentApprovesRenewal := False
+  auditorGeneralReportsBeforeApprovalOrRenewal := False
+  provinceGivenOpportunityToAnswerBeforeCommittee := False
+
+theorem section216_nonapproval_requires_retrospective_lapse :
+    section216_stop_not_immediately_enforced_and_lapsed.valid ∧
+    ¬ section216_stop_not_immediately_enforced_and_lapsed.stopActuallyEnforcedImmediately ∧
+    section216_stop_not_immediately_enforced_and_lapsed.stopLapsesRetrospectivelyUnlessApproved := by
+  simp [TreasuryTransferStopProcedure.valid,
+    section216_stop_not_immediately_enforced_and_lapsed]
+
+def section216_stop_at_120_day_limit :
+    TreasuryTransferStopProcedure where
+  seriousOrPersistentMaterialBreach := True
+  treasuryHasPowerToStopTransfer := True
+  stopDecisionMade := True
+  immediateEnforcementPermitted := True
+  stopActuallyEnforcedImmediately := False
+  daysTransferStopped := 120
+  parliamentaryApprovalProcessSubstantiallyLikeSection76 := False
+  processCompletedWithin30Days := False
+  parliamentApprovesStop := False
+  stopLapsesRetrospectivelyUnlessApproved := True
+  renewalDays := 0
+  renewalFollowsSubsection3Process := False
+  renewalProcessCompletedWithin30Days := False
+  parliamentApprovesRenewal := False
+  auditorGeneralReportsBeforeApprovalOrRenewal := False
+  provinceGivenOpportunityToAnswerBeforeCommittee := False
+
+theorem section216_120_day_initial_limit_is_inclusive :
+    section216_stop_at_120_day_limit.valid := by
+  simp [TreasuryTransferStopProcedure.valid,
+    section216_stop_at_120_day_limit]
+
+def section216_invalid_stop_over_120_days :
+    TreasuryTransferStopProcedure where
+  seriousOrPersistentMaterialBreach := True
+  treasuryHasPowerToStopTransfer := True
+  stopDecisionMade := True
+  immediateEnforcementPermitted := True
+  stopActuallyEnforcedImmediately := False
+  daysTransferStopped := 121
+  parliamentaryApprovalProcessSubstantiallyLikeSection76 := False
+  processCompletedWithin30Days := False
+  parliamentApprovesStop := False
+  stopLapsesRetrospectivelyUnlessApproved := True
+  renewalDays := 0
+  renewalFollowsSubsection3Process := False
+  renewalProcessCompletedWithin30Days := False
+  parliamentApprovesRenewal := False
+  auditorGeneralReportsBeforeApprovalOrRenewal := False
+  provinceGivenOpportunityToAnswerBeforeCommittee := False
+
+theorem section216_initial_stop_cannot_exceed_120_days :
+    ¬ section216_invalid_stop_over_120_days.valid := by
+  simp [TreasuryTransferStopProcedure.valid,
+    section216_invalid_stop_over_120_days]
+
+/-- Parliament is not obliged to renew an approved transfer stop. If it
+chooses to renew, the constitutional process and 120-day limit constrain that
+renewal. -/
+def section216_initial_stop_not_renewed :
+    TreasuryTransferStopProcedure where
+  seriousOrPersistentMaterialBreach := True
+  treasuryHasPowerToStopTransfer := True
+  stopDecisionMade := True
+  immediateEnforcementPermitted := True
+  stopActuallyEnforcedImmediately := True
+  daysTransferStopped := 30
+  parliamentaryApprovalProcessSubstantiallyLikeSection76 := True
+  processCompletedWithin30Days := True
+  parliamentApprovesStop := True
+  stopLapsesRetrospectivelyUnlessApproved := False
+  renewalDays := 0
+  renewalFollowsSubsection3Process := False
+  renewalProcessCompletedWithin30Days := False
+  parliamentApprovesRenewal := False
+  auditorGeneralReportsBeforeApprovalOrRenewal := True
+  provinceGivenOpportunityToAnswerBeforeCommittee := True
+
+theorem section216_renewal_is_discretionary :
+    section216_initial_stop_not_renewed.valid ∧
+    ¬ section216_initial_stop_not_renewed.parliamentApprovesRenewal := by
+  simp [TreasuryTransferStopProcedure.valid,
+    section216_initial_stop_not_renewed]
+
+/-- If Parliament does renew a stop, the renewed period is limited to 120
+days and the subsection (3) process, Auditor-General report and provincial
+hearing requirements apply. -/
+theorem section216_renewal_requires_subsection3_process
+    (s : TreasuryTransferStopProcedure) (h : s.valid)
+    (hRenewed : s.parliamentApprovesRenewal) :
+    s.stopDecisionMade ∧ s.renewalDays ≤ 120 ∧
+      s.renewalFollowsSubsection3Process ∧
+      s.renewalProcessCompletedWithin30Days ∧
+      s.auditorGeneralReportsBeforeApprovalOrRenewal ∧
+      s.provinceGivenOpportunityToAnswerBeforeCommittee :=
+  by
+    rcases h with ⟨_, _, _, hRenewal, _⟩
+    exact hRenewal hRenewed
+
+/-- Parliament may approve the initial stop only after the section 76-like
+process, completed within 30 days, the Auditor-General's report and the
+province's opportunity to answer. -/
+theorem section216_approval_requires_process_and_hearing
+    (s : TreasuryTransferStopProcedure) (h : s.valid)
+    (hDecision : s.stopDecisionMade) (hApproved : s.parliamentApprovesStop) :
+    s.parliamentaryApprovalProcessSubstantiallyLikeSection76 ∧
+    s.processCompletedWithin30Days ∧
+    s.auditorGeneralReportsBeforeApprovalOrRenewal ∧
+    s.provinceGivenOpportunityToAnswerBeforeCommittee := by
+  rcases h with ⟨_, _, _, _, hStop⟩
+  rcases hStop hDecision with ⟨_, _, _, _, hApproval, _⟩
+  exact hApproval hApproved
+
+/-- Section 219: public-office remuneration frameworks cover political and
+traditional offices, upper limits for subnational elected offices, and
+separate frameworks for constitutional office-holders and judges. -/
+structure RemunerationFrameworkScope where
+  frameworkForNationalAssemblyNCOPCabinetDeputiesAndTraditionalLeaders : Prop
+  includesMembersOfTraditionalLeadershipCouncils : Prop
+  upperLimitsForProvincialAndMunicipalElectedMembers : Prop
+  frameworkForJudgesPublicProtectorAndAuditorGeneral : Prop
+  frameworkForMembersOfConstitutionalCommissions : Prop
+  includesBroadcastingAuthorityMembers : Prop
+
+def RemunerationFrameworkScope.valid
+    (r : RemunerationFrameworkScope) : Prop :=
+  r.frameworkForNationalAssemblyNCOPCabinetDeputiesAndTraditionalLeaders ∧
+  r.includesMembersOfTraditionalLeadershipCouncils ∧
+  r.upperLimitsForProvincialAndMunicipalElectedMembers ∧
+  r.frameworkForJudgesPublicProtectorAndAuditorGeneral ∧
+  r.frameworkForMembersOfConstitutionalCommissions ∧
+  r.includesBroadcastingAuthorityMembers
+
+theorem section219_framework_scope_covers_each_constitutional_group
+    (r : RemunerationFrameworkScope) (h : r.valid) :
+    r.frameworkForNationalAssemblyNCOPCabinetDeputiesAndTraditionalLeaders ∧
+    r.includesMembersOfTraditionalLeadershipCouncils ∧
+    r.upperLimitsForProvincialAndMunicipalElectedMembers ∧
+    r.frameworkForJudgesPublicProtectorAndAuditorGeneral ∧
+    r.frameworkForMembersOfConstitutionalCommissions ∧
+    r.includesBroadcastingAuthorityMembers := h
+
 
 /-- Section 220: FFC independence, statutory operation and its
 recommendation role. -/
