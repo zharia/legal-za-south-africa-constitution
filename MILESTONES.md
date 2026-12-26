@@ -4830,3 +4830,11 @@ Next canonical work: section 46.
 - The term-limit model now ties a counted partial-vacancy interval to an election to fill a vacancy and separately prohibits counting it. Added the corresponding theorem and countermodel.
 - Both Section 88 audit and remediation rows now reference the new proof and countermodel. Audit/queue commits 98b3f02de821b98a23bd87bdfa91b58edb79c3c9 and d9d16e282b3f22b23f1c574dbf40617ca579136d.
 - Section 88 remains PARTIAL under the Chapter 5 doctrinal-review gate. Final exact-head verification of the synchronised head pending. Next provision: section 89.
+
+
+## 26 December 2026 — Section 89 vote-count integrity refinement (in progress)
+
+- Existing Section 89 semantics cover the three exhaustive removal grounds, National Assembly resolution, two-thirds supporting threshold, permissive “may”, and subsection (1)(a)/(b)-specific benefits/public-office consequences.
+- Added the structural invariant that supporting votes cannot exceed Assembly membership, with a derived theorem and a countermodel for an impossible vote count.
+- Preserved the original threshold theorem's public interface through explicit projections.
+- Commits 68a69b33916741b9216d1010e04743ab2a3fdda0 and 28b2405c5e53edf2286baeac2800e9f857c27420. Exact-head verification pending; synchronise Section 89 audit/queue references after the build.
