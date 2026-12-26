@@ -1427,10 +1427,13 @@ structure JudicialServiceCommissionComposition where
   NCOPPermanentDelegates : Nat
   provincesSupportingNCOPDesignation : Nat
   presidentialDesigneesAfterPartyConsultation : Nat
-  divisionJudgePresidentAndProvincialPremierWhenRelevant : Prop
-  judgePresidentOrDesignatedAlternateParticipatesWhenRelevant : Prop
-  provincialPremierOrDesignatedAlternateParticipatesWhenRelevant : Prop
-  eachAlternateDesignatedByTheCorrespondingOfficeholder : Prop
+  divisionMatterUnderConsideration : Prop
+  judgePresidentParticipatesWhenRelevant : Prop
+  judgePresidentAlternateParticipatesWhenRelevant : Prop
+  judgePresidentAlternateDesignatedByJudgePresident : Prop
+  provincialPremierParticipatesWhenRelevant : Prop
+  provincialPremierAlternateParticipatesWhenRelevant : Prop
+  provincialPremierAlternateDesignatedByPremier : Prop
   commissionDecisionsSupportedByMajority : Prop
   nonAppointmentBusinessExcludesAssemblyAndNCOPDesignees : Prop
   commissionHasConstitutionalAndStatutoryPowers : Prop
@@ -1449,10 +1452,15 @@ def JudicialServiceCommissionComposition.valid
   j.NCOPPermanentDelegates = 4 ∧
   j.provincesSupportingNCOPDesignation ≥ 6 ∧
   j.presidentialDesigneesAfterPartyConsultation = 4 ∧
-  j.divisionJudgePresidentAndProvincialPremierWhenRelevant ∧
-  j.judgePresidentOrDesignatedAlternateParticipatesWhenRelevant ∧
-  j.provincialPremierOrDesignatedAlternateParticipatesWhenRelevant ∧
-  j.eachAlternateDesignatedByTheCorrespondingOfficeholder ∧
+  (j.divisionMatterUnderConsideration →
+    (j.judgePresidentParticipatesWhenRelevant ∨
+      j.judgePresidentAlternateParticipatesWhenRelevant) ∧
+    (j.judgePresidentAlternateParticipatesWhenRelevant →
+      j.judgePresidentAlternateDesignatedByJudgePresident) ∧
+    (j.provincialPremierParticipatesWhenRelevant ∨
+      j.provincialPremierAlternateParticipatesWhenRelevant) ∧
+    (j.provincialPremierAlternateParticipatesWhenRelevant →
+      j.provincialPremierAlternateDesignatedByPremier)) ∧
   j.commissionDecisionsSupportedByMajority ∧
   j.nonAppointmentBusinessExcludesAssemblyAndNCOPDesignees ∧
   j.commissionHasConstitutionalAndStatutoryPowers ∧
@@ -1461,15 +1469,65 @@ def JudicialServiceCommissionComposition.valid
 /-- Section 178(1)(k): where a Division-specific matter is considered,
 the Judge President and provincial Premier participate, or each may be
 represented by an alternate designated by that respective officeholder. -/
-theorem section178_one_k_allows_each_officeholder_to_designate_alternate
+theorem section178_one_k_requires_each_division_officeholder_or_validly_designated_alternate
     (j : JudicialServiceCommissionComposition)
-    (h : j.valid) :
-    j.judgePresidentOrDesignatedAlternateParticipatesWhenRelevant ∧
-    j.provincialPremierOrDesignatedAlternateParticipatesWhenRelevant ∧
-    j.eachAlternateDesignatedByTheCorrespondingOfficeholder := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, hJudge, hPremier,
-    hAuthority, _, _, _, _⟩
-  exact ⟨hJudge, hPremier, hAuthority⟩
+    (h : j.valid)
+    (hDivisionMatter : j.divisionMatterUnderConsideration) :
+    (j.judgePresidentParticipatesWhenRelevant ∨
+      j.judgePresidentAlternateParticipatesWhenRelevant) ∧
+    (j.judgePresidentAlternateParticipatesWhenRelevant →
+      j.judgePresidentAlternateDesignatedByJudgePresident) ∧
+    (j.provincialPremierParticipatesWhenRelevant ∨
+      j.provincialPremierAlternateParticipatesWhenRelevant) ∧
+    (j.provincialPremierAlternateParticipatesWhenRelevant →
+      j.provincialPremierAlternateDesignatedByPremier) := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, hDivision, _, _, _,
+    _, _, _, _⟩
+  exact hDivision hDivisionMatter
+
+/-- Section 178(1)(d): the justice Cabinet member is included, or an
+alternate designated by that Cabinet member. The alternate is not a member
+of the separate subsection (8) alternate categories. -/
+structure JudicialServiceCommissionJusticeMember where
+  cabinetMemberParticipates : Prop
+  cabinetMemberAlternateParticipates : Prop
+  alternateDesignatedByCabinetMember : Prop
+
+def JudicialServiceCommissionJusticeMember.valid
+    (m : JudicialServiceCommissionJusticeMember) : Prop :=
+  (m.cabinetMemberParticipates ∨ m.cabinetMemberAlternateParticipates) ∧
+  ¬ (m.cabinetMemberParticipates ∧ m.cabinetMemberAlternateParticipates) ∧
+  (m.cabinetMemberAlternateParticipates →
+    m.alternateDesignatedByCabinetMember)
+
+theorem section178_justice_member_alternate_requires_ministerial_designation
+    (m : JudicialServiceCommissionJusticeMember)
+    (h : m.valid)
+    (hAlternate : m.cabinetMemberAlternateParticipates) :
+    m.alternateDesignatedByCabinetMember :=
+  h.2.2 hAlternate
+
+def section178_justice_cabinet_member_alternate_case :
+    JudicialServiceCommissionJusticeMember where
+  cabinetMemberParticipates := False
+  cabinetMemberAlternateParticipates := True
+  alternateDesignatedByCabinetMember := True
+
+theorem section178_justice_cabinet_member_may_be_represented_by_designated_alternate :
+    section178_justice_cabinet_member_alternate_case.valid := by
+  simp [JudicialServiceCommissionJusticeMember.valid,
+    section178_justice_cabinet_member_alternate_case]
+
+def section178_justice_member_and_alternate_both_participating :
+    JudicialServiceCommissionJusticeMember where
+  cabinetMemberParticipates := True
+  cabinetMemberAlternateParticipates := True
+  alternateDesignatedByCabinetMember := True
+
+theorem section178_justice_member_and_alternate_are_not_both_members :
+    ¬ section178_justice_member_and_alternate_both_participating.valid := by
+  simp [JudicialServiceCommissionJusticeMember.valid,
+    section178_justice_member_and_alternate_both_participating]
 
 /-- Section 178(7) as inserted by the Second Amendment (1998), before
 the Sixth Amendment's office-title substitutions. The two original routes
