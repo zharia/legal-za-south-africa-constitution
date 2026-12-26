@@ -14605,8 +14605,7 @@ theorem section76_2_g_assembly_amended_version_requires_council_pass
   have hRule := h.2.2 hAgreed
   have hRule' :
       (m.councilPassesVersion → ¬ m.billLapses) ∧
-      (¬ m.councilPassesVersion →
-        (m.billLapses ↔ ¬ m.nationalAssemblyRepassesWithTwoThirds)) := by
+      (¬ m.councilPassesVersion → m.billLapses) := by
     simpa [Section76BillMediation.outcomeRule, hCouncilOrigin, hOutcome]
       using hRule
   exact hRule'.1 hCouncilPassed
