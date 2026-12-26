@@ -996,24 +996,26 @@ theorem section174_rejection_with_remaining_appointment_requires_supplement :
 appointments to other courts have distinct recommendation/consultation
 routes and eligibility limits. -/
 structure ActingJudicialAppointment where
-  appointmentToActingDeputyChiefJusticeOrConstitutionalCourt : Prop
+  appointmentToActingDeputyChiefJustice : Prop
+  appointmentToActingConstitutionalCourtJudge : Prop
   presidentAppointsActingJudicialOfficer : Prop
   vacancyOrAbsenceInOffice : Prop
   recommendedByJusticeCabinetMember : Prop
   chiefJusticeConcurs : Prop
-  actingDeputyChiefJusticeChosenFromSection174_4Judges : Prop
+  actingDeputyChiefJusticeAppointeeWasAppointedUnderSection174_4 : Prop
   appointmentToOtherCourt : Prop
   appointedByJusticeCabinetMember : Prop
   seniorJudgeConsulted : Prop
 
 def ActingJudicialAppointment.valid
     (a : ActingJudicialAppointment) : Prop :=
-  (a.appointmentToActingDeputyChiefJusticeOrConstitutionalCourt →
+  ((a.appointmentToActingDeputyChiefJustice ∨
+      a.appointmentToActingConstitutionalCourtJudge) →
     a.presidentAppointsActingJudicialOfficer ∧
     a.vacancyOrAbsenceInOffice ∧
     a.recommendedByJusticeCabinetMember ∧ a.chiefJusticeConcurs) ∧
-  (a.actingDeputyChiefJusticeChosenFromSection174_4Judges →
-    a.appointmentToActingDeputyChiefJusticeOrConstitutionalCourt) ∧
+  (a.appointmentToActingDeputyChiefJustice →
+    a.actingDeputyChiefJusticeAppointeeWasAppointedUnderSection174_4) ∧
   (a.appointmentToOtherCourt →
     a.appointedByJusticeCabinetMember ∧ a.seniorJudgeConsulted)
 
@@ -1868,19 +1870,21 @@ theorem section174_oath_precedes_judicial_functions
 absence, ministerial recommendation and Chief Justice concurrence. -/
 theorem section175_acting_constitutional_court_appointment_conditions
     (a : ActingJudicialAppointment) (h : a.valid)
-    (hActing : a.appointmentToActingDeputyChiefJusticeOrConstitutionalCourt) :
+    (hActing : a.appointmentToActingDeputyChiefJustice ∨
+      a.appointmentToActingConstitutionalCourtJudge) :
     a.presidentAppointsActingJudicialOfficer ∧ a.vacancyOrAbsenceInOffice ∧
       a.recommendedByJusticeCabinetMember ∧ a.chiefJusticeConcurs := by
   rcases h with ⟨hSenior, _, _⟩
   exact hSenior hActing
 
-/-- Section 175: an acting Deputy Chief Justice must come from the
-Constitutional Court judges appointed under section 174(4). -/
+/-- Section 175(1): the Section 174(4) eligibility restriction applies to
+an acting Deputy Chief Justice, not to every acting Constitutional Court
+judge. -/
 theorem section175_acting_deputy_chief_justice_eligibility
     (a : ActingJudicialAppointment) (h : a.valid)
-    (hEligible : a.actingDeputyChiefJusticeChosenFromSection174_4Judges) :
-    a.appointmentToActingDeputyChiefJusticeOrConstitutionalCourt := by
-  exact h.2.1 hEligible
+    (hActingDeputy : a.appointmentToActingDeputyChiefJustice) :
+    a.actingDeputyChiefJusticeAppointeeWasAppointedUnderSection174_4 :=
+  h.2.1 hActingDeputy
 
 /-- Section 175: acting appointments to other courts are made by the
 justice Cabinet member after consulting the court's senior judge. -/
