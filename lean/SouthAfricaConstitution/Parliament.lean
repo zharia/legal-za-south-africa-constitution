@@ -12186,11 +12186,11 @@ theorem section74_detailed_public_process_baseline_is_valid :
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · intro hIntended
     simp [section74_detailed_public_process_baseline]
-  · intro hIntended hNoNCOP
+  · intro hIntended _hNoNCOP
     simp [Section74DetailedPublicProcess.ncopApprovalRequired,
       section74_detailed_public_process_baseline,
       ConstitutionalAmendmentVote.provinceApprovalRequired,
-      ConstitutionalAmendmentVote.otherAmendmentNCOPApprovalTrigger] at hNoNCOP
+      ConstitutionalAmendmentVote.otherAmendmentNCOPApprovalTrigger]
   · intro hIntroduced source hComments
     exact True.intro
   · intro hIntroduced source hCovered
@@ -12292,7 +12292,8 @@ def section74_6_missing_speaker_tabling_countermodel :
 theorem section74_6_speaker_tabling_is_required :
     ¬ section74_6_missing_speaker_tabling_countermodel.valid := by
   intro h
-  have hPublic := h.2.2.1 True.intro SouthAfricaConstitution.Parliament.Section74WrittenCommentSource.public True.intro
+  have hPublic : False :=
+    h.2.2.1 True.intro SouthAfricaConstitution.Parliament.Section74WrittenCommentSource.public True.intro
   exact hPublic
 
 
@@ -12307,7 +12308,10 @@ def section74_6_missing_public_comments_speaker_tabling_countermodel :
 theorem section74_6_public_comments_must_be_tabled_with_speaker :
     ¬ section74_6_missing_public_comments_speaker_tabling_countermodel.valid := by
   intro h
-  have hPublic := h.2.2.1 True.intro SouthAfricaConstitution.Parliament.Section74WrittenCommentSource.public True.intro
+  have hPublic :
+      SouthAfricaConstitution.Parliament.Section74WrittenCommentSource.public =
+        SouthAfricaConstitution.Parliament.Section74WrittenCommentSource.provincialLegislature :=
+    h.2.2.1 True.intro SouthAfricaConstitution.Parliament.Section74WrittenCommentSource.public True.intro
   cases hPublic
 
 /-- Independent countermodel: provincial-legislature comments are received
@@ -12321,7 +12325,10 @@ def section74_6_missing_provincial_comments_speaker_tabling_countermodel :
 theorem section74_6_provincial_comments_must_be_tabled_with_speaker :
     ¬ section74_6_missing_provincial_comments_speaker_tabling_countermodel.valid := by
   intro h
-  have hProvincial := h.2.2.1 True.intro SouthAfricaConstitution.Parliament.Section74WrittenCommentSource.provincialLegislature True.intro
+  have hProvincial :
+      SouthAfricaConstitution.Parliament.Section74WrittenCommentSource.provincialLegislature =
+        SouthAfricaConstitution.Parliament.Section74WrittenCommentSource.public :=
+    h.2.2.1 True.intro SouthAfricaConstitution.Parliament.Section74WrittenCommentSource.provincialLegislature True.intro
   cases hProvincial
 
 /-- Section 74(6)(b): for amendments requiring NCOP approval, received
@@ -12334,7 +12341,8 @@ def section74_6_missing_ncop_chairperson_tabling_countermodel :
 theorem section74_6_ncop_chairperson_tabling_is_required :
     ¬ section74_6_missing_ncop_chairperson_tabling_countermodel.valid := by
   intro h
-  have hPublic := h.2.2.2.1 True.intro SouthAfricaConstitution.Parliament.Section74WrittenCommentSource.public ⟨True.intro, True.intro⟩
+  have hPublic : False :=
+    h.2.2.2.1 True.intro SouthAfricaConstitution.Parliament.Section74WrittenCommentSource.public ⟨True.intro, True.intro⟩
   exact hPublic
 
 
@@ -12349,7 +12357,10 @@ def section74_6_missing_public_comments_chairperson_tabling_countermodel :
 theorem section74_6_public_comments_must_be_tabled_with_chairperson :
     ¬ section74_6_missing_public_comments_chairperson_tabling_countermodel.valid := by
   intro h
-  have hPublic := h.2.2.2.1 True.intro SouthAfricaConstitution.Parliament.Section74WrittenCommentSource.public ⟨True.intro, True.intro⟩
+  have hPublic :
+      SouthAfricaConstitution.Parliament.Section74WrittenCommentSource.public =
+        SouthAfricaConstitution.Parliament.Section74WrittenCommentSource.provincialLegislature :=
+    h.2.2.2.1 True.intro SouthAfricaConstitution.Parliament.Section74WrittenCommentSource.public ⟨True.intro, True.intro⟩
   cases hPublic
 
 /-- Independent countermodel: provincial-legislature comments are received
@@ -12363,7 +12374,10 @@ def section74_6_missing_provincial_comments_chairperson_tabling_countermodel :
 theorem section74_6_provincial_comments_must_be_tabled_with_chairperson :
     ¬ section74_6_missing_provincial_comments_chairperson_tabling_countermodel.valid := by
   intro h
-  have hProvincial := h.2.2.2.1 True.intro SouthAfricaConstitution.Parliament.Section74WrittenCommentSource.provincialLegislature ⟨True.intro, True.intro⟩
+  have hProvincial :
+      SouthAfricaConstitution.Parliament.Section74WrittenCommentSource.provincialLegislature =
+        SouthAfricaConstitution.Parliament.Section74WrittenCommentSource.public :=
+    h.2.2.2.1 True.intro SouthAfricaConstitution.Parliament.Section74WrittenCommentSource.provincialLegislature ⟨True.intro, True.intro⟩
   cases hProvincial
 
 /-- Section 74(7): a Bill introduced while the Assembly is sitting
