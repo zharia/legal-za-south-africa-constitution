@@ -4911,3 +4911,11 @@ Next canonical work: section 46.
 - Updated all 12 Section 100 audit rows and 12 remediation rows: audit 1e5f3026ced98731a89c05c19540d21f00f9a235; queue b521c6acb440645ce5f946d56d6ffbf4cfdc3aba.
 - Section 100 remains PARTIAL / HISTORICAL_SOURCE_ONLY pending exact-head verification and separate factual, doctrinal and current-law review.
 
+## 26 December 2026 — Section 93 Deputy Minister model refined
+
+- Added explicit presidential appointment authority and the assistance-to-Cabinet purpose to the Section 93 model, without turning a permissive appointment power into a duty to appoint.
+- Proved every natural-number count of Assembly-selected Deputy Ministers is permitted; exactly two outside-Assembly appointees is valid; the existing three-person countermodel remains invalid.
+- Lean workflow 8137 passed all 37 targets and repository guards on ff76d69a2115884ad105f525c0dce5d0464d7255.
+- Updated all four Section 93 clause-audit and remediation rows (audit 812aaead60c917671713ed4c0b775a4e51115dc1; queue 2e674f00c845e79c1c174f0fc9cdae49dfda97a1).
+- Section 93 remains PARTIAL / HISTORICAL_SOURCE_ONLY pending exact-head verification and factual, doctrinal and current-law review.
+
