@@ -9203,3 +9203,12 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - The Section 88 model now requires any purported counted partial-vacancy interval to relate to an election to fill a vacancy, and separately prohibits that interval from counting as a term. A theorem derives the vacancy-election condition; a countermodel rejects an interval counted without a vacancy-filling election.
 - Updated both Section 88 audit rows and remediation entries with the new theorem/countermodel and precise semantic assessment. Audit commit 98b3f02de821b98a23bd87bdfa91b58edb79c3c9; queue commit d9d16e282b3f22b23f1c574dbf40617ca579136d.
 - Section 88 remains PARTIAL under the Chapter 5 doctrinal-review gate. Final exact-head verification of the synchronised audit/queue and documentation head is pending. Next provision: section 89.
+
+
+## 26 December 2026 — Section 89 removal-vote integrity refinement (verification pending)
+
+- Audited the existing Section 89 removal model against the source. The model already preserves the three exhaustive grounds, the National Assembly resolution, the two-thirds threshold, the permissive “may”, and the subsection (1)(a)/(b)-specific loss of benefits and public-office disqualification.
+- Identified an integrity gap in the numeric vote representation: the model could accept a supporting-vote count greater than the Assembly's total membership while still satisfying the two-thirds inequality.
+- Added the structural invariant that votesFor cannot exceed totalAssemblyMembers, a theorem deriving the bound from a valid removal, and a countermodel rejecting four supporting votes against a three-member denominator.
+- Preserved the existing threshold theorem's interface by explicitly projecting the original resolution, ground and threshold components after extending the validity conjunction.
+- Code commits: 68a69b33916741b9216d1010e04743ab2a3fdda0 and 28b2405c5e53edf2286baeac2800e9f857c27420. Exact-head Lean verification is pending; Section 89 audit/queue traces will be synchronised after the build.
