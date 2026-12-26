@@ -9367,3 +9367,13 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - Updated the section 111(4) clause-audit row and its remediation record (audit b722d5901c8d5c1b4e132e7801fc6cf60250aae0; queue ab5be59fe4d3964317f0d3956b93c8db4907c79a).
 - Code commit: 1de0694acc7f7f8010a68d1aba8d4b5ec370c98e. Workflow 51953960788 was in progress; exact-head CI after audit/queue/documentation synchronisation remains pending.
 - Section 111 remains PARTIAL / HISTORICAL_SOURCE_ONLY for actual membership, attendance, resolution and procedural evidence.
+
+## 26 December 2026 — Section 112 voting counts and quorum boundary
+
+- Re-audited the provincial legislature's voting model. The existing rules already distinguished Bill/amendment quorum, the one-third quorum for other questions, majority of votes cast, the deciding vote on equality, and the two-thirds deliberative-vote exception.
+- Added well-formedness constraints: the legislature has a positive full membership, attendance cannot exceed that membership, and votes for plus votes against cannot exceed members present.
+- Added a theorem projecting these count invariants and a negative theorem showing that exactly half the membership cannot satisfy the strict Bill/amendment quorum.
+- Preserved the section 112(1) constitutional-exception gate and the separate section 112(2) presiding-member rules; the two-thirds deliberative vote remains permissive, not compulsory.
+- Updated all seven Section 112 clause-audit and remediation rows with the new invariant and applicable theorem references (audit 2519d5fccd9074664c11ac5bf73e270745644316; queue 20d608cff9e5d65891efd304ab4eadf6419cccf5).
+- Code commits: 5ad65e130de6d33914d093a947408d729c3579b0; theorem ordering corrected in 2cd64fb7d09ee6a4a7f46179a2b7200b391cd1a7. Exact-head Lean CI for the synchronised records and documentation is pending.
+- Section 112 remains PARTIAL / HISTORICAL_SOURCE_ONLY: actual membership, attendance, votes, special constitutional exceptions and procedural application remain external.
