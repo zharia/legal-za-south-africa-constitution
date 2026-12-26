@@ -2169,15 +2169,18 @@ theorem section180_lists_permissive_legislative_subjects
 /-- Section 174(5): at least four Constitutional Court members must have
 been judges when appointed to that Court. -/
 structure ConstitutionalCourtPriorJudicialService where
+  minimumOfFourMaintainedAtAllTimes : Prop
   membersWhoWereJudgesAtAppointment : Nat
 
 def ConstitutionalCourtPriorJudicialService.valid
     (c : ConstitutionalCourtPriorJudicialService) : Prop :=
-  c.membersWhoWereJudgesAtAppointment ≥ 4
+  c.minimumOfFourMaintainedAtAllTimes ∧
+    c.membersWhoWereJudgesAtAppointment ≥ 4
 
 theorem section174_four_constitutional_court_members_were_judges
     (c : ConstitutionalCourtPriorJudicialService) (h : c.valid) :
-    c.membersWhoWereJudgesAtAppointment ≥ 4 := h
+    c.minimumOfFourMaintainedAtAllTimes ∧
+      c.membersWhoWereJudgesAtAppointment ≥ 4 := h
 
 /-- Section 180: the residual legislative authority concerns matters not
 dealt with in the Constitution; the listed subjects remain permissive. -/
