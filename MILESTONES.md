@@ -5157,3 +5157,13 @@ Next canonical work: section 46.
 - Modelled paragraph (e)'s residual Act-established/recognised court route and preserved similar-status courts as included examples rather than a condition applying to every residual court.
 - Added positive and negative boundary witnesses and synchronised all six audit/queue rows (audit 256a1db25ea55eb03d50fdae3a3544a533b37849; queue 71534f49325c1394a9e46473f77526b05274a85e).
 - Code commit c7d18242fca93c778aec68713ecdd2a97c75ff3e; exact-head CI pending.
+
+
+## 26 December 2026 — Chapter 8 Sections 167–172
+
+- Section 167 now separates composition from the four-prior-judges appointment rule in s 174(5), proves the eight-judge boundary, and distinguishes constitutional/non-constitutional jurisdiction, exclusive powers, finality, invalidity confirmation, direct access/appeal and the inclusive constitutional-matter definition.
+- Section 168 now separates appeal/connected-issue jurisdiction from statutory referrals and models labour/competition exclusions only to the extent determined by Act.
+- Section 169 follows the enacted Seventeenth Amendment wording for Division seats and jurisdictional allocation while preserving the pinned consolidated source transcription. The wording discrepancy is recorded in SOURCE_BASELINE.md and SEVENTEENTH_AMENDMENT_EXACT_TEXT_RECONCILIATION.md. The Deputy Judges President rule is modelled as permissive, not mandatory.
+- Section 170 covers all courts outside sections 167–169 and separately prohibits lower-status courts from enquiring into legislation constitutionality or ruling on presidential conduct constitutionality. U074 now maps the expanded model. Section 171 retains separate national-law rules for court operation and procedure.
+- Section 172 separates the invalidity duty, just-and-equitable discretion, superior-court order permission, mandatory referral legislation, actual referral, optional interim relief/adjournment and direct appeal/application routes. Removed the arbitrary days-based suspension period.
+- Exact-head workflow 51974983801 passed all 37 Lean targets and repository integrity checks on commit 7c349f89e95696cbe112be0ea0eafbf47bb604ca. The progress, milestone, status and handoff documentation changes require their own exact-head verification.
