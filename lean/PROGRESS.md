@@ -9068,3 +9068,13 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - Expanded all eight Section 80 audit rows and synchronised the queue with the audit using the correct schema mapping: queue field 7 = operative assessment, field 8 = declarations, field 9 = unresolved gap, field 10 = currency status.
 - Exact-head CI runs 7950 and 7951 were still running at the time of this entry; run 7952 for the fully synchronised Sections 77–80 snapshot is queued. Section 80 remains PARTIAL until exact-head Lean and all guards pass.
 - Work remains sequential in Chapter 4. Sections 77–80 are being developed in the same workstream, but none is promoted on the basis of source additions alone.
+
+
+## 26 December 2026 — Sections 77–80 promoted; Sections 81–82 close-out underway
+
+- Exact-head Lean workflow [7952](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51937907171) passed on commit `322ae60170f21661dd02cc7ad761647bf10d6d55`: all 37 Lean targets and all repository guards passed, including exact clause-audit/remediation-queue parity. The run includes the integrated Section 77–80 model and its positive witnesses/countermodels.
+- Promoted all 34 numbered audit rows across sections 77–80 from PARTIAL to MODELLED and removed their 34 remediation-queue entries. The queue now contains only PARTIAL numbered clauses.
+- New measured semantic baseline: 1,700 clause/text records = 622 MODELLED, 998 PARTIAL, 80 UNASSESSED; 1,579 numbered clauses = 582 MODELLED, 997 PARTIAL. Chapter 4: 291 MODELLED, 29 PARTIAL numbered clauses; full Chapter 4 audit includes three additional unnumbered marker rows, giving 294 MODELLED and 29 PARTIAL audit rows.
+- Section 81 now explicitly represents assent/signature as the Bill-to-Act transition, mandatory prompt publication, and both commencement alternatives (publication date or date determined by the Act). Positive witnesses cover both alternatives; countermodels reject an unrelated date and late publication.
+- Section 82 now has a positive witness for the signed copy's conclusive evidential status and post-publication custody by the Constitutional Court, alongside countermodels for non-conclusive status and the wrong custodian.
+- Sections 81–82 remain PARTIAL pending exact-head verification of these final additions. The next constitutional-order task after this Chapter 4 close-out is section 83 (Chapter 5). All legal-currency classifications remain HISTORICAL_SOURCE_ONLY.
