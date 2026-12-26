@@ -14454,6 +14454,7 @@ theorem section76_integrated_assembly_rejection_fallback_is_valid :
     Section76Applicability.subsectionFourTriggers,
     Section76Applicability.subsectionFiveTrigger,
     Section76BillMediation.valid,
+    Section76BillMediation.assentCondition,
     section76_integrated_assembly_rejection_fallback_witness,
     section76_1_council_rejects_mediation_witness,
     section76_schedule4_non_money_applicability_witness]
@@ -14486,6 +14487,7 @@ theorem section76_mediation_requires_initial_referral :
     Section76Applicability.subsectionFourTriggers,
     Section76Applicability.subsectionFiveTrigger,
     Section76BillMediation.valid,
+    Section76BillMediation.assentCondition,
     section76_mediation_without_initial_referral_countermodel,
     section76_1_council_passes_without_amendment_witness,
     section76_schedule4_non_money_applicability_witness]
@@ -14518,6 +14520,7 @@ theorem section76_mediation_origin_must_match_initial_route :
     Section76Applicability.subsectionFourTriggers,
     Section76Applicability.subsectionFiveTrigger,
     Section76BillMediation.valid,
+    Section76BillMediation.assentCondition,
     section76_mediation_origin_mismatch_countermodel,
     section76_1_council_rejects_mediation_witness,
     section76_schedule4_non_money_applicability_witness]
@@ -15470,7 +15473,7 @@ theorem section76_1_i_council_failure_two_thirds_fallback_is_valid :
   simp [Section76BillAssent.valid, Section76BillMediation.valid,
     Section76BillMediation.outcomeRule, Section76BillMediation.assentCondition,
     Section76BillMediation.alternativeVersionFallback,
-    Section76_1_i_council_failure_two_thirds_fallback_assent_witness]
+    section76_1_i_council_failure_two_thirds_fallback_assent_witness]
 
 /-- Exact 30-day lapse witness for an Assembly-originated Bill where the
 Mediation Committee cannot agree and the two-thirds fallback is absent. -/
