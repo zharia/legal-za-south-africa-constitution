@@ -13474,6 +13474,166 @@ def section76_schedule4_non_money_applicability_witness :
   legislationUnderSection42_6 := False
   billIsMoneyBill := False
 
+/-- Section 76(4)(a): legislation envisaged in section 44(2) or
+220(3) is specifically routed through subsection (1). -/
+def section76_4_a_subsection_one_only_applicability_witness :
+    Section76Applicability where
+  schedule4FunctionalAreaBill := False
+  legislationUnderSection65_2 := False
+  legislationUnderSection163 := False
+  legislationUnderSection182 := False
+  legislationUnderSection195_3_or_4 := False
+  legislationUnderSection196 := False
+  legislationUnderSection197 := False
+  legislationUnderSection44_2_or_220_3 := True
+  chapter13BillAffectingProvincialFinancialInterests := False
+  legislationUnderSection42_6 := False
+  billIsMoneyBill := False
+
+theorem section76_4_a_requires_subsection_one_only :
+    section76_4_a_subsection_one_only_applicability_witness.requiredUnderSubsectionOne ∧
+    ¬ section76_4_a_subsection_one_only_applicability_witness.requiredUnderSubsectionTwo := by
+  simp [Section76Applicability.requiredUnderSubsectionOne,
+    Section76Applicability.requiredUnderSubsectionTwo,
+    Section76Applicability.subsectionThreeTriggers,
+    Section76Applicability.subsectionFourTriggers,
+    Section76Applicability.subsectionFiveTrigger,
+    section76_4_a_subsection_one_only_applicability_witness]
+
+/-- Section 76(4)(b): a Chapter 13 Bill is specifically routed through
+subsection (1) when it affects provincial financial interests. -/
+def section76_4_b_subsection_one_only_applicability_witness :
+    Section76Applicability where
+  schedule4FunctionalAreaBill := False
+  legislationUnderSection65_2 := False
+  legislationUnderSection163 := False
+  legislationUnderSection182 := False
+  legislationUnderSection195_3_or_4 := False
+  legislationUnderSection196 := False
+  legislationUnderSection197 := False
+  legislationUnderSection44_2_or_220_3 := False
+  chapter13BillAffectingProvincialFinancialInterests := True
+  legislationUnderSection42_6 := False
+  billIsMoneyBill := False
+
+theorem section76_4_b_requires_subsection_one_only :
+    section76_4_b_subsection_one_only_applicability_witness.requiredUnderSubsectionOne ∧
+    ¬ section76_4_b_subsection_one_only_applicability_witness.requiredUnderSubsectionTwo := by
+  simp [Section76Applicability.requiredUnderSubsectionOne,
+    Section76Applicability.requiredUnderSubsectionTwo,
+    Section76Applicability.subsectionThreeTriggers,
+    Section76Applicability.subsectionFourTriggers,
+    Section76Applicability.subsectionFiveTrigger,
+    section76_4_b_subsection_one_only_applicability_witness]
+
+/-- Section 76(5): a section 42(6) Bill is specifically routed through
+subsection (1), not subsection (2). -/
+def section76_5_subsection_one_only_applicability_witness :
+    Section76Applicability where
+  schedule4FunctionalAreaBill := False
+  legislationUnderSection65_2 := False
+  legislationUnderSection163 := False
+  legislationUnderSection182 := False
+  legislationUnderSection195_3_or_4 := False
+  legislationUnderSection196 := False
+  legislationUnderSection197 := False
+  legislationUnderSection44_2_or_220_3 := False
+  chapter13BillAffectingProvincialFinancialInterests := False
+  legislationUnderSection42_6 := True
+  billIsMoneyBill := False
+
+theorem section76_5_requires_subsection_one_only :
+    section76_5_subsection_one_only_applicability_witness.requiredUnderSubsectionOne ∧
+    ¬ section76_5_subsection_one_only_applicability_witness.requiredUnderSubsectionTwo := by
+  simp [Section76Applicability.requiredUnderSubsectionOne,
+    Section76Applicability.requiredUnderSubsectionTwo,
+    Section76Applicability.subsectionThreeTriggers,
+    Section76Applicability.subsectionFourTriggers,
+    Section76Applicability.subsectionFiveTrigger,
+    section76_5_subsection_one_only_applicability_witness]
+
+theorem section76_3_schedule4_trigger_supports_both_initial_routes :
+    section76_schedule4_non_money_applicability_witness.requiredUnderSubsectionOne ∧
+    section76_schedule4_non_money_applicability_witness.requiredUnderSubsectionTwo := by
+  simp [Section76Applicability.requiredUnderSubsectionOne,
+    Section76Applicability.requiredUnderSubsectionTwo,
+    Section76Applicability.subsectionThreeTriggers,
+    Section76Applicability.subsectionFourTriggers,
+    Section76Applicability.subsectionFiveTrigger,
+    section76_schedule4_non_money_applicability_witness]
+
+theorem section76_money_bill_excluded_from_both_initial_routes :
+    ¬ section76_money_bill_exclusion_countermodel.requiredUnderSubsectionOne ∧
+    ¬ section76_money_bill_exclusion_countermodel.requiredUnderSubsectionTwo := by
+  simp [Section76Applicability.requiredUnderSubsectionOne,
+    Section76Applicability.requiredUnderSubsectionTwo,
+    Section76Applicability.subsectionThreeTriggers,
+    Section76Applicability.subsectionFourTriggers,
+    Section76Applicability.subsectionFiveTrigger,
+    section76_money_bill_exclusion_countermodel]
+
+/-- A subsection (4)(a) Bill is compliant when introduced through the
+subsection (1) Assembly-to-NCOP route. -/
+def section76_4_a_assembly_originated_route_witness :
+    Section76InitialBillProcess where
+  applicability := section76_4_a_subsection_one_only_applicability_witness
+  originatedInNationalAssembly := True
+  initialHousePassedBill := True
+  billReferredToNCOP := True
+  billReferredToAssembly := False
+  receivingHouseDecision := .passesWithoutAmendment
+  unamendedBillSubmittedForAssent := True
+  amendedBillReferredToOriginatingHouse := False
+  originatingHousePassesAmendedBill := False
+  originatingHouseRefusesAmendedBill := False
+  amendedBillSubmittedForAssent := False
+  originalBillReferredToMediation := False
+  amendedBillReferredToMediation := False
+  submittedToPresidentForAssent := True
+
+theorem section76_4_a_subsection_one_route_is_valid :
+    section76_4_a_assembly_originated_route_witness.valid := by
+  simp [Section76InitialBillProcess.valid,
+    Section76Applicability.required,
+    Section76Applicability.requiredUnderSubsectionOne,
+    Section76Applicability.requiredUnderSubsectionTwo,
+    Section76Applicability.subsectionThreeTriggers,
+    Section76Applicability.subsectionFourTriggers,
+    Section76Applicability.subsectionFiveTrigger,
+    section76_4_a_assembly_originated_route_witness,
+    section76_4_a_subsection_one_only_applicability_witness]
+
+/-- Countermodel: a subsection (4)(a)-only Bill is incorrectly routed
+through subsection (2), although subsection (4) mandates subsection (1). -/
+def section76_4_a_wrong_subsection_two_route_countermodel :
+    Section76InitialBillProcess where
+  applicability := section76_4_a_subsection_one_only_applicability_witness
+  originatedInNationalAssembly := False
+  initialHousePassedBill := True
+  billReferredToNCOP := False
+  billReferredToAssembly := True
+  receivingHouseDecision := .passesWithoutAmendment
+  unamendedBillSubmittedForAssent := True
+  amendedBillReferredToOriginatingHouse := False
+  originatingHousePassesAmendedBill := False
+  originatingHouseRefusesAmendedBill := False
+  amendedBillSubmittedForAssent := False
+  originalBillReferredToMediation := False
+  amendedBillReferredToMediation := False
+  submittedToPresidentForAssent := True
+
+theorem section76_4_a_bill_cannot_use_subsection_two_route :
+    ¬ section76_4_a_wrong_subsection_two_route_countermodel.valid := by
+  simp [Section76InitialBillProcess.valid,
+    Section76Applicability.required,
+    Section76Applicability.requiredUnderSubsectionOne,
+    Section76Applicability.requiredUnderSubsectionTwo,
+    Section76Applicability.subsectionThreeTriggers,
+    Section76Applicability.subsectionFourTriggers,
+    Section76Applicability.subsectionFiveTrigger,
+    section76_4_a_wrong_subsection_two_route_countermodel,
+    section76_4_a_subsection_one_only_applicability_witness]
+
 /-- Section 76(1)(b): an Assembly-originated Bill passed by the NCOP
 without amendment proceeds directly to the President. -/
 def section76_1_council_passes_without_amendment_witness :
