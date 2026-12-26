@@ -14251,8 +14251,10 @@ integer majority and satisfies the initial section 42(6) vote threshold. -/
 def section76_5_initial_member_majority_witness :
     Section76ConstitutionalOfficeBearerVote where
   billEnvisagedInSection42_6 := True
-  totalMembers := 10
-  votesFor := 6
+  initialVotesFor := 6
+  initialTotalMembers := 10
+  mediationVotesFor := 0
+  mediationTotalMembers := 10
   assemblyBillPassedOnInitialVote := True
   mediationCommitteeRoute := .subsection1_g_or_h
   assemblyBillPassedAfterMediationReferral := False
@@ -14267,8 +14269,10 @@ the strict majority-of-members threshold. -/
 def section76_5_g_h_member_majority_witness :
     Section76ConstitutionalOfficeBearerVote where
   billEnvisagedInSection42_6 := True
-  totalMembers := 10
-  votesFor := 6
+  initialVotesFor := 0
+  initialTotalMembers := 10
+  mediationVotesFor := 6
+  mediationTotalMembers := 10
   assemblyBillPassedOnInitialVote := False
   mediationCommitteeRoute := .subsection1_g_or_h
   assemblyBillPassedAfterMediationReferral := True
@@ -14283,8 +14287,10 @@ the subsection (1)(e)/(i)/(j) mediation route. -/
 def section76_5_e_i_j_exact_two_thirds_witness :
     Section76ConstitutionalOfficeBearerVote where
   billEnvisagedInSection42_6 := True
-  totalMembers := 9
-  votesFor := 6
+  initialVotesFor := 0
+  initialTotalMembers := 9
+  mediationVotesFor := 6
+  mediationTotalMembers := 9
   assemblyBillPassedOnInitialVote := False
   mediationCommitteeRoute := .subsection1_e_i_or_j
   assemblyBillPassedAfterMediationReferral := True
@@ -14320,10 +14326,9 @@ structure Section76BillMediation where
 
 def Section76BillMediation.alternativeVersionFallback
     (m : Section76BillMediation) : Prop :=
-  m.originatedInNationalAssembly ∧
-    ((¬ m.councilPassesVersion ∧ m.nationalAssemblyRepassesWithTwoThirds) ∨
-      (¬ m.nationalAssemblyPassesVersion ∧
-        m.nationalAssemblyRepassesOriginalBillWithTwoThirds))
+  (¬ m.councilPassesVersion ∧ m.nationalAssemblyRepassesWithTwoThirds) ∨
+    (¬ m.nationalAssemblyPassesVersion ∧
+      m.nationalAssemblyRepassesOriginalBillWithTwoThirds)
 
 def Section76BillMediation.outcomeRule
     (m : Section76BillMediation) : Prop :=
@@ -14396,7 +14401,7 @@ def Section76BillMediation.assentCondition
             m.nationalAssemblyRepassesOriginalBillWithTwoThirds
       | .alternativeVersion =>
           (m.nationalAssemblyPassesVersion ∧ m.councilPassesVersion) ∨
-            m.alternativeVersionFallback) ∨
+            m.alternativeVersionFallback)) ∨
   (¬ m.mediationCommitteeAgreed ∧
     m.originatedInNationalAssembly = true ∧
     30 ≤ m.daysInMediation ∧
