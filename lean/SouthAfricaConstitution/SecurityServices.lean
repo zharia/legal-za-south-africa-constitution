@@ -829,4 +829,21 @@ theorem section210_inspector_requires_two_thirds_support :
   simp [IntelligenceOversight.compliant,
     section210_inspector_below_two_thirds]
 
+def section210_inspector_overcounted_votes :
+    IntelligenceOversight where
+  nationalLegislationRegulatesObjectsPowersAndFunctions := True
+  nationalLegislationIncludesDefenceAndPoliceIntelligenceDivisions := True
+  nationalLegislationProvidesForCoordinationOfAllIntelligenceServices := True
+  nationalLegislationProvidesForCivilianMonitoring := True
+  servicesCoordinated := True
+  civilianInspectorAppointedByPresident := True
+  inspectorApprovedByNationalAssemblyResolution := True
+  inspectorVotesFor := 401
+  totalAssemblyMembers := 400
+
+theorem section210_inspector_votes_cannot_exceed_assembly_membership :
+    ¬ section210_inspector_overcounted_votes.compliant := by
+  simp [IntelligenceOversight.compliant,
+    section210_inspector_overcounted_votes]
+
 end SouthAfricaConstitution.SecurityServices
