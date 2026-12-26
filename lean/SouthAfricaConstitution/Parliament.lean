@@ -13237,6 +13237,70 @@ def Section76Applicability.required (a : Section76Applicability) : Prop :=
     a.chapter13BillAffectingProvincialFinancialInterests ∨
     a.legislationUnderSection42_6)
 
+/-- The common subsection (3) trigger set. These Bills may use either
+subsection (1) or subsection (2), subject to the more specific routing
+requirements in subsections (4) and (5). -/
+def Section76Applicability.subsectionThreeTriggers
+    (a : Section76Applicability) : Prop :=
+  a.schedule4FunctionalAreaBill ∨
+    a.legislationUnderSection65_2 ∨
+    a.legislationUnderSection163 ∨
+    a.legislationUnderSection182 ∨
+    a.legislationUnderSection195_3_or_4 ∨
+    a.legislationUnderSection196 ∨
+    a.legislationUnderSection197
+
+/-- The additional subsection (4) triggers mandate the subsection (1)
+procedure. -/
+def Section76Applicability.subsectionFourTriggers
+    (a : Section76Applicability) : Prop :=
+  a.legislationUnderSection44_2_or_220_3 ∨
+    a.chapter13BillAffectingProvincialFinancialInterests
+
+/-- Section 76(5) also mandates the subsection (1) procedure. -/
+def Section76Applicability.subsectionFiveTrigger
+    (a : Section76Applicability) : Prop :=
+  a.legislationUnderSection42_6
+
+/-- Bills in the union of subsections (3), (4) and (5) use subsection (1)
+when introduced in the National Assembly. -/
+def Section76Applicability.requiredUnderSubsectionOne
+    (a : Section76Applicability) : Prop :=
+  ¬ a.billIsMoneyBill ∧
+    (a.subsectionThreeTriggers ∨
+      a.subsectionFourTriggers ∨ a.subsectionFiveTrigger)
+
+/-- Subsection (2) is available for subsection (3) Bills only where no
+more specific subsection (4) or (5) trigger mandates subsection (1). -/
+def Section76Applicability.requiredUnderSubsectionTwo
+    (a : Section76Applicability) : Prop :=
+  ¬ a.billIsMoneyBill ∧
+    a.subsectionThreeTriggers ∧
+    ¬ a.subsectionFourTriggers ∧
+    ¬ a.subsectionFiveTrigger
+
+theorem section76_required_is_subsection_one_or_two
+    (a : Section76Applicability) :
+    a.required ↔
+      (a.requiredUnderSubsectionOne ∨ a.requiredUnderSubsectionTwo) := by
+  constructor
+  · intro h
+    exact Or.inl ⟨h.1, Or.inl (by
+      rcases h.2 with hThree | hFour | hFive
+      · exact hThree
+      · exact Or.inr (Or.inl hFour)
+      · exact Or.inr (Or.inr hFive))⟩
+  · intro h
+    rcases h with hOne | hTwo
+    · exact ⟨hOne.1, by
+        rcases hOne.2 with hThree | hFour | hFive
+        · exact Or.inl hThree
+        · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr
+            (Or.inr (Or.inl hFour))))))
+        · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr
+            (Or.inr (Or.inr (Or.inr hFive)))))))⟩
+    · exact ⟨hTwo.1, Or.inl hTwo.2.1⟩
+
 theorem section76_3_schedule4_bill_uses_provincial_bill_procedure
     (a : Section76Applicability) (hNotMoney : ¬ a.billIsMoneyBill)
     (hSchedule4 : a.schedule4FunctionalAreaBill) : a.required := by
@@ -13339,6 +13403,532 @@ theorem section76_chapter13_nonfinancial_bill_does_not_trigger_76_4_b :
     ¬ section76_chapter13_nonfinancial_bill_countermodel.required := by
   simp [Section76Applicability.required,
     section76_chapter13_nonfinancial_bill_countermodel]
+
+/-- The House receiving a section 76 Bill has three possible
+dispositions before the Bill either proceeds to assent or mediation. -/
+inductive Section76ReceivingHouseDecision where
+  | passesWithoutAmendment
+  | passesWithAmendments
+  | rejects
+  deriving DecidableEq, Repr
+
+/-- Initial section 76 House-to-House procedure. The process is parameterised
+by the originating House: an Assembly-originated Bill is referred to the
+NCOP under subsection (1), while an NCOP-originated Bill is referred to the
+Assembly under subsection (2). Mediation outcomes are modelled separately
+by Section76BillMediation. -/
+structure Section76InitialBillProcess where
+  applicability : Section76Applicability
+  originatedInNationalAssembly : Bool
+  initialHousePassedBill : Prop
+  billReferredToNCOP : Prop
+  billReferredToAssembly : Prop
+  receivingHouseDecision : Section76ReceivingHouseDecision
+  unamendedBillSubmittedForAssent : Prop
+  amendedBillReferredToOriginatingHouse : Prop
+  originatingHousePassesAmendedBill : Prop
+  originatingHouseRefusesAmendedBill : Prop
+  amendedBillSubmittedForAssent : Prop
+  originalBillReferredToMediation : Prop
+  amendedBillReferredToMediation : Prop
+  submittedToPresidentForAssent : Prop
+
+def Section76InitialBillProcess.valid
+    (p : Section76InitialBillProcess) : Prop :=
+  p.applicability.required ∧
+  (if p.originatedInNationalAssembly then
+    p.applicability.requiredUnderSubsectionOne ∧
+      p.billReferredToNCOP ∧ ¬ p.billReferredToAssembly
+  else
+    p.applicability.requiredUnderSubsectionTwo ∧
+      p.billReferredToAssembly ∧ ¬ p.billReferredToNCOP) ∧
+  p.initialHousePassedBill ∧
+  match p.receivingHouseDecision with
+  | .passesWithoutAmendment =>
+      p.unamendedBillSubmittedForAssent ∧
+      ¬ p.amendedBillReferredToOriginatingHouse ∧
+      ¬ p.originatingHousePassesAmendedBill ∧
+      ¬ p.originatingHouseRefusesAmendedBill ∧
+      ¬ p.amendedBillSubmittedForAssent ∧
+      ¬ p.originalBillReferredToMediation ∧
+      ¬ p.amendedBillReferredToMediation ∧
+      p.submittedToPresidentForAssent
+  | .passesWithAmendments =>
+      ¬ p.unamendedBillSubmittedForAssent ∧
+      p.amendedBillReferredToOriginatingHouse ∧
+      (p.originatingHousePassesAmendedBill ∨
+        p.originatingHouseRefusesAmendedBill) ∧
+      ¬ (p.originatingHousePassesAmendedBill ∧
+        p.originatingHouseRefusesAmendedBill) ∧
+      (p.originatingHousePassesAmendedBill →
+        p.amendedBillSubmittedForAssent ∧
+          p.submittedToPresidentForAssent ∧
+          ¬ p.originalBillReferredToMediation ∧
+          ¬ p.amendedBillReferredToMediation) ∧
+      (p.originatingHouseRefusesAmendedBill →
+        ¬ p.amendedBillSubmittedForAssent ∧
+          ¬ p.submittedToPresidentForAssent ∧
+          p.originalBillReferredToMediation ∧
+          p.amendedBillReferredToMediation)
+  | .rejects =>
+      ¬ p.unamendedBillSubmittedForAssent ∧
+      ¬ p.amendedBillReferredToOriginatingHouse ∧
+      ¬ p.originatingHousePassesAmendedBill ∧
+      ¬ p.originatingHouseRefusesAmendedBill ∧
+      ¬ p.amendedBillSubmittedForAssent ∧
+      p.originalBillReferredToMediation ∧
+      ¬ p.amendedBillReferredToMediation ∧
+      ¬ p.submittedToPresidentForAssent
+
+/-- A Schedule 4 non-money Bill is the common positive applicability witness
+for both initial section 76 routes. -/
+def section76_schedule4_non_money_applicability_witness :
+    Section76Applicability where
+  schedule4FunctionalAreaBill := True
+  legislationUnderSection65_2 := False
+  legislationUnderSection163 := False
+  legislationUnderSection182 := False
+  legislationUnderSection195_3_or_4 := False
+  legislationUnderSection196 := False
+  legislationUnderSection197 := False
+  legislationUnderSection44_2_or_220_3 := False
+  chapter13BillAffectingProvincialFinancialInterests := False
+  legislationUnderSection42_6 := False
+  billIsMoneyBill := False
+
+/-- Section 76(1)(b): an Assembly-originated Bill passed by the NCOP
+without amendment proceeds directly to the President. -/
+def section76_1_council_passes_without_amendment_witness :
+    Section76InitialBillProcess where
+  applicability := section76_schedule4_non_money_applicability_witness
+  originatedInNationalAssembly := True
+  initialHousePassedBill := True
+  billReferredToNCOP := True
+  billReferredToAssembly := False
+  receivingHouseDecision := .passesWithoutAmendment
+  unamendedBillSubmittedForAssent := True
+  amendedBillReferredToOriginatingHouse := False
+  originatingHousePassesAmendedBill := False
+  originatingHouseRefusesAmendedBill := False
+  amendedBillSubmittedForAssent := False
+  originalBillReferredToMediation := False
+  amendedBillReferredToMediation := False
+  submittedToPresidentForAssent := True
+
+theorem section76_1_council_passes_without_amendment_is_valid :
+    section76_1_council_passes_without_amendment_witness.valid := by
+  simp [Section76InitialBillProcess.valid,
+    Section76Applicability.required,
+    Section76Applicability.requiredUnderSubsectionOne,
+    Section76Applicability.requiredUnderSubsectionTwo,
+    Section76Applicability.subsectionThreeTriggers,
+    Section76Applicability.subsectionFourTriggers,
+    Section76Applicability.subsectionFiveTrigger,
+    section76_1_council_passes_without_amendment_witness,
+    section76_schedule4_non_money_applicability_witness]
+
+/-- Section 76(1)(c): the NCOP-amended Bill is referred to the Assembly;
+the Assembly passes it and the amended Bill is submitted for assent. -/
+def section76_1_council_amended_bill_assembly_passes_witness :
+    Section76InitialBillProcess where
+  applicability := section76_schedule4_non_money_applicability_witness
+  originatedInNationalAssembly := True
+  initialHousePassedBill := True
+  billReferredToNCOP := True
+  billReferredToAssembly := False
+  receivingHouseDecision := .passesWithAmendments
+  unamendedBillSubmittedForAssent := False
+  amendedBillReferredToOriginatingHouse := True
+  originatingHousePassesAmendedBill := True
+  originatingHouseRefusesAmendedBill := False
+  amendedBillSubmittedForAssent := True
+  originalBillReferredToMediation := False
+  amendedBillReferredToMediation := False
+  submittedToPresidentForAssent := True
+
+theorem section76_1_council_amended_bill_assembly_passes_is_valid :
+    section76_1_council_amended_bill_assembly_passes_witness.valid := by
+  simp [Section76InitialBillProcess.valid,
+    Section76Applicability.required,
+    Section76Applicability.requiredUnderSubsectionOne,
+    Section76Applicability.requiredUnderSubsectionTwo,
+    Section76Applicability.subsectionThreeTriggers,
+    Section76Applicability.subsectionFourTriggers,
+    Section76Applicability.subsectionFiveTrigger,
+    section76_1_council_amended_bill_assembly_passes_witness,
+    section76_schedule4_non_money_applicability_witness]
+
+/-- Section 76(1)(d): if the NCOP rejects the Bill, the original Bill is
+referred to the Mediation Committee. -/
+def section76_1_council_rejects_mediation_witness :
+    Section76InitialBillProcess where
+  applicability := section76_schedule4_non_money_applicability_witness
+  originatedInNationalAssembly := True
+  initialHousePassedBill := True
+  billReferredToNCOP := True
+  billReferredToAssembly := False
+  receivingHouseDecision := .rejects
+  unamendedBillSubmittedForAssent := False
+  amendedBillReferredToOriginatingHouse := False
+  originatingHousePassesAmendedBill := False
+  originatingHouseRefusesAmendedBill := False
+  amendedBillSubmittedForAssent := False
+  originalBillReferredToMediation := True
+  amendedBillReferredToMediation := False
+  submittedToPresidentForAssent := False
+
+theorem section76_1_council_rejects_mediation_is_valid :
+    section76_1_council_rejects_mediation_witness.valid := by
+  simp [Section76InitialBillProcess.valid,
+    Section76Applicability.required,
+    Section76Applicability.requiredUnderSubsectionOne,
+    Section76Applicability.requiredUnderSubsectionTwo,
+    Section76Applicability.subsectionThreeTriggers,
+    Section76Applicability.subsectionFourTriggers,
+    Section76Applicability.subsectionFiveTrigger,
+    section76_1_council_rejects_mediation_witness,
+    section76_schedule4_non_money_applicability_witness]
+
+/-- Section 76(1)(d): if the Assembly refuses the NCOP-amended Bill, both
+the original Bill and the amended Bill are referred to mediation. -/
+def section76_1_assembly_refuses_council_amendments_mediation_witness :
+    Section76InitialBillProcess where
+  applicability := section76_schedule4_non_money_applicability_witness
+  originatedInNationalAssembly := True
+  initialHousePassedBill := True
+  billReferredToNCOP := True
+  billReferredToAssembly := False
+  receivingHouseDecision := .passesWithAmendments
+  unamendedBillSubmittedForAssent := False
+  amendedBillReferredToOriginatingHouse := True
+  originatingHousePassesAmendedBill := False
+  originatingHouseRefusesAmendedBill := True
+  amendedBillSubmittedForAssent := False
+  originalBillReferredToMediation := True
+  amendedBillReferredToMediation := True
+  submittedToPresidentForAssent := False
+
+theorem section76_1_assembly_refuses_council_amendments_mediation_is_valid :
+    section76_1_assembly_refuses_council_amendments_mediation_witness.valid := by
+  simp [Section76InitialBillProcess.valid,
+    Section76Applicability.required,
+    Section76Applicability.requiredUnderSubsectionOne,
+    Section76Applicability.requiredUnderSubsectionTwo,
+    Section76Applicability.subsectionThreeTriggers,
+    Section76Applicability.subsectionFourTriggers,
+    Section76Applicability.subsectionFiveTrigger,
+    section76_1_assembly_refuses_council_amendments_mediation_witness,
+    section76_schedule4_non_money_applicability_witness]
+
+/-- Section 76(2)(b): an NCOP-originated Bill passed by the Assembly
+without amendment proceeds directly to the President. -/
+def section76_2_assembly_passes_without_amendment_witness :
+    Section76InitialBillProcess where
+  applicability := section76_schedule4_non_money_applicability_witness
+  originatedInNationalAssembly := False
+  initialHousePassedBill := True
+  billReferredToNCOP := False
+  billReferredToAssembly := True
+  receivingHouseDecision := .passesWithoutAmendment
+  unamendedBillSubmittedForAssent := True
+  amendedBillReferredToOriginatingHouse := False
+  originatingHousePassesAmendedBill := False
+  originatingHouseRefusesAmendedBill := False
+  amendedBillSubmittedForAssent := False
+  originalBillReferredToMediation := False
+  amendedBillReferredToMediation := False
+  submittedToPresidentForAssent := True
+
+theorem section76_2_assembly_passes_without_amendment_is_valid :
+    section76_2_assembly_passes_without_amendment_witness.valid := by
+  simp [Section76InitialBillProcess.valid,
+    Section76Applicability.required,
+    Section76Applicability.requiredUnderSubsectionOne,
+    Section76Applicability.requiredUnderSubsectionTwo,
+    Section76Applicability.subsectionThreeTriggers,
+    Section76Applicability.subsectionFourTriggers,
+    Section76Applicability.subsectionFiveTrigger,
+    section76_2_assembly_passes_without_amendment_witness,
+    section76_schedule4_non_money_applicability_witness]
+
+/-- Section 76(2)(c): the Assembly-amended Bill is referred to the NCOP;
+the NCOP passes it and the amended Bill is submitted for assent. -/
+def section76_2_assembly_amended_bill_council_passes_witness :
+    Section76InitialBillProcess where
+  applicability := section76_schedule4_non_money_applicability_witness
+  originatedInNationalAssembly := False
+  initialHousePassedBill := True
+  billReferredToNCOP := False
+  billReferredToAssembly := True
+  receivingHouseDecision := .passesWithAmendments
+  unamendedBillSubmittedForAssent := False
+  amendedBillReferredToOriginatingHouse := True
+  originatingHousePassesAmendedBill := True
+  originatingHouseRefusesAmendedBill := False
+  amendedBillSubmittedForAssent := True
+  originalBillReferredToMediation := False
+  amendedBillReferredToMediation := False
+  submittedToPresidentForAssent := True
+
+theorem section76_2_assembly_amended_bill_council_passes_is_valid :
+    section76_2_assembly_amended_bill_council_passes_witness.valid := by
+  simp [Section76InitialBillProcess.valid,
+    Section76Applicability.required,
+    Section76Applicability.requiredUnderSubsectionOne,
+    Section76Applicability.requiredUnderSubsectionTwo,
+    Section76Applicability.subsectionThreeTriggers,
+    Section76Applicability.subsectionFourTriggers,
+    Section76Applicability.subsectionFiveTrigger,
+    section76_2_assembly_amended_bill_council_passes_witness,
+    section76_schedule4_non_money_applicability_witness]
+
+/-- Section 76(2)(d): if the Assembly rejects the Bill, the original Bill
+is referred to the Mediation Committee. -/
+def section76_2_assembly_rejects_mediation_witness :
+    Section76InitialBillProcess where
+  applicability := section76_schedule4_non_money_applicability_witness
+  originatedInNationalAssembly := False
+  initialHousePassedBill := True
+  billReferredToNCOP := False
+  billReferredToAssembly := True
+  receivingHouseDecision := .rejects
+  unamendedBillSubmittedForAssent := False
+  amendedBillReferredToOriginatingHouse := False
+  originatingHousePassesAmendedBill := False
+  originatingHouseRefusesAmendedBill := False
+  amendedBillSubmittedForAssent := False
+  originalBillReferredToMediation := True
+  amendedBillReferredToMediation := False
+  submittedToPresidentForAssent := False
+
+theorem section76_2_assembly_rejects_mediation_is_valid :
+    section76_2_assembly_rejects_mediation_witness.valid := by
+  simp [Section76InitialBillProcess.valid,
+    Section76Applicability.required,
+    Section76Applicability.requiredUnderSubsectionOne,
+    Section76Applicability.requiredUnderSubsectionTwo,
+    Section76Applicability.subsectionThreeTriggers,
+    Section76Applicability.subsectionFourTriggers,
+    Section76Applicability.subsectionFiveTrigger,
+    section76_2_assembly_rejects_mediation_witness,
+    section76_schedule4_non_money_applicability_witness]
+
+/-- Section 76(2)(d): if the NCOP refuses the Assembly-amended Bill, both
+the original Bill and the amended Bill are referred to mediation. -/
+def section76_2_council_refuses_assembly_amendments_mediation_witness :
+    Section76InitialBillProcess where
+  applicability := section76_schedule4_non_money_applicability_witness
+  originatedInNationalAssembly := False
+  initialHousePassedBill := True
+  billReferredToNCOP := False
+  billReferredToAssembly := True
+  receivingHouseDecision := .passesWithAmendments
+  unamendedBillSubmittedForAssent := False
+  amendedBillReferredToOriginatingHouse := True
+  originatingHousePassesAmendedBill := False
+  originatingHouseRefusesAmendedBill := True
+  amendedBillSubmittedForAssent := False
+  originalBillReferredToMediation := True
+  amendedBillReferredToMediation := True
+  submittedToPresidentForAssent := False
+
+theorem section76_2_council_refuses_assembly_amendments_mediation_is_valid :
+    section76_2_council_refuses_assembly_amendments_mediation_witness.valid := by
+  simp [Section76InitialBillProcess.valid,
+    Section76Applicability.required,
+    Section76Applicability.requiredUnderSubsectionOne,
+    Section76Applicability.requiredUnderSubsectionTwo,
+    Section76Applicability.subsectionThreeTriggers,
+    Section76Applicability.subsectionFourTriggers,
+    Section76Applicability.subsectionFiveTrigger,
+    section76_2_council_refuses_assembly_amendments_mediation_witness,
+    section76_schedule4_non_money_applicability_witness]
+
+/-- Countermodel: an Assembly-originated Bill is not referred to the NCOP
+as subsection (1) requires. -/
+def section76_1_missing_ncop_referral_countermodel :
+    Section76InitialBillProcess where
+  applicability := section76_schedule4_non_money_applicability_witness
+  originatedInNationalAssembly := True
+  initialHousePassedBill := True
+  billReferredToNCOP := False
+  billReferredToAssembly := True
+  receivingHouseDecision := .passesWithoutAmendment
+  unamendedBillSubmittedForAssent := True
+  amendedBillReferredToOriginatingHouse := False
+  originatingHousePassesAmendedBill := False
+  originatingHouseRefusesAmendedBill := False
+  amendedBillSubmittedForAssent := False
+  originalBillReferredToMediation := False
+  amendedBillReferredToMediation := False
+  submittedToPresidentForAssent := True
+
+theorem section76_1_requires_referral_to_ncop :
+    ¬ section76_1_missing_ncop_referral_countermodel.valid := by
+  simp [Section76InitialBillProcess.valid,
+    Section76Applicability.required,
+    Section76Applicability.requiredUnderSubsectionOne,
+    Section76Applicability.requiredUnderSubsectionTwo,
+    Section76Applicability.subsectionThreeTriggers,
+    Section76Applicability.subsectionFourTriggers,
+    Section76Applicability.subsectionFiveTrigger,
+    section76_1_missing_ncop_referral_countermodel,
+    section76_schedule4_non_money_applicability_witness]
+
+/-- Countermodel: an NCOP-originated Bill is not referred to the Assembly
+as subsection (2) requires. -/
+def section76_2_missing_assembly_referral_countermodel :
+    Section76InitialBillProcess where
+  applicability := section76_schedule4_non_money_applicability_witness
+  originatedInNationalAssembly := False
+  initialHousePassedBill := True
+  billReferredToNCOP := True
+  billReferredToAssembly := False
+  receivingHouseDecision := .passesWithoutAmendment
+  unamendedBillSubmittedForAssent := True
+  amendedBillReferredToOriginatingHouse := False
+  originatingHousePassesAmendedBill := False
+  originatingHouseRefusesAmendedBill := False
+  amendedBillSubmittedForAssent := False
+  originalBillReferredToMediation := False
+  amendedBillReferredToMediation := False
+  submittedToPresidentForAssent := True
+
+theorem section76_2_requires_referral_to_assembly :
+    ¬ section76_2_missing_assembly_referral_countermodel.valid := by
+  simp [Section76InitialBillProcess.valid,
+    Section76Applicability.required,
+    Section76Applicability.requiredUnderSubsectionOne,
+    Section76Applicability.requiredUnderSubsectionTwo,
+    Section76Applicability.subsectionThreeTriggers,
+    Section76Applicability.subsectionFourTriggers,
+    Section76Applicability.subsectionFiveTrigger,
+    section76_2_missing_assembly_referral_countermodel,
+    section76_schedule4_non_money_applicability_witness]
+
+/-- Countermodel: a receiving House passes a Bill without amendment but
+the mandatory assent submission is omitted. -/
+def section76_unamended_pass_without_assent_countermodel :
+    Section76InitialBillProcess where
+  applicability := section76_schedule4_non_money_applicability_witness
+  originatedInNationalAssembly := True
+  initialHousePassedBill := True
+  billReferredToNCOP := True
+  billReferredToAssembly := False
+  receivingHouseDecision := .passesWithoutAmendment
+  unamendedBillSubmittedForAssent := False
+  amendedBillReferredToOriginatingHouse := False
+  originatingHousePassesAmendedBill := False
+  originatingHouseRefusesAmendedBill := False
+  amendedBillSubmittedForAssent := False
+  originalBillReferredToMediation := False
+  amendedBillReferredToMediation := False
+  submittedToPresidentForAssent := False
+
+theorem section76_unamended_pass_requires_assent_submission :
+    ¬ section76_unamended_pass_without_assent_countermodel.valid := by
+  simp [Section76InitialBillProcess.valid,
+    Section76Applicability.required,
+    Section76Applicability.requiredUnderSubsectionOne,
+    Section76Applicability.requiredUnderSubsectionTwo,
+    Section76Applicability.subsectionThreeTriggers,
+    Section76Applicability.subsectionFourTriggers,
+    Section76Applicability.subsectionFiveTrigger,
+    section76_unamended_pass_without_assent_countermodel,
+    section76_schedule4_non_money_applicability_witness]
+
+/-- Countermodel: an amended Bill is not referred back to the originating
+House after the receiving House passes it with amendments. -/
+def section76_amended_bill_not_referred_back_countermodel :
+    Section76InitialBillProcess where
+  applicability := section76_schedule4_non_money_applicability_witness
+  originatedInNationalAssembly := True
+  initialHousePassedBill := True
+  billReferredToNCOP := True
+  billReferredToAssembly := False
+  receivingHouseDecision := .passesWithAmendments
+  unamendedBillSubmittedForAssent := False
+  amendedBillReferredToOriginatingHouse := False
+  originatingHousePassesAmendedBill := True
+  originatingHouseRefusesAmendedBill := False
+  amendedBillSubmittedForAssent := True
+  originalBillReferredToMediation := False
+  amendedBillReferredToMediation := False
+  submittedToPresidentForAssent := True
+
+theorem section76_amended_bill_requires_referral_to_originating_house :
+    ¬ section76_amended_bill_not_referred_back_countermodel.valid := by
+  simp [Section76InitialBillProcess.valid,
+    Section76Applicability.required,
+    Section76Applicability.requiredUnderSubsectionOne,
+    Section76Applicability.requiredUnderSubsectionTwo,
+    Section76Applicability.subsectionThreeTriggers,
+    Section76Applicability.subsectionFourTriggers,
+    Section76Applicability.subsectionFiveTrigger,
+    section76_amended_bill_not_referred_back_countermodel,
+    section76_schedule4_non_money_applicability_witness]
+
+/-- Countermodel: rejection is not followed by referral of the original
+Bill to the Mediation Committee. -/
+def section76_rejected_bill_not_referred_to_mediation_countermodel :
+    Section76InitialBillProcess where
+  applicability := section76_schedule4_non_money_applicability_witness
+  originatedInNationalAssembly := True
+  initialHousePassedBill := True
+  billReferredToNCOP := True
+  billReferredToAssembly := False
+  receivingHouseDecision := .rejects
+  unamendedBillSubmittedForAssent := False
+  amendedBillReferredToOriginatingHouse := False
+  originatingHousePassesAmendedBill := False
+  originatingHouseRefusesAmendedBill := False
+  amendedBillSubmittedForAssent := False
+  originalBillReferredToMediation := False
+  amendedBillReferredToMediation := False
+  submittedToPresidentForAssent := False
+
+theorem section76_rejection_requires_mediation_referral :
+    ¬ section76_rejected_bill_not_referred_to_mediation_countermodel.valid := by
+  simp [Section76InitialBillProcess.valid,
+    Section76Applicability.required,
+    Section76Applicability.requiredUnderSubsectionOne,
+    Section76Applicability.requiredUnderSubsectionTwo,
+    Section76Applicability.subsectionThreeTriggers,
+    Section76Applicability.subsectionFourTriggers,
+    Section76Applicability.subsectionFiveTrigger,
+    section76_rejected_bill_not_referred_to_mediation_countermodel,
+    section76_schedule4_non_money_applicability_witness]
+
+/-- Countermodel: after the originating House refuses an amended Bill,
+the original Bill is referred to mediation but the amended Bill is omitted. -/
+def section76_refused_amended_bill_missing_mediation_countermodel :
+    Section76InitialBillProcess where
+  applicability := section76_schedule4_non_money_applicability_witness
+  originatedInNationalAssembly := True
+  initialHousePassedBill := True
+  billReferredToNCOP := True
+  billReferredToAssembly := False
+  receivingHouseDecision := .passesWithAmendments
+  unamendedBillSubmittedForAssent := False
+  amendedBillReferredToOriginatingHouse := True
+  originatingHousePassesAmendedBill := False
+  originatingHouseRefusesAmendedBill := True
+  amendedBillSubmittedForAssent := False
+  originalBillReferredToMediation := True
+  amendedBillReferredToMediation := False
+  submittedToPresidentForAssent := False
+
+theorem section76_refused_amended_bill_requires_both_versions_in_mediation :
+    ¬ section76_refused_amended_bill_missing_mediation_countermodel.valid := by
+  simp [Section76InitialBillProcess.valid,
+    Section76Applicability.required,
+    Section76Applicability.requiredUnderSubsectionOne,
+    Section76Applicability.requiredUnderSubsectionTwo,
+    Section76Applicability.subsectionThreeTriggers,
+    Section76Applicability.subsectionFourTriggers,
+    Section76Applicability.subsectionFiveTrigger,
+    section76_refused_amended_bill_missing_mediation_countermodel,
+    section76_schedule4_non_money_applicability_witness]
 
 /-- The section 42(6) Bill route is subject to the section 76(1) procedure;
 the distinct voting modifications are modelled below. -/
