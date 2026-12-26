@@ -5427,23 +5427,84 @@ theorem section122_costs_order_requires_unsuccessful_application_without_reasona
     c.applicationUnsuccessful ∧ c.applicationHadNoReasonableProspect :=
   h.2.2.2 hOrder
 
-/-- Section 123: the Act takes effect on publication unless the Act itself
-determines another effective date. Dates are abstract ordered day numbers. -/
+/-- Section 123: a Bill passed by the provincial legislature becomes
+a provincial Act when the Premier assents to and signs it. The Act must be
+published promptly and takes effect on publication unless it specifies
+another effective date. Dates are abstract ordered day numbers. -/
 structure ProvincialActCommencement where
+  billPassedByProvincialLegislature : Prop
   premierAssentedAndSigned : Prop
+  becomesProvincialAct : Prop
   publishedPromptly : Prop
   publicationDay : Nat
   actSpecifiedEffectiveDay : Option Nat
   actualEffectiveDay : Nat
 
 def ProvincialActCommencement.valid (a : ProvincialActCommencement) : Prop :=
-  a.premierAssentedAndSigned ∧ a.publishedPromptly ∧
-  a.actualEffectiveDay = (a.actSpecifiedEffectiveDay.getD a.publicationDay)
+  (a.becomesProvincialAct ↔
+    (a.billPassedByProvincialLegislature ∧ a.premierAssentedAndSigned)) ∧
+  (a.becomesProvincialAct → a.publishedPromptly) ∧
+  (a.becomesProvincialAct →
+    a.actualEffectiveDay =
+      (a.actSpecifiedEffectiveDay.getD a.publicationDay))
+
+theorem section123_assented_and_signed_bill_becomes_provincial_act
+    (a : ProvincialActCommencement) (h : a.valid)
+    (hPassed : a.billPassedByProvincialLegislature)
+    (hAssented : a.premierAssentedAndSigned) :
+    a.becomesProvincialAct :=
+  h.1.mpr ⟨hPassed, hAssented⟩
+
+theorem section123_provincial_act_must_be_published_promptly
+    (a : ProvincialActCommencement) (h : a.valid)
+    (hAct : a.becomesProvincialAct) :
+    a.publishedPromptly :=
+  h.2.1 hAct
 
 theorem section123_effective_day_is_publication_or_act_specified_date
-    (a : ProvincialActCommencement) (h : a.valid) :
+    (a : ProvincialActCommencement) (h : a.valid)
+    (hAct : a.becomesProvincialAct) :
     a.actualEffectiveDay =
-      (a.actSpecifiedEffectiveDay.getD a.publicationDay) := h.2.2
+      (a.actSpecifiedEffectiveDay.getD a.publicationDay) :=
+  h.2.2 hAct
+
+/-- Without an Act-specified date, commencement defaults to publication. -/
+def section123_publication_default_commencement :
+    ProvincialActCommencement where
+  billPassedByProvincialLegislature := True
+  premierAssentedAndSigned := True
+  becomesProvincialAct := True
+  publishedPromptly := True
+  publicationDay := 100
+  actSpecifiedEffectiveDay := none
+  actualEffectiveDay := 100
+
+theorem section123_default_commencement_is_publication_day :
+    section123_publication_default_commencement.valid ∧
+    section123_publication_default_commencement.actualEffectiveDay = 100 := by
+  constructor
+  · simp [ProvincialActCommencement.valid,
+      section123_publication_default_commencement]
+  · rfl
+
+/-- An Act-specified date displaces the publication-day default. -/
+def section123_act_specified_commencement :
+    ProvincialActCommencement where
+  billPassedByProvincialLegislature := True
+  premierAssentedAndSigned := True
+  becomesProvincialAct := True
+  publishedPromptly := True
+  publicationDay := 100
+  actSpecifiedEffectiveDay := some 120
+  actualEffectiveDay := 120
+
+theorem section123_act_specified_date_controls_commencement :
+    section123_act_specified_commencement.valid ∧
+    section123_act_specified_commencement.actualEffectiveDay = 120 := by
+  constructor
+  · simp [ProvincialActCommencement.valid,
+      section123_act_specified_commencement]
+  · rfl
 
 /-- Section 124: evidentiary status and post-publication custody are
 separate obligations attached to the signed copy of the provincial Act. -/
