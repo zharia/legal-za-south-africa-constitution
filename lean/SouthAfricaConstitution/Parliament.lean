@@ -10813,6 +10813,167 @@ theorem section72_1_b_non_exercise_of_access_power_is_compliant :
   intro hTaken
   exact False.elim hTaken
 
+/-- Positive witness: the Council conducts its business openly and
+holds Council and committee sittings in public. -/
+def section72_1_2_open_business_and_public_sittings_witness :
+    Section72UniversalPublicProcess Unit where
+  councilProcess := fun _ => True
+  committeeProcess := fun _ => True
+  publicInvolvementFacilitated := fun _ => True
+  councilBusinessProcess := fun _ => True
+  businessConductedOpenly := fun _ => True
+  councilSitting := fun _ => True
+  committeeSitting := fun _ => True
+  sittingHeldInPublic := fun _ => True
+
+theorem section72_1_2_open_business_and_public_sittings_is_compliant :
+    section72_1_2_open_business_and_public_sittings_witness.compliant := by
+  simp [Section72UniversalPublicProcess.compliant,
+    section72_1_2_open_business_and_public_sittings_witness]
+
+/-- A Council business process conducted behind closed doors violates the
+open-business requirement. -/
+def section72_1_2_closed_council_business_countermodel :
+    Section72UniversalPublicProcess Unit where
+  councilProcess := fun _ => True
+  committeeProcess := fun _ => False
+  publicInvolvementFacilitated := fun _ => True
+  councilBusinessProcess := fun _ => True
+  businessConductedOpenly := fun _ => False
+  councilSitting := fun _ => False
+  committeeSitting := fun _ => False
+  sittingHeldInPublic := fun _ => True
+
+theorem section72_1_2_council_business_must_be_open :
+    ¬ section72_1_2_closed_council_business_countermodel.compliant := by
+  simp [Section72UniversalPublicProcess.compliant,
+    section72_1_2_closed_council_business_countermodel]
+
+/-- A committee sitting held in private violates the public-sitting rule,
+subject to the separately modelled constitutional exclusion conditions. -/
+def section72_1_2_nonpublic_committee_sitting_countermodel :
+    Section72UniversalPublicProcess Unit where
+  councilProcess := fun _ => False
+  committeeProcess := fun _ => True
+  publicInvolvementFacilitated := fun _ => True
+  councilBusinessProcess := fun _ => False
+  businessConductedOpenly := fun _ => True
+  councilSitting := fun _ => False
+  committeeSitting := fun _ => True
+  sittingHeldInPublic := fun _ => False
+
+theorem section72_1_2_council_and_committee_sittings_must_be_public :
+    ¬ section72_1_2_nonpublic_committee_sitting_countermodel.compliant := by
+  simp [Section72UniversalPublicProcess.compliant,
+    section72_1_2_nonpublic_committee_sitting_countermodel]
+
+/-- Positive witness for reasonable regulation of public and media access. -/
+def section72_1_2_1_reasonable_access_regulation_witness :
+    Section72AccessMeasure where
+  kind := .regulatePublicOrMediaAccess
+  appliesToCouncilOrCommitteeAccess := True
+  measureIsReasonable := True
+  refusalOrRemovalIsAppropriate := False
+
+theorem section72_1_2_1_reasonable_access_regulation_is_valid :
+    section72_1_2_1_reasonable_access_regulation_witness.valid := by
+  simp [Section72AccessMeasure.valid,
+    section72_1_2_1_reasonable_access_regulation_witness]
+
+/-- Positive witness for a reasonable search of a person in connection with
+Council or committee access. -/
+def section72_1_2_1_reasonable_person_search_witness :
+    Section72AccessMeasure where
+  kind := .searchPerson
+  appliesToCouncilOrCommitteeAccess := True
+  measureIsReasonable := True
+  refusalOrRemovalIsAppropriate := False
+
+theorem section72_1_2_1_reasonable_person_search_is_valid :
+    section72_1_2_1_reasonable_person_search_witness.valid := by
+  simp [Section72AccessMeasure.valid,
+    section72_1_2_1_reasonable_person_search_witness]
+
+/-- A public/media access regulation that is not reasonable is invalid. -/
+def section72_1_2_1_unreasonable_access_regulation_countermodel :
+    Section72AccessMeasure where
+  kind := .regulatePublicOrMediaAccess
+  appliesToCouncilOrCommitteeAccess := True
+  measureIsReasonable := False
+  refusalOrRemovalIsAppropriate := False
+
+theorem section72_1_2_1_access_regulation_must_be_reasonable :
+    ¬ section72_1_2_1_unreasonable_access_regulation_countermodel.valid := by
+  simp [Section72AccessMeasure.valid,
+    section72_1_2_1_unreasonable_access_regulation_countermodel]
+
+/-- An unreasonable search is invalid even where it concerns Council access. -/
+def section72_1_2_1_unreasonable_search_countermodel :
+    Section72AccessMeasure where
+  kind := .searchPerson
+  appliesToCouncilOrCommitteeAccess := True
+  measureIsReasonable := False
+  refusalOrRemovalIsAppropriate := False
+
+theorem section72_1_2_1_search_must_be_reasonable :
+    ¬ section72_1_2_1_unreasonable_search_countermodel.valid := by
+  simp [Section72AccessMeasure.valid,
+    section72_1_2_1_unreasonable_search_countermodel]
+
+/-- Positive witness: refusal of entry is both reasonable and appropriate. -/
+def section72_1_2_2_appropriate_refusal_witness :
+    Section72AccessMeasure where
+  kind := .refuseEntry
+  appliesToCouncilOrCommitteeAccess := True
+  measureIsReasonable := True
+  refusalOrRemovalIsAppropriate := True
+
+theorem section72_1_2_2_appropriate_refusal_is_valid :
+    section72_1_2_2_appropriate_refusal_witness.valid := by
+  simp [Section72AccessMeasure.valid,
+    section72_1_2_2_appropriate_refusal_witness]
+
+/-- Positive witness: removal is both reasonable and appropriate. -/
+def section72_1_2_2_appropriate_removal_witness :
+    Section72AccessMeasure where
+  kind := .removePerson
+  appliesToCouncilOrCommitteeAccess := True
+  measureIsReasonable := True
+  refusalOrRemovalIsAppropriate := True
+
+theorem section72_1_2_2_appropriate_removal_is_valid :
+    section72_1_2_2_appropriate_removal_witness.valid := by
+  simp [Section72AccessMeasure.valid,
+    section72_1_2_2_appropriate_removal_witness]
+
+/-- Refusal cannot be justified merely by its reasonableness: it must also
+be appropriate. -/
+def section72_1_2_2_refusal_without_appropriateness_countermodel :
+    Section72AccessMeasure where
+  kind := .refuseEntry
+  appliesToCouncilOrCommitteeAccess := True
+  measureIsReasonable := True
+  refusalOrRemovalIsAppropriate := False
+
+theorem section72_1_2_2_refusal_requires_appropriateness :
+    ¬ section72_1_2_2_refusal_without_appropriateness_countermodel.valid := by
+  simp [Section72AccessMeasure.valid,
+    section72_1_2_2_refusal_without_appropriateness_countermodel]
+
+/-- Removal cannot be justified merely by its reasonableness: it must also
+be appropriate. -/
+def section72_1_2_2_removal_without_appropriateness_countermodel :
+    Section72AccessMeasure where
+  kind := .removePerson
+  appliesToCouncilOrCommitteeAccess := True
+  measureIsReasonable := True
+  refusalOrRemovalIsAppropriate := False
+
+theorem section72_1_2_2_removal_requires_appropriateness :
+    ¬ section72_1_2_2_removal_without_appropriateness_countermodel.valid := by
+  simp [Section72AccessMeasure.valid,
+    section72_1_2_2_removal_without_appropriateness_countermodel]
+
 def AssemblyPublicParticipation.compliant
     (p : AssemblyPublicParticipation) : Prop :=
   p.publicInvolvementFacilitated ∧
