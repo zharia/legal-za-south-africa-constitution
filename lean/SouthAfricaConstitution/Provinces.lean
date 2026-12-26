@@ -1789,6 +1789,118 @@ theorem section131_oath_precedes_assumption_of_functions
     a.oathTakenBeforeAssumption :=
   h.2.2.2.2 hAssumes
 
+/-- A valid first-tier Acting Premier: the Premier has designated an
+available member of the Executive Council, and the designation complies
+with provincial law. -/
+def section131_valid_first_tier_acting_premier : ActingPremierSuccession where
+  premierAbsent := True
+  premierUnableToFulfilDuties := False
+  premierOfficeVacant := False
+  source := .premierDesignatedExecutiveCouncilMember
+  premierDesignationMade := True
+  premierDesignatedMemberIsExecutiveCouncilMember := True
+  premierDesignatedMemberAvailable := True
+  councilDesignationMadeByOtherMembers := False
+  councilDesignatedMemberIsExecutiveCouncilMember := False
+  councilDesignatedMemberAvailable := False
+  premierDesignatedMemberUnavailable := False
+  councilDesignatedMemberUnavailable := False
+  designationCompliesWithProvincialLaw := True
+  legislatureDesignatedAnotherMember := False
+  speakerContinuesActing := False
+  hasPremierResponsibilitiesPowersAndFunctions := True
+  assumesFunctions := True
+  oathTakenBeforeAssumption := True
+
+theorem section131_valid_first_tier_acting_premier_is_valid :
+    section131_valid_first_tier_acting_premier.valid := by
+  simp [ActingPremierSuccession.valid, ActingPremierSuccession.sourceValid,
+    section131_valid_first_tier_acting_premier]
+
+/-- A designation cannot place a non-Executive-Council member in the
+first-tier Acting Premier position. -/
+def section131_first_tier_non_council_designee :
+    ActingPremierSuccession where
+  premierAbsent := True
+  premierUnableToFulfilDuties := False
+  premierOfficeVacant := False
+  source := .premierDesignatedExecutiveCouncilMember
+  premierDesignationMade := True
+  premierDesignatedMemberIsExecutiveCouncilMember := False
+  premierDesignatedMemberAvailable := True
+  councilDesignationMadeByOtherMembers := False
+  councilDesignatedMemberIsExecutiveCouncilMember := False
+  councilDesignatedMemberAvailable := False
+  premierDesignatedMemberUnavailable := False
+  councilDesignatedMemberUnavailable := False
+  designationCompliesWithProvincialLaw := True
+  legislatureDesignatedAnotherMember := False
+  speakerContinuesActing := False
+  hasPremierResponsibilitiesPowersAndFunctions := True
+  assumesFunctions := False
+  oathTakenBeforeAssumption := False
+
+theorem section131_first_tier_non_council_designee_is_invalid :
+    ¬ section131_first_tier_non_council_designee.valid := by
+  simp [ActingPremierSuccession.valid, ActingPremierSuccession.sourceValid,
+    section131_first_tier_non_council_designee]
+
+/-- The Executive Council cannot bypass an available Premier-designated
+first-tier member by activating the second tier. -/
+def section131_second_tier_while_first_tier_available :
+    ActingPremierSuccession where
+  premierAbsent := True
+  premierUnableToFulfilDuties := False
+  premierOfficeVacant := False
+  source := .executiveCouncilDesignatedMember
+  premierDesignationMade := True
+  premierDesignatedMemberIsExecutiveCouncilMember := True
+  premierDesignatedMemberAvailable := True
+  councilDesignationMadeByOtherMembers := True
+  councilDesignatedMemberIsExecutiveCouncilMember := True
+  councilDesignatedMemberAvailable := True
+  premierDesignatedMemberUnavailable := False
+  councilDesignatedMemberUnavailable := False
+  designationCompliesWithProvincialLaw := True
+  legislatureDesignatedAnotherMember := False
+  speakerContinuesActing := False
+  hasPremierResponsibilitiesPowersAndFunctions := True
+  assumesFunctions := False
+  oathTakenBeforeAssumption := False
+
+theorem section131_second_tier_while_first_tier_available_is_invalid :
+    ¬ section131_second_tier_while_first_tier_available.valid := by
+  simp [ActingPremierSuccession.valid, ActingPremierSuccession.sourceValid,
+    section131_second_tier_while_first_tier_available]
+
+/-- The Speaker's residual tier cannot displace an available Executive
+Council designee from the second tier. -/
+def section131_speaker_while_second_tier_available :
+    ActingPremierSuccession where
+  premierAbsent := True
+  premierUnableToFulfilDuties := False
+  premierOfficeVacant := False
+  source := .speakerPendingLegislatureDesignation
+  premierDesignationMade := True
+  premierDesignatedMemberIsExecutiveCouncilMember := True
+  premierDesignatedMemberAvailable := False
+  councilDesignationMadeByOtherMembers := True
+  councilDesignatedMemberIsExecutiveCouncilMember := True
+  councilDesignatedMemberAvailable := True
+  premierDesignatedMemberUnavailable := True
+  councilDesignatedMemberUnavailable := False
+  designationCompliesWithProvincialLaw := True
+  legislatureDesignatedAnotherMember := False
+  speakerContinuesActing := True
+  hasPremierResponsibilitiesPowersAndFunctions := True
+  assumesFunctions := False
+  oathTakenBeforeAssumption := False
+
+theorem section131_speaker_while_second_tier_available_is_invalid :
+    ¬ section131_speaker_while_second_tier_available.valid := by
+  simp [ActingPremierSuccession.valid, ActingPremierSuccession.sourceValid,
+    section131_speaker_while_second_tier_available]
+
 /-- Sections 132–136: clause-specific theorem anchors for Executive Council
 composition, delegated responsibility, accountability, continuity, oath
 and the statutory ethics restrictions. -/
