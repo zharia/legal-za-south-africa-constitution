@@ -4773,14 +4773,21 @@ theorem section115_may_receive_interested_persons_submissions
    h.2.2.2.2.2.2.2.2.2.2.2.2.1,
    h.2.2.2.2.2.2.2.2.2.2.2.2.2⟩
 
-/-- Section 116: internal procedural autonomy, democratic constraints
-on rules, mandatory committee and minority-party provisions, proportional
-party assistance, and recognition of the largest opposition party's leader. -/
+/-- Section 116: the legislature's procedural autonomy remains subject
+to the Constitution. Its business rules must give due regard to each
+enumerated democratic/open-government consideration. Committee structure,
+minority participation, proportional party assistance and opposition
+recognition remain separate mandatory rule-making subjects. -/
 structure ProvincialLegislatureInternalArrangements where
+  internalArrangementsAndRulesSubjectToConstitution : Prop
+  internalRulesConformToConstitution : Prop
   mayDetermineAndControlInternalArrangementsProceedingsAndProcedures : Prop
   mayMakeRulesAndOrdersConcerningBusiness : Prop
-  rulesRespectRepresentativeAndParticipatoryDemocracy : Prop
-  rulesRespectAccountabilityTransparencyAndPublicInvolvement : Prop
+  rulesGiveDueRegardToRepresentativeDemocracy : Prop
+  rulesGiveDueRegardToParticipatoryDemocracy : Prop
+  rulesGiveDueRegardToAccountability : Prop
+  rulesGiveDueRegardToTransparency : Prop
+  rulesGiveDueRegardToPublicInvolvement : Prop
   committeeEstablishmentProvidedFor : Prop
   committeeCompositionProvidedFor : Prop
   committeePowersProvidedFor : Prop
@@ -4797,10 +4804,15 @@ structure ProvincialLegislatureInternalArrangements where
 
 def ProvincialLegislatureInternalArrangements.valid
     (p : ProvincialLegislatureInternalArrangements) : Prop :=
+  p.internalArrangementsAndRulesSubjectToConstitution ∧
+  p.internalRulesConformToConstitution ∧
   p.mayDetermineAndControlInternalArrangementsProceedingsAndProcedures ∧
   p.mayMakeRulesAndOrdersConcerningBusiness ∧
-  p.rulesRespectRepresentativeAndParticipatoryDemocracy ∧
-  p.rulesRespectAccountabilityTransparencyAndPublicInvolvement ∧
+  p.rulesGiveDueRegardToRepresentativeDemocracy ∧
+  p.rulesGiveDueRegardToParticipatoryDemocracy ∧
+  p.rulesGiveDueRegardToAccountability ∧
+  p.rulesGiveDueRegardToTransparency ∧
+  p.rulesGiveDueRegardToPublicInvolvement ∧
   p.committeeEstablishmentProvidedFor ∧
   p.committeeCompositionProvidedFor ∧
   p.committeePowersProvidedFor ∧
@@ -4815,19 +4827,29 @@ def ProvincialLegislatureInternalArrangements.valid
   p.assistanceEnablesPartyAndLeaderToPerformFunctionsEffectively ∧
   p.largestOppositionPartyLeaderRecognisedAsLeaderOfOpposition
 
+theorem section116_internal_arrangements_and_rules_remain_subject_to_constitution
+    (p : ProvincialLegislatureInternalArrangements) (h : p.valid) :
+    p.internalArrangementsAndRulesSubjectToConstitution ∧
+    p.internalRulesConformToConstitution :=
+  ⟨h.1, h.2.1⟩
+
 theorem section116_legislature_may_control_internal_arrangements_and_rules
     (p : ProvincialLegislatureInternalArrangements) (h : p.valid) :
     p.mayDetermineAndControlInternalArrangementsProceedingsAndProcedures ∧
     p.mayMakeRulesAndOrdersConcerningBusiness := by
-  rcases h with ⟨hControl, hRules, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _⟩
+  rcases h with ⟨_, _, hControl, hRules, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _⟩
   exact ⟨hControl, hRules⟩
 
-theorem section116_rules_must_respect_democracy_accountability_and_openness
+theorem section116_rules_must_give_due_regard_to_democracy_accountability_and_openness
     (p : ProvincialLegislatureInternalArrangements) (h : p.valid) :
-    p.rulesRespectRepresentativeAndParticipatoryDemocracy ∧
-    p.rulesRespectAccountabilityTransparencyAndPublicInvolvement := by
-  rcases h with ⟨_, _, hDemocracy, hAccountability, _, _, _, _, _, _, _, _, _, _, _, _, _⟩
-  exact ⟨hDemocracy, hAccountability⟩
+    p.rulesGiveDueRegardToRepresentativeDemocracy ∧
+    p.rulesGiveDueRegardToParticipatoryDemocracy ∧
+    p.rulesGiveDueRegardToAccountability ∧
+    p.rulesGiveDueRegardToTransparency ∧
+    p.rulesGiveDueRegardToPublicInvolvement := by
+  rcases h with ⟨_, _, _, _, hRepresentative, hParticipatory, hAccountability,
+    hTransparency, hPublic, _, _, _, _, _, _, _, _, _, _, _, _, _⟩
+  exact ⟨hRepresentative, hParticipatory, hAccountability, hTransparency, hPublic⟩
 
 theorem section116_rules_must_provide_for_all_committee_attributes
     (p : ProvincialLegislatureInternalArrangements) (h : p.valid) :
@@ -4837,8 +4859,8 @@ theorem section116_rules_must_provide_for_all_committee_attributes
     p.committeeFunctionsProvidedFor ∧
     p.committeeProceduresProvidedFor ∧
     p.committeeDurationProvidedFor := by
-  rcases h with ⟨_, _, _, _, hEstablishment, hComposition, hPowers,
-    hFunctions, hProcedures, hDuration, _, _, _, _, _, _, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, hEstablishment, hComposition,
+    hPowers, hFunctions, hProcedures, hDuration, _, _, _, _, _, _, _⟩
   exact ⟨hEstablishment, hComposition, hPowers, hFunctions, hProcedures, hDuration⟩
 
 theorem section116_minority_parties_must_be_enabled_to_participate
@@ -4846,8 +4868,8 @@ theorem section116_minority_parties_must_be_enabled_to_participate
     p.minorityPartyParticipationInLegislatureProceedingsProvidedFor ∧
     p.minorityPartyParticipationInCommitteeProceedingsProvidedFor ∧
     p.minorityPartyParticipationConsistentWithDemocracy := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, hLegislature, hCommittees,
-    hDemocratic, _, _, _, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hLegislature,
+    hCommittees, hDemocratic, _, _, _, _⟩
   exact ⟨hLegislature, hCommittees, hDemocratic⟩
 
 theorem section116_each_represented_party_must_receive_proportional_support
@@ -4855,14 +4877,15 @@ theorem section116_each_represented_party_must_receive_proportional_support
     p.financialAssistanceToEachPartyInProportionToRepresentation ∧
     p.administrativeAssistanceToEachPartyInProportionToRepresentation ∧
     p.assistanceEnablesPartyAndLeaderToPerformFunctionsEffectively := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _,
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
     hFinancial, hAdministrative, hEffective, _⟩
   exact ⟨hFinancial, hAdministrative, hEffective⟩
 
 theorem section116_largest_opposition_party_leader_is_recognised
     (p : ProvincialLegislatureInternalArrangements) (h : p.valid) :
     p.largestOppositionPartyLeaderRecognisedAsLeaderOfOpposition := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hLeader⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
+    hLeader⟩
   exact hLeader
 
 /-- Section 117: speech and immunity protections for provincial legislators
