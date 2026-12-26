@@ -80,6 +80,30 @@ def render() -> str:
     chapter13_audit = read_tsv(CHAPTER13_AUDIT)
     chapter12_audit = read_tsv(CHAPTER12_AUDIT)
     chapter14_audit = read_tsv(CHAPTER14_AUDIT)
+    chapter_audits = [
+        ("Chapter 1", chapter1_audit), ("Chapter 2", chapter2_audit),
+        ("Chapter 3", chapter3_audit), ("Chapter 4", chapter4_audit),
+        ("Chapter 5", chapter5_audit), ("Chapter 6", chapter6_audit),
+        ("Chapter 7", chapter7_audit), ("Chapter 8", chapter8_audit),
+        ("Chapter 9", chapter9_audit), ("Chapter 10", chapter10_audit),
+        ("Chapter 11", chapter11_audit), ("Chapter 12", chapter12_audit),
+        ("Chapter 13", chapter13_audit), ("Chapter 14", chapter14_audit),
+    ]
+    numbered_classes = Counter(
+        row["coverage_class"] for _, audit in chapter_audits for row in audit
+    )
+    partial_by_chapter = ", ".join(
+        f"{classes['PARTIAL']} {name}" for name, audit in chapter_audits
+        if (classes := Counter(row["coverage_class"] for row in audit))["PARTIAL"]
+    )
+    modelled_by_chapter = ", ".join(
+        f"{classes['MODELLED']} {name}" for name, audit in chapter_audits
+        if (classes := Counter(row["coverage_class"] for row in audit))["MODELLED"]
+    )
+    chapters5to13_partial = sum(
+        Counter(row["coverage_class"] for row in audit)["PARTIAL"]
+        for _, audit in chapter_audits[4:13]
+    )
     if len(chapter1_audit) != 24:
         raise SystemExit(f"Expected 24 Chapter 1 clause audit rows, found {len(chapter1_audit)}")
     chapter1_classes = Counter(r["coverage_class"] for r in chapter1_audit)
@@ -353,7 +377,7 @@ def render() -> str:
         f"| Modelled | {chapter13_classes['MODELLED']} |",
         f"| Partially modelled | {chapter13_classes['PARTIAL']} |",
         "",
-        "Chapter 13 sections 213–230 are linked to the Finance model, covering the National Revenue Fund, equitable allocations, public budgets, treasury controls, procurement, guarantees, public-office remuneration, the Financial and Fiscal Commission, the Reserve Bank, provincial and municipal revenue and loans. Sections 213–217 (47 numbered clause records) are MODELLED at source-bounded textual scope. This includes conditional National Revenue Fund withdrawals; enactment-triggered allocation consultation and all ten allocation factors; complete budget content and mandatory budget-law framework; treasury measures and the transfer-stop process with its 120-day boundary and parliamentary safeguards; and the optional procurement-preference policy within a mandatory national framework. The remaining 65 numbered records are PARTIAL. The canonical clause register preserves the distinct suffix-bearing provision_ref 230A and its own clause paths 1, 1.1, 1.2 and 2; section 230 remains provincial borrowing only. All records remain HISTORICAL_SOURCE_ONLY. Section 226 remains a missing heading in the pinned source; it is not silently reconstructed from the model. The audit does not establish exhaustive fiscal-law doctrine, statutory implementation, factual compliance, precedent or current-law currency.",
+        f"Chapter 13 sections 213–230 are linked to the Finance model, covering the National Revenue Fund, equitable allocations, public budgets, treasury controls, procurement, guarantees, public-office remuneration, the Financial and Fiscal Commission, the Reserve Bank, provincial and municipal revenue and loans. Sections 213–218 ({chapter13_classes['MODELLED']} numbered clause records) are MODELLED at source-bounded textual scope. This includes conditional National Revenue Fund withdrawals; enactment-triggered allocation consultation and all ten allocation factors; complete budget content and mandatory budget-law framework; treasury measures and the transfer-stop process with its 120-day boundary and parliamentary safeguards; the optional procurement-preference policy within a mandatory national framework; and level-specific guarantee conditions, Financial and Fiscal Commission pre-enactment consideration, and annual reporting by national, provincial and municipal governments. The remaining {chapter13_classes['PARTIAL']} numbered records are PARTIAL. The canonical clause register preserves the distinct suffix-bearing provision_ref 230A and its own clause paths 1, 1.1, 1.2 and 2; section 230 remains provincial borrowing only. All records remain HISTORICAL_SOURCE_ONLY. Section 226 remains a missing heading in the pinned source; it is not silently reconstructed from the model. The audit does not establish exhaustive fiscal-law doctrine, statutory implementation, factual compliance, precedent or current-law currency.",
         "",
         "## Chapter 14 clause audit",
         "",
@@ -363,15 +387,15 @@ def render() -> str:
         f"| Partially modelled | {chapter14_classes['PARTIAL']} |",
         f"| Unmodelled | {chapter14_classes['UNMODELLED']} |",
         "",
-        "The generated source register incorporates all fourteen clause audits. Chapter 1 has 16 MODELLED and eight PARTIAL records; Chapter 2 has 226 MODELLED and 13 PARTIAL records; Chapter 3 has 22 MODELLED records; Chapter 4 has 294 MODELLED and 26 PARTIAL numbered records; Chapters 5–13 retain 896 PARTIAL records; Chapter 14 has 24 MODELLED records. All remain HISTORICAL_SOURCE_ONLY and do not establish current law.",
+        f"The generated source register incorporates all fourteen clause audits. Chapters 5–13 retain {chapters5to13_partial} PARTIAL numbered records. All remaining chapter records are classified in the clause-level summary below. All remain HISTORICAL_SOURCE_ONLY and do not establish current law.",
         "",
         "## Interpretation",
         "",
         f"- The {len(clauses):,} clause/text records are a navigational index into the pinned English Markdown snapshot.",
         "- Generated clause paths are inferred from Markdown list indentation and have not been editorially validated.",
         "- A Lean module mapping is not proof that the clause's complete legal meaning is formalised.",
-        f"- The Chapter 1, Chapter 2, Chapter 3, Chapter 4, Chapter 5, Chapter 6, Chapter 7, Chapter 8, Chapter 9, Chapter 10, Chapter 11, Chapter 12, Chapter 13 and Chapter 14 audits classify {len(chapter1_audit) + len(chapter2_audit) + len(chapter3_audit) + len(chapter4_audit) + len(chapter5_audit) + len(chapter6_audit) + len(chapter7_audit) + len(chapter8_audit) + len(chapter9_audit) + len(chapter10_audit) + len(chapter11_audit) + len(chapter12_audit) + len(chapter13_audit) + len(chapter14_audit):,} clauses: 943 PARTIAL and 636 MODELLED; {len(clauses) - len(chapter1_audit) - len(chapter2_audit) - len(chapter3_audit) - len(chapter4_audit) - len(chapter5_audit) - len(chapter6_audit) - len(chapter7_audit) - len(chapter8_audit) - len(chapter9_audit) - len(chapter10_audit) - len(chapter11_audit) - len(chapter12_audit) - len(chapter13_audit) - len(chapter14_audit):,} standalone unnumbered text records are 40 MODELLED, one PARTIAL and 80 UNASSESSED metadata/structural/superseded records; three additional unnumbered source markers overlap numbered clause-audit spans and are counted there.",
-        f"- The generated source register records eight Chapter 1, 65 Chapter 2, 84 Chapter 4, 97 Chapter 5, 288 Chapter 6, 103 Chapter 7, 124 Chapter 8, 84 Chapter 9, 63 Chapter 10, 72 Chapter 11, 65 Chapter 13 clauses as PARTIAL, plus 47 Chapter 13 and seven Chapter 12 clauses, plus 16 Chapter 1, 226 Chapter 2, 22 Chapter 3, 246 Chapter 4 and 24 Chapter 14 clauses as MODELLED, all historical-source-only; {len(clauses) - len(chapter1_audit) - len(chapter2_audit) - len(chapter3_audit) - len(chapter4_audit) - len(chapter5_audit) - len(chapter6_audit) - len(chapter7_audit) - len(chapter8_audit) - len(chapter9_audit) - len(chapter10_audit) - len(chapter11_audit) - len(chapter12_audit) - len(chapter13_audit) - len(chapter14_audit):,} standalone unnumbered text records are 40 MODELLED, one PARTIAL and 80 UNASSESSED metadata/structural/superseded records; three additional unnumbered source markers overlap numbered clause-audit spans and are counted there.",
+        f"- The Chapter 1–14 audits classify {sum(len(audit) for _, audit in chapter_audits):,} source-audit records, including three unnumbered Chapter 4 markers. The {sum(len(audit) for _, audit in chapter_audits) - 3:,} numbered clauses comprise {numbered_classes['PARTIAL']} PARTIAL and {numbered_classes['MODELLED']} MODELLED; {len(clauses) - sum(len(audit) for _, audit in chapter_audits) + 3:,} standalone unnumbered text records are 40 MODELLED, one PARTIAL and 80 UNASSESSED metadata/structural/superseded records. The three unnumbered Chapter 4 markers overlap numbered clause-audit spans and are counted only once.",
+        f"- By chapter, numbered clauses classified PARTIAL: {partial_by_chapter}; MODELLED: {modelled_by_chapter}. All are historical-source-only; legal-currency status is not implied.",
         f"- The {len(all_reviews):,} targeted review-log entries record selected section-level model refinements only; they do not certify exhaustive review of every subsection or paragraph within those sections.",
         f"- The {len(reviews):,} Bill of Rights entries, {len(chapter14_reviews):,} Chapter 14 entries, and all fourteen clause audit files are explicitly HISTORICAL_SOURCE_ONLY; none establishes current-law currency or factual compliance.",
         "- Current-law verification, amendment/commencement analysis, binding precedent integration and independent legal review remain separate tasks.",
