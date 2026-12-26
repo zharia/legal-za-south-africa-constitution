@@ -9538,3 +9538,13 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - The first build of the Section 128 vacancy-boundary increment exposed an unsimplified Schedule 3 covered-election equality and an unqualified reference to the Premier function catalogue.
 - Corrected the day-30 proof by unfolding the concrete valid Schedule 3 process, and qualified the catalogue reference in commit edcc1c1a5158cbd59fa14ac90ef3ba0e9c2a9568.
 - The initial code/audit head 1bd605f4e465eab7ea38cfda966227424c8074a8 failed (workflow 51956939583); exact-head CI for the corrected code and synchronised documentation remains required.
+
+## 26 December 2026 — Sections 132 and 136 per-MEC duties made explicit
+
+- Re-audited the existing Sections 132–136 model. It already bounded the Executive Council roster, attached responsibility and individual accountability to each MEC, modelled collective accountability, continuity, conditional provincial-constitution compliance, Schedule 2 oath timing and the national ethics code.
+- Found that Premier assignment of portfolios and several Section 136 prohibitions were represented only as council-wide Boolean conditions. That allowed an aggregate compliant status to conceal a member-level omission or breach.
+- Added per-MEC predicates for Premier-assigned powers/functions, ethics-code compliance, no other paid work, consistency with office, conflict-risk avoidance, and non-misuse of position and entrusted information.
+- Added a theorem exposing each member's assignment and a theorem exposing the individual ethics obligations. Added negative countermodels for one unassigned MEC and one MEC undertaking other paid work while aggregate council-level fields remain compliant.
+- Updated Sections 132(2), 136(2) and 136(2)(a) audit/remediation rows (audit 90f2445b9b04979b6f238533b223d8b361f4870d; queue fb82dbce510d797ea143392c9a4157e533cdfad0).
+- Code commits: Schedule 2 event binding 8b4b0d9079305f5c09055822a27052bccba8e9e5; event-authority countermodel ab943f3b71ad8f581adc0285e97a9bca865efee7; per-MEC governance 6d3c781d0bd2fe7f7bf235488d8025ec0d079de0; negative witnesses 5d3e8d5789ead562d1b9151c09b048af105d53f7. Exact-head Lean CI after audit/queue/documentation synchronisation remains pending.
+- Sections 132–136 remain PARTIAL / HISTORICAL_SOURCE_ONLY for the factual content and lawfulness of portfolios, appointments, oath events, ethics-code conduct and transition dates.
