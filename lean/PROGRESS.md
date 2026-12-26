@@ -9649,3 +9649,10 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - Updated the Section 178(1)(d) and (1)(k) audit and remediation rows. The refined composition has 23 fields but 17 top-level conjuncts; an initial CI run exposed an overlong proof projection in the membership theorem, which was corrected in commit `1061ed8fe8df734f66949b32ede05582bdee1d0e`. Exact-head verification remains pending.
 - Section 176(3) now has separate compliant and noncompliant remuneration witnesses. The audit and queue describe the prohibition independently of tenure and statutory discharge.
 - Section 178 remains PARTIAL / HISTORICAL_SOURCE_ONLY; no claim is made that the actual JSC roster, appointments, meeting attendance, or alternate designations have been independently reconciled.
+
+## 26 December 2026 — Section 179 appointment and review refinements
+
+- Made the NDPP's appointment capacity explicit: the President appoints the National Director as head of the national executive. The `NationalProsecutingAuthority` field now names that capacity, and a dedicated `NationalDirectorAppointment` model has a positive witness and a negative witness rejecting appointment without the specified constitutional capacity.
+- Strengthened subsection 179(5)(d): added a witness showing that the NDPP may refrain from reviewing a prosecution decision while the mandatory policy/directive functions remain in place, and a countermodel rejecting a review that omits representations from another party the NDPP has considered relevant.
+- Updated Section 179(1.1) and 179(5.4) clause-audit and remediation rows to link the new semantics and proofs. All Section 179 rows remain PARTIAL / HISTORICAL_SOURCE_ONLY; no current-law reconciliation or actual appointment/process verification is claimed.
+- Code commits `0dbd209645d7094762a02e17ecad96dd974d0294` and `05f7811616caf6f9172dbb073ca3b6299cf25732`; audit commit `945438842fa242e919e90620868a1c3228e01e5e`; queue commit `e58c43efacd8e309aeb9d0dcf4efdfb2079c7427`. Exact-head CI is pending.
