@@ -744,7 +744,7 @@ def main() -> None:
                 "section76_integrated_assembly_alternative_version_is_valid",
                 "section76_integrated_council_alternative_version_is_valid",
                 "section76_mediation_requires_initial_referral",
-                "section76_mediation_must_match_initial_route",
+                "section76_mediation_origin_must_match_initial_route",
                 "section76_mediation_cannot_select_unreferred_version_is_invalid",
                 "section76_alternative_version_requires_both_referred_is_invalid",
             }
