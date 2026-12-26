@@ -161,7 +161,8 @@ def section195_no_policy_appointments :
   appliesToOrgansOfState := True
   appliesToPublicEnterprises := True
   nationalLegislationEnsuresPromotionOfValues := True
-  policyAppointmentsNotPrecluded := False
+  policyAppointmentsNotPrecluded := True
+  policyAppointmentsActuallyMadeInPublicService := False
   policyAppointmentsInPublicServiceRegulatedByNationalLaw := False
   legislationMayDifferentiateBySectorAdministrationOrInstitution := False
   natureAndFunctionsTakenIntoAccountWhenRegulating := True
@@ -533,7 +534,6 @@ theorem section196_commission_safeguards
     c.noInterferenceWithCommission ∧ c.accountableToNationalAssembly ∧
     c.reportsAtLeastAnnuallyToNationalAssembly ∧
     (c.activitiesInProvince →
-      (c.activitiesInProvince →
       c.annualReportsToProvincialLegislatureForProvincialActivities) := h
 
 def section196_no_provincial_activities_no_local_report :
