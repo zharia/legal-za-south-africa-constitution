@@ -897,6 +897,101 @@ def DetailedJudicialAppointment.valid
       a.otherOfficerDisciplinaryStepsWithoutFavourOrPrejudice) ∧
   a.oathTakenUnderSchedule2BeforeFunctions
 
+def section174_cc_leadership_appointment_case
+    (isCitizen : Prop) : DetailedJudicialAppointment where
+  route := .chiefJusticeOrDeputyChiefJustice
+  appropriatelyQualifiedAndFitAndProper := True
+  constitutionalCourtAppointeeIsSouthAfricanCitizen := isCitizen
+  broadRacialAndGenderCompositionConsidered := True
+  presidentAppoints := True
+  consultsJSC := True
+  consultsNationalAssemblyPartyLeaders := True
+  consultsChiefJustice := False
+  JSCPreparesListWithThreeMoreNamesThanAppointmentsToBeMade := False
+  presidentMayAppointFromInitialList := False
+  anyNomineeUnacceptableAndAppointmentRemains := False
+  presidentGivesReasonsForUnacceptableNominees := False
+  JSCProvidesSupplementaryNominees := False
+  remainingAppointmentsFromSupplementedList := False
+  appointmentOnJSCAdvice := False
+  otherOfficerPersonnelActionsGovernedByNationalAct := False
+  otherOfficerAppointmentsWithoutFavourOrPrejudice := False
+  otherOfficerPromotionsWithoutFavourOrPrejudice := False
+  otherOfficerTransfersWithoutFavourOrPrejudice := False
+  otherOfficerDismissalsWithoutFavourOrPrejudice := False
+  otherOfficerDisciplinaryStepsWithoutFavourOrPrejudice := False
+  oathTakenUnderSchedule2BeforeFunctions := True
+
+theorem section174_constitutional_court_leadership_requires_citizenship :
+    ¬ (section174_cc_leadership_appointment_case False).valid := by
+  simp [DetailedJudicialAppointment.valid,
+    section174_cc_leadership_appointment_case]
+
+theorem section174_citizen_constitutional_court_leadership_is_eligible :
+    (section174_cc_leadership_appointment_case True).valid := by
+  simp [DetailedJudicialAppointment.valid,
+    section174_cc_leadership_appointment_case]
+
+def section174_cc_other_judge_without_rejection :
+    DetailedJudicialAppointment where
+  route := .otherConstitutionalCourtJudge
+  appropriatelyQualifiedAndFitAndProper := True
+  constitutionalCourtAppointeeIsSouthAfricanCitizen := True
+  broadRacialAndGenderCompositionConsidered := True
+  presidentAppoints := True
+  consultsJSC := False
+  consultsNationalAssemblyPartyLeaders := True
+  consultsChiefJustice := True
+  JSCPreparesListWithThreeMoreNamesThanAppointmentsToBeMade := True
+  presidentMayAppointFromInitialList := True
+  anyNomineeUnacceptableAndAppointmentRemains := False
+  presidentGivesReasonsForUnacceptableNominees := False
+  JSCProvidesSupplementaryNominees := False
+  remainingAppointmentsFromSupplementedList := False
+  appointmentOnJSCAdvice := False
+  otherOfficerPersonnelActionsGovernedByNationalAct := False
+  otherOfficerAppointmentsWithoutFavourOrPrejudice := False
+  otherOfficerPromotionsWithoutFavourOrPrejudice := False
+  otherOfficerTransfersWithoutFavourOrPrejudice := False
+  otherOfficerDismissalsWithoutFavourOrPrejudice := False
+  otherOfficerDisciplinaryStepsWithoutFavourOrPrejudice := False
+  oathTakenUnderSchedule2BeforeFunctions := True
+
+theorem section174_supplementary_list_is_conditional :
+    section174_cc_other_judge_without_rejection.valid := by
+  simp [DetailedJudicialAppointment.valid,
+    section174_cc_other_judge_without_rejection]
+
+def section174_cc_other_judge_rejection_without_supplement :
+    DetailedJudicialAppointment where
+  route := .otherConstitutionalCourtJudge
+  appropriatelyQualifiedAndFitAndProper := True
+  constitutionalCourtAppointeeIsSouthAfricanCitizen := True
+  broadRacialAndGenderCompositionConsidered := True
+  presidentAppoints := True
+  consultsJSC := False
+  consultsNationalAssemblyPartyLeaders := True
+  consultsChiefJustice := True
+  JSCPreparesListWithThreeMoreNamesThanAppointmentsToBeMade := True
+  presidentMayAppointFromInitialList := True
+  anyNomineeUnacceptableAndAppointmentRemains := True
+  presidentGivesReasonsForUnacceptableNominees := True
+  JSCProvidesSupplementaryNominees := False
+  remainingAppointmentsFromSupplementedList := False
+  appointmentOnJSCAdvice := False
+  otherOfficerPersonnelActionsGovernedByNationalAct := False
+  otherOfficerAppointmentsWithoutFavourOrPrejudice := False
+  otherOfficerPromotionsWithoutFavourOrPrejudice := False
+  otherOfficerTransfersWithoutFavourOrPrejudice := False
+  otherOfficerDismissalsWithoutFavourOrPrejudice := False
+  otherOfficerDisciplinaryStepsWithoutFavourOrPrejudice := False
+  oathTakenUnderSchedule2BeforeFunctions := True
+
+theorem section174_rejection_with_remaining_appointment_requires_supplement :
+    ¬ section174_cc_other_judge_rejection_without_supplement.valid := by
+  simp [DetailedJudicialAppointment.valid,
+    section174_cc_other_judge_rejection_without_supplement]
+
 /-- Section 175: acting Constitutional Court appointments and acting
 appointments to other courts have distinct recommendation/consultation
 routes and eligibility limits. -/
