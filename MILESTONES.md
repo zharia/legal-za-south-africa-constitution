@@ -5299,3 +5299,5 @@ Next canonical work: section 46.
 - Section 219: recommendation consideration is a precondition to actual legislation/implementation, not an untriggered duty; remuneration scope explicitly includes traditional leadership council and constitutional commission members; FFC member removal limited to specified grounds.
 - Section 226(4): optional national framework no longer modelled as mandatory; enacted-framework mechanisms remain separately constrained.
 - Updated the relevant Chapter 13 clause audit and remediation records. Code through Section 226 passed CI; subsequent Section 219 refinements require exact-head verification.
+
+- Section 219 follow-up: moved the expanded framework-scope theorem after its type declaration after CI caught the forward-reference ordering error. Corrected code commit `cfd25769e337cdd79b5bac6bf4310be861a22cab`; exact-head verification pending.
