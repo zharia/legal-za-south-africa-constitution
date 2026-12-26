@@ -21,7 +21,7 @@ The canonical source inventory and build controls already exist. The current cov
 - 1,579 numbered clauses: **582 MODELLED and 997 PARTIAL**.
 - 121 unnumbered records: **40 MODELLED, one PARTIAL and 80 UNASSESSED**.
 - Aggregate: **622 MODELLED, 998 PARTIAL and 80 UNASSESSED**. Three unnumbered source markers overlap numbered audit spans and are counted only once in the canonical register.
-- All fourteen numbered chapter audits remain HISTORICAL_SOURCE_ONLY. Chapter 1 has 16 MODELLED and eight PARTIAL; Chapter 2 has 226 MODELLED and 13 PARTIAL; Chapter 3 has 22 MODELLED; Chapter 4 has 291 MODELLED and 29 PARTIAL numbered clauses; Chapters 5–13 retain 900 PARTIAL numbered clauses; Chapter 14 has 24 MODELLED records.
+- All fourteen numbered chapter audits remain HISTORICAL_SOURCE_ONLY. Chapter 1 has 16 MODELLED and eight PARTIAL; Chapter 2 has 226 MODELLED and 13 PARTIAL; Chapter 3 has 22 MODELLED; Chapter 4 has 294 MODELLED and 26 PARTIAL numbered clauses; Chapters 5–13 retain 950 PARTIAL numbered clauses; Chapter 14 has 24 MODELLED records.
 - The Preamble has its own source-span audit and is being refined to preserve the full wording and grouping of its acknowledgements and purposes. Its closing invocation is textual material, not an independently enforceable duty.
 - All 243 section headings are indexed, but source heading defects and unnumbered text are separately classified.
 - Schedule 2 has six item-level MODELLED records. Schedules 1, 1A, 3–7 and Annexures A–D still contain substantive or evidential gaps. Schedule 6 item-level model anchors do not mean the transitional schedule and annexures are fully formalised.
