@@ -4807,3 +4807,10 @@ Next canonical work: section 46.
 - The source's candidate category and Chief Justice vacancy-election scheduling requirement are now explicit; the ordinary first-sitting witness proves the latter is vacancy-specific.
 - All three Section 86 audit/queue rows now reference the new fields, theorems, countermodels and positive ordinary-election witness. They remain PARTIAL under the Chapter 5 doctrinal-review gate.
 - Audit/queue commits: 14f48259e44f3502dbb799ca12b1d6ccc5c79f95 and 77ea0b7f7d2e592e0c1d27245443cbffd8058d85. Final exact-head verification of the synchronised head remains pending. Next provision: section 87.
+
+
+## 26 December 2026 — Section 86 audit guard correction
+
+- Workflow 8046 built all Lean targets but the Chapter 5 audit guard rejected qualified field references that did not appear literally in the Lean source.
+- Replaced those two references with the actual field identifiers in the three Section 86 audit rows and remediation entries. No model semantics changed.
+- Audit/queue commits 2ec7ffe4585a313bb518ce8fb2e17be19dd36478 and 3cd1ea6ea4252c894cf190742db2cf3a903acd35. Corrected exact-head CI pending.
