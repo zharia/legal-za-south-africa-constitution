@@ -551,3 +551,7 @@ Section 117's protected legislative material is now divided into three separate 
 ## Latest sequential work — Chapter 6, section 118 (26 December 2026)
 
 Section 118 now describes the open-sittings rule as applying to legislature and committee sittings, including the media, subject to reasonable access/security measures and the qualified committee-exclusion exception. The enacted duty to facilitate public involvement is distinct from the Doctors for Life procedural overlay requiring meaningful opportunity and enabling measures. The affected audit and queue rows are synchronised (audit 943515f1c030f3fc4691792b1a099b052ddd70c3; queue 8bb10b1371322d196363073e3939a5be74cd0f97). Code commits c9f96379dcd718740884021556a4bd3cae8dba3d and 1bddb788b2ed399a1aaafd931d372020f1c6b6ed; exact-head CI after documentation updates remains pending. Status remains PARTIAL / HISTORICAL_SOURCE_ONLY.
+
+## Section 118 refinement note — 26 December 2026
+
+A second precision pass now names the open-sittings baseline as legislature and committee sittings open to the public including media, and requires committee exclusion to be both reasonable and justified in an open and democratic society. The section 118(2) public-involvement record is included in the aggregate Chapter 6 openness model. Code 24c492152ad2940a9568ba873eabb0284b1b70ed; audit 3f246b0bc7e238a35e85195e8c69a7f661dded22; queue ec35f49ac0e78d2961b024a4f5c1f3472535e3fb. Exact-head CI remains pending.
