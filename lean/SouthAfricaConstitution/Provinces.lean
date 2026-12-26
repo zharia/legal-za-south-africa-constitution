@@ -990,7 +990,7 @@ theorem section125_2b_requires_effective_administrative_capacity
     (s : ProvincialScheduleImplementation)
     (h : s.valid) (hExercise : s.authorityExercisedUnder125_2b) :
     s.administrativeCapacityForEffectiveResponsibility :=
-  (h hExercise).2.2.2.2.2
+  (h hExercise).2.2.2.2
 
 /-- Positive witness for the Schedule 4/5 route where no constitutional
 or statutory exception applies and the province has effective capacity. -/
