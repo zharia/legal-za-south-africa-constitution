@@ -579,3 +579,7 @@ Section 125(2)(b) now explicitly models national legislation in Schedule 4/5 fun
 ## Latest sequential work — Chapter 6, section 125 (26 December 2026)
 
 Section 125 now has an explicitly closed seven-category executive-function catalogue. The Schedule 4/5 implementation route requires a listed functional area, no constitutional/statutory exception and provincial administrative capacity. Positive capacity and negative exception cases supplement the existing no-capacity and 30-day NCOP-dispute boundaries. The separate Section 125(2)(c) out-of-schedule assignment-by-Act route remains distinct. All 15 audit and queue rows are synchronised (audit 07afbc80b31273ac81a71400ab4ea65cf1a31ff6; queue 5cf0b80505b138e1b5dc30c198126c81873fb1d6). Code commits 7c72793f8a9b6929f7340ad03839693e08fc0893 and 91f048691bfce970e696b525de1d68ab83bcaac2; exact-head CI after documentation updates remains pending. Status remains PARTIAL / HISTORICAL_SOURCE_ONLY.
+
+## Latest sequential work — Chapter 6, section 126 (26 December 2026)
+
+Section 126's municipal assignment model now has explicit negative cases for absence of an enabling Act and inconsistency with that Act, in addition to the existing actor, recipient, agreement and Premier-proclamation failures. All four audit and remediation rows are synchronised (audit 27c4d215a80d4624df890220048ff654266bbd73; queue bf949d9c69f4ec4aed76a8b84385dfee465f817f). Code commit 67e8d2aa53decf58c3667097cd12d533086f76b0; exact-head CI after documentation updates remains pending. Status remains PARTIAL / HISTORICAL_SOURCE_ONLY.
