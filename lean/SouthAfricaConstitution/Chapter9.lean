@@ -62,6 +62,50 @@ def InstitutionalIndependence.compliant
   i.accountableToNationalAssembly ∧
   i.reportsAtLeastAnnuallyToAssembly
 
+/-- Section 181(2)–(5) applies the common independence, assistance,
+non-interference and accountability guarantees to every one of the six
+institutions, rather than to an unspecified single institution. -/
+structure AllInstitutionalIndependence where
+  guarantees : Institution → InstitutionalIndependence
+
+def AllInstitutionalIndependence.compliant
+    (a : AllInstitutionalIndependence) : Prop :=
+  ∀ institution, (a.guarantees institution).compliant
+
+theorem section181_common_guarantees_apply_to_each_institution
+    (a : AllInstitutionalIndependence) (h : a.compliant)
+    (institution : Institution) :
+    (a.guarantees institution).compliant :=
+  h institution
+
+def section181_example_common_guarantees : InstitutionalIndependence where
+  independent := True
+  subjectOnlyToConstitutionAndLaw := True
+  impartial := True
+  exercisesPowersAndFunctionsWithoutFearFavourOrPrejudice := True
+  otherOrgansUseLegislativeMeasuresToAssistAndProtect := True
+  otherOrgansUseOtherMeasuresToAssistAndProtect := True
+  measuresEnsureIndependence := True
+  measuresEnsureImpartiality := True
+  measuresEnsureDignity := True
+  measuresEnsureEffectiveness := True
+  noPersonMayInterfereWithFunctioning := True
+  noOrganOfStateMayInterfereWithFunctioning := True
+  accountableToNationalAssembly := True
+  reportsAtLeastAnnuallyToAssembly := True
+
+def section181_example_all_six_institutions :
+    AllInstitutionalIndependence where
+  guarantees := fun _ => section181_example_common_guarantees
+
+theorem section181_all_six_guarantees_have_a_consistent_witness :
+    section181_example_all_six_institutions.compliant := by
+  intro institution
+  simp [AllInstitutionalIndependence.compliant,
+    section181_example_all_six_institutions,
+    InstitutionalIndependence.compliant,
+    section181_example_common_guarantees]
+
 /-- Ontology: `ZA-CONST:LegalStandard` and `ZA-CONST:Procedure`. Section 193(1): baseline appointment qualifications. -/
 structure Chapter9AppointmentQualifications where
   southAfricanCitizen : Prop
