@@ -1170,11 +1170,12 @@ structure ActingJudicialAppointment where
 
 def ActingJudicialAppointment.valid
     (a : ActingJudicialAppointment) : Prop :=
-  ((a.appointmentToActingDeputyChiefJustice ∨
-      a.appointmentToActingConstitutionalCourtJudge) →
-    a.presidentHasAuthorityToAppointActingJudicialOfficer ∧
+  (a.presidentHasAuthorityToAppointActingJudicialOfficer →
     a.vacancyOrAbsenceInOffice ∧
     a.recommendedByJusticeCabinetMember ∧ a.chiefJusticeConcurs) ∧
+  ((a.appointmentToActingDeputyChiefJustice ∨
+      a.appointmentToActingConstitutionalCourtJudge) →
+    a.presidentHasAuthorityToAppointActingJudicialOfficer) ∧
   (a.appointmentToActingDeputyChiefJustice →
     a.actingDeputyChiefJusticeAppointeeWasAppointedUnderSection174_4) ∧
   (a.appointmentToOtherCourt →
@@ -2261,8 +2262,9 @@ theorem section175_acting_constitutional_court_appointment_conditions
       a.appointmentToActingConstitutionalCourtJudge) :
     a.presidentHasAuthorityToAppointActingJudicialOfficer ∧ a.vacancyOrAbsenceInOffice ∧
       a.recommendedByJusticeCabinetMember ∧ a.chiefJusticeConcurs := by
-  rcases h with ⟨hSenior, _, _⟩
-  exact hSenior hActing
+  rcases h with ⟨hAuthority, hAppointment, _, _⟩
+  have hHasAuthority := hAppointment hActing
+  exact ⟨hHasAuthority, hAuthority hHasAuthority⟩
 
 /-- Section 175(1): the Section 174(4) eligibility restriction applies to
 an acting Deputy Chief Justice, not to every acting Constitutional Court
@@ -2271,7 +2273,7 @@ theorem section175_acting_deputy_chief_justice_eligibility
     (a : ActingJudicialAppointment) (h : a.valid)
     (hActingDeputy : a.appointmentToActingDeputyChiefJustice) :
     a.actingDeputyChiefJusticeAppointeeWasAppointedUnderSection174_4 :=
-  h.2.1 hActingDeputy
+  h.2.2.1 hActingDeputy
 
 /-- Section 175(2): the justice Cabinet member has a discretionary
 power to appoint acting judges to other courts, after consulting the
@@ -2280,7 +2282,7 @@ theorem section175_other_court_acting_appointment_conditions
     (a : ActingJudicialAppointment) (h : a.valid)
     (hOther : a.appointmentToOtherCourt) :
     a.ministerHasAuthorityToAppointActingJudge ∧ a.seniorJudgeConsulted := by
-  exact h.2.2 hOther
+  exact h.2.2.2 hOther
 
 /-- Section 176: Constitutional Court tenure, statutory discharge of other
 judges and non-reduction of judicial remuneration. -/
