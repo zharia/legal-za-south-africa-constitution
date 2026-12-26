@@ -5132,3 +5132,12 @@ Next canonical work: section 46.
 - The Lean build succeeded across 37 targets; the workflow then failed only because the amendment-baseline validator expected the historic Section 139 dissolution theorem name.
 - Restored that stable theorem name as an alias to the corrected conditional 14-day/set-aside result, preserving the legal correction.
 - Commit edf4aae8a0ea141b232b3bb5ac23f243fe52d0cd; exact-head CI pending.
+
+
+## 26 December 2026 — Chapter 7 local-government model and proof repair
+
+- Section 155's national and provincial establishment duties and service-equity consideration remain separately represented.
+- Section 156's conditional assignment rule now requires the agreement of both national and provincial government, the agreement's conditions, and assignment by both spheres when all three constitutional predicates are satisfied. The no-capacity countermodel does not manufacture an assignment duty.
+- Section 160's vote model separates majority quorum, ordinary majority-of-votes-cast, alternative constitutional/national thresholds, and the special majority-of-all-members by-law rule. Non-delegability is not conflated with the by-law threshold; the six-present/four-to-two budget-vote witness demonstrates the boundary.
+- Section 161's unnumbered operative span U062 now traces both the constitutional national-framework limit and the bounded statutory minimum/interim-default model under Municipal Structures Act 117 of 1998 s 28. The province-by-province enactment/current-validity register remains open.
+- Corrected Section 155 proof projections, Section 156 structure-field drift and malformed record syntax, and Section 160 concrete-witness proof reduction. Code commit 28f55e1291b2bf1a8cbd02c28220d5fd26efc8bb passed exact-head Lean workflow 51971957684. U062 register update 37d7e17ffdb04310ea14187d82b65a0b93546106 and subsequent documentation synchronisation require exact-head CI.
