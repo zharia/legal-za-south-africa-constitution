@@ -16196,6 +16196,69 @@ theorem section78_four_ncop_supporters_do_not_agree :
   simp [MediationCommitteeDecision.agreed,
     section78_four_ncop_supporters_countermodel]
 
+/-- Positive composition witness: nine Assembly members and one
+NCOP delegate from each of the nine provincial delegations. -/
+def section78_valid_composition_witness : MediationCommitteeComposition where
+  assemblyRepresentatives := 9
+  ncopProvincialDelegates := 9
+  assemblyElectionProcedurePrescribedByAssemblyRulesAndOrders := True
+  partiesRepresentedInSubstantiallySameProportionAsInAssembly := True
+  oneDelegateDesignatedByEachProvince := True
+
+theorem section78_valid_composition_witness_is_valid :
+    section78_valid_composition_witness.valid := by
+  simp [MediationCommitteeComposition.valid,
+    section78_valid_composition_witness]
+
+/-- A committee with fewer than nine Assembly representatives fails
+the fixed composition requirement. -/
+def section78_eight_assembly_members_countermodel :
+    MediationCommitteeComposition where
+  assemblyRepresentatives := 8
+  ncopProvincialDelegates := 9
+  assemblyElectionProcedurePrescribedByAssemblyRulesAndOrders := True
+  partiesRepresentedInSubstantiallySameProportionAsInAssembly := True
+  oneDelegateDesignatedByEachProvince := True
+
+theorem section78_requires_nine_assembly_members :
+    ¬ section78_eight_assembly_members_countermodel.valid := by
+  simp [MediationCommitteeComposition.valid,
+    section78_eight_assembly_members_countermodel]
+
+/-- A committee without one delegate from each province fails the
+fixed composition requirement. -/
+def section78_eight_provincial_delegates_countermodel :
+    MediationCommitteeComposition where
+  assemblyRepresentatives := 9
+  ncopProvincialDelegates := 8
+  assemblyElectionProcedurePrescribedByAssemblyRulesAndOrders := True
+  partiesRepresentedInSubstantiallySameProportionAsInAssembly := True
+  oneDelegateDesignatedByEachProvince := True
+
+theorem section78_requires_nine_provincial_delegates :
+    ¬ section78_eight_provincial_delegates_countermodel.valid := by
+  simp [MediationCommitteeComposition.valid,
+    section78_eight_provincial_delegates_countermodel]
+
+/-- The minimum valid decision: exactly five supporters in each group. -/
+def section78_five_each_support_witness : MediationCommitteeDecision where
+  assemblyRepresentativesSupporting := 5
+  ncopRepresentativesSupporting := 5
+
+theorem section78_five_each_support_is_sufficient :
+    section78_five_each_support_witness.agreed := by
+  simp [MediationCommitteeDecision.agreed,
+    section78_five_each_support_witness]
+
+/-- The two group thresholds are conjunctive: one group cannot compensate
+for the other's failure by supplying additional supporters. -/
+theorem section78_group_thresholds_are_independent :
+    ¬ section78_four_assembly_supporters_countermodel.agreed ∧
+    ¬ section78_four_ncop_supporters_countermodel.agreed := by
+  exact ⟨section78_four_assembly_supporters_do_not_agree,
+    section78_four_ncop_supporters_do_not_agree⟩
+
+
 /-- Section 79(2): the joint rules and orders must provide both the
 National Assembly reconsideration procedure and NCOP participation in it. -/
 structure Section79ReconsiderationProcedure where
