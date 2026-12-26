@@ -5320,4 +5320,4 @@ Next canonical work: section 46.
 - Section 189: proved five- and ten-year inclusive Auditor-General tenure boundaries; rejected four-year, eleven-year and renewable terms; added the previously missing audit/remediation trace.
 - Section 191: formalised the minimum three-member Electoral Commission and the separate statutory prescriptions for membership number and terms; added positive and negative witnesses.
 - Section 192: formalised statutory establishment, independence, public-interest regulation, fairness and broad viewpoint diversity for the broadcasting authority; added one positive and five negative witnesses. Preserved the pinned-source heading defect (misnumbered "193") while retaining canonical Section 192 trace.
-- Updated the Chapter 9 audit and remediation queue. Exact-head CI pending.
+- Updated the existing unnumbered source records U087–U089 with the completed proof references; the numbered Chapter 9 audit remains at its expected 84 clauses. Exact-head CI pending.
