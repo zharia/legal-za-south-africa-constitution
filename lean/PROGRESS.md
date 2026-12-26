@@ -9587,3 +9587,12 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - The initial build exposed stale Section 155 tuple projections, obsolete Section 156 field names, a malformed record literal and an unavailable tactic for the Section 160 concrete witness. These were repaired; the final code commit for this repair set is 28f55e1291b2bf1a8cbd02c28220d5fd26efc8bb.
 - Exact-head Lean workflow 51971957684 passed all checked targets on that code commit. The subsequent U062 source-register refinement is commit 37d7e17ffdb04310ea14187d82b65a0b93546106; exact-head verification including that documentation change is pending.
 - No chapter is marked legally current by this work. Chapter 7 clauses remain PARTIAL / HISTORICAL_SOURCE_ONLY where real enactments, facts, statutory implementation, open-textured legal tests or current-law status remain external. Section 161 remains a bounded dependency, not a reason to suspend the sequential work elsewhere.
+
+
+## 26 December 2026 — Section 165 judicial safeguards decomposed
+
+- Re-audited all six source clauses against the prior JudicialAuthority structure. The previous model compressed the Section 165(3) actor classes, the two means and five ends of the positive State duty in subsection (4), the two recipient classes for binding orders in subsection (5), and the Chief Justice's distinct responsibilities and all-courts scope in subsection (6).
+- Replaced those compressed predicates with explicit fields: person/organ-of-state non-interference; legislative/other measures; independence, impartiality, dignity, accessibility and effectiveness; persons/organs bound by orders; and the Chief Justice's headship, establishment/monitoring responsibilities and all-courts scope.
+- Added a negative countermodel showing that omission of accessibility defeats the complete Section 165(4) model even where both means and the other four ends are present.
+- Updated all six Section 165 clause-audit and remediation rows with clause-specific declarations, operative assessments and bounded external gaps (audit cb82ae034c808265f1670ede3a5c8c9701932b7a; queue 03b0fde9f1bfcbd96c382845bbc5d7333fc12530). Coverage remains PARTIAL / HISTORICAL_SOURCE_ONLY; institutional adequacy, actual measures, concrete interference and order scope are not inferred.
+- Code commit: 32d03530963b6b6bfd0177b81eb1965a9c231d5a. Lean workflow 51972480694 was still running when this entry was written; exact-head verification after audit/queue synchronisation is pending.
