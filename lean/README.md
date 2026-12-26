@@ -162,3 +162,8 @@ The authority register includes AB and Another v Minister of Social Development 
 ### Section 72(1)(b) — open proceedings and access safeguards
 
 The NCOP's open-business and public-sitting duties have positive and negative witnesses. Public/media access regulation and person searches are separately represented as permissive measures subject to reasonableness. Refusal of entry and removal additionally require appropriateness. Positive witnesses cover all four measure types; countermodels reject unreasonable regulation/search and refusal/removal without appropriateness. The model also preserves compliant non-exercise. Section 72(1)(b) and its two operative child records are MODELLED / HISTORICAL_SOURCE_ONLY; contextual application and current-law verification remain external.
+
+
+### Section 73(1) — universal Assembly introduction permission
+
+Every Bill is permitted to be introduced in the National Assembly. A positive universal witness and an omission countermodel establish the permission; the model deliberately does not require that any Bill actually be introduced. The permission is distinct from the introducer restrictions and finance-Bill conditions in section 73(2). Section 73(1) is MODELLED / HISTORICAL_SOURCE_ONLY.
