@@ -4941,6 +4941,6 @@ Next canonical work: section 46.
 - Strengthened Section 106(3) from one-way sufficiency to an iff: membership is lost exactly on one of the three listed grounds.
 - Added a theorem proving loss requires a listed ground and a countermodel for unlisted termination; preserved the rule-dependent unauthorised-absence condition.
 - Updated all 14 Section 106 audit and remediation rows; the four subsection (3) rows cite the new proofs (audit 0f59c191a4a38a721c609953f0fb1f0e3184d8e4; queue 035176a3da7eb41575d5995efd3d8fd88285348a).
-- Code commit d45de1dd23adbb0bcd26a9364b38ae36b2afe11c; workflow 8161 pending at time of entry.
+- Code commit d45de1dd23adbb0bcd26a9364b38ae36b2afe11c initially failed on reversed Iff proof directions in workflow 8161; corrected in 35b989cec8d3bc54ee9aefc5c20b445899110729; workflow 8168 is queued.
 - Section 106 remains PARTIAL / HISTORICAL_SOURCE_ONLY pending build verification and external factual/current-law review.
 
