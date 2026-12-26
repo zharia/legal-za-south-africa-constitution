@@ -1594,7 +1594,11 @@ structure ActingPremierSuccession where
   premierOfficeVacant : Prop
   source : ActingPremierSource
   premierDesignationMade : Prop
-  councilDesignationMade : Prop
+  premierDesignatedMemberIsExecutiveCouncilMember : Prop
+  premierDesignatedMemberAvailable : Prop
+  councilDesignationMadeByOtherMembers : Prop
+  councilDesignatedMemberIsExecutiveCouncilMember : Prop
+  councilDesignatedMemberAvailable : Prop
   premierDesignatedMemberUnavailable : Prop
   councilDesignatedMemberUnavailable : Prop
   designationCompliesWithProvincialLaw : Prop
@@ -1608,9 +1612,14 @@ def ActingPremierSuccession.sourceValid
     (a : ActingPremierSuccession) : Prop :=
   match a.source with
   | .premierDesignatedExecutiveCouncilMember =>
-      a.premierDesignationMade
+      a.premierDesignationMade ∧
+        a.premierDesignatedMemberIsExecutiveCouncilMember ∧
+        a.premierDesignatedMemberAvailable
   | .executiveCouncilDesignatedMember =>
-      a.councilDesignationMade ∧ a.premierDesignatedMemberUnavailable
+      a.premierDesignatedMemberUnavailable ∧
+        a.councilDesignationMadeByOtherMembers ∧
+        a.councilDesignatedMemberIsExecutiveCouncilMember ∧
+        a.councilDesignatedMemberAvailable
   | .speakerPendingLegislatureDesignation =>
       a.premierDesignatedMemberUnavailable ∧
         a.councilDesignatedMemberUnavailable ∧
@@ -1696,15 +1705,19 @@ theorem section131_acting_premier_requires_absence_inability_or_vacancy
 theorem section131_premier_designation_is_required_for_first_tier
     (a : ActingPremierSuccession) (h : a.valid)
     (hSource : a.source = .premierDesignatedExecutiveCouncilMember) :
-    a.premierDesignationMade := by
+    a.premierDesignationMade ∧
+    a.premierDesignatedMemberIsExecutiveCouncilMember ∧
+    a.premierDesignatedMemberAvailable := by
   have hValid : a.sourceValid := h.2.2.1
   simpa [ActingPremierSuccession.sourceValid, hSource] using hValid
 
-theorem section131_second_tier_requires_first_tier_unavailable
+theorem section131_second_tier_requires_first_tier_unavailable_and_valid_council_designee
     (a : ActingPremierSuccession) (h : a.valid)
     (hSource : a.source = .executiveCouncilDesignatedMember) :
-    a.councilDesignationMade ∧
-      a.premierDesignatedMemberUnavailable := by
+    a.premierDesignatedMemberUnavailable ∧
+    a.councilDesignationMadeByOtherMembers ∧
+    a.councilDesignatedMemberIsExecutiveCouncilMember ∧
+    a.councilDesignatedMemberAvailable := by
   have hValid : a.sourceValid := h.2.2.1
   simpa [ActingPremierSuccession.sourceValid, hSource] using hValid
 
