@@ -297,14 +297,14 @@ structure SupremeCourtOfAppealJurisdiction where
 
 def SupremeCourtOfAppealJurisdiction.withinPower
     (j : SupremeCourtOfAppealJurisdiction) : Prop :=
-  ((j.matterIsAppeal ∨ j.matterIsIssueConnectedWithAppeal) →
-    ((j.matterIsAppeal →
-        j.appealArisesFromHighCourtOrSimilarStatusCourt) ∧
-      (j.matterIsIssueConnectedWithAppeal →
-        j.connectedAppealArisesFromHighCourtOrSimilarStatusCourt) ∧
-      ¬ (j.matterIsLabourOrCompetition ∧
-        (j.ActExcludesLabourOrCompetitionMatter ∨
-          j.connectedAppealExcludedByAct))) ∧
+  (j.matterIsAppeal →
+    j.appealArisesFromHighCourtOrSimilarStatusCourt ∧
+    ¬ (j.matterIsLabourOrCompetition ∧
+      j.ActExcludesLabourOrCompetitionMatter)) ∧
+  (j.matterIsIssueConnectedWithAppeal →
+    j.connectedAppealArisesFromHighCourtOrSimilarStatusCourt ∧
+    ¬ (j.matterIsLabourOrCompetition ∧
+      j.connectedAppealExcludedByAct)) ∧
   (j.matterIsOtherMatterReferredByAct →
     j.referralCircumstancesDefinedByAct) ∧
   (j.matterIsAppeal ∨ j.matterIsIssueConnectedWithAppeal ∨
@@ -1339,14 +1339,14 @@ theorem section168_sca_composition_is_statutorily_determined
 competition exclusion, and the separate statutory-referral route. -/
 theorem section168_sca_appellate_jurisdiction
     (j : SupremeCourtOfAppealJurisdiction) (h : j.withinPower) :
-    ((j.matterIsAppeal ∨ j.matterIsIssueConnectedWithAppeal) →
-      ((j.matterIsAppeal →
-          j.appealArisesFromHighCourtOrSimilarStatusCourt) ∧
-        (j.matterIsIssueConnectedWithAppeal →
-          j.connectedAppealArisesFromHighCourtOrSimilarStatusCourt) ∧
-        ¬ (j.matterIsLabourOrCompetition ∧
-          (j.ActExcludesLabourOrCompetitionMatter ∨
-            j.connectedAppealExcludedByAct)))) ∧
+    (j.matterIsAppeal →
+      j.appealArisesFromHighCourtOrSimilarStatusCourt ∧
+      ¬ (j.matterIsLabourOrCompetition ∧
+        j.ActExcludesLabourOrCompetitionMatter)) ∧
+    (j.matterIsIssueConnectedWithAppeal →
+      j.connectedAppealArisesFromHighCourtOrSimilarStatusCourt ∧
+      ¬ (j.matterIsLabourOrCompetition ∧
+        j.connectedAppealExcludedByAct)) ∧
     (j.matterIsOtherMatterReferredByAct →
       j.referralCircumstancesDefinedByAct) ∧
     (j.matterIsAppeal ∨ j.matterIsIssueConnectedWithAppeal ∨
