@@ -489,3 +489,13 @@ Workflow 8144 passed all 37 targets and repository guards on code commit 1862580
 
 Classification remains PARTIAL / HISTORICAL_SOURCE_ONLY: actual provincial failure, the underlying obligation, intervention appropriateness and merits remain evidence-dependent and subject to legal/doctrinal/current-law review.
 
+## Section 103 — transfer gate corrected (26 December 2026)
+
+ProvincialBoundaryRedetermination.valid now requires every actual transfer to be under the envisaged consequence-measures Act, with that Act enacted and implemented, and only after the constitutional amendment redetermining the province's area has taken effect. The transfer condition also requires that the amendment redetermination and Act are present; the previous implication could be bypassed by setting the transfer-in-terms flag to false.
+
+The model distinguishes enactment-before-effect from implementation-before-effect and requires the Act to have been enacted before it is implemented early. A valid witness demonstrates advance enactment and implementation with no transfer; invalid countermodels demonstrate a transfer before amendment effectiveness and a transfer outside the Act.
+
+Workflow 8154 passed all 37 targets and repository guards on code commit c91048b8042368cd85e1c531d566f9eeb496c27e. All 14 Section 103 audit rows and remediation rows were updated (audit 92496339ab329d8038cd78a42e619bd275169fff; queue bbd3b1d765c9a7838f22168857a64cb905476a34). Exact-head CI after these record/documentation changes remains required.
+
+Classification remains PARTIAL / HISTORICAL_SOURCE_ONLY. Actual implementing Acts, commencement facts, transfer records and legal classification remain evidence- and source-dependent.
+
