@@ -9724,3 +9724,9 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - Updated the Section 196(8)–(8.2.2) and (11)–(12.2) clause-audit and remediation records.
 - The Section 190 integrated-deadline Lean proof was corrected after CI exposed a reversed direction when projecting the equivalence. The corrected exact-head workflow passed on commit `27797ea13dc7cd88c242689c5f86a660fea2078d`.
 - The next Section 196 CI attempt encountered an external HTTP 503 while installing the Lean toolchain, before the build began. The failed workflow job was re-run; this was infrastructure failure, not a Lean proof failure. Confirm the rerun result on the current head.
+
+## 26 December 2026 — Section 196 proof-toolchain correction
+
+- The first Section 196 build attempt was interrupted by a transient HTTP 503 while installing the Lean toolchain. The rerun reached Lean compilation and exposed four uses of `norm_num`, which is not available from this module's core `Lean` import.
+- Replaced those four tactic calls with core `decide` proofs for the concrete finite witnesses and countermodels. This preserves the propositions and proof obligations; it removes an undeclared tactic dependency rather than weakening the model.
+- The corrected code is committed as `0cf3d8d6034b38dc58fef4313d27aa62a92a4d38`. Exact-head CI is pending.
