@@ -534,7 +534,8 @@ def PresidentialTermLimit.valid (t : PresidentialTermLimit) : Prop :=
   t.totalCountedTerms =
     t.fullTermsHeld + (if t.partialVacancyPeriodCountsAsTerm then 1 else 0) ∧
   t.totalCountedTerms ≤ 2 ∧
-  (t.electedToFillVacancy → t.partialVacancyPeriodCountsAsTerm = false)
+  (t.electedToFillVacancy → t.partialVacancyPeriodCountsAsTerm = false) ∧
+  (t.partialVacancyPeriodCountsAsTerm = true → t.electedToFillVacancy)
 
 /-- Section 89: removal requires a two-thirds supporting vote and one of
 three exhaustive constitutional grounds. -/
@@ -2530,6 +2531,27 @@ theorem section88_vacancy_period_excluded_from_term
     (t : PresidentialTermLimit) (h : t.valid)
     (hVacancy : t.electedToFillVacancy) :
     t.partialVacancyPeriodCountsAsTerm = false := h.2.2 hVacancy
+
+theorem section88_counted_partial_vacancy_requires_vacancy_election
+    (t : PresidentialTermLimit) (h : t.valid)
+    (hCounted : t.partialVacancyPeriodCountsAsTerm = true) :
+    t.electedToFillVacancy :=
+  h.2.2.2 hCounted
+
+/-- Countermodel: a purported counted partial-vacancy period cannot be
+attached to a person who was not elected to fill a vacancy. -/
+def section88_partial_period_without_vacancy_election :
+    PresidentialTermLimit where
+  fullTermsHeld := 1
+  totalCountedTerms := 2
+  electedToFillVacancy := False
+  partialVacancyPeriodCountsAsTerm := true
+
+theorem section88_partial_period_without_vacancy_election_is_invalid :
+    ¬ section88_partial_period_without_vacancy_election.valid := by
+  simp [PresidentialTermLimit.valid,
+    section88_partial_period_without_vacancy_election]
+
 
 /-- Two counted terms satisfy the absolute constitutional maximum. -/
 def section88_two_counted_terms : PresidentialTermLimit where
