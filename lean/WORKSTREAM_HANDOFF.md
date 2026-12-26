@@ -1833,3 +1833,7 @@ Section 211(2) now models the conditional permission to function separately from
 Section 212(2) now explicitly enumerates all four subject-matter categories (institution of traditional leadership, role of traditional leaders, customary law, community customs). Added valid provincial-house and national-council witnesses and counterexamples for a provincial-only council and an establishment with no specified subject matter. Updated four Chapter 12 audit/queue rows. Legal currency remains historical-only pending source and implementing-law reconciliation.
 
 The first build caught a proof projection that did not account for the conjunction in the revised Section 211 premise. Corrected it by applying the implication to `⟨hObserves, hFunctions⟩` at code commit `c4ccc22189c5d28e6753e1a9a4a50118ec30beab`. Exact-head CI pending. Continue with a complete review of Chapter 12 after this build; then proceed to Chapter 13 and the schedules.
+
+### Section 212(1) permissive local-role refinement
+
+Section 212(1) now distinguishes the constitutional permission for national legislation to provide a local traditional-leadership role from the existence of an actual statutory role. The Constitution does not require one; if legislation provides one, it must concern matters affecting local communities. Added a no-role witness and an actual-role witness, and synchronised the clause audit and remediation row. Code commit `83935ea2a20291292cdcd3ce11a6e86d2dba9840`; exact-head CI pending.
