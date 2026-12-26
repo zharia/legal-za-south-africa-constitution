@@ -5227,8 +5227,8 @@ structure ProvincialBillReconsideration where
 def ProvincialBillReconsideration.valid
     (b : ProvincialBillReconsideration) : Prop :=
   (b.hasConstitutionalityReservations →
-    b.initialDecision = .assentAndSign ∨
-    b.initialDecision = .returnForReconsideration) ∧
+    (b.initialDecision = .assentAndSign ∨
+     b.initialDecision = .returnForReconsideration)) ∧
   (¬ b.hasConstitutionalityReservations →
     b.initialDecision = .assentAndSign) ∧
   (b.initialDecision = .returnForReconsideration →
@@ -5248,12 +5248,26 @@ theorem section121_reservations_require_assent_or_reconsideration
       b.initialDecision = .returnForReconsideration :=
   h.1 hReservations
 
+theorem section121_no_reservations_require_assent_and_signature
+    (b : ProvincialBillReconsideration) (h : b.valid)
+    (hNoReservations : ¬ b.hasConstitutionalityReservations) :
+    b.initialDecision = .assentAndSign :=
+  h.2.1 hNoReservations
+
 theorem section121_accommodated_reservations_require_assent
     (b : ProvincialBillReconsideration) (h : b.valid)
     (hReturned : b.initialDecision = .returnForReconsideration)
     (hAccommodated : b.reservationsFullyAccommodated) :
     b.reconsiderationDecision = .assentAndSign :=
   (h.2.2.1 hReturned).1 hAccommodated
+
+theorem section121_unaccommodated_reservations_allow_assent_or_court_referral
+    (b : ProvincialBillReconsideration) (h : b.valid)
+    (hReturned : b.initialDecision = .returnForReconsideration)
+    (hNotAccommodated : ¬ b.reservationsFullyAccommodated) :
+    b.reconsiderationDecision = .assentAndSign ∨
+      b.reconsiderationDecision = .referToConstitutionalCourt :=
+  (h.2.2.1 hReturned).2 hNotAccommodated
 
 theorem section121_constitutional_court_finding_requires_assent
     (b : ProvincialBillReconsideration) (h : b.valid)
@@ -5262,9 +5276,19 @@ theorem section121_constitutional_court_finding_requires_assent
     b.postCourtDecision = .assentAndSign :=
   h.2.2.2 ⟨hReferral, hConstitutional⟩
 
-/-- Section 122(2): the applicant group must consist of members and meet
-the exact 20-percent threshold within the 30-day filing window. -/
+/-- Section 122(1): an application may seek invalidity of all or part
+of a provincial Act on the ground that it is unconstitutional. -/
+inductive ProvincialActChallengeScope where
+  | wholeAct
+  | partOfAct
+  deriving DecidableEq, Repr
+
+/-- Section 122(1)–(2): application purpose, applicant status, support
+threshold and filing window are all represented as distinct conditions. -/
 structure ProvincialActChallengeEligibility where
+  applicationSeeksDeclarationOfInvalidity : Prop
+  groundIsUnconstitutionality : Prop
+  scope : ProvincialActChallengeScope
   applicantsAreLegislatureMembers : Prop
   applicants : Nat
   totalLegislatureMembers : Nat
@@ -5272,51 +5296,136 @@ structure ProvincialActChallengeEligibility where
 
 def ProvincialActChallengeEligibility.eligible
     (c : ProvincialActChallengeEligibility) : Prop :=
+  c.applicationSeeksDeclarationOfInvalidity ∧
+  c.groundIsUnconstitutionality ∧
   c.applicantsAreLegislatureMembers ∧
   0 < c.totalLegislatureMembers ∧
+  c.applicants ≤ c.totalLegislatureMembers ∧
   c.applicants * 5 ≥ c.totalLegislatureMembers ∧
   c.daysAfterPremierAssent ≤ 30
 
+theorem section122_application_must_seek_invalidity_for_unconstitutionality
+    (c : ProvincialActChallengeEligibility) (h : c.eligible) :
+    c.applicationSeeksDeclarationOfInvalidity ∧
+    c.groundIsUnconstitutionality :=
+  ⟨h.1, h.2.1⟩
+
 theorem section122_eligibility_requires_member_applicants
     (c : ProvincialActChallengeEligibility) (h : c.eligible) :
-    c.applicantsAreLegislatureMembers := h.1
+    c.applicantsAreLegislatureMembers := h.2.2.1
+
+theorem section122_eligibility_requires_positive_membership_and_valid_applicant_count
+    (c : ProvincialActChallengeEligibility) (h : c.eligible) :
+    0 < c.totalLegislatureMembers ∧
+    c.applicants ≤ c.totalLegislatureMembers :=
+  ⟨h.2.2.2.1, h.2.2.2.2.1⟩
 
 theorem section122_eligibility_requires_at_least_twenty_percent
     (c : ProvincialActChallengeEligibility) (h : c.eligible) :
-    c.applicants * 5 ≥ c.totalLegislatureMembers := h.2.2.1
+    c.applicants * 5 ≥ c.totalLegislatureMembers := h.2.2.2.2.2.1
 
 theorem section122_eligibility_requires_thirty_day_filing
     (c : ProvincialActChallengeEligibility) (h : c.eligible) :
-    c.daysAfterPremierAssent ≤ 30 := h.2.2.2
+    c.daysAfterPremierAssent ≤ 30 := h.2.2.2.2.2.2
 
-/-- Section 122(3)–(4): interim suspension and costs are discretionary
-powers whose stated preconditions are separately represented. -/
+/-- At the 20% threshold, an application on day 30 is eligible. -/
+def section122_twenty_percent_on_day_30 :
+    ProvincialActChallengeEligibility where
+  applicationSeeksDeclarationOfInvalidity := True
+  groundIsUnconstitutionality := True
+  scope := .wholeAct
+  applicantsAreLegislatureMembers := True
+  applicants := 20
+  totalLegislatureMembers := 100
+  daysAfterPremierAssent := 30
+
+theorem section122_twenty_percent_on_day_30_is_eligible :
+    section122_twenty_percent_on_day_30.eligible := by
+  simp [ProvincialActChallengeEligibility.eligible,
+    section122_twenty_percent_on_day_30]
+
+/-- Nineteen percent does not meet the minimum support threshold. -/
+def section122_nineteen_percent_on_day_30 :
+    ProvincialActChallengeEligibility where
+  applicationSeeksDeclarationOfInvalidity := True
+  groundIsUnconstitutionality := True
+  scope := .partOfAct
+  applicantsAreLegislatureMembers := True
+  applicants := 19
+  totalLegislatureMembers := 100
+  daysAfterPremierAssent := 30
+
+theorem section122_nineteen_percent_is_ineligible :
+    ¬ section122_nineteen_percent_on_day_30.eligible := by
+  simp [ProvincialActChallengeEligibility.eligible,
+    section122_nineteen_percent_on_day_30]
+
+/-- Day 31 is outside the filing window even where the support threshold is
+met. -/
+def section122_twenty_percent_on_day_31 :
+    ProvincialActChallengeEligibility where
+  applicationSeeksDeclarationOfInvalidity := True
+  groundIsUnconstitutionality := True
+  scope := .wholeAct
+  applicantsAreLegislatureMembers := True
+  applicants := 20
+  totalLegislatureMembers := 100
+  daysAfterPremierAssent := 31
+
+theorem section122_day_31_is_ineligible :
+    ¬ section122_twenty_percent_on_day_31.eligible := by
+  simp [ProvincialActChallengeEligibility.eligible,
+    section122_twenty_percent_on_day_31]
+
+/-- Section 122(3)–(4): the Court's powers are discretionary. The model
+separates availability of the power from its actual exercise and records
+the distinct preconditions for interim suspension and costs. -/
 structure ProvincialActChallengeDiscretion where
   interestsOfJusticeRequireSuspension : Prop
   reasonableProspectOfSuccess : Prop
+  courtMayOrderSuspension : Prop
   courtOrdersSuspension : Prop
   applicationUnsuccessful : Prop
   applicationHadNoReasonableProspect : Prop
+  courtMayOrderCostsAgainstApplicants : Prop
   courtOrdersCostsAgainstApplicants : Prop
 
 def ProvincialActChallengeDiscretion.valid
     (c : ProvincialActChallengeDiscretion) : Prop :=
+  ((c.interestsOfJusticeRequireSuspension ∧ c.reasonableProspectOfSuccess) →
+    c.courtMayOrderSuspension) ∧
   (c.courtOrdersSuspension →
-    c.interestsOfJusticeRequireSuspension ∧ c.reasonableProspectOfSuccess) ∧
+    (c.interestsOfJusticeRequireSuspension ∧ c.reasonableProspectOfSuccess)) ∧
+  ((c.applicationUnsuccessful ∧ c.applicationHadNoReasonableProspect) →
+    c.courtMayOrderCostsAgainstApplicants) ∧
   (c.courtOrdersCostsAgainstApplicants →
-    c.applicationUnsuccessful ∧ c.applicationHadNoReasonableProspect)
+    (c.applicationUnsuccessful ∧ c.applicationHadNoReasonableProspect))
 
-theorem section122_interim_suspension_requires_both_conditions
+theorem section122_interim_suspension_power_available_when_both_conditions_met
+    (c : ProvincialActChallengeDiscretion) (h : c.valid)
+    (hInterests : c.interestsOfJusticeRequireSuspension)
+    (hProspect : c.reasonableProspectOfSuccess) :
+    c.courtMayOrderSuspension :=
+  h.1 ⟨hInterests, hProspect⟩
+
+theorem section122_interim_suspension_order_requires_both_conditions
     (c : ProvincialActChallengeDiscretion) (h : c.valid)
     (hOrder : c.courtOrdersSuspension) :
     c.interestsOfJusticeRequireSuspension ∧ c.reasonableProspectOfSuccess :=
-  h.1 hOrder
+  h.2.1 hOrder
 
-theorem section122_costs_require_unsuccessful_application_without_reasonable_prospect
+theorem section122_costs_power_available_only_after_unsuccessful_application_without_reasonable_prospect
+    (c : ProvincialActChallengeDiscretion) (h : c.valid)
+    (hUnsuccessful : c.applicationUnsuccessful)
+    (hNoProspect : c.applicationHadNoReasonableProspect) :
+    c.courtMayOrderCostsAgainstApplicants :=
+  h.2.2.1 ⟨hUnsuccessful, hNoProspect⟩
+
+theorem section122_costs_order_requires_unsuccessful_application_without_reasonable_prospect
     (c : ProvincialActChallengeDiscretion) (h : c.valid)
     (hOrder : c.courtOrdersCostsAgainstApplicants) :
     c.applicationUnsuccessful ∧ c.applicationHadNoReasonableProspect :=
-  h.2 hOrder
+  h.2.2.2 hOrder
 
 /-- Section 123: the Act takes effect on publication unless the Act itself
 determines another effective date. Dates are abstract ordered day numbers. -/
