@@ -62,8 +62,12 @@ def main() -> None:
             fail(f"line {line}: source range outside en/12.md")
         if row["source_file"] != "en/12.md":
             fail(f"line {line}: unexpected source file")
-        if row["coverage_class"] != "PARTIAL" or row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
-            fail(f"line {line}: Chapter 12 audit must remain PARTIAL/HISTORICAL_SOURCE_ONLY")
+        if row["coverage_class"] not in {"MODELLED", "PARTIAL"}:
+            fail(f"line {line}: unsupported Chapter 12 semantic coverage class")
+        if row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
+            fail(f"line {line}: Chapter 12 must remain HISTORICAL_SOURCE_ONLY")
+        if indexed_row["semantic_assessment"] != row["coverage_class"]:
+            fail(f"line {line}: semantic coverage differs from generated source index")
         if not row["operative_rule_assessment"].strip() or not row["unresolved_gap"].strip():
             fail(f"line {line}: operative rule and limitations are mandatory")
         declarations = [d.strip() for d in row["lean_declarations"].split(";") if d.strip()]
@@ -74,7 +78,10 @@ def main() -> None:
                 fail(f"line {line}: referenced Lean declaration is missing: {declaration}")
     if seen != set(index_by_key):
         fail("audit does not cover the exact indexed Chapter 12 clause set")
-    print("Validated all seven Chapter 12 clauses: seven partial; historical-source-only.")
+    counts = {status: sum(row["coverage_class"] == status for row in audit)
+              for status in ("MODELLED", "PARTIAL")}
+    print("Validated all seven Chapter 12 clauses: "
+          f"{counts['MODELLED']} modelled, {counts['PARTIAL']} partial; historical-source-only.")
 
 
 if __name__ == "__main__":
