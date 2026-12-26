@@ -14958,9 +14958,6 @@ theorem section76_1_j_original_bill_two_thirds_fallback_prevents_lapse :
     Section76BillMediation.assentCondition,
     section76_1_j_original_bill_two_thirds_fallback_witness]
 
-/-- Section 76(2)(f) and (i): where the Council-originated version is
-referred to the Assembly, failure by the Assembly causes lapse; subsection
-(2) supplies no two-thirds fallback. -/
 /-- Section 76(2)(f) and (i): where the Bill as passed by the
 Council is referred to the Assembly, failure by the Assembly causes lapse.
 No two-thirds fallback is available in subsection (2). -/
@@ -15001,8 +14998,6 @@ theorem section76_1_h_j_alternative_version_requires_both_houses_or_fallback
       hAssemblyOrigin, hOutcome] using hRule
   exact hRule'.2 hSomeHouseDidNotPass
 
-/-- Section 76(2)(h)–(j): an alternative version requires passage by both
-Houses; if either fails, the imported two-thirds fallback determines lapse. -/
 /-- Section 76(2)(h)–(i): both Houses must pass the alternative version
 for assent; the express lapse consequence in paragraph (i) is triggered by
 the Assembly's failure to pass it. -/
