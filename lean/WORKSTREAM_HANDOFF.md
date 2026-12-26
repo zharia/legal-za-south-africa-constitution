@@ -1862,11 +1862,11 @@ Section 199 cardinality refinement: the first pass added boolean propositions fo
 
 Sections 189, 191 and 192 now have complete source-bounded predicates, direct theorem anchors and boundary witnesses:
 
-- Section 189: fixed, non-renewable Auditor-General tenure bounded inclusively by five and ten years; positive endpoints and countermodels for four years, eleven years and renewable tenure. The canonical clause was already MODELLED but had been omitted from the Chapter 9 audit and remediation queue; both records are now present.
+- Section 189: fixed, non-renewable Auditor-General tenure bounded inclusively by five and ten years; positive endpoints and countermodels for four years, eleven years and renewable tenure. The canonical clause is unnumbered operative text, so it belongs in `UNNUMBERED_TEXT_REGISTER.tsv`, not the numbered clause audit or remediation queue. Its existing U087 record now includes the endpoint witnesses and countermodels.
 - Section 191: Electoral Commission membership is at least three; national legislation must prescribe both membership number and terms. Added a three-member witness and countermodels for two members and omission of either statutory prescription.
 - Section 192: broadcasting authority must be established by national legislation, independent, regulate in the public interest, ensure fairness and ensure broad diversity of views representing South African society. Added one positive witness and a separate negative countermodel for each condition. The pinned source heading incorrectly says "193. Broadcasting Authority"; the canonical coverage register records the clause as Section 192 and preserves the heading defect. Do not rewrite the pinned source snapshot to conceal it.
 
-Code commits: Section 189 `6a136c9d571faa9d380b8fd215addc7723247f40`; Sections 191–192 `a78985792c931cbb9ce263cf6f6fb2f947b52cee`. Audit/queue commits: Section 189 `4cbc2c3bd083463830a4044393c04e509eb83fae` / `712cee3637c0cbafe2be41da9c1bbfb9264b8d52`; Sections 191–192 `63b81db5aa9b54b1d80215c7917bf3d00dfb953b` / `34a7314abf67ee57ba70b3c4a810fee538e0bd16`. Progress update `d344d557a1db983f2041b6b4893f5b247f4c2b8c`. Exact-head CI pending.
+Code commits: Section 189 `6a136c9d571faa9d380b8fd215addc7723247f40`; Sections 191–192 `a78985792c931cbb9ce263cf6f6fb2f947b52cee`. Unnumbered-text register update: `6ca9c07f6c0e3bd304440b2e3c1a030f0b4187a8`. The temporary numbered-audit/queue rows were removed after CI correctly enforced the 84-clause audit count. Progress update `57f81a963bdef7cad53b38045687888cdefcf712`. Exact-head CI pending.
 
 ### Next canonical task
 
