@@ -546,7 +546,11 @@ def municipal_non_delegable_budget_vote_by_votes_cast :
 
 theorem municipal_non_delegable_budget_vote_by_votes_cast_is_valid :
     municipal_non_delegable_budget_vote_by_votes_cast.validDecision := by
-  decide
+  simp [MunicipalCouncilVote.validDecision,
+    MunicipalCouncilVote.quorumSatisfied,
+    MunicipalCouncilVote.ballotWithinAttendance,
+    MunicipalCouncilVote.passed,
+    municipal_non_delegable_budget_vote_by_votes_cast]
 
 theorem municipal_non_delegable_budget_vote_need_not_have_majority_of_all_members :
     ¬ (municipal_non_delegable_budget_vote_by_votes_cast.votesFor * 2 >
@@ -1921,10 +1925,10 @@ def section156_assignment_without_capacity_countermodel :
   { relatesNecessarilyToLocalGovernment := True
     mostEffectivelyAdministeredLocally := True
     municipalityHasAdministrativeCapacity := False
-     nationalGovernmentAgrees := False
-     provincialGovernmentAgrees := False
-     agreementAndConditionsProvided := False
-     assignmentMadeByNationalAndProvincialGovernments := False }
+    nationalGovernmentAgrees := False
+    provincialGovernmentAgrees := False
+    agreementAndConditionsProvided := False
+    assignmentMadeByNationalAndProvincialGovernments := False }
 
 theorem section156_assignment_without_capacity_is_valid_countermodel :
     section156_assignment_without_capacity_countermodel.valid := by
