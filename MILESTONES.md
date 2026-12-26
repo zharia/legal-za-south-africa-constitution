@@ -5196,3 +5196,9 @@ Next canonical work: section 46.
 - Refined Section 178(1)(k) so Judge President/Premier alternates are required only when used for a Division-specific matter, and each alternate must be designated by the relevant officeholder.
 - Updated the two affected Section 178 audit/queue rows. Corrected the membership proof projection exposed by CI; exact-head verification pending.
 - Section 176(3) now has positive and negative remuneration-protection witnesses and synchronised audit/queue mapping.
+
+## 26 December 2026 — Section 179 NDPP appointment and review
+
+- Added a dedicated NDPP appointment model requiring appointment by the President acting as head of the national executive, with positive and negative witnesses.
+- Added a discretionary no-review witness and a countermodel for omitting representations from a party the NDPP considers relevant under subsection (5)(d).
+- Updated Section 179(1.1) and (5.4) audit/queue rows. All remain PARTIAL / HISTORICAL_SOURCE_ONLY; exact-head CI pending.
