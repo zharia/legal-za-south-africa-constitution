@@ -507,11 +507,7 @@ theorem section128_vacancy_election_without_chief_justice_date_is_invalid :
 
 /-- The six subsection (2) Premier functions are distinct entries; the
 general subsection (1) source of additional powers remains non-exhaustive. -/
-theorem section127_premier_function_catalogue_is_closed_and_distinct :
-    premier_has_six_enumerated_function_classes ∧
-    premier_enumerated_function_classes_are_distinct :=
-  ⟨premier_has_six_enumerated_function_classes,
-    premier_enumerated_function_classes_are_distinct⟩
+
 
 /-- Section 129: five-day assumption, oath/affirmation and Schedule 2 form. -/
 theorem section129_assumption_within_five_days
@@ -1827,9 +1823,10 @@ def provincialMECsWithIds
 
 /-- The standard council witnesses use consecutive, distinct MEC identities. -/
 def provincialMECsWithCount
-    (base : ProvincialMECAppointment) (count : Nat) :
-    List ProvincialMECAppointment :=
-  provincialMECsWithIds base (List.range count)
+    (base : ProvincialMECAppointment) : Nat → List ProvincialMECAppointment
+  | 0 => []
+  | count + 1 =>
+      { base with id := count } :: provincialMECsWithCount base count
 
 def section135_valid_mec_appointment : ProvincialMECAppointment where
   isMemberOfProvincialLegislature := True
