@@ -54,13 +54,18 @@ def CustomaryLawApplication.compliant
 
 /-- Ontology: `ZA-CONST:Institution` and `ZA-CONST:Competence`. -/
 structure TraditionalLeadershipLocalRole where
-  nationalLegislationProvidesLocalInstitutionalRole : Prop
+  nationalLegislationMayProvideLocalInstitutionalRole : Prop
+  nationalLegislationActuallyProvidesLocalInstitutionalRole : Prop
   concernsMattersAffectingLocalCommunities : Prop
 
+/-- Section 212(1) is permissive: the Constitution does not require national
+legislation to create a local traditional-leadership role. If legislation
+does provide one, it must concern matters affecting local communities. -/
 def TraditionalLeadershipLocalRole.authorised
     (r : TraditionalLeadershipLocalRole) : Prop :=
-  r.nationalLegislationProvidesLocalInstitutionalRole ∧
-  r.concernsMattersAffectingLocalCommunities
+  r.nationalLegislationActuallyProvidesLocalInstitutionalRole →
+    r.nationalLegislationMayProvideLocalInstitutionalRole ∧
+    r.concernsMattersAffectingLocalCommunities
 
 structure TraditionalLeadershipRepresentativeBodies where
   nationalOrProvincialLegislationMayEstablishHouses : Prop
@@ -195,9 +200,38 @@ theorem section211_court_application_of_customary_law
 /-- Section 212(1): national legislation may provide a local institutional
 role for traditional leadership on matters affecting local communities. -/
 theorem section212_local_traditional_leadership_role
-    (r : TraditionalLeadershipLocalRole) (h : r.authorised) :
-    r.nationalLegislationProvidesLocalInstitutionalRole ∧
-    r.concernsMattersAffectingLocalCommunities := h
+    (r : TraditionalLeadershipLocalRole) (h : r.authorised)
+    (hProvided : r.nationalLegislationActuallyProvidesLocalInstitutionalRole) :
+    r.nationalLegislationMayProvideLocalInstitutionalRole ∧
+    r.concernsMattersAffectingLocalCommunities :=
+  h hProvided
+
+/-- No local institutional role is constitutionally compulsory under
+section 212(1); national legislation may choose not to provide one. -/
+def section212_no_local_role_created :
+    TraditionalLeadershipLocalRole where
+  nationalLegislationMayProvideLocalInstitutionalRole := True
+  nationalLegislationActuallyProvidesLocalInstitutionalRole := False
+  concernsMattersAffectingLocalCommunities := False
+
+theorem section212_local_role_is_permissive_not_mandatory :
+    section212_no_local_role_created.authorised ∧
+    ¬ section212_no_local_role_created.nationalLegislationActuallyProvidesLocalInstitutionalRole := by
+  simp [TraditionalLeadershipLocalRole.authorised,
+    section212_no_local_role_created]
+
+def section212_valid_local_role :
+    TraditionalLeadershipLocalRole where
+  nationalLegislationMayProvideLocalInstitutionalRole := True
+  nationalLegislationActuallyProvidesLocalInstitutionalRole := True
+  concernsMattersAffectingLocalCommunities := True
+
+theorem section212_actual_local_role_is_within_permission :
+    section212_valid_local_role.authorised ∧
+    section212_valid_local_role.nationalLegislationActuallyProvidesLocalInstitutionalRole →
+    section212_valid_local_role.concernsMattersAffectingLocalCommunities := by
+  simp [TraditionalLeadershipLocalRole.authorised,
+    section212_valid_local_role]
 
 /-- Section 212(2)(a): houses may be established by national or provincial
 legislation for the specified traditional-leadership/customary-law matters. -/
