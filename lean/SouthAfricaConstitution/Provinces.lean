@@ -4401,8 +4401,12 @@ theorem section145_later_commencement_date_cannot_precede_publication
     p.publicationDay ≤
       (p.constitutionSpecifiedEffectiveDay.getD p.publicationDay) := by
   rcases hSpecified with ⟨specifiedDay, hDate⟩
-  have hLater := h.2.2.2.2.2.2 hPublished
-  simpa [hDate] using hLater
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, hLater⟩
+  have hOption :
+      p.constitutionSpecifiedEffectiveDay =
+        some (p.constitutionSpecifiedEffectiveDay.getD p.publicationDay) := by
+    simp [hDate]
+  exact hLater hOption
 
 /-- A text certified under section 144(2)(a) but not under 144(2)(b)
 cannot pass the certification gate or take effect. -/
@@ -4585,7 +4589,7 @@ constitution adoption, content, certification, assent and publication path. -/
 theorem section142_provincial_constitution_requires_two_thirds
     (p : ProvincialConstitutionProcedure) (h : p.valid) :
     p.votesFor * 3 ≥ p.totalLegislatureMembers * 2 := by
-  rcases h with ⟨hNumbers, _, _, _, _, _, _, _, _, _⟩
+  rcases h with ⟨hNumbers, _, _, _, _, _, _, _, _, _, _, _, _⟩
   exact hNumbers.2.2
 
 theorem section142_provincial_constitution_requires_nonempty_legislature_and_bounded_votes
@@ -4649,37 +4653,37 @@ theorem section144_speaker_must_submit_text_for_certification
 theorem section144_certification_requires_section142_procedure
     (p : ProvincialConstitutionProcedure) (h : p.valid) :
     p.courtCertifiesPassedInAccordanceWithSection142 := by
-  rcases h with ⟨_, _, _, _, hCertified142, _, _, _, _, _, _⟩
+  rcases h with ⟨_, _, _, _, hCertified142, _, _, _, _, _, _, _, _⟩
   exact hCertified142
 
 theorem section144_certification_requires_section143_compliance
     (p : ProvincialConstitutionProcedure) (h : p.valid) :
     p.courtCertifiesWholeTextCompliesWithSection143 := by
-  rcases h with ⟨_, _, _, _, _, hCertified143, _, _, _, _, _⟩
+  rcases h with ⟨_, _, _, _, _, hCertified143, _, _, _, _, _, _, _⟩
   exact hCertified143
 
 theorem section145_certified_text_requires_premier_assent_and_signature
     (p : ProvincialConstitutionProcedure) (h : p.valid) :
     p.premierAssentsAndSigns := by
-  rcases h with ⟨_, _, _, _, _, _, hAssent, _, _, _, _⟩
+  rcases h with ⟨_, _, _, _, _, _, hAssent, _, _, _, _, _, _⟩
   exact hAssent
 
 theorem section145_signed_text_must_be_published_in_national_gazette
     (p : ProvincialConstitutionProcedure) (h : p.valid) :
     p.publishedInNationalGovernmentGazette := by
-  rcases h with ⟨_, _, _, _, _, _, _, hPublished, _, _, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, hPublished, _, _, _, _, _⟩
   exact hPublished
 
 theorem section145_commencement_is_publication_or_later_constitutional_date
     (p : ProvincialConstitutionProcedure) (h : p.valid) :
     p.commencementOnPublicationOrLaterConstitutionalDate := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, hCommencement, _, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, hCommencement, _, _, _, _⟩
   exact hCommencement
 
 theorem section145_signed_text_is_conclusive_evidence
     (p : ProvincialConstitutionProcedure) (h : p.valid) :
     p.signedTextConclusiveEvidence := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, hEvidence, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, hEvidence, _, _, _⟩
   exact hEvidence
 
 theorem section145_published_signed_text_must_be_entrusted_for_safekeeping
