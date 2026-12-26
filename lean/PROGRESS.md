@@ -9255,3 +9255,11 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - Corrected the queue row by copying the corresponding audit gap verbatim; no Lean semantics, audit status, currency classification or other queue fields were changed.
 - Correction committed as `b34defa8b90908cd5c1ac212ea33c01df89efaab`. Exact-head CI for this correction is still required; do not close Section 90 or advance to Section 91 until it passes.
 - Section 90 remains PARTIAL and HISTORICAL_SOURCE_ONLY. The failure is an audit/queue trace-integrity defect, not a Lean proof failure.
+
+
+## 26 December 2026 — Section 90 remediation trace: column-level correction
+
+- Exact-head workflow 8105 built all 37 Lean targets and passed source, coverage, amendment, schedule, unnumbered-source, chapter-audit and report-reproducibility checks. It still failed the remediation parity guard for Section 90(1)(1), because the queue's evidence-gap field (queue column 10) did not equal the corresponding audit evidence-gap field (audit column 9).
+- The earlier correction had targeted the wrong queue field; the mismatch was therefore not resolved. Corrected the precise queue field by copying the Section 90(1)(1) audit evidence-gap value verbatim, preserving the queue summary, declaration references, legal-currency status, task, evidence and OPEN status. Commit `355233e2b37a8e55ddc84abf36d534473ab2705f`.
+- This is a trace-data correction only; no Lean semantics or audit classifications changed. The next push-triggered exact-head workflow must pass before Section 90 can be closed or Section 91 model code is committed.
+- Section 91 source audit is prepared from `en/05.md`: Cabinet membership; presidential appointment, allocation of powers/functions and dismissal; Deputy President selection restricted to Assembly members; any number of Ministers from Assembly; maximum two Ministers from outside Assembly; appointment of a Cabinet member as leader of government business in the Assembly; and the Deputy President's duty to assist the President. These are separate constraints, not a single undifferentiated Cabinet predicate.
