@@ -8880,3 +8880,12 @@ The second section 6(1) verification run passed the Lean build and Chapter 14 au
 - Promoted section 72(2) to MODELLED and synchronised the Chapter 4 audit, source coverage, remediation queue, declaration/classification guard, global semantic baseline, coverage generator and report.
 - Current expected inventory: Chapter 4 160 MODELLED / 160 PARTIAL across 320 numbered clauses; global 488 MODELLED / 1,132 PARTIAL / 80 UNASSESSED across 1,700 clause/text records; remediation queue 1131 PARTIAL entries.
 - Section 71(2)/(3) exact-head Lean and deployment workflows passed (run 7713 and deployment 8041). Exact-head CI for this section 72(2) increment is pending. All classifications remain HISTORICAL_SOURCE_ONLY.
+
+
+## 26 December 2026 — Section 72(1)(a), universal public involvement
+
+- Added a positive universal witness covering both Council and committee processes; retained the committee-process omission countermodel.
+- Formalised the Doctors for Life procedural minimum separately: a meaningful opportunity to participate and measures enabling the public to use that opportunity. Added a positive witness and independent omission countermodels for each element. The BHF information-sufficiency standard remains a separate, subject-matter-specific assessment.
+- Promoted section 72(1)(a) to MODELLED and synchronised the Chapter 4 audit, source coverage, remediation queue, declaration guard, global semantic baseline, coverage generator and report.
+- Current expected inventory: Chapter 4 161 MODELLED / 159 PARTIAL across 320 numbered clauses; global 489 MODELLED / 1,131 PARTIAL / 80 UNASSESSED across 1,700 clause/text records; remediation queue 1130 PARTIAL entries.
+- Section 72(2) exact-head Lean and deployment workflows are being verified; exact-head CI for this section 72(1)(a) increment is pending. All classifications remain HISTORICAL_SOURCE_ONLY.
