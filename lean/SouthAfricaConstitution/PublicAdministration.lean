@@ -116,6 +116,7 @@ structure PublicAdministrationLegislativeFramework where
   appliesToPublicEnterprises : Prop
   nationalLegislationEnsuresPromotionOfValues : Prop
   policyAppointmentsNotPrecluded : Prop
+  policyAppointmentsActuallyMadeInPublicService : Prop
   policyAppointmentsInPublicServiceRegulatedByNationalLaw : Prop
   legislationMayDifferentiateBySectorAdministrationOrInstitution : Prop
   natureAndFunctionsTakenIntoAccountWhenRegulating : Prop
@@ -125,7 +126,8 @@ def PublicAdministrationLegislativeFramework.valid
   f.appliesToEverySphere ∧ f.appliesToOrgansOfState ∧
   f.appliesToPublicEnterprises ∧
   f.nationalLegislationEnsuresPromotionOfValues ∧
-  (f.policyAppointmentsNotPrecluded →
+  f.policyAppointmentsNotPrecluded ∧
+  (f.policyAppointmentsActuallyMadeInPublicService →
     f.policyAppointmentsInPublicServiceRegulatedByNationalLaw) ∧
   f.natureAndFunctionsTakenIntoAccountWhenRegulating
 
@@ -138,7 +140,8 @@ def section195_uniform_regime_without_differentiation :
   appliesToOrgansOfState := True
   appliesToPublicEnterprises := True
   nationalLegislationEnsuresPromotionOfValues := True
-  policyAppointmentsNotPrecluded := False
+  policyAppointmentsNotPrecluded := True
+  policyAppointmentsActuallyMadeInPublicService := False
   policyAppointmentsInPublicServiceRegulatedByNationalLaw := False
   legislationMayDifferentiateBySectorAdministrationOrInstitution := False
   natureAndFunctionsTakenIntoAccountWhenRegulating := True
@@ -165,10 +168,45 @@ def section195_no_policy_appointments :
 
 theorem section195_policy_appointment_rule_is_conditional :
     section195_no_policy_appointments.valid ∧
-    ¬ section195_no_policy_appointments.policyAppointmentsNotPrecluded ∧
+    section195_no_policy_appointments.policyAppointmentsNotPrecluded ∧
+    ¬ section195_no_policy_appointments.policyAppointmentsActuallyMadeInPublicService ∧
     ¬ section195_no_policy_appointments.policyAppointmentsInPublicServiceRegulatedByNationalLaw := by
   simp [PublicAdministrationLegislativeFramework.valid,
     section195_no_policy_appointments]
+
+def section195_policy_appointments_regulated_when_made :
+    PublicAdministrationLegislativeFramework where
+  appliesToEverySphere := True
+  appliesToOrgansOfState := True
+  appliesToPublicEnterprises := True
+  nationalLegislationEnsuresPromotionOfValues := True
+  policyAppointmentsNotPrecluded := True
+  policyAppointmentsActuallyMadeInPublicService := True
+  policyAppointmentsInPublicServiceRegulatedByNationalLaw := True
+  legislationMayDifferentiateBySectorAdministrationOrInstitution := False
+  natureAndFunctionsTakenIntoAccountWhenRegulating := True
+
+theorem section195_actual_policy_appointments_require_regulation :
+    section195_policy_appointments_regulated_when_made.valid := by
+  simp [PublicAdministrationLegislativeFramework.valid,
+    section195_policy_appointments_regulated_when_made]
+
+def section195_unregulated_policy_appointments_countermodel :
+    PublicAdministrationLegislativeFramework where
+  appliesToEverySphere := True
+  appliesToOrgansOfState := True
+  appliesToPublicEnterprises := True
+  nationalLegislationEnsuresPromotionOfValues := True
+  policyAppointmentsNotPrecluded := True
+  policyAppointmentsActuallyMadeInPublicService := True
+  policyAppointmentsInPublicServiceRegulatedByNationalLaw := False
+  legislationMayDifferentiateBySectorAdministrationOrInstitution := False
+  natureAndFunctionsTakenIntoAccountWhenRegulating := True
+
+theorem section195_unregulated_policy_appointments_invalid :
+    ¬ section195_unregulated_policy_appointments_countermodel.valid := by
+  simp [PublicAdministrationLegislativeFramework.valid,
+    section195_unregulated_policy_appointments_countermodel]
 
 /-- Section 196(1)–(5): one independent national Public Service Commission,
 with statutory functions, protection from interference and accountability. -/
