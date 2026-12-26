@@ -1770,6 +1770,23 @@ structure ProvincialMECAppointment where
   hasBegunPerformingFunctions : Prop
   hasTakenSchedule2OathOrAffirmation : Prop
   schedule2OathEvent : Option Schedule2OathEvent := none
+  powersAndFunctionsAssignedByPremier : Prop := True
+  compliesWithNationalEthicsCode : Prop := True
+  undertakesNoOtherPaidWork : Prop := True
+  doesNotActInconsistentlyWithOffice : Prop := True
+  doesNotExposeToConflictOfInterestRisk : Prop := True
+  doesNotUsePositionForImproperBenefit : Prop := True
+  doesNotUseEntrustedInformationForImproperBenefit : Prop := True
+
+def ProvincialMECAppointment.governanceValid
+    (m : ProvincialMECAppointment) : Prop :=
+  m.powersAndFunctionsAssignedByPremier ∧
+  m.compliesWithNationalEthicsCode ∧
+  m.undertakesNoOtherPaidWork ∧
+  m.doesNotActInconsistentlyWithOffice ∧
+  m.doesNotExposeToConflictOfInterestRisk ∧
+  m.doesNotUsePositionForImproperBenefit ∧
+  m.doesNotUseEntrustedInformationForImproperBenefit
 
 def section135_valid_mec_appointment : ProvincialMECAppointment where
   isMemberOfProvincialLegislature := True
@@ -1779,6 +1796,13 @@ def section135_valid_mec_appointment : ProvincialMECAppointment where
   hasBegunPerformingFunctions := True
   hasTakenSchedule2OathOrAffirmation := True
   schedule2OathEvent := some section135_valid_mec_schedule2_oath_event
+  powersAndFunctionsAssignedByPremier := True
+  compliesWithNationalEthicsCode := True
+  undertakesNoOtherPaidWork := True
+  doesNotActInconsistentlyWithOffice := True
+  doesNotExposeToConflictOfInterestRisk := True
+  doesNotUsePositionForImproperBenefit := True
+  doesNotUseEntrustedInformationForImproperBenefit := True
 
 /-- Sections 132–136: Executive Council membership, assignment,
 accountability, continuity, oath and ethics. The member roster excludes the
@@ -1814,7 +1838,8 @@ def ProvincialExecutiveCouncilGovernance.valid
       (member.hasTakenSchedule2OathOrAffirmation ∧
        ∃ event, member.schedule2OathEvent = some event ∧
          event.office = .premierOrActingPremierOrProvincialExecutiveCouncilMember ∧
-         event.valid))) ∧
+         event.valid)) ∧
+    member.governanceValid) ∧
   c.powersAndFunctionsAssignedByPremier ∧ c.premierMayDismissMembers ∧
   c.collectivelyAccountableToLegislature ∧
   c.actsInAccordanceWithConstitution ∧
@@ -2433,6 +2458,28 @@ theorem section133_each_member_individually_accountable
     member.individuallyAccountableToLegislature :=
   (h.2.2.1 member hMember).2.2.2.1
 
+theorem section132_each_mec_has_premier_assigned_powers_and_functions
+    (c : ProvincialExecutiveCouncilGovernance)
+    (h : c.valid) (member : ProvincialMECAppointment)
+    (hMember : member ∈ c.members) :
+    member.powersAndFunctionsAssignedByPremier :=
+  (h.2.2.1 member hMember).2.2.2.2.2.1
+
+theorem section136_each_mec_must_observe_individual_ethics_restrictions
+    (c : ProvincialExecutiveCouncilGovernance)
+    (h : c.valid) (member : ProvincialMECAppointment)
+    (hMember : member ∈ c.members) :
+    member.compliesWithNationalEthicsCode ∧
+    member.undertakesNoOtherPaidWork ∧
+    member.doesNotActInconsistentlyWithOffice ∧
+    member.doesNotExposeToConflictOfInterestRisk ∧
+    member.doesNotUsePositionForImproperBenefit ∧
+    member.doesNotUseEntrustedInformationForImproperBenefit := by
+  have hMemberGovernance := (h.2.2.1 member hMember).2.2.2.2.2
+  exact ⟨hMemberGovernance.2.1, hMemberGovernance.2.2.1,
+    hMemberGovernance.2.2.2.1, hMemberGovernance.2.2.2.2.1,
+    hMemberGovernance.2.2.2.2.2.1, hMemberGovernance.2.2.2.2.2.2⟩
+
 theorem section133_collective_accountability
     (c : ProvincialExecutiveCouncilGovernance)
     (h : c.valid) :
@@ -2465,7 +2512,7 @@ theorem section135_each_mec_must_take_oath_before_performing_functions
     (hMember : member ∈ c.members)
     (hBegun : member.hasBegunPerformingFunctions) :
     member.hasTakenSchedule2OathOrAffirmation :=
-  ((h.2.2.1 member hMember).2.2.2.2 hBegun).1
+  ((h.2.2.1 member hMember).2.2.2.2.1 hBegun).1
 
 theorem section135_each_started_mec_has_a_valid_office_matched_schedule2_event
     (c : ProvincialExecutiveCouncilGovernance)
@@ -2475,7 +2522,7 @@ theorem section135_each_started_mec_has_a_valid_office_matched_schedule2_event
     ∃ event, member.schedule2OathEvent = some event ∧
       event.office = .premierOrActingPremierOrProvincialExecutiveCouncilMember ∧
       event.valid :=
-  ((h.2.2.1 member hMember).2.2.2.2 hBegun).2
+  ((h.2.2.1 member hMember).2.2.2.2.1 hBegun).2
 
 /-- A Schedule 2 oath with an impermissible administering authority
 is not a valid MEC oath event. -/
