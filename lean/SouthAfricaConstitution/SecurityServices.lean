@@ -246,7 +246,8 @@ structure ProvincialPoliceOversight where
   provinceEntitledToLiaiseOnProvincialCrimeAndPolicing : Prop
   mayInvestigatePoliceInefficiencyOrCommunityRelationsBreakdown : Prop
   mayAppointCommissionOfInquiryIntoPoliceInefficiencyOrCommunityRelationsBreakdown : Prop
-  investigationOrCommissionActuallyUsed : Prop
+  investigationActuallyUsed : Prop
+  commissionOfInquiryActuallyAppointed : Prop
   mustMakeRecommendationsToCabinetMember : Prop
   complaintLodgedByProvincialExecutive : Prop
   independentComplaintsBodyEstablishedByNationalLegislation : Prop
@@ -269,8 +270,12 @@ def ProvincialPoliceOversight.compliant
   p.provinceEntitledToPromotePoliceCommunityRelations ∧
   p.provinceEntitledToAssessVisiblePolicing ∧
   p.provinceEntitledToLiaiseOnProvincialCrimeAndPolicing ∧
-  p.mayInvestigatePoliceInefficiencyOrCommunityRelationsBreakdown ∧
-  p.mayAppointCommissionOfInquiryIntoPoliceInefficiencyOrCommunityRelationsBreakdown ∧
+  (p.mayInvestigatePoliceInefficiencyOrCommunityRelationsBreakdown ∨
+    p.mayAppointCommissionOfInquiryIntoPoliceInefficiencyOrCommunityRelationsBreakdown) ∧
+  (p.investigationActuallyUsed →
+    p.mayInvestigatePoliceInefficiencyOrCommunityRelationsBreakdown) ∧
+  (p.commissionOfInquiryActuallyAppointed →
+    p.mayAppointCommissionOfInquiryIntoPoliceInefficiencyOrCommunityRelationsBreakdown) ∧
   p.mustMakeRecommendationsToCabinetMember ∧
   p.independentComplaintsBodyEstablishedByNationalLegislation ∧
   (p.complaintLodgedByProvincialExecutive →
@@ -532,8 +537,12 @@ theorem section206_provincial_police_oversight
     p.provinceEntitledToPromotePoliceCommunityRelations ∧
     p.provinceEntitledToAssessVisiblePolicing ∧
     p.provinceEntitledToLiaiseOnProvincialCrimeAndPolicing ∧
-    p.mayInvestigatePoliceInefficiencyOrCommunityRelationsBreakdown ∧
-    p.mayAppointCommissionOfInquiryIntoPoliceInefficiencyOrCommunityRelationsBreakdown ∧
+    (p.mayInvestigatePoliceInefficiencyOrCommunityRelationsBreakdown ∨
+      p.mayAppointCommissionOfInquiryIntoPoliceInefficiencyOrCommunityRelationsBreakdown) ∧
+    (p.investigationActuallyUsed →
+      p.mayInvestigatePoliceInefficiencyOrCommunityRelationsBreakdown) ∧
+    (p.commissionOfInquiryActuallyAppointed →
+      p.mayAppointCommissionOfInquiryIntoPoliceInefficiencyOrCommunityRelationsBreakdown) ∧
     p.mustMakeRecommendationsToCabinetMember ∧
     p.independentComplaintsBodyEstablishedByNationalLegislation ∧
     (p.complaintLodgedByProvincialExecutive →
@@ -552,7 +561,8 @@ def section206_entitlements_without_exercise : ProvincialPoliceOversight where
   provinceEntitledToLiaiseOnProvincialCrimeAndPolicing := True
   mayInvestigatePoliceInefficiencyOrCommunityRelationsBreakdown := True
   mayAppointCommissionOfInquiryIntoPoliceInefficiencyOrCommunityRelationsBreakdown := True
-  investigationOrCommissionActuallyUsed := False
+  investigationActuallyUsed := False
+  commissionOfInquiryActuallyAppointed := False
   mustMakeRecommendationsToCabinetMember := True
   complaintLodgedByProvincialExecutive := False
   independentComplaintsBodyEstablishedByNationalLegislation := True
@@ -564,12 +574,43 @@ def section206_entitlements_without_exercise : ProvincialPoliceOversight where
 
 theorem section206_oversight_powers_are_not_compulsory_exercises :
     section206_entitlements_without_exercise.compliant ∧
-    ¬ section206_entitlements_without_exercise.investigationOrCommissionActuallyUsed ∧
+    ¬ section206_entitlements_without_exercise.investigationActuallyUsed ∧
+    ¬ section206_entitlements_without_exercise.commissionOfInquiryActuallyAppointed ∧
     ¬ section206_entitlements_without_exercise.provincialLegislatureActuallyRequiresCommissionerToAppear ∧
     ¬ section206_entitlements_without_exercise.complaintLodgedByProvincialExecutive ∧
     ¬ section206_entitlements_without_exercise.independentComplaintsBodyInvestigatesProvincialComplaint := by
   simp [ProvincialPoliceOversight.compliant,
     section206_entitlements_without_exercise]
+
+/-- Section 206(5)(a) permits either investigation or a commission of
+inquiry. A province need not possess or exercise both routes in order to
+satisfy this alternative authorisation. -/
+def section206_investigation_route_without_commission :
+    ProvincialPoliceOversight where
+  provinceEntitledToMonitorPoliceConduct := True
+  provinceEntitledToOverseeEffectivenessAndEfficiency := True
+  provinceEntitledToPromotePoliceCommunityRelations := True
+  provinceEntitledToAssessVisiblePolicing := True
+  provinceEntitledToLiaiseOnProvincialCrimeAndPolicing := True
+  mayInvestigatePoliceInefficiencyOrCommunityRelationsBreakdown := True
+  mayAppointCommissionOfInquiryIntoPoliceInefficiencyOrCommunityRelationsBreakdown := False
+  investigationActuallyUsed := False
+  commissionOfInquiryActuallyAppointed := False
+  mustMakeRecommendationsToCabinetMember := True
+  complaintLodgedByProvincialExecutive := False
+  independentComplaintsBodyEstablishedByNationalLegislation := True
+  independentComplaintsBodyInvestigatesProvincialComplaint := False
+  nationalLawProvidesMunicipalPoliceServiceFramework := True
+  intergovernmentalPoliceCoordinationCommitteeEstablished := True
+  provincialLegislatureMayRequireCommissionerToAppear := True
+  provincialLegislatureActuallyRequiresCommissionerToAppear := False
+
+theorem section206_either_investigation_route_is_sufficient :
+    section206_investigation_route_without_commission.compliant ∧
+    ¬ section206_investigation_route_without_commission.mayAppointCommissionOfInquiryIntoPoliceInefficiencyOrCommunityRelationsBreakdown := by
+  simp [ProvincialPoliceOversight.compliant,
+    section206_investigation_route_without_commission]
+
 
 /-- Once a provincial executive lodges the complaint contemplated by
 section 206(6), the independent body must investigate it. -/
