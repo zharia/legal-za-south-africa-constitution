@@ -3837,6 +3837,23 @@ theorem section139_dissolution_requires_immediate_notice_and_conditional_14_day_
   rcases h with ⟨_, _, _, _, _, hNotice, _, _, _, _, _, _, _⟩
   exact hNotice hDissolve
 
+/-- Stable amendment-baseline theorem name retained for source-marker
+traceability. The conclusion now includes the constitutionally correct
+set-aside branch rather than asserting unconditional dissolution. -/
+theorem section139_dissolution_requires_immediate_notice_and_14_day_period
+    (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
+    (hDissolve : i.dissolvesCouncilUnderExceptionalCircumstances) :
+    i.dissolutionNoticeImmediatelySubmitted ∧
+    i.dissolutionNoticeToCabinetMemberResponsibleForLocalGovernment ∧
+    i.dissolutionNoticeToRelevantProvincialLegislature ∧
+    i.dissolutionNoticeToNCOP ∧
+    i.exceptionalCircumstancesWarrantDissolution ∧
+    (i.dissolutionSetAsideWithin14Days → ¬ i.dissolutionTakesEffect) ∧
+    (¬ i.dissolutionSetAsideWithin14Days →
+      i.dissolutionTakesEffect ∧ i.daysUntilDissolutionEffective = 14) :=
+  section139_dissolution_requires_immediate_notice_and_conditional_14_day_effect
+    i h hDissolve
+
 theorem section139_3_dissolution_requires_immediate_written_notice_to_all_recipients
     (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
     (hDissolve : i.dissolvesCouncilUnderExceptionalCircumstances) :
