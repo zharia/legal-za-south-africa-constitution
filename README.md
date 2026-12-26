@@ -16,7 +16,7 @@
 
 ---
 
-> **Formalisation continuation:** the current state, verified baseline, ordered remaining work and explicit next task for the next work session are maintained in the [workstream handoff](lean/WORKSTREAM_HANDOFF.md). The handoff is the authoritative restart point; begin with its mandatory section 85 task and continue sequentially without waiting for another prompt.
+> **Formalisation continuation:** the current state, verified baseline, ordered remaining work and explicit next task for the next work session are maintained in the [workstream handoff](lean/WORKSTREAM_HANDOFF.md). The handoff is the authoritative restart point; the current sequential task is section 74, following the completed section 73 model. Continue through the remaining provisions in constitutional order without waiting for another prompt.
 
 ## Welcome
 
