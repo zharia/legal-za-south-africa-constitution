@@ -1946,3 +1946,9 @@ The four Section 230A audit and remediation rows, canonical coverage register, C
 ## Section 219 close-out — 27 December 2026
 
 The seven Section 219 clause records are MODELLED at source-bounded textual scope. The model enumerates all remuneration framework categories, the independent recommendations commission, the separate legislative passage and implementation preconditions, and all four implementation actor classes. Added a negative witness for omission of the broadcasting authority. The audit, remediation queue, canonical coverage, generator and report are synchronised. Legal-currency and statutory/actual-process review remain open. Chapter 13 is 61 MODELLED / 51 PARTIAL; next target Section 220.
+
+## Chapter 13 handoff — Sections 220–221 completed
+
+Sections 220 and 221 have been source-reviewed and promoted to MODELLED at textual scope. Section 220 now separately encodes the FFC's remit, recipients, conditional additional recipients designated by national legislation, independence, impartiality, statutory operation and factor-consideration duty, with positive and negative witnesses. Section 221 proves the exact nine-member allocation, the two consultation/list routes and statutory participation requirements, expertise, tenure and removal-ground boundary, with positive and negative witnesses.
+
+Three Section 220 and nine Section 221 audit/queue records, canonical coverage and the Chapter 13 report are synchronised. The subsection (1A) unnumbered lead-in remains separately modelled. Chapter 13 stands at 73 MODELLED / 39 PARTIAL; aggregate at 703 MODELLED / 917 PARTIAL / 80 UNASSESSED. All remain HISTORICAL_SOURCE_ONLY. Next target: Section 222. Integrated exact-head CI is pending.
