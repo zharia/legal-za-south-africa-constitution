@@ -1811,3 +1811,9 @@ The Section 196 CI rerun reached compilation and found four `norm_num` tactic ca
 ### Section 196 proof correction
 
 The initial replacement of unavailable `norm_num` accidentally dropped the opening bracket from the tactic invocation, leaving malformed tokens. CI caught this. The four concrete witness proofs are now written as explicit core `simp [definitions, witnesses]` calls. Corrected source commit: `fb42be71427bc01994472592884cdff018c4fdbc`; exact-head verification is pending.
+
+## Chapter 11 Section 206 follow-up — 26 December 2026
+
+Section 206(5)(a)'s provincial police-oversight route is now modelled as the constitutional alternative: a province may investigate the specified complaint or appoint a commission of inquiry. The two actual-use fields are separately tied to the corresponding permission; neither exercise is mandatory. The subsection (5)(b) recommendation duty remains mandatory. Added a witness where the investigation route exists but the commission route does not. Updated Section 206(5)/(5.1) audit and queue entries; repaired the Section 206(6) complaint-proof projection.
+
+The corrected code build passed at commit `867f12fdcf70b470941419ad928cf1cbe4a97009`. Chapter 11's 72 audit rows currently have no remediation-gap parity mismatches. Verify CI for the latest audit/queue and documentation head, then continue sequentially through Chapter 11 Sections 207–210 before proceeding to Chapter 12.
