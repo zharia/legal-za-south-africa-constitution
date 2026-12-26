@@ -5209,3 +5209,10 @@ Next canonical work: section 46.
 - The three listed examples remain permissive and non-exhaustive. Updated Section 180(1) audit/queue rows.
 - The Section 165–180 Chapter 8 sequence has been reviewed in canonical order. Records remain PARTIAL / HISTORICAL_SOURCE_ONLY; this is not a claim of current-law reconciliation or legal completion.
 - Exact-head CI pending. Next sequential target: Chapter 9, Section 181.
+
+## 26 December 2026 — Section 181 universal guarantees and Section 184 verification
+
+- Added a universal Section 181 model applying independence, impartiality, protective measures, non-interference and annual accountability to each of the six institution types.
+- Preserved countermodels for missing effectiveness protection and the two separate interference prohibitions. Updated Section 181(2)–(5) audit/queue rows.
+- Corrected Section 184's annual-information proof projection and nested request simplification after CI exposed those failures.
+- Exact-head CI pending.
