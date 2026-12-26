@@ -323,6 +323,51 @@ theorem section156_4_assignment_requires_agreement_of_both_spheres
     a.assignmentMadeByNationalAndProvincialGovernments :=
   h hConditions
 
+
+def section156_valid_function_assignment : MunicipalFunctionAssignment where
+  relatesNecessarilyToLocalGovernment := True
+  mostEffectivelyAdministeredLocally := True
+  municipalityHasAdministrativeCapacity := True
+  nationalGovernmentAgrees := True
+  provincialGovernmentAgrees := True
+  agreementAndConditionsProvided := True
+  assignmentMadeByNationalAndProvincialGovernments := True
+
+theorem section156_valid_function_assignment_is_valid :
+    section156_valid_function_assignment.valid := by
+  simp [MunicipalFunctionAssignment.valid,
+    section156_valid_function_assignment]
+
+def section156_assignment_without_provincial_agreement :
+    MunicipalFunctionAssignment where
+  relatesNecessarilyToLocalGovernment := True
+  mostEffectivelyAdministeredLocally := True
+  municipalityHasAdministrativeCapacity := True
+  nationalGovernmentAgrees := True
+  provincialGovernmentAgrees := False
+  agreementAndConditionsProvided := True
+  assignmentMadeByNationalAndProvincialGovernments := True
+
+theorem section156_assignment_without_provincial_agreement_is_invalid :
+    ¬ section156_assignment_without_provincial_agreement.valid := by
+  simp [MunicipalFunctionAssignment.valid,
+    section156_assignment_without_provincial_agreement]
+
+def section156_assignment_without_national_agreement :
+    MunicipalFunctionAssignment where
+  relatesNecessarilyToLocalGovernment := True
+  mostEffectivelyAdministeredLocally := True
+  municipalityHasAdministrativeCapacity := True
+  nationalGovernmentAgrees := False
+  provincialGovernmentAgrees := True
+  agreementAndConditionsProvided := True
+  assignmentMadeByNationalAndProvincialGovernments := True
+
+theorem section156_assignment_without_national_agreement_is_invalid :
+    ¬ section156_assignment_without_national_agreement.valid := by
+  simp [MunicipalFunctionAssignment.valid,
+    section156_assignment_without_national_agreement]
+
 /-- Section 157: Municipal Councils may comprise elected members and, where
 national legislation permits, members appointed by other Municipal Councils. -/
 structure MunicipalCouncilComposition where
@@ -761,6 +806,26 @@ theorem section155_3c_power_division_is_subject_to_section229
 theorem section155_3c_different_category_b_divisions_are_permitted
     (p : MunicipalBAndCPowerDivisionPermission) (h : p.valid) :
     p.differentDivisionForAnotherCategoryBMayBeProvided := h.2
+
+def section155_valid_b_c_division_permission :
+    MunicipalBAndCPowerDivisionPermission where
+  divisionSubjectToSection229 := True
+  differentDivisionForAnotherCategoryBMayBeProvided := True
+
+theorem section155_valid_b_c_division_permission_is_valid :
+    section155_valid_b_c_division_permission.valid := by
+  simp [MunicipalBAndCPowerDivisionPermission.valid,
+    section155_valid_b_c_division_permission]
+
+def section155_b_c_division_without_section229_compliance :
+    MunicipalBAndCPowerDivisionPermission where
+  divisionSubjectToSection229 := False
+  differentDivisionForAnotherCategoryBMayBeProvided := True
+
+theorem section155_b_c_division_without_section229_compliance_is_invalid :
+    ¬ section155_b_c_division_without_section229_compliance.valid := by
+  simp [MunicipalBAndCPowerDivisionPermission.valid,
+    section155_b_c_division_without_section229_compliance]
 
 /-- Section 155(7): the national and provincial spheres possess
 legislative and executive authority to regulate the exercise of municipal
