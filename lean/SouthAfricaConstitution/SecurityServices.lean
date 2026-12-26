@@ -730,7 +730,7 @@ theorem section207_police_commissioner_control
     a.nationalCommissionerControlsAndManagesService ∧
     a.controlConsistentWithNationalPolicyAndMinisterialDirections ∧
     a.provincialCommissionerAppointedByNationalCommissionerWithProvincialExecutiveConcurrence ∧
-    (a.nationalCommissionerAndProvinceCannotAgreeOnAppointment →
+    (a.nationalCommissionerAndProvinceInitiallyUnableToAgreeOnAppointment →
       a.ministerMediatesIfNationalCommissionerAndProvinceCannotAgree) ∧
     a.provincialCommissionerResponsibleForProvincialPolicing ∧
     a.provincialResponsibilitiesPrescribedByNationalLegislation ∧
