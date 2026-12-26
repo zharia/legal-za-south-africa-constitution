@@ -247,15 +247,6 @@ theorem section219_implementation_requires_prior_recommendation_consideration
     r.recommendationsConsideredBeforeImplementation :=
   h.2.2.2 hImplemented
 
-theorem section219_framework_scope_covers_each_constitutional_group
-    (r : RemunerationFrameworkScope) (h : r.valid) :
-    r.frameworkForNationalAssemblyNCOPCabinetDeputiesAndTraditionalLeaders ∧
-    r.includesMembersOfTraditionalLeadershipCouncils ∧
-    r.upperLimitsForProvincialAndMunicipalElectedMembers ∧
-    r.frameworkForJudgesPublicProtectorAndAuditorGeneral ∧
-    r.frameworkForMembersOfConstitutionalCommissions ∧
-    r.includesBroadcastingAuthorityMembers := h
-
 structure FinancialAndFiscalCommission where
   independentAndImpartial : Prop
   recommendsToParliamentAndProvincialLegislatures : Prop
@@ -630,6 +621,16 @@ def RemunerationFrameworkScope.valid
   r.frameworkForJudgesPublicProtectorAndAuditorGeneral ∧
   r.frameworkForMembersOfConstitutionalCommissions ∧
   r.includesBroadcastingAuthorityMembers
+
+theorem section219_framework_scope_covers_each_constitutional_group
+    (r : RemunerationFrameworkScope) (h : r.valid) :
+    r.frameworkForNationalAssemblyNCOPCabinetDeputiesAndTraditionalLeaders ∧
+    r.includesMembersOfTraditionalLeadershipCouncils ∧
+    r.upperLimitsForProvincialAndMunicipalElectedMembers ∧
+    r.frameworkForJudgesPublicProtectorAndAuditorGeneral ∧
+    r.frameworkForMembersOfConstitutionalCommissions ∧
+    r.includesBroadcastingAuthorityMembers := h
+
 
 /-- Section 220: FFC independence, statutory operation and its
 recommendation role. -/
