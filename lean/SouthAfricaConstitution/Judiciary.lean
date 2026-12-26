@@ -850,20 +850,26 @@ structure DetailedJudicialAppointment where
   consultsJSC : Prop
   consultsNationalAssemblyPartyLeaders : Prop
   consultsChiefJustice : Prop
-  JSCPreparesListWithThreeMoreNamesThanVacancies : Prop
+  JSCPreparesListWithThreeMoreNamesThanAppointmentsToBeMade : Prop
+  presidentMayAppointFromInitialList : Prop
   anyNomineeUnacceptableAndAppointmentRemains : Prop
   presidentGivesReasonsForUnacceptableNominees : Prop
   JSCProvidesSupplementaryNominees : Prop
   remainingAppointmentsFromSupplementedList : Prop
   appointmentOnJSCAdvice : Prop
-  otherOfficerAppointmentGovernedByNationalAct : Prop
-  officerDecisionsWithoutFavourOrPrejudice : Prop
+  otherOfficerPersonnelActionsGovernedByNationalAct : Prop
+  otherOfficerAppointmentsWithoutFavourOrPrejudice : Prop
+  otherOfficerPromotionsWithoutFavourOrPrejudice : Prop
+  otherOfficerTransfersWithoutFavourOrPrejudice : Prop
+  otherOfficerDismissalsWithoutFavourOrPrejudice : Prop
+  otherOfficerDisciplinaryStepsWithoutFavourOrPrejudice : Prop
   oathTakenUnderSchedule2BeforeFunctions : Prop
 
 def DetailedJudicialAppointment.valid
     (a : DetailedJudicialAppointment) : Prop :=
   a.appropriatelyQualifiedAndFitAndProper ∧
-  (a.route = .otherConstitutionalCourtJudge →
+  ((a.route = .chiefJusticeOrDeputyChiefJustice ∨
+      a.route = .otherConstitutionalCourtJudge) →
     a.constitutionalCourtAppointeeIsSouthAfricanCitizen) ∧
   a.broadRacialAndGenderCompositionConsidered ∧
   (a.route = .chiefJusticeOrDeputyChiefJustice →
@@ -874,16 +880,21 @@ def DetailedJudicialAppointment.valid
   (a.route = .otherConstitutionalCourtJudge →
     a.presidentAppoints ∧ a.consultsChiefJustice ∧
       a.consultsNationalAssemblyPartyLeaders ∧
-      a.JSCPreparesListWithThreeMoreNamesThanVacancies ∧
+      a.JSCPreparesListWithThreeMoreNamesThanAppointmentsToBeMade ∧
+      a.presidentMayAppointFromInitialList ∧
       (a.anyNomineeUnacceptableAndAppointmentRemains →
-        a.presidentGivesReasonsForUnacceptableNominees) ∧
-      a.JSCProvidesSupplementaryNominees ∧
-      a.remainingAppointmentsFromSupplementedList) ∧
+        a.presidentGivesReasonsForUnacceptableNominees ∧
+        a.JSCProvidesSupplementaryNominees ∧
+        a.remainingAppointmentsFromSupplementedList)) ∧
   (a.route = .judgeOfAnotherCourt →
     a.presidentAppoints ∧ a.appointmentOnJSCAdvice) ∧
   (a.route = .otherJudicialOfficer →
-    a.otherOfficerAppointmentGovernedByNationalAct ∧
-      a.officerDecisionsWithoutFavourOrPrejudice) ∧
+    a.otherOfficerPersonnelActionsGovernedByNationalAct ∧
+      a.otherOfficerAppointmentsWithoutFavourOrPrejudice ∧
+      a.otherOfficerPromotionsWithoutFavourOrPrejudice ∧
+      a.otherOfficerTransfersWithoutFavourOrPrejudice ∧
+      a.otherOfficerDismissalsWithoutFavourOrPrejudice ∧
+      a.otherOfficerDisciplinaryStepsWithoutFavourOrPrejudice) ∧
   a.oathTakenUnderSchedule2BeforeFunctions
 
 /-- Section 175: acting Constitutional Court appointments and acting
@@ -1684,12 +1695,14 @@ Constitutional Court appointees must also be citizens, and broad demographic
 representation must be considered. -/
 theorem section174_qualification_citizenship_and_representation
     (a : DetailedJudicialAppointment) (h : a.valid)
-    (hCC : a.route = .otherConstitutionalCourtJudge) :
+    (hCC : a.route = .chiefJusticeOrDeputyChiefJustice ∨
+      a.route = .otherConstitutionalCourtJudge) :
     a.appropriatelyQualifiedAndFitAndProper ∧
       a.constitutionalCourtAppointeeIsSouthAfricanCitizen ∧
       a.broadRacialAndGenderCompositionConsidered := by
   simp only [DetailedJudicialAppointment.valid] at h
-  rcases h with ⟨hFit, hCitizen, hRepresentation, hChief, hSCA, hCCRoute, hOther, hOfficer, hOath⟩
+  rcases h with ⟨hFit, hCitizen, hRepresentation, hChief, hSCA,
+    hCCRoute, hOther, hOfficer, hOath⟩
   exact ⟨hFit, hCitizen hCC, hRepresentation⟩
 
 /-- Section 174(3): the senior judicial appointments follow their distinct
@@ -1712,11 +1725,12 @@ theorem section174_constitutional_court_appointment_list_process
     (hCC : a.route = .otherConstitutionalCourtJudge) :
     a.presidentAppoints ∧ a.consultsChiefJustice ∧
       a.consultsNationalAssemblyPartyLeaders ∧
-      a.JSCPreparesListWithThreeMoreNamesThanVacancies ∧
+      a.JSCPreparesListWithThreeMoreNamesThanAppointmentsToBeMade ∧
+      a.presidentMayAppointFromInitialList ∧
       (a.anyNomineeUnacceptableAndAppointmentRemains →
-        a.presidentGivesReasonsForUnacceptableNominees) ∧
-      a.JSCProvidesSupplementaryNominees ∧
-      a.remainingAppointmentsFromSupplementedList := by
+        a.presidentGivesReasonsForUnacceptableNominees ∧
+        a.JSCProvidesSupplementaryNominees ∧
+        a.remainingAppointmentsFromSupplementedList) := by
   simp only [DetailedJudicialAppointment.valid] at h
   rcases h with ⟨_, _, _, _, _, hCCRoute, _, _, _⟩
   exact hCCRoute hCC
@@ -1730,13 +1744,30 @@ theorem section174_other_court_judges_appointed_on_jsc_advice
   rcases h with ⟨_, _, _, _, _, _, hOtherRoute, _, _⟩
   exact hOtherRoute hOther
 
+/-- Section 174(7): an Act must govern the appointment and personnel actions
+of other judicial officers and ensure each listed action occurs without
+favour or prejudice. -/
+theorem section174_other_judicial_officers_act_and_fair_process
+    (a : DetailedJudicialAppointment) (h : a.valid)
+    (hOther : a.route = .otherJudicialOfficer) :
+    a.otherOfficerPersonnelActionsGovernedByNationalAct ∧
+    a.otherOfficerAppointmentsWithoutFavourOrPrejudice ∧
+    a.otherOfficerPromotionsWithoutFavourOrPrejudice ∧
+    a.otherOfficerTransfersWithoutFavourOrPrejudice ∧
+    a.otherOfficerDismissalsWithoutFavourOrPrejudice ∧
+    a.otherOfficerDisciplinaryStepsWithoutFavourOrPrejudice := by
+  simp only [DetailedJudicialAppointment.valid] at h
+  rcases h with ⟨_, _, _, _, _, _, _, hOfficer, _⟩
+  exact hOfficer hOther
+
 /-- Section 174(8): the constitutional oath or affirmation precedes
 performance of judicial functions. -/
 theorem section174_oath_precedes_judicial_functions
     (a : DetailedJudicialAppointment) (h : a.valid) :
     a.oathTakenUnderSchedule2BeforeFunctions := by
   simp only [DetailedJudicialAppointment.valid] at h
-  exact h.2.2.2.2.2.2.2.2
+  rcases h with ⟨_, _, _, _, _, _, _, _, hOath⟩
+  exact hOath
 
 /-- Section 175: acting senior-court appointments require a vacancy or
 absence, ministerial recommendation and Chief Justice concurrence. -/
