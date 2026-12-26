@@ -459,3 +459,15 @@ Verification: workflow 8122 passed all 37 Lean targets and repository guards on 
 
 Classification remains PARTIAL / HISTORICAL_SOURCE_ONLY. The model does not decide real-world appointment, selection, allocation or dismissal facts, whether discretion was lawfully exercised, binding doctrinal interpretation, or legal currency.
 
+## Section 100 — formalisation status (26 December 2026)
+
+The existing NationalProvincialIntervention model covers the constitutional trigger, obligation source, directive content, necessity, enumerated grounds, written NCOP notice within 14 days, the 180-day approval/disapproval termination rules and regular review during a continuing intervention.
+
+Two additional structures now capture the permissive powers that were previously omitted:
+- Section100RecommendationAuthority: NCOP authority to make appropriate recommendations while an intervention continues, distinct from the mandatory regular-review duty. A witness proves that the power need not be exercised; a countermodel rejects recommendations without authority.
+- Section100ProcessRegulationAuthority: national legislative authority to regulate the section 100 process, distinct from enactment. A witness proves that implementing legislation is permitted but not mandatory; a countermodel rejects regulation outside the section's process.
+
+Workflow 8129 passed all 37 targets and repository guards on code commit 906804097b26c7437f4cb09fcf55c8bf28e8cd99. All 12 Section 100 audit rows and 12 remediation rows now cite the new declarations (audit 1e5f3026ced98731a89c05c19540d21f00f9a235; queue b521c6acb440645ce5f946d56d6ffbf4cfdc3aba). Exact-head CI after these synchronisation/documentation changes remains required.
+
+Classification remains PARTIAL / HISTORICAL_SOURCE_ONLY. Actual provincial failure, intervention merits and appropriateness, factual dates/decisions, actual NCOP action, and the content/commencement of any implementing legislation remain evidence-dependent or subject to doctrinal/current-law review.
+
