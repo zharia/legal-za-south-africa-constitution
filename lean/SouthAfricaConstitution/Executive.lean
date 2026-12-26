@@ -2321,6 +2321,45 @@ theorem section87_valid_presidential_oath_is_valid :
     Schedule2PresidentOath.commitmentsValid,
     section87_valid_presidential_oath]
 
+
+/-- Positive Schedule 2 solemn-affirmation witness. Unlike the oath
+mode, solemn affirmation does not carry the “So help me God” clause. -/
+def section87_valid_presidential_affirmation : Schedule2PresidentOath where
+  officeholder := .president
+  mode := .solemnAffirmation
+  takenBeforeAssumption := True
+  administeredByChiefJusticeOrDesignatedJudge := True
+  faithfulToRepublic := True
+  obeyObserveUpholdMaintainConstitutionAndOtherLaw := True
+  promoteAllThatAdvancesRepublicAndOpposeHarm := True
+  beTrueAndFaithfulCounsellor := True
+  dischargeDutiesWithStrengthTalentKnowledgeAbilityAndConscience := True
+  doJusticeToAll := True
+  devoteToWellbeingOfRepublicAndAllItsPeople := True
+  soHelpMeGodWhenOath := False
+
+theorem section87_valid_presidential_affirmation_is_valid :
+    section87_valid_presidential_affirmation.valid := by
+  simp [Schedule2PresidentOath.valid,
+    Schedule2PresidentOath.commitmentsValid,
+    section87_valid_presidential_affirmation]
+
+/-- The President may assume office through a valid solemn affirmation
+within the five-day period, without the oath-only closing clause. -/
+def section87_valid_affirmation_assumption :
+    PresidentialAssumptionOfOffice where
+  ceasesToBeAssemblyMember := True
+  daysAfterElection := 5
+  schedule2Oath := section87_valid_presidential_affirmation
+
+theorem section87_valid_affirmation_assumption_is_valid :
+    section87_valid_affirmation_assumption.valid := by
+  simp [PresidentialAssumptionOfOffice.valid,
+    section87_valid_affirmation_assumption,
+    Schedule2PresidentOath.valid,
+    Schedule2PresidentOath.commitmentsValid,
+    section87_valid_presidential_affirmation]
+
 def section87_valid_assumption : PresidentialAssumptionOfOffice where
   ceasesToBeAssemblyMember := True
   daysAfterElection := 5
