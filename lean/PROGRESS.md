@@ -9330,3 +9330,12 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - Updated all 14 Section 103 clause-audit rows and 14 remediation rows with the stronger transfer-gate proofs. Audit commit 92496339ab329d8038cd78a42e619bd275169fff; queue commit bbd3b1d765c9a7838f22168857a64cb905476a34.
 - Section 103 remains PARTIAL / HISTORICAL_SOURCE_ONLY: actual implementing legislation, amendment commencement, and the facts/legal classification of any transfer require source and evidential review. Exact-head CI after audit/queue/documentation synchronisation remains required.
 
+## 26 December 2026 — Section 106 membership-loss rule made exhaustive
+
+- Re-audited Section 106(3). The previous lossRuleValid predicate proved that each listed ground caused loss of membership, but permitted membership loss for an unlisted reason.
+- Changed the invariant to a biconditional: membership is lost if and only if one of the three listed grounds applies. The three grounds remain distinct; unauthorised absence still requires the legislature's rules and orders to prescribe loss in the relevant circumstances.
+- Added the converse theorem proving that any loss must have a listed ground, plus a countermodel rejecting termination where eligibility continues, no disqualifying absence exists, and the member remains in the nominating party.
+- Updated all 14 Section 106 clause-audit rows and all 14 remediation rows; the four membership-loss rows now cite the biconditional theorem and countermodel. Audit commit 0f59c191a4a38a721c609953f0fb1f0e3184d8e4; queue commit 035176a3da7eb41575d5995efd3d8fd88285348a.
+- Code commit d45de1dd23adbb0bcd26a9364b38ae36b2afe11c. Lean workflow 8161 was queued when this note was written; do not treat the code refinement as verified until the exact-head build passes. Exact-head CI after audit/queue/documentation updates is also required.
+- Section 106 remains PARTIAL / HISTORICAL_SOURCE_ONLY for factual eligibility, applicable rules, national legislation, party membership and case-specific current-law review.
+
