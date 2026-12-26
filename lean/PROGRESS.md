@@ -9170,3 +9170,10 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - Updated all three Section 86 audit rows and remediation-queue entries with the two new field predicates, two derived theorems, two independent countermodels and the ordinary-election witness. The three records remain PARTIAL under the Chapter 5 doctrinal-review policy.
 - Audit commit 14f48259e44f3502dbb799ca12b1d6ccc5c79f95; queue commit 77ea0b7f7d2e592e0c1d27245443cbffd8058d85. Final exact-head CI including these synchronised traces and the latest documentation is pending.
 - Section 87 is the next sequential source unit after the Section 86 final verification.
+
+
+## 26 December 2026 — Section 86 audit field-reference correction
+
+- Exact-head workflow 8046 built all 37 Lean targets successfully, then the Chapter 5 audit guard rejected two field references because the audit used qualified names (PresidentialElection.candidateIsWomanOrMan and PresidentialElection.vacancyElectionTimeAndDateDeterminedByChiefJustice) while the checker validates literal declaration/field tokens.
+- Corrected the audit and remediation queue to use the actual field identifiers candidateIsWomanOrMan and vacancyElectionTimeAndDateDeterminedByChiefJustice. The semantic model is unchanged.
+- Audit correction commit 2ec7ffe4585a313bb518ce8fb2e17be19dd36478; queue correction commit 3cd1ea6ea4252c894cf190742db2cf3a903acd35. Exact-head verification on the corrected synchronised head is pending.
