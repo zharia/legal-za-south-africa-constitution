@@ -141,7 +141,7 @@ def main() -> None:
             fail(f"line {line}: source range outside en/04.md")
         if row["source_file"] != "en/04.md":
             fail(f"line {line}: unexpected source file")
-        expected_class = "MODELLED" if row["section"] in {"42", "43", "44", "45", "46", "47", "49", "50", "51", "53", "58", "63"} or (row["section"] == "64" and row["clause_path"] in {"6", "7"}) or (row["section"] == "65" and row["clause_path"] in {"1", "1.1", "1.2", "2"}) or (row["section"] == "66" and row["clause_path"] in {"1", "2"}) or (row["section"] == "68" and row["clause_path"] in {"1.1", "1.2"}) or (row["section"] == "69" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "1.4"}) or (row["section"] == "70" and row["clause_path"] in {"1.1", "1.2", "2.1", "2.2", "2.3"}) or (row["section"] == "71" and row["clause_path"] in {"1.1", "1.2.1", "1.2.2", "2", "3"}) or (row["section"] == "72" and row["clause_path"] in {"1.1", "1.2", "1.2.1", "1.2.2", "2"}) or (row["section"] == "73" and row["clause_path"] in {"1", "2", "2.1", "2.2"}) or (row["section"] == "52" and row["clause_path"] in {"1", "2", "3", "4", "5"}) or (row["section"] == "55" and row["clause_path"] in {"1", "1.1", "1.2", "2", "2.1", "2.2", "2.2.1", "2.2.2"}) or (row["section"] == "56" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "1.4"}) or (row["section"] == "57" and row["clause_path"] in {"1", "1.1", "1.2", "2", "2.1", "2.2", "2.3", "2.4"}) or (row["section"] == "59" and row["clause_path"] in {"1", "1.1", "1.2", "1.2.1", "1.2.2", "2"}) or (row["section"] == "60" and row["clause_path"] in {"1", "2", "2.1", "2.1.1", "2.1.2", "2.2", "3"}) or (row["section"] == "61" and row["clause_path"] in {"1", "2.1", "2.1.1", "2.1.2", "3", "4"}) else "PARTIAL"
+        expected_class = "MODELLED" if row["section"] in {"42", "43", "44", "45", "46", "47", "49", "50", "51", "53", "58", "63"} or (row["section"] == "64" and row["clause_path"] in {"6", "7"}) or (row["section"] == "65" and row["clause_path"] in {"1", "1.1", "1.2", "2"}) or (row["section"] == "66" and row["clause_path"] in {"1", "2"}) or (row["section"] == "68" and row["clause_path"] in {"1.1", "1.2"}) or (row["section"] == "69" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "1.4"}) or (row["section"] == "70" and row["clause_path"] in {"1.1", "1.2", "2.1", "2.2", "2.3"}) or (row["section"] == "71" and row["clause_path"] in {"1.1", "1.2.1", "1.2.2", "2", "3"}) or (row["section"] == "72" and row["clause_path"] in {"1.1", "1.2", "1.2.1", "1.2.2", "2"}) or (row["section"] == "73" and row["clause_path"] in {"1", "2", "2.1", "2.2", "3", "4", "5"}) or (row["section"] == "52" and row["clause_path"] in {"1", "2", "3", "4", "5"}) or (row["section"] == "55" and row["clause_path"] in {"1", "1.1", "1.2", "2", "2.1", "2.2", "2.2.1", "2.2.2"}) or (row["section"] == "56" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "1.4"}) or (row["section"] == "57" and row["clause_path"] in {"1", "1.1", "1.2", "2", "2.1", "2.2", "2.3", "2.4"}) or (row["section"] == "59" and row["clause_path"] in {"1", "1.1", "1.2", "1.2.1", "1.2.2", "2"}) or (row["section"] == "60" and row["clause_path"] in {"1", "2", "2.1", "2.1.1", "2.1.2", "2.2", "3"}) or (row["section"] == "61" and row["clause_path"] in {"1", "2.1", "2.1.1", "2.1.2", "3", "4"}) else "PARTIAL"
         if row["coverage_class"] != expected_class:
             fail(f"line {line}: Chapter 4 coverage class differs from the source-bounded model status")
         if row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
@@ -1065,11 +1065,15 @@ def main() -> None:
                     "section73_3_money_bill_cannot_be_introduced_in_ncop",
                     "section73_3_section214_bill_ncop_introduction_countermodel",
                     "section73_3_section214_bill_cannot_be_introduced_in_ncop",
+                    "section73_3_eligible_ncop_bill_permission_witness",
+                    "section73_3_eligible_ncop_bill_permission_is_compliant",
                 },
                 "4": {
                     "section73_4_ncop_bill_requires_member_or_committee_introducer",
                     "section73_4_unauthorised_ncop_introducer_countermodel",
                     "section73_4_unauthorised_person_cannot_introduce_ncop_bill",
+                    "section73_4_eligible_ncop_member_introduction_witness",
+                    "section73_4_eligible_ncop_member_introduction_is_compliant",
                 },
                 "5": {
                     "section73_5_assembly_passage_triggers_ncop_referral_when_required",
@@ -1078,6 +1082,8 @@ def main() -> None:
                     "section73_5_assembly_passage_requires_ncop_referral",
                     "section73_5_missing_assembly_referral_countermodel",
                     "section73_5_council_passage_requires_assembly_referral",
+                    "section73_5_both_inter_house_referrals_witness",
+                    "section73_5_both_inter_house_referrals_are_compliant",
                 },
             }
             required = required_by_clause.get(row["clause_path"], set())
