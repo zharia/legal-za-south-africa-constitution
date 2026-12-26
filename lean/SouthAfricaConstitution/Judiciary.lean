@@ -381,8 +381,6 @@ def ConstitutionalMatterRemedy.compliant
     r.justAndEquitableOrderMade ∧ r.suspensionPeriodDays > 0 ∧
     r.suspensionConditionsSpecified)
 
-/-- Certain constitutional invalidity orders require Constitutional Court
-confirmation before they have force. -/
 /-- Section 174: judicial appointments require appropriately qualified and
 fit persons and the constitutionally specified Judicial Service Commission
 advice/consultation route. -/
@@ -1198,9 +1196,10 @@ theorem section167_rules_must_allow_direct_access_and_direct_appeal
     (j : ConstitutionalCourtExclusiveJurisdiction) (h : j.valid) :
     j.nationalLegislationOrCourtRulesAllowDirectAccess ∧
       j.nationalLegislationOrCourtRulesAllowDirectAppeal := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, hAccess, hAppeal,
-    _, _⟩
-  exact ⟨hAccess, hAppeal⟩
+  rcases h with ⟨hOnly, hDispute, hBills, hApplications,
+    hAmendment, hFailure, hCertification, hActs, hProvincialActs,
+    hPresident, hAllowAccess, hAllowAppeal, hDirectAccess, hDirectAppeal⟩
+  exact ⟨hAllowAccess, hAllowAppeal⟩
 
 /-- Section 167(6)(a): direct access is available only in the interests of
 justice and with leave of the Constitutional Court. -/
@@ -1209,7 +1208,9 @@ theorem section167_direct_access_requires_leave
     (hDirect : j.directAccessOccurs) :
     j.directAccessIsInInterestsOfJustice ∧
       j.leaveGrantedByConstitutionalCourt := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, hAccess, _⟩
+  rcases h with ⟨hOnly, hDispute, hBills, hApplications,
+    hAmendment, hFailure, hCertification, hActs, hProvincialActs,
+    hPresident, hAllowAccess, hAllowAppeal, hAccess, hAppeal⟩
   exact hAccess hDirect
 
 /-- Section 167(6)(b): a direct appeal is available only in the interests
@@ -1219,7 +1220,9 @@ theorem section167_direct_appeal_requires_leave
     (hDirect : j.directAppealOccurs) :
     j.directAppealIsInInterestsOfJustice ∧
       j.leaveGrantedByConstitutionalCourt := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, hAppeal⟩
+  rcases h with ⟨hOnly, hDispute, hBills, hApplications,
+    hAmendment, hFailure, hCertification, hActs, hProvincialActs,
+    hPresident, hAllowAccess, hAllowAppeal, hAccess, hAppeal⟩
   exact hAppeal hDirect
 
 /-- Section 167(7): any issue involving interpretation, protection or
