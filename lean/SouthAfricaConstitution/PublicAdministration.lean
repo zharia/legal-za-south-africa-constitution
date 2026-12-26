@@ -252,22 +252,32 @@ def PublicServiceCommissionComposition.valid
 /-- Section 196(8)–(10): proportional committee recommendation, majority
 approval and statutory appointment procedure. -/
 structure PublicServiceCommissionAppointment where
+  nationalCommissionerAppointment : Prop
   recommendedByProportionallyComposedAssemblyCommittee : Prop
   nationalAssemblyApprovalVotes : Nat
   totalNationalAssemblyMembers : Nat
+  provincialNomineeAppointment : Prop
   provincialNomineeRecommendedByProportionallyComposedCommittee : Prop
   provincialLegislatureApprovalVotes : Nat
   totalProvincialLegislatureMembers : Nat
   appointmentProcedureRegulatedByNationalAct : Prop
 
+/-- Section 196(8)–(10): where either appointment route is used, the
+proportional committee recommendation and majority approval are mandatory.
+Vote counts cannot exceed the actual membership denominator; zero-member
+denominators cannot manufacture a majority. -/
 def PublicServiceCommissionAppointment.valid
     (a : PublicServiceCommissionAppointment) : Prop :=
-  (a.recommendedByProportionallyComposedAssemblyCommittee →
-    a.nationalAssemblyApprovalVotes * 2 >
-      a.totalNationalAssemblyMembers) ∧
-  (a.provincialNomineeRecommendedByProportionallyComposedCommittee →
-    a.provincialLegislatureApprovalVotes * 2 >
-      a.totalProvincialLegislatureMembers) ∧
+  (a.nationalCommissionerAppointment →
+    a.recommendedByProportionallyComposedAssemblyCommittee ∧
+    0 < a.totalNationalAssemblyMembers ∧
+    a.nationalAssemblyApprovalVotes ≤ a.totalNationalAssemblyMembers ∧
+    a.nationalAssemblyApprovalVotes * 2 > a.totalNationalAssemblyMembers) ∧
+  (a.provincialNomineeAppointment →
+    a.provincialNomineeRecommendedByProportionallyComposedCommittee ∧
+    0 < a.totalProvincialLegislatureMembers ∧
+    a.provincialLegislatureApprovalVotes ≤ a.totalProvincialLegislatureMembers ∧
+    a.provincialLegislatureApprovalVotes * 2 > a.totalProvincialLegislatureMembers) ∧
   a.appointmentProcedureRegulatedByNationalAct
 
 /-- Section 196(11)–(13): commissioner eligibility, renewable-once tenure,
@@ -519,13 +529,68 @@ theorem section196_fourteen_member_composition
 approval in the relevant legislature and statutory procedure. -/
 theorem section196_appointment_routes
     (a : PublicServiceCommissionAppointment) (h : a.valid) :
-    (a.recommendedByProportionallyComposedAssemblyCommittee →
-      a.nationalAssemblyApprovalVotes * 2 >
-        a.totalNationalAssemblyMembers) ∧
-    (a.provincialNomineeRecommendedByProportionallyComposedCommittee →
-      a.provincialLegislatureApprovalVotes * 2 >
-        a.totalProvincialLegislatureMembers) ∧
+    (a.nationalCommissionerAppointment →
+      a.recommendedByProportionallyComposedAssemblyCommittee ∧
+      0 < a.totalNationalAssemblyMembers ∧
+      a.nationalAssemblyApprovalVotes ≤ a.totalNationalAssemblyMembers ∧
+      a.nationalAssemblyApprovalVotes * 2 > a.totalNationalAssemblyMembers) ∧
+    (a.provincialNomineeAppointment →
+      a.provincialNomineeRecommendedByProportionallyComposedCommittee ∧
+      0 < a.totalProvincialLegislatureMembers ∧
+      a.provincialLegislatureApprovalVotes ≤ a.totalProvincialLegislatureMembers ∧
+      a.provincialLegislatureApprovalVotes * 2 > a.totalProvincialLegislatureMembers) ∧
     a.appointmentProcedureRegulatedByNationalAct := h
+
+def section196_valid_commissioner_appointments :
+    PublicServiceCommissionAppointment where
+  nationalCommissionerAppointment := True
+  recommendedByProportionallyComposedAssemblyCommittee := True
+  nationalAssemblyApprovalVotes := 201
+  totalNationalAssemblyMembers := 400
+  provincialNomineeAppointment := True
+  provincialNomineeRecommendedByProportionallyComposedCommittee := True
+  provincialLegislatureApprovalVotes := 41
+  totalProvincialLegislatureMembers := 80
+  appointmentProcedureRegulatedByNationalAct := True
+
+theorem section196_appointment_witness_meets_both_majority_routes :
+    section196_valid_commissioner_appointments.valid := by
+  norm_num [PublicServiceCommissionAppointment.valid,
+    section196_valid_commissioner_appointments]
+
+def section196_invalid_overcounted_assembly_appointment :
+    PublicServiceCommissionAppointment where
+  nationalCommissionerAppointment := True
+  recommendedByProportionallyComposedAssemblyCommittee := True
+  nationalAssemblyApprovalVotes := 401
+  totalNationalAssemblyMembers := 400
+  provincialNomineeAppointment := False
+  provincialNomineeRecommendedByProportionallyComposedCommittee := False
+  provincialLegislatureApprovalVotes := 0
+  totalProvincialLegislatureMembers := 0
+  appointmentProcedureRegulatedByNationalAct := True
+
+theorem section196_assembly_votes_cannot_exceed_membership :
+    ¬ section196_invalid_overcounted_assembly_appointment.valid := by
+  norm_num [PublicServiceCommissionAppointment.valid,
+    section196_invalid_overcounted_assembly_appointment]
+
+def section196_invalid_unrecommended_appointment :
+    PublicServiceCommissionAppointment where
+  nationalCommissionerAppointment := True
+  recommendedByProportionallyComposedAssemblyCommittee := False
+  nationalAssemblyApprovalVotes := 0
+  totalNationalAssemblyMembers := 400
+  provincialNomineeAppointment := False
+  provincialNomineeRecommendedByProportionallyComposedCommittee := False
+  provincialLegislatureApprovalVotes := 0
+  totalProvincialLegislatureMembers := 0
+  appointmentProcedureRegulatedByNationalAct := True
+
+theorem section196_national_appointment_requires_committee_recommendation :
+    ¬ section196_invalid_unrecommended_appointment.valid := by
+  norm_num [PublicServiceCommissionAppointment.valid,
+    section196_invalid_unrecommended_appointment]
 
 /-- Section 196(11)–(13): citizenship, fitness, relevant expertise,
 five-year renewable-once tenure and the conditional removal route. -/
