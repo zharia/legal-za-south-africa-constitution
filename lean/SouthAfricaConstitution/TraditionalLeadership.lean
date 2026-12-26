@@ -14,6 +14,7 @@ namespace SouthAfricaConstitution.TraditionalLeadership
 structure TraditionalLeadershipRecognition where
   institutionStatusAndRoleRecognisedAccordingToCustomaryLaw : Prop
   recognitionSubjectToConstitution : Prop
+  traditionalAuthorityObservesSystemOfCustomaryLaw : Prop
   traditionalAuthorityFunctions : Prop
   traditionalAuthoritySubjectToApplicableLegislationAndCustoms : Prop
   applicableLegislationAndCustomsIncludeAmendmentsAndRepeal : Prop
@@ -26,7 +27,8 @@ def TraditionalLeadershipRecognition.compliant
     (r : TraditionalLeadershipRecognition) : Prop :=
   r.institutionStatusAndRoleRecognisedAccordingToCustomaryLaw ∧
   r.recognitionSubjectToConstitution ∧
-  (r.traditionalAuthorityFunctions →
+  (r.traditionalAuthorityObservesSystemOfCustomaryLaw ∧
+    r.traditionalAuthorityFunctions →
     r.traditionalAuthoritySubjectToApplicableLegislationAndCustoms ∧
     r.applicableLegislationAndCustomsIncludeAmendmentsAndRepeal)
 
@@ -73,7 +75,10 @@ inductive TraditionalLeadershipLegislativeAuthority where
 structure TraditionalLeadershipBodyEstablishment where
   body : TraditionalLeadershipBodyKind
   authority : TraditionalLeadershipLegislativeAuthority
-  dealsWithTraditionalLeadershipOrCustomaryLawOrCommunityCustoms : Prop
+  dealsWithInstitutionOfTraditionalLeadership : Prop
+  dealsWithRoleOfTraditionalLeaders : Prop
+  dealsWithCustomaryLaw : Prop
+  dealsWithCommunityCustoms : Prop
 
 def TraditionalLeadershipBodyEstablishment.valid
     (b : TraditionalLeadershipBodyEstablishment) : Prop :=
@@ -81,7 +86,10 @@ def TraditionalLeadershipBodyEstablishment.valid
     b.authority = .nationalOrProvincialLegislation) ∧
   (b.body = .councilOfTraditionalLeaders →
     b.authority = .nationalLegislationOnly) ∧
-  b.dealsWithTraditionalLeadershipOrCustomaryLawOrCommunityCustoms
+  (b.dealsWithInstitutionOfTraditionalLeadership ∨
+    b.dealsWithRoleOfTraditionalLeaders ∨
+    b.dealsWithCustomaryLaw ∨
+    b.dealsWithCommunityCustoms)
 
 
 /-! ## Clause-level proof anchors: Sections 211–212 -/
@@ -93,7 +101,8 @@ theorem section211_traditional_leadership_recognition
     (r : TraditionalLeadershipRecognition) (h : r.compliant) :
     r.institutionStatusAndRoleRecognisedAccordingToCustomaryLaw ∧
     r.recognitionSubjectToConstitution ∧
-    (r.traditionalAuthorityFunctions →
+    (r.traditionalAuthorityObservesSystemOfCustomaryLaw ∧
+      r.traditionalAuthorityFunctions →
       r.traditionalAuthoritySubjectToApplicableLegislationAndCustoms ∧
       r.applicableLegislationAndCustomsIncludeAmendmentsAndRepeal) := h
 
@@ -101,10 +110,11 @@ theorem section211_traditional_leadership_recognition
 and repeals; the source's express temporal qualification is retained. -/
 theorem section211_customary_authority_temporal_scope
     (r : TraditionalLeadershipRecognition) (h : r.compliant)
+    (hObserves : r.traditionalAuthorityObservesSystemOfCustomaryLaw)
     (hFunctions : r.traditionalAuthorityFunctions) :
     r.traditionalAuthoritySubjectToApplicableLegislationAndCustoms ∧
     r.applicableLegislationAndCustomsIncludeAmendmentsAndRepeal :=
-  h.2.2 hFunctions
+  h.2.2 hObserves hFunctions
 
 /-- Recognition does not compel a traditional authority to function.
 Where it does not function, subsection (2)'s operating condition is not
@@ -113,6 +123,7 @@ def section211_recognised_authority_not_currently_functioning :
     TraditionalLeadershipRecognition where
   institutionStatusAndRoleRecognisedAccordingToCustomaryLaw := True
   recognitionSubjectToConstitution := True
+  traditionalAuthorityObservesSystemOfCustomaryLaw := True
   traditionalAuthorityFunctions := False
   traditionalAuthoritySubjectToApplicableLegislationAndCustoms := False
   applicableLegislationAndCustomsIncludeAmendmentsAndRepeal := False
@@ -122,6 +133,24 @@ theorem section211_functioning_rule_is_conditional :
     ¬ section211_recognised_authority_not_currently_functioning.traditionalAuthorityFunctions := by
   simp [TraditionalLeadershipRecognition.compliant,
     section211_recognised_authority_not_currently_functioning]
+
+/-- Section 211(2)'s operating condition is specific to an authority
+observing a system of customary law. -/
+def section211_nonobserving_authority_operates_outside_211_2_condition :
+    TraditionalLeadershipRecognition where
+  institutionStatusAndRoleRecognisedAccordingToCustomaryLaw := True
+  recognitionSubjectToConstitution := True
+  traditionalAuthorityObservesSystemOfCustomaryLaw := False
+  traditionalAuthorityFunctions := True
+  traditionalAuthoritySubjectToApplicableLegislationAndCustoms := False
+  applicableLegislationAndCustomsIncludeAmendmentsAndRepeal := False
+
+theorem section211_subsection_two_condition_is_observance :
+    section211_nonobserving_authority_operates_outside_211_2_condition.compliant ∧
+    section211_nonobserving_authority_operates_outside_211_2_condition.traditionalAuthorityFunctions ∧
+    ¬ section211_nonobserving_authority_operates_outside_211_2_condition.traditionalAuthorityObservesSystemOfCustomaryLaw := by
+  simp [TraditionalLeadershipRecognition.compliant,
+    section211_nonobserving_authority_operates_outside_211_2_condition]
 
 /-- Section 211(3): where customary law is applicable, courts apply it
 subject to the Constitution and legislation specifically dealing with it. -/
@@ -157,7 +186,66 @@ theorem section212_council_establishment_authority
 traditional leadership, customary law or the customs of relevant communities. -/
 theorem section212_representative_body_subject_matter
     (b : TraditionalLeadershipBodyEstablishment) (h : b.valid) :
-    b.dealsWithTraditionalLeadershipOrCustomaryLawOrCommunityCustoms := h.2.2
+    (b.dealsWithInstitutionOfTraditionalLeadership ∨
+      b.dealsWithRoleOfTraditionalLeaders ∨
+      b.dealsWithCustomaryLaw ∨
+      b.dealsWithCommunityCustoms) := h.2.2
+
+def section212_valid_provincial_house :
+    TraditionalLeadershipBodyEstablishment where
+  body := .houseOfTraditionalLeaders
+  authority := .nationalOrProvincialLegislation
+  dealsWithInstitutionOfTraditionalLeadership := False
+  dealsWithRoleOfTraditionalLeaders := True
+  dealsWithCustomaryLaw := False
+  dealsWithCommunityCustoms := False
+
+theorem section212_house_may_be_established_by_provincial_law :
+    section212_valid_provincial_house.valid := by
+  simp [TraditionalLeadershipBodyEstablishment.valid,
+    section212_valid_provincial_house]
+
+def section212_valid_national_council :
+    TraditionalLeadershipBodyEstablishment where
+  body := .councilOfTraditionalLeaders
+  authority := .nationalLegislationOnly
+  dealsWithInstitutionOfTraditionalLeadership := False
+  dealsWithRoleOfTraditionalLeaders := False
+  dealsWithCustomaryLaw := True
+  dealsWithCommunityCustoms := False
+
+theorem section212_council_may_be_established_by_national_law :
+    section212_valid_national_council.valid := by
+  simp [TraditionalLeadershipBodyEstablishment.valid,
+    section212_valid_national_council]
+
+def section212_invalid_provincial_council :
+    TraditionalLeadershipBodyEstablishment where
+  body := .councilOfTraditionalLeaders
+  authority := .nationalOrProvincialLegislation
+  dealsWithInstitutionOfTraditionalLeadership := True
+  dealsWithRoleOfTraditionalLeaders := False
+  dealsWithCustomaryLaw := False
+  dealsWithCommunityCustoms := False
+
+theorem section212_council_cannot_be_established_by_provincial_law_alone :
+    ¬ section212_invalid_provincial_council.valid := by
+  simp [TraditionalLeadershipBodyEstablishment.valid,
+    section212_invalid_provincial_council]
+
+def section212_invalid_house_without_constitutional_subject :
+    TraditionalLeadershipBodyEstablishment where
+  body := .houseOfTraditionalLeaders
+  authority := .nationalOrProvincialLegislation
+  dealsWithInstitutionOfTraditionalLeadership := False
+  dealsWithRoleOfTraditionalLeaders := False
+  dealsWithCustomaryLaw := False
+  dealsWithCommunityCustoms := False
+
+theorem section212_body_requires_specified_subject_matter :
+    ¬ section212_invalid_house_without_constitutional_subject.valid := by
+  simp [TraditionalLeadershipBodyEstablishment.valid,
+    section212_invalid_house_without_constitutional_subject]
 
 
 end SouthAfricaConstitution.TraditionalLeadership
