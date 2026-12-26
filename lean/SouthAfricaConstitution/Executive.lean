@@ -959,7 +959,7 @@ theorem section91_deputy_president_eligibility_is_separate
     (c : Section91Cabinet) (h : c.valid) :
     c.deputyPresidentSelectedFromAssembly :=
   by
-    rcases h with ⟨_, _, _, _, _, _, _, _, _, hEligible, _, _, _⟩
+    rcases h with ⟨_, _, _, _, _, _, _, _, _, hEligible, _, _, _, _⟩
     exact hEligible
 
 /-- The Constitution supplies no numerical ceiling for Ministers selected
@@ -1038,7 +1038,7 @@ theorem section91_leader_of_government_business_is_cabinet_member
     (c : Section91Cabinet) (h : c.valid) :
     c.leaderOfGovernmentBusinessIsCabinetMember :=
   by
-    rcases h with ⟨_, _, _, _, _, _, _, _, _, _, hLeader, _, _⟩
+    rcases h with ⟨_, _, _, _, _, _, _, _, _, _, hLeader, _, _, _⟩
     exact hLeader
 
 /-- Section 92: assignments, Cabinet accountability, constitutional
