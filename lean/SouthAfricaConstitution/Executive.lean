@@ -216,8 +216,8 @@ def NationalExecutiveAuthority.valid
     a.nationalLegislationImplementation) ∧
   a.policyDevelopmentAndImplementation ∧ a.departmentalCoordination ∧
   a.preparationAndInitiationOfLegislation ∧
-  a.otherConstitutionalOrStatutoryExecutiveFunction →
-    a.otherExecutiveFunctionProvidedByConstitutionOrNationalLegislation
+  (a.otherConstitutionalOrStatutoryExecutiveFunction →
+    a.otherExecutiveFunctionProvidedByConstitutionOrNationalLegislation)
 
 /-- A concrete valid Schedule 3 Part A process for a presidential
 single-candidate election. The reusable process supplies the detailed
@@ -1847,13 +1847,12 @@ theorem section85_exception_preserves_other_executive_functions
     a.policyDevelopmentAndImplementation ∧
     a.departmentalCoordination ∧
     a.preparationAndInitiationOfLegislation ∧
-    a.otherConstitutionalOrStatutoryExecutiveFunction ∧
     (a.otherConstitutionalOrStatutoryExecutiveFunction →
       a.otherExecutiveFunctionProvidedByConstitutionOrNationalLegislation) := by
   rcases h with ⟨hVested, hTogether, _hImplementation, hPolicy,
-    hCoordination, hPreparation, hOther, hOtherSource⟩
+    hCoordination, hPreparation, hOtherSource⟩
   exact ⟨hVested, hTogether, hPolicy, hCoordination, hPreparation,
-    hOther, hOtherSource⟩
+    hOtherSource⟩
 
 /-- A constitutional exception may displace the default implementation
 duty without displacing the President's other section 85 functions. -/
@@ -1888,6 +1887,7 @@ def section85_statutory_implementation_exception :
   departmentalCoordination := True
   preparationAndInitiationOfLegislation := True
   otherConstitutionalOrStatutoryExecutiveFunction := True
+  otherExecutiveFunctionProvidedByConstitutionOrNationalLegislation := True
 
 theorem section85_statutory_exception_is_valid :
     section85_statutory_implementation_exception.valid := by
@@ -1906,6 +1906,7 @@ def section85_no_exception_no_implementation : NationalExecutiveAuthority where
   departmentalCoordination := True
   preparationAndInitiationOfLegislation := True
   otherConstitutionalOrStatutoryExecutiveFunction := True
+  otherExecutiveFunctionProvidedByConstitutionOrNationalLegislation := True
 
 theorem section85_no_exception_no_implementation_is_invalid :
     ¬ section85_no_exception_no_implementation.valid := by
