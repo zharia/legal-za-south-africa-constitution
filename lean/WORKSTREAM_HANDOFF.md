@@ -1702,3 +1702,11 @@ Workflow 8144 passed all 37 Lean targets and repository guards on code commit 18
 
 Section 92 was re-audited and its existing detailed model retained without redundant additions. Section 93 has an expanded appointment/assistance model, arbitrary Assembly-selected counts and two/three boundary proofs. Continue Sections 94–102, then the remaining chapters, schedules, amendment/commencement reconciliation, unassessed provisions and binding-authority review. Overall constitutional formalisation remains incomplete.
 
+## Current continuation — Chapter 6, Section 104 onward
+
+Section 103(3)(b) has been strengthened after finding and closing a genuine loophole. Any transfer now requires an area-redetermining constitutional amendment, the envisaged consequence-measures Act, enactment and implementation of that Act, a transfer under its terms, and the amendment's effective date. Advance enactment and implementation remain permitted before the amendment takes effect, but no transfer can precede the amendment. Added a valid advance-Act witness and invalid countermodels for premature and out-of-Act transfers.
+
+Workflow 8154 passed all 37 targets and guards on code commit c91048b8042368cd85e1c531d566f9eeb496c27e. The 14 Section 103 audit rows and 14 remediation rows were synchronised (audit 92496339ab329d8038cd78a42e619bd275169fff; queue bbd3b1d765c9a7838f22168857a64cb905476a34). Obtain exact-head CI after record/documentation updates.
+
+Next review Section 104's provincial legislative competence and then proceed sequentially through Chapter 6. Overall constitutional formalisation remains incomplete; factual, doctrinal, source-currency and amendment/commencement gates remain distinct from Lean proof completion.
+
