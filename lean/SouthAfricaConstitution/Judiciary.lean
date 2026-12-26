@@ -580,7 +580,8 @@ structure ConstitutionalJudgeTerm where
   judicialRemunerationNotReduced : Prop
 
 def ConstitutionalJudgeTerm.valid (t : ConstitutionalJudgeTerm) : Prop :=
-  ((t.yearsInOffice ≤ 12 ∧ t.ageAtEnd ≤ 70) ∨
+  (((t.yearsInOffice = 12 ∧ t.ageAtEnd ≤ 70) ∨
+      (t.ageAtEnd = 70 ∧ t.yearsInOffice ≤ 12)) ∨
     t.termExtensionAuthorisedByAct) ∧
   t.nonRenewableTerm ∧ t.judicialRemunerationNotReduced
 
@@ -1104,8 +1105,10 @@ structure JudicialTenureAndRemuneration where
 
 def JudicialTenureAndRemuneration.valid
     (t : JudicialTenureAndRemuneration) : Prop :=
-  ((t.constitutionalCourtYearsInOffice ≤ 12 ∧
-    t.constitutionalCourtAgeAtEnd ≤ 70) ∨ t.termExtendedByAct) ∧
+  (((t.constitutionalCourtYearsInOffice = 12 ∧
+      t.constitutionalCourtAgeAtEnd ≤ 70) ∨
+    (t.constitutionalCourtAgeAtEnd = 70 ∧
+      t.constitutionalCourtYearsInOffice ≤ 12)) ∨ t.termExtendedByAct) ∧
   t.constitutionalCourtTermNonRenewable ∧
   (t.otherJudgeStillInOffice ↔
     ¬ t.otherJudgeDischargedUnderNationalAct) ∧
@@ -1970,8 +1973,10 @@ theorem section175_other_court_acting_appointment_conditions
 judges and non-reduction of judicial remuneration. -/
 theorem section176_tenure_and_remuneration_protections
     (t : JudicialTenureAndRemuneration) (h : t.valid) :
-    ((t.constitutionalCourtYearsInOffice ≤ 12 ∧
-      t.constitutionalCourtAgeAtEnd ≤ 70) ∨ t.termExtendedByAct) ∧
+    (((t.constitutionalCourtYearsInOffice = 12 ∧
+        t.constitutionalCourtAgeAtEnd ≤ 70) ∨
+      (t.constitutionalCourtAgeAtEnd = 70 ∧
+        t.constitutionalCourtYearsInOffice ≤ 12)) ∨ t.termExtendedByAct) ∧
       t.constitutionalCourtTermNonRenewable ∧
       (t.otherJudgeStillInOffice ↔
         ¬ t.otherJudgeDischargedUnderNationalAct) ∧
