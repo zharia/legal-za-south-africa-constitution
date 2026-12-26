@@ -16258,6 +16258,70 @@ theorem section78_group_thresholds_are_independent :
   exact ⟨section78_four_assembly_supporters_do_not_agree,
     section78_four_ncop_supporters_do_not_agree⟩
 
+/-- Concrete party-domain witness for the Assembly's universal
+proportional-representation requirement. -/
+def section78_party_representation_witness :
+    Section78UniversalAssemblyPartyRepresentation Unit where
+  electionProcedurePrescribedByAssemblyRulesAndOrders := True
+  partyRepresentedInAssembly := fun _ => True
+  substantiallySameProportionInMediationCommittee := fun _ => True
+
+theorem section78_party_representation_witness_is_compliant :
+    section78_party_representation_witness.compliant := by
+  simp [Section78UniversalAssemblyPartyRepresentation.compliant,
+    section78_party_representation_witness]
+
+/-- Concrete nine-province designation witness: every provincial
+delegation and every NCOP representative is represented, and designation
+is the identity relation, giving exactly one delegate per province. -/
+def section78_provincial_designation_witness :
+    Section78UniversalProvincialDelegation (Fin 9) (Fin 9) where
+  isProvincialDelegation := fun _ => True
+  isNCOPRepresentative := fun _ => True
+  designatedBy := fun delegate province => delegate = province
+
+theorem section78_provincial_designation_witness_is_compliant :
+    section78_provincial_designation_witness.compliant := by
+  constructor
+  · intro province _
+    refine ⟨province, trivial, rfl, ?_⟩
+    intro other _ h
+    exact h
+  · intro delegate _
+    refine ⟨delegate, trivial, rfl, ?_⟩
+    intro other _ h
+    exact h
+
+/-- Integrated composition links the nine-member group sizes to the
+universal party-representation and provincial-delegation rules. -/
+structure Section78ConstitutionalComposition where
+  assemblyRepresentatives : Nat
+  ncopProvincialDelegates : Nat
+  partyRepresentation :
+    Section78UniversalAssemblyPartyRepresentation Unit
+  provincialDelegation :
+    Section78UniversalProvincialDelegation (Fin 9) (Fin 9)
+
+def Section78ConstitutionalComposition.valid
+    (c : Section78ConstitutionalComposition) : Prop :=
+  c.assemblyRepresentatives = 9 ∧
+  c.ncopProvincialDelegates = 9 ∧
+  c.partyRepresentation.compliant ∧
+  c.provincialDelegation.compliant
+
+def section78_integrated_composition_witness :
+    Section78ConstitutionalComposition where
+  assemblyRepresentatives := 9
+  ncopProvincialDelegates := 9
+  partyRepresentation := section78_party_representation_witness
+  provincialDelegation := section78_provincial_designation_witness
+
+theorem section78_integrated_composition_is_valid :
+    section78_integrated_composition_witness.valid := by
+  exact ⟨rfl, rfl,
+    section78_party_representation_witness_is_compliant,
+    section78_provincial_designation_witness_is_compliant⟩
+
 
 /-- Section 79(2): the joint rules and orders must provide both the
 National Assembly reconsideration procedure and NCOP participation in it. -/
