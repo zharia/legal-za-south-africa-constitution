@@ -12560,6 +12560,73 @@ theorem section74_five_provinces_is_invalid :
     ConstitutionalAmendmentVote.affectedProvinceApprovalRequired,
     ConstitutionalAmendmentVote.provinceThresholdMet] <;> decide
 
+
+/-- Section 74(3)(a): exactly two thirds of the Assembly is sufficient
+for an amendment to another constitutional provision where no NCOP
+subject-matter trigger applies. -/
+def section74_3_exact_two_thirds_boundary_witness :
+    ConstitutionalAmendmentVote :=
+  section74_threshold_fixture .otherConstitutionalProvision 8 0
+
+theorem section74_3_exact_two_thirds_boundary_is_valid :
+    section74_3_exact_two_thirds_boundary_witness.valid := by
+  simp [section74_3_exact_two_thirds_boundary_witness,
+    section74_threshold_fixture, ConstitutionalAmendmentVote.valid,
+    ConstitutionalAmendmentVote.assemblyThresholdMet,
+    ConstitutionalAmendmentVote.provinceApprovalRequired,
+    ConstitutionalAmendmentVote.otherAmendmentNCOPApprovalTrigger,
+    ConstitutionalAmendmentVote.affectedProvinceApprovalRequired,
+    ConstitutionalAmendmentVote.provinceThresholdMet] <;> decide
+
+/-- Seven of twelve is below the section 74(3)(a) two-thirds threshold. -/
+def section74_3_below_two_thirds_countermodel :
+    ConstitutionalAmendmentVote :=
+  section74_threshold_fixture .otherConstitutionalProvision 7 0
+
+theorem section74_3_below_two_thirds_is_invalid :
+    ¬ section74_3_below_two_thirds_countermodel.valid := by
+  simp [section74_3_below_two_thirds_countermodel,
+    section74_threshold_fixture, ConstitutionalAmendmentVote.valid,
+    ConstitutionalAmendmentVote.assemblyThresholdMet,
+    ConstitutionalAmendmentVote.provinceApprovalRequired,
+    ConstitutionalAmendmentVote.otherAmendmentNCOPApprovalTrigger,
+    ConstitutionalAmendmentVote.affectedProvinceApprovalRequired,
+    ConstitutionalAmendmentVote.provinceThresholdMet] <;> decide
+
+/-- Section 74(3)(b): an amendment with an NCOP subject-matter trigger
+passes the Council threshold at exactly six of nine provinces. -/
+def section74_3_b_exact_six_provinces_boundary_witness :
+    ConstitutionalAmendmentVote :=
+  { section74_threshold_fixture .otherConstitutionalProvision 8 6 with
+    amendmentRelatesToMatterAffectingNCOP := True }
+
+theorem section74_3_b_exact_six_provinces_boundary_is_valid :
+    section74_3_b_exact_six_provinces_boundary_witness.valid := by
+  simp [section74_3_b_exact_six_provinces_boundary_witness,
+    section74_threshold_fixture, ConstitutionalAmendmentVote.valid,
+    ConstitutionalAmendmentVote.assemblyThresholdMet,
+    ConstitutionalAmendmentVote.provinceApprovalRequired,
+    ConstitutionalAmendmentVote.otherAmendmentNCOPApprovalTrigger,
+    ConstitutionalAmendmentVote.affectedProvinceApprovalRequired,
+    ConstitutionalAmendmentVote.provinceThresholdMet] <;> decide
+
+/-- Five of nine provinces cannot satisfy section 74(3)(b), even where
+the Assembly's separate two-thirds threshold is met. -/
+def section74_3_b_five_provinces_countermodel :
+    ConstitutionalAmendmentVote :=
+  { section74_threshold_fixture .otherConstitutionalProvision 8 5 with
+    amendmentRelatesToMatterAffectingNCOP := True }
+
+theorem section74_3_b_five_provinces_is_invalid :
+    ¬ section74_3_b_five_provinces_countermodel.valid := by
+  simp [section74_3_b_five_provinces_countermodel,
+    section74_threshold_fixture, ConstitutionalAmendmentVote.valid,
+    ConstitutionalAmendmentVote.assemblyThresholdMet,
+    ConstitutionalAmendmentVote.provinceApprovalRequired,
+    ConstitutionalAmendmentVote.otherAmendmentNCOPApprovalTrigger,
+    ConstitutionalAmendmentVote.affectedProvinceApprovalRequired,
+    ConstitutionalAmendmentVote.provinceThresholdMet] <;> decide
+
 /-- Section 75: ordinary Bills not affecting provinces follow the
 NCOP-pass/reject/amend route and, where necessary, Assembly reconsideration. -/
 inductive Section75CouncilDecision where
