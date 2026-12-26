@@ -1667,3 +1667,14 @@ Workflow 8099 on `e021ddf9b8693f0c7bf91891d862c00eabcbab72` built all 37 Lean ta
 - Corrected all six in one deterministic pass by matching each Section 90 queue row to its audit row and copying the audit's evidence-gap field verbatim. No legal status, Lean declaration, queue task, source range or classification was changed. Commit `6a1b0b0ac827dbebbeb0f1d251e5ca50ddb4a211`.
 - The same workflow built all 37 Lean targets and passed all other source, coverage, amendment, schedule and report checks; remediation parity was the sole reported failure. The next exact-head run is the gate for this repair.
 - This does not complete the constitutional formalisation. CI itself reports 623 MODELLED, 997 PARTIAL and 80 UNASSESSED clause/text records, with six source-heading defects, and explicitly classifies these as source-bounded formalisation counts rather than legal-currency findings. Chapter 5 currently has 97 PARTIAL clause records; Sections 91 onward therefore remain a substantive workstream, not a documentation-only exercise.
+
+## Current continuation — Section 92 onward (26 December 2026)
+
+Section 90's remediation-parity repair is verified: workflow 8118 passed all 37 targets and guards. Section 91 now has a strengthened operative Section91Cabinet model in lean/SouthAfricaConstitution/Executive.lean; the legacy CabinetComposition declaration remains for compatibility.
+
+The Section 91 model distinguishes Cabinet membership; presidential appointment; assignment of powers/functions; dismissal; Deputy President eligibility; Assembly and outside-Assembly Minister counts; leader-of-government-business membership; and the Deputy President's assistance duty. It reconciles the total Minister count, proves an arbitrary natural-number Assembly-selected count, accepts exactly two outside-Assembly Ministers, and rejects three. Workflow 8122 passed all 37 targets and guards on code commit b42354793699de7997097e8118b8496b19330959.
+
+The eight Section 91 clause-audit rows and eight remediation rows have been updated to cite the new model and accurately state remaining evidence/doctrinal gaps (audit 9833e5930087abfdb37f2eb3e398eee8471d8d88; queue 4882d77c86efd768c5ee66f22205ece7ccd21059). Obtain exact-head CI after the audit, queue and documentation commits before treating this tranche's repository checks as closed. Do not promote Section 91 from PARTIAL / HISTORICAL_SOURCE_ONLY solely because Lean proofs compile.
+
+Next work is Section 92, then Sections 93–102, continuing through the remaining chapters, schedules, amendment/commencement reconciliation, unassessed records and doctrinal review. Overall formalisation remains incomplete; latest verified corpus counts are 623 MODELLED, 997 PARTIAL and 80 UNASSESSED records, with six explicit source-heading defects.
+
