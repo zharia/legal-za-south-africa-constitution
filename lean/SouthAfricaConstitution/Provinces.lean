@@ -4351,6 +4351,10 @@ def ProvincialConstitutionProcedure.valid
     p.signedTextEntrustedToConstitutionalCourt) ∧
   (p.publishedInNationalGovernmentGazette →
     p.actualEffectiveDay =
+      (p.constitutionSpecifiedEffectiveDay.getD p.publicationDay)) ∧
+  (p.constitutionSpecifiedEffectiveDay = some
+      (p.constitutionSpecifiedEffectiveDay.getD p.publicationDay) →
+    p.publicationDay ≤
       (p.constitutionSpecifiedEffectiveDay.getD p.publicationDay))
 
 /-- Sections 144(2) and 145: certification is a necessary gate, but
@@ -4380,7 +4384,7 @@ theorem section145_effect_requires_premier_assent_publication_and_commencement
     p.premierAssentsAndSigns ∧
       p.publishedInNationalGovernmentGazette ∧
       p.commencementOnPublicationOrLaterConstitutionalDate :=
-  ⟨h.2.2.1, h.2.2.2.1, h.2.2.2.2⟩
+  ⟨h.2.2.1, h.2.2.2.1, h.2.2.2.2.1⟩
 
 theorem section145_effective_date_matches_publication_or_later_specified_date
     (p : ProvincialConstitutionProcedure)
@@ -4388,6 +4392,17 @@ theorem section145_effective_date_matches_publication_or_later_specified_date
     p.actualEffectiveDay =
       (p.constitutionSpecifiedEffectiveDay.getD p.publicationDay) :=
   h.2.2.2.2.2
+
+theorem section145_later_commencement_date_cannot_precede_publication
+    (p : ProvincialConstitutionProcedure) (h : p.valid)
+    (hPublished : p.publishedInNationalGovernmentGazette)
+    (hSpecified : ∃ specifiedDay,
+      p.constitutionSpecifiedEffectiveDay = some specifiedDay) :
+    p.publicationDay ≤
+      (p.constitutionSpecifiedEffectiveDay.getD p.publicationDay) := by
+  rcases hSpecified with ⟨specifiedDay, hDate⟩
+  have hLater := h.2.2.2.2.2.2 hPublished
+  simpa [hDate] using hLater
 
 /-- A text certified under section 144(2)(a) but not under 144(2)(b)
 cannot pass the certification gate or take effect. -/
@@ -4671,7 +4686,7 @@ theorem section145_published_signed_text_must_be_entrusted_for_safekeeping
     (p : ProvincialConstitutionProcedure) (h : p.valid)
     (hPublished : p.publishedInNationalGovernmentGazette) :
     p.signedTextEntrustedToConstitutionalCourt := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, hCustody⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, hCustody, _, _⟩
   exact hCustody hPublished
 
 /-- Section 146: the full Schedule 4 conflict test. Each ground is
