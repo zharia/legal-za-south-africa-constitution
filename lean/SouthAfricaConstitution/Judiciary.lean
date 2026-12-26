@@ -1150,13 +1150,16 @@ theorem section174_rejection_with_remaining_appointment_requires_supplement :
   simp [DetailedJudicialAppointment.valid,
     section174_cc_other_judge_rejection_without_supplement]
 
-/-- Section 175: acting Constitutional Court appointments and acting
-appointments to other courts have distinct recommendation/consultation
-routes and eligibility limits. -/
+/-- Section 175: the President has a permissive power to appoint an acting
+Deputy Chief Justice or Constitutional Court judge when the relevant office
+is vacant or its holder is absent. Exercise of that power requires a
+recommendation by the justice Cabinet member acting with the Chief Justice's
+concurrence. The separate other-court route is a ministerial appointment
+after consultation with the court's senior judge. -/
 structure ActingJudicialAppointment where
   appointmentToActingDeputyChiefJustice : Prop
   appointmentToActingConstitutionalCourtJudge : Prop
-  presidentAppointsActingJudicialOfficer : Prop
+  presidentHasAuthorityToAppointActingJudicialOfficer : Prop
   vacancyOrAbsenceInOffice : Prop
   recommendedByJusticeCabinetMember : Prop
   chiefJusticeConcurs : Prop
@@ -1169,7 +1172,7 @@ def ActingJudicialAppointment.valid
     (a : ActingJudicialAppointment) : Prop :=
   ((a.appointmentToActingDeputyChiefJustice ∨
       a.appointmentToActingConstitutionalCourtJudge) →
-    a.presidentAppointsActingJudicialOfficer ∧
+    a.presidentHasAuthorityToAppointActingJudicialOfficer ∧
     a.vacancyOrAbsenceInOffice ∧
     a.recommendedByJusticeCabinetMember ∧ a.chiefJusticeConcurs) ∧
   (a.appointmentToActingDeputyChiefJustice →
@@ -1181,7 +1184,7 @@ def section175_acting_constitutional_court_judge_without_s1744_status :
     ActingJudicialAppointment where
   appointmentToActingDeputyChiefJustice := False
   appointmentToActingConstitutionalCourtJudge := True
-  presidentAppointsActingJudicialOfficer := True
+  presidentHasAuthorityToAppointActingJudicialOfficer := True
   vacancyOrAbsenceInOffice := True
   recommendedByJusticeCabinetMember := True
   chiefJusticeConcurs := True
@@ -1200,7 +1203,7 @@ def section175_acting_deputy_without_s1744_status :
     ActingJudicialAppointment where
   appointmentToActingDeputyChiefJustice := True
   appointmentToActingConstitutionalCourtJudge := False
-  presidentAppointsActingJudicialOfficer := True
+  presidentHasAuthorityToAppointActingJudicialOfficer := True
   vacancyOrAbsenceInOffice := True
   recommendedByJusticeCabinetMember := True
   chiefJusticeConcurs := True
@@ -1218,7 +1221,7 @@ def section175_acting_deputy_with_s1744_status :
     ActingJudicialAppointment where
   appointmentToActingDeputyChiefJustice := True
   appointmentToActingConstitutionalCourtJudge := False
-  presidentAppointsActingJudicialOfficer := True
+  presidentHasAuthorityToAppointActingJudicialOfficer := True
   vacancyOrAbsenceInOffice := True
   recommendedByJusticeCabinetMember := True
   chiefJusticeConcurs := True
@@ -1236,7 +1239,7 @@ def section175_other_court_acting_judge :
     ActingJudicialAppointment where
   appointmentToActingDeputyChiefJustice := False
   appointmentToActingConstitutionalCourtJudge := False
-  presidentAppointsActingJudicialOfficer := False
+  presidentHasAuthorityToAppointActingJudicialOfficer := False
   vacancyOrAbsenceInOffice := False
   recommendedByJusticeCabinetMember := False
   chiefJusticeConcurs := False
@@ -2102,13 +2105,15 @@ theorem section174_oath_precedes_judicial_functions
   rcases h with ⟨_, _, _, _, _, _, _, _, hOath⟩
   exact hOath
 
-/-- Section 175: acting senior-court appointments require a vacancy or
-absence, ministerial recommendation and Chief Justice concurrence. -/
+/-- Section 175(1): an acting senior-court appointment is within the
+President's authority only where the vacancy/absence and recommendation/
+concurrence conditions are met. The Constitution confers a power; it does
+not require the President to exercise it in every qualifying case. -/
 theorem section175_acting_constitutional_court_appointment_conditions
     (a : ActingJudicialAppointment) (h : a.valid)
     (hActing : a.appointmentToActingDeputyChiefJustice ∨
       a.appointmentToActingConstitutionalCourtJudge) :
-    a.presidentAppointsActingJudicialOfficer ∧ a.vacancyOrAbsenceInOffice ∧
+    a.presidentHasAuthorityToAppointActingJudicialOfficer ∧ a.vacancyOrAbsenceInOffice ∧
       a.recommendedByJusticeCabinetMember ∧ a.chiefJusticeConcurs := by
   rcases h with ⟨hSenior, _, _⟩
   exact hSenior hActing
