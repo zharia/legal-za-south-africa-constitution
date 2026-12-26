@@ -52,6 +52,8 @@ structure SecurityServiceConduct where
   doesNotPrejudiceLegitimatePartyInterests : Prop
   doesNotPartisanlyFurtherPartyInterests : Prop
   singleLawfulDefenceForce : Prop
+  singlePoliceService : Prop
+  intelligenceServicesEstablishedInTermsOfConstitution : Prop
   multiPartyParliamentaryOversight : Prop
 
 def SecurityServiceConduct.compliant
@@ -65,6 +67,8 @@ def SecurityServiceConduct.compliant
   s.doesNotPrejudiceLegitimatePartyInterests ∧
   s.doesNotPartisanlyFurtherPartyInterests ∧
   s.singleLawfulDefenceForce ∧
+  s.singlePoliceService ∧
+  s.intelligenceServicesEstablishedInTermsOfConstitution ∧
   s.multiPartyParliamentaryOversight
 
 /-- Sections 200–203: defence force status, lawful deployment purposes and
@@ -537,7 +541,10 @@ theorem section199_security_service_conduct
     s.membersDoNotObeyManifestlyIllegalOrders ∧
     s.doesNotPrejudiceLegitimatePartyInterests ∧
     s.doesNotPartisanlyFurtherPartyInterests ∧
-    s.singleLawfulDefenceForce ∧ s.multiPartyParliamentaryOversight := h
+    s.singleLawfulDefenceForce ∧
+    s.singlePoliceService ∧
+    s.intelligenceServicesEstablishedInTermsOfConstitution ∧
+    s.multiPartyParliamentaryOversight := h
 
 /-- Sections 200 and 204: disciplined defence-force mandate and civilian
 secretariat established by law under the responsible Cabinet member. -/
