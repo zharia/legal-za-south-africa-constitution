@@ -5367,3 +5367,11 @@ Sections 213 and 226 now condition withdrawal-route requirements on an actual wi
 ## 26 December 2026 — Chapter 13 targeted formalisation
 
 Sections 213, 214 and 217 were advanced to MODELLED across 25 numbered clause records. Added conditional withdrawal semantics, Section 214 enactment-triggered consultation/factor preconditions and Section 217's mandatory national framework with optional preference-policy adoption, including boundary witnesses. Audit, canonical coverage register, validator and coverage report are synchronised. Aggregate coverage is 655 MODELLED, 965 PARTIAL and 80 UNASSESSED. Exact-head integrated CI pending; Chapter 13 and Constitution-wide formalisation remain in progress.
+
+## 26 December 2026 — Section 218 source-bounded formalisation
+
+- Modelled national, provincial and municipal government guarantees separately, with per-level statutory-compliance and annual-report duties.
+- Added positive/negative witnesses for all three guarantee categories, annual reporting when no guarantees are granted, missing annual report, and the Financial and Fiscal Commission's prior-recommendation condition on national legislation.
+- Promoted all three numbered Section 218 records to MODELLED; synchronised the audit and canonical register and removed the completed rows from the PARTIAL remediation queue.
+- Refreshed coverage validators and generated-report logic to derive current counts: 680 MODELLED / 940 PARTIAL / 80 UNASSESSED overall; Chapter 13 50 MODELLED / 62 PARTIAL. Legal currency remains HISTORICAL_SOURCE_ONLY.
+- Exact-head CI pending. Next target: Section 219.
