@@ -481,3 +481,11 @@ Workflow 8137 passed all 37 targets and guards on code commit ff76d69a2115884ad1
 
 Classification remains PARTIAL / HISTORICAL_SOURCE_ONLY. Real appointment facts, the lawfulness of presidential discretion, the practical content of assistance and case-specific accountability remain external.
 
+## Section 100 — additional appropriateness condition (26 December 2026)
+
+NationalProvincialIntervention.procedurallyValid now requires that intervention steps be appropriate and directed to ensuring fulfilment of the provincial executive obligation. Added a projection theorem and an invalid countermodel where the provincial failure and constitutional source exist but the intervention steps are inappropriate. All existing NationalProvincialIntervention witnesses/countermodels were updated explicitly.
+
+Workflow 8144 passed all 37 targets and repository guards on code commit 1862580b4e99d997030ae80e55241693cd94e58f. All 12 Section 100 audit rows and remediation rows cite the new declarations (audit f63ef89d68342f4665b98c07da755ca8ce451303; queue 07ac5ba6188954f87ded3a8126dafb8f9728a50e). Exact-head CI after synchronisation/documentation remains required.
+
+Classification remains PARTIAL / HISTORICAL_SOURCE_ONLY: actual provincial failure, the underlying obligation, intervention appropriateness and merits remain evidence-dependent and subject to legal/doctrinal/current-law review.
+
