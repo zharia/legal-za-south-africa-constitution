@@ -613,3 +613,7 @@ The Chapter 6 audit now contains 288 clause records; every referenced Lean decla
 ## Section 146(5)–(6) legal-model correction — 26 December 2026
 
 The Section 146 model previously applied the subsection (6) NCOP approval condition to provincial legislation prevailing under subsection (5). This was corrected. Provincial precedence now follows only when neither subsection (2) nor (3) substantive ground applies. The NCOP approval/deemed-approval condition applies to national delegated legislation made under an Act where it would otherwise prevail; it does not gate provincial precedence or primary Acts merely because they are Acts. A no-precedence state is represented when a substantive national ground applies but the delegated national instrument lacks approval/deemed approval. The affected audit and queue rows are synchronised (audit 2b9a30f8c42a456a97073760ece9ebc40e59b64b; queue 2cd7457c96106853a62f56bbd983214b47dfaf8a). Exact-head Lean CI for d30937058fc5b16a459414d925eb7916472659c3 remains pending.
+
+## Section 139 amendment-baseline compatibility note — 26 December 2026
+
+The Lean build completed across all 37 targets after the Section 139 and Section 146 changes. The workflow then failed at the amendment-baseline marker check because the corrected dissolution theorem had been renamed. The historic theorem name has been restored as an alias to the corrected result, which still permits set-aside within 14 days and requires all three notice recipients. Commit edf4aae8a0ea141b232b3bb5ac23f243fe52d0cd; exact-head CI remains pending.
