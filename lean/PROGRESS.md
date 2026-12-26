@@ -9714,3 +9714,13 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - Added a positive complete-compliance witness and a negative witness showing that otherwise-compliant election functions do not validate a statutory period that is not as short as reasonably possible.
 - Updated Section 190(1) and 190(1.3) clause-audit and remediation entries. The legal/factual question of what period is reasonably possible in a concrete election remains outside the Boolean model.
 - The documentation-head workflow passed on commits `4eece23d2bb20dd0e2846bec95980e4e6d1ff536` and `321210044d7add7a372f8ee278e260d3af2ee0fb`. The Section 190 code/audit/queue exact-head workflow is now running; do not call that code verified until it passes.
+
+## 26 December 2026 — Section 196 appointment and removal vote integrity
+
+- Review of the Public Service Commission appointment model found that it constrained a majority vote only when a committee recommendation was already asserted; it did not require the recommendation when an appointment was actually being made. It also lacked positive-denominator and vote-count bounds.
+- Reworked `PublicServiceCommissionAppointment.valid` so each actual national or provincial appointment requires its corresponding proportionally composed committee recommendation, a positive actual membership denominator, votes no greater than membership, and a strict majority. The statutory appointment procedure remains required.
+- Added a positive witness for both routes (201/400 national and 41/80 provincial), a counterexample for overcounted votes, and a counterexample for a national appointment without the committee recommendation.
+- Review of the commissioner-removal model found the same vote-overcount weakness. Section 196 removal now requires a positive relevant-legislature denominator and votes no greater than membership before the strict-majority threshold can be met. Added an overcount counterexample while preserving the existing distinction between committee findings, Assembly/legislature resolution and presidential removal.
+- Updated the Section 196(8)–(8.2.2) and (11)–(12.2) clause-audit and remediation records.
+- The Section 190 integrated-deadline Lean proof was corrected after CI exposed a reversed direction when projecting the equivalence. The corrected exact-head workflow passed on commit `27797ea13dc7cd88c242689c5f86a660fea2078d`.
+- The next Section 196 CI attempt encountered an external HTTP 503 while installing the Lean toolchain, before the build began. The failed workflow job was re-run; this was infrastructure failure, not a Lean proof failure. Confirm the rerun result on the current head.
