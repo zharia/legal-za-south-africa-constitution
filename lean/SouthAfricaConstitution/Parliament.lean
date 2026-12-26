@@ -12419,6 +12419,26 @@ theorem section74_7_sitting_vote_requires_30_days :
     ConstitutionalAmendmentVote.provinceApprovalRequired,
     ConstitutionalAmendmentVote.otherAmendmentNCOPApprovalTrigger]
 
+/-- Positive boundary witness: when the Assembly is in recess, a vote
+exactly 30 days after tabling satisfies the distinct recess clock. -/
+def section74_7_recess_exact_30_days_witness :
+    Section74DetailedPublicProcess :=
+  { section74_detailed_public_process_baseline with
+    introductionContext := .assemblyInRecess }
+
+theorem section74_7_recess_exact_30_days_is_valid :
+    section74_7_recess_exact_30_days_witness.valid := by
+  have hBase := section74_detailed_public_process_baseline_is_valid
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · intro hIntended
+    exact hBase.1 hIntended
+  · exact hBase.2.1
+  · exact hBase.2.2.1
+  · exact hBase.2.2.2.1
+  · intro hIntroduced
+    simp [section74_7_recess_exact_30_days_witness,
+      section74_detailed_public_process_baseline]
+
 /-- Section 74(7): when the Assembly is in recess, the cooling-off
 period runs from tabling rather than introduction. -/
 def section74_7_recess_vote_too_early_countermodel :
