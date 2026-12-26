@@ -15,6 +15,7 @@ structure TraditionalLeadershipRecognition where
   institutionStatusAndRoleRecognisedAccordingToCustomaryLaw : Prop
   recognitionSubjectToConstitution : Prop
   traditionalAuthorityObservesSystemOfCustomaryLaw : Prop
+  traditionalAuthorityMayFunctionUnderSubsection2 : Prop
   traditionalAuthorityFunctions : Prop
   traditionalAuthoritySubjectToApplicableLegislationAndCustoms : Prop
   applicableLegislationAndCustomsIncludeAmendmentsAndRepeal : Prop
@@ -27,6 +28,10 @@ def TraditionalLeadershipRecognition.compliant
     (r : TraditionalLeadershipRecognition) : Prop :=
   r.institutionStatusAndRoleRecognisedAccordingToCustomaryLaw ∧
   r.recognitionSubjectToConstitution ∧
+  (r.traditionalAuthorityMayFunctionUnderSubsection2 →
+    r.traditionalAuthorityObservesSystemOfCustomaryLaw ∧
+    r.traditionalAuthoritySubjectToApplicableLegislationAndCustoms ∧
+    r.applicableLegislationAndCustomsIncludeAmendmentsAndRepeal) ∧
   (r.traditionalAuthorityObservesSystemOfCustomaryLaw ∧
     r.traditionalAuthorityFunctions →
     r.traditionalAuthoritySubjectToApplicableLegislationAndCustoms ∧
@@ -101,6 +106,10 @@ theorem section211_traditional_leadership_recognition
     (r : TraditionalLeadershipRecognition) (h : r.compliant) :
     r.institutionStatusAndRoleRecognisedAccordingToCustomaryLaw ∧
     r.recognitionSubjectToConstitution ∧
+    (r.traditionalAuthorityMayFunctionUnderSubsection2 →
+      r.traditionalAuthorityObservesSystemOfCustomaryLaw ∧
+      r.traditionalAuthoritySubjectToApplicableLegislationAndCustoms ∧
+      r.applicableLegislationAndCustomsIncludeAmendmentsAndRepeal) ∧
     (r.traditionalAuthorityObservesSystemOfCustomaryLaw ∧
       r.traditionalAuthorityFunctions →
       r.traditionalAuthoritySubjectToApplicableLegislationAndCustoms ∧
@@ -124,6 +133,7 @@ def section211_recognised_authority_not_currently_functioning :
   institutionStatusAndRoleRecognisedAccordingToCustomaryLaw := True
   recognitionSubjectToConstitution := True
   traditionalAuthorityObservesSystemOfCustomaryLaw := True
+  traditionalAuthorityMayFunctionUnderSubsection2 := False
   traditionalAuthorityFunctions := False
   traditionalAuthoritySubjectToApplicableLegislationAndCustoms := False
   applicableLegislationAndCustomsIncludeAmendmentsAndRepeal := False
@@ -141,6 +151,7 @@ def section211_nonobserving_authority_operates_outside_211_2_condition :
   institutionStatusAndRoleRecognisedAccordingToCustomaryLaw := True
   recognitionSubjectToConstitution := True
   traditionalAuthorityObservesSystemOfCustomaryLaw := False
+  traditionalAuthorityMayFunctionUnderSubsection2 := False
   traditionalAuthorityFunctions := True
   traditionalAuthoritySubjectToApplicableLegislationAndCustoms := False
   applicableLegislationAndCustomsIncludeAmendmentsAndRepeal := False
@@ -151,6 +162,26 @@ theorem section211_subsection_two_condition_is_observance :
     ¬ section211_nonobserving_authority_operates_outside_211_2_condition.traditionalAuthorityObservesSystemOfCustomaryLaw := by
   simp [TraditionalLeadershipRecognition.compliant,
     section211_nonobserving_authority_operates_outside_211_2_condition]
+
+/-- Section 211(2) is a permission subject to conditions, not a duty to
+operate: an authority may refrain from functioning while the constitutional
+permission remains available to an observing authority. -/
+def section211_observing_authority_not_required_to_function :
+    TraditionalLeadershipRecognition where
+  institutionStatusAndRoleRecognisedAccordingToCustomaryLaw := True
+  recognitionSubjectToConstitution := True
+  traditionalAuthorityObservesSystemOfCustomaryLaw := True
+  traditionalAuthorityMayFunctionUnderSubsection2 := True
+  traditionalAuthorityFunctions := False
+  traditionalAuthoritySubjectToApplicableLegislationAndCustoms := True
+  applicableLegislationAndCustomsIncludeAmendmentsAndRepeal := True
+
+theorem section211_permission_does_not_compel_operation :
+    section211_observing_authority_not_required_to_function.compliant ∧
+    section211_observing_authority_not_required_to_function.traditionalAuthorityMayFunctionUnderSubsection2 ∧
+    ¬ section211_observing_authority_not_required_to_function.traditionalAuthorityFunctions := by
+  simp [TraditionalLeadershipRecognition.compliant,
+    section211_observing_authority_not_required_to_function]
 
 /-- Section 211(3): where customary law is applicable, courts apply it
 subject to the Constitution and legislation specifically dealing with it. -/
