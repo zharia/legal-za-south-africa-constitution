@@ -5375,3 +5375,13 @@ Sections 213, 214 and 217 were advanced to MODELLED across 25 numbered clause re
 - Promoted all three numbered Section 218 records to MODELLED; synchronised the audit and canonical register and removed the completed rows from the PARTIAL remediation queue.
 - Refreshed coverage validators and generated-report logic to derive current counts: 680 MODELLED / 940 PARTIAL / 80 UNASSESSED overall; Chapter 13 50 MODELLED / 62 PARTIAL. Legal currency remains HISTORICAL_SOURCE_ONLY.
 - Exact-head CI pending. Next target: Section 219.
+
+## 27 December 2026 — Chapter 13 Revenue Fund and municipal borrowing refinement
+
+- Corrected Section 213 and 226 withdrawal rules to be conditional on actual withdrawal.
+- Added Section 213 positive and negative witnesses for appropriation/direct-charge routes, no withdrawal and unreasonable exclusion; added a Section 226 unauthorised-withdrawal counterexample.
+- Restored the missing distinct Section 230A MunicipalLoan model, including the current-expenditure bridging limit, future-Council purpose limit and prior FFC consideration for enabling national legislation.
+- Added one valid Section 230A witness and three counterexamples.
+- Updated four Section 230A audit/remediation records, canonical coverage, Chapter 13 generator and coverage report.
+- Chapter 13: 54 MODELLED / 58 PARTIAL. Aggregate: 684 MODELLED / 936 PARTIAL / 80 UNASSESSED. All legal-currency classifications remain HISTORICAL_SOURCE_ONLY.
+- Integrated exact-head CI pending. Next target: Chapter 13, Section 219.
