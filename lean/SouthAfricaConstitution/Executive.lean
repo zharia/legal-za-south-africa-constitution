@@ -468,7 +468,7 @@ structure Schedule2PresidentOath where
   soHelpMeGodWhenOath : Prop
 
 /-- The substantive Schedule 2 commitments, separated from the
-timing condition so a previously sworn Acting President can rely on the
+timing condition so a previously sworn or affirmed Acting President can rely on the
 same-period non-repetition rule without pretending to take a new oath. -/
 def Schedule2PresidentOath.commitmentsValid
     (o : Schedule2PresidentOath) : Prop :=
@@ -689,7 +689,7 @@ structure ActingPresidentAuthority where
   hasPresidentialResponsibilitiesPowersAndFunctions : Prop
   assumesFunctions : Prop
   schedule2Oath : Schedule2PresidentOath
-  previouslySwornInSameInterElectionPeriod : Prop
+  previouslySwornOrAffirmedInSameInterElectionPeriod : Prop
   nextElectedPresidentHasAssumedOffice : Prop
   repeatsOath : Prop
 
@@ -700,16 +700,16 @@ def ActingPresidentAuthority.valid
   a.schedule2Oath.commitmentsValid ∧
   (a.assumesFunctions →
     (a.schedule2Oath.takenBeforeAssumption ∨
-      (a.previouslySwornInSameInterElectionPeriod ∧
+      (a.previouslySwornOrAffirmedInSameInterElectionPeriod ∧
         ¬ a.nextElectedPresidentHasAssumedOffice))) ∧
-  (a.previouslySwornInSameInterElectionPeriod ∧
+  (a.previouslySwornOrAffirmedInSameInterElectionPeriod ∧
       ¬ a.nextElectedPresidentHasAssumedOffice →
     ¬ a.repeatsOath)
 
 theorem section90_four_previously_sworn_acting_president_does_not_repeat_oath
     (a : ActingPresidentAuthority)
     (h : a.valid)
-    (hPreviouslySworn : a.previouslySwornInSameInterElectionPeriod)
+    (hPreviouslySworn : a.previouslySwornOrAffirmedInSameInterElectionPeriod)
     (hBeforeNextPresident : ¬ a.nextElectedPresidentHasAssumedOffice) :
     ¬ a.repeatsOath :=
   h.2.2.2.2 ⟨hPreviouslySworn, hBeforeNextPresident⟩
@@ -723,7 +723,7 @@ theorem section90_prior_oath_waiver_expires_after_next_president_assumes
   · exact hNewOath
   · exact False.elim (hNotNext hNextPresident)
 
-/-- A previously sworn Acting President may rely on the same-period
+/-- A previously sworn or affirmed Acting President may rely on the same-period
 non-repetition rule before the next elected President assumes office. -/
 def section90_prior_acting_president_oath : Schedule2PresidentOath where
   officeholder := .actingPresident
@@ -743,7 +743,7 @@ def section90_prior_oath_same_inter_election_period : ActingPresidentAuthority w
   hasPresidentialResponsibilitiesPowersAndFunctions := True
   assumesFunctions := True
   schedule2Oath := section90_prior_acting_president_oath
-  previouslySwornInSameInterElectionPeriod := True
+  previouslySwornOrAffirmedInSameInterElectionPeriod := True
   nextElectedPresidentHasAssumedOffice := False
   repeatsOath := False
 
@@ -760,7 +760,7 @@ def section90_prior_oath_after_next_president : ActingPresidentAuthority where
   hasPresidentialResponsibilitiesPowersAndFunctions := True
   assumesFunctions := True
   schedule2Oath := section90_prior_acting_president_oath
-  previouslySwornInSameInterElectionPeriod := True
+  previouslySwornOrAffirmedInSameInterElectionPeriod := True
   nextElectedPresidentHasAssumedOffice := True
   repeatsOath := False
 
@@ -778,7 +778,7 @@ def section90_new_oath_after_next_president : ActingPresidentAuthority where
   assumesFunctions := True
   schedule2Oath :=
     { section90_prior_acting_president_oath with takenBeforeAssumption := True }
-  previouslySwornInSameInterElectionPeriod := False
+  previouslySwornOrAffirmedInSameInterElectionPeriod := False
   nextElectedPresidentHasAssumedOffice := True
   repeatsOath := False
 
@@ -795,7 +795,7 @@ def section90_repeated_oath_inside_same_period : ActingPresidentAuthority where
   hasPresidentialResponsibilitiesPowersAndFunctions := True
   assumesFunctions := True
   schedule2Oath := section90_prior_acting_president_oath
-  previouslySwornInSameInterElectionPeriod := True
+  previouslySwornOrAffirmedInSameInterElectionPeriod := True
   nextElectedPresidentHasAssumedOffice := False
   repeatsOath := True
 
@@ -2866,9 +2866,157 @@ theorem section90_acting_authority_requires_prior_oath_or_same_period_oath
     (a : ActingPresidentAuthority) (h : a.valid)
     (hAssumes : a.assumesFunctions) :
     a.schedule2Oath.takenBeforeAssumption ∨
-      (a.previouslySwornInSameInterElectionPeriod ∧
+      (a.previouslySwornOrAffirmedInSameInterElectionPeriod ∧
         ¬ a.nextElectedPresidentHasAssumedOffice) :=
   h.2.2.2.1 hAssumes
+
+
+/-! ### Section 90 positive succession witnesses -/
+
+/-- The Deputy President is the first acting office-bearer when available. -/
+def section90_deputy_president_succession_witness : ActingPresidentSuccession where
+  presidentAbsentFromRepublic := True
+  presidentOtherwiseUnable := False
+  presidentialOfficeVacant := False
+  source := .deputyPresident
+  deputyPresidentUnavailable := False
+  presidentDesignatedMinisterUnavailable := False
+  cabinetDesignatedMinisterUnavailable := False
+  sourceIsDulyDesignated := True
+  speakerActsPendingAssemblyDesignation := False
+  assemblyHasDesignatedAnotherMember := False
+  speakerContinuesActing := False
+
+theorem section90_deputy_president_succession_witness_is_valid :
+    section90_deputy_president_succession_witness.valid := by
+  simp [ActingPresidentSuccession.valid, ActingPresidentSuccession.triggered,
+    section90_deputy_president_succession_witness]
+
+/-- A President-designated Minister acts only after the Deputy President
+is unavailable and while the designated Minister remains available. -/
+def section90_president_designated_minister_succession_witness :
+    ActingPresidentSuccession where
+  presidentAbsentFromRepublic := False
+  presidentOtherwiseUnable := True
+  presidentialOfficeVacant := False
+  source := .ministerDesignatedByPresident
+  deputyPresidentUnavailable := True
+  presidentDesignatedMinisterUnavailable := False
+  cabinetDesignatedMinisterUnavailable := False
+  sourceIsDulyDesignated := True
+  speakerActsPendingAssemblyDesignation := False
+  assemblyHasDesignatedAnotherMember := False
+  speakerContinuesActing := False
+
+theorem section90_president_designated_minister_succession_witness_is_valid :
+    section90_president_designated_minister_succession_witness.valid := by
+  simp [ActingPresidentSuccession.valid, ActingPresidentSuccession.triggered,
+    section90_president_designated_minister_succession_witness]
+
+/-- A Cabinet-designated Minister acts only after both higher-priority
+sources are unavailable. -/
+def section90_cabinet_designated_minister_succession_witness :
+    ActingPresidentSuccession where
+  presidentAbsentFromRepublic := False
+  presidentOtherwiseUnable := False
+  presidentialOfficeVacant := True
+  source := .ministerDesignatedByCabinet
+  deputyPresidentUnavailable := True
+  presidentDesignatedMinisterUnavailable := True
+  cabinetDesignatedMinisterUnavailable := False
+  sourceIsDulyDesignated := True
+  speakerActsPendingAssemblyDesignation := False
+  assemblyHasDesignatedAnotherMember := False
+  speakerContinuesActing := False
+
+theorem section90_cabinet_designated_minister_succession_witness_is_valid :
+    section90_cabinet_designated_minister_succession_witness.valid := by
+  simp [ActingPresidentSuccession.valid, ActingPresidentSuccession.triggered,
+    section90_cabinet_designated_minister_succession_witness]
+
+/-- The Speaker is the final, provisional source while the Assembly has
+not yet designated another member. -/
+def section90_speaker_succession_witness : ActingPresidentSuccession where
+  presidentAbsentFromRepublic := False
+  presidentOtherwiseUnable := False
+  presidentialOfficeVacant := True
+  source := .speakerPendingAssemblyDesignation
+  deputyPresidentUnavailable := True
+  presidentDesignatedMinisterUnavailable := True
+  cabinetDesignatedMinisterUnavailable := True
+  sourceIsDulyDesignated := True
+  speakerActsPendingAssemblyDesignation := True
+  assemblyHasDesignatedAnotherMember := False
+  speakerContinuesActing := True
+
+theorem section90_speaker_succession_witness_is_valid :
+    section90_speaker_succession_witness.valid := by
+  simp [ActingPresidentSuccession.valid, ActingPresidentSuccession.triggered,
+    section90_speaker_succession_witness]
+
+/-- No acting succession is activated without one of the three
+constitutional triggers. -/
+def section90_no_trigger_countermodel : ActingPresidentSuccession where
+  presidentAbsentFromRepublic := False
+  presidentOtherwiseUnable := False
+  presidentialOfficeVacant := False
+  source := .deputyPresident
+  deputyPresidentUnavailable := False
+  presidentDesignatedMinisterUnavailable := False
+  cabinetDesignatedMinisterUnavailable := False
+  sourceIsDulyDesignated := True
+  speakerActsPendingAssemblyDesignation := False
+  assemblyHasDesignatedAnotherMember := False
+  speakerContinuesActing := False
+
+theorem section90_no_trigger_countermodel_is_invalid :
+    ¬ section90_no_trigger_countermodel.valid := by
+  simp [ActingPresidentSuccession.valid, ActingPresidentSuccession.triggered,
+    section90_no_trigger_countermodel]
+
+/-! ### Section 90 solemn-affirmation witness -/
+
+/-- Schedule 2's solemn affirmation is a valid alternative to an oath.
+The oath-only closing words are absent, as the schedule requires. -/
+def section90_prior_acting_president_affirmation : Schedule2PresidentOath where
+  officeholder := .actingPresident
+  mode := .solemnAffirmation
+  takenBeforeAssumption := True
+  administeredByChiefJusticeOrDesignatedJudge := True
+  faithfulToRepublic := True
+  obeyObserveUpholdMaintainConstitutionAndOtherLaw := True
+  promoteAllThatAdvancesRepublicAndOpposeHarm := True
+  beTrueAndFaithfulCounsellor := True
+  dischargeDutiesWithStrengthTalentKnowledgeAbilityAndConscience := True
+  doJusticeToAll := True
+  devoteToWellbeingOfRepublicAndAllItsPeople := True
+  soHelpMeGodWhenOath := False
+
+theorem section90_prior_acting_president_affirmation_is_valid :
+    section90_prior_acting_president_affirmation.valid := by
+  simp [Schedule2PresidentOath.valid, Schedule2PresidentOath.commitmentsValid,
+    section90_prior_acting_president_affirmation]
+
+/-- An Acting President who previously affirmed in the same inter-election
+period need not repeat the affirmation before the next elected President
+assumes office. -/
+def section90_prior_affirmation_same_inter_election_period :
+    ActingPresidentAuthority where
+  hasPresidentialResponsibilitiesPowersAndFunctions := True
+  assumesFunctions := True
+  schedule2Oath :=
+    { section90_prior_acting_president_affirmation with
+      takenBeforeAssumption := False }
+  previouslySwornOrAffirmedInSameInterElectionPeriod := True
+  nextElectedPresidentHasAssumedOffice := False
+  repeatsOath := False
+
+theorem section90_prior_affirmation_same_inter_election_period_is_valid :
+    section90_prior_affirmation_same_inter_election_period.valid := by
+  simp [ActingPresidentAuthority.valid,
+    Schedule2PresidentOath.commitmentsValid,
+    section90_prior_affirmation_same_inter_election_period,
+    section90_prior_acting_president_affirmation]
 
 /-- Section 91: the Deputy President must be selected from the Assembly,
 and no more than two Ministers may be selected from outside it. -/
