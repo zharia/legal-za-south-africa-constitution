@@ -665,10 +665,13 @@ theorem section206_provincial_police_oversight
     p.mustMakeRecommendationsToCabinetMember ∧
     p.independentComplaintsBodyEstablishedByNationalLegislation ∧
     (p.complaintLodgedByProvincialExecutive →
+      p.complaintConcernsAllegedPoliceMisconductOrOffence ∧
       p.independentComplaintsBodyInvestigatesProvincialComplaint) ∧
     p.nationalLawProvidesMunicipalPoliceServiceFramework ∧
     p.intergovernmentalPoliceCoordinationCommitteeEstablished ∧
-    p.provincialLegislatureMayRequireCommissionerToAppear := h
+    p.provincialLegislatureMayRequireCommissionerToAppear ∧
+    (p.provincialLegislatureActuallyRequiresCommissionerToAppear →
+      p.provincialLegislatureMayRequireCommissionerToAppear) := h
 
 /-- Provincial oversight entitlements and discretionary powers do not
 require the province to exercise every available oversight function. -/
@@ -798,7 +801,8 @@ theorem section206_complaint_triggers_investigation
     p.independentComplaintsBodyInvestigatesProvincialComplaint :=
   by
     rcases h with ⟨_, _, _, _, _, _, _, _, _, hEstablished, hComplaintRule, _, _, _, _⟩
-    exact ⟨hEstablished, hComplaintRule hComplaint⟩
+    exact ⟨hEstablished, (hComplaintRule hComplaint).1,
+      (hComplaintRule hComplaint).2⟩
 
 /-- Section 207: national and provincial commissioner appointment, command,
 mediation, reporting and the provincial executive's loss-of-confidence route. -/
