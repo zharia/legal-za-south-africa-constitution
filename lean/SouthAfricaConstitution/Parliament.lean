@@ -14149,6 +14149,10 @@ structure Section76ConstitutionalOfficeBearerVote where
 
 def Section76ConstitutionalOfficeBearerVote.valid
     (v : Section76ConstitutionalOfficeBearerVote) : Prop :=
+  v.initialVotesFor ≤ v.initialTotalMembers ∧
+  v.initialTotalMembers > 0 ∧
+  v.mediationVotesFor ≤ v.mediationTotalMembers ∧
+  v.mediationTotalMembers > 0 ∧
   (v.billEnvisagedInSection42_6 ∧ v.assemblyBillPassedOnInitialVote →
     2 * v.initialVotesFor > v.initialTotalMembers) ∧
   (v.billEnvisagedInSection42_6 ∧ v.assemblyBillPassedAfterMediationReferral →
@@ -14163,7 +14167,7 @@ theorem section76_5_section42_6_initial_passage_requires_member_majority
     (hCovered : v.billEnvisagedInSection42_6)
     (hPassed : v.assemblyBillPassedOnInitialVote) :
     2 * v.initialVotesFor > v.initialTotalMembers :=
-  h.1 ⟨hCovered, hPassed⟩
+  h.2.2.2.2.1 ⟨hCovered, hPassed⟩
 
 /-- Eliminate the route equality first, so the dependent voting match reduces
 to the subsection 76(1)(g)/(h) majority branch. -/
@@ -14173,7 +14177,7 @@ theorem section76_5_g_h_mediation_passage_requires_member_majority
     (hPassed : v.assemblyBillPassedAfterMediationReferral)
     (hRoute : v.mediationCommitteeRoute = .subsection1_g_or_h) :
     2 * v.mediationVotesFor > v.mediationTotalMembers := by
-  have hThreshold := h.2 ⟨hCovered, hPassed⟩
+  have hThreshold := h.2.2.2.2.2 ⟨hCovered, hPassed⟩
   cases route : v.mediationCommitteeRoute with
   | subsection1_g_or_h =>
       simpa [route] using hThreshold
@@ -15613,6 +15617,7 @@ a majority of all Assembly members; paragraphs (e), (i) and (j) require
 two thirds. This enum prevents treating the threshold as an unqualified
 boolean disconnected from the subsection's route. -/
 inductive Section76FiveRoute where
+  | initial
   | paragraphGOrH
   | paragraphE_I_or_J
   deriving DecidableEq, Repr
@@ -15624,6 +15629,7 @@ structure Section76FiveVote where
 
 def Section76FiveVote.thresholdMet (v : Section76FiveVote) : Prop :=
   match v.route with
+  | .initial => v.votesFor * 2 > v.totalAssemblyMembers
   | .paragraphGOrH => v.votesFor * 2 > v.totalAssemblyMembers
   | .paragraphE_I_or_J => v.votesFor * 3 ≥ v.totalAssemblyMembers * 2
 
@@ -15631,6 +15637,29 @@ def Section76FiveVote.valid (v : Section76FiveVote) : Prop :=
   v.totalAssemblyMembers > 0 ∧
   v.votesFor ≤ v.totalAssemblyMembers ∧
   v.thresholdMet
+
+/-- Exact initial majority witness for the section 42(6) route. -/
+def section76_five_vote_initial_exact_majority_witness : Section76FiveVote where
+  route := .initial
+  votesFor := 6
+  totalAssemblyMembers := 10
+
+theorem section76_five_vote_initial_exact_majority_is_valid :
+    section76_five_vote_initial_exact_majority_witness.valid := by
+  simp [Section76FiveVote.valid, Section76FiveVote.thresholdMet,
+    section76_five_vote_initial_exact_majority_witness]
+
+/-- Countermodel: five of ten members is not a majority on the initial
+section 42(6) vote. -/
+def section76_five_vote_initial_no_majority_countermodel : Section76FiveVote where
+  route := .initial
+  votesFor := 5
+  totalAssemblyMembers := 10
+
+theorem section76_five_vote_initial_no_majority_is_invalid :
+    ¬ section76_five_vote_initial_no_majority_countermodel.valid := by
+  simp [Section76FiveVote.valid, Section76FiveVote.thresholdMet,
+    section76_five_vote_initial_no_majority_countermodel]
 
 /-- Exact strict-majority witness for the subsection (1)(g)/(h) route. -/
 def section76_five_vote_g_h_exact_majority_witness : Section76FiveVote where
