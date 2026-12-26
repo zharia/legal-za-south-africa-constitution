@@ -1571,6 +1571,34 @@ theorem section193_prescribed_qualification_must_be_met :
   simp [Chapter9AppointmentQualifications.valid,
     section193_prescribed_qualification_not_met]
 
+def section193_recommendation_without_civil_society_requirement :
+    NationalAssemblyAppointmentRecommendation where
+  category := .publicProtectorOrAuditorGeneral
+  votesFor := 240
+  totalAssemblyMembers := 400
+  nominatedByProportionallyComposedCommittee := True
+  presidentAppointsOnAssemblyRecommendation := True
+  otherCommissionAppointmentProcedureUnderNationalLaw := False
+  civilSocietyInvolvementMayBeProvided := False
+
+def section193_recommendation_with_civil_society_option :
+    NationalAssemblyAppointmentRecommendation where
+  category := .publicProtectorOrAuditorGeneral
+  votesFor := 240
+  totalAssemblyMembers := 400
+  nominatedByProportionallyComposedCommittee := True
+  presidentAppointsOnAssemblyRecommendation := True
+  otherCommissionAppointmentProcedureUnderNationalLaw := False
+  civilSocietyInvolvementMayBeProvided := True
+
+theorem section193_civil_society_involvement_is_permissive :
+    section193_recommendation_without_civil_society_requirement.valid ∧
+    section193_recommendation_with_civil_society_option.valid := by
+  simp [NationalAssemblyAppointmentRecommendation.valid,
+    NationalAssemblyAppointmentRecommendation.thresholdMet,
+    section193_recommendation_without_civil_society_requirement,
+    section193_recommendation_with_civil_society_option]
+
 /-- Section 193(2): broad racial and gender composition are considerations,
 not mechanically imposed quotas. -/
 theorem section193_commission_representation_consideration
