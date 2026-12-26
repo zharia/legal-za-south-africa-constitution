@@ -14839,6 +14839,118 @@ theorem section76_2_j_council_version_without_fallback_is_invalid :
   simp [Section76BillMediation.valid, Section76BillMediation.outcomeRule,
     section76_2_j_council_version_without_fallback_countermodel]
 
+/-- Positive lapse route under section 76(1)(i): the Council does not
+pass the Assembly version and the Assembly does not exercise the two-thirds
+fallback. -/
+def section76_1_i_no_fallback_lapse_witness : Section76BillMediation where
+  originatedInNationalAssembly := True
+  mediationCommitteeAgreed := True
+  daysInMediation := 20
+  outcome := .nationalAssemblyVersion
+  nationalAssemblyPassesVersion := False
+  councilPassesVersion := False
+  nationalAssemblyRepassesWithTwoThirds := False
+  nationalAssemblyRepassesOriginalBillWithTwoThirds := False
+  billLapses := True
+
+theorem section76_1_i_no_fallback_lapse_is_valid :
+    section76_1_i_no_fallback_lapse_witness.valid := by
+  simp [Section76BillMediation.valid, Section76BillMediation.outcomeRule,
+    section76_1_i_no_fallback_lapse_witness]
+
+/-- Positive lapse route under section 76(1)(j): the Assembly does not
+pass the Council version and does not repass the original Bill by two thirds. -/
+def section76_1_j_no_fallback_lapse_witness : Section76BillMediation where
+  originatedInNationalAssembly := True
+  mediationCommitteeAgreed := True
+  daysInMediation := 20
+  outcome := .councilVersion
+  nationalAssemblyPassesVersion := False
+  councilPassesVersion := True
+  nationalAssemblyRepassesWithTwoThirds := False
+  nationalAssemblyRepassesOriginalBillWithTwoThirds := False
+  billLapses := True
+
+theorem section76_1_j_no_fallback_lapse_is_valid :
+    section76_1_j_no_fallback_lapse_witness.valid := by
+  simp [Section76BillMediation.valid, Section76BillMediation.outcomeRule,
+    section76_1_j_no_fallback_lapse_witness]
+
+/-- Positive lapse route under section 76(1)(h)/(i)/(j): neither House
+passes the alternative version and neither fallback is exercised. -/
+def section76_1_h_no_fallback_lapse_witness : Section76BillMediation where
+  originatedInNationalAssembly := True
+  mediationCommitteeAgreed := True
+  daysInMediation := 20
+  outcome := .alternativeVersion
+  nationalAssemblyPassesVersion := False
+  councilPassesVersion := False
+  nationalAssemblyRepassesWithTwoThirds := False
+  nationalAssemblyRepassesOriginalBillWithTwoThirds := False
+  billLapses := True
+
+theorem section76_1_h_no_fallback_lapse_is_valid :
+    section76_1_h_no_fallback_lapse_witness.valid := by
+  simp [Section76BillMediation.valid, Section76BillMediation.outcomeRule,
+    Section76BillMediation.alternativeVersionFallback,
+    section76_1_h_no_fallback_lapse_witness]
+
+/-- Positive lapse route under section 76(2)(j), importing subsection
+(1)(i): the Council fails to pass the Assembly version and no fallback occurs. -/
+def section76_2_j_g_no_fallback_lapse_witness : Section76BillMediation where
+  originatedInNationalAssembly := False
+  mediationCommitteeAgreed := True
+  daysInMediation := 20
+  outcome := .nationalAssemblyVersion
+  nationalAssemblyPassesVersion := False
+  councilPassesVersion := False
+  nationalAssemblyRepassesWithTwoThirds := False
+  nationalAssemblyRepassesOriginalBillWithTwoThirds := False
+  billLapses := True
+
+theorem section76_2_j_g_no_fallback_lapse_is_valid :
+    section76_2_j_g_no_fallback_lapse_witness.valid := by
+  simp [Section76BillMediation.valid, Section76BillMediation.outcomeRule,
+    section76_2_j_g_no_fallback_lapse_witness]
+
+/-- Positive lapse route under section 76(2)(j), importing subsection
+(1)(j): the Assembly fails to pass the Council version and no original-Bill
+fallback occurs. -/
+def section76_2_j_f_no_fallback_lapse_witness : Section76BillMediation where
+  originatedInNationalAssembly := False
+  mediationCommitteeAgreed := True
+  daysInMediation := 20
+  outcome := .councilVersion
+  nationalAssemblyPassesVersion := False
+  councilPassesVersion := True
+  nationalAssemblyRepassesWithTwoThirds := False
+  nationalAssemblyRepassesOriginalBillWithTwoThirds := False
+  billLapses := True
+
+theorem section76_2_j_f_no_fallback_lapse_is_valid :
+    section76_2_j_f_no_fallback_lapse_witness.valid := by
+  simp [Section76BillMediation.valid, Section76BillMediation.outcomeRule,
+    section76_2_j_f_no_fallback_lapse_witness]
+
+/-- Positive lapse route under section 76(2)(h)/(j): neither House passes
+the alternative version and neither imported fallback is exercised. -/
+def section76_2_j_h_no_fallback_lapse_witness : Section76BillMediation where
+  originatedInNationalAssembly := False
+  mediationCommitteeAgreed := True
+  daysInMediation := 20
+  outcome := .alternativeVersion
+  nationalAssemblyPassesVersion := False
+  councilPassesVersion := False
+  nationalAssemblyRepassesWithTwoThirds := False
+  nationalAssemblyRepassesOriginalBillWithTwoThirds := False
+  billLapses := True
+
+theorem section76_2_j_h_no_fallback_lapse_is_valid :
+    section76_2_j_h_no_fallback_lapse_witness.valid := by
+  simp [Section76BillMediation.valid, Section76BillMediation.outcomeRule,
+    Section76BillMediation.alternativeVersionFallback,
+    section76_2_j_h_no_fallback_lapse_witness]
+
 /-- Countermodel: neither House passes an alternative version and neither
 two-thirds fallback is exercised, but the Council-originated Bill is not
 lapsed as subsection (2)(j) requires. -/
