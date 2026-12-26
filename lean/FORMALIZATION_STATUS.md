@@ -415,3 +415,8 @@ Exact-head workflow 8082 passed all 37 Lean targets and repository guards on com
 ## Section 90 formalisation checkpoint — 26 December 2026
 
 The Section 90 model now explicitly covers prior swearing or solemn affirmation for subsection (4)'s non-repetition dispensation. Added positive witnesses for all four succession tiers, a no-trigger countermodel, and a Schedule 2 affirmation witness with the oath-only closing words false. Lean workflow 8087 passed all 37 targets and guards on code commit `7f385725fa4f32fca4a0aea19929f4641139cc4b`. All eight audit rows and eight remediation entries are synchronised (audit `c1e2aa3ca6c75db9188febb9d777bf6151b1b195`; queue `c9956b968bc75d5f028d2dfd23d86257f7c6791b`). Exact-head CI after documentation updates remains required. Section 90 remains PARTIAL under the Chapter 5 doctrinal-review gate and HISTORICAL_SOURCE_ONLY.
+
+
+## Section 90 remediation-queue correction — 26 December 2026
+
+Workflow 8093 built all Lean targets and passed all checks before the remediation-queue parity guard found eight Section 90 rows with misaligned columns. The queue was repaired from the matching audit rows in commit `01766deae69775cc89fd4d18be4f3e60d5fc673a`; line ranges, summaries, declaration references and evidence gaps are restored. Exact-head verification of the corrected queue and documentation remains pending. No Section 90 promotion is claimed.
