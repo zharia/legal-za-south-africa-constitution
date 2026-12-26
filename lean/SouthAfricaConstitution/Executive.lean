@@ -2625,8 +2625,9 @@ theorem section89_removal_requires_resolution_ground_and_two_thirds
     (r : PresidentialRemoval) (h : r.valid)
     (hRemoval : r.removalOccurs) :
     r.resolutionAdopted ∧ r.groundEstablished ∧
-      r.votesFor * 3 ≥ r.totalAssemblyMembers * 2 :=
-  h.1 hRemoval
+      r.votesFor * 3 ≥ r.totalAssemblyMembers * 2 := by
+  rcases h.1 hRemoval with ⟨hResolution, hGround, hThreshold, _hBound⟩
+  exact ⟨hResolution, hGround, hThreshold⟩
 
 /-- Vote counts are bounded by the total membership denominator; a
 supporting-vote record cannot contain more votes than members. -/
