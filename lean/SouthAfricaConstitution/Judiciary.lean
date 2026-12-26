@@ -155,7 +155,6 @@ structure ConstitutionalCourtComposition where
   deputyChiefJusticeCount : Nat
   otherJudgesCount : Nat
   judgesHearingMatter : Nat
-  atLeastFourWereJudgesAtAppointment : Prop
 
 def ConstitutionalCourtComposition.valid
     (c : ConstitutionalCourtComposition) : Prop :=
@@ -163,8 +162,29 @@ def ConstitutionalCourtComposition.valid
   c.otherJudgesCount = 9 ∧
   c.judgesHearingMatter ≥ 8 ∧
   c.judgesHearingMatter ≤
-    c.chiefJusticeCount + c.deputyChiefJusticeCount + c.otherJudgesCount ∧
-  c.atLeastFourWereJudgesAtAppointment
+    c.chiefJusticeCount + c.deputyChiefJusticeCount + c.otherJudgesCount
+
+/-- Section 167(1)–(2) do not contain the separate four-prior-judges
+qualification. That requirement is modelled under section 174(5). -/
+def section167_valid_eight_judge_panel : ConstitutionalCourtComposition where
+  chiefJusticeCount := 1
+  deputyChiefJusticeCount := 1
+  otherJudgesCount := 9
+  judgesHearingMatter := 8
+
+theorem section167_eight_judge_panel_is_valid :
+    section167_valid_eight_judge_panel.valid := by
+  simp [ConstitutionalCourtComposition.valid, section167_valid_eight_judge_panel]
+
+def section167_seven_judge_panel : ConstitutionalCourtComposition where
+  chiefJusticeCount := 1
+  deputyChiefJusticeCount := 1
+  otherJudgesCount := 9
+  judgesHearingMatter := 7
+
+theorem section167_seven_judge_panel_is_invalid :
+    ¬ section167_seven_judge_panel.valid := by
+  simp [ConstitutionalCourtComposition.valid, section167_seven_judge_panel]
 
 /-- Ontology: `ZA-CONST:Competence` and `ZA-CONST:Power`. The Constitutional Court is the highest court; it decides constitutional
 matters and other matters meeting the constitutional leave threshold. -/
@@ -172,43 +192,98 @@ structure ConstitutionalCourtJurisdiction where
   highestCourt : Prop
   constitutionalMatter : Prop
   nonConstitutionalMatter : Prop
-  leaveToAppealGranted : Prop
+  leaveGrantedByConstitutionalCourt : Prop
   arguablePointOfLawOfGeneralPublicImportance : Prop
+  oughtToBeConsideredByConstitutionalCourt : Prop
   finalDecisionOnOwnJurisdiction : Prop
 
 def ConstitutionalCourtJurisdiction.withinPower
     (j : ConstitutionalCourtJurisdiction) : Prop :=
   j.highestCourt ∧ j.finalDecisionOnOwnJurisdiction ∧
   (j.constitutionalMatter ∨
-    (j.nonConstitutionalMatter ∧ j.leaveToAppealGranted ∧
-      j.arguablePointOfLawOfGeneralPublicImportance))
+    (j.nonConstitutionalMatter ∧ ¬ j.constitutionalMatter ∧
+      j.leaveGrantedByConstitutionalCourt ∧
+      j.arguablePointOfLawOfGeneralPublicImportance ∧
+      j.oughtToBeConsideredByConstitutionalCourt))
 
-/-- Section 167(4)–(7): exclusive Constitutional Court jurisdiction,
-finality, direct access and the breadth of a constitutional matter. -/
+/-- Section 167(4)–(6): exclusive jurisdiction, final decisions on the
+specified constitutional questions, and mandatory direct-access/direct-appeal
+routes with case-specific interests-of-justice and leave conditions. -/
 structure ConstitutionalCourtExclusiveJurisdiction where
+  onlyConstitutionalCourtMayExerciseListedPowers : Prop
   decidesNationalOrProvincialOrganStatusPowersOrFunctionsDisputes : Prop
   decidesBillsOnlyUnderSections79Or121 : Prop
   decidesApplicationsUnderSections80Or122 : Prop
   decidesConstitutionalAmendmentValidity : Prop
   decidesParliamentOrPresidentConstitutionalFailure : Prop
   certifiesProvincialConstitutionsUnderSection144 : Prop
-  finalDecisionOnActsAndPresidentialConduct : Prop
-  directAccessOrAppealInInterestsOfJustice : Prop
-  leaveGrantedForDirectAccessOrAppeal : Prop
-  constitutionalMatterInvolvesInterpretationProtectionOrEnforcement : Prop
+  finalDecisionOnActsOfParliamentConstitutionality : Prop
+  finalDecisionOnProvincialActsConstitutionality : Prop
+  finalDecisionOnPresidentialConductConstitutionality : Prop
+  nationalLegislationOrCourtRulesAllowDirectAccess : Prop
+  nationalLegislationOrCourtRulesAllowDirectAppeal : Prop
+  directAccessOccurs : Prop
+  directAppealOccurs : Prop
+  directAccessIsInInterestsOfJustice : Prop
+  directAppealIsInInterestsOfJustice : Prop
+  leaveGrantedByConstitutionalCourt : Prop
 
 def ConstitutionalCourtExclusiveJurisdiction.valid
     (j : ConstitutionalCourtExclusiveJurisdiction) : Prop :=
+  j.onlyConstitutionalCourtMayExerciseListedPowers ∧
   j.decidesNationalOrProvincialOrganStatusPowersOrFunctionsDisputes ∧
   j.decidesBillsOnlyUnderSections79Or121 ∧
   j.decidesApplicationsUnderSections80Or122 ∧
   j.decidesConstitutionalAmendmentValidity ∧
   j.decidesParliamentOrPresidentConstitutionalFailure ∧
   j.certifiesProvincialConstitutionsUnderSection144 ∧
-  j.finalDecisionOnActsAndPresidentialConduct ∧
-  (j.directAccessOrAppealInInterestsOfJustice →
-    j.leaveGrantedForDirectAccessOrAppeal) ∧
-  j.constitutionalMatterInvolvesInterpretationProtectionOrEnforcement
+  j.finalDecisionOnActsOfParliamentConstitutionality ∧
+  j.finalDecisionOnProvincialActsConstitutionality ∧
+  j.finalDecisionOnPresidentialConductConstitutionality ∧
+  j.nationalLegislationOrCourtRulesAllowDirectAccess ∧
+  j.nationalLegislationOrCourtRulesAllowDirectAppeal ∧
+  (j.directAccessOccurs →
+    j.directAccessIsInInterestsOfJustice ∧
+      j.leaveGrantedByConstitutionalCourt) ∧
+  (j.directAppealOccurs →
+    j.directAppealIsInInterestsOfJustice ∧
+      j.leaveGrantedByConstitutionalCourt)
+
+/-- Section 167(7): "includes" creates a minimum inclusive definition,
+not an exhaustive biconditional. -/
+structure ConstitutionalMatterDefinition where
+  issueInvolvesInterpretation : Prop
+  issueInvolvesProtection : Prop
+  issueInvolvesEnforcement : Prop
+  isConstitutionalMatter : Prop
+
+def ConstitutionalMatterDefinition.includes
+    (m : ConstitutionalMatterDefinition) : Prop :=
+  (m.issueInvolvesInterpretation ∨
+    m.issueInvolvesProtection ∨
+    m.issueInvolvesEnforcement) → m.isConstitutionalMatter
+
+/-- Section 167(5): confirmation by the Constitutional Court is required
+before an invalidity order from any of the three specified superior-court
+sources, concerning any of the listed constitutional objects, has force. -/
+structure ConstitutionalInvalidityConfirmation where
+  orderBySupremeCourtOfAppeal : Prop
+  orderByHighCourtOfSouthAfrica : Prop
+  orderByCourtOfSimilarStatus : Prop
+  orderDeclaresActOfParliamentInvalid : Prop
+  orderDeclaresProvincialActInvalid : Prop
+  orderDeclaresPresidentialConductInvalid : Prop
+  confirmedByConstitutionalCourt : Prop
+
+def ConstitutionalInvalidityConfirmation.hasForce
+    (c : ConstitutionalInvalidityConfirmation) : Prop :=
+  ((c.orderBySupremeCourtOfAppeal ∨
+      c.orderByHighCourtOfSouthAfrica ∨
+      c.orderByCourtOfSimilarStatus) ∧
+    (c.orderDeclaresActOfParliamentInvalid ∨
+      c.orderDeclaresProvincialActInvalid ∨
+      c.orderDeclaresPresidentialConductInvalid)) →
+    c.confirmedByConstitutionalCourt
 
 /-- Section 168: the Supreme Court of Appeal's ordinary jurisdiction is
 appellate, subject to statutory exceptions and referrals. -/
@@ -308,17 +383,6 @@ def ConstitutionalMatterRemedy.compliant
 
 /-- Certain constitutional invalidity orders require Constitutional Court
 confirmation before they have force. -/
-structure ConstitutionalInvalidityConfirmation where
-  orderBySupremeCourtOfAppealOrHighCourtOrSimilarStatus : Prop
-  orderDeclaresNationalOrProvincialActOrPresidentialConductInvalid : Prop
-  confirmedByConstitutionalCourt : Prop
-
-def ConstitutionalInvalidityConfirmation.hasForce
-    (c : ConstitutionalInvalidityConfirmation) : Prop :=
-  (c.orderBySupremeCourtOfAppealOrHighCourtOrSimilarStatus ∧
-    c.orderDeclaresNationalOrProvincialActOrPresidentialConductInvalid) →
-    c.confirmedByConstitutionalCourt
-
 /-- Section 174: judicial appointments require appropriately qualified and
 fit persons and the constitutionally specified Judicial Service Commission
 advice/consultation route. -/
@@ -1068,47 +1132,101 @@ theorem section166_five_constitutional_court_classes_are_enumerated :
         .otherStatutoryOrRecognisedCourt ] := by
   rfl
 
-/-- Section 167(1)–(2): composition and minimum hearing panel. -/
+/-- Section 167(1)–(2): composition and minimum hearing panel. The
+four-prior-judges rule is not imported here; it belongs to section 174(5). -/
 theorem section167_composition_and_minimum_panel
     (c : ConstitutionalCourtComposition) (h : c.valid) :
     c.chiefJusticeCount = 1 ∧ c.deputyChiefJusticeCount = 1 ∧
-      c.otherJudgesCount = 9 ∧ c.judgesHearingMatter ≥ 8 := by
-  rcases h with ⟨h1, h2, h3, h4, h5, h6⟩
-  exact ⟨h1, h2, h3, h4⟩
+      c.otherJudgesCount = 9 ∧ c.judgesHearingMatter ≥ 8 ∧
+      c.judgesHearingMatter ≤ 11 := by
+  rcases h with ⟨h1, h2, h3, h4, h5⟩
+  exact ⟨h1, h2, h3, h4, by omega⟩
 
-/-- Section 167(3): ordinary Constitutional Court jurisdiction. -/
+/-- Section 167(3): a non-constitutional matter requires leave, an
+arguable point of law of general public importance, and that the point ought
+to be considered by the Constitutional Court. -/
 theorem section167_constitutional_court_jurisdiction
     (j : ConstitutionalCourtJurisdiction) (h : j.withinPower) :
     j.highestCourt ∧ j.finalDecisionOnOwnJurisdiction ∧
       (j.constitutionalMatter ∨
-        (j.nonConstitutionalMatter ∧ j.leaveToAppealGranted ∧
-          j.arguablePointOfLawOfGeneralPublicImportance)) := h
+        (j.nonConstitutionalMatter ∧ ¬ j.constitutionalMatter ∧
+          j.leaveGrantedByConstitutionalCourt ∧
+          j.arguablePointOfLawOfGeneralPublicImportance ∧
+          j.oughtToBeConsideredByConstitutionalCourt)) := h
 
-/-- Section 167(4): enumerated exclusive jurisdiction categories. -/
+/-- Section 167(4): the six enumerated powers are exclusive to the
+Constitutional Court. -/
 theorem section167_exclusive_jurisdiction_categories
     (j : ConstitutionalCourtExclusiveJurisdiction) (h : j.valid) :
-    j.decidesNationalOrProvincialOrganStatusPowersOrFunctionsDisputes ∧
+    j.onlyConstitutionalCourtMayExerciseListedPowers ∧
+      j.decidesNationalOrProvincialOrganStatusPowersOrFunctionsDisputes ∧
       j.decidesBillsOnlyUnderSections79Or121 ∧
       j.decidesApplicationsUnderSections80Or122 ∧
       j.decidesConstitutionalAmendmentValidity ∧
       j.decidesParliamentOrPresidentConstitutionalFailure ∧
-      j.certifiesProvincialConstitutionsUnderSection144 ∧
-      j.finalDecisionOnActsAndPresidentialConduct := by
-  rcases h with ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9⟩
-  exact ⟨h1, h2, h3, h4, h5, h6, h7⟩
+      j.certifiesProvincialConstitutionsUnderSection144 := by
+  rcases h with ⟨hOnly, h1, h2, h3, h4, h5, h6, _, _, _, _, _, _, _⟩
+  exact ⟨hOnly, h1, h2, h3, h4, h5, h6⟩
 
-/-- Section 167(6): direct access/appeal is conditional on leave. -/
+/-- Section 167(5): final constitutional decisions cover Acts of Parliament,
+provincial Acts and conduct of the President as separate subjects. -/
+theorem section167_final_constitutionality_decisions_cover_three_subjects
+    (j : ConstitutionalCourtExclusiveJurisdiction) (h : j.valid) :
+    j.finalDecisionOnActsOfParliamentConstitutionality ∧
+      j.finalDecisionOnProvincialActsConstitutionality ∧
+      j.finalDecisionOnPresidentialConductConstitutionality := by
+  rcases h with ⟨_, _, _, _, _, _, _, hNational, hProvincial, hPresident,
+    _, _, _, _⟩
+  exact ⟨hNational, hProvincial, hPresident⟩
+
+/-- Section 167(5): an invalidity order from a listed court concerning a
+listed constitutional object has no force until the Constitutional Court
+confirms it. -/
+theorem section167_invalidity_order_requires_confirmation
+    (c : ConstitutionalInvalidityConfirmation)
+    (hForce : c.hasForce)
+    (hSource : c.orderBySupremeCourtOfAppeal ∨
+      c.orderByHighCourtOfSouthAfrica ∨ c.orderByCourtOfSimilarStatus)
+    (hObject : c.orderDeclaresActOfParliamentInvalid ∨
+      c.orderDeclaresProvincialActInvalid ∨
+      c.orderDeclaresPresidentialConductInvalid) :
+    c.confirmedByConstitutionalCourt := hForce ⟨hSource, hObject⟩
+
+/-- Section 167(6): national legislation or Constitutional Court rules must
+provide both direct-access and direct-appeal routes. -/
+theorem section167_rules_must_allow_direct_access_and_direct_appeal
+    (j : ConstitutionalCourtExclusiveJurisdiction) (h : j.valid) :
+    j.nationalLegislationOrCourtRulesAllowDirectAccess ∧
+      j.nationalLegislationOrCourtRulesAllowDirectAppeal := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, hAccess, hAppeal, _, _, _, _⟩
+  exact ⟨hAccess, hAppeal⟩
+
+/-- Section 167(6)(a): direct access is available only in the interests of
+justice and with leave of the Constitutional Court. -/
 theorem section167_direct_access_requires_leave
     (j : ConstitutionalCourtExclusiveJurisdiction) (h : j.valid)
-    (hDirect : j.directAccessOrAppealInInterestsOfJustice) :
-    j.leaveGrantedForDirectAccessOrAppeal := h.2.2.2.2.2.2.2.1 hDirect
+    (hDirect : j.directAccessOccurs) :
+    j.directAccessIsInInterestsOfJustice ∧
+      j.leaveGrantedByConstitutionalCourt :=
+  (h.2.2.2.2.2.2.2.2.2.2.2.2.1 hDirect)
 
-/-- Section 167(7): constitutional matter includes interpretation,
-protection or enforcement of the Constitution. -/
+/-- Section 167(6)(b): a direct appeal is available only in the interests
+of justice and with leave of the Constitutional Court. -/
+theorem section167_direct_appeal_requires_leave
+    (j : ConstitutionalCourtExclusiveJurisdiction) (h : j.valid)
+    (hDirect : j.directAppealOccurs) :
+    j.directAppealIsInInterestsOfJustice ∧
+      j.leaveGrantedByConstitutionalCourt :=
+  (h.2.2.2.2.2.2.2.2.2.2.2.2.2 hDirect)
+
+/-- Section 167(7): any issue involving interpretation, protection or
+enforcement of the Constitution is included within "constitutional matter".
+This is not an exhaustive definition in the reverse direction. -/
 theorem section167_constitutional_matter_scope
-    (j : ConstitutionalCourtExclusiveJurisdiction) (h : j.valid) :
-    j.constitutionalMatterInvolvesInterpretationProtectionOrEnforcement :=
-  h.2.2.2.2.2.2.2.2
+    (m : ConstitutionalMatterDefinition) (h : m.includes)
+    (hIssue : m.issueInvolvesInterpretation ∨
+      m.issueInvolvesProtection ∨ m.issueInvolvesEnforcement) :
+    m.isConstitutionalMatter := h hIssue
 
 /-- Section 168(1)–(2): SCA composition and bench size are statutory. -/
 theorem section168_sca_composition_is_statutorily_determined
