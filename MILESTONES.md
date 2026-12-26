@@ -4754,3 +4754,11 @@ Next canonical work: section 46.
 - New aggregate: 623 MODELLED, 997 PARTIAL, 80 UNASSESSED of 1,700 clause/text records. Numbered: 582 MODELLED, 997 PARTIAL. Chapter 4 audit: 297 MODELLED, 26 PARTIAL; numbered clauses: 294 MODELLED, 26 PARTIAL.
 - Section 83 now separates the President's two titles and five affirmative duties, with an integrated witness and independent omission countermodels. It remains PARTIAL pending exact-head CI and open-textured interpretive review.
 - Next provision: section 84.
+
+
+## 26 December 2026 — Section 83–84 formalisation increment
+
+- Section 83's two constitutional titles and five separate affirmative duties are now integrated, with a positive witness and independent omission countermodels.
+- Section 84's eleven enumerated presidential responsibilities are now proven duplicate-free and exhaustive. A universal positive witness schema covers each function; a countermodel rejects an exercise without constitutional or legislative authority. The Act condition for referenda and the appointment-capacity exclusion remain explicit.
+- Section 83's four and Section 84's thirteen clause-audit/remediation rows are synchronised. Both remain PARTIAL pending exact-head CI and their recorded interpretive gaps.
+- Exact-head workflow 8002 on commit aa9f4ff3e691133517b209a50251634174beaf3c is running. Legal currency remains HISTORICAL_SOURCE_ONLY.
