@@ -9228,3 +9228,15 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - Section 89 remains PARTIAL under the Chapter 5 doctrinal-review gate; the formal model does not settle the legal interpretation of the three grounds or the evidence for a real Assembly vote.
 - Next source unit: **section 90 — Acting President**. Audit the existing succession and Schedule 2 oath/affirmation model against every clause, add any missing positive/negative witnesses or distinctions, synchronise the five audit rows and remediation queue, and run exact-head CI.
 - Legal-currency classification remains `HISTORICAL_SOURCE_ONLY`.
+
+
+## 26 December 2026 — Section 90 semantic refinement and audit synchronisation
+
+- Audited section 90 against all eight numbered clause records. The existing model already represented the three activation triggers, four-tier priority, Speaker's provisional status, Acting President powers, Schedule 2 commitments and the inter-election-period non-repetition dispensation.
+- Tightened the subsection (4) vocabulary: renamed `previouslySwornInSameInterElectionPeriod` to `previouslySwornOrAffirmedInSameInterElectionPeriod`. This avoids silently excluding the express solemn-affirmation alternative from the non-repetition rule.
+- Added positive succession witnesses for all four tiers: Deputy President; Minister designated by the President; Minister designated by Cabinet; and Speaker pending Assembly designation. Added a countermodel proving that no acting succession is valid without one of the three constitutional triggers.
+- Added a Schedule 2 solemn-affirmation witness with the oath-only “So help me God” field false, plus a positive same-inter-election-period affirmation witness demonstrating that a prior affirmation can support the subsection (4) non-repetition rule before the next elected President assumes office.
+- The Section 90 Lean code compiled and passed all 37 targets and repository guards in workflow [8087](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51946606056) on code commit `7f385725fa4f32fca4a0aea19929f4641139cc4b`. Deployment workflow 8425 was initiated on the same code commit.
+- Updated all eight Section 90 clause-audit rows and all eight matching remediation-queue entries with the new declarations, renamed field and refined source assessment. Audit commit `c1e2aa3ca6c75db9188febb9d777bf6151b1b195`; queue commit `c9956b968bc75d5f028d2dfd23d86257f7c6791b`.
+- Section 90 remains PARTIAL under the Chapter 5 doctrinal-review gate; the model does not decide disputed facts about absence, inability, vacancy, designation, availability or timing. All legal-currency classifications remain `HISTORICAL_SOURCE_ONLY`.
+- Next: run exact-head CI after the synchronised audit/queue and documentation updates. If all guards pass, advance to section 91.
