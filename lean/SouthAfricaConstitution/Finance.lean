@@ -1157,6 +1157,28 @@ theorem section219_framework_scope_covers_each_constitutional_group :
   simp [RemunerationFrameworkScope.valid,
     section219_complete_remuneration_scope]
 
+def section219_invalid_scope_omits_broadcasting_authority :
+    RemunerationFrameworkScope where
+  frameworkForNationalAssemblyMembers := True
+  frameworkForPermanentNCOPDelegates := True
+  frameworkForCabinetMembers := True
+  frameworkForDeputyMinisters := True
+  frameworkForTraditionalLeaders := True
+  frameworkForTraditionalLeadershipCouncilMembers := True
+  upperLimitsForProvincialLegislatureMembers := True
+  upperLimitsForExecutiveCouncilMembers := True
+  upperLimitsForMunicipalCouncilMembers := True
+  frameworkForJudges := True
+  frameworkForPublicProtector := True
+  frameworkForAuditorGeneral := True
+  frameworkForConstitutionalCommissionMembers := True
+  includesBroadcastingAuthorityMembers := False
+
+theorem section219_framework_must_include_broadcasting_authority :
+    ¬ section219_invalid_scope_omits_broadcasting_authority.valid := by
+  simp [RemunerationFrameworkScope.valid,
+    section219_invalid_scope_omits_broadcasting_authority]
+
 theorem section219_scope_requires_all_constitutional_groups
     (r : RemunerationFrameworkScope) (h : r.valid) :
     r.frameworkForNationalAssemblyMembers ∧
