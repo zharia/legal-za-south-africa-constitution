@@ -1795,3 +1795,11 @@ The global inventory still reports 1,700 canonical clause/text records: 623 MODE
 A composition gap was found between the Electoral Commission's general duty to declare results within the statutory period and the separate model of that period as one that must be as short as reasonably possible. Added `ElectoralCommissionFunctions.fullCompliance` to join both predicates and link the deadline declaration to the Commission's own result-declaration duty. Added a positive witness and a counterexample for an unreasonably long statutory period. Section 190(1) and (1.3) audit/queue rows are synchronised.
 
 The documentation-head CI passed. The code/audit/queue workflow for Section 190 was running when this entry was written; verify the exact current head before proceeding. Continue with the remaining Section 9 audit in canonical order, then Chapter 10. Do not upgrade any clause's status merely because the Lean build succeeds.
+
+## Section 196 appointment/removal follow-up — 26 December 2026
+
+The Public Service Commission appointment model now conditions the appointment route itself: an actual national appointment requires proportional National Assembly committee recommendation and a strict Assembly majority; an actual provincial nominee appointment requires the corresponding provincial committee recommendation and strict provincial-legislature majority. Both require positive membership denominators and prohibit vote counts above membership. Added witnesses at 201/400 and 41/80, plus counterexamples for an overcount and a missing national committee recommendation.
+
+The commissioner-removal route now likewise bounds votes by the actual relevant legislature membership and rejects zero denominators/overcounting, while preserving the committee-finding → legislature-resolution → presidential-action stages. Section 196(8)–(8.2.2) and (11)–(12.2) audit/queue rows have been synchronized.
+
+Section 190's integrated result-deadline proof was repaired and exact-head CI passed at commit `27797ea13dc7cd88c242689c5f86a660fea2078d`. A subsequent Section 196 CI attempt failed before building because Lean toolchain installation received HTTP 503; the failed job was re-run. Confirm that rerun and the latest exact-head workflow before considering the Section 196 changes verified.
