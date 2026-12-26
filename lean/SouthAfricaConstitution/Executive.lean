@@ -1490,6 +1490,159 @@ theorem section83_unity_duty_does_not_entail_constitutional_respect :
       ¬ section83_titles_without_constitutional_duty.upholdsDefendsAndRespectsConstitution := by
   simp [section83_titles_without_constitutional_duty]
 
+/-- Section 83(1)(b) is decomposed into its three distinct verbs. The
+"as the supreme law" qualification attaches to respect for the Constitution
+and is preserved as an explicit predicate rather than an inferred outcome. -/
+structure Section83ConstitutionalDuties where
+  upholdsConstitution : Prop
+  defendsConstitution : Prop
+  respectsConstitutionAsSupremeLaw : Prop
+
+def Section83ConstitutionalDuties.valid
+    (d : Section83ConstitutionalDuties) : Prop :=
+  d.upholdsConstitution ∧
+  d.defendsConstitution ∧
+  d.respectsConstitutionAsSupremeLaw
+
+/-- Section 83(1)(c) separately requires promotion of national unity and
+promotion of that which advances the Republic. -/
+structure Section83UnityAndAdvancementDuties where
+  promotesUnityOfNation : Prop
+  promotesThatWhichAdvancesRepublic : Prop
+
+def Section83UnityAndAdvancementDuties.valid
+    (d : Section83UnityAndAdvancementDuties) : Prop :=
+  d.promotesUnityOfNation ∧ d.promotesThatWhichAdvancesRepublic
+
+/-- Integrated Section 83 role: the two constitutional titles and all five
+affirmative duties are independent components. -/
+structure Section83PresidentialRole where
+  isHeadOfState : Prop
+  isHeadOfNationalExecutive : Prop
+  constitutionalDuties : Section83ConstitutionalDuties
+  unityAndAdvancementDuties : Section83UnityAndAdvancementDuties
+
+def Section83PresidentialRole.valid
+    (p : Section83PresidentialRole) : Prop :=
+  p.isHeadOfState ∧
+  p.isHeadOfNationalExecutive ∧
+  p.constitutionalDuties.valid ∧
+  p.unityAndAdvancementDuties.valid
+
+def section83_complete_presidential_role_witness :
+    Section83PresidentialRole where
+  isHeadOfState := True
+  isHeadOfNationalExecutive := True
+  constitutionalDuties :=
+    { upholdsConstitution := True
+      defendsConstitution := True
+      respectsConstitutionAsSupremeLaw := True }
+  unityAndAdvancementDuties :=
+    { promotesUnityOfNation := True
+      promotesThatWhichAdvancesRepublic := True }
+
+theorem section83_complete_presidential_role_is_valid :
+    section83_complete_presidential_role_witness.valid := by
+  simp [Section83PresidentialRole.valid,
+    Section83ConstitutionalDuties.valid,
+    Section83UnityAndAdvancementDuties.valid,
+    section83_complete_presidential_role_witness]
+
+def section83_omits_uphold_duty_countermodel :
+    Section83PresidentialRole where
+  isHeadOfState := True
+  isHeadOfNationalExecutive := True
+  constitutionalDuties :=
+    { upholdsConstitution := False
+      defendsConstitution := True
+      respectsConstitutionAsSupremeLaw := True }
+  unityAndAdvancementDuties :=
+    { promotesUnityOfNation := True
+      promotesThatWhichAdvancesRepublic := True }
+
+theorem section83_uphold_duty_is_independent :
+    ¬ section83_omits_uphold_duty_countermodel.valid := by
+  simp [Section83PresidentialRole.valid,
+    Section83ConstitutionalDuties.valid,
+    Section83UnityAndAdvancementDuties.valid,
+    section83_omits_uphold_duty_countermodel]
+
+def section83_omits_defend_duty_countermodel :
+    Section83PresidentialRole where
+  isHeadOfState := True
+  isHeadOfNationalExecutive := True
+  constitutionalDuties :=
+    { upholdsConstitution := True
+      defendsConstitution := False
+      respectsConstitutionAsSupremeLaw := True }
+  unityAndAdvancementDuties :=
+    { promotesUnityOfNation := True
+      promotesThatWhichAdvancesRepublic := True }
+
+theorem section83_defend_duty_is_independent :
+    ¬ section83_omits_defend_duty_countermodel.valid := by
+  simp [Section83PresidentialRole.valid,
+    Section83ConstitutionalDuties.valid,
+    Section83UnityAndAdvancementDuties.valid,
+    section83_omits_defend_duty_countermodel]
+
+def section83_omits_respect_duty_countermodel :
+    Section83PresidentialRole where
+  isHeadOfState := True
+  isHeadOfNationalExecutive := True
+  constitutionalDuties :=
+    { upholdsConstitution := True
+      defendsConstitution := True
+      respectsConstitutionAsSupremeLaw := False }
+  unityAndAdvancementDuties :=
+    { promotesUnityOfNation := True
+      promotesThatWhichAdvancesRepublic := True }
+
+theorem section83_respect_as_supreme_law_is_independent :
+    ¬ section83_omits_respect_duty_countermodel.valid := by
+  simp [Section83PresidentialRole.valid,
+    Section83ConstitutionalDuties.valid,
+    Section83UnityAndAdvancementDuties.valid,
+    section83_omits_respect_duty_countermodel]
+
+def section83_omits_unity_duty_countermodel :
+    Section83PresidentialRole where
+  isHeadOfState := True
+  isHeadOfNationalExecutive := True
+  constitutionalDuties :=
+    { upholdsConstitution := True
+      defendsConstitution := True
+      respectsConstitutionAsSupremeLaw := True }
+  unityAndAdvancementDuties :=
+    { promotesUnityOfNation := False
+      promotesThatWhichAdvancesRepublic := True }
+
+theorem section83_promotion_of_unity_is_independent :
+    ¬ section83_omits_unity_duty_countermodel.valid := by
+  simp [Section83PresidentialRole.valid,
+    Section83ConstitutionalDuties.valid,
+    Section83UnityAndAdvancementDuties.valid,
+    section83_omits_unity_duty_countermodel]
+
+def section83_omits_republic_advancement_duty_countermodel :
+    Section83PresidentialRole where
+  isHeadOfState := True
+  isHeadOfNationalExecutive := True
+  constitutionalDuties :=
+    { upholdsConstitution := True
+      defendsConstitution := True
+      respectsConstitutionAsSupremeLaw := True }
+  unityAndAdvancementDuties :=
+    { promotesUnityOfNation := True
+      promotesThatWhichAdvancesRepublic := False }
+
+theorem section83_promotion_of_republic_advancement_is_independent :
+    ¬ section83_omits_republic_advancement_duty_countermodel.valid := by
+  simp [Section83PresidentialRole.valid,
+    Section83ConstitutionalDuties.valid,
+    Section83UnityAndAdvancementDuties.valid,
+    section83_omits_republic_advancement_duty_countermodel]
+
 /-- Section 84(2): all eleven listed presidential responsibility classes are
 retained as a finite enumeration. -/
 theorem section84_enumerated_functions_are_eleven :
