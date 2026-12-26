@@ -2206,7 +2206,7 @@ def section177_below_two_thirds_removal_boundary : JudicialRemoval where
 
 theorem section177_below_two_thirds_is_insufficient :
     ¬ section177_below_two_thirds_removal_boundary.valid := by
-  norm_num [JudicialRemoval.valid, section177_below_two_thirds_removal_boundary]
+  simp [JudicialRemoval.valid, section177_below_two_thirds_removal_boundary]
 
 /-- Section 177(3): suspension is discretionary and requires both a
 pending subsection (1) procedure and advice from the JSC. -/
