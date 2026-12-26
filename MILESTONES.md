@@ -4724,3 +4724,14 @@ Next canonical work: section 46.
 - Global baseline: 588 MODELLED, 1,032 PARTIAL and 80 UNASSESSED records. Legal-currency status remains HISTORICAL_SOURCE_ONLY.
 - Exact-head verification passed on commit `9e5c9bd480e08e4b2a3f1828349c75f3702a71c6`: Lean workflow 7910 built all 37 targets and passed every guard; deployment workflow 8242 also succeeded. Workflow 7909 had identified missing subsection 76(2)(i) clause 2.9 audit anchors, which were repaired before the passing run.
 - Next sequential provision: section 77 — Money Bills.
+
+
+## 26 December 2026 — Section 77 initial increment (in progress)
+
+- Separated the subsection (1) Money Bill classification from the subsection (2) permitted-content rule.
+- Modelled all four classification grounds as an exact disjunction. The section 214 exception now applies only to the direct-charge ground and does not erase another qualifying ground.
+- Added positive witnesses for each classification ground, the section 214 exception and its limited scope; added a universal positive witness for all four subsection (2) matter categories and retained the unrelated-matter countermodel.
+- Added subsection (3) positive and negative witnesses for the section 75 process and the Act-provided amendment procedure.
+- Added an integrated Section77BillCompliance composition linking classification, permitted content and procedure, while applying subsections (2) and (3) only to a Bill classified as a money Bill.
+- The eleven Section 77 clause records remain PARTIAL pending full subclause guard coverage and exact-head verification of the integrated composition.
+- Next: complete the proof and guard audit, then promote only after CI.
