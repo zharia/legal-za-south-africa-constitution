@@ -1171,9 +1171,8 @@ theorem section167_final_constitutionality_decisions_cover_three_subjects
     _, _, _, _⟩
   exact ⟨hNational, hProvincial, hPresident⟩
 
-/-- Section 167(5): an invalidity order from a listed court concerning a
-listed constitutional object has no force until the Constitutional Court
-confirms it. -/
+/-- Section 167(5): any invalidity order from a listed court has no
+force until the Constitutional Court confirms it. -/
 theorem section167_invalidity_order_requires_confirmation
     (c : ConstitutionalInvalidityConfirmation)
     (hForce : c.hasForce)
@@ -1283,11 +1282,8 @@ Constitutional Court confirmation. -/
 theorem section172_invalidity_order_requires_confirmation
     (c : ConstitutionalInvalidityConfirmation) (h : c.hasForce)
     (hSource : c.orderBySupremeCourtOfAppeal ∨
-      c.orderByHighCourtOfSouthAfrica ∨ c.orderByCourtOfSimilarStatus)
-    (hObject : c.orderDeclaresActOfParliamentInvalid ∨
-      c.orderDeclaresProvincialActInvalid ∨
-      c.orderDeclaresPresidentialConductInvalid) :
-    c.confirmedByConstitutionalCourt := h ⟨hSource, hObject⟩
+      c.orderByHighCourtOfSouthAfrica ∨ c.orderByCourtOfSimilarStatus) :
+    c.confirmedByConstitutionalCourt := h hSource
 
 /-- Section 172(2): referral, interim relief and direct application routes
 are constrained by the invalidity-order and sufficient-interest predicates. -/
