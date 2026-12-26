@@ -4742,6 +4742,6 @@ Next canonical work: section 46.
 - Sections 77–80 promoted: 34 numbered clause audit rows are MODELLED and removed from the remediation queue.
 - Exact-head Lean workflow 7952 passed all 37 Lean targets and repository guards on commit `322ae60170f21661dd02cc7ad761647bf10d6d55`.
 - Section 77 separates classification, content restrictions and procedural duties; Section 78 integrates committee composition and voting thresholds; Section 79 models assent, reconsideration and Constitutional Court paths; Section 80 models application standing/threshold/deadline, interim suspension and costs.
-- Global baseline: 622 MODELLED, 998 PARTIAL, 80 UNASSESSED of 1,700 clause/text records; numbered: 582 MODELLED, 997 PARTIAL. Chapter 4 numbered: 291 MODELLED, 29 PARTIAL.
+- Global baseline: 622 MODELLED, 998 PARTIAL, 80 UNASSESSED of 1,700 clause/text records; numbered: 582 MODELLED, 997 PARTIAL. Chapter 4 numbered: 294 MODELLED, 26 PARTIAL.
 - Sections 81–82 have received additional models and are awaiting exact-head CI before promotion. Next after close-out: section 83.
 - Legal currency remains HISTORICAL_SOURCE_ONLY.
