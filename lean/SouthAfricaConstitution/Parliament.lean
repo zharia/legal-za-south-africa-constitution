@@ -11722,6 +11722,94 @@ theorem section73_4_unauthorised_person_cannot_introduce_ncop_bill :
   simp [Section73UniversalBillIntroduction.compliant,
     section73_4_unauthorised_ncop_introducer_countermodel]
 
+
+/-- Positive witness: an ordinary section 76(3) Bill which is neither
+a money Bill nor a section 214 Bill may be introduced in the NCOP. -/
+def section73_3_eligible_ncop_bill_permission_witness :
+    Section73UniversalBillIntroduction Unit Unit where
+  mayBeIntroducedInAssembly := fun _ => True
+  isSection76_3Bill := fun _ => True
+  isMoneyBill := fun _ => False
+  providesSection214Legislation := fun _ => False
+  mayBeIntroducedInNCOP := fun _ => True
+  introducedInAssembly := fun _ _ => False
+  introducedInNCOP := fun _ _ => False
+  isCabinetMember := fun _ => False
+  isDeputyMinister := fun _ => False
+  isAssemblyMember := fun _ => False
+  isAssemblyCommittee := fun _ => False
+  isResponsibleNationalFinanceCabinetMember := fun _ => False
+  isNCOPMember := fun _ => False
+  isNCOPCommittee := fun _ => False
+  assemblyPassed := fun _ => False
+  mustBeConsideredByNCOP := fun _ => False
+  referredToNCOP := fun _ => False
+  councilPassed := fun _ => False
+  referredToAssembly := fun _ => False
+
+theorem section73_3_eligible_ncop_bill_permission_is_compliant :
+    section73_3_eligible_ncop_bill_permission_witness.compliant := by
+  simp [Section73UniversalBillIntroduction.compliant,
+    section73_3_eligible_ncop_bill_permission_witness]
+
+/-- Positive witness: an eligible section 76(3) Bill is introduced
+in the NCOP by a Council member. -/
+def section73_4_eligible_ncop_member_introduction_witness :
+    Section73UniversalBillIntroduction Unit Unit where
+  mayBeIntroducedInAssembly := fun _ => True
+  isSection76_3Bill := fun _ => True
+  isMoneyBill := fun _ => False
+  providesSection214Legislation := fun _ => False
+  mayBeIntroducedInNCOP := fun _ => True
+  introducedInAssembly := fun _ _ => False
+  introducedInNCOP := fun _ _ => True
+  isCabinetMember := fun _ => False
+  isDeputyMinister := fun _ => False
+  isAssemblyMember := fun _ => False
+  isAssemblyCommittee := fun _ => False
+  isResponsibleNationalFinanceCabinetMember := fun _ => False
+  isNCOPMember := fun _ => True
+  isNCOPCommittee := fun _ => False
+  assemblyPassed := fun _ => False
+  mustBeConsideredByNCOP := fun _ => False
+  referredToNCOP := fun _ => False
+  councilPassed := fun _ => False
+  referredToAssembly := fun _ => False
+
+theorem section73_4_eligible_ncop_member_introduction_is_compliant :
+    section73_4_eligible_ncop_member_introduction_witness.compliant := by
+  simp [Section73UniversalBillIntroduction.compliant,
+    section73_4_eligible_ncop_member_introduction_witness]
+
+/-- Positive witness: both conditional inter-House referral duties
+are discharged when their respective passage triggers occur. -/
+def section73_5_both_inter_house_referrals_witness :
+    Section73UniversalBillIntroduction Unit Unit where
+  mayBeIntroducedInAssembly := fun _ => True
+  isSection76_3Bill := fun _ => False
+  isMoneyBill := fun _ => False
+  providesSection214Legislation := fun _ => False
+  mayBeIntroducedInNCOP := fun _ => False
+  introducedInAssembly := fun _ _ => False
+  introducedInNCOP := fun _ _ => False
+  isCabinetMember := fun _ => False
+  isDeputyMinister := fun _ => False
+  isAssemblyMember := fun _ => False
+  isAssemblyCommittee := fun _ => False
+  isResponsibleNationalFinanceCabinetMember := fun _ => False
+  isNCOPMember := fun _ => False
+  isNCOPCommittee := fun _ => False
+  assemblyPassed := fun _ => True
+  mustBeConsideredByNCOP := fun _ => True
+  referredToNCOP := fun _ => True
+  councilPassed := fun _ => True
+  referredToAssembly := fun _ => True
+
+theorem section73_5_both_inter_house_referrals_are_compliant :
+    section73_5_both_inter_house_referrals_witness.compliant := by
+  simp [Section73UniversalBillIntroduction.compliant,
+    section73_5_both_inter_house_referrals_witness]
+
 /-! ## Section 74: constitutional amendment entrenchment -/
 
 inductive AmendmentCategory where
