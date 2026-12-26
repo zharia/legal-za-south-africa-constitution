@@ -2076,6 +2076,7 @@ def section177_two_thirds_removal_boundary_valid : JudicialRemoval where
   removalResolutionAdopted := True
   presidentRemovesJudge := True
   JSCProcedurePending := False
+  JSCAdvisesSuspension := False
   presidentSuspendsJudge := False
 
 theorem section177_two_thirds_boundary_is_sufficient :
