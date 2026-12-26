@@ -8909,3 +8909,13 @@ The second section 6(1) verification run passed the Lean build and Chapter 14 au
 - Promoted section 73(1) to MODELLED and synchronised the Chapter 4 audit, source coverage, remediation queue, declaration/classification guard, global semantic baseline, coverage generator and report.
 - Current expected inventory: Chapter 4 165 MODELLED / 155 PARTIAL across 320 numbered clauses; global 493 MODELLED / 1,127 PARTIAL / 80 UNASSESSED across 1,700 clause/text records; remediation queue 1,126 PARTIAL entries.
 - Exact-head CI for this increment is pending. The preceding section 72(1)(b) exact-head Lean workflow 7749 and deployment 8077 passed. All classifications remain HISTORICAL_SOURCE_ONLY.
+
+
+## 26 December 2026 — Section 73(3)–(5), NCOP eligibility and inter-House referrals
+
+- Added a positive compliant witness for the NCOP introduction permission: a section 76(3) Bill which is neither a money Bill nor a Bill providing for section 214 legislation.
+- Added a positive compliant witness for introduction of an eligible NCOP Bill by an NCOP member. The existing countermodel continues to reject an unauthorised introducer.
+- Added a positive compliant witness in which both conditional inter-House referral duties are discharged. Existing independent countermodels reject omission of the Assembly-to-NCOP referral and the NCOP-to-Assembly referral separately.
+- Promoted section 73(3), (4) and (5) to MODELLED; synchronised clause audit, source coverage, remediation queue, semantic/declaration guards, coverage generator, global baseline and coverage report.
+- The queue now contains 1,120 PARTIAL entries. The global source register now records 499 MODELLED, 1,121 PARTIAL and 80 UNASSESSED records. Chapter 4 audit currently records 171 MODELLED and 150 PARTIAL rows; this includes source-audit rows beyond the 320 numbered-clause summary and will be reconciled by the exact-head audit.
+- Exact-head Lean and deployment validation for this increment is pending. All classifications remain HISTORICAL_SOURCE_ONLY; external Bill classification, institutional status, passage events, referral timing and detailed procedure are not proved by the abstract model.
