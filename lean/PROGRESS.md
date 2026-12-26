@@ -8982,3 +8982,22 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - Strengthened the separate NCOP vote model with a determinate pass/reject outcome, explicit validity, one-vote-per-delegate enforcement, an exact one-third quorum witness, positive tie-break witnesses in both directions, and a countermodel for an unresolved tie.
 - Added a constructive section 75(2)(a) witness: thirty delegates from three provinces (out of nine) satisfy the one-third quorum and carry a 16–14 majority. This demonstrates that section 65's five-province voting threshold is not imported into section 75's delegate-voting procedure.
 - Latest code commit: `e99b3005efe28d28e6c5ae20e464ba364c32c376`. Exact-head Lean CI is pending. Section 75 clause records remain PARTIAL until the vote/process model, declaration guard, positive and negative witnesses, audit rows and generated records are verified together.
+
+
+## 26 December 2026 — Section 75 completed and verified
+
+- Completed the existing section 75 ordinary-Bill model and the delegate-voting rules in section 75(2).
+- The process model now enforces:
+  - exclusion of both section 74 and section 76 Bills from the ordinary section 75 route, and mandatory Assembly-to-NCOP referral;
+  - all three NCOP dispositions: pass without amendment, pass with amendments, or reject;
+  - equivalence between an unamended NCOP passage and the corresponding mandatory submission to the President;
+  - mandatory Assembly reconsideration after rejection or proposed amendments, with the amendment-consideration duty triggered only when the Council actually proposes amendments;
+  - mutually exclusive Assembly outcomes (pass again, with or without amendments, or discontinue);
+  - confinement of those reconsideration outcomes to the rejected/amended route; and
+  - mandatory assent submission after the Assembly passes again, with countermodels for missing and misrouted submissions.
+- Added positive witnesses for all three NCOP dispositions, accepted Council amendments, rejection followed by Assembly passage, rejection followed by discontinuance, and unamended Council passage. Added independent countermodels for both wrong-route exclusions, missing NCOP referral, missing assent after either passage route, missing reconsideration after rejection or amendments, wrong-route reconsideration, ignored amendments, and conflicting Assembly outcomes.
+- The section 75(2) vote model now has explicit valid pass and reject outcomes, one-vote-per-delegate enforcement, the one-third delegate quorum, majority voting and mandatory presiding-delegate tie resolution. Positive witnesses cover the exact one-third boundary and ties resolved both for and against; an unresolved tie and a one-vote-per-delegate breach are countermodels. A constructive 30-of-90 delegate vote from three provinces passes 16–14, demonstrating that section 65's five-province voting threshold is not imported.
+- Promoted all 14 section 75 clause records to `MODELLED`, synchronised the declaration guard and source register, and removed all 14 closed remediation items. The coverage report and global baseline were regenerated.
+- Exact-head verification passed on commit `adafd9875c6f12b85eedf60d881d6fbfd879bbb9`: Lean workflow [7857](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51928538945) and deployment workflow [8188](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51928539883) both succeeded.
+- Updated global totals: 1,700 records comprise 538 MODELLED, 1,082 PARTIAL and 80 UNASSESSED. Of 1,579 numbered clauses, 498 are MODELLED and 1,081 PARTIAL. Chapter 4's full audit has 210 MODELLED and 110 PARTIAL records; its 320 numbered clauses comprise 207 MODELLED and 113 PARTIAL. The separate Chapter 4 source register has 196 MODELLED and 134 PARTIAL entries. All legal-currency classifications remain `HISTORICAL_SOURCE_ONLY`.
+- Next sequential source unit: **section 76 — ordinary Bills affecting provinces**. Its mediation and re-referral pathways require a dedicated state-transition audit; do not treat the existing code as complete merely because declarations already exist.
