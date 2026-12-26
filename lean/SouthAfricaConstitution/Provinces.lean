@@ -5000,20 +5000,6 @@ theorem section118_committee_public_exclusion_requires_justification
       p.committeePublicExclusionReasonableAndJustifiable :=
   h.2.2.2.2.2
 
-/-- Section 118(2), as interpreted in Doctors for Life: when the legislature
-has a public-involvement facilitation duty, it must provide a meaningful
-opportunity and measures enabling the public to use that opportunity.
-This judicial procedural floor is kept distinct from the enacted sentence. -/
-structure DoctorsForLifePublicParticipation where
-  meaningfulOpportunityProvided : Prop
-  measuresEnableUseOfOpportunity : Prop
-
-def DoctorsForLifePublicParticipation.valid
-    (p : ProvincialLegislaturePublicAccess)
-    (d : DoctorsForLifePublicParticipation) : Prop :=
-  p.facilitatesPublicInvolvementInLegislativeAndOtherProcesses →
-    (d.meaningfulOpportunityProvided ∧ d.measuresEnableUseOfOpportunity)
-
 /-- Section 118(2): the legislature must facilitate public involvement in
 its legislative and other processes and those of its committees. -/
 structure ProvincialLegislaturePublicInvolvement where
@@ -5027,14 +5013,27 @@ theorem section118_legislature_must_facilitate_public_involvement
     (p : ProvincialLegislaturePublicInvolvement) (h : p.valid) :
     p.facilitatesPublicInvolvementInLegislativeAndOtherProcesses := h
 
+/-- Section 118(2), as interpreted in Doctors for Life: when the legislature
+has a public-involvement facilitation duty, it must provide a meaningful
+opportunity and measures enabling the public to use that opportunity.
+This judicial procedural floor is kept distinct from the enacted sentence. -/
+structure DoctorsForLifePublicParticipation where
+  meaningfulOpportunityProvided : Prop
+  measuresEnableUseOfOpportunity : Prop
+
+def DoctorsForLifePublicParticipation.valid
+    (p : ProvincialLegislaturePublicInvolvement)
+    (d : DoctorsForLifePublicParticipation) : Prop :=
+  p.facilitatesPublicInvolvementInLegislativeAndOtherProcesses →
+    (d.meaningfulOpportunityProvided ∧ d.measuresEnableUseOfOpportunity)
+
 theorem doctors_for_life_provincial_legislature_requires_meaningful_opportunity
     (p : ProvincialLegislaturePublicInvolvement)
     (d : DoctorsForLifePublicParticipation)
     (hPublicInvolvement : p.valid)
-    (hDoctrine : d.meaningfulOpportunityProvided ∧
-      d.measuresEnableUseOfOpportunity) :
+    (hDoctrine : d.valid p) :
     d.meaningfulOpportunityProvided ∧ d.measuresEnableUseOfOpportunity :=
-  hDoctrine
+  hDoctrine hPublicInvolvement
 
 /-- Aggregate Chapter 6 openness, privilege and public-access model. -/
 structure ProvincialLegislatureOpennessAndPrivilege where
