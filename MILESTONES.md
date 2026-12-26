@@ -5301,3 +5301,9 @@ Next canonical work: section 46.
 - Updated the relevant Chapter 13 clause audit and remediation records. Code through Section 226 passed CI; subsequent Section 219 refinements require exact-head verification.
 
 - Section 219 follow-up: moved the expanded framework-scope theorem after its type declaration after CI caught the forward-reference ordering error. Corrected code commit `cfd25769e337cdd79b5bac6bf4310be861a22cab`; exact-head verification pending.
+
+## 26 December 2026 — Chapter 11 Section 198 completeness correction
+
+- Added the explicit collective-and-individual character of the South African people's resolve and the constitutional aspiration to seek a better life to the Section 198 national-security principles model.
+- Updated the compliance predicate, projection theorem and four substantive Section 198 subclause audit/remediation records.
+- Section 198 code: `467a9719e37205a25ac77724d368842183848da8`; audit/queue and handoff documentation synchronised. Exact-head CI pending.
