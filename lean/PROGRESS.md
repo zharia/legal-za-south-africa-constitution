@@ -9144,3 +9144,10 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - Added both conditions to PresidentialElection.valid, preserving existing theorem projections by appending the new fields/conditions; updated all six existing election witnesses/countermodels; added theorems exposing both duties and independent countermodels for an out-of-category candidate and a vacancy election not scheduled by the Chief Justice.
 - Section 86's three audit rows remain PARTIAL pending exact-head verification and trace updates. Code commit: 9ae12f8b5748e3544fa74d00b7d0539d12123b50. Exact-head CI is pending.
 - Legal currency remains HISTORICAL_SOURCE_ONLY. The source text and formal predicates do not establish the validity of a particular election or the current operative status of amendment instruments.
+
+
+## 26 December 2026 — Section 86 projection correction
+
+- Exact-head workflow 8026 exposed one stale tuple projection in the theorem that extracts the bound Schedule 3 process and rulemaking proof from PresidentialElection.valid. Appending the candidate-category and Chief Justice scheduling requirements changed the right-associated conjunction tail; the third projection still returned the entire tail instead of the Schedule 3 rulemaking proposition.
+- Corrected the projection in commit 4e35e1c6d6c909adad04e7c79a02497e0e6f8100. This is a proof-extraction correction; the Section 86 legal predicates and countermodels are unchanged.
+- Exact-head verification of the correction is pending. Keep all three Section 86 clause rows PARTIAL until the new build and guards pass.
