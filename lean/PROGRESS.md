@@ -9058,3 +9058,13 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - Updated all nine Section 79 clause-audit rows and synchronised their remediation-queue entries. Sections 77–79 now have audit/queue declaration and operative-rule trace synchronisation using the correct queue schema columns.
 - The latest exact-head Lean workflow is run 7946 on commit `f1e6210b720d14dcff795347067f1ab66de72ea2`; it is queued at the time of this update. Earlier runs 7931–7936 failed on remediation-queue trace drift caused by the queue column-index mistake, not by the Lean source proofs. A definitive pass is still required.
 - Section 77 and Section 78 remain PARTIAL pending a passing exact-head CI result. Section 79 remains PARTIAL pending its exact-head proof/guard result. All legal-currency classifications remain HISTORICAL_SOURCE_ONLY.
+
+
+## 26 December 2026 — Section 80 application, suspension and costs model
+
+- Section 80 now has a positive application witness exactly at the 30-day deadline, with 34 of 100 Assembly members supporting it; the one-third test is measured against total membership. Added a non-member-applicant countermodel alongside the existing under-supported and late-application countermodels.
+- Added a positive interim-suspension witness satisfying both interests-of-justice and reasonable-prospect conditions, the all-or-part limitation and the duration-until-decision limitation. Added separate countermodels for failure of each substantive condition.
+- Added a positive costs-order witness requiring both an unsuccessful application and lack of reasonable prospects. Added separate countermodels showing that neither condition alone suffices.
+- Expanded all eight Section 80 audit rows and synchronised the queue with the audit using the correct schema mapping: queue field 7 = operative assessment, field 8 = declarations, field 9 = unresolved gap, field 10 = currency status.
+- Exact-head CI runs 7950 and 7951 were still running at the time of this entry; run 7952 for the fully synchronised Sections 77–80 snapshot is queued. Section 80 remains PARTIAL until exact-head Lean and all guards pass.
+- Work remains sequential in Chapter 4. Sections 77–80 are being developed in the same workstream, but none is promoted on the basis of source additions alone.
