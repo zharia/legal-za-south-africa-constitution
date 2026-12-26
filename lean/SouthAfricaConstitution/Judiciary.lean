@@ -2182,6 +2182,16 @@ theorem section174_four_constitutional_court_members_were_judges
     c.minimumOfFourMaintainedAtAllTimes ∧
       c.membersWhoWereJudgesAtAppointment ≥ 4 := h
 
+def section174_four_judges_snapshot_without_continuity :
+    ConstitutionalCourtPriorJudicialService where
+  minimumOfFourMaintainedAtAllTimes := False
+  membersWhoWereJudgesAtAppointment := 4
+
+theorem section174_four_judge_minimum_is_continuous_not_snapshot_only :
+    ¬ section174_four_judges_snapshot_without_continuity.valid := by
+  simp [ConstitutionalCourtPriorJudicialService.valid,
+    section174_four_judges_snapshot_without_continuity]
+
 /-- Section 180: the residual legislative authority concerns matters not
 dealt with in the Constitution; the listed subjects remain permissive. -/
 def OtherAdministrationOfJusticeMatters.permitted
