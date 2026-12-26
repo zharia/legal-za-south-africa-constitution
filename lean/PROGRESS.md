@@ -9386,3 +9386,14 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - Updated the section 113 Chapter 6 audit row and remediation record (audit 930bbf4f614aff42e81a74e948575fa01d2b2f45; queue 362532f0bd4fef41712133a841e2ee1761ce8200).
 - Code commit: 17b1e1e087c0187f8ba59fde434788df68f3608c. Exact-head Lean CI after audit/queue/documentation synchronisation remains pending.
 - Section 113 remains PARTIAL / HISTORICAL_SOURCE_ONLY for delegate status, actual exercise of attendance requirements and procedural application.
+
+## 26 December 2026 — Sections 114–115 oversight and evidence powers refined
+
+- Re-audited the provincial legislature's legislative and oversight powers. The former model grouped summons purposes and public-input forms, and stated compulsion limits without conditioning them on an actual exercise.
+- Kept section 114's permissive Bill powers, non-money legislative initiative, mandatory accountability mechanisms and two oversight subjects distinct.
+- Split section 115 summons into the two textual purposes: giving evidence on oath/affirmation and producing documents. Retained the separate power to require reports from any person or provincial institution.
+- Made compulsion constraints conditional on actual exercise. Any exercise must have authority in provincial legislation or the rules and orders, target a person or institution, and concern compliance with a summons or report requirement under paragraph (a) or (b). No sanction or extra compulsion power is invented.
+- Split receipt of petitions, representations and submissions into three independent permissions.
+- Updated all 13 Section 114–115 audit and remediation rows (audit 11ffe2276b7a6aa51b1a727387a597cc4410c840; queue 03a346da3e727bcd520c166637c1e1a1207a5189).
+- Code commit: 7c37114f3f10f5c3ec8d4eaaef67762dd7c624a4. Exact-head Lean CI after audit/queue/documentation synchronisation remains pending.
+- Sections 114–115 remain PARTIAL / HISTORICAL_SOURCE_ONLY for institutional design, legal authority, particular summons/report/compulsion validity, factual oversight and current-law review.
