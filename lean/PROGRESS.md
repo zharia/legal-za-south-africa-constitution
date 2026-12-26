@@ -9247,3 +9247,11 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - Exact-head workflow 8093 built all Lean targets and passed the source, Chapter 5 audit, coverage, amendment-manifest, unnumbered-source and schedule checks, then failed only at remediation-queue parity: the Section 90 queue update had written declaration references into the summary/line-end columns instead of the declaration-reference column.
 - Restored the eight Section 90 remediation rows' line-end values, summaries and declaration references directly from their corresponding Chapter 5 audit rows. The evidence gap, currency, task, evidence and OPEN status fields are preserved. Correction commit `01766deae69775cc89fd4d18be4f3e60d5fc673a`.
 - The model and audit semantics are unchanged. Exact-head CI on the corrected queue and documentation head is required before advancing to section 91.
+
+
+## 26 December 2026 — Section 90 exact-head queue trace correction
+
+- The exact-head Lean workflow 8099 built all 37 Lean targets and passed the source, coverage, amendment, schedule, unnumbered-source, chapter-audit and report-reproducibility guards. It failed only at remediation-queue parity: the Section 90 clause 90(1) queue evidence-gap field differed from its matching Chapter 5 audit row.
+- Corrected the queue row by copying the corresponding audit gap verbatim; no Lean semantics, audit status, currency classification or other queue fields were changed.
+- Correction committed as `b34defa8b90908cd5c1ac212ea33c01df89efaab`. Exact-head CI for this correction is still required; do not close Section 90 or advance to Section 91 until it passes.
+- Section 90 remains PARTIAL and HISTORICAL_SOURCE_ONLY. The failure is an audit/queue trace-integrity defect, not a Lean proof failure.
