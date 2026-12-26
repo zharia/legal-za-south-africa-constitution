@@ -65,7 +65,6 @@ theorem section84_every_function_is_enumerated
     f ∈ section84EnumeratedFunctions := by
   cases f <;> simp [section84EnumeratedFunctions]
 
-/-- Ontology: `ZA-CONST:Power` and `ZA-CONST:Competence`. Section 85(2): executive functions exercised by the President with Cabinet. -/
 /-- Ontology: `ZA-CONST:Power` and `ZA-CONST:Competence`. -/
 structure PresidentialPowers where
   powersEntrustedByConstitutionOrLegislation : Prop
@@ -105,6 +104,62 @@ theorem section85_every_executive_function_is_enumerated
     (f : ExecutiveFunction) :
     f ∈ section85ExecutiveFunctions := by
   cases f <;> simp [section85ExecutiveFunctions]
+
+/-- A positive witness schema for every enumerated presidential function.
+The constitutional/legislative source is explicit; the two special
+conditions are supplied without being imposed on unrelated functions. -/
+def section84_valid_power_witness
+    (f : PresidentialFunction) : PresidentialPowers where
+  powersEntrustedByConstitutionOrLegislation := True
+  function := f
+  statutoryReferendumAuthorisedByAct := True
+  appointmentIsOutsideHeadOfNationalExecutiveRole := True
+
+theorem section84_every_enumerated_function_has_valid_witness
+    (f : PresidentialFunction) :
+    (section84_valid_power_witness f).valid := by
+  cases f <;> simp [PresidentialPowers.valid,
+    section84_valid_power_witness]
+
+/-- Countermodel: an enumerated function without a constitutional or
+legislative source is not a valid exercise of presidential power. -/
+def section84_function_without_source_countermodel :
+    PresidentialPowers where
+  powersEntrustedByConstitutionOrLegislation := False
+  function := .assentAndSignBills
+  statutoryReferendumAuthorisedByAct := True
+  appointmentIsOutsideHeadOfNationalExecutiveRole := True
+
+theorem section84_every_power_requires_constitutional_or_legislative_source :
+    ¬ section84_function_without_source_countermodel.valid := by
+  simp [PresidentialPowers.valid,
+    section84_function_without_source_countermodel]
+
+/-- Ontology: `ZA-CONST:Institution`, `ZA-CONST:Power` and `ZA-CONST:Competence`. Section 85(1)–(2): executive authority is vested in the President and
+exercised together with Cabinet through the enumerated functions. -/
+structure NationalExecutiveAuthority where
+  authorityVestedInPresident : Prop
+  exercisedWithOtherCabinetMembers : Prop
+  constitutionProvidesOtherwiseForLegislationImplementation : Prop
+  actProvidesOtherwiseForLegislationImplementation : Prop
+  nationalLegislationImplementation : Prop
+  policyDevelopmentAndImplementation : Prop
+  departmentalCoordination : Prop
+  preparationAndInitiationOfLegislation : Prop
+  otherConstitutionalOrStatutoryExecutiveFunction : Prop
+  otherExecutiveFunctionProvidedByConstitutionOrNationalLegislation : Prop
+
+def NationalExecutiveAuthority.valid
+    (a : NationalExecutiveAuthority) : Prop :=
+  a.authorityVestedInPresident ∧ a.exercisedWithOtherCabinetMembers ∧
+  (¬ (a.constitutionProvidesOtherwiseForLegislationImplementation ∨
+      a.actProvidesOtherwiseForLegislationImplementation) →
+    a.nationalLegislationImplementation) ∧
+  a.policyDevelopmentAndImplementation ∧ a.departmentalCoordination ∧
+  a.preparationAndInitiationOfLegislation ∧
+  (a.otherConstitutionalOrStatutoryExecutiveFunction →
+    a.otherExecutiveFunctionProvidedByConstitutionOrNationalLegislation)
+
 
 /-- Positive witness: the President holds executive authority, exercises
 it with Cabinet, and the default implementation duty and all four other
@@ -164,60 +219,6 @@ theorem section85_other_function_requires_constitutional_or_national_source :
     section85_other_function_without_source,
     section85_complete_authority_witness]
 
-/-- A positive witness schema for every enumerated presidential function.
-The constitutional/legislative source is explicit; the two special
-conditions are supplied without being imposed on unrelated functions. -/
-def section84_valid_power_witness
-    (f : PresidentialFunction) : PresidentialPowers where
-  powersEntrustedByConstitutionOrLegislation := True
-  function := f
-  statutoryReferendumAuthorisedByAct := True
-  appointmentIsOutsideHeadOfNationalExecutiveRole := True
-
-theorem section84_every_enumerated_function_has_valid_witness
-    (f : PresidentialFunction) :
-    (section84_valid_power_witness f).valid := by
-  cases f <;> simp [PresidentialPowers.valid,
-    section84_valid_power_witness]
-
-/-- Countermodel: an enumerated function without a constitutional or
-legislative source is not a valid exercise of presidential power. -/
-def section84_function_without_source_countermodel :
-    PresidentialPowers where
-  powersEntrustedByConstitutionOrLegislation := False
-  function := .assentAndSignBills
-  statutoryReferendumAuthorisedByAct := True
-  appointmentIsOutsideHeadOfNationalExecutiveRole := True
-
-theorem section84_every_power_requires_constitutional_or_legislative_source :
-    ¬ section84_function_without_source_countermodel.valid := by
-  simp [PresidentialPowers.valid,
-    section84_function_without_source_countermodel]
-
-/-- Ontology: `ZA-CONST:Institution`, `ZA-CONST:Power` and `ZA-CONST:Competence`. Section 85(1)–(2): executive authority is vested in the President and
-exercised together with Cabinet through the enumerated functions. -/
-structure NationalExecutiveAuthority where
-  authorityVestedInPresident : Prop
-  exercisedWithOtherCabinetMembers : Prop
-  constitutionProvidesOtherwiseForLegislationImplementation : Prop
-  actProvidesOtherwiseForLegislationImplementation : Prop
-  nationalLegislationImplementation : Prop
-  policyDevelopmentAndImplementation : Prop
-  departmentalCoordination : Prop
-  preparationAndInitiationOfLegislation : Prop
-  otherConstitutionalOrStatutoryExecutiveFunction : Prop
-  otherExecutiveFunctionProvidedByConstitutionOrNationalLegislation : Prop
-
-def NationalExecutiveAuthority.valid
-    (a : NationalExecutiveAuthority) : Prop :=
-  a.authorityVestedInPresident ∧ a.exercisedWithOtherCabinetMembers ∧
-  (¬ (a.constitutionProvidesOtherwiseForLegislationImplementation ∨
-      a.actProvidesOtherwiseForLegislationImplementation) →
-    a.nationalLegislationImplementation) ∧
-  a.policyDevelopmentAndImplementation ∧ a.departmentalCoordination ∧
-  a.preparationAndInitiationOfLegislation ∧
-  (a.otherConstitutionalOrStatutoryExecutiveFunction →
-    a.otherExecutiveFunctionProvidedByConstitutionOrNationalLegislation)
 
 /-- A concrete valid Schedule 3 Part A process for a presidential
 single-candidate election. The reusable process supplies the detailed
