@@ -12483,6 +12483,7 @@ theorem section74_1_exact_75_percent_boundary_is_valid :
     ConstitutionalAmendmentVote.valid,
     ConstitutionalAmendmentVote.assemblyThresholdMet,
     ConstitutionalAmendmentVote.provinceApprovalRequired,
+    ConstitutionalAmendmentVote.affectedProvinceApprovalRequired,
     ConstitutionalAmendmentVote.provinceThresholdMet] <;> decide
 
 /-- Eight of twelve is below the 75% threshold; the six-province
@@ -12497,6 +12498,7 @@ theorem section74_1_below_75_percent_is_invalid :
     ConstitutionalAmendmentVote.valid,
     ConstitutionalAmendmentVote.assemblyThresholdMet,
     ConstitutionalAmendmentVote.provinceApprovalRequired,
+    ConstitutionalAmendmentVote.affectedProvinceApprovalRequired,
     ConstitutionalAmendmentVote.provinceThresholdMet] <;> decide
 
 /-- Section 74(2)(a): exactly two thirds of Assembly members is
@@ -12511,6 +12513,7 @@ theorem section74_2_exact_two_thirds_boundary_is_valid :
     ConstitutionalAmendmentVote.valid,
     ConstitutionalAmendmentVote.assemblyThresholdMet,
     ConstitutionalAmendmentVote.provinceApprovalRequired,
+    ConstitutionalAmendmentVote.affectedProvinceApprovalRequired,
     ConstitutionalAmendmentVote.provinceThresholdMet] <;> decide
 
 /-- Seven of twelve is below the two-thirds threshold; the required
@@ -12525,6 +12528,7 @@ theorem section74_2_below_two_thirds_is_invalid :
     ConstitutionalAmendmentVote.valid,
     ConstitutionalAmendmentVote.assemblyThresholdMet,
     ConstitutionalAmendmentVote.provinceApprovalRequired,
+    ConstitutionalAmendmentVote.affectedProvinceApprovalRequired,
     ConstitutionalAmendmentVote.provinceThresholdMet] <;> decide
 
 /-- Section 74(1)(b) and (2)(b): six affirmative provinces meet the
@@ -12539,6 +12543,7 @@ theorem section74_exact_six_provinces_boundary_is_valid :
     ConstitutionalAmendmentVote.valid,
     ConstitutionalAmendmentVote.assemblyThresholdMet,
     ConstitutionalAmendmentVote.provinceApprovalRequired,
+    ConstitutionalAmendmentVote.affectedProvinceApprovalRequired,
     ConstitutionalAmendmentVote.provinceThresholdMet] <;> decide
 
 /-- Five affirmative provinces are insufficient even where the
@@ -12553,6 +12558,7 @@ theorem section74_five_provinces_is_invalid :
     ConstitutionalAmendmentVote.valid,
     ConstitutionalAmendmentVote.assemblyThresholdMet,
     ConstitutionalAmendmentVote.provinceApprovalRequired,
+    ConstitutionalAmendmentVote.affectedProvinceApprovalRequired,
     ConstitutionalAmendmentVote.provinceThresholdMet] <;> decide
 
 /-- Section 75: ordinary Bills not affecting provinces follow the
