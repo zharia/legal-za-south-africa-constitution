@@ -15173,6 +15173,55 @@ def Section76FiveVote.thresholdMet (v : Section76FiveVote) : Prop :=
   | .paragraphGOrH => v.votesFor * 2 > v.totalAssemblyMembers
   | .paragraphE_I_or_J => v.votesFor * 3 ≥ v.totalAssemblyMembers * 2
 
+def Section76FiveVote.valid (v : Section76FiveVote) : Prop :=
+  v.totalAssemblyMembers > 0 ∧
+  v.votesFor ≤ v.totalAssemblyMembers ∧
+  v.thresholdMet
+
+/-- Exact strict-majority witness for the subsection (1)(g)/(h) route. -/
+def section76_five_vote_g_h_exact_majority_witness : Section76FiveVote where
+  route := .paragraphGOrH
+  votesFor := 6
+  totalAssemblyMembers := 10
+
+theorem section76_five_vote_g_h_exact_majority_is_valid :
+    section76_five_vote_g_h_exact_majority_witness.valid := by
+  simp [Section76FiveVote.valid, Section76FiveVote.thresholdMet,
+    section76_five_vote_g_h_exact_majority_witness]
+
+/-- Exact two-thirds witness for the subsection (1)(e)/(i)/(j) route. -/
+def section76_five_vote_e_i_j_exact_two_thirds_witness : Section76FiveVote where
+  route := .paragraphE_I_or_J
+  votesFor := 6
+  totalAssemblyMembers := 9
+
+theorem section76_five_vote_e_i_j_exact_two_thirds_is_valid :
+    section76_five_vote_e_i_j_exact_two_thirds_witness.valid := by
+  simp [Section76FiveVote.valid, Section76FiveVote.thresholdMet,
+    section76_five_vote_e_i_j_exact_two_thirds_witness]
+
+/-- Countermodel: five of ten members is not a majority. -/
+def section76_five_vote_g_h_no_majority_countermodel : Section76FiveVote where
+  route := .paragraphGOrH
+  votesFor := 5
+  totalAssemblyMembers := 10
+
+theorem section76_five_vote_g_h_no_majority_is_invalid :
+    ¬ section76_five_vote_g_h_no_majority_countermodel.valid := by
+  simp [Section76FiveVote.valid, Section76FiveVote.thresholdMet,
+    section76_five_vote_g_h_no_majority_countermodel]
+
+/-- Countermodel: five of nine members is below two thirds. -/
+def section76_five_vote_e_i_j_below_two_thirds_countermodel : Section76FiveVote where
+  route := .paragraphE_I_or_J
+  votesFor := 5
+  totalAssemblyMembers := 9
+
+theorem section76_five_vote_e_i_j_below_two_thirds_is_invalid :
+    ¬ section76_five_vote_e_i_j_below_two_thirds_countermodel.valid := by
+  simp [Section76FiveVote.valid, Section76FiveVote.thresholdMet,
+    section76_five_vote_e_i_j_below_two_thirds_countermodel]
+
 theorem section76_money_bills_excluded_from_provincial_bill_route
     (a : Section76Applicability) (h : a.required) :
     ¬ a.billIsMoneyBill :=
