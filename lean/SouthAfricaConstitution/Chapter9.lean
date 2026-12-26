@@ -32,18 +32,34 @@ theorem section181_establishes_six_institutions :
 structure InstitutionalIndependence where
   independent : Prop
   subjectOnlyToConstitutionAndLaw : Prop
-  impartialAndActsWithoutFearFavourOrPrejudice : Prop
-  stateAssistsAndProtectsInstitution : Prop
-  noInterferenceWithFunctioning : Prop
+  impartial : Prop
+  exercisesPowersAndFunctionsWithoutFearFavourOrPrejudice : Prop
+  otherOrgansUseLegislativeMeasuresToAssistAndProtect : Prop
+  otherOrgansUseOtherMeasuresToAssistAndProtect : Prop
+  measuresEnsureIndependence : Prop
+  measuresEnsureImpartiality : Prop
+  measuresEnsureDignity : Prop
+  measuresEnsureEffectiveness : Prop
+  noPersonMayInterfereWithFunctioning : Prop
+  noOrganOfStateMayInterfereWithFunctioning : Prop
   accountableToNationalAssembly : Prop
   reportsAtLeastAnnuallyToAssembly : Prop
 
 def InstitutionalIndependence.compliant
     (i : InstitutionalIndependence) : Prop :=
-  i.independent ∧ i.subjectOnlyToConstitutionAndLaw ∧
-  i.impartialAndActsWithoutFearFavourOrPrejudice ∧
-  i.stateAssistsAndProtectsInstitution ∧
-  i.noInterferenceWithFunctioning ∧ i.accountableToNationalAssembly ∧
+  i.independent ∧
+  i.subjectOnlyToConstitutionAndLaw ∧
+  i.impartial ∧
+  i.exercisesPowersAndFunctionsWithoutFearFavourOrPrejudice ∧
+  i.otherOrgansUseLegislativeMeasuresToAssistAndProtect ∧
+  i.otherOrgansUseOtherMeasuresToAssistAndProtect ∧
+  i.measuresEnsureIndependence ∧
+  i.measuresEnsureImpartiality ∧
+  i.measuresEnsureDignity ∧
+  i.measuresEnsureEffectiveness ∧
+  i.noPersonMayInterfereWithFunctioning ∧
+  i.noOrganOfStateMayInterfereWithFunctioning ∧
+  i.accountableToNationalAssembly ∧
   i.reportsAtLeastAnnuallyToAssembly
 
 /-- Ontology: `ZA-CONST:LegalStandard` and `ZA-CONST:Procedure`. Section 193(1): baseline appointment qualifications. -/
@@ -582,14 +598,88 @@ def CommissionAppointmentRepresentation.valid
 theorem section181_six_institutions_are_distinct :
     section181Institutions.Nodup := by decide
 
-theorem section181_independence_has_seven_guarantees
+theorem section181_common_institutional_guarantees
     (i : InstitutionalIndependence) (h : i.compliant) :
-    i.independent ∧ i.subjectOnlyToConstitutionAndLaw ∧
-    i.impartialAndActsWithoutFearFavourOrPrejudice ∧
-    i.stateAssistsAndProtectsInstitution ∧
-    i.noInterferenceWithFunctioning ∧ i.accountableToNationalAssembly ∧
-    i.reportsAtLeastAnnuallyToAssembly := by
-  exact h
+    i.independent ∧
+    i.subjectOnlyToConstitutionAndLaw ∧
+    i.impartial ∧
+    i.exercisesPowersAndFunctionsWithoutFearFavourOrPrejudice ∧
+    i.otherOrgansUseLegislativeMeasuresToAssistAndProtect ∧
+    i.otherOrgansUseOtherMeasuresToAssistAndProtect ∧
+    i.measuresEnsureIndependence ∧
+    i.measuresEnsureImpartiality ∧
+    i.measuresEnsureDignity ∧
+    i.measuresEnsureEffectiveness ∧
+    i.noPersonMayInterfereWithFunctioning ∧
+    i.noOrganOfStateMayInterfereWithFunctioning ∧
+    i.accountableToNationalAssembly ∧
+    i.reportsAtLeastAnnuallyToAssembly := h
+
+def section181_missing_effectiveness_protection :
+    InstitutionalIndependence where
+  independent := True
+  subjectOnlyToConstitutionAndLaw := True
+  impartial := True
+  exercisesPowersAndFunctionsWithoutFearFavourOrPrejudice := True
+  otherOrgansUseLegislativeMeasuresToAssistAndProtect := True
+  otherOrgansUseOtherMeasuresToAssistAndProtect := True
+  measuresEnsureIndependence := True
+  measuresEnsureImpartiality := True
+  measuresEnsureDignity := True
+  measuresEnsureEffectiveness := False
+  noPersonMayInterfereWithFunctioning := True
+  noOrganOfStateMayInterfereWithFunctioning := True
+  accountableToNationalAssembly := True
+  reportsAtLeastAnnuallyToAssembly := True
+
+theorem section181_effectiveness_is_a_distinct_protection_end :
+    ¬ section181_missing_effectiveness_protection.compliant := by
+  simp [InstitutionalIndependence.compliant,
+    section181_missing_effectiveness_protection]
+
+def section181_person_interference_countermodel :
+    InstitutionalIndependence where
+  independent := True
+  subjectOnlyToConstitutionAndLaw := True
+  impartial := True
+  exercisesPowersAndFunctionsWithoutFearFavourOrPrejudice := True
+  otherOrgansUseLegislativeMeasuresToAssistAndProtect := True
+  otherOrgansUseOtherMeasuresToAssistAndProtect := True
+  measuresEnsureIndependence := True
+  measuresEnsureImpartiality := True
+  measuresEnsureDignity := True
+  measuresEnsureEffectiveness := True
+  noPersonMayInterfereWithFunctioning := False
+  noOrganOfStateMayInterfereWithFunctioning := True
+  accountableToNationalAssembly := True
+  reportsAtLeastAnnuallyToAssembly := True
+
+theorem section181_person_interference_is_separately_prohibited :
+    ¬ section181_person_interference_countermodel.compliant := by
+  simp [InstitutionalIndependence.compliant,
+    section181_person_interference_countermodel]
+
+def section181_organ_interference_countermodel :
+    InstitutionalIndependence where
+  independent := True
+  subjectOnlyToConstitutionAndLaw := True
+  impartial := True
+  exercisesPowersAndFunctionsWithoutFearFavourOrPrejudice := True
+  otherOrgansUseLegislativeMeasuresToAssistAndProtect := True
+  otherOrgansUseOtherMeasuresToAssistAndProtect := True
+  measuresEnsureIndependence := True
+  measuresEnsureImpartiality := True
+  measuresEnsureDignity := True
+  measuresEnsureEffectiveness := True
+  noPersonMayInterfereWithFunctioning := True
+  noOrganOfStateMayInterfereWithFunctioning := False
+  accountableToNationalAssembly := True
+  reportsAtLeastAnnuallyToAssembly := True
+
+theorem section181_organ_interference_is_separately_prohibited :
+    ¬ section181_organ_interference_countermodel.compliant := by
+  simp [InstitutionalIndependence.compliant,
+    section181_organ_interference_countermodel]
 
 theorem section182_three_core_functions
     (p : PublicProtectorFunctions) (h : p.compliant) :
