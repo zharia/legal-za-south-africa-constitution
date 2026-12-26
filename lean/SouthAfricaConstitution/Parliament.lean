@@ -14414,6 +14414,7 @@ to mediation), and carries forward the mediation validity conditions. -/
 structure Section76MediatedProcess where
   initial : Section76InitialBillProcess
   mediation : Section76BillMediation
+  submittedToPresidentForAssent : Prop
 
 def Section76MediatedProcess.valid (p : Section76MediatedProcess) : Prop :=
   p.initial.valid ∧
@@ -14421,7 +14422,8 @@ def Section76MediatedProcess.valid (p : Section76MediatedProcess) : Prop :=
   p.mediation.originatedInNationalAssembly =
     p.initial.originatedInNationalAssembly ∧
   (p.initial.originalBillReferredToMediation ∨
-    p.initial.amendedBillReferredToMediation)
+    p.initial.amendedBillReferredToMediation) ∧
+  (p.submittedToPresidentForAssent ↔ p.mediation.assentCondition)
 
 /-- Positive integrated witness: an Assembly-originated Bill rejected by
 the Council is referred to mediation, the Committee does not agree by day
@@ -14439,6 +14441,7 @@ def section76_integrated_assembly_rejection_fallback_witness :
       nationalAssemblyRepassesWithTwoThirds := True
       nationalAssemblyRepassesOriginalBillWithTwoThirds := False
       billLapses := False }
+  submittedToPresidentForAssent := True
 
 theorem section76_integrated_assembly_rejection_fallback_is_valid :
     section76_integrated_assembly_rejection_fallback_witness.valid := by
@@ -14470,6 +14473,7 @@ def section76_mediation_without_initial_referral_countermodel :
       nationalAssemblyRepassesWithTwoThirds := False
       nationalAssemblyRepassesOriginalBillWithTwoThirds := False
       billLapses := False }
+  submittedToPresidentForAssent := False
 
 theorem section76_mediation_requires_initial_referral :
     ¬ section76_mediation_without_initial_referral_countermodel.valid := by
@@ -14501,6 +14505,7 @@ def section76_mediation_origin_mismatch_countermodel :
       nationalAssemblyRepassesWithTwoThirds := False
       nationalAssemblyRepassesOriginalBillWithTwoThirds := False
       billLapses := True }
+  submittedToPresidentForAssent := False
 
 theorem section76_mediation_origin_must_match_initial_route :
     ¬ section76_mediation_origin_mismatch_countermodel.valid := by
@@ -14516,6 +14521,13 @@ theorem section76_mediation_origin_must_match_initial_route :
     section76_mediation_origin_mismatch_countermodel,
     section76_1_council_rejects_mediation_witness,
     section76_schedule4_non_money_applicability_witness]
+
+/-- Integrated mediation cannot submit a Bill for assent unless the exact
+House-passage or permitted fallback condition is met. -/
+theorem section76_integrated_mediation_assent_is_exact
+    (p : Section76MediatedProcess) (h : p.valid) :
+    p.submittedToPresidentForAssent ↔ p.mediation.assentCondition :=
+  h.2.2.2.2
 
 theorem section76_presidential_assent_requires_completed_house_route
     (a : Section76BillAssent) (h : a.valid) :
