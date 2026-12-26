@@ -37,8 +37,8 @@ This report distinguishes source indexing from semantic legal review.
 
 | Status | Clause/text records |
 |---|---:|
-| MODELLED | 680 |
-| PARTIAL | 940 |
+| MODELLED | 684 |
+| PARTIAL | 936 |
 | UNASSESSED | 80 |
 
 ## Source mapping status
@@ -169,7 +169,7 @@ All seven Chapter 12 records (sections 211–212) are MODELLED at source-bounded
 | Modelled | 50 |
 | Partially modelled | 62 |
 
-Chapter 13 sections 213–230 are linked to the Finance model, covering the National Revenue Fund, equitable allocations, public budgets, treasury controls, procurement, guarantees, public-office remuneration, the Financial and Fiscal Commission, the Reserve Bank, provincial and municipal revenue and loans. Sections 213–218 (50 numbered clause records) are MODELLED at source-bounded textual scope. This includes conditional National Revenue Fund withdrawals; enactment-triggered allocation consultation and all ten allocation factors; complete budget content and mandatory budget-law framework; treasury measures and the transfer-stop process with its 120-day boundary and parliamentary safeguards; the optional procurement-preference policy within a mandatory national framework; and level-specific guarantee conditions, Financial and Fiscal Commission pre-enactment consideration, and annual reporting by national, provincial and municipal governments. The remaining 62 numbered records are PARTIAL. The canonical clause register preserves the distinct suffix-bearing provision_ref 230A and its own clause paths 1, 1.1, 1.2 and 2; section 230 remains provincial borrowing only. All records remain HISTORICAL_SOURCE_ONLY. Section 226 remains a missing heading in the pinned source; it is not silently reconstructed from the model. The audit does not establish exhaustive fiscal-law doctrine, statutory implementation, factual compliance, precedent or current-law currency.
+Chapter 13 sections 213–230 are linked to the Finance model, covering the National Revenue Fund, equitable allocations, public budgets, treasury controls, procurement, guarantees, public-office remuneration, the Financial and Fiscal Commission, the Reserve Bank, provincial and municipal revenue and loans. Sections 213–218 and the distinct Section 230A municipal-loan provision (54 numbered clause records) are MODELLED at source-bounded textual scope. This includes conditional National Revenue Fund withdrawals; enactment-triggered allocation consultation and all ten allocation factors; complete budget content and mandatory budget-law framework; treasury measures and the transfer-stop process with its 120-day boundary and parliamentary safeguards; the optional procurement-preference policy within a mandatory national framework; level-specific guarantee conditions, Financial and Fiscal Commission pre-enactment consideration and annual reporting; and Section 230A municipal borrowing permissions, the fiscal-year bridging limit on current-expenditure loans, the purpose-limited future-Council commitment and prior FFC consideration for enabling national legislation. The remaining 58 numbered records are PARTIAL. The canonical clause register preserves the distinct suffix-bearing provision_ref 230A and its own clause paths 1, 1.1, 1.2 and 2; section 230 remains provincial borrowing only. All records remain HISTORICAL_SOURCE_ONLY. Section 226 remains a missing heading in the pinned source; it is not silently reconstructed from the model. The audit does not establish exhaustive fiscal-law doctrine, statutory implementation, factual compliance, precedent or current-law currency.
 
 ## Chapter 14 clause audit
 
@@ -186,8 +186,8 @@ The generated source register incorporates all fourteen clause audits. Chapters 
 - The 1,700 clause/text records are a navigational index into the pinned English Markdown snapshot.
 - Generated clause paths are inferred from Markdown list indentation and have not been editorially validated.
 - A Lean module mapping is not proof that the clause's complete legal meaning is formalised.
-- The Chapter 1–14 audits classify 1,579 numbered clauses: 940 PARTIAL and 639 MODELLED; 121 standalone unnumbered text records are 41 MODELLED, 0 PARTIAL and 80 UNASSESSED metadata/structural/superseded records. Three additional unnumbered Chapter 4 source markers overlap audited spans and are counted only once.
-- By chapter, numbered clauses classified PARTIAL: 8 Chapter 1, 13 Chapter 2, 26 Chapter 4, 97 Chapter 5, 288 Chapter 6, 103 Chapter 7, 124 Chapter 8, 84 Chapter 9, 63 Chapter 10, 72 Chapter 11, 62 Chapter 13; MODELLED: 16 Chapter 1, 226 Chapter 2, 22 Chapter 3, 294 Chapter 4, 7 Chapter 12, 50 Chapter 13, 24 Chapter 14. All are historical-source-only; legal-currency status is not implied.
+- The Chapter 1–14 audits classify 1,579 numbered clauses: 936 PARTIAL and 643 MODELLED; 121 standalone unnumbered text records are 41 MODELLED, 0 PARTIAL and 80 UNASSESSED metadata/structural/superseded records. Three additional unnumbered Chapter 4 source markers overlap audited spans and are counted only once.
+- By chapter, numbered clauses classified PARTIAL: 8 Chapter 1, 13 Chapter 2, 26 Chapter 4, 97 Chapter 5, 288 Chapter 6, 103 Chapter 7, 124 Chapter 8, 84 Chapter 9, 63 Chapter 10, 72 Chapter 11, 58 Chapter 13; MODELLED: 16 Chapter 1, 226 Chapter 2, 22 Chapter 3, 294 Chapter 4, 7 Chapter 12, 54 Chapter 13, 24 Chapter 14. All are historical-source-only; legal-currency status is not implied.
 - The 46 targeted review-log entries record selected section-level model refinements only; they do not certify exhaustive review of every subsection or paragraph within those sections.
 - The 33 Bill of Rights entries, 13 Chapter 14 entries, and all fourteen clause audit files are explicitly HISTORICAL_SOURCE_ONLY; none establishes current-law currency or factual compliance.
 - Current-law verification, amendment/commencement analysis, binding precedent integration and independent legal review remain separate tasks.
