@@ -1770,6 +1770,15 @@ structure ProvincialMECAppointment where
   hasTakenSchedule2OathOrAffirmation : Prop
   schedule2OathEvent : Option Schedule2OathEvent := none
 
+def section135_valid_mec_appointment : ProvincialMECAppointment where
+  isMemberOfProvincialLegislature := True
+  appointedByPremier := True
+  responsibleForAssignedFunctions := True
+  individuallyAccountableToLegislature := True
+  hasBegunPerformingFunctions := True
+  hasTakenSchedule2OathOrAffirmation := True
+  schedule2OathEvent := some section135_valid_mec_schedule2_oath_event
+
 /-- Sections 132–136: Executive Council membership, assignment,
 accountability, continuity, oath and ethics. The member roster excludes the
 Premier; its length is the constitutional MEC count. -/
@@ -2016,7 +2025,7 @@ theorem section132_each_mec_is_a_legislature_member_and_premier_appointed
 
 /-- Five MECs is the inclusive lower boundary under section 132(1). -/
 def section132_five_mec_council : ProvincialExecutiveCouncilGovernance where
-  members := List.replicate 5 ⟨True, True, True, True, True, True, some section135_valid_mec_schedule2_oath_event⟩
+  members := List.replicate 5 section135_valid_mec_appointment
   powersAndFunctionsAssignedByPremier := True
   premierMayDismissMembers := True
   collectivelyAccountableToLegislature := True
@@ -2466,6 +2475,61 @@ theorem section135_each_started_mec_has_a_valid_office_matched_schedule2_event
       event.office = .premierOrActingPremierOrProvincialExecutiveCouncilMember ∧
       event.valid :=
   ((h.2.2.1 member hMember).2.2.2.2 hBegun).2
+
+/-- A Schedule 2 oath with an impermissible administering authority
+is not a valid MEC oath event. -/
+def section135_mec_oath_event_wrong_authority : Schedule2OathEvent :=
+  { section135_valid_mec_schedule2_oath_event with
+    administeringAuthority := .nationalLegislation }
+
+theorem section135_mec_oath_event_wrong_authority_is_invalid :
+    ¬ section135_mec_oath_event_wrong_authority.valid := by
+  simp [Schedule2OathEvent.valid,
+    section135_mec_oath_event_wrong_authority,
+    section135_valid_mec_schedule2_oath_event,
+    Schedule2OathCommitment.matchesOffice,
+    Schedule2OathCommitment.compliant,
+    ExecutiveOfficeOathCommitment.compliant,
+    Schedule2Invocation.valid]
+
+/-- A MEC cannot satisfy section 135 by relying on an oath event that
+uses the wrong administering authority, even if the Boolean record says
+that an oath was taken. -/
+def section135_mec_begins_after_invalid_oath_event :
+    ProvincialExecutiveCouncilGovernance where
+  members := List.replicate 4 section135_valid_mec_appointment ++
+    [{ section135_valid_mec_appointment with
+      schedule2OathEvent := some section135_mec_oath_event_wrong_authority }]
+  powersAndFunctionsAssignedByPremier := True
+  premierMayDismissMembers := True
+  collectivelyAccountableToLegislature := True
+  actsInAccordanceWithConstitution := True
+  provincialConstitutionHasBeenPassed := True
+  actsInAccordanceWithProvincialConstitution := True
+  fullAndRegularReports := True
+  provincialLegislatureElectionHeld := False
+  newlyElectedPremierHasAssumedOffice := False
+  executiveCouncilContinues := False
+  nationalEthicsCodePrescribedByNationalLegislation := True
+  compliesWithNationalEthicsCode := True
+  undertakesNoOtherPaidWork := True
+  doesNotActInconsistentlyWithOffice := True
+  doesNotExposeToConflictOfInterestRisk := True
+  doesNotUsePositionForImproperBenefit := True
+  doesNotUseEntrustedInformationForImproperBenefit := True
+
+theorem section135_mec_begins_after_invalid_oath_event_is_invalid :
+    ¬ section135_mec_begins_after_invalid_oath_event.valid := by
+  simp [ProvincialExecutiveCouncilGovernance.valid,
+    section135_mec_begins_after_invalid_oath_event,
+    section135_valid_mec_appointment,
+    section135_mec_oath_event_wrong_authority,
+    section135_valid_mec_schedule2_oath_event,
+    Schedule2OathEvent.valid,
+    Schedule2OathCommitment.matchesOffice,
+    Schedule2OathCommitment.compliant,
+    ExecutiveOfficeOathCommitment.compliant,
+    Schedule2Invocation.valid]
 
 theorem section136_national_ethics_code_must_be_prescribed_by_legislation
     (c : ProvincialExecutiveCouncilGovernance)
