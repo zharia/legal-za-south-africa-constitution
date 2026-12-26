@@ -2530,7 +2530,7 @@ theorem section88_counted_presidential_terms_at_most_two
 theorem section88_vacancy_period_excluded_from_term
     (t : PresidentialTermLimit) (h : t.valid)
     (hVacancy : t.electedToFillVacancy) :
-    t.partialVacancyPeriodCountsAsTerm = false := h.2.2 hVacancy
+    t.partialVacancyPeriodCountsAsTerm = false := h.2.2.1 hVacancy
 
 theorem section88_counted_partial_vacancy_requires_vacancy_election
     (t : PresidentialTermLimit) (h : t.valid)
