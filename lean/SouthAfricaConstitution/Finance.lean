@@ -848,6 +848,82 @@ theorem section213_national_revenue_withdrawal_alternatives
       (f.withdrawalsByParliamentaryAppropriation ∨
         f.withdrawalsByConstitutionalOrStatutoryDirectCharge) := h.2.2.1
 
+def section213_fund_with_no_withdrawal :
+    NationalRevenueFundControl where
+  allNationalGovernmentMoneyPaidIntoFund := True
+  moneyExcludedByActOfParliament := False
+  exclusionIsReasonable := False
+  actualWithdrawalOccurs := False
+  withdrawalsByParliamentaryAppropriation := False
+  withdrawalsByConstitutionalOrStatutoryDirectCharge := False
+  provincialEquitableShareIsDirectCharge := True
+
+theorem section213_withdrawal_routes_are_not_mandatory_exercises :
+    section213_fund_with_no_withdrawal.valid ∧
+    ¬ section213_fund_with_no_withdrawal.actualWithdrawalOccurs := by
+  simp [NationalRevenueFundControl.valid,
+    section213_fund_with_no_withdrawal]
+
+def section213_invalid_unauthorised_withdrawal :
+    NationalRevenueFundControl where
+  allNationalGovernmentMoneyPaidIntoFund := True
+  moneyExcludedByActOfParliament := False
+  exclusionIsReasonable := False
+  actualWithdrawalOccurs := True
+  withdrawalsByParliamentaryAppropriation := False
+  withdrawalsByConstitutionalOrStatutoryDirectCharge := False
+  provincialEquitableShareIsDirectCharge := True
+
+theorem section213_actual_withdrawal_requires_a_constitutional_route :
+    ¬ section213_invalid_unauthorised_withdrawal.valid := by
+  simp [NationalRevenueFundControl.valid,
+    section213_invalid_unauthorised_withdrawal]
+
+def section213_valid_appropriation_withdrawal :
+    NationalRevenueFundControl where
+  allNationalGovernmentMoneyPaidIntoFund := True
+  moneyExcludedByActOfParliament := False
+  exclusionIsReasonable := False
+  actualWithdrawalOccurs := True
+  withdrawalsByParliamentaryAppropriation := True
+  withdrawalsByConstitutionalOrStatutoryDirectCharge := False
+  provincialEquitableShareIsDirectCharge := True
+
+theorem section213_appropriation_is_a_valid_withdrawal_route :
+    section213_valid_appropriation_withdrawal.valid := by
+  simp [NationalRevenueFundControl.valid,
+    section213_valid_appropriation_withdrawal]
+
+def section213_valid_direct_charge_withdrawal :
+    NationalRevenueFundControl where
+  allNationalGovernmentMoneyPaidIntoFund := True
+  moneyExcludedByActOfParliament := False
+  exclusionIsReasonable := False
+  actualWithdrawalOccurs := True
+  withdrawalsByParliamentaryAppropriation := False
+  withdrawalsByConstitutionalOrStatutoryDirectCharge := True
+  provincialEquitableShareIsDirectCharge := True
+
+theorem section213_direct_charge_is_an_alternative_withdrawal_route :
+    section213_valid_direct_charge_withdrawal.valid := by
+  simp [NationalRevenueFundControl.valid,
+    section213_valid_direct_charge_withdrawal]
+
+def section213_invalid_unreasonable_statutory_exclusion :
+    NationalRevenueFundControl where
+  allNationalGovernmentMoneyPaidIntoFund := True
+  moneyExcludedByActOfParliament := True
+  exclusionIsReasonable := False
+  actualWithdrawalOccurs := False
+  withdrawalsByParliamentaryAppropriation := False
+  withdrawalsByConstitutionalOrStatutoryDirectCharge := False
+  provincialEquitableShareIsDirectCharge := True
+
+theorem section213_exclusion_must_be_reasonable :
+    ¬ section213_invalid_unreasonable_statutory_exclusion.valid := by
+  simp [NationalRevenueFundControl.valid,
+    section213_invalid_unreasonable_statutory_exclusion]
+
 /-- Section 226(2): Provincial Revenue Fund withdrawals likewise use
 appropriation or a constitutionally/statutorily authorised direct charge. -/
 theorem section226_provincial_revenue_withdrawal_alternatives
@@ -855,6 +931,25 @@ theorem section226_provincial_revenue_withdrawal_alternatives
     f.actualWithdrawalOccurs →
       (f.withdrawalsByProvincialAppropriation ∨
         f.withdrawalsByConstitutionalOrProvincialActDirectCharge) := h.2.2.1
+
+def section226_invalid_unauthorised_withdrawal :
+    ProvincialRevenueFundControl where
+  allProvincialGovernmentMoneyPaidIntoFund := True
+  moneyExcludedByActOfParliament := False
+  exclusionIsReasonable := False
+  actualWithdrawalOccurs := True
+  withdrawalsByProvincialAppropriation := False
+  withdrawalsByConstitutionalOrProvincialActDirectCharge := False
+  localGovernmentAllocationIsDirectCharge := True
+  nationalLegislationMayDetermineFramework := True
+  frameworkActuallyEnacted := False
+  frameworkProvidesForProvincialDirectChargeAuthorisation := False
+  frameworkRequiresPaymentOfAllocatedRevenueToMunicipalities := False
+
+theorem section226_actual_withdrawal_requires_a_constitutional_route :
+    ¬ section226_invalid_unauthorised_withdrawal.valid := by
+  simp [ProvincialRevenueFundControl.valid,
+    section226_invalid_unauthorised_withdrawal]
 
 /-- Section 229(3): where two municipalities have the same fiscal powers
 and functions in the same area, national legislation must divide them after
