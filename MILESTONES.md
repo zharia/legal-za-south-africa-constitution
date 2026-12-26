@@ -4968,3 +4968,11 @@ Next canonical work: section 46.
 - Added an exact-half countermodel; retained the distinction between the attendance quorum and the vote required to pass a removal resolution.
 - Updated the section 111(4) audit and remediation rows (audit b722d5901c8d5c1b4e132e7801fc6cf60250aae0; queue ab5be59fe4d3964317f0d3956b93c8db4907c79a).
 - Code commit 1de0694acc7f7f8010a68d1aba8d4b5ec370c98e. Workflow 51953960788 was in progress; exact-head verification remains pending.
+
+## 26 December 2026 — Section 112 voting-count invariants
+
+- Added positive full-membership, attendance-bound and votes-cast-bound invariants to the provincial legislature decision model.
+- Added a count-invariant projection and a theorem rejecting an exact-half Bill/amendment quorum.
+- Preserved constitutional exceptions to subsection (1), the deciding vote for equal votes, and the distinct permissive two-thirds deliberative-vote route.
+- Updated all seven Section 112 audit and remediation rows (audit 2519d5fccd9074664c11ac5bf73e270745644316; queue 20d608cff9e5d65891efd304ab4eadf6419cccf5).
+- Code commit 5ad65e130de6d33914d093a947408d729c3579b0, with theorem-order correction 2cd64fb7d09ee6a4a7f46179a2b7200b391cd1a7. Exact-head CI remains pending.
