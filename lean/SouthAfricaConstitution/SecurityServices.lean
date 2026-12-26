@@ -733,15 +733,71 @@ theorem section206_either_investigation_route_is_sufficient :
     section206_investigation_route_without_commission]
 
 
+/-- A complaint outside the subsection (6) subject matter cannot trigger
+the constitutionally specified independent-body duty. -/
+def section206_invalid_complaint_outside_subject_matter :
+    ProvincialPoliceOversight where
+  provinceEntitledToMonitorPoliceConduct := True
+  provinceEntitledToOverseeEffectivenessAndEfficiency := True
+  provinceEntitledToPromotePoliceCommunityRelations := True
+  provinceEntitledToAssessVisiblePolicing := True
+  provinceEntitledToLiaiseOnProvincialCrimeAndPolicing := True
+  mayInvestigatePoliceInefficiencyOrCommunityRelationsBreakdown := True
+  mayAppointCommissionOfInquiryIntoPoliceInefficiencyOrCommunityRelationsBreakdown := False
+  investigationActuallyUsed := False
+  commissionOfInquiryActuallyAppointed := False
+  mustMakeRecommendationsToCabinetMember := True
+  complaintLodgedByProvincialExecutive := True
+  complaintConcernsAllegedPoliceMisconductOrOffence := False
+  independentComplaintsBodyEstablishedByNationalLegislation := True
+  independentComplaintsBodyInvestigatesProvincialComplaint := True
+  nationalLawProvidesMunicipalPoliceServiceFramework := True
+  intergovernmentalPoliceCoordinationCommitteeEstablished := True
+  provincialLegislatureMayRequireCommissionerToAppear := True
+  provincialLegislatureActuallyRequiresCommissionerToAppear := False
+
+theorem section206_complaint_must_concern_misconduct_or_offence :
+    ¬ section206_invalid_complaint_outside_subject_matter.compliant := by
+  simp [ProvincialPoliceOversight.compliant,
+    section206_invalid_complaint_outside_subject_matter]
+
+def section206_invalid_unauthorised_legislative_appearance :
+    ProvincialPoliceOversight where
+  provinceEntitledToMonitorPoliceConduct := True
+  provinceEntitledToOverseeEffectivenessAndEfficiency := True
+  provinceEntitledToPromotePoliceCommunityRelations := True
+  provinceEntitledToAssessVisiblePolicing := True
+  provinceEntitledToLiaiseOnProvincialCrimeAndPolicing := True
+  mayInvestigatePoliceInefficiencyOrCommunityRelationsBreakdown := True
+  mayAppointCommissionOfInquiryIntoPoliceInefficiencyOrCommunityRelationsBreakdown := False
+  investigationActuallyUsed := False
+  commissionOfInquiryActuallyAppointed := False
+  mustMakeRecommendationsToCabinetMember := True
+  complaintLodgedByProvincialExecutive := False
+  complaintConcernsAllegedPoliceMisconductOrOffence := False
+  independentComplaintsBodyEstablishedByNationalLegislation := True
+  independentComplaintsBodyInvestigatesProvincialComplaint := False
+  nationalLawProvidesMunicipalPoliceServiceFramework := True
+  intergovernmentalPoliceCoordinationCommitteeEstablished := True
+  provincialLegislatureMayRequireCommissionerToAppear := False
+  provincialLegislatureActuallyRequiresCommissionerToAppear := True
+
+theorem section206_actual_appearance_requires_constitutional_power :
+    ¬ section206_invalid_unauthorised_legislative_appearance.compliant := by
+  simp [ProvincialPoliceOversight.compliant,
+    section206_invalid_unauthorised_legislative_appearance]
+
+
 /-- Once a provincial executive lodges the complaint contemplated by
 section 206(6), the independent body must investigate it. -/
 theorem section206_complaint_triggers_investigation
     (p : ProvincialPoliceOversight) (h : p.compliant)
     (hComplaint : p.complaintLodgedByProvincialExecutive) :
     p.independentComplaintsBodyEstablishedByNationalLegislation ∧
+    p.complaintConcernsAllegedPoliceMisconductOrOffence ∧
     p.independentComplaintsBodyInvestigatesProvincialComplaint :=
   by
-    rcases h with ⟨_, _, _, _, _, _, _, _, _, hEstablished, hComplaintRule, _, _, _⟩
+    rcases h with ⟨_, _, _, _, _, _, _, _, _, hEstablished, hComplaintRule, _, _, _, _⟩
     exact ⟨hEstablished, hComplaintRule hComplaint⟩
 
 /-- Section 207: national and provincial commissioner appointment, command,
