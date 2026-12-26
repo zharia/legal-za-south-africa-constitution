@@ -692,6 +692,98 @@ def ConstitutionalInvalidityReferral.valid
       r.applicantHasSufficientInterest ∧
       r.directApplicationSeeksConfirmationOrVariation)
 
+def section172_valid_referral_case : ConstitutionalInvalidityReferral where
+  orderMadeBySpecifiedSuperiorCourt := True
+  orderIsConstitutionallyInvalid := True
+  nationalLawProvidesReferralToConstitutionalCourt := True
+  orderReferredToConstitutionalCourt := True
+  temporaryInterdictOrOtherReliefGrantedToParty := False
+  proceedingsAdjournedPendingConstitutionalCourtDecision := False
+  directAppealOccurs := False
+  directApplicationOccurs := False
+  applicantHasSufficientInterest := False
+  directAppealSeeksConfirmationOrVariation := False
+  directApplicationSeeksConfirmationOrVariation := False
+
+theorem section172_valid_referral_case_satisfies_framework :
+    section172_valid_referral_case.valid := by
+  simp [ConstitutionalInvalidityReferral.valid, section172_valid_referral_case]
+
+def section172_referral_without_national_law :
+    ConstitutionalInvalidityReferral where
+  orderMadeBySpecifiedSuperiorCourt := False
+  orderIsConstitutionallyInvalid := False
+  nationalLawProvidesReferralToConstitutionalCourt := False
+  orderReferredToConstitutionalCourt := False
+  temporaryInterdictOrOtherReliefGrantedToParty := False
+  proceedingsAdjournedPendingConstitutionalCourtDecision := False
+  directAppealOccurs := False
+  directApplicationOccurs := False
+  applicantHasSufficientInterest := False
+  directAppealSeeksConfirmationOrVariation := False
+  directApplicationSeeksConfirmationOrVariation := False
+
+theorem section172_national_referral_duty_is_mandatory :
+    ¬ section172_referral_without_national_law.valid := by
+  simp [ConstitutionalInvalidityReferral.valid,
+    section172_referral_without_national_law]
+
+def section172_order_not_referred :
+    ConstitutionalInvalidityReferral where
+  orderMadeBySpecifiedSuperiorCourt := True
+  orderIsConstitutionallyInvalid := True
+  nationalLawProvidesReferralToConstitutionalCourt := True
+  orderReferredToConstitutionalCourt := False
+  temporaryInterdictOrOtherReliefGrantedToParty := False
+  proceedingsAdjournedPendingConstitutionalCourtDecision := False
+  directAppealOccurs := False
+  directApplicationOccurs := False
+  applicantHasSufficientInterest := False
+  directAppealSeeksConfirmationOrVariation := False
+  directApplicationSeeksConfirmationOrVariation := False
+
+theorem section172_invalidity_order_without_referral_is_invalid :
+    ¬ section172_order_not_referred.valid := by
+  simp [ConstitutionalInvalidityReferral.valid, section172_order_not_referred]
+
+def section172_direct_appeal_without_interest :
+    ConstitutionalInvalidityReferral where
+  orderMadeBySpecifiedSuperiorCourt := True
+  orderIsConstitutionallyInvalid := True
+  nationalLawProvidesReferralToConstitutionalCourt := True
+  orderReferredToConstitutionalCourt := True
+  temporaryInterdictOrOtherReliefGrantedToParty := False
+  proceedingsAdjournedPendingConstitutionalCourtDecision := False
+  directAppealOccurs := True
+  directApplicationOccurs := False
+  applicantHasSufficientInterest := False
+  directAppealSeeksConfirmationOrVariation := True
+  directApplicationSeeksConfirmationOrVariation := False
+
+theorem section172_direct_appeal_requires_sufficient_interest :
+    ¬ section172_direct_appeal_without_interest.valid := by
+  simp [ConstitutionalInvalidityReferral.valid,
+    section172_direct_appeal_without_interest]
+
+def section172_direct_application_without_confirm_or_vary :
+    ConstitutionalInvalidityReferral where
+  orderMadeBySpecifiedSuperiorCourt := True
+  orderIsConstitutionallyInvalid := True
+  nationalLawProvidesReferralToConstitutionalCourt := True
+  orderReferredToConstitutionalCourt := True
+  temporaryInterdictOrOtherReliefGrantedToParty := False
+  proceedingsAdjournedPendingConstitutionalCourtDecision := False
+  directAppealOccurs := False
+  directApplicationOccurs := True
+  applicantHasSufficientInterest := True
+  directAppealSeeksConfirmationOrVariation := False
+  directApplicationSeeksConfirmationOrVariation := False
+
+theorem section172_direct_application_must_seek_confirmation_or_variation :
+    ¬ section172_direct_application_without_confirm_or_vary.valid := by
+  simp [ConstitutionalInvalidityReferral.valid,
+    section172_direct_application_without_confirm_or_vary]
+
 /-- Section 173: the Constitutional Court, SCA and High Court retain
 inherent process-regulation and common-law development powers, guided by
 the interests of justice. -/
