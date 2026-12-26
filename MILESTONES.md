@@ -5055,3 +5055,11 @@ Next canonical work: section 46.
 - Retained section 124's conclusive-evidence and post-publication Constitutional Court custody obligations.
 - Updated the section 123 audit/remediation row (audit c08f1f18c74306b5a9328e79e505be356f89aeb3; queue c0b3ab29c95e03fd8aadc87d000a6e4a7b0a4391).
 - Code commit f901405c78569b308109ee87f72e814788f2ce2a. Exact-head CI remains pending.
+
+## 26 December 2026 — Section 125 Schedule 4/5 exceptions and capacity support
+
+- Formalised the two express exceptions to section 125(2)(b) (where the Constitution or an Act of Parliament provides otherwise) as exclusions from that specific route, not as a claim that all alternate authority is extinguished.
+- Made effective provincial administrative capacity a condition of exercising section 125(2)(b), with positive, statutory-exception and no-capacity witnesses.
+- Distinguished national-government legislative measures from other capacity-development measures and tied the duty to all subsection (2) powers and functions.
+- Added the seven-function enumeration theorem and synchronised the affected audit/queue rows (audit 4b160c02ef845d24e30baedfbf224b13a35bae8d; queue 709fa392de133c8ae0d6cc94a1f4b3fe31ee1305).
+- Code commit 21efd07388458c8d9627346cb344009d59079b1a; exact-head CI remains pending.
