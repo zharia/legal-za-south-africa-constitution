@@ -1235,6 +1235,27 @@ theorem section175_acting_deputy_with_s1744_status_is_valid :
   simp [ActingJudicialAppointment.valid,
     section175_acting_deputy_with_s1744_status]
 
+def section175_presidential_authority_without_appointment :
+    ActingJudicialAppointment where
+  appointmentToActingDeputyChiefJustice := False
+  appointmentToActingConstitutionalCourtJudge := False
+  presidentHasAuthorityToAppointActingJudicialOfficer := True
+  vacancyOrAbsenceInOffice := True
+  recommendedByJusticeCabinetMember := True
+  chiefJusticeConcurs := True
+  actingDeputyChiefJusticeAppointeeWasAppointedUnderSection174_4 := False
+  appointmentToOtherCourt := False
+  ministerHasAuthorityToAppointActingJudge := False
+  seniorJudgeConsulted := False
+
+theorem section175_presidential_appointment_power_is_not_a_duty :
+    section175_presidential_authority_without_appointment.valid ∧
+      section175_presidential_authority_without_appointment.presidentHasAuthorityToAppointActingJudicialOfficer ∧
+      ¬ section175_presidential_authority_without_appointment.appointmentToActingDeputyChiefJustice ∧
+      ¬ section175_presidential_authority_without_appointment.appointmentToActingConstitutionalCourtJudge := by
+  simp [ActingJudicialAppointment.valid,
+    section175_presidential_authority_without_appointment]
+
 /-- The President's discretion is not converted into a duty: even
 where the vacancy/absence conditions could exist, the model permits the
 President not to make an acting senior-court appointment. -/
