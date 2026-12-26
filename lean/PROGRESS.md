@@ -9447,3 +9447,9 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - Updated all 12 Section 119–120 audit and remediation rows (audit 03d426e02761d09226d2db03483f3288eb7e959e; queue af102ecb7f2433899fd82551e9efd37259735493).
 - Code commit: a44238c8e48bb702debe1db758b8d82b8d10b132. Exact-head Lean CI after audit/queue/documentation synchronisation remains pending.
 - Sections 119–120 remain PARTIAL / HISTORICAL_SOURCE_ONLY for actual introducer status, classification of real Bill provisions, and legal questions of incidental matter.
+
+## 26 December 2026 — Section 120 subset proof correction
+
+- The first Section 120 build exposed an incorrect application of Lean's implicit-element List.Subset proof: the element argument is implicit, so the proof must apply the membership hypothesis directly.
+- Corrected the projection in commit 83ef3d5c420a6cb02706acbf7a79ec8666a7be5d. The model and audit semantics are unchanged.
+- The first code build (a44238c8e48bb702debe1db758b8d82b8d10b132) failed on this one proof application; exact-head CI for the corrected code and synchronised documentation remains required.
