@@ -4996,3 +4996,11 @@ Next canonical work: section 46.
 
 - Workflow 51954514399 exposed two incorrect tuple projections in the conditional compulsion proofs.
 - Corrected the proofs in d9df6d4a43ad5dcaf1dbd58a971313a42eca9916. The original semantic change remains as documented; exact-head CI after this correction is required.
+
+## 26 December 2026 — Section 116 constitutional constraints and due regard
+
+- Made the Constitution's supremacy/constraint on internal arrangements and rules explicit in the model.
+- Replaced two over-broad "respect" predicates with five separate due-regard considerations: representative democracy, participatory democracy, accountability, transparency and public involvement.
+- Retained the six committee attributes, minority-party participation, proportional party assistance and largest-opposition-leader recognition.
+- Updated all eight Section 116 audit and remediation rows (audit f5febe50c2670300c2a518cd4c6c5a4d93b5cdd3; queue 7cd7d8c0507d8aa705e3570f78574c8a5e5e7c9d).
+- Code commit be05b98c77d44105d8cd21b7ab53e8181f479b8a. Exact-head CI remains pending.
