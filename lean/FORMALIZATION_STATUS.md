@@ -563,3 +563,7 @@ Section 119 now explicitly distinguishes the three permitted introducer classes 
 ## Section 120 verification note — 26 December 2026
 
 The first Section 119–120 build failed on one incorrect application of the implicit-element List.Subset proof (workflow 51955571154; code commit a44238c8e48bb702debe1db758b8d82b8d10b132). The membership hypothesis is now applied directly in code commit 83ef3d5c420a6cb02706acbf7a79ec8666a7be5d. Exact-head CI after the correction and documentation updates remains mandatory.
+
+## Latest sequential work — Chapter 6, sections 121–122 (26 December 2026)
+
+Section 121 now proves the mandatory assent routes and the permitted assent/referral choice after unaccommodated reservations. Section 122 now models the constitutional invalidity application, all-or-part scope, member applicants, valid applicant bounds, exact 20% support and 30-day filing window. The 20%-day-30, 19%-day-30 and 20%-day-31 boundaries are explicit. The Court's suspension and costs powers are separated from their actual exercise and have distinct preconditions. All 13 audit and queue rows are synchronised (audit 0a5822ebaf8f80604a2871f2ff97d29cd64f180f; queue 4991f7882b9ba01f339cb9a76088e0832a82e7d0). Code commit 75f4d35b137f1cf9cb21fd5228a7917819b074c7; exact-head CI after documentation updates remains pending. Status remains PARTIAL / HISTORICAL_SOURCE_ONLY.
