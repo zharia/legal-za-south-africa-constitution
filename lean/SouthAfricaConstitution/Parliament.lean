@@ -11398,6 +11398,93 @@ theorem section73_2_finance_bill_requires_responsible_finance_minister
     b.isResponsibleNationalFinanceCabinetMember person :=
   (h.2.2.1 bill person hIntroduced).2 hRestricted
 
+/-- Positive witness: an ordinary Bill may be introduced by an
+Assembly member, one of the four authorised introducer classes. -/
+def section73_2_ordinary_bill_by_assembly_member_witness :
+    Section73UniversalBillIntroduction Unit Unit where
+  mayBeIntroducedInAssembly := fun _ => True
+  isSection76_3Bill := fun _ => False
+  isMoneyBill := fun _ => False
+  providesSection214Legislation := fun _ => False
+  mayBeIntroducedInNCOP := fun _ => False
+  introducedInAssembly := fun _ _ => True
+  introducedInNCOP := fun _ _ => False
+  isCabinetMember := fun _ => False
+  isDeputyMinister := fun _ => False
+  isAssemblyMember := fun _ => True
+  isAssemblyCommittee := fun _ => False
+  isResponsibleNationalFinanceCabinetMember := fun _ => False
+  isNCOPMember := fun _ => False
+  isNCOPCommittee := fun _ => False
+  assemblyPassed := fun _ => False
+  mustBeConsideredByNCOP := fun _ => False
+  referredToNCOP := fun _ => False
+  councilPassed := fun _ => False
+  referredToAssembly := fun _ => False
+
+theorem section73_2_ordinary_bill_by_assembly_member_is_compliant :
+    section73_2_ordinary_bill_by_assembly_member_witness.compliant := by
+  simp [Section73UniversalBillIntroduction.compliant,
+    section73_2_ordinary_bill_by_assembly_member_witness]
+
+/-- Positive witness: a money Bill is introduced by the Cabinet member
+responsible for national financial matters. -/
+def section73_2_1_money_bill_by_responsible_finance_minister_witness :
+    Section73UniversalBillIntroduction Unit Unit where
+  mayBeIntroducedInAssembly := fun _ => True
+  isSection76_3Bill := fun _ => False
+  isMoneyBill := fun _ => True
+  providesSection214Legislation := fun _ => False
+  mayBeIntroducedInNCOP := fun _ => False
+  introducedInAssembly := fun _ _ => True
+  introducedInNCOP := fun _ _ => False
+  isCabinetMember := fun _ => True
+  isDeputyMinister := fun _ => False
+  isAssemblyMember := fun _ => False
+  isAssemblyCommittee := fun _ => False
+  isResponsibleNationalFinanceCabinetMember := fun _ => True
+  isNCOPMember := fun _ => False
+  isNCOPCommittee := fun _ => False
+  assemblyPassed := fun _ => False
+  mustBeConsideredByNCOP := fun _ => False
+  referredToNCOP := fun _ => False
+  councilPassed := fun _ => False
+  referredToAssembly := fun _ => False
+
+theorem section73_2_1_money_bill_by_responsible_finance_minister_is_compliant :
+    section73_2_1_money_bill_by_responsible_finance_minister_witness.compliant := by
+  simp [Section73UniversalBillIntroduction.compliant,
+    section73_2_1_money_bill_by_responsible_finance_minister_witness]
+
+/-- Positive witness: a Bill providing for section 214 legislation is
+introduced by the responsible national-finance Cabinet member. -/
+def section73_2_2_section214_bill_by_responsible_finance_minister_witness :
+    Section73UniversalBillIntroduction Unit Unit where
+  mayBeIntroducedInAssembly := fun _ => True
+  isSection76_3Bill := fun _ => False
+  isMoneyBill := fun _ => False
+  providesSection214Legislation := fun _ => True
+  mayBeIntroducedInNCOP := fun _ => False
+  introducedInAssembly := fun _ _ => True
+  introducedInNCOP := fun _ _ => False
+  isCabinetMember := fun _ => True
+  isDeputyMinister := fun _ => False
+  isAssemblyMember := fun _ => False
+  isAssemblyCommittee := fun _ => False
+  isResponsibleNationalFinanceCabinetMember := fun _ => True
+  isNCOPMember := fun _ => False
+  isNCOPCommittee := fun _ => False
+  assemblyPassed := fun _ => False
+  mustBeConsideredByNCOP := fun _ => False
+  referredToNCOP := fun _ => False
+  councilPassed := fun _ => False
+  referredToAssembly := fun _ => False
+
+theorem section73_2_2_section214_bill_by_responsible_finance_minister_is_compliant :
+    section73_2_2_section214_bill_by_responsible_finance_minister_witness.compliant := by
+  simp [Section73UniversalBillIntroduction.compliant,
+    section73_2_2_section214_bill_by_responsible_finance_minister_witness]
+
 theorem section73_3_ncop_introduction_permission_is_limited_to_eligible_bills
     {Bill Person : Type}
     (b : Section73UniversalBillIntroduction Bill Person)
