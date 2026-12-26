@@ -395,3 +395,8 @@ The existing presidential-election model is being tightened against the pinned s
 ## Section 86 verification checkpoint — 26 December 2026
 
 Exact-head workflow 8035 passed all 37 Lean targets and repository guards, including the expanded Section 86 election model, all 97 Chapter 5 clause audit rows and exact remediation-queue parity. The audit and queue now reference the candidate-category and Chief Justice vacancy-scheduling requirements, their positive/negative witnesses and the ordinary first-sitting boundary witness. All three Section 86 records remain PARTIAL under the Chapter 5 doctrinal-review policy and HISTORICAL_SOURCE_ONLY. A final exact-head run on the fully synchronised documentation/audit head is required before advancing to section 87.
+
+
+## Section 87 oath/affirmation checkpoint — 26 December 2026
+
+The Schedule 2 model distinguishes oath from solemn affirmation. The “So help me God” clause is conditional on oath mode; a positive solemn-affirmation witness with that field false remains valid and can support assumption of office within five days. Exact-head workflow 8053 passed all 37 targets and repository guards. The single Section 87 audit/queue row now includes both affirmation declarations. Section 87 remains PARTIAL under the Chapter 5 doctrinal-review gate and HISTORICAL_SOURCE_ONLY. Final exact-head verification of the synchronised documentation/audit head is pending.
