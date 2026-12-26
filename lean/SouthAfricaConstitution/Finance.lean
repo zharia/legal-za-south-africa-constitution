@@ -651,29 +651,33 @@ def ProvincialLoan.valid (l : ProvincialLoan) : Prop :=
   l.compliesWithNationalLegislation ∧
   l.FFCRecommendationsConsideredBeforeEnablingLegislation
 
-/-- Section 230A: a Municipal Council may raise capital or current-expenditure
-loans under national legislation. It may bind itself and a future Council only
-in the exercise of legislative and executive authority to secure loans or
-investments for the municipality. The enabling national legislation may be
-enacted only after Financial and Fiscal Commission recommendations have been
-considered. -/
+/-- Section 230A: municipal borrowing permissions and their exercise
+conditions. The model distinguishes the existence of a permission from an
+actual loan, current-expenditure borrowing, a future-Council commitment and
+enactment of enabling national legislation. -/
 structure MunicipalLoan where
   loanForCapitalOrCurrentExpenditure : Prop
+  loanActuallyRaised : Prop
   isCurrentExpenditureLoan : Prop
   currentExpenditureLoanOnlyForFiscalYearBridging : Prop
   compliesWithNationalLegislation : Prop
   mayBindItselfAndFutureCouncilToSecureLoansOrInvestments : Prop
+  futureCouncilActuallyBound : Prop
   futureCouncilCommitmentLimitedToSecuringMunicipalLoansOrInvestments : Prop
+  nationalLegislationEnacted : Prop
   FFCRecommendationsConsideredBeforeEnablingLegislation : Prop
 
 def MunicipalLoan.valid (l : MunicipalLoan) : Prop :=
-  l.loanForCapitalOrCurrentExpenditure ∧
-  (l.isCurrentExpenditureLoan →
+  (l.loanActuallyRaised →
+    l.loanForCapitalOrCurrentExpenditure ∧
+    l.compliesWithNationalLegislation) ∧
+  (l.loanActuallyRaised ∧ l.isCurrentExpenditureLoan →
     l.currentExpenditureLoanOnlyForFiscalYearBridging) ∧
-  l.compliesWithNationalLegislation ∧
-  (l.mayBindItselfAndFutureCouncilToSecureLoansOrInvestments →
+  (l.futureCouncilActuallyBound →
+    l.mayBindItselfAndFutureCouncilToSecureLoansOrInvestments ∧
     l.futureCouncilCommitmentLimitedToSecuringMunicipalLoansOrInvestments) ∧
-  l.FFCRecommendationsConsideredBeforeEnablingLegislation
+  (l.nationalLegislationEnacted →
+    l.FFCRecommendationsConsideredBeforeEnablingLegislation)
 
 theorem provincial_current_expenditure_loan_is_bridging_only
     (l : ProvincialLoan) (h : l.valid)
@@ -683,15 +687,19 @@ theorem provincial_current_expenditure_loan_is_bridging_only
 
 theorem municipal_current_expenditure_loan_is_bridging_only
     (l : MunicipalLoan) (h : l.valid)
+    (hRaised : l.loanActuallyRaised)
     (hCurrent : l.isCurrentExpenditureLoan) :
-    l.currentExpenditureLoanOnlyForFiscalYearBridging :=
-  h.2.1 hCurrent
+    l.currentExpenditureLoanOnlyForFiscalYearBridging := by
+  rcases h with ⟨_, hCurrentRule, _, _⟩
+  exact hCurrentRule ⟨hRaised, hCurrent⟩
 
 theorem municipal_future_council_commitment_is_limited_to_loan_security
     (l : MunicipalLoan) (h : l.valid)
-    (hBinds : l.mayBindItselfAndFutureCouncilToSecureLoansOrInvestments) :
-    l.futureCouncilCommitmentLimitedToSecuringMunicipalLoansOrInvestments :=
-  h.2.2.2.1 hBinds
+    (hBinds : l.futureCouncilActuallyBound) :
+    l.mayBindItselfAndFutureCouncilToSecureLoansOrInvestments ∧
+      l.futureCouncilCommitmentLimitedToSecuringMunicipalLoansOrInvestments := by
+  rcases h with ⟨_, _, hBinding, _⟩
+  exact hBinding hBinds
 
 
 /-! ## Detailed revenue-fund, budget, treasury and fiscal safeguards -/
@@ -699,64 +707,53 @@ theorem municipal_future_council_commitment_is_limited_to_loan_security
 /-- Sections 213 and 226: national and provincial receipts enter the
 respective Revenue Fund, subject only to reasonable statutory exclusions;
 withdrawals require appropriation or an authorised direct charge. -/
-/-- Section 230A: municipal borrowing permissions are exercised in
-accordance with national legislation. Current-expenditure loans are confined
-to fiscal-year bridging; a future Council may be bound only to secure loans
-or investments. Enabling national legislation is subject to prior
-consideration of FFC recommendations. -/
-structure MunicipalLoan where
-  municipalCouncilMayRaiseLoansForCapitalOrCurrentExpenditure : Prop
-  loanActuallyRaised : Prop
-  loanRaisedInAccordanceWithNationalLegislation : Prop
-  currentExpenditureLoan : Prop
-  currentExpenditureLoanNecessaryForFiscalYearBridging : Prop
-  municipalCouncilMayBindItselfAndFutureCouncilToSecureLoansOrInvestments : Prop
-  futureCouncilActuallyBound : Prop
-  futureCouncilBindingSecuresLoansOrInvestments : Prop
-  nationalLegislationEnacted : Prop
-  FFCRecommendationsConsideredBeforeNationalLegislation : Prop
-
-def MunicipalLoan.valid (m : MunicipalLoan) : Prop :=
-  (m.loanActuallyRaised →
-    m.municipalCouncilMayRaiseLoansForCapitalOrCurrentExpenditure ∧
-    m.loanRaisedInAccordanceWithNationalLegislation) ∧
-  (m.loanActuallyRaised ∧ m.currentExpenditureLoan →
-    m.currentExpenditureLoanNecessaryForFiscalYearBridging) ∧
-  (m.futureCouncilActuallyBound →
-    m.municipalCouncilMayBindItselfAndFutureCouncilToSecureLoansOrInvestments ∧
-    m.futureCouncilBindingSecuresLoansOrInvestments) ∧
-  (m.nationalLegislationEnacted →
-    m.FFCRecommendationsConsideredBeforeNationalLegislation)
-
 /-- A compliant Section 230A arrangement exercises both borrowing
 permissions and enacts enabling legislation after considering FFC advice. -/
 def section230A_valid_municipal_loan : MunicipalLoan where
-  municipalCouncilMayRaiseLoansForCapitalOrCurrentExpenditure := True
+  loanForCapitalOrCurrentExpenditure := True
   loanActuallyRaised := True
-  loanRaisedInAccordanceWithNationalLegislation := True
-  currentExpenditureLoan := True
-  currentExpenditureLoanNecessaryForFiscalYearBridging := True
-  municipalCouncilMayBindItselfAndFutureCouncilToSecureLoansOrInvestments := True
+  isCurrentExpenditureLoan := True
+  currentExpenditureLoanOnlyForFiscalYearBridging := True
+  compliesWithNationalLegislation := True
+  mayBindItselfAndFutureCouncilToSecureLoansOrInvestments := True
   futureCouncilActuallyBound := True
-  futureCouncilBindingSecuresLoansOrInvestments := True
+  futureCouncilCommitmentLimitedToSecuringMunicipalLoansOrInvestments := True
   nationalLegislationEnacted := True
-  FFCRecommendationsConsideredBeforeNationalLegislation := True
+  FFCRecommendationsConsideredBeforeEnablingLegislation := True
 
 theorem section230A_compliant_municipal_loan :
     section230A_valid_municipal_loan.valid := by
   simp [MunicipalLoan.valid, section230A_valid_municipal_loan]
 
-def section230A_invalid_current_loan_without_bridging_need : MunicipalLoan where
-  municipalCouncilMayRaiseLoansForCapitalOrCurrentExpenditure := True
-  loanActuallyRaised := True
-  loanRaisedInAccordanceWithNationalLegislation := True
-  currentExpenditureLoan := True
-  currentExpenditureLoanNecessaryForFiscalYearBridging := False
-  municipalCouncilMayBindItselfAndFutureCouncilToSecureLoansOrInvestments := True
+/-- The constitutional permission does not require a Council to borrow. -/
+def section230A_no_loan_taken : MunicipalLoan where
+  loanForCapitalOrCurrentExpenditure := True
+  loanActuallyRaised := False
+  isCurrentExpenditureLoan := False
+  currentExpenditureLoanOnlyForFiscalYearBridging := False
+  compliesWithNationalLegislation := False
+  mayBindItselfAndFutureCouncilToSecureLoansOrInvestments := True
   futureCouncilActuallyBound := False
-  futureCouncilBindingSecuresLoansOrInvestments := False
+  futureCouncilCommitmentLimitedToSecuringMunicipalLoansOrInvestments := False
   nationalLegislationEnacted := False
-  FFCRecommendationsConsideredBeforeNationalLegislation := False
+  FFCRecommendationsConsideredBeforeEnablingLegislation := False
+
+theorem section230A_borrowing_permission_is_not_a_duty :
+    section230A_no_loan_taken.valid ∧
+    ¬ section230A_no_loan_taken.loanActuallyRaised := by
+  simp [MunicipalLoan.valid, section230A_no_loan_taken]
+
+def section230A_invalid_current_loan_without_bridging_need : MunicipalLoan where
+  loanForCapitalOrCurrentExpenditure := True
+  loanActuallyRaised := True
+  isCurrentExpenditureLoan := True
+  currentExpenditureLoanOnlyForFiscalYearBridging := False
+  compliesWithNationalLegislation := True
+  mayBindItselfAndFutureCouncilToSecureLoansOrInvestments := True
+  futureCouncilActuallyBound := False
+  futureCouncilCommitmentLimitedToSecuringMunicipalLoansOrInvestments := False
+  nationalLegislationEnacted := False
+  FFCRecommendationsConsideredBeforeEnablingLegislation := False
 
 theorem section230A_current_expenditure_requires_fiscal_year_bridging :
     ¬ section230A_invalid_current_loan_without_bridging_need.valid := by
@@ -764,16 +761,16 @@ theorem section230A_current_expenditure_requires_fiscal_year_bridging :
     section230A_invalid_current_loan_without_bridging_need]
 
 def section230A_invalid_future_council_binding : MunicipalLoan where
-  municipalCouncilMayRaiseLoansForCapitalOrCurrentExpenditure := True
+  loanForCapitalOrCurrentExpenditure := True
   loanActuallyRaised := False
-  loanRaisedInAccordanceWithNationalLegislation := False
-  currentExpenditureLoan := False
-  currentExpenditureLoanNecessaryForFiscalYearBridging := False
-  municipalCouncilMayBindItselfAndFutureCouncilToSecureLoansOrInvestments := True
+  isCurrentExpenditureLoan := False
+  currentExpenditureLoanOnlyForFiscalYearBridging := False
+  compliesWithNationalLegislation := False
+  mayBindItselfAndFutureCouncilToSecureLoansOrInvestments := True
   futureCouncilActuallyBound := True
-  futureCouncilBindingSecuresLoansOrInvestments := False
+  futureCouncilCommitmentLimitedToSecuringMunicipalLoansOrInvestments := False
   nationalLegislationEnacted := False
-  FFCRecommendationsConsideredBeforeNationalLegislation := False
+  FFCRecommendationsConsideredBeforeEnablingLegislation := False
 
 theorem section230A_future_council_binding_is_purpose_limited :
     ¬ section230A_invalid_future_council_binding.valid := by
@@ -781,16 +778,16 @@ theorem section230A_future_council_binding_is_purpose_limited :
     section230A_invalid_future_council_binding]
 
 def section230A_invalid_legislation_without_FFC_consideration : MunicipalLoan where
-  municipalCouncilMayRaiseLoansForCapitalOrCurrentExpenditure := True
+  loanForCapitalOrCurrentExpenditure := True
   loanActuallyRaised := False
-  loanRaisedInAccordanceWithNationalLegislation := False
-  currentExpenditureLoan := False
-  currentExpenditureLoanNecessaryForFiscalYearBridging := False
-  municipalCouncilMayBindItselfAndFutureCouncilToSecureLoansOrInvestments := True
+  isCurrentExpenditureLoan := False
+  currentExpenditureLoanOnlyForFiscalYearBridging := False
+  compliesWithNationalLegislation := False
+  mayBindItselfAndFutureCouncilToSecureLoansOrInvestments := True
   futureCouncilActuallyBound := False
-  futureCouncilBindingSecuresLoansOrInvestments := False
+  futureCouncilCommitmentLimitedToSecuringMunicipalLoansOrInvestments := False
   nationalLegislationEnacted := True
-  FFCRecommendationsConsideredBeforeNationalLegislation := False
+  FFCRecommendationsConsideredBeforeEnablingLegislation := False
 
 theorem section230A_enabling_legislation_requires_prior_FFC_consideration :
     ¬ section230A_invalid_legislation_without_FFC_consideration.valid := by
