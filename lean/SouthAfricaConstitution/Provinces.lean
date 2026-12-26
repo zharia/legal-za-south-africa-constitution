@@ -4753,7 +4753,7 @@ theorem section115_actual_compulsion_requires_provincial_authority_and_permitted
     o.compulsionHasProvincialLegislationOrRulesAndOrdersAuthority ∧
     o.compulsionTargetIsPersonOrInstitution ∧
     o.compulsionTargetIsSummonsOrReportRequirement :=
-  h.2.2.2.2.2.2.2.2.2.2 hExercise
+  h.2.2.2.2.2.2.2.2.2.2.1 hExercise
 
 theorem section115_may_compel_compliance_under_limited_authority
     (o : ProvincialLegislatureOversight) (h : o.valid) :
@@ -4762,7 +4762,7 @@ theorem section115_may_compel_compliance_under_limited_authority
       (o.compulsionHasProvincialLegislationOrRulesAndOrdersAuthority ∧
        o.compulsionTargetIsPersonOrInstitution ∧
        o.compulsionTargetIsSummonsOrReportRequirement)) :=
-  ⟨h.2.2.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.2⟩
+  ⟨h.2.2.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.2.1⟩
 
 theorem section115_may_receive_interested_persons_submissions
     (o : ProvincialLegislatureOversight) (h : o.valid) :
