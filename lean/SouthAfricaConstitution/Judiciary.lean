@@ -3026,11 +3026,15 @@ theorem seventeenth_amendment_section178_division_membership_baseline
       j.judgePresidentAlternateParticipatesWhenRelevant) ∧
     (j.judgePresidentAlternateParticipatesWhenRelevant →
       j.judgePresidentAlternateDesignatedByJudgePresident) ∧
+    ¬ (j.judgePresidentParticipatesWhenRelevant ∧
+      j.judgePresidentAlternateParticipatesWhenRelevant) ∧
     (j.provincialPremierParticipatesWhenRelevant ∨
       j.provincialPremierAlternateParticipatesWhenRelevant) ∧
     (j.provincialPremierAlternateParticipatesWhenRelevant →
-      j.provincialPremierAlternateDesignatedByPremier) :=
-  section178_one_k_allows_each_officeholder_to_designate_alternate
+      j.provincialPremierAlternateDesignatedByPremier) ∧
+    ¬ (j.provincialPremierParticipatesWhenRelevant ∧
+      j.provincialPremierAlternateParticipatesWhenRelevant) :=
+  section178_one_k_requires_each_officeholder_or_valid_alternate
     j h hDivisionMatter
 
 end SouthAfricaConstitution.Judiciary
