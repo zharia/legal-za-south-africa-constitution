@@ -441,3 +441,21 @@ The model and audit references for Section 90 include all four succession tiers,
 - Corrected all six in one deterministic pass by matching each Section 90 queue row to its audit row and copying the audit's evidence-gap field verbatim. No legal status, Lean declaration, queue task, source range or classification was changed. Commit `6a1b0b0ac827dbebbeb0f1d251e5ca50ddb4a211`.
 - The same workflow built all 37 Lean targets and passed all other source, coverage, amendment, schedule and report checks; remediation parity was the sole reported failure. The next exact-head run is the gate for this repair.
 - This does not complete the constitutional formalisation. CI itself reports 623 MODELLED, 997 PARTIAL and 80 UNASSESSED clause/text records, with six source-heading defects, and explicitly classifies these as source-bounded formalisation counts rather than legal-currency findings. Chapter 5 currently has 97 PARTIAL clause records; Sections 91 onward therefore remain a substantive workstream, not a documentation-only exercise.
+
+## Section 91 — formalisation status (26 December 2026)
+
+The operative model is Section91Cabinet in lean/SouthAfricaConstitution/Executive.lean. It explicitly represents Cabinet membership; presidential appointment of the Deputy President and Ministers; separate allocation of powers/functions to each; separate dismissal powers; the Deputy President's Assembly eligibility; the Minister count partition; the two-person outside-Assembly ceiling; appointment of a Cabinet member as leader of government business; and the Deputy President's assistance duty.
+
+Verified properties include:
+- Cabinet membership predicates for the President and Deputy President.
+- Separate appointment, allocation and dismissal predicates.
+- The Deputy President's Assembly eligibility as a distinct rule, not a restriction on Ministers.
+- Exact reconciliation of total Ministers with Assembly-selected and outside-Assembly counts.
+- A constructive valid witness for every natural-number count of Assembly-selected Ministers.
+- A valid boundary witness for two Ministers selected from outside the Assembly and an invalid countermodel for three.
+- Clause-level audit and remediation references synchronised across all eight Section 91 rows.
+
+Verification: workflow 8122 passed all 37 Lean targets and repository guards on code commit b42354793699de7997097e8118b8496b19330959. Audit and queue updates followed in commits 9833e5930087abfdb37f2eb3e398eee8471d8d88 and 4882d77c86efd768c5ee66f22205ece7ccd21059. Exact-head CI after those record/documentation changes remains the final repository gate.
+
+Classification remains PARTIAL / HISTORICAL_SOURCE_ONLY. The model does not decide real-world appointment, selection, allocation or dismissal facts, whether discretion was lawfully exercised, binding doctrinal interpretation, or legal currency.
+
