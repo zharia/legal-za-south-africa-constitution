@@ -5063,3 +5063,12 @@ Next canonical work: section 46.
 - Distinguished national-government legislative measures from other capacity-development measures and tied the duty to all subsection (2) powers and functions.
 - Added the seven-function enumeration theorem and synchronised the affected audit/queue rows (audit 4b160c02ef845d24e30baedfbf224b13a35bae8d; queue 709fa392de133c8ae0d6cc94a1f4b3fe31ee1305).
 - Code commit 21efd07388458c8d9627346cb344009d59079b1a; exact-head CI remains pending.
+
+## 26 December 2026 — Section 125 executive authority and capacity
+
+- Proved the closed seven-category Section 125(2)(a)–(g) executive-function catalogue.
+- Made Schedule 4/5 implementation conditional on the functional area, absence of a constitutional/statutory exception and provincial administrative capacity.
+- Added valid capacity-positive and invalid exception-present cases; retained no-capacity, day-30/day-31 and no-referral countermodels.
+- Preserved the separate out-of-schedule national-legislation assignment route under an Act of Parliament.
+- Updated all 15 Section 125 audit/remediation rows (audit 07afbc80b31273ac81a71400ab4ea65cf1a31ff6; queue 5cf0b80505b138e1b5dc30c198126c81873fb1d6).
+- Code commits 7c72793f8a9b6929f7340ad03839693e08fc0893 and 91f048691bfce970e696b525de1d68ab83bcaac2. Exact-head CI remains pending.
