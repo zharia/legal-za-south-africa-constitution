@@ -157,3 +157,8 @@ The Section 12(2)(c) model now separates the constitutional prohibition, the Nat
 The key statutory/guideline tensions remain open: section 71's written, parent/guardian and capable-minor consent requirements are not assumed to be displaced by the 2024 Guidelines' waiver or independent-choice provisions. Regulation 4.1 eligibility is not treated as a substitute for ministerial or participant consent. See [SECTION12_EXPERIMENT_CONSENT_REVIEW.md](SECTION12_EXPERIMENT_CONSENT_REVIEW.md) and HEALTH_CONSENT_AUTHORITY_REGISTER.tsv. Section 12(2)(c) remains PARTIAL / HISTORICAL_SOURCE_ONLY; no completed constitutional test is claimed.
 
 The authority register includes AB and Another v Minister of Social Development [2016] ZACC 43, but only as a bounded minority observation: Khampepe J's para 66 expressly mentions section 12(2)(c), while the Nkabinde J majority did not determine its meaning. No majority test of medical/scientific experimentation or informed consent is claimed.
+
+
+### Section 72(1)(b) — open proceedings and access safeguards
+
+The NCOP's open-business and public-sitting duties have positive and negative witnesses. Public/media access regulation and person searches are separately represented as permissive measures subject to reasonableness. Refusal of entry and removal additionally require appropriateness. Positive witnesses cover all four measure types; countermodels reject unreasonable regulation/search and refusal/removal without appropriateness. The model also preserves compliant non-exercise. Section 72(1)(b) and its two operative child records are MODELLED / HISTORICAL_SOURCE_ONLY; contextual application and current-law verification remain external.
