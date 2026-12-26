@@ -4991,3 +4991,8 @@ Next canonical work: section 46.
 - Split petitions, representations and submissions into separate reception permissions.
 - Updated all 13 Section 114–115 audit and remediation records (audit 11ffe2276b7a6aa51b1a727387a597cc4410c840; queue 03a346da3e727bcd520c166637c1e1a1207a5189).
 - Code commit 7c37114f3f10f5c3ec8d4eaaef67762dd7c624a4. Exact-head CI remains pending.
+
+## 26 December 2026 — Section 115 proof projection repair
+
+- Workflow 51954514399 exposed two incorrect tuple projections in the conditional compulsion proofs.
+- Corrected the proofs in d9df6d4a43ad5dcaf1dbd58a971313a42eca9916. The original semantic change remains as documented; exact-head CI after this correction is required.
