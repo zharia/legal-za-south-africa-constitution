@@ -4762,3 +4762,13 @@ Next canonical work: section 46.
 - Section 84's eleven enumerated presidential responsibilities are now proven duplicate-free and exhaustive. A universal positive witness schema covers each function; a countermodel rejects an exercise without constitutional or legislative authority. The Act condition for referenda and the appointment-capacity exclusion remain explicit.
 - Section 83's four and Section 84's thirteen clause-audit/remediation rows are synchronised. Both remain PARTIAL pending exact-head CI and their recorded interpretive gaps.
 - Exact-head workflow 8002 on commit aa9f4ff3e691133517b209a50251634174beaf3c is running. Legal currency remains HISTORICAL_SOURCE_ONLY.
+
+
+## 26 December 2026 — Section 85 executive-authority refinement (in progress)
+
+- Formalised the five executive-function classes as a duplicate-free, exhaustive enumeration.
+- Added an integrated positive witness and independent countermodels for missing presidential vesting, missing Cabinet exercise, and an additional executive function without a constitutional or national-legislation source.
+- Scoped the residual-function source requirement conditionally to that function; corrected the conjunction/implication grouping and preservation theorem so exceptions remain local to the default national-legislation implementation duty.
+- Section 85's seven numbered audit rows remain PARTIAL pending exact-head verification and audit/queue trace synchronisation.
+- Workflow 8010 identified syntax/declaration-order/constructor defects; corrected in a242c7d401622ed7ad23ed98f99e703d92ee787a and 09a82e5951532b8981e2e4c5cbaf9fbd46552a49. Exact-head workflow 8012 is running. No promotion until it passes.
+- Legal currency remains HISTORICAL_SOURCE_ONLY. Next source unit: section 86.
