@@ -5104,3 +5104,10 @@ Next canonical work: section 46.
 
 - Workflow 51956939583 found an unsimplified Schedule 3 equality in the day-30 witness and a Premier catalogue namespace reference.
 - Corrected both in commit edcc1c1a5158cbd59fa14ac90ef3ba0e9c2a9568. Exact-head CI remains pending.
+
+## 26 December 2026 — Sections 132–136 individual MEC duties
+
+- Bound Premier portfolio assignment and Section 136 ethics restrictions to each MEC, not merely aggregate council-level status.
+- Added theorem anchors and negative witnesses for an unassigned MEC and a MEC undertaking other paid work.
+- Section 135 also now binds each commenced MEC to a valid Schedule 2 oath event with the correct office and administering authority.
+- Updated affected audit/queue rows (audit 90f2445b9b04979b6f238533b223d8b361f4870d; queue fb82dbce510d797ea143392c9a4157e533cdfad0). Code commits 8b4b0d9079305f5c09055822a27052bccba8e9e5, ab943f3b71ad8f581adc0285e97a9bca865efee7, 6d3c781d0bd2fe7f7bf235488d8025ec0d079de0 and 5d3e8d5789ead562d1b9151c09b048af105d53f7. Exact-head CI remains pending.
