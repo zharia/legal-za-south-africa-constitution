@@ -129,33 +129,6 @@ def TreasuryFramework.valid (t : TreasuryFramework) : Prop :=
   t.treasuryEnforcesComplianceWithMeasures ∧
   t.mayStopTransfersForSeriousOrPersistentMaterialBreach
 
-def section217_no_preference_policy :
-    ProcurementPreferencePolicy where
-  policyActuallyImplemented := False
-  preferenceCategoriesProvided := False
-  protectsOrAdvancesPersonsDisadvantagedByUnfairDiscrimination := False
-  nationalFrameworkPrescribedByAct := True
-  policyImplementedWithinNationalFramework := False
-
-theorem section217_preference_policy_is_permissive :
-    section217_no_preference_policy.valid ∧
-    ¬ section217_no_preference_policy.policyActuallyImplemented := by
-  simp [ProcurementPreferencePolicy.valid,
-    section217_no_preference_policy]
-
-def section217_invalid_policy_outside_national_framework :
-    ProcurementPreferencePolicy where
-  policyActuallyImplemented := True
-  preferenceCategoriesProvided := True
-  protectsOrAdvancesPersonsDisadvantagedByUnfairDiscrimination := True
-  nationalFrameworkPrescribedByAct := True
-  policyImplementedWithinNationalFramework := False
-
-theorem section217_implemented_policy_requires_national_framework :
-    ¬ section217_invalid_policy_outside_national_framework.valid := by
-  simp [ProcurementPreferencePolicy.valid,
-    section217_invalid_policy_outside_national_framework]
-
 /-- Section 217(1): all five procurement principles apply together. -/
 
 structure PublicProcurementSystem where
@@ -186,6 +159,33 @@ def ProcurementPreferencePolicy.valid
     (p.preferenceCategoriesProvided ∧
       p.protectsOrAdvancesPersonsDisadvantagedByUnfairDiscrimination ∧
       p.policyImplementedWithinNationalFramework))
+
+def section217_no_preference_policy :
+    ProcurementPreferencePolicy where
+  policyActuallyImplemented := False
+  preferenceCategoriesProvided := False
+  protectsOrAdvancesPersonsDisadvantagedByUnfairDiscrimination := False
+  nationalFrameworkPrescribedByAct := True
+  policyImplementedWithinNationalFramework := False
+
+theorem section217_preference_policy_is_permissive :
+    section217_no_preference_policy.valid ∧
+    ¬ section217_no_preference_policy.policyActuallyImplemented := by
+  simp [ProcurementPreferencePolicy.valid,
+    section217_no_preference_policy]
+
+def section217_invalid_policy_outside_national_framework :
+    ProcurementPreferencePolicy where
+  policyActuallyImplemented := True
+  preferenceCategoriesProvided := True
+  protectsOrAdvancesPersonsDisadvantagedByUnfairDiscrimination := True
+  nationalFrameworkPrescribedByAct := True
+  policyImplementedWithinNationalFramework := False
+
+theorem section217_implemented_policy_requires_national_framework :
+    ¬ section217_invalid_policy_outside_national_framework.valid := by
+  simp [ProcurementPreferencePolicy.valid,
+    section217_invalid_policy_outside_national_framework]
 
 def section214_no_allocation_act_yet :
     EquitableRevenueAllocation where
