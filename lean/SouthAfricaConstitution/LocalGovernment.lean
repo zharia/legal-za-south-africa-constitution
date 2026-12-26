@@ -511,20 +511,13 @@ theorem municipal_vote_requires_majority_quorum
     v.membersPresent * 2 > v.totalMembers :=
   h.1
 
-theorem municipal_non_delegable_non_bylaw_vote_uses_majority_of_votes_cast
+theorem municipal_ordinary_vote_requires_majority_of_votes_cast
     (v : MunicipalCouncilVote) (h : v.validDecision)
-    (hNonDelegable : v.concernsNonDelegableFunction)
     (hNotBylaw : ¬ v.passingBylaw)
     (hNoAlternativeRule :
       ¬ v.alternativeVotingRuleProvidedByConstitutionOrNationalLegislation) :
     v.votesFor > v.votesAgainst :=
   (h.2.2.2 hNotBylaw).2 hNoAlternativeRule
-
-theorem municipal_ordinary_vote_requires_majority_of_votes_cast
-    (v : MunicipalCouncilVote) (h : v.validDecision)
-    (hOrdinary : ¬ v.concernsNonDelegableFunction) :
-    v.votesFor > v.votesAgainst :=
-  h.2.2.2 hOrdinary
 
 theorem municipal_vote_with_alternative_constitutional_or_national_threshold
     (v : MunicipalCouncilVote) (h : v.validDecision)
@@ -574,7 +567,7 @@ theorem municipal_exactly_half_is_not_a_quorum
   unfold MunicipalCouncilVote.quorumSatisfied
   omega
 
-theorem municipal_exactly_half_non_delegable_votes_is_not_a_majority
+theorem municipal_exactly_half_bylaw_votes_is_not_a_majority
     (v : MunicipalCouncilVote)
     (hHalf : v.totalMembers = 2 * v.votesFor) :
     ¬ v.votesFor * 2 > v.totalMembers := by
