@@ -9302,3 +9302,12 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - Updated all 12 Section 100 clause-audit rows and all 12 corresponding remediation rows with the new declarations. Clause 2.3 now explicitly distinguishes regular review from permissive recommendations; clause 3 records permissive legislative competence without implying a duty to legislate. Audit commit 1e5f3026ced98731a89c05c19540d21f00f9a235; queue commit b521c6acb440645ce5f946d56d6ffbf4cfdc3aba.
 - Section 100 remains PARTIAL / HISTORICAL_SOURCE_ONLY because actual provincial failure, intervention merits, appropriateness, real dates/decisions and implementing legislation require evidence and doctrinal/current-law review. Exact-head CI after audit/queue/documentation synchronisation remains required.
 
+## 26 December 2026 — Section 93 Deputy Minister formalisation strengthened
+
+- Re-audited Section 93 against en/05.md. The previous model captured the two-person outside-Assembly ceiling, dismissal, count reconciliation and conditional accountability, but did not explicitly represent the President's appointment authority or the constitutional purpose that Deputy Ministers assist Cabinet members.
+- Extended DeputyMinisterAppointments to represent presidential appointment power and the assistance purpose, with the latter conditional on actual appointments. Preserved the distinction between the President's power to appoint and an obligation to appoint a positive number.
+- Added a constructive witness for every natural-number count of Assembly-selected Deputy Ministers, a valid exactly-two outside-Assembly witness, and theorem coverage for appointment power, assistance, dismissal, count partition, outside ceiling and conditional accountability. Existing countermodel rejects three outside-Assembly appointees.
+- Lean workflow 8137 passed all 37 targets and repository guards on code commit ff76d69a2115884ad105f525c0dce5d0464d7255.
+- Updated all four Section 93 clause-audit rows and four remediation rows with the expanded model and references. Audit commit 812aaead60c917671713ed4c0b775a4e51115dc1; queue commit 2e674f00c845e79c1c174f0fc9cdae49dfda97a1.
+- Section 93 remains PARTIAL / HISTORICAL_SOURCE_ONLY: actual appointment facts, lawful exercise of presidential discretion, practical assistance and case-specific accountability remain evidential/doctrinal/current-law matters. Exact-head CI after audit/queue/documentation synchronisation remains required.
+
