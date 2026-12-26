@@ -264,8 +264,8 @@ def ConstitutionalMatterDefinition.includes
     m.issueInvolvesEnforcement) → m.isConstitutionalMatter
 
 /-- Section 167(5): confirmation by the Constitutional Court is required
-before an invalidity order from any of the three specified superior-court
-sources, concerning any of the listed constitutional objects, has force. -/
+before any invalidity order from one of the three specified superior-court
+sources has force. -/
 structure ConstitutionalInvalidityConfirmation where
   orderBySupremeCourtOfAppeal : Prop
   orderByHighCourtOfSouthAfrica : Prop
@@ -279,31 +279,135 @@ def ConstitutionalInvalidityConfirmation.hasForce
     c.orderByCourtOfSimilarStatus) →
     c.confirmedByConstitutionalCourt
 
-/-- Section 168: the Supreme Court of Appeal's ordinary jurisdiction is
-appellate, subject to statutory exceptions and referrals. -/
+/-- Section 168(3): the SCA's appellate route is tied to appeals from
+the High Court or a similar-status court. Labour/competition matters are
+excluded only to the extent determined by an Act. Connected issues remain
+tied to an appeal; the separate referred-matter route depends on statutory
+circumstances and need not originate in a High Court appeal. -/
 structure SupremeCourtOfAppealJurisdiction where
-  matterArisesFromHighCourtOrSimilarStatusCourt : Prop
-  labourOrCompetitionExceptionApplies : Prop
-  appealOrConnectedIssueOrStatutoryReferral : Prop
+  matterIsAppeal : Prop
+  appealArisesFromHighCourtOrSimilarStatusCourt : Prop
+  matterIsLabourOrCompetition : Prop
+  ActExcludesLabourOrCompetitionMatter : Prop
+  matterIsIssueConnectedWithAppeal : Prop
+  connectedAppealArisesFromHighCourtOrSimilarStatusCourt : Prop
+  connectedAppealExcludedByAct : Prop
+  matterIsOtherMatterReferredByAct : Prop
+  referralCircumstancesDefinedByAct : Prop
 
 def SupremeCourtOfAppealJurisdiction.withinPower
     (j : SupremeCourtOfAppealJurisdiction) : Prop :=
-  j.matterArisesFromHighCourtOrSimilarStatusCourt ∧
-  ¬ j.labourOrCompetitionExceptionApplies ∧
-  j.appealOrConnectedIssueOrStatutoryReferral
+  ((j.matterIsAppeal ∨ j.matterIsIssueConnectedWithAppeal) →
+    ((j.matterIsAppeal →
+        j.appealArisesFromHighCourtOrSimilarStatusCourt) ∧
+      (j.matterIsIssueConnectedWithAppeal →
+        j.connectedAppealArisesFromHighCourtOrSimilarStatusCourt) ∧
+      ¬ (j.matterIsLabourOrCompetition ∧
+        (j.ActExcludesLabourOrCompetitionMatter ∨
+          j.connectedAppealExcludedByAct))) ∧
+  (j.matterIsOtherMatterReferredByAct →
+    j.referralCircumstancesDefinedByAct) ∧
+  (j.matterIsAppeal ∨ j.matterIsIssueConnectedWithAppeal ∨
+    j.matterIsOtherMatterReferredByAct)
 
-/-- Section 168(1)–(2): the SCA's leadership and bench size are determined
-by statute. -/
+/-- Section 168(1)–(2): the SCA has a President and Deputy President; the
+number of appeal judges and the number hearing each matter are determined
+by Acts of Parliament. -/
 structure SupremeCourtOfAppealComposition where
-  presidentAndDeputyPresidentAppointed : Prop
+  hasPresident : Prop
+  hasDeputyPresident : Prop
   numberOfAppealJudgesDeterminedByNationalAct : Prop
   numberOfJudgesForEachMatterDeterminedByNationalAct : Prop
 
 def SupremeCourtOfAppealComposition.valid
     (c : SupremeCourtOfAppealComposition) : Prop :=
-  c.presidentAndDeputyPresidentAppointed ∧
+  c.hasPresident ∧ c.hasDeputyPresident ∧
   c.numberOfAppealJudgesDeterminedByNationalAct ∧
   c.numberOfJudgesForEachMatterDeterminedByNationalAct
+
+def section168_ordinary_high_court_appeal : SupremeCourtOfAppealJurisdiction where
+  matterIsAppeal := True
+  appealArisesFromHighCourtOrSimilarStatusCourt := True
+  matterIsLabourOrCompetition := False
+  ActExcludesLabourOrCompetitionMatter := False
+  matterIsIssueConnectedWithAppeal := False
+  connectedAppealArisesFromHighCourtOrSimilarStatusCourt := False
+  connectedAppealExcludedByAct := False
+  matterIsOtherMatterReferredByAct := False
+  referralCircumstancesDefinedByAct := False
+
+theorem section168_ordinary_high_court_appeal_is_within_power :
+    section168_ordinary_high_court_appeal.withinPower := by
+  simp [SupremeCourtOfAppealJurisdiction.withinPower,
+    section168_ordinary_high_court_appeal]
+
+def section168_labour_appeal_not_excluded_by_act :
+    SupremeCourtOfAppealJurisdiction where
+  matterIsAppeal := True
+  appealArisesFromHighCourtOrSimilarStatusCourt := True
+  matterIsLabourOrCompetition := True
+  ActExcludesLabourOrCompetitionMatter := False
+  matterIsIssueConnectedWithAppeal := False
+  connectedAppealArisesFromHighCourtOrSimilarStatusCourt := False
+  connectedAppealExcludedByAct := False
+  matterIsOtherMatterReferredByAct := False
+  referralCircumstancesDefinedByAct := False
+
+theorem section168_labour_or_competition_is_not_a_blanket_exclusion :
+    section168_labour_appeal_not_excluded_by_act.withinPower := by
+  simp [SupremeCourtOfAppealJurisdiction.withinPower,
+    section168_labour_appeal_not_excluded_by_act]
+
+def section168_labour_appeal_excluded_by_act :
+    SupremeCourtOfAppealJurisdiction where
+  matterIsAppeal := True
+  appealArisesFromHighCourtOrSimilarStatusCourt := True
+  matterIsLabourOrCompetition := True
+  ActExcludesLabourOrCompetitionMatter := True
+  matterIsIssueConnectedWithAppeal := False
+  connectedAppealArisesFromHighCourtOrSimilarStatusCourt := False
+  connectedAppealExcludedByAct := False
+  matterIsOtherMatterReferredByAct := False
+  referralCircumstancesDefinedByAct := False
+
+theorem section168_labour_or_competition_is_excluded_to_act_defined_extent :
+    ¬ section168_labour_appeal_excluded_by_act.withinPower := by
+  simp [SupremeCourtOfAppealJurisdiction.withinPower,
+    section168_labour_appeal_excluded_by_act]
+
+def section168_statutory_referral_need_not_arise_from_high_court :
+    SupremeCourtOfAppealJurisdiction where
+  matterIsAppeal := False
+  appealArisesFromHighCourtOrSimilarStatusCourt := False
+  matterIsLabourOrCompetition := False
+  ActExcludesLabourOrCompetitionMatter := False
+  matterIsIssueConnectedWithAppeal := False
+  connectedAppealArisesFromHighCourtOrSimilarStatusCourt := False
+  connectedAppealExcludedByAct := False
+  matterIsOtherMatterReferredByAct := True
+  referralCircumstancesDefinedByAct := True
+
+theorem section168_statutory_referral_is_a_separate_route :
+    section168_statutory_referral_need_not_arise_from_high_court.withinPower := by
+  simp [SupremeCourtOfAppealJurisdiction.withinPower,
+    section168_statutory_referral_need_not_arise_from_high_court]
+
+def section168_unreferred_other_matter :
+    SupremeCourtOfAppealJurisdiction where
+  matterIsAppeal := False
+  appealArisesFromHighCourtOrSimilarStatusCourt := False
+  matterIsLabourOrCompetition := False
+  ActExcludesLabourOrCompetitionMatter := False
+  matterIsIssueConnectedWithAppeal := False
+  connectedAppealArisesFromHighCourtOrSimilarStatusCourt := False
+  connectedAppealExcludedByAct := False
+  matterIsOtherMatterReferredByAct := True
+  referralCircumstancesDefinedByAct := False
+
+theorem section168_unreferred_other_matter_is_outside_power :
+    ¬ section168_unreferred_other_matter.withinPower := by
+  simp [SupremeCourtOfAppealJurisdiction.withinPower,
+    section168_unreferred_other_matter]
 
 /-- Section 169: High Court jurisdiction, subject to Constitutional Court
 direct jurisdiction and statutory allocation to a similar-status court. -/
@@ -1227,16 +1331,26 @@ theorem section167_constitutional_matter_scope
 /-- Section 168(1)–(2): SCA composition and bench size are statutory. -/
 theorem section168_sca_composition_is_statutorily_determined
     (c : SupremeCourtOfAppealComposition) (h : c.valid) :
-    c.presidentAndDeputyPresidentAppointed ∧
+    c.hasPresident ∧ c.hasDeputyPresident ∧
       c.numberOfAppealJudgesDeterminedByNationalAct ∧
       c.numberOfJudgesForEachMatterDeterminedByNationalAct := h
 
-/-- Section 168(3): bounded appellate jurisdiction of the SCA. -/
+/-- Section 168(3): appeal/connected-issue routes, the limited labour and
+competition exclusion, and the separate statutory-referral route. -/
 theorem section168_sca_appellate_jurisdiction
     (j : SupremeCourtOfAppealJurisdiction) (h : j.withinPower) :
-    j.matterArisesFromHighCourtOrSimilarStatusCourt ∧
-      ¬ j.labourOrCompetitionExceptionApplies ∧
-      j.appealOrConnectedIssueOrStatutoryReferral := h
+    ((j.matterIsAppeal ∨ j.matterIsIssueConnectedWithAppeal) →
+      ((j.matterIsAppeal →
+          j.appealArisesFromHighCourtOrSimilarStatusCourt) ∧
+        (j.matterIsIssueConnectedWithAppeal →
+          j.connectedAppealArisesFromHighCourtOrSimilarStatusCourt) ∧
+        ¬ (j.matterIsLabourOrCompetition ∧
+          (j.ActExcludesLabourOrCompetitionMatter ∨
+            j.connectedAppealExcludedByAct)))) ∧
+    (j.matterIsOtherMatterReferredByAct →
+      j.referralCircumstancesDefinedByAct) ∧
+    (j.matterIsAppeal ∨ j.matterIsIssueConnectedWithAppeal ∨
+      j.matterIsOtherMatterReferredByAct) := h
 
 
 /-! ## Direct proof anchors: Chapter 8, Sections 169–173 -/
