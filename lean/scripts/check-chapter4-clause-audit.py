@@ -998,7 +998,7 @@ def main() -> None:
                 },
                 "6": {
                     "Section74DetailedPublicProcess.ncopApprovalRequired",
-                    "Section74WrittenCommentSource",
+                    "Section74CommentOrigin",
                     "Section74DetailedPublicProcess.writtenCommentsReceived",
                     "Section74DetailedPublicProcess.writtenCommentsSubmittedToSpeakerForTabling",
                     "Section74DetailedPublicProcess.writtenCommentsSubmittedToNCOPChairpersonForTabling",
