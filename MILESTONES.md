@@ -5312,3 +5312,5 @@ Next canonical work: section 46.
 
 - Added explicit model conditions for a single police service and intelligence services established in terms of the Constitution, complementing the existing single lawful defence-force condition.
 - Updated the Section 199(1) projection theorem and audit/remediation records. Exact-head CI pending.
+
+- Section 199 follow-up: replaced the single-service booleans with explicit cardinality invariants `defenceForceCount = 1` and `policeServiceCount = 1`; retained the distinct lawful-military-force and constitutional intelligence-service conditions. Updated Section 199(1) audit/remediation trace. Exact-head CI pending.
