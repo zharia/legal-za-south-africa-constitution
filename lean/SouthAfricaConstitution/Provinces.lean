@@ -5074,6 +5074,14 @@ def LegislativeConflict.provincialLawPrevails
     ¬ c.subsection2GroundApplies ∧
     ¬ c.subsection3GroundApplies
 
+theorem section146_provincial_precedence_depends_only_on_absence_of_subsection2_and3_grounds
+    (c : LegislativeConflict) :
+    c.provincialLawPrevails ↔
+      (c.schedule4FunctionalArea ∧
+        ¬ c.subsection2GroundApplies ∧
+        ¬ c.subsection3GroundApplies) := by
+  rfl
+
 def LegislativeConflict.noPrecedenceEstablished
     (c : LegislativeConflict) : Prop :=
   c.schedule4FunctionalArea ∧
