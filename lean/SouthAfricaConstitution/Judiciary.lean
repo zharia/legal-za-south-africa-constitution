@@ -2195,7 +2195,7 @@ def section177_two_thirds_removal_boundary_valid : JudicialRemoval where
 
 theorem section177_two_thirds_boundary_is_sufficient :
     section177_two_thirds_removal_boundary_valid.valid := by
-  decide
+  simp [JudicialRemoval.valid, section177_two_thirds_removal_boundary_valid]
 
 def section177_below_two_thirds_removal_boundary : JudicialRemoval where
   JSCFindsIncapacity := True
