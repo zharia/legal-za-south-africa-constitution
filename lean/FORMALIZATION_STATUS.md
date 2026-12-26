@@ -531,3 +531,7 @@ Section 112 now enforces positive full membership, attendance bounded by members
 ## Latest sequential work — Chapter 6, section 113 (26 December 2026)
 
 Section 113 now separates permanent NCOP delegates' attendance and speaking permissions in the provincial legislature and its committees, expressly prohibits voting in both forums, and distinguishes the legislature's power to require attendance at each forum. The single audit and remediation row is synchronised (audit 930bbf4f614aff42e81a74e948575fa01d2b2f45; queue 362532f0bd4fef41712133a841e2ee1761ce8200). Code commit 17b1e1e087c0187f8ba59fde434788df68f3608c; exact-head CI after documentation synchronisation remains pending. Status remains PARTIAL / HISTORICAL_SOURCE_ONLY.
+
+## Latest sequential work — Chapter 6, sections 114–115 (26 December 2026)
+
+Sections 114–115 now preserve the distinction between mandatory accountability/oversight duties and permissive legislative powers. Section 115 separates summons for evidence on oath/affirmation from summons for document production, retains report requirements, conditions actual compulsion on provincial legislation or rules/orders and the paragraph (a)/(b) target restriction, and separately models petitions, representations and submissions. All 13 audit and queue rows are synchronised (audit 11ffe2276b7a6aa51b1a727387a597cc4410c840; queue 03a346da3e727bcd520c166637c1e1a1207a5189). Code commit 7c37114f3f10f5c3ec8d4eaaef67762dd7c624a4; exact-head CI after documentation updates remains pending. Status remains PARTIAL / HISTORICAL_SOURCE_ONLY.
