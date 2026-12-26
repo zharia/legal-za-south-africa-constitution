@@ -9161,3 +9161,12 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - Independent countermodels reject a candidate outside the source category and a vacancy election within thirty days whose time/date was not determined by the Chief Justice. The earlier countermodels continue to cover unauthorised occasion, non-member, undesignated judge, omitted Schedule 3 process and late vacancy election.
 - Added the ordinary-election boundary witness in commit 0bfa7b30f26e3a6c35ba6bd4ab59b4a6130ca75c. Exact-head workflow 8035 is queued; deployment workflow 8373 is running. Section 86's three audit and remediation rows still need declaration-trace synchronisation after the build.
 - All statuses remain HISTORICAL_SOURCE_ONLY; no actual election or Chief Justice rulemaking is certified.
+
+
+## 26 December 2026 — Section 86 witness verification and audit synchronisation
+
+- Exact-head Lean workflow 8035 passed all 37 build targets and repository guards on the Section 86 witness increment. The run validated all 97 Chapter 5 clause records and exact remediation-queue parity (997 PARTIAL records).
+- The ordinary first-sitting witness proves that Chief Justice determination of a vacancy-election time/date is not imposed when no vacancy is being filled. The vacancy witness and countermodels separately cover the thirty-day maximum and Chief Justice scheduling requirement.
+- Updated all three Section 86 audit rows and remediation-queue entries with the two new field predicates, two derived theorems, two independent countermodels and the ordinary-election witness. The three records remain PARTIAL under the Chapter 5 doctrinal-review policy.
+- Audit commit 14f48259e44f3502dbb799ca12b1d6ccc5c79f95; queue commit 77ea0b7f7d2e592e0c1d27245443cbffd8058d85. Final exact-head CI including these synchronised traces and the latest documentation is pending.
+- Section 87 is the next sequential source unit after the Section 86 final verification.
