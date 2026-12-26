@@ -5126,3 +5126,9 @@ Next canonical work: section 46.
 - Subsection (5) now depends only on the absence of subsection (2) and (3) substantive grounds. Subsection (6) conditions national delegated legislation on NCOP approval; primary Acts are not gated merely because they are Acts.
 - Added an explicit no-precedence state where a substantive national ground applies but the delegated national instrument lacks approval/deemed approval.
 - Updated Section 146(5)–(6) audit and remediation entries (audit 2b9a30f8c42a456a97073760ece9ebc40e59b64b; queue 2cd7457c96106853a62f56bbd983214b47dfaf8a). Exact-head Lean CI for d30937058fc5b16a459414d925eb7916472659c3 remains in progress.
+
+## 26 December 2026 — Section 139 amendment-baseline compatibility
+
+- The Lean build succeeded across 37 targets; the workflow then failed only because the amendment-baseline validator expected the historic Section 139 dissolution theorem name.
+- Restored that stable theorem name as an alias to the corrected conditional 14-day/set-aside result, preserving the legal correction.
+- Commit edf4aae8a0ea141b232b3bb5ac23f243fe52d0cd; exact-head CI pending.
