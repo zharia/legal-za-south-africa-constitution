@@ -9730,3 +9730,5 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - The first Section 196 build attempt was interrupted by a transient HTTP 503 while installing the Lean toolchain. The rerun reached Lean compilation and exposed four uses of `norm_num`, which is not available from this module's core `Lean` import.
 - Replaced those four tactic calls with core `decide` proofs for the concrete finite witnesses and countermodels. This preserves the propositions and proof obligations; it removes an undeclared tactic dependency rather than weakening the model.
 - The corrected code is committed as `0cf3d8d6034b38dc58fef4313d27aa62a92a4d38`. Exact-head CI is pending.
+
+- Follow-up correction: the first portability edit accidentally produced malformed tactic tokens by removing the opening bracket with the tactic name. The next CI run caught this immediately. Replaced all four malformed lines with explicit core `simp [definitions, witnesses]` proofs. Corrected source commit: `fb42be71427bc01994472592884cdff018c4fdbc`. Exact-head CI pending.
