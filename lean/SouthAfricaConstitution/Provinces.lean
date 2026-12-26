@@ -3434,13 +3434,15 @@ theorem section139_assumed_responsibility_requires_written_notice_within_14_days
   rcases hNotice hAssume with ⟨hWritten, hDays, _⟩
   exact ⟨hWritten, hDays⟩
 
-theorem section139_dissolution_requires_immediate_notice_and_14_day_period
+theorem section139_dissolution_requires_immediate_notice_and_conditional_14_day_effect
     (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
     (hDissolve : i.dissolvesCouncilUnderExceptionalCircumstances) :
     i.dissolutionNoticeImmediatelySubmitted ∧
-      i.daysUntilDissolutionEffective = 14 ∧
-      ¬ i.dissolutionSetAsideWithin14Days := by
-  rcases h with ⟨_, _, _, _, _, hNotice, _, _, _, _, _⟩
+    i.exceptionalCircumstancesWarrantDissolution ∧
+    (i.dissolutionSetAsideWithin14Days → ¬ i.dissolutionTakesEffect) ∧
+    (¬ i.dissolutionSetAsideWithin14Days →
+      i.dissolutionTakesEffect ∧ i.daysUntilDissolutionEffective = 14) := by
+  rcases h with ⟨_, _, _, _, _, hNotice, _, _, _, _, _, _, _⟩
   exact hNotice hDissolve
 
 theorem section139_budget_failure_requires_mandatory_intervention
@@ -3515,8 +3517,76 @@ theorem section139_national_executive_must_intervene_if_province_fails
         i.municipalityAdmitsInabilityToMeetObligations) ∧
       i.provincialExecutiveCannotOrDoesNotOrInadequatelyExercisesPowers) :
     i.nationalExecutiveMustInterveneIfProvinceFails := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, hNational⟩
-  exact hNational hProvincialFailure
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, hNational, _, _⟩
+  exact (hNational hProvincialFailure).1
+
+theorem section139_7_provincial_failure_requires_national_substitution
+    (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
+    (hProvincialFailure :
+      (i.budgetOrRevenueApprovalFailure ∨
+        i.financialCrisisOrSeriousPersistentMaterialBreach ∨
+        i.municipalityAdmitsInabilityToMeetObligations) ∧
+      i.provincialExecutiveCannotOrDoesNotOrInadequatelyExercisesPowers) :
+    i.nationalExecutiveMustInterveneIfProvinceFails :=
+  section139_national_executive_must_intervene_if_province_fails
+    i h hProvincialFailure
+
+theorem section139_7_national_substitution_uses_subsection4or5
+    (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
+    (hProvincialFailure :
+      (i.budgetOrRevenueApprovalFailure ∨
+        i.financialCrisisOrSeriousPersistentMaterialBreach ∨
+        i.municipalityAdmitsInabilityToMeetObligations) ∧
+      i.provincialExecutiveCannotOrDoesNotOrInadequatelyExercisesPowers) :
+    i.nationalExecutiveUsesSubsection4Or5Route := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, hNational, _, _⟩
+  exact (hNational hProvincialFailure).2
+
+theorem section139_intervention_steps_must_be_appropriate
+    (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
+    (hInterventionRoute : i.directiveIssued ∨ i.responsibilityAssumed ∨
+      i.dissolvesCouncilUnderExceptionalCircumstances) :
+    i.interventionStepsAreAppropriate := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, hAppropriate, _⟩
+  exact hAppropriate hInterventionRoute
+
+theorem section139_assumed_responsibility_limited_to_extent_necessary
+    (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
+    (hAssume : i.responsibilityAssumed) :
+    i.assumedResponsibilityLimitedToExtentNecessary := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, hExtent⟩
+  exact hExtent hAssume
+
+inductive Section139RegulationSubject where
+  | implementationOfSection
+  | processesEstablishedBySection
+  deriving DecidableEq, Repr
+
+def section139_8_regulationSubjects : List Section139RegulationSubject :=
+  [.implementationOfSection, .processesEstablishedBySection]
+
+theorem section139_8_has_two_regulation_subjects :
+    section139_8_regulationSubjects.length = 2 := by rfl
+
+/-- Section 139(8) is permissive: national legislation may regulate the
+implementation of the section, including the processes it establishes.
+Neither permission is turned into a duty to enact regulations. -/
+structure NationalSection139ImplementationPower where
+  mayRegulateImplementation : Prop
+  mayRegulateProcessesEstablishedBySection : Prop
+
+def NationalSection139ImplementationPower.valid
+    (p : NationalSection139ImplementationPower) : Prop :=
+  p.mayRegulateImplementation ∧
+  p.mayRegulateProcessesEstablishedBySection
+
+theorem section139_8_national_legislation_may_regulate_implementation
+    (p : NationalSection139ImplementationPower) (h : p.valid) :
+    p.mayRegulateImplementation := h.1
+
+theorem section139_8_national_legislation_may_regulate_established_processes
+    (p : NationalSection139ImplementationPower) (h : p.valid) :
+    p.mayRegulateProcessesEstablishedBySection := h.2
 
 /-- Section 140: written decisions, countersignature, accessibility and
 conditional legislative tabling/approval. -/
