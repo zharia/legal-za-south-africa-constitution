@@ -4085,29 +4085,52 @@ theorem section106_vacancy_must_be_filled_under_national_legislation
     (hVacancy : m.vacancyExists) :
     m.vacancyFilledUnderNationalLegislation := h hVacancy
 
-/-- Section 107: before beginning legislative functions, each member
-must swear or affirm both faithfulness to the Republic and obedience to
-the Constitution, in accordance with Schedule 2. -/
+/-- Section 107: a provincial legislator may begin legislative
+functions only after completing the Schedule 2 oath or solemn affirmation.
+The event is bound to Schedule 2's legislative-member office category, its
+office-specific commitments, invocation form and administering authority;
+the model does not invent a separate provincial oath text. -/
 structure ProvincialLegislatorOath where
   beginsLegislativeFunctions : Prop
-  faithfulnessToRepublicSwornOrAffirmed : Prop
-  obedienceToConstitutionSwornOrAffirmed : Prop
-  oathOrAffirmationInAccordanceWithSchedule2 : Prop
+  oathOrAffirmationCompleted : Prop
+  completedBeforeBeginningFunctions : Prop
+  schedule2Event : Schedule2OathEvent
 
 def ProvincialLegislatorOath.valid (o : ProvincialLegislatorOath) : Prop :=
   o.beginsLegislativeFunctions →
-    (o.faithfulnessToRepublicSwornOrAffirmed ∧
-     o.obedienceToConstitutionSwornOrAffirmed ∧
-     o.oathOrAffirmationInAccordanceWithSchedule2)
+    (o.oathOrAffirmationCompleted ∧
+     o.completedBeforeBeginningFunctions ∧
+     o.schedule2Event.valid ∧
+     o.schedule2Event.office =
+       .nationalAssemblyMemberOrPermanentNCOPDelegateOrProvincialLegislator)
 
 theorem section107_functions_require_prior_constitutional_oath
     (o : ProvincialLegislatorOath)
     (h : o.valid)
     (hBegins : o.beginsLegislativeFunctions) :
-    o.faithfulnessToRepublicSwornOrAffirmed ∧
-    o.obedienceToConstitutionSwornOrAffirmed ∧
-    o.oathOrAffirmationInAccordanceWithSchedule2 :=
+    o.oathOrAffirmationCompleted ∧
+    o.completedBeforeBeginningFunctions ∧
+    o.schedule2Event.valid ∧
+    o.schedule2Event.office =
+      .nationalAssemblyMemberOrPermanentNCOPDelegateOrProvincialLegislator :=
   h hBegins
+
+theorem section107_schedule2_commitment_must_match_legislative_office
+    (o : ProvincialLegislatorOath)
+    (h : o.valid)
+    (hBegins : o.beginsLegislativeFunctions) :
+    o.schedule2Event.commitment.matchesOffice o.schedule2Event.office ∧
+    o.schedule2Event.commitment.compliant := by
+  rcases h hBegins with ⟨_, _, hEvent, _⟩
+  exact ⟨hEvent.1, hEvent.2.1⟩
+
+theorem section107_schedule2_event_requires_both_constitutional_commitments
+    (o : ProvincialLegislatorOath)
+    (h : o.valid)
+    (hBegins : o.beginsLegislativeFunctions) :
+    o.schedule2Event.commitment.compliant := by
+  exact (section107_schedule2_commitment_must_match_legislative_office
+    o h hBegins).2
 
 /-- Section 108: five-year term, Premier election proclamation and its
 90-day deadline, the express before/after-term timing permission, the
