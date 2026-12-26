@@ -8919,3 +8919,8 @@ The second section 6(1) verification run passed the Lean build and Chapter 14 au
 - Promoted section 73(3), (4) and (5) to MODELLED; synchronised clause audit, source coverage, remediation queue, semantic/declaration guards, coverage generator, global baseline and coverage report.
 - The queue now contains 1,120 PARTIAL entries. The global source register now records 499 MODELLED, 1,121 PARTIAL and 80 UNASSESSED records. Chapter 4 audit currently records 171 MODELLED and 150 PARTIAL rows; this includes source-audit rows beyond the 320 numbered-clause summary and will be reconciled by the exact-head audit.
 - Exact-head Lean and deployment validation for this increment is pending. All classifications remain HISTORICAL_SOURCE_ONLY; external Bill classification, institutional status, passage events, referral timing and detailed procedure are not proved by the abstract model.
+
+
+## Count correction — exact Chapter 4 denominator
+
+The Chapter 4 validator confirms 320 numbered clauses plus three separately audited unnumbered spans (sections 67, 81 and 82). Following section 73(3)–(5), the correct numbered-clause classification is 171 MODELLED / 149 PARTIAL. The previous generator expectation of 171/150 was one record too high on PARTIAL and has been corrected. Global source-register totals remain 499 MODELLED / 1,121 PARTIAL / 80 UNASSESSED.
