@@ -17199,6 +17199,211 @@ theorem section80_late_filed_application_is_noncompliant :
     ParliamentaryConstitutionalChallenge.eligible,
     section80_late_application_countermodel]
 
+/-- Positive standing and timing witness: one third of the full Assembly
+supports an application filed on the thirtieth day after assent. -/
+def section80_valid_application_witness :
+    ParliamentaryConstitutionalChallenge where
+  applicationFiled := True
+  applicantsAreNationalAssemblyMembers := True
+  membersSupporting := 34
+  totalAssemblyMembers := 100
+  daysAfterAssent := 30
+  seeksDeclarationOfUnconstitutionality := True
+  interestsOfJusticeRequireInterimSuspension := False
+  applicationHasReasonableProspectOfSuccess := False
+  interimSuspensionCoversOnlyAllOrPartOfChallengedAct := False
+  interimSuspensionContinuesOnlyUntilCourtDecidesApplication := False
+  courtOrdersInterimSuspension := False
+  applicationUnsuccessful := False
+  applicationLackedReasonableProspectOfSuccess := False
+  courtOrdersApplicantsToPayCosts := False
+
+theorem section80_valid_application_is_compliant :
+    section80_valid_application_witness.compliant := by
+  simp [ParliamentaryConstitutionalChallenge.compliant,
+    ParliamentaryConstitutionalChallenge.eligible,
+    section80_valid_application_witness]
+
+/-- Countermodel: support and timing are sufficient, but the applicants
+are not members of the National Assembly. -/
+def section80_non_member_applicants_countermodel :
+    ParliamentaryConstitutionalChallenge where
+  applicationFiled := True
+  applicantsAreNationalAssemblyMembers := False
+  membersSupporting := 34
+  totalAssemblyMembers := 100
+  daysAfterAssent := 10
+  seeksDeclarationOfUnconstitutionality := True
+  interestsOfJusticeRequireInterimSuspension := False
+  applicationHasReasonableProspectOfSuccess := False
+  interimSuspensionCoversOnlyAllOrPartOfChallengedAct := False
+  interimSuspensionContinuesOnlyUntilCourtDecidesApplication := False
+  courtOrdersInterimSuspension := False
+  applicationUnsuccessful := False
+  applicationLackedReasonableProspectOfSuccess := False
+  courtOrdersApplicantsToPayCosts := False
+
+theorem section80_applicants_must_be_assembly_members :
+    ¬ section80_non_member_applicants_countermodel.compliant := by
+  simp [ParliamentaryConstitutionalChallenge.compliant,
+    ParliamentaryConstitutionalChallenge.eligible,
+    section80_non_member_applicants_countermodel]
+
+/-- Positive witness for the Court's discretionary interim-suspension
+power when both constitutional conditions and the scope/duration limits
+are satisfied. -/
+def section80_interim_suspension_witness :
+    ParliamentaryConstitutionalChallenge where
+  applicationFiled := True
+  applicantsAreNationalAssemblyMembers := True
+  membersSupporting := 34
+  totalAssemblyMembers := 100
+  daysAfterAssent := 12
+  seeksDeclarationOfUnconstitutionality := True
+  interestsOfJusticeRequireInterimSuspension := True
+  applicationHasReasonableProspectOfSuccess := True
+  interimSuspensionCoversOnlyAllOrPartOfChallengedAct := True
+  interimSuspensionContinuesOnlyUntilCourtDecidesApplication := True
+  courtOrdersInterimSuspension := True
+  applicationUnsuccessful := False
+  applicationLackedReasonableProspectOfSuccess := False
+  courtOrdersApplicantsToPayCosts := False
+
+theorem section80_interim_suspension_witness_is_compliant :
+    section80_interim_suspension_witness.compliant := by
+  simp [ParliamentaryConstitutionalChallenge.compliant,
+    ParliamentaryConstitutionalChallenge.eligible,
+    ParliamentaryConstitutionalChallenge.interimSuspensionAuthorised,
+    section80_interim_suspension_witness]
+
+/-- Countermodel: an interim suspension is ordered although the
+interests of justice do not require it. -/
+def section80_suspension_without_justice_countermodel :
+    ParliamentaryConstitutionalChallenge where
+  applicationFiled := True
+  applicantsAreNationalAssemblyMembers := True
+  membersSupporting := 34
+  totalAssemblyMembers := 100
+  daysAfterAssent := 12
+  seeksDeclarationOfUnconstitutionality := True
+  interestsOfJusticeRequireInterimSuspension := False
+  applicationHasReasonableProspectOfSuccess := True
+  interimSuspensionCoversOnlyAllOrPartOfChallengedAct := True
+  interimSuspensionContinuesOnlyUntilCourtDecidesApplication := True
+  courtOrdersInterimSuspension := True
+  applicationUnsuccessful := False
+  applicationLackedReasonableProspectOfSuccess := False
+  courtOrdersApplicantsToPayCosts := False
+
+theorem section80_suspension_requires_interests_of_justice :
+    ¬ section80_suspension_without_justice_countermodel.compliant := by
+  simp [ParliamentaryConstitutionalChallenge.compliant,
+    ParliamentaryConstitutionalChallenge.eligible,
+    ParliamentaryConstitutionalChallenge.interimSuspensionAuthorised,
+    section80_suspension_without_justice_countermodel]
+
+/-- Countermodel: an interim suspension is ordered despite the
+application having no reasonable prospect of success. -/
+def section80_suspension_without_prospects_countermodel :
+    ParliamentaryConstitutionalChallenge where
+  applicationFiled := True
+  applicantsAreNationalAssemblyMembers := True
+  membersSupporting := 34
+  totalAssemblyMembers := 100
+  daysAfterAssent := 12
+  seeksDeclarationOfUnconstitutionality := True
+  interestsOfJusticeRequireInterimSuspension := True
+  applicationHasReasonableProspectOfSuccess := False
+  interimSuspensionCoversOnlyAllOrPartOfChallengedAct := True
+  interimSuspensionContinuesOnlyUntilCourtDecidesApplication := True
+  courtOrdersInterimSuspension := True
+  applicationUnsuccessful := False
+  applicationLackedReasonableProspectOfSuccess := True
+  courtOrdersApplicantsToPayCosts := False
+
+theorem section80_suspension_requires_reasonable_prospect :
+    ¬ section80_suspension_without_prospects_countermodel.compliant := by
+  simp [ParliamentaryConstitutionalChallenge.compliant,
+    ParliamentaryConstitutionalChallenge.eligible,
+    ParliamentaryConstitutionalChallenge.interimSuspensionAuthorised,
+    section80_suspension_without_prospects_countermodel]
+
+/-- Positive witness for the discretionary costs power: the application
+was unsuccessful and lacked a reasonable prospect of success. -/
+def section80_costs_order_witness :
+    ParliamentaryConstitutionalChallenge where
+  applicationFiled := True
+  applicantsAreNationalAssemblyMembers := True
+  membersSupporting := 34
+  totalAssemblyMembers := 100
+  daysAfterAssent := 12
+  seeksDeclarationOfUnconstitutionality := True
+  interestsOfJusticeRequireInterimSuspension := False
+  applicationHasReasonableProspectOfSuccess := False
+  interimSuspensionCoversOnlyAllOrPartOfChallengedAct := False
+  interimSuspensionContinuesOnlyUntilCourtDecidesApplication := False
+  courtOrdersInterimSuspension := False
+  applicationUnsuccessful := True
+  applicationLackedReasonableProspectOfSuccess := True
+  courtOrdersApplicantsToPayCosts := True
+
+theorem section80_costs_order_witness_is_compliant :
+    section80_costs_order_witness.compliant := by
+  simp [ParliamentaryConstitutionalChallenge.compliant,
+    ParliamentaryConstitutionalChallenge.eligible,
+    section80_costs_order_witness]
+
+/-- Countermodel: costs are ordered despite the application having had
+a reasonable prospect of success. -/
+def section80_costs_despite_reasonable_prospect_countermodel :
+    ParliamentaryConstitutionalChallenge where
+  applicationFiled := True
+  applicantsAreNationalAssemblyMembers := True
+  membersSupporting := 34
+  totalAssemblyMembers := 100
+  daysAfterAssent := 12
+  seeksDeclarationOfUnconstitutionality := True
+  interestsOfJusticeRequireInterimSuspension := False
+  applicationHasReasonableProspectOfSuccess := True
+  interimSuspensionCoversOnlyAllOrPartOfChallengedAct := False
+  interimSuspensionContinuesOnlyUntilCourtDecidesApplication := False
+  courtOrdersInterimSuspension := False
+  applicationUnsuccessful := True
+  applicationLackedReasonableProspectOfSuccess := False
+  courtOrdersApplicantsToPayCosts := True
+
+theorem section80_costs_require_no_reasonable_prospect :
+    ¬ section80_costs_despite_reasonable_prospect_countermodel.compliant := by
+  simp [ParliamentaryConstitutionalChallenge.compliant,
+    ParliamentaryConstitutionalChallenge.eligible,
+    section80_costs_despite_reasonable_prospect_countermodel]
+
+/-- Countermodel: costs are ordered for an application that was not
+unsuccessful, even though it lacked reasonable prospects. -/
+def section80_costs_for_successful_application_countermodel :
+    ParliamentaryConstitutionalChallenge where
+  applicationFiled := True
+  applicantsAreNationalAssemblyMembers := True
+  membersSupporting := 34
+  totalAssemblyMembers := 100
+  daysAfterAssent := 12
+  seeksDeclarationOfUnconstitutionality := True
+  interestsOfJusticeRequireInterimSuspension := False
+  applicationHasReasonableProspectOfSuccess := False
+  interimSuspensionCoversOnlyAllOrPartOfChallengedAct := False
+  interimSuspensionContinuesOnlyUntilCourtDecidesApplication := False
+  courtOrdersInterimSuspension := False
+  applicationUnsuccessful := False
+  applicationLackedReasonableProspectOfSuccess := True
+  courtOrdersApplicantsToPayCosts := True
+
+theorem section80_costs_require_unsuccessful_application :
+    ¬ section80_costs_for_successful_application_countermodel.compliant := by
+  simp [ParliamentaryConstitutionalChallenge.compliant,
+    ParliamentaryConstitutionalChallenge.eligible,
+    section80_costs_for_successful_application_countermodel]
+
+
 /-- Section 81's commencement alternatives are publication itself or a
 different date determined under the Act. No calendar date is inferred. -/
 inductive ActCommencementTrigger where
