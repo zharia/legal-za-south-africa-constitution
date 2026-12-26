@@ -3921,7 +3921,8 @@ theorem section139_8_national_legislation_may_regulate_established_processes
 /-- Section 140: written decisions, countersignature, accessibility and
 conditional legislative tabling/approval. -/
 structure ProvincialExecutiveDecision where
-  takenUnderLegislationOrHasLegalConsequences : Prop
+  decisionTakenInTermsOfLegislation : Prop
+  decisionHasLegalConsequences : Prop
   decisionInWriting : Prop
   concernsFunctionAssignedToOtherMEC : Prop
   countersignedByAssignedMEC : Prop
@@ -3934,7 +3935,8 @@ structure ProvincialExecutiveDecision where
 
 def ProvincialExecutiveDecision.valid
     (d : ProvincialExecutiveDecision) : Prop :=
-  (d.takenUnderLegislationOrHasLegalConsequences → d.decisionInWriting) ∧
+  ((d.decisionTakenInTermsOfLegislation ∨ d.decisionHasLegalConsequences) →
+    d.decisionInWriting) ∧
   (d.concernsFunctionAssignedToOtherMEC → d.countersignedByAssignedMEC) ∧
   (d.subordinateInstrumentsExist →
     d.subordinateInstrumentsPubliclyAccessible) ∧
@@ -3968,8 +3970,21 @@ def ProvincialNoConfidenceMotion.valid
 public accessibility, conditional legislative control and no-confidence. -/
 theorem section140_decisions_with_legal_effect_must_be_written
     (d : ProvincialExecutiveDecision) (h : d.valid)
-    (hTrigger : d.takenUnderLegislationOrHasLegalConsequences) :
+    (hTrigger : d.decisionTakenInTermsOfLegislation ∨
+      d.decisionHasLegalConsequences) :
     d.decisionInWriting := h.1 hTrigger
+
+theorem section140_decisions_taken_under_legislation_must_be_written
+    (d : ProvincialExecutiveDecision) (h : d.valid)
+    (hLegislation : d.decisionTakenInTermsOfLegislation) :
+    d.decisionInWriting :=
+  section140_decisions_with_legal_effect_must_be_written d h (Or.inl hLegislation)
+
+theorem section140_decisions_with_legal_consequences_must_be_written
+    (d : ProvincialExecutiveDecision) (h : d.valid)
+    (hConsequences : d.decisionHasLegalConsequences) :
+    d.decisionInWriting :=
+  section140_decisions_with_legal_effect_must_be_written d h (Or.inr hConsequences)
 
 theorem section140_assigned_function_decisions_require_countersignature
     (d : ProvincialExecutiveDecision) (h : d.valid)
@@ -3997,7 +4012,8 @@ theorem section140_approval_is_required_when_legislation_specifies
 accessibility, tabling and approval duties do not apply to a nonexistent
 instrument. -/
 def section140_no_subordinate_instrument : ProvincialExecutiveDecision where
-  takenUnderLegislationOrHasLegalConsequences := False
+  decisionTakenInTermsOfLegislation := False
+  decisionHasLegalConsequences := False
   decisionInWriting := False
   concernsFunctionAssignedToOtherMEC := False
   countersignedByAssignedMEC := False
@@ -4016,7 +4032,8 @@ theorem section140_no_subordinate_instrument_is_valid :
 /-- An existing subordinate instrument that is not publicly accessible
 violates section 140(3). -/
 def section140_existing_instrument_not_accessible : ProvincialExecutiveDecision where
-  takenUnderLegislationOrHasLegalConsequences := False
+  decisionTakenInTermsOfLegislation := False
+  decisionHasLegalConsequences := False
   decisionInWriting := False
   concernsFunctionAssignedToOtherMEC := False
   countersignedByAssignedMEC := False
@@ -4031,6 +4048,47 @@ theorem section140_existing_instrument_not_accessible_is_invalid :
     ¬ section140_existing_instrument_not_accessible.valid := by
   simp [ProvincialExecutiveDecision.valid,
     section140_existing_instrument_not_accessible]
+
+/-- A decision taken under legislation must be written even if it is
+assumed to have no separate legal consequences. -/
+def section140_unwritten_legislative_decision : ProvincialExecutiveDecision where
+  decisionTakenInTermsOfLegislation := True
+  decisionHasLegalConsequences := False
+  decisionInWriting := False
+  concernsFunctionAssignedToOtherMEC := False
+  countersignedByAssignedMEC := False
+  subordinateInstrumentsExist := False
+  subordinateInstrumentsPubliclyAccessible := False
+  legislationSpecifiesTabling := False
+  instrumentsTabledAsRequired := False
+  legislationSpecifiesApproval := False
+  instrumentsApprovedAsRequired := False
+
+theorem section140_unwritten_legislative_decision_is_invalid :
+    ¬ section140_unwritten_legislative_decision.valid := by
+  simp [ProvincialExecutiveDecision.valid,
+    section140_unwritten_legislative_decision]
+
+/-- A decision concerning a function assigned to another MEC requires
+that MEC's countersignature. -/
+def section140_uncountersigned_assigned_function_decision :
+    ProvincialExecutiveDecision where
+  decisionTakenInTermsOfLegislation := False
+  decisionHasLegalConsequences := False
+  decisionInWriting := True
+  concernsFunctionAssignedToOtherMEC := True
+  countersignedByAssignedMEC := False
+  subordinateInstrumentsExist := False
+  subordinateInstrumentsPubliclyAccessible := False
+  legislationSpecifiesTabling := False
+  instrumentsTabledAsRequired := False
+  legislationSpecifiesApproval := False
+  instrumentsApprovedAsRequired := False
+
+theorem section140_uncountersigned_assigned_function_decision_is_invalid :
+    ¬ section140_uncountersigned_assigned_function_decision.valid := by
+  simp [ProvincialExecutiveDecision.valid,
+    section140_uncountersigned_assigned_function_decision]
 
 theorem section141_no_confidence_requires_majority_of_all_members
     (m : ProvincialNoConfidenceMotion) (h : m.valid) :
@@ -4058,6 +4116,34 @@ theorem section141_empty_legislature_no_confidence_is_invalid :
   simp [ProvincialNoConfidenceMotion.valid,
     section141_empty_legislature_no_confidence]
 
+/-- Exactly half the full membership is not a majority. -/
+def section141_half_membership_vote : ProvincialNoConfidenceMotion where
+  votesFor := 5
+  totalMembers := 10
+  excludesPremier := True
+  targetsPremier := False
+  premierReconstitutesExecutiveCouncil := True
+  premierAndCouncilResign := False
+
+theorem section141_half_membership_vote_is_invalid :
+    ¬ section141_half_membership_vote.valid := by
+  simp [ProvincialNoConfidenceMotion.valid,
+    section141_half_membership_vote]
+
+/-- Six of ten members is the smallest strict majority in a ten-member
+legislature and validly triggers Council reconstitution. -/
+def section141_minimum_majority_vote : ProvincialNoConfidenceMotion where
+  votesFor := 6
+  totalMembers := 10
+  excludesPremier := True
+  targetsPremier := False
+  premierReconstitutesExecutiveCouncil := True
+  premierAndCouncilResign := False
+
+theorem section141_minimum_majority_vote_is_valid :
+    section141_minimum_majority_vote.valid := by
+  simp [ProvincialNoConfidenceMotion.valid,
+    section141_minimum_majority_vote]
 
 theorem section141_no_confidence_motion_has_exactly_one_constitutional_target
     (m : ProvincialNoConfidenceMotion) (h : m.valid) :
