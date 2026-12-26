@@ -12194,7 +12194,13 @@ theorem section74_detailed_public_process_baseline_is_valid :
   · intro hIntroduced source hComments
     exact True.intro
   · intro hIntroduced source hCovered
-    exact False.elim hCovered.1
+    have hNoApproval :
+        ¬ section74_detailed_public_process_baseline.ncopApprovalRequired := by
+      simp [Section74DetailedPublicProcess.ncopApprovalRequired,
+        section74_detailed_public_process_baseline,
+        ConstitutionalAmendmentVote.provinceApprovalRequired,
+        ConstitutionalAmendmentVote.otherAmendmentNCOPApprovalTrigger]
+    exact False.elim (hNoApproval hCovered.1)
   · intro hIntroduced
     simp [section74_detailed_public_process_baseline]
 
