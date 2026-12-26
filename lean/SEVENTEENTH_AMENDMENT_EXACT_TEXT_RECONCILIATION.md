@@ -72,3 +72,11 @@ This is stronger than the earlier proposition-only representation, but it is not
 
 
 The official DOJ index lists the Seventeenth Amendment commencement as Proclamation R35, GG 36774, dated 22 August 2013, with commencement on 23 August 2013. The official binary URL now recorded is https://www.justice.gov.za/legislation/notices/2013/20130822-gg36774-nor35-const17th-commence.pdf. The prior manifest URL returned HTTP 404 and has been superseded.
+
+## Section 169(2) source-transcription discrepancy — 26 December 2026
+
+The pinned consolidated source transcription at en/08.md is preserved unchanged. It reads "one or two more seats in a Division" in paragraph (a), and "a seat with a Division" in paragraph (b). The enacted Constitution Seventeenth Amendment Act, 2012 (Act 72 of 2013), section 5, Government Gazette 36128, 1 February 2013, instead states "one or more seats in a Division" and "a seat within a Division" (official Gazette PDF, page 6). The enacted Act is the primary instrument for the substituted text. The DOJ consolidated Chapter 8 HTML/PDF repeats the conflicting transcription, so the repository records a source-transcription discrepancy rather than silently rewriting the pinned historical source.
+
+The Section 169 formal model follows the enacted amendment wording: one or more seats per Division and jurisdiction assigned to a Division or a seat within a Division. It separately models the mandatory Judge President, the permission for one or more Deputy Judges President, and the statutorily determined number of other judges. The Deputy Judges President provision is permissive; the model does not require an appointment in every Division.
+
+Primary source: https://www.justice.gov.za/legislation/acts/const17th_2013gg36128no72.pdf. Conflicting consolidated rendering: https://www.justice.gov.za/legislation/constitution/chp08.html.
