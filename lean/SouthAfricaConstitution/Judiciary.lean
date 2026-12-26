@@ -2496,7 +2496,7 @@ assigned to it by the Constitution and national legislation. -/
 theorem section178_four_commission_powers_and_functions
     (j : JudicialServiceCommissionComposition) (h : j.valid) :
     j.commissionHasConstitutionalAndStatutoryPowers := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hPowers, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hPowers, _⟩
   exact hPowers
 
 /-- Section 178(5): for non-appointment business, designated Assembly and
@@ -2506,7 +2506,7 @@ theorem section178_non_appointment_business_and_advisory_power
     (j : JudicialServiceCommissionComposition) (h : j.valid) :
     j.nonAppointmentBusinessExcludesAssemblyAndNCOPDesignees ∧
       j.mayAdviseNationalGovernmentOnJudiciaryAndJustice := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hBusiness, _, hAdvice⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, hBusiness, _, hAdvice⟩
   exact ⟨hBusiness, hAdvice⟩
 
 /-- Section 178(2): when nominees equal vacancies, all are appointed;
