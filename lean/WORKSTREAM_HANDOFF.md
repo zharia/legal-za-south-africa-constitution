@@ -12,14 +12,14 @@ Do not claim the Constitution is fully formalised until every operative provisio
 
 - Repository: zharia/legal-za-south-africa-constitution
 - Branch: master. Continue directly on master; do not create branches or pull requests.
-- Sections 73 and 74 are complete at source-bounded semantic scope. Section 73 preserves permission, obligation and prohibition distinctions; section 74 covers all amendment thresholds, six NCOP triggers, the public process, source-specific comment tabling, both 30-day clocks, affected-province approval and assent referral.
-- Section 74's 25 clause rows are MODELLED in CHAPTER4_CLAUSE_AUDIT.tsv and CLAUSE_COVERAGE.tsv; the corresponding 25 remediation items are closed. The Chapter 4 declaration guard, global semantic baseline, coverage generator and generated report are synchronised.
-- Verified code/audit head: 1d9b18db5d74e34380837e9c3833b846d617f9d9. Lean workflow 7836 and deployment workflow 8166 passed. This head included all Section 74 code, clause classifications and generated coverage artefacts.
-- Current sequential source unit: **section 75 — decisions by the National Council of Provinces on ordinary Bills**. The existing model is in lean/SouthAfricaConstitution/Parliament.lean; source text is in en/04.md immediately following section 74.
-- Section 75 already has a vote model and an ordinary-Bill process model, but it is not yet promoted in the clause audit. Audit the s 65 override and delegate-voting rule, one-third quorum, majority/tie-break semantics, NCOP decision routes, Assembly reconsideration and route exclusivity; add positive witnesses for every compliant route and isolated countermodels for each mandatory duty.
-- Latest formalisation status: lean/FORMALIZATION_STATUS.md. Latest progress record: lean/PROGRESS.md. README and GOLDEN_PATH.md now point to section 75.
-- Global semantic baseline after section 74: 1,700 records comprise 524 MODELLED, 1,096 PARTIAL and 80 UNASSESSED; all legal-currency classifications remain HISTORICAL_SOURCE_ONLY.
-- No claim of full constitutional formalisation is warranted. Remaining work includes all later constitutional provisions, schedules and annexures, source/commencement reconciliation, current-law verification, precedent and independent legal review.
+- Sections 73–75 are complete at source-bounded semantic scope. Section 74's 25 clause rows and section 75's 14 clause rows are MODELLED; their declaration guards, source-register rows, remediation entries and generated coverage artefacts are synchronised.
+- Section 75 now enforces the two route exclusions, mandatory Assembly-to-NCOP referral, all three Council dispositions, the distinct assent routes, Assembly reconsideration after rejection/amendments, amendment consideration, exclusive pass-again/discontinue outcomes, one vote per delegate, one-third quorum, majority/tie rules and the section 65 override.
+- Verified Section 75 head: adafd9875c6f12b85eedf60d881d6fbfd879bbb9. Lean workflow 7857 and deployment workflow 8188 both passed.
+- Current sequential source unit: **section 76 — ordinary Bills affecting provinces**. Source text is in en/04.md after section 75; the existing Lean model is in lean/SouthAfricaConstitution/Parliament.lean. Audit it as a state-transition system, not as a collection of isolated booleans.
+- Section 76 audit targets: applicability to subsections (3)–(5); both initial Assembly/NCOP referral directions; the three dispositions by the receiving House; the Mediation Committee's three agreement options; the 30-day mediation deadline and two-thirds Assembly override; each re-referral and re-vote path; the distinct lapse conditions; and mandatory assent submission on every successful route. Add positive witnesses and isolated countermodels before promotion.
+- Latest formalisation status: lean/FORMALIZATION_STATUS.md. Latest progress record: lean/PROGRESS.md. README and GOLDEN_PATH.md now point to section 76.
+- Global semantic baseline after section 75: 1,700 records comprise 538 MODELLED, 1,082 PARTIAL and 80 UNASSESSED; all legal-currency classifications remain HISTORICAL_SOURCE_ONLY.
+- No claim of full constitutional formalisation is warranted. Remaining work includes later constitutional provisions, schedules and annexures, source/commencement reconciliation, current-law verification, precedent and independent legal review.
 
 ## Work just completed
 
@@ -1597,11 +1597,10 @@ Current queue: 1,120 PARTIAL entries. Global register: 499 MODELLED / 1,121 PART
 The Chapter 4 validator confirms 320 numbered clauses plus three separately audited unnumbered spans (sections 67, 81 and 82). Following section 73(3)–(5), the correct numbered-clause classification is 171 MODELLED / 149 PARTIAL. The previous generator expectation of 171/150 was one record too high on PARTIAL and has been corrected. Global source-register totals remain 499 MODELLED / 1,121 PARTIAL / 80 UNASSESSED.
 
 
-## 26 December 2026 — Section 74 completed; Section 75 active continuation
+## 26 December 2026 — Section 75 completed; Section 76 active continuation
 
-- Section 74 was completed across all 25 clause records. It separates the three amendment categories, six possible section 74(3)(b) NCOP triggers, six-province threshold, affected-province approval, connected-matter restriction, advance public process, source-specific comments/tabling, cooling-off clocks and presidential assent referral.
-- The latest continuation adds exact numerical boundary witnesses and negative countermodels for the 75%, two-thirds and six-province thresholds. It also repairs the section 74(6)(b) negative witness so that all unrelated prerequisites—including six affirmative provinces—are satisfied.
-- The affected-province predicate is explicitly named for a Bill or its relevant part. Positive witnesses now cover the compliant non-NCOP and NCOP-required public processes, connected amendment content, affected-province approval, and both section 74(9) assent routes.
-- Exact-head verification passed on 1d9b18db5d74e34380837e9c3833b846d617f9d9: Lean workflow 7836 and deployment workflow 8166 both succeeded. Consult lean/PROGRESS.md for the earlier failed proof attempts and the precise corrections.
-- Section 74's 25 clause rows, declaration guard, source register, remediation queue, global baseline and generated report are synchronised. Keep HISTORICAL_SOURCE_ONLY status.
-- Next: audit and complete section 75. The existing vote and process structures need explicit positive witnesses for all decision routes, exact quorum/majority/tie boundaries, proof of the section 65 override, and countermodels isolating prohibited route combinations. Then synchronise its clause records and proceed to section 76. Do not ask the user to prompt another increment.
+- Section 75 was completed across all 14 clause records. The existing process model now enforces the unamended-Council assent route, Assembly reconsideration after rejection or amendments, consideration of proposed amendments, exclusive pass-again/discontinue outcomes, and assent after Assembly passage. Separate positive witnesses and countermodels cover each route and omission.
+- The vote model now has determinate pass/reject outcomes, one-vote-per-delegate enforcement, exact one-third quorum, majority voting and presiding-delegate tie resolution in both directions. A valid 30-of-90 delegate vote from three provinces demonstrates that section 65's five-province threshold is not imported.
+- Exact-head verification passed on adafd9875c6f12b85eedf60d881d6fbfd879bbb9: Lean workflow 7857 and deployment workflow 8188 both succeeded.
+- Section 75's 14 clause rows, declaration guard, source register, remediation queue, global baseline and generated report are synchronised. Keep HISTORICAL_SOURCE_ONLY status.
+- Next: audit and complete section 76 as a full transition system, including both directions of referral, Mediation Committee outcomes, 30-day lapse and two-thirds override, subsequent referrals, and all assent routes. Do not ask the user to prompt another increment.
