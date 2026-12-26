@@ -5068,8 +5068,8 @@ inductive ProvincialBillIntroducer where
   | legislatureMember
   deriving DecidableEq, Repr
 
-/-- Section 119(1): a money Bill is reserved to the Executive Council member
-responsible for provincial financial matters. -/
+/-- Section 119(1): only the Executive Council member responsible for
+provincial financial matters may introduce a money Bill. -/
 structure ProvincialBillIntroductionEligibility where
   introducer : ProvincialBillIntroducer
   isMoneyBill : Prop
@@ -5077,8 +5077,8 @@ structure ProvincialBillIntroductionEligibility where
 
 def ProvincialBillIntroductionEligibility.valid
     (b : ProvincialBillIntroductionEligibility) : Prop :=
-  b.isMoneyBill → b.introducer = .executiveCouncilMember ∧
-    b.introducedByFinanceMEC
+  b.isMoneyBill →
+    (b.introducer = .executiveCouncilMember ∧ b.introducedByFinanceMEC)
 
 theorem section119_only_enumerated_introducers_are_permitted
     (b : ProvincialBillIntroductionEligibility) :
@@ -5092,6 +5092,34 @@ theorem section119_money_bill_requires_finance_mec
     (h : b.valid) (hMoney : b.isMoneyBill) :
     b.introducer = .executiveCouncilMember ∧ b.introducedByFinanceMEC :=
   h hMoney
+
+/-- The finance-MEC restriction is not silently imposed on non-money Bills. -/
+def section119_nonmoney_bill_by_legislature_member :
+    ProvincialBillIntroductionEligibility where
+  introducer := .legislatureMember
+  isMoneyBill := False
+  introducedByFinanceMEC := False
+
+theorem section119_nonmoney_bill_need_not_be_introduced_by_finance_mec :
+    section119_nonmoney_bill_by_legislature_member.valid ∧
+    section119_nonmoney_bill_by_legislature_member.introducer =
+      .legislatureMember := by
+  constructor
+  · simp [ProvincialBillIntroductionEligibility.valid,
+      section119_nonmoney_bill_by_legislature_member]
+  · rfl
+
+/-- A money Bill introduced by a committee is an explicit invalid case. -/
+def section119_money_bill_by_committee :
+    ProvincialBillIntroductionEligibility where
+  introducer := .legislatureCommittee
+  isMoneyBill := True
+  introducedByFinanceMEC := False
+
+theorem section119_committee_cannot_introduce_money_bill :
+    ¬ section119_money_bill_by_committee.valid := by
+  simp [ProvincialBillIntroductionEligibility.valid,
+    section119_money_bill_by_committee]
 
 /-- Section 120(1): the four independent textual grounds for classifying a
 provincial Bill as a money Bill. -/
@@ -5117,8 +5145,8 @@ theorem section120_money_bill_classification_has_four_express_grounds
        b.authorisesDirectChargeAgainstProvincialRevenueFund) := by
   rfl
 
-/-- Section 120(2): only these ancillary matter classes may accompany a
-money Bill. The enum is intentionally closed; it does not purport to decide
+/-- Section 120(2): the four permitted ancillary matter classes form a
+closed catalogue. The enum is intentionally closed; it does not decide
 whether a real provision is legally incidental or within a tax category. -/
 inductive ProvincialMoneyBillAncillaryMatter where
   | subordinateMatterIncidentalToAppropriation
@@ -5139,30 +5167,39 @@ theorem section120_ancillary_matter_catalogue_is_closed_and_complete :
     permittedProvincialMoneyBillAncillaryMatters.Nodup := by
   constructor <;> decide
 
-/-- A provincial money Bill may contain only its money-Bill subject matter
-and the enumerated ancillary classes; a provincial Act must separately
-provide a procedure for legislative amendment of money Bills. -/
+/-- The Bill's ancillary items are explicitly represented as a list. No
+matter outside the closed catalogue may be included, and the separate
+provincial-Act amendment procedure remains mandatory. -/
 structure ProvincialMoneyBillScopeAndProcedure where
   moneyBill : ProvincialMoneyBillClassification
-  containsNoOtherMatter : Prop
+  ancillaryMatters : List ProvincialMoneyBillAncillaryMatter
+  otherMatterIncluded : Prop
   provincialActProvidesAmendmentProcedure : Prop
 
 def ProvincialMoneyBillScopeAndProcedure.valid
     (b : ProvincialMoneyBillScopeAndProcedure) : Prop :=
-  b.moneyBill.isMoneyBill ∧ b.containsNoOtherMatter ∧
+  b.moneyBill.isMoneyBill ∧
+  b.ancillaryMatters ⊆ permittedProvincialMoneyBillAncillaryMatters ∧
+  ¬ b.otherMatterIncluded ∧
   b.provincialActProvidesAmendmentProcedure
 
 theorem section120_money_bill_must_be_confined_to_permitted_matter
     (b : ProvincialMoneyBillScopeAndProcedure) (h : b.valid) :
-    b.moneyBill.isMoneyBill ∧ b.containsNoOtherMatter := by
-  exact ⟨h.1, h.2.1⟩
+    b.moneyBill.isMoneyBill ∧
+    b.ancillaryMatters ⊆ permittedProvincialMoneyBillAncillaryMatters ∧
+    ¬ b.otherMatterIncluded := by
+  exact ⟨h.1, h.2.1, h.2.2.1⟩
+
+theorem section120_each_ancillary_matter_must_be_in_closed_catalogue
+    (b : ProvincialMoneyBillScopeAndProcedure) (h : b.valid)
+    (matter : ProvincialMoneyBillAncillaryMatter)
+    (hIncluded : matter ∈ b.ancillaryMatters) :
+    matter ∈ permittedProvincialMoneyBillAncillaryMatters :=
+  h.2.1 matter hIncluded
 
 theorem section120_provincial_act_must_provide_amendment_procedure
     (b : ProvincialMoneyBillScopeAndProcedure) (h : b.valid) :
-    b.provincialActProvidesAmendmentProcedure := h.2.2
-
-
-
+    b.provincialActProvidesAmendmentProcedure := h.2.2.2
 
 /-! ## Sections 121–124: clause-specific assent, challenge, publication and custody
 
