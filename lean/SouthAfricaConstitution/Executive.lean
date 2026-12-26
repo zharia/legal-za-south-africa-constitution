@@ -423,6 +423,8 @@ structure PresidentialElection where
   anotherJudgeDesignatedByChiefJustice : Prop
   schedule3Process : Schedule3ElectionProcess
   schedule3Rules : Schedule3Rulemaking
+  candidateIsWomanOrMan : Prop
+  vacancyElectionTimeAndDateDeterminedByChiefJustice : Prop
 
 def PresidentialElection.valid (e : PresidentialElection) : Prop :=
   e.electedByNationalAssembly ∧ e.electedFromAmongAssemblyMembers ∧
@@ -431,7 +433,10 @@ def PresidentialElection.valid (e : PresidentialElection) : Prop :=
   (e.chiefJusticePresides ∨
     (e.anotherJudgePresides ∧ e.anotherJudgeDesignatedByChiefJustice)) ∧
   e.schedule3Process.coveredElection = .nationalAssemblyPresident ∧
-  e.schedule3Process.valid ∧ e.schedule3Rules.valid
+  e.schedule3Process.valid ∧ e.schedule3Rules.valid ∧
+  e.candidateIsWomanOrMan ∧
+  (e.fillsPresidentialVacancy →
+    e.vacancyElectionTimeAndDateDeterminedByChiefJustice)
 
 /-- The First Amendment's Schedule 2 item 1 wording expressly covers both
 the President and Acting President. -/
@@ -2067,6 +2072,8 @@ def section86_vacancy_election_within_deadline : PresidentialElection where
   anotherJudgeDesignatedByChiefJustice := False
   schedule3Process := section86_schedule3_presidential_single_candidate_process
   schedule3Rules := section86_schedule3_presidential_rules
+  candidateIsWomanOrMan := True
+  vacancyElectionTimeAndDateDeterminedByChiefJustice := True
 
 theorem section86_vacancy_election_within_deadline_is_valid :
     section86_vacancy_election_within_deadline.valid := by
@@ -2088,6 +2095,8 @@ def section86_election_without_authorised_occasion : PresidentialElection where
   anotherJudgeDesignatedByChiefJustice := False
   schedule3Process := section86_schedule3_presidential_single_candidate_process
   schedule3Rules := section86_schedule3_presidential_rules
+  candidateIsWomanOrMan := True
+  vacancyElectionTimeAndDateDeterminedByChiefJustice := False
 
 theorem section86_election_without_authorised_occasion_is_invalid :
     ¬ section86_election_without_authorised_occasion.valid := by
@@ -2109,6 +2118,8 @@ def section86_undesignated_judge_presides : PresidentialElection where
   anotherJudgeDesignatedByChiefJustice := False
   schedule3Process := section86_schedule3_presidential_single_candidate_process
   schedule3Rules := section86_schedule3_presidential_rules
+  candidateIsWomanOrMan := True
+  vacancyElectionTimeAndDateDeterminedByChiefJustice := False
 
 theorem section86_undesignated_judge_presides_is_invalid :
     ¬ section86_undesignated_judge_presides.valid := by
@@ -2130,6 +2141,8 @@ def section86_election_without_schedule3_procedure : PresidentialElection where
   anotherJudgeDesignatedByChiefJustice := False
   schedule3Process := section86_schedule3_missing_nomination_call_process
   schedule3Rules := section86_schedule3_presidential_rules
+  candidateIsWomanOrMan := True
+  vacancyElectionTimeAndDateDeterminedByChiefJustice := False
 
 theorem section86_election_without_schedule3_procedure_is_invalid :
     ¬ section86_election_without_schedule3_procedure.valid := by
@@ -2150,6 +2163,8 @@ def section86_vacancy_election_after_deadline : PresidentialElection where
   anotherJudgeDesignatedByChiefJustice := False
   schedule3Process := section86_schedule3_presidential_single_candidate_process
   schedule3Rules := section86_schedule3_presidential_rules
+  candidateIsWomanOrMan := True
+  vacancyElectionTimeAndDateDeterminedByChiefJustice := True
 
 theorem section86_vacancy_election_after_deadline_is_invalid :
     ¬ section86_vacancy_election_after_deadline.valid := by
@@ -2171,10 +2186,60 @@ def section86_non_member_elected : PresidentialElection where
   anotherJudgeDesignatedByChiefJustice := False
   schedule3Process := section86_schedule3_presidential_single_candidate_process
   schedule3Rules := section86_schedule3_presidential_rules
+  candidateIsWomanOrMan := True
+  vacancyElectionTimeAndDateDeterminedByChiefJustice := False
 
 theorem section86_non_member_elected_is_invalid :
     ¬ section86_non_member_elected.valid := by
   simp [PresidentialElection.valid, section86_non_member_elected,
+    section86_schedule3_presidential_process_is_valid,
+    section86_schedule3_presidential_rules_are_valid]
+
+
+/-- Section 86(1): the elected candidate must be a woman or a man
+from among the National Assembly's members. -/
+theorem section86_candidate_source_category_is_required
+    (e : PresidentialElection) (h : e.valid) :
+    e.candidateIsWomanOrMan := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, hCandidate, _⟩
+  exact hCandidate
+
+/-- Section 86(3): the Chief Justice determines the time and date of a
+vacancy election, in addition to the separate thirty-day maximum. -/
+theorem section86_vacancy_time_and_date_are_chief_justice_determined
+    (e : PresidentialElection) (h : e.valid)
+    (hVacancy : e.fillsPresidentialVacancy) :
+    e.vacancyElectionTimeAndDateDeterminedByChiefJustice := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, hDetermined⟩
+  exact hDetermined hVacancy
+
+/-- Countermodel: a candidate outside the source's stated woman-or-man
+category does not satisfy section 86(1). -/
+def section86_candidate_outside_source_category :
+    PresidentialElection :=
+  { section86_vacancy_election_within_deadline with
+    candidateIsWomanOrMan := False }
+
+theorem section86_candidate_outside_source_category_is_invalid :
+    ¬ section86_candidate_outside_source_category.valid := by
+  simp [PresidentialElection.valid,
+    section86_candidate_outside_source_category,
+    section86_vacancy_election_within_deadline,
+    section86_schedule3_presidential_process_is_valid,
+    section86_schedule3_presidential_rules_are_valid]
+
+/-- Countermodel: a vacancy election within thirty days is still invalid
+if the Chief Justice did not determine its time and date. -/
+def section86_vacancy_time_not_determined_by_chief_justice :
+    PresidentialElection :=
+  { section86_vacancy_election_within_deadline with
+    vacancyElectionTimeAndDateDeterminedByChiefJustice := False }
+
+theorem section86_vacancy_time_not_determined_is_invalid :
+    ¬ section86_vacancy_time_not_determined_by_chief_justice.valid := by
+  simp [PresidentialElection.valid,
+    section86_vacancy_time_not_determined_by_chief_justice,
+    section86_vacancy_election_within_deadline,
     section86_schedule3_presidential_process_is_valid,
     section86_schedule3_presidential_rules_are_valid]
 
