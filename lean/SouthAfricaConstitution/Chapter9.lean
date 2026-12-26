@@ -693,6 +693,26 @@ theorem section185_power_does_not_compel_exercise :
   simp [CulturalReligiousLinguisticCommissionFunctions.compliant,
     section185_powers_without_current_exercise]
 
+def section185_powers_without_statutory_regulation :=
+  { section185_powers_without_current_exercise with
+    powersRegulatedByNationalLegislation := False }
+
+theorem section185_powers_require_national_legislative_regulation :
+    ¬ section185_powers_without_statutory_regulation.compliant := by
+  simp [CulturalReligiousLinguisticCommissionFunctions.compliant,
+    section185_powers_without_statutory_regulation,
+    section185_powers_without_current_exercise]
+
+def section185_powers_without_functional_necessity :=
+  { section185_powers_without_current_exercise with
+    powersNecessaryToAchievePrimaryObjects := False }
+
+theorem section185_powers_must_be_necessary_for_primary_objects :
+    ¬ section185_powers_without_functional_necessity.compliant := by
+  simp [CulturalReligiousLinguisticCommissionFunctions.compliant,
+    section185_powers_without_functional_necessity,
+    section185_powers_without_current_exercise]
+
 def section185_missing_free_association :
     CulturalReligiousLinguisticCommissionFunctions where
   promotesRespectForCommunityRights := True
