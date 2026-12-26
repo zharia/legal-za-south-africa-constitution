@@ -12347,8 +12347,15 @@ def section74_6_missing_ncop_chairperson_tabling_countermodel :
 theorem section74_6_ncop_chairperson_tabling_is_required :
     ¬ section74_6_missing_ncop_chairperson_tabling_countermodel.valid := by
   intro h
-  have hPublic : False :=
-    h.2.2.2.1 True.intro Section74CommentOrigin.publicComment ⟨True.intro, True.intro⟩
+  have hCovered : section74_6_missing_ncop_chairperson_tabling_countermodel.ncopApprovalRequired := by
+    simp [Section74DetailedPublicProcess.ncopApprovalRequired,
+      section74_detailed_ncop_approval_process_baseline,
+      section74_detailed_public_process_baseline,
+      ConstitutionalAmendmentVote.provinceApprovalRequired,
+      ConstitutionalAmendmentVote.otherAmendmentNCOPApprovalTrigger]
+  have hPublic :
+      Section74CommentOrigin.publicComment = Section74CommentOrigin.provincialLegislatureComment :=
+    h.2.2.2.1 True.intro Section74CommentOrigin.publicComment ⟨hCovered, True.intro⟩
   exact hPublic
 
 
@@ -12363,10 +12370,15 @@ def section74_6_missing_public_comments_chairperson_tabling_countermodel :
 theorem section74_6_public_comments_must_be_tabled_with_chairperson :
     ¬ section74_6_missing_public_comments_chairperson_tabling_countermodel.valid := by
   intro h
+  have hCovered : section74_6_missing_public_comments_chairperson_tabling_countermodel.ncopApprovalRequired := by
+    simp [Section74DetailedPublicProcess.ncopApprovalRequired,
+      section74_detailed_ncop_approval_process_baseline,
+      section74_detailed_public_process_baseline,
+      ConstitutionalAmendmentVote.provinceApprovalRequired,
+      ConstitutionalAmendmentVote.otherAmendmentNCOPApprovalTrigger]
   have hPublic :
-      Section74CommentOrigin.publicComment =
-        Section74CommentOrigin.provincialLegislatureComment :=
-    h.2.2.2.1 True.intro Section74CommentOrigin.publicComment ⟨True.intro, True.intro⟩
+      Section74CommentOrigin.publicComment = Section74CommentOrigin.provincialLegislatureComment :=
+    h.2.2.2.1 True.intro Section74CommentOrigin.publicComment ⟨hCovered, True.intro⟩
   cases hPublic
 
 /-- Independent countermodel: provincial-legislature comments are received
@@ -12380,10 +12392,15 @@ def section74_6_missing_provincial_comments_chairperson_tabling_countermodel :
 theorem section74_6_provincial_comments_must_be_tabled_with_chairperson :
     ¬ section74_6_missing_provincial_comments_chairperson_tabling_countermodel.valid := by
   intro h
+  have hCovered : section74_6_missing_provincial_comments_chairperson_tabling_countermodel.ncopApprovalRequired := by
+    simp [Section74DetailedPublicProcess.ncopApprovalRequired,
+      section74_detailed_ncop_approval_process_baseline,
+      section74_detailed_public_process_baseline,
+      ConstitutionalAmendmentVote.provinceApprovalRequired,
+      ConstitutionalAmendmentVote.otherAmendmentNCOPApprovalTrigger]
   have hProvincial :
-      Section74CommentOrigin.provincialLegislatureComment =
-        Section74CommentOrigin.publicComment :=
-    h.2.2.2.1 True.intro Section74CommentOrigin.provincialLegislatureComment ⟨True.intro, True.intro⟩
+      Section74CommentOrigin.provincialLegislatureComment = Section74CommentOrigin.publicComment :=
+    h.2.2.2.1 True.intro Section74CommentOrigin.provincialLegislatureComment ⟨hCovered, True.intro⟩
   cases hProvincial
 
 /-- Section 74(7): a Bill introduced while the Assembly is sitting
