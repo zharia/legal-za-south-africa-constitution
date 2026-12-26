@@ -16290,7 +16290,7 @@ theorem section78_provincial_designation_witness_is_compliant :
   · intro delegate _
     refine ⟨delegate, trivial, rfl, ?_⟩
     intro other _ h
-    exact h
+    exact h.symm
 
 /-- Integrated composition links the nine-member group sizes to the
 universal party-representation and provincial-delegation rules. -/
