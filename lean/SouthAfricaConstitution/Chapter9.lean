@@ -1771,6 +1771,69 @@ theorem section194_zero_member_removal_is_invalid :
     ¬ section194_zero_member_assembly.valid := by
   simp [Chapter9Removal.valid, section194_zero_member_assembly]
 
+def section194_public_protector_two_thirds_witness : Chapter9Removal where
+  ground := .misconduct
+  committeeFindingGround := .misconduct
+  committeeFinding := True
+  committeeFindingOnSpecifiedGround := True
+  assemblyResolutionCallingForRemoval := True
+  officeIsPublicProtectorOrAuditorGeneral := True
+  votesFor := 267
+  totalAssemblyMembers := 400
+  presidentRemovesAfterResolution := True
+  removalProceedingsStarted := True
+  presidentSuspendsDuringProceedings := False
+
+def section194_commission_member_majority_witness : Chapter9Removal where
+  ground := .incapacity
+  committeeFindingGround := .incapacity
+  committeeFinding := True
+  committeeFindingOnSpecifiedGround := True
+  assemblyResolutionCallingForRemoval := True
+  officeIsPublicProtectorOrAuditorGeneral := False
+  votesFor := 201
+  totalAssemblyMembers := 400
+  presidentRemovesAfterResolution := True
+  removalProceedingsStarted := True
+  presidentSuspendsDuringProceedings := False
+
+def section194_public_protector_below_two_thirds : Chapter9Removal where
+  ground := .incompetence
+  committeeFindingGround := .incompetence
+  committeeFinding := True
+  committeeFindingOnSpecifiedGround := True
+  assemblyResolutionCallingForRemoval := True
+  officeIsPublicProtectorOrAuditorGeneral := True
+  votesFor := 266
+  totalAssemblyMembers := 400
+  presidentRemovesAfterResolution := True
+  removalProceedingsStarted := True
+  presidentSuspendsDuringProceedings := False
+
+def section194_commission_member_not_majority : Chapter9Removal where
+  ground := .misconduct
+  committeeFindingGround := .misconduct
+  committeeFinding := True
+  committeeFindingOnSpecifiedGround := True
+  assemblyResolutionCallingForRemoval := True
+  officeIsPublicProtectorOrAuditorGeneral := False
+  votesFor := 200
+  totalAssemblyMembers := 400
+  presidentRemovesAfterResolution := True
+  removalProceedingsStarted := True
+  presidentSuspendsDuringProceedings := False
+
+theorem section194_office_specific_vote_boundaries :
+    section194_public_protector_two_thirds_witness.valid ∧
+    section194_commission_member_majority_witness.valid ∧
+    ¬ section194_public_protector_below_two_thirds.valid ∧
+    ¬ section194_commission_member_not_majority.valid := by
+  simp [Chapter9Removal.valid,
+    section194_public_protector_two_thirds_witness,
+    section194_commission_member_majority_witness,
+    section194_public_protector_below_two_thirds,
+    section194_commission_member_not_majority]
+
 /-- Section 194(3): suspension is permissive after proceedings commence;
 removal by the President is mandatory upon the Assembly resolution. -/
 theorem section194_presidential_suspension_and_removal
