@@ -1647,6 +1647,104 @@ def NationalProvincialIntervention.procedurallyValid
     ¬ i.councilDisapprovesWithin180Days ∧
     i.councilReviewsInterventionRegularly)
 
+/--
+Section 100(2)(c): while an intervention continues, the NCOP has the
+constitutional power to make appropriate recommendations to the national
+executive. The power is distinct from the separate duty to review regularly.
+-/
+structure Section100RecommendationAuthority where
+  interventionContinues : Prop
+  councilHasPowerToMakeAppropriateRecommendations : Prop
+  recommendationsMade : Prop
+
+def Section100RecommendationAuthority.valid
+    (r : Section100RecommendationAuthority) : Prop :=
+  r.councilHasPowerToMakeAppropriateRecommendations ∧
+  (r.recommendationsMade → r.interventionContinues)
+
+theorem section100_recommendation_power_exists :
+    ∀ r : Section100RecommendationAuthority,
+      r.valid → r.councilHasPowerToMakeAppropriateRecommendations :=
+  fun _ h => h.1
+
+theorem section100_recommendations_are_exercised_during_continuing_intervention
+    (r : Section100RecommendationAuthority) (h : r.valid)
+    (hMade : r.recommendationsMade) :
+    r.interventionContinues :=
+  h.2 hMade
+
+/-- The NCOP's recommendation power need not be exercised in every
+continuing intervention; the Constitution confers a power, not a duty to
+make a recommendation. -/
+def section100_recommendation_power_not_exercised :
+    Section100RecommendationAuthority where
+  interventionContinues := True
+  councilHasPowerToMakeAppropriateRecommendations := True
+  recommendationsMade := False
+
+theorem section100_recommendation_power_is_not_a_duty_to_recommend :
+    section100_recommendation_power_not_exercised.valid := by
+  simp [Section100RecommendationAuthority.valid,
+    section100_recommendation_power_not_exercised]
+
+/-- Countermodel: a recommendation cannot be made under this section's
+power when the constitutional recommendation authority is absent. -/
+def section100_recommendation_without_authority :
+    Section100RecommendationAuthority where
+  interventionContinues := True
+  councilHasPowerToMakeAppropriateRecommendations := False
+  recommendationsMade := True
+
+theorem section100_recommendation_without_authority_is_invalid :
+    ¬ section100_recommendation_without_authority.valid := by
+  simp [Section100RecommendationAuthority.valid,
+    section100_recommendation_without_authority]
+
+/--
+Section 100(3): national legislation is permitted, but not required, to
+regulate the intervention process established by this section.
+-/
+structure Section100ProcessRegulationAuthority where
+  nationalLegislationHasPowerToRegulateProcess : Prop
+  nationalLegislationEnactsProcessRegulation : Prop
+  regulationConcernsProcessEstablishedBySection100 : Prop
+
+def Section100ProcessRegulationAuthority.valid
+    (r : Section100ProcessRegulationAuthority) : Prop :=
+  r.nationalLegislationHasPowerToRegulateProcess ∧
+  (r.nationalLegislationEnactsProcessRegulation →
+    r.regulationConcernsProcessEstablishedBySection100)
+
+theorem section100_national_legislation_has_process_regulation_power
+    (r : Section100ProcessRegulationAuthority) (h : r.valid) :
+    r.nationalLegislationHasPowerToRegulateProcess := h.1
+
+/-- The constitutional permission to regulate does not compel Parliament
+to enact implementing legislation. -/
+def section100_no_implementing_regulation_enacted :
+    Section100ProcessRegulationAuthority where
+  nationalLegislationHasPowerToRegulateProcess := True
+  nationalLegislationEnactsProcessRegulation := False
+  regulationConcernsProcessEstablishedBySection100 := False
+
+theorem section100_process_regulation_is_permissive_not_mandatory :
+    section100_no_implementing_regulation_enacted.valid := by
+  simp [Section100ProcessRegulationAuthority.valid,
+    section100_no_implementing_regulation_enacted]
+
+/-- Countermodel: an enacted regulation under subsection (3) must concern
+the intervention process established by section 100. -/
+def section100_regulation_outside_constitutional_process :
+    Section100ProcessRegulationAuthority where
+  nationalLegislationHasPowerToRegulateProcess := True
+  nationalLegislationEnactsProcessRegulation := True
+  regulationConcernsProcessEstablishedBySection100 := False
+
+theorem section100_regulation_outside_constitutional_process_is_invalid :
+    ¬ section100_regulation_outside_constitutional_process.valid := by
+  simp [Section100ProcessRegulationAuthority.valid,
+    section100_regulation_outside_constitutional_process]
+
 /-- Section 101: decisions with legal consequences or taken under
 legislation must be written; specified decisions require countersignature. -/
 structure PresidentialDecisionForm where
