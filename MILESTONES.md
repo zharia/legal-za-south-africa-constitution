@@ -5026,3 +5026,10 @@ Next canonical work: section 46.
 - Made committee exclusion require both reasonableness and justification in an open and democratic society.
 - Added the section 118(2) public-involvement model to the aggregate Chapter 6 openness predicate.
 - Code commit 24c492152ad2940a9568ba873eabb0284b1b70ed; audit 3f246b0bc7e238a35e85195e8c69a7f661dded22; queue ec35f49ac0e78d2961b024a4f5c1f3472535e3fb. Exact-head CI remains pending.
+
+## 26 December 2026 — Sections 119–120 money-Bill controls
+
+- Section 119 now proves the money-Bill finance-MEC restriction without incorrectly applying it to non-money Bills; includes positive non-money/member and negative money-Bill/committee cases.
+- Section 120 now represents ancillary matter as a list constrained to the closed four-category catalogue, expressly excludes unlisted matter, and retains the provincial-Act amendment-procedure requirement.
+- Updated all 12 Section 119–120 audit and remediation rows (audit 03d426e02761d09226d2db03483f3288eb7e959e; queue af102ecb7f2433899fd82551e9efd37259735493).
+- Code commit a44238c8e48bb702debe1db758b8d82b8d10b132. Exact-head CI remains pending.
