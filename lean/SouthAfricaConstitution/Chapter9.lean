@@ -841,6 +841,39 @@ def CulturalCommissionComposition.valid
   c.broadlyRepresentsMainCulturalReligiousLinguisticCommunities ∧
   c.broadlyReflectsNationalGenderComposition
 
+def section186_composition_satisfying_both_representation_requirements :
+    CulturalCommissionComposition where
+  numberAppointmentAndTermsPrescribedByNationalLaw := True
+  broadlyRepresentsMainCulturalReligiousLinguisticCommunities := True
+  broadlyReflectsNationalGenderComposition := True
+
+theorem section186_composition_must_satisfy_both_broad_representation_requirements :
+    section186_composition_satisfying_both_representation_requirements.valid := by
+  simp [CulturalCommissionComposition.valid,
+    section186_composition_satisfying_both_representation_requirements]
+
+def section186_composition_missing_community_representation :
+    CulturalCommissionComposition where
+  numberAppointmentAndTermsPrescribedByNationalLaw := True
+  broadlyRepresentsMainCulturalReligiousLinguisticCommunities := False
+  broadlyReflectsNationalGenderComposition := True
+
+theorem section186_community_representation_is_mandatory :
+    ¬ section186_composition_missing_community_representation.valid := by
+  simp [CulturalCommissionComposition.valid,
+    section186_composition_missing_community_representation]
+
+def section186_composition_missing_gender_representation :
+    CulturalCommissionComposition where
+  numberAppointmentAndTermsPrescribedByNationalLaw := True
+  broadlyRepresentsMainCulturalReligiousLinguisticCommunities := True
+  broadlyReflectsNationalGenderComposition := False
+
+theorem section186_gender_representation_is_mandatory :
+    ¬ section186_composition_missing_gender_representation.valid := by
+  simp [CulturalCommissionComposition.valid,
+    section186_composition_missing_gender_representation]
+
 /-- Section 188(2): discretionary audits extend to publicly funded and
 public-purpose money-receiving institutions. -/
 structure AuditorGeneralDiscretionaryAudit where
