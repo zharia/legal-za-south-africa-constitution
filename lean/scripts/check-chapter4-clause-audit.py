@@ -963,6 +963,7 @@ def main() -> None:
                 "5": {
                     "Section74DetailedPublicProcess",
                     "Section74DetailedPublicProcess.valid",
+                    "Section74DetailedPublicProcess.particularsPublishedForPublicComment",
                     "section74_detailed_public_process_baseline_is_valid",
                     "section74_detailed_ncop_approval_process_baseline_is_valid",
                     "Section74DetailedPublicProcess.ncopApprovalRequired",
@@ -1036,6 +1037,7 @@ def main() -> None:
                     "section74_7_sitting_vote_requires_30_days",
                     "section74_7_recess_vote_too_early_countermodel",
                     "section74_7_recess_vote_requires_30_days_from_tabling",
+                    "section74_7_recess_exact_30_days_is_valid",
                 },
                 "7.1": {
                     "section74_7_vote_cooling_off_period_is_at_least_30_days",
