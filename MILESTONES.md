@@ -5321,3 +5321,9 @@ Next canonical work: section 46.
 - Section 191: formalised the minimum three-member Electoral Commission and the separate statutory prescriptions for membership number and terms; added positive and negative witnesses.
 - Section 192: formalised statutory establishment, independence, public-interest regulation, fairness and broad viewpoint diversity for the broadcasting authority; added one positive and five negative witnesses. Preserved the pinned-source heading defect (misnumbered "193") while retaining canonical Section 192 trace.
 - Updated the existing unnumbered source records U087–U089 with the completed proof references; the numbered Chapter 9 audit remains at its expected 84 clauses. Exact-head CI pending.
+
+## 26 December 2026 — Section 193 conditionality refinement
+
+- Additional qualifications under section 193(1) now apply only when prescribed by national legislation; citizenship and fitness remain unconditional. Added positive and negative witnesses.
+- Civil-society involvement under section 193(6) is proved permissive, not compulsory, with valid examples both with and without participation.
+- Updated the affected Chapter 9 clause-audit and remediation records. Exact-head CI pending.
