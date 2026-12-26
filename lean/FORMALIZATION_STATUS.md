@@ -595,3 +595,7 @@ Section 127 now proves the six subsection (2) Premier function classes form a cl
 ## Latest sequential work — Chapter 6, section 135 (26 December 2026)
 
 Section 135 now binds each commenced MEC to a valid Schedule 2 oath event for the provincial Executive Council member office category. The event binds the executive-office commitment record, oath/affirmation form and administering authority; a Boolean assertion alone is insufficient. The precondition applies before an MEC begins performing functions, while a not-yet-started member need not already have taken the oath. An invalid-administering-authority countermodel is included. The Section 135 audit and queue rows are synchronised (audit 97279d390b505fd0ba815e0f6ef3172348d81d0a; queue d8f26115fe25efcb9cb91a6d6962593a4d6f7704). Code commits 8b4b0d9079305f5c09055822a27052bccba8e9e5 and ab943f3b71ad8f581adc0285e97a9bca865efee7; exact-head CI after documentation updates remains mandatory. Status remains PARTIAL / HISTORICAL_SOURCE_ONLY.
+
+## Section 127/128 verification note — 26 December 2026
+
+The first Section 127–128 build failed on the day-30 Schedule 3 equality and the Premier function catalogue reference (workflow 51956939583, audit/queue head 1bd605f4e465eab7ea38cfda966227424c8074a8). Both are corrected in code commit edcc1c1a5158cbd59fa14ac90ef3ba0e9c2a9568. Exact-head CI after documentation synchronisation remains mandatory.
