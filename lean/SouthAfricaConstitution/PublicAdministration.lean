@@ -315,6 +315,8 @@ def PublicServiceCommissionerTenure.valid
     c.committeeBelongsToNationalOrRelevantProvincialLegislature) ∧
   (c.removalResolutionAdopted →
     c.removalProposed ∧
+    0 < c.totalRelevantLegislatureMembers ∧
+    c.removalResolutionVotes ≤ c.totalRelevantLegislatureMembers ∧
     c.removalResolutionVotes * 2 > c.totalRelevantLegislatureMembers) ∧
   (c.premierProvidesWrittenRemovalNotification →
     c.nominatedByPremier ∧ c.removalResolutionAdopted) ∧
@@ -352,6 +354,30 @@ theorem section196_committee_stage_does_not_itself_remove_commissioner :
     ¬ section196_provincial_commissioner_before_removal_resolution.presidentRemovesAfterResolutionOrPremierNotice := by
   simp [PublicServiceCommissionerTenure.valid,
     section196_provincial_commissioner_before_removal_resolution]
+
+def section196_invalid_overcounted_removal_vote :
+    PublicServiceCommissionerTenure where
+  southAfricanCitizen := True
+  fitAndProper := True
+  knowledgeOrExperienceInAdministrationManagementOrPublicServices := True
+  termYears := 5
+  termsServed := 1
+  additionalTermOnlyOnce := True
+  appointedByPresident := True
+  nominatedByPremier := False
+  removalProposed := True
+  misconductIncapacityOrIncompetenceFoundByCommittee := True
+  committeeBelongsToNationalOrRelevantProvincialLegislature := True
+  removalResolutionAdopted := True
+  removalResolutionVotes := 81
+  totalRelevantLegislatureMembers := 80
+  premierProvidesWrittenRemovalNotification := False
+  presidentRemovesAfterResolutionOrPremierNotice := True
+
+theorem section196_removal_votes_cannot_exceed_legislature_membership :
+    ¬ section196_invalid_overcounted_removal_vote.valid := by
+  norm_num [PublicServiceCommissionerTenure.valid,
+    section196_invalid_overcounted_removal_vote]
 
 /-- Section 196(13): provincial commissioners nominated under
 subsection (7)(b) may exercise Commission powers/functions in their
@@ -605,6 +631,8 @@ theorem section196_commissioner_eligibility_tenure_and_removal
       c.committeeBelongsToNationalOrRelevantProvincialLegislature) ∧
     (c.removalResolutionAdopted →
       c.removalProposed ∧
+      0 < c.totalRelevantLegislatureMembers ∧
+      c.removalResolutionVotes ≤ c.totalRelevantLegislatureMembers ∧
       c.removalResolutionVotes * 2 > c.totalRelevantLegislatureMembers) ∧
     (c.premierProvidesWrittenRemovalNotification →
       c.nominatedByPremier ∧ c.removalResolutionAdopted) ∧
