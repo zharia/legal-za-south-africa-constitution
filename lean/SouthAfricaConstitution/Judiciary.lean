@@ -2498,7 +2498,7 @@ theorem section178_membership_numbers_and_thresholds
       j.NCOPPermanentDelegates = 4 ∧
       j.provincesSupportingNCOPDesignation ≥ 6 ∧
       j.presidentialDesigneesAfterPartyConsultation = 4 := by
-  rcases h with ⟨_, _, _, _, hAdv, hAtt, _, hNA, hOpp, hNCOP, hProv, hPres, _, _, _, _, _, _, _, _⟩
+  rcases h with ⟨_, _, _, _, hAdv, hAtt, _, hNA, hOpp, hNCOP, hProv, hPres, _, _, _, _, _⟩
   exact ⟨hAdv, hAtt, hNA, hOpp, hNCOP, hProv, hPres⟩
 
 /-- Section 178(4): the Commission has the powers and functions
