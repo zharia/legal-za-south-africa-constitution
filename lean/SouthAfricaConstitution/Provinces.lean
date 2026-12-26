@@ -3137,6 +3137,41 @@ theorem section139_no_intervention_is_valid :
   simp [ProvincialLocalGovernmentIntervention.valid,
     section139_no_intervention, ProvincialInterventionContinuation.valid]
 
+/-- Section 139(4): the provincial executive must secure approval
+of the budget or necessary revenue measures, but dissolution is one
+available intervention route rather than an automatic condition in every
+budget intervention. -/
+def section139_budget_failure_without_dissolution :
+    ProvincialLocalGovernmentIntervention :=
+  { section139_no_intervention with
+    municipalityFailsExecutiveObligation := True
+    budgetOrRevenueApprovalFailure := True
+    mandatoryBudgetIntervention := True
+    budgetOrRevenueMeasuresApproved := True
+    budgetInterventionDissolvesCouncil := False
+    budgetInterventionAdministratorUntilNewCouncil := False
+    temporaryBudgetOrRevenueMeasuresApproved := False
+    subsection4Or5NoticeWithinSevenDays := True
+    subsection4Or5NoticeToCabinetMemberWithinSevenDays := True
+    subsection4Or5NoticeToRelevantProvincialLegislatureWithinSevenDays := True
+    subsection4Or5NoticeToNCOPWithinSevenDays := True }
+
+theorem section139_budget_failure_without_dissolution_is_valid :
+    section139_budget_failure_without_dissolution.valid := by
+  simp [ProvincialLocalGovernmentIntervention.valid,
+    section139_budget_failure_without_dissolution,
+    section139_no_intervention, ProvincialInterventionContinuation.valid]
+
+theorem section139_4_budget_intervention_without_dissolution :
+    ¬ section139_budget_failure_without_dissolution.budgetInterventionDissolvesCouncil :=
+  by decide
+
+theorem section139_4_budget_failure_does_not_itself_require_dissolution :
+    section139_budget_failure_without_dissolution.valid ∧
+    ¬ section139_budget_failure_without_dissolution.budgetInterventionDissolvesCouncil :=
+  ⟨section139_budget_failure_without_dissolution_is_valid,
+    section139_4_budget_intervention_without_dissolution⟩
+
 /-- Dissolution may be set aside within the constitutional 14-day period;
 in that case the dissolution does not take effect. -/
 def section139_dissolution_set_aside_within_14_days :
