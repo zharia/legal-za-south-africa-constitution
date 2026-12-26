@@ -9095,3 +9095,12 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - Section 83 is now refined into two distinct constitutional titles and five separate duties: uphold the Constitution, defend the Constitution, respect it as supreme law, promote national unity, and promote that which advances the Republic. Added an integrated role witness and a separate omission countermodel for each duty. The open-textured evaluative content remains explicitly external rather than being replaced by invented closed criteria.
 - Section 83's four clause-audit rows and remediation-queue entries are synchronised. Exact-head CI for this Section 83 increment is pending; do not promote it until the full build and guards pass.
 - All legal-currency classifications remain HISTORICAL_SOURCE_ONLY. Next sequential provision after Section 83: section 84.
+
+
+## 26 December 2026 — Section 83 refinement and Section 84 exhaustive function map
+
+- Exact-head Lean workflow 7998 passed all 37 targets and repository guards on the Chapter 4 close-out snapshot. This verified the Section 81–82 additions and the canonical/audit reconciliation of the unnumbered operative provisions in sections 67, 81 and 82.
+- Section 83's refined model now distinguishes the President's two constitutional titles from five separate affirmative duties: uphold the Constitution, defend it, respect it as supreme law, promote national unity, and promote that which advances the Republic. An integrated role witness and five independent omission countermodels guard the duties. The four Section 83 audit rows and remediation entries are synchronised.
+- Section 84 now proves the finite enumeration of eleven presidential responsibility classes is duplicate-free and exhaustive. A parameterised positive witness establishes a valid source-backed instance for every enumerated function; a countermodel rejects any function lacking a constitutional or legislative source. Existing special guards remain for the referendum's Act requirement and the section 84(2)(e) appointment exclusion.
+- All thirteen Section 84 audit rows and remediation entries are synchronised. Section 84 remains PARTIAL because the model does not yet resolve the full boundary between head-of-State and head-of-national-executive competence, or the substantive lawfulness of individual discretionary acts.
+- Exact-head Lean workflow 8002 is running on commit  aa9f4ff3e691133517b209a50251634174beaf3c; its result is pending. Do not promote Sections 83–84 until it passes. Legal currency remains HISTORICAL_SOURCE_ONLY.
