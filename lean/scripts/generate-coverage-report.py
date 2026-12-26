@@ -41,6 +41,9 @@ def render() -> str:
     rows = read_tsv(COVERAGE)
     sections = [r for r in rows if r["record_type"] == "section"]
     clauses = [r for r in rows if r["record_type"] == "clause"]
+    unnumbered_classes = Counter(
+        r["semantic_assessment"] for r in clauses if r["clause_path"] == "text"
+    )
     unnumbered_rows = read_tsv(UNNUMBERED_REGISTER)
     reviews = read_tsv(REVIEWS)
     chapter14_reviews = read_tsv(CHAPTER14_REVIEWS)
@@ -394,7 +397,7 @@ def render() -> str:
         f"- The {len(clauses):,} clause/text records are a navigational index into the pinned English Markdown snapshot.",
         "- Generated clause paths are inferred from Markdown list indentation and have not been editorially validated.",
         "- A Lean module mapping is not proof that the clause's complete legal meaning is formalised.",
-        f"- The Chapter 1–14 audits classify {sum(len(audit) for _, audit in chapter_audits):,} numbered clauses: {numbered_classes['PARTIAL']} PARTIAL and {numbered_classes['MODELLED']} MODELLED; {len(clauses) - sum(len(audit) for _, audit in chapter_audits):,} standalone unnumbered text records are 40 MODELLED, one PARTIAL and 80 UNASSESSED metadata/structural/superseded records. Three additional unnumbered Chapter 4 source markers overlap audited spans and are counted only once.",
+        f"- The Chapter 1–14 audits classify {sum(len(audit) for _, audit in chapter_audits):,} numbered clauses: {numbered_classes['PARTIAL']} PARTIAL and {numbered_classes['MODELLED']} MODELLED; {len(clauses) - sum(len(audit) for _, audit in chapter_audits):,} standalone unnumbered text records are {unnumbered_classes['MODELLED']} MODELLED, {unnumbered_classes['PARTIAL']} PARTIAL and {unnumbered_classes['UNASSESSED']} UNASSESSED metadata/structural/superseded records. Three additional unnumbered Chapter 4 source markers overlap audited spans and are counted only once.",
         f"- By chapter, numbered clauses classified PARTIAL: {partial_by_chapter}; MODELLED: {modelled_by_chapter}. All are historical-source-only; legal-currency status is not implied.",
         f"- The {len(all_reviews):,} targeted review-log entries record selected section-level model refinements only; they do not certify exhaustive review of every subsection or paragraph within those sections.",
         f"- The {len(reviews):,} Bill of Rights entries, {len(chapter14_reviews):,} Chapter 14 entries, and all fourteen clause audit files are explicitly HISTORICAL_SOURCE_ONLY; none establishes current-law currency or factual compliance.",
