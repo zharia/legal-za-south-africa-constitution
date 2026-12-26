@@ -489,8 +489,11 @@ def MunicipalCouncilVote.ballotWithinAttendance
   v.membersPresent ≤ v.totalMembers ∧
   v.votesFor + v.votesAgainst ≤ v.membersPresent
 
-/-- Section 160(3): non-delegable matters require a majority of all Council
-members; other questions require a majority of votes cast. -/
+/-- Section 160(3)–(4): ordinary questions require a majority of votes
+cast unless the Constitution or national legislation provides otherwise.
+By-laws separately require a majority of all Council members. The four
+non-delegable functions are not, merely by being non-delegable, subject to
+the by-law voting threshold. -/
 def MunicipalCouncilVote.passed (v : MunicipalCouncilVote) : Prop :=
   (v.passingBylaw →
     (v.concernsNonDelegableFunction ∧
