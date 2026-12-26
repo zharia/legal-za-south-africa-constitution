@@ -4919,3 +4919,11 @@ Next canonical work: section 46.
 - Updated all four Section 93 clause-audit and remediation rows (audit 812aaead60c917671713ed4c0b775a4e51115dc1; queue 2e674f00c845e79c1c174f0fc9cdae49dfda97a1).
 - Section 93 remains PARTIAL / HISTORICAL_SOURCE_ONLY pending exact-head verification and factual, doctrinal and current-law review.
 
+## 26 December 2026 — Section 100 appropriateness condition
+
+- Added the requirement that intervention steps be appropriate and directed to ensuring fulfilment of the provincial executive obligation, plus a theorem and countermodel.
+- Updated all NationalProvincialIntervention records and preserved the existing intervention trigger, directive, necessity, NCOP notice and 180-day safeguards.
+- Lean workflow 8144 passed all 37 targets and repository guards on 1862580b4e99d997030ae80e55241693cd94e58f.
+- Updated all 12 Section 100 audit and remediation rows (audit f63ef89d68342f4665b98c07da755ca8ce451303; queue 07ac5ba6188954f87ded3a8126dafb8f9728a50e).
+- Section 100 remains PARTIAL / HISTORICAL_SOURCE_ONLY pending exact-head CI and factual, doctrinal and current-law review.
+
