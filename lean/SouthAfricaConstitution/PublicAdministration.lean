@@ -376,7 +376,7 @@ def section196_invalid_overcounted_removal_vote :
 
 theorem section196_removal_votes_cannot_exceed_legislature_membership :
     ¬ section196_invalid_overcounted_removal_vote.valid := by
-  norm_num [PublicServiceCommissionerTenure.valid,
+  decidePublicServiceCommissionerTenure.valid,
     section196_invalid_overcounted_removal_vote]
 
 /-- Section 196(13): provincial commissioners nominated under
@@ -581,7 +581,7 @@ def section196_valid_commissioner_appointments :
 
 theorem section196_appointment_witness_meets_both_majority_routes :
     section196_valid_commissioner_appointments.valid := by
-  norm_num [PublicServiceCommissionAppointment.valid,
+  decidePublicServiceCommissionAppointment.valid,
     section196_valid_commissioner_appointments]
 
 def section196_invalid_overcounted_assembly_appointment :
@@ -598,7 +598,7 @@ def section196_invalid_overcounted_assembly_appointment :
 
 theorem section196_assembly_votes_cannot_exceed_membership :
     ¬ section196_invalid_overcounted_assembly_appointment.valid := by
-  norm_num [PublicServiceCommissionAppointment.valid,
+  decidePublicServiceCommissionAppointment.valid,
     section196_invalid_overcounted_assembly_appointment]
 
 def section196_invalid_unrecommended_appointment :
@@ -615,7 +615,7 @@ def section196_invalid_unrecommended_appointment :
 
 theorem section196_national_appointment_requires_committee_recommendation :
     ¬ section196_invalid_unrecommended_appointment.valid := by
-  norm_num [PublicServiceCommissionAppointment.valid,
+  decidePublicServiceCommissionAppointment.valid,
     section196_invalid_unrecommended_appointment]
 
 /-- Section 196(11)–(13): citizenship, fitness, relevant expertise,
