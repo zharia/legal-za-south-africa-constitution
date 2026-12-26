@@ -4712,3 +4712,15 @@ Next canonical work: section 46.
 - Exact-head verification passed on commit `adafd9875c6f12b85eedf60d881d6fbfd879bbb9`: Lean workflow 7857 and deployment workflow 8188 both succeeded.
 - Legal-currency status remains HISTORICAL_SOURCE_ONLY. Next sequential provision: section 76.
 
+
+
+## 26 December 2026 — Section 76, ordinary Bills affecting provinces (complete)
+
+- Completed all 50 numbered clause records at source-bounded semantic scope.
+- Modelled both initial House routes, amendment/rejection/mediation pathways, the three mediation outcomes, 30-day deadline, subsection (1) fallback, subsection (2) lapse rules, assent and subsection (3)–(5) applicability/voting rules.
+- Integrated initial referral, originating House, mediated version and assent; added positive witnesses and countermodels for route omissions and misclassification.
+- Explicitly excluded subsection (1)'s two-thirds fallback from subsection (2). Council non-passage under subsection (2)(g) blocks assent but is not turned into a lapse rule absent express text.
+- All 50 clause rows are MODELLED; all 50 remediation items are closed; the source register, declaration references, Chapter 4 guard and coverage report are synchronised.
+- Global baseline: 588 MODELLED, 1,032 PARTIAL and 80 UNASSESSED records. Legal-currency status remains HISTORICAL_SOURCE_ONLY.
+- Exact-head Lean verification is pending after a guard-only failure in workflow 7909; the Lean targets built successfully, and the missing subsection 76(2)(i) clause 2.9 anchors have been repaired. Deployment workflow 8241 succeeded.
+- Next sequential provision: section 77 — Money Bills.
