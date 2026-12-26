@@ -5078,3 +5078,10 @@ Next canonical work: section 46.
 - Completed the negative-case matrix for the statutory Municipal Council assignment: invalid where the enabling Act is absent or the assignment conflicts with it, in addition to the existing actor, recipient, agreement and proclamation cases.
 - Updated all four Section 126 audit/remediation rows (audit 27c4d215a80d4624df890220048ff654266bbd73; queue bf949d9c69f4ec4aed76a8b84385dfee465f817f).
 - Code commit 67e8d2aa53decf58c3667097cd12d533086f76b0. Exact-head CI remains pending.
+
+## 26 December 2026 — Section 131 ordered Acting Premier succession
+
+- Enforced the eligibility and availability conditions for each succession tier: Premier-designated available Executive Council member; Council-designated available Executive Council member only after first-tier unavailability; Speaker only after both earlier tiers are unavailable.
+- Added positive and negative witnesses, including invalid bypass of an available earlier designee.
+- Corrected the 131(1)(b) audit theorem link and synchronised all six audit/remediation rows (audit 080882464a3cdc5ffd448f4ff7c7c5924054cf00; queue 2e7186686f476b7886a6a3951614b0b935df31d0).
+- Code commits 99c4e17d705d2d68624b32d7ddf69bb93ffb3929 and b42d05b5d1dc07d1b56047e61184a0e4aabdc0c3. Exact-head CI remains pending.
