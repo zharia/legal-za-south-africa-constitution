@@ -1578,3 +1578,10 @@ The NCOP's public-business and sitting duties are now represented with a positiv
 The section 72(1)(a) BHF theorem traceability defect was corrected in the clause audit; the existing strict declaration guard now sees the theorem on the correct clause record.
 
 Current inventory: Chapter 4 164 MODELLED / 156 PARTIAL across 320 numbered clauses; global 492 MODELLED / 1,128 PARTIAL / 80 UNASSESSED; remediation queue 1127. Exact-head Lean workflow 7749 (commit `2f480ea`) and deployment workflow 8077 passed. Earlier audit traceability and generated-report synchronisation failures were corrected; the final exact-head run passed. All statuses remain HISTORICAL_SOURCE_ONLY.
+
+
+## Active tranche — Section 73(1)
+
+Section 73(1)'s universal permission for any Bill to be introduced in the National Assembly now has a positive witness and an omission countermodel. The witness does not introduce a Bill: permission is not misrepresented as compulsory introduction. The section 73(2) introducer classes and special finance-Bill restrictions remain separate.
+
+Current inventory: Chapter 4 165 MODELLED / 155 PARTIAL across 320 numbered clauses; global 493 MODELLED / 1,127 PARTIAL / 80 UNASSESSED; remediation queue 1,126. Exact-head CI for this increment pending. The preceding section 72(1)(b) exact-head Lean workflow 7749 and deployment 8077 passed. All statuses remain HISTORICAL_SOURCE_ONLY.
