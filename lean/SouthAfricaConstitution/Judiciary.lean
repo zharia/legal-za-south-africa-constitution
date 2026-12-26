@@ -585,6 +585,54 @@ def ConstitutionalJudgeTerm.valid (t : ConstitutionalJudgeTerm) : Prop :=
     t.termExtensionAuthorisedByAct) ∧
   t.nonRenewableTerm ∧ t.judicialRemunerationNotReduced
 
+def section176_twelve_year_term_before_age_seventy : ConstitutionalJudgeTerm where
+  yearsInOffice := 12
+  ageAtEnd := 65
+  nonRenewableTerm := True
+  termExtensionAuthorisedByAct := False
+  judicialRemunerationNotReduced := True
+
+theorem section176_twelve_year_limit_can_occur_first :
+    section176_twelve_year_term_before_age_seventy.valid := by
+  simp [ConstitutionalJudgeTerm.valid,
+    section176_twelve_year_term_before_age_seventy]
+
+def section176_age_seventy_before_twelve_years : ConstitutionalJudgeTerm where
+  yearsInOffice := 8
+  ageAtEnd := 70
+  nonRenewableTerm := True
+  termExtensionAuthorisedByAct := False
+  judicialRemunerationNotReduced := True
+
+theorem section176_age_limit_can_occur_first :
+    section176_age_seventy_before_twelve_years.valid := by
+  simp [ConstitutionalJudgeTerm.valid,
+    section176_age_seventy_before_twelve_years]
+
+def section176_early_end_without_act_extension : ConstitutionalJudgeTerm where
+  yearsInOffice := 11
+  ageAtEnd := 69
+  nonRenewableTerm := True
+  termExtensionAuthorisedByAct := False
+  judicialRemunerationNotReduced := True
+
+theorem section176_ordinary_term_cannot_end_before_either_limit :
+    ¬ section176_early_end_without_act_extension.valid := by
+  simp [ConstitutionalJudgeTerm.valid,
+    section176_early_end_without_act_extension]
+
+def section176_term_extended_by_act : ConstitutionalJudgeTerm where
+  yearsInOffice := 13
+  ageAtEnd := 71
+  nonRenewableTerm := True
+  termExtensionAuthorisedByAct := True
+  judicialRemunerationNotReduced := True
+
+theorem section176_statutory_extension_is_exception :
+    section176_term_extended_by_act.valid := by
+  simp [ConstitutionalJudgeTerm.valid,
+    section176_term_extended_by_act]
+
 /-- Section 179: a single national prosecuting authority, with statutory
 structure and constitutionally required prosecutorial independence. -/
 structure NationalProsecutingAuthority where
