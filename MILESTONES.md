@@ -4691,12 +4691,12 @@ Exact-head workflow [7197](https://github.com/zharia/legal-za-south-africa-const
 Next canonical work: section 46.
 
 
-## 26 December 2026 — Section 74, constitutional amendment procedure (in progress)
+## 26 December 2026 — Section 74, constitutional amendment procedure (complete)
 
 - Continued from section 73 into the constitutional amendment procedure in section 74.
 - The amendment-vote model distinguishes the 75% threshold for section 1/section 74(1), the two-thirds threshold for Chapter 2 and other constitutional amendments, and the six-of-nine NCOP threshold where required. Exact-threshold witnesses and below-threshold countermodels have been added.
 - The subject-matter triggers for other constitutional amendments remain a closed disjunction: effect on the NCOP; provincial boundaries; provincial powers; provincial functions; provincial institutions; or a provision dealing specifically with a provincial matter. The NCOP approval requirement is derived from those triggers rather than supplied as an independent flag.
 - The detailed process model covers section 74(4) connected-matters restriction; section 74(5) advance Gazette publication and provincial consultation, with conditional NCOP public debate; section 74(6) tabling of received written comments; section 74(7) distinct sitting/recess 30-day clocks; section 74(8) affected-province approval for a Bill or relevant part; and section 74(9) mandatory referral to the President after the required House passage.
 - A semantic review corrected a non-isolating section 74(6)(b) countermodel: the NCOP-required baseline now meets the separate six-province threshold, so omission of Chairperson tabling is the tested defect. Positive witnesses now cover the compliant NCOP and non-NCOP processes, connected amendment content, affected-province approval, and both assent-referral routes.
-- The Lean tactic corrections are documented in lean/PROGRESS.md. Exact-head CI for code commit c6e8cc17cbfe1e6e7ecad8230689e42d98a47a83 (workflow 7794) is pending at the time of this entry. The preceding boundary-witness attempts failed and are recorded there; no Section 74 row is promoted on an unverified build.
+- The Lean tactic corrections and proof failures are documented in lean/PROGRESS.md. Exact-head verification passed on commit 1d9b18db5d74e34380837e9c3833b846d617f9d9: Lean workflow 7836 and deployment workflow 8166 both succeeded. All 25 Section 74 clause rows are now MODELLED; legal-currency status remains HISTORICAL_SOURCE_ONLY.
 - Remaining work: complete the semantic and declaration-guard audit, synchronise the 25 Section 74 clause rows and remediation queue only after the model and exact-head CI are verified, update generated coverage/report baselines, and then proceed to section 75. All status classifications remain HISTORICAL_SOURCE_ONLY.
