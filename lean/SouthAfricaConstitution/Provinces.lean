@@ -3083,6 +3083,12 @@ def section139_no_intervention : ProvincialLocalGovernmentIntervention where
   administratorAppointedUntilNewCouncil := False
   writtenNoticeForSubsection1b := False
   noticeToMinisterAndLegislatureAndNCOPWithinDays := 0
+  writtenNoticeToCabinetMemberResponsibleForLocalGovernment := False
+  writtenNoticeToRelevantProvincialLegislature := False
+  writtenNoticeToNCOP := False
+  noticeToCabinetMemberWithinDays := 0
+  noticeToProvincialLegislatureWithinDays := 0
+  noticeToNCOPWithinDays := 0
   subsection2Continuation := {
     daysSinceInterventionStarted := 0
     interventionContinues := False
@@ -3094,6 +3100,9 @@ def section139_no_intervention : ProvincialLocalGovernmentIntervention where
     councilHasPowerToRecommendMeasures := True
   }
   dissolutionNoticeImmediatelySubmitted := False
+  dissolutionNoticeToCabinetMemberResponsibleForLocalGovernment := False
+  dissolutionNoticeToRelevantProvincialLegislature := False
+  dissolutionNoticeToNCOP := False
   daysUntilDissolutionEffective := 0
   dissolutionSetAsideWithin14Days := False
   budgetOrRevenueApprovalFailure := False
@@ -3115,6 +3124,9 @@ def section139_no_intervention : ProvincialLocalGovernmentIntervention where
   provincialExecutiveAssumesRecoveryImplementation := False
   recoveryImplementationLimitedToMunicipalInabilityOrNonImplementation := False
   subsection4Or5NoticeWithinSevenDays := False
+  subsection4Or5NoticeToCabinetMemberWithinSevenDays := False
+  subsection4Or5NoticeToRelevantProvincialLegislatureWithinSevenDays := False
+  subsection4Or5NoticeToNCOPWithinSevenDays := False
   provincialExecutiveCannotOrDoesNotOrInadequatelyExercisesPowers := False
   nationalExecutiveMustInterveneIfProvinceFails := False
   nationalExecutiveUsesSubsection4Or5Route := False
@@ -3137,6 +3149,9 @@ def section139_dissolution_set_aside_within_14_days :
     dissolvesCouncilUnderExceptionalCircumstances := True
     administratorAppointedUntilNewCouncil := True
     dissolutionNoticeImmediatelySubmitted := True
+    dissolutionNoticeToCabinetMemberResponsibleForLocalGovernment := True
+    dissolutionNoticeToRelevantProvincialLegislature := True
+    dissolutionNoticeToNCOP := True
     daysUntilDissolutionEffective := 14
     dissolutionSetAsideWithin14Days := True
     exceptionalCircumstancesWarrantDissolution := True
@@ -3157,6 +3172,9 @@ def section139_dissolution_not_set_aside :
     dissolvesCouncilUnderExceptionalCircumstances := True
     administratorAppointedUntilNewCouncil := True
     dissolutionNoticeImmediatelySubmitted := True
+    dissolutionNoticeToCabinetMemberResponsibleForLocalGovernment := True
+    dissolutionNoticeToRelevantProvincialLegislature := True
+    dissolutionNoticeToNCOP := True
     daysUntilDissolutionEffective := 14
     dissolutionSetAsideWithin14Days := False
     exceptionalCircumstancesWarrantDissolution := True
