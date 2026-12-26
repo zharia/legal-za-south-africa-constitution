@@ -4380,6 +4380,8 @@ def ProvincialLegislatureSittings.valid
   s.schedule3PartAProcedureApplied ∧
   s.legislatureMayRemoveSpeakerOrDeputyByResolution ∧
   (s.removalResolutionAdopted →
+    0 < s.totalMembers ∧
+    s.membersPresentWhenRemovalResolutionAdopted ≤ s.totalMembers ∧
     s.membersPresentWhenRemovalResolutionAdopted * 2 > s.totalMembers) ∧
   s.legislatureMayElectOtherPresidingOfficersUnderRulesAndOrders ∧
   s.otherPresidingOfficersElectedFromMembers
@@ -4430,14 +4432,45 @@ theorem section111_presiding_authority_and_schedule3_procedure
   rcases h with ⟨_, _, _, _, _, _, _, _, hJudge, hSpeaker, hSchedule, _, _, _, _⟩
   exact ⟨hJudge, hSpeaker, hSchedule⟩
 
-theorem section111_removal_resolution_requires_majority_of_members_present
+theorem section111_removal_resolution_requires_valid_full_membership_quorum
     (s : ProvincialLegislatureSittings)
     (h : s.valid)
     (hResolution : s.removalResolutionAdopted) :
-    s.membersPresentWhenRemovalResolutionAdopted * 2 > s.totalMembers :=
-  by
-    rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, hRemovalQuorum, _, _⟩
-    exact hRemovalQuorum hResolution
+    0 < s.totalMembers ∧
+    s.membersPresentWhenRemovalResolutionAdopted ≤ s.totalMembers ∧
+    s.membersPresentWhenRemovalResolutionAdopted * 2 > s.totalMembers := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, hRemovalQuorum, _, _⟩
+  exact hRemovalQuorum hResolution
+
+/-- Exactly half of the legislature's full membership present is not a
+majority and cannot satisfy the removal-resolution quorum. -/
+def section111_exact_half_removal_quorum :
+    ProvincialLegislatureSittings where
+  firstSittingAfterElection := False
+  daysAfterElectionResult := 0
+  firstSittingTimeAndDateDeterminedByJudgeDesignatedByChiefJustice := True
+  legislatureMayDetermineTimeAndDurationOfOtherSittings := True
+  legislatureMayDetermineRecessPeriods := True
+  premierMaySummonExtraordinarySitting := True
+  premierMaySummonAtAnyTime := True
+  extraordinarySittingConductsSpecialBusiness := True
+  legislatureMayDetermineOrdinarySittingPlace := True
+  firstSittingAfterElectionOrVacancyToFill := False
+  speakerAndDeputyElectedFromMembers := True
+  judgeDesignatedByChiefJusticePresidesOverSpeakerElection := True
+  speakerPresidesOverDeputySpeakerElection := True
+  schedule3PartAProcedureApplied := True
+  legislatureMayRemoveSpeakerOrDeputyByResolution := True
+  removalResolutionAdopted := True
+  totalMembers := 10
+  membersPresentWhenRemovalResolutionAdopted := 5
+  legislatureMayElectOtherPresidingOfficersUnderRulesAndOrders := True
+  otherPresidingOfficersElectedFromMembers := True
+
+theorem section111_exact_half_is_not_a_valid_removal_quorum :
+    ¬ section111_exact_half_removal_quorum.valid := by
+  simp [ProvincialLegislatureSittings.valid,
+    section111_exact_half_removal_quorum]
 
 theorem section111_other_presiding_officers_may_be_elected_under_rules
     (s : ProvincialLegislatureSittings) (h : s.valid) :
