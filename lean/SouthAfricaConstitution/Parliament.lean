@@ -16575,6 +16575,85 @@ structure Section77MoneyBillProcedure where
 def Section77MoneyBillProcedure.valid (p : Section77MoneyBillProcedure) : Prop :=
   p.usesSection75Procedure ∧ p.ActProvidesPreParliamentAmendmentProcedure
 
+/-- Complete section 77 composition. Classification under subsection (1)
+is evaluated first; only a Bill classified as a money Bill is then subject
+to the universal content restriction in subsection (2) and the procedural
+duties in subsection (3). -/
+structure Section77BillCompliance where
+  classification : MoneyBillClassification
+  contents : Section77UniversalPermittedScope MoneyBillPermittedMatter
+  procedure : Section77MoneyBillProcedure
+
+def Section77BillCompliance.valid (b : Section77BillCompliance) : Prop :=
+  b.classification.valid ∧
+  (b.classification.classifiedAsMoneyBill →
+    b.contents.compliant ∧ b.procedure.valid)
+
+/-- Positive integrated witness satisfying the classification, content
+and procedure requirements of section 77(1)–(3). -/
+def section77_complete_money_bill_witness : Section77BillCompliance where
+  classification := section77_1_appropriation_witness
+  contents := section77_2_all_four_categories_witness
+  procedure := section77_3_compliant_procedure_witness
+
+theorem section77_complete_money_bill_is_valid :
+    section77_complete_money_bill_witness.valid := by
+  simp [Section77BillCompliance.valid,
+    section77_complete_money_bill_witness,
+    MoneyBillClassification.valid,
+    MoneyBillClassification.hasConstitutionalSubject,
+    MoneyBillSubject.applies, section77MoneyBillSubjects,
+    Section77UniversalPermittedScope.compliant,
+    section77_1_appropriation_witness,
+    section77_2_all_four_categories_witness,
+    Section77MoneyBillProcedure.valid,
+    section77_3_compliant_procedure_witness]
+
+/-- A Bill may be correctly classified as a money Bill yet fail section
+77(2) because it contains an unrelated matter. Classification remains
+true; the Bill's overall section 77 compliance is false. -/
+def section77_money_bill_with_unpermitted_content_countermodel :
+    Section77BillCompliance where
+  classification := section77_1_appropriation_witness
+  contents := section77_2_unpermitted_matter_countermodel
+  procedure := section77_3_compliant_procedure_witness
+
+theorem section77_money_bill_content_restriction_is_independent :
+    section77_money_bill_with_unpermitted_content_countermodel.classification.classifiedAsMoneyBill ∧
+    ¬ section77_money_bill_with_unpermitted_content_countermodel.valid := by
+  simp [Section77BillCompliance.valid,
+    section77_money_bill_with_unpermitted_content_countermodel,
+    MoneyBillClassification.valid,
+    MoneyBillClassification.hasConstitutionalSubject,
+    MoneyBillSubject.applies, section77MoneyBillSubjects,
+    Section77UniversalPermittedScope.compliant,
+    section77_2_unpermitted_matter_countermodel,
+    Section77MoneyBillProcedure.valid,
+    section77_1_appropriation_witness,
+    section77_3_compliant_procedure_witness]
+
+/-- A Bill satisfying none of subsection (1)'s grounds is not a money
+Bill; subsections (2) and (3) therefore do not attach money-Bill duties
+to that classification. -/
+def section77_non_money_bill_witness : Section77BillCompliance where
+  classification :=
+    { appropriatesMoney := False
+      imposesNationalTaxesLeviesDutiesOrSurcharges := False
+      abolishesReducesOrGrantsExemptionsFromNationalTaxesLeviesDutiesOrSurcharges := False
+      authorisesDirectChargesAgainstNationalRevenueFund := False
+      isBillEnvisagedBySection214 := False
+      classifiedAsMoneyBill := False }
+  contents := section77_2_unpermitted_matter_countermodel
+  procedure := section77_3_missing_section75_countermodel
+
+theorem section77_non_money_bill_does_not_trigger_money_bill_duties :
+    section77_non_money_bill_witness.valid := by
+  simp [Section77BillCompliance.valid,
+    section77_non_money_bill_witness,
+    MoneyBillClassification.valid,
+    MoneyBillClassification.hasConstitutionalSubject,
+    MoneyBillSubject.applies, section77MoneyBillSubjects]
+
 /-- Positive section 77(3) witness: the Bill uses section 75 and an Act
 provides the required pre-Parliament amendment procedure. -/
 def section77_3_compliant_procedure_witness : Section77MoneyBillProcedure where
