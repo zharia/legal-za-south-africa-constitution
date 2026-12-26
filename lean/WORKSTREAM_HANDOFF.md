@@ -1562,3 +1562,10 @@ Current inventory: Chapter 4 159 MODELLED / 161 PARTIAL across 320 numbered clau
 Section 72(2) now has three explicit states: justified exclusion (positive witness), unjustified exclusion (countermodel), and no exclusion (the conditional justification trigger is inactive). The model does not decide contextual reasonableness or factual justifiability.
 
 Current inventory: Chapter 4 160 MODELLED / 160 PARTIAL across 320 numbered clauses; global 488 MODELLED / 1,132 PARTIAL / 80 UNASSESSED; remediation queue 1131. Section 71(2)/(3) exact-head Lean and deployment workflows passed (run 7713 and deployment 8041); exact-head CI for this increment is pending. All statuses remain HISTORICAL_SOURCE_ONLY.
+
+
+## Active tranche — Section 72(1)(a)
+
+The universal process model now covers every NCOP and committee process, with a positive witness and a committee-omission countermodel. The Doctors for Life meaningful-opportunity and enabling-measures requirements are separate, with positive and omission witnesses. The BHF information-sufficiency standard remains a distinct subject-matter-specific assessment.
+
+Current inventory: Chapter 4 161 MODELLED / 159 PARTIAL across 320 numbered clauses; global 489 MODELLED / 1,131 PARTIAL / 80 UNASSESSED; remediation queue 1130. Exact-head CI for this increment is pending. All statuses remain HISTORICAL_SOURCE_ONLY.
