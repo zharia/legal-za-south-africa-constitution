@@ -539,3 +539,7 @@ Sections 114–115 now preserve the distinction between mandatory accountability
 ## Section 115 verification note — 26 December 2026
 
 The first build of the Sections 114–115 refinement failed on two incorrect tuple projections in the new conditional compulsion proofs (workflow 51954514399, code commit 7c37114f3f10f5c3ec8d4eaaef67762dd7c624a4). Both now extract the conditional rule correctly (code correction d9df6d4a43ad5dcaf1dbd58a971313a42eca9916). Exact-head CI after the correction and documentation updates remains mandatory; no successful verification is claimed yet.
+
+## Latest sequential work — Chapter 6, section 116 (26 December 2026)
+
+Section 116 now makes the Constitution's constraint on internal arrangements/rules explicit and separates five due-regard considerations: representative democracy, participatory democracy, accountability, transparency and public involvement. The model retains the six committee-framework subjects, minority-party participation, proportional financial/administrative assistance and largest-opposition-leader recognition. All eight audit and queue rows are synchronised (audit f5febe50c2670300c2a518cd4c6c5a4d93b5cdd3; queue 7cd7d8c0507d8aa705e3570f78574c8a5e5e7c9d). Code commit be05b98c77d44105d8cd21b7ab53e8181f479b8a; exact-head CI after documentation updates remains pending. Status remains PARTIAL / HISTORICAL_SOURCE_ONLY.
