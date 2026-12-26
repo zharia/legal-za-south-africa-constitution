@@ -14477,6 +14477,7 @@ theorem section76_integrated_council_originated_mediation_assent_is_valid :
     Section76Applicability.subsectionFiveTrigger,
     Section76BillMediation.valid, Section76BillMediation.outcomeRule,
     Section76BillMediation.assentCondition,
+    section76_schedule4_non_money_applicability_witness,
     section76_integrated_council_originated_mediation_assent_witness,
     section76_2_assembly_rejects_mediation_witness]
 
@@ -14509,6 +14510,7 @@ theorem section76_integrated_assembly_amended_mediation_assent_is_valid :
     Section76Applicability.subsectionFiveTrigger,
     Section76BillMediation.valid, Section76BillMediation.outcomeRule,
     Section76BillMediation.assentCondition,
+    section76_schedule4_non_money_applicability_witness,
     section76_integrated_assembly_amended_mediation_assent_witness,
     section76_1_assembly_refuses_council_amendments_mediation_witness]
 
@@ -14541,6 +14543,7 @@ theorem section76_integrated_council_amended_mediation_assent_is_valid :
     Section76Applicability.subsectionFiveTrigger,
     Section76BillMediation.valid, Section76BillMediation.outcomeRule,
     Section76BillMediation.assentCondition,
+    section76_schedule4_non_money_applicability_witness,
     section76_integrated_council_amended_mediation_assent_witness,
     section76_2_council_refuses_assembly_amendments_mediation_witness]
 
@@ -14854,11 +14857,8 @@ theorem section76_1_h_j_alternative_version_requires_both_houses_or_fallback
       using hRule
   exact hRule'.2 hSomeHouseDidNotPass
 
-/-- Section 76(2)(j) imports subsection (1)(i): a failed Council
-vote on the Assembly version causes lapse unless the Assembly repasses that
-version with two-thirds support. -/
-/-- Section 76(2)(h)–(i): an alternative version is submitted for assent
-only after both Houses pass it; failure by the Assembly causes lapse. -/
+/-- Section 76(2)(h)–(j): an alternative version requires passage by both
+Houses; if either fails, the imported two-thirds fallback determines lapse. -/
 theorem section76_2_h_j_alternative_version_requires_both_houses_or_fallback
     (m : Section76BillMediation) (h : m.valid)
     (hCouncilOrigin : m.originatedInNationalAssembly = false)
