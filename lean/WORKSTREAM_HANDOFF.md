@@ -1881,3 +1881,11 @@ Section 193(1)'s extra statutory qualifications are now conditional: citizenship
 Added direct witnesses for both constitutional removal thresholds: 267/400 is valid for the Public Protector/Auditor-General two-thirds threshold; 266/400 is rejected. For a Commission member, 201/400 is valid under the majority threshold; 200/400 is rejected. Existing zero-denominator and overcount countermodels remain. Updated Section 194(2), (2.1) and (2.2) audit/queue traces. Code `5bbdf14df48e97a11526f75c3d2186016a9af675`; audit `a2f66a11f1e9d02532d344960011f1743f562159`; queue `12cfb334dbf3dba66445c8a5f60d436e71eec09a`; progress `45a142b1ca96869ec794e8277828d18f5ecfc3d1`. Exact-head CI pending.
 
 The Chapter 9 sequential review has now reached Section 194. Before moving into Chapter 10, verify the full Chapter 9 exact-head workflow and reconcile the 84 numbered audit rows, the unnumbered-text register and the known Section 192 heading defect. Do not upgrade the Chapter 9 clauses from PARTIAL solely because the Lean predicates compile.
+
+## Chapter 10 Section 195(4) and 196(6) conditionality follow-up — 26 December 2026
+
+Section 195(4) now separates the constitutional permission for policy-based appointments (not precluded) from the fact that such appointments may or may not actually be made. If made in the public service, national legislation must regulate them. Added no-appointment and regulated-appointment witnesses plus a countermodel for actual unregulated appointments. The Section 195 projection theorem and audit/queue row were updated.
+
+Section 196(6) now separates the unconditional annual report to the National Assembly from the additional provincial report, which is triggered by Commission activities in that province. Added a valid no-activity/no-report witness and a countermodel for activities without the required report. Updated Section 196(6), (6.1) and (6.2) audit/queue entries.
+
+Code commits 7ab078d7b5173ce751057cf120ceb9c3d299de04 and 0a1602058f6278a1d84457191063f85d7ebde78c. Audit/queue commits: f196f191fcd9b5c3c8ab0c04d13bfafb96989cf2 / 323d682df71e93d3f547b6f27888c5ab443ffafd; e956b4f31073cbe0c810ef50e9cd2f208d400240 / 088ac3c60c52768ffbf19ceb7832ba2234814828. Progress commit 321223d492b41f080f96c0df20e7015659812a77. Exact-head CI pending.
