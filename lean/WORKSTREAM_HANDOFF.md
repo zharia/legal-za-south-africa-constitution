@@ -1694,3 +1694,11 @@ The four Section 93 audit rows and four remediation rows cite the expanded model
 
 Section 92 was re-audited: its existing model already separately captures assigned-function responsibility, collective and individual accountability, constitutional conduct, and full/regular reports concerning matters under control, with positive and negative witnesses. No redundant code was added. Continue Sections 94–102, then the remaining chapters, schedules, amendment/commencement reconciliation, unassessed provisions and binding-authority review. Overall constitutional formalisation remains incomplete.
 
+## Current continuation — Section 100 source/model trace, then Sections 94–102
+
+Section 100(1) now explicitly requires intervention steps to be appropriate and directed to ensuring fulfilment of the failed executive obligation. The new condition is proved and has a countermodel: a provincial failure and a valid legal source do not, by themselves, validate inappropriate intervention steps. The existing intervention trigger, directive, necessity, listed grounds, NCOP notice and 180-day termination logic remain intact. The permissive recommendation and legislative-regulation powers are modelled separately.
+
+Workflow 8144 passed all 37 Lean targets and repository guards on code commit 1862580b4e99d997030ae80e55241693cd94e58f. All 12 Section 100 audit and remediation rows were updated (audit f63ef89d68342f4665b98c07da755ca8ce451303; queue 07ac5ba6188954f87ded3a8126dafb8f9728a50e). Exact-head CI after audit/queue/documentation synchronisation is required.
+
+Section 92 was re-audited and its existing detailed model retained without redundant additions. Section 93 has an expanded appointment/assistance model, arbitrary Assembly-selected counts and two/three boundary proofs. Continue Sections 94–102, then the remaining chapters, schedules, amendment/commencement reconciliation, unassessed provisions and binding-authority review. Overall constitutional formalisation remains incomplete.
+
