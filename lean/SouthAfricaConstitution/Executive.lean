@@ -274,6 +274,61 @@ theorem section85_other_function_requires_constitutional_or_national_source :
     section85_complete_authority_witness]
 
 
+/-- Countermodel: the President omits the national-policy
+development and implementation function. -/
+def section85_authority_without_policy_function :
+    NationalExecutiveAuthority :=
+  { section85_complete_authority_witness with
+    policyDevelopmentAndImplementation := False }
+
+theorem section85_policy_function_is_required :
+    ¬ section85_authority_without_policy_function.valid := by
+  simp [NationalExecutiveAuthority.valid,
+    section85_authority_without_policy_function,
+    section85_complete_authority_witness]
+
+/-- Countermodel: the President omits coordination of State departments
+and administrations. -/
+def section85_authority_without_coordination_function :
+    NationalExecutiveAuthority :=
+  { section85_complete_authority_witness with
+    departmentalCoordination := False }
+
+theorem section85_coordination_function_is_required :
+    ¬ section85_authority_without_coordination_function.valid := by
+  simp [NationalExecutiveAuthority.valid,
+    section85_authority_without_coordination_function,
+    section85_complete_authority_witness]
+
+/-- Countermodel: the President omits preparation and initiation of
+legislation. -/
+def section85_authority_without_legislative_function :
+    NationalExecutiveAuthority :=
+  { section85_complete_authority_witness with
+    preparationAndInitiationOfLegislation := False }
+
+theorem section85_legislative_function_is_required :
+    ¬ section85_authority_without_legislative_function.valid := by
+  simp [NationalExecutiveAuthority.valid,
+    section85_authority_without_legislative_function,
+    section85_complete_authority_witness]
+
+/-- Positive boundary witness: the optional residual function may be
+absent. Its source condition is conditional and does not become a sixth
+mandatory executive duty. -/
+def section85_authority_without_residual_function :
+    NationalExecutiveAuthority :=
+  { section85_complete_authority_witness with
+    otherConstitutionalOrStatutoryExecutiveFunction := False
+    otherExecutiveFunctionProvidedByConstitutionOrNationalLegislation := False }
+
+theorem section85_residual_function_is_not_compulsory :
+    section85_authority_without_residual_function.valid := by
+  simp [NationalExecutiveAuthority.valid,
+    section85_authority_without_residual_function,
+    section85_complete_authority_witness]
+
+
 /-- A concrete valid Schedule 3 Part A process for a presidential
 single-candidate election. The reusable process supplies the detailed
 Schedule 3 nomination and single-candidate branch; section 86 separately
