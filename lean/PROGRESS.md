@@ -9240,3 +9240,10 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - Updated all eight Section 90 clause-audit rows and all eight matching remediation-queue entries with the new declarations, renamed field and refined source assessment. Audit commit `c1e2aa3ca6c75db9188febb9d777bf6151b1b195`; queue commit `c9956b968bc75d5f028d2dfd23d86257f7c6791b`.
 - Section 90 remains PARTIAL under the Chapter 5 doctrinal-review gate; the model does not decide disputed facts about absence, inability, vacancy, designation, availability or timing. All legal-currency classifications remain `HISTORICAL_SOURCE_ONLY`.
 - Next: run exact-head CI after the synchronised audit/queue and documentation updates. If all guards pass, advance to section 91.
+
+
+## 26 December 2026 — Section 90 remediation guard correction
+
+- Exact-head workflow 8093 built all Lean targets and passed the source, Chapter 5 audit, coverage, amendment-manifest, unnumbered-source and schedule checks, then failed only at remediation-queue parity: the Section 90 queue update had written declaration references into the summary/line-end columns instead of the declaration-reference column.
+- Restored the eight Section 90 remediation rows' line-end values, summaries and declaration references directly from their corresponding Chapter 5 audit rows. The evidence gap, currency, task, evidence and OPEN status fields are preserved. Correction commit `01766deae69775cc89fd4d18be4f3e60d5fc673a`.
+- The model and audit semantics are unchanged. Exact-head CI on the corrected queue and documentation head is required before advancing to section 91.
