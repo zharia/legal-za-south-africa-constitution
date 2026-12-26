@@ -4822,3 +4822,11 @@ Next canonical work: section 46.
 - Section 87 now has positive oath and solemn-affirmation witnesses. The affirmation witness leaves the oath-only “So help me God” condition false and still validates the five-day assumption.
 - Exact-head workflow 8053 passed all 37 targets and guards. Updated the single Section 87 audit/queue row with affirmation references and a precise oath/affirmation assessment.
 - Audit/queue commits: 989c58ce13c76ed3f1ed95548ee829026d710eca and 33804e509be73aee935a4237cb277a6415b30ec8. Final exact-head verification of the latest synchronised head remains pending. Section 88 is next.
+
+
+## 26 December 2026 — Section 88 verified; Section 89 next
+
+- Exact-head workflow 8061 passed all 37 targets and guards after correcting the Section 88 vacancy-exclusion theorem projection.
+- The term-limit model now ties a counted partial-vacancy interval to an election to fill a vacancy and separately prohibits counting it. Added the corresponding theorem and countermodel.
+- Both Section 88 audit and remediation rows now reference the new proof and countermodel. Audit/queue commits 98b3f02de821b98a23bd87bdfa91b58edb79c3c9 and d9d16e282b3f22b23f1c574dbf40617ca579136d.
+- Section 88 remains PARTIAL under the Chapter 5 doctrinal-review gate. Final exact-head verification of the synchronised head pending. Next provision: section 89.
