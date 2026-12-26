@@ -2075,6 +2075,12 @@ theorem section132_executive_council_has_five_to_ten_mecs
     5 ≤ c.members.length ∧ c.members.length ≤ 10 := by
   exact ⟨h.1, h.2.1⟩
 
+theorem section132_executive_council_members_have_distinct_identities
+    (c : ProvincialExecutiveCouncilGovernance) (h : c.valid) :
+    (c.members.map (fun member => member.id)).Nodup := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hDistinct⟩
+  exact hDistinct
+
 theorem section132_each_mec_is_a_legislature_member_and_premier_appointed
     (c : ProvincialExecutiveCouncilGovernance)
     (h : c.valid) (member : ProvincialMECAppointment)
@@ -2161,6 +2167,21 @@ theorem section132_eleven_mec_council_is_invalid :
     ¬ section132_eleven_mec_council.valid := by
   simp [ProvincialExecutiveCouncilGovernance.valid,
     section132_eleven_mec_council]
+
+/-- Five records do not constitute five MECs if they all carry the same
+stable identity. -/
+def section132_duplicate_mec_identity_council :
+    ProvincialExecutiveCouncilGovernance :=
+  { section132_five_mec_council with
+    members := List.replicate 5 section135_valid_mec_appointment }
+
+theorem section132_duplicate_mec_identity_council_is_invalid :
+    ¬ section132_duplicate_mec_identity_council.valid := by
+  simp [ProvincialExecutiveCouncilGovernance.valid,
+    ProvincialMECAppointment.governanceValid,
+    section132_duplicate_mec_identity_council,
+    section132_five_mec_council,
+    provincialMECsWithCount, provincialMECsWithIds]
 
 /-- A council of the correct size is still invalid if one appointed MEC
 is not a member of the provincial legislature. -/
