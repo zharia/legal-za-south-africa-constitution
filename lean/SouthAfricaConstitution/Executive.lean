@@ -66,6 +66,35 @@ theorem section84_every_function_is_enumerated
   cases f <;> simp [section84EnumeratedFunctions]
 
 /-- Ontology: `ZA-CONST:Power` and `ZA-CONST:Competence`. Section 85(2): executive functions exercised by the President with Cabinet. -/
+/-- Ontology: `ZA-CONST:Power` and `ZA-CONST:Competence`. -/
+structure PresidentialPowers where
+  powersEntrustedByConstitutionOrLegislation : Prop
+  function : PresidentialFunction
+  statutoryReferendumAuthorisedByAct : Prop
+  appointmentIsOutsideHeadOfNationalExecutiveRole : Prop
+
+def PresidentialPowers.valid (p : PresidentialPowers) : Prop :=
+  p.powersEntrustedByConstitutionOrLegislation ∧
+  (match p.function with
+   | .callReferendumUnderAct => p.statutoryReferendumAuthorisedByAct
+   | .makeConstitutionalOrStatutoryAppointmentsOutsideExecutiveHeadRole =>
+       p.appointmentIsOutsideHeadOfNationalExecutiveRole
+   | _ => True)
+
+
+inductive ExecutiveFunction where
+  | implementNationalLegislation
+  | developAndImplementNationalPolicy
+  | coordinateDepartmentsAndAdministrations
+  | prepareAndInitiateLegislation
+  | otherConstitutionalOrStatutoryExecutiveFunction
+  deriving DecidableEq, Repr
+
+def section85ExecutiveFunctions : List ExecutiveFunction :=
+  [ .implementNationalLegislation, .developAndImplementNationalPolicy
+  , .coordinateDepartmentsAndAdministrations, .prepareAndInitiateLegislation
+  , .otherConstitutionalOrStatutoryExecutiveFunction ]
+
 /-- A positive witness schema for every enumerated presidential function.
 The constitutional/legislative source is explicit; the two special
 conditions are supplied without being imposed on unrelated functions. -/
@@ -95,35 +124,6 @@ theorem section84_every_power_requires_constitutional_or_legislative_source :
     ¬ section84_function_without_source_countermodel.valid := by
   simp [PresidentialPowers.valid,
     section84_function_without_source_countermodel]
-
-/-- Ontology: `ZA-CONST:Power` and `ZA-CONST:Competence`. -/
-structure PresidentialPowers where
-  powersEntrustedByConstitutionOrLegislation : Prop
-  function : PresidentialFunction
-  statutoryReferendumAuthorisedByAct : Prop
-  appointmentIsOutsideHeadOfNationalExecutiveRole : Prop
-
-def PresidentialPowers.valid (p : PresidentialPowers) : Prop :=
-  p.powersEntrustedByConstitutionOrLegislation ∧
-  (match p.function with
-   | .callReferendumUnderAct => p.statutoryReferendumAuthorisedByAct
-   | .makeConstitutionalOrStatutoryAppointmentsOutsideExecutiveHeadRole =>
-       p.appointmentIsOutsideHeadOfNationalExecutiveRole
-   | _ => True)
-
-
-inductive ExecutiveFunction where
-  | implementNationalLegislation
-  | developAndImplementNationalPolicy
-  | coordinateDepartmentsAndAdministrations
-  | prepareAndInitiateLegislation
-  | otherConstitutionalOrStatutoryExecutiveFunction
-  deriving DecidableEq, Repr
-
-def section85ExecutiveFunctions : List ExecutiveFunction :=
-  [ .implementNationalLegislation, .developAndImplementNationalPolicy
-  , .coordinateDepartmentsAndAdministrations, .prepareAndInitiateLegislation
-  , .otherConstitutionalOrStatutoryExecutiveFunction ]
 
 /-- Ontology: `ZA-CONST:Institution`, `ZA-CONST:Power` and `ZA-CONST:Competence`. Section 85(1)–(2): executive authority is vested in the President and
 exercised together with Cabinet through the enumerated functions. -/
