@@ -473,6 +473,8 @@ structure MunicipalCouncilVote where
   votesAgainst : Nat
   concernsNonDelegableFunction : Prop
   passingBylaw : Prop
+  alternativeVotingRuleProvidedByConstitutionOrNationalLegislation : Prop := False
+  alternativeVotingRuleSatisfied : Prop := False
   allMembersGivenReasonableBylawNotice : Prop
   proposedBylawPublishedForPublicComment : Prop
 
@@ -490,10 +492,14 @@ def MunicipalCouncilVote.ballotWithinAttendance
 /-- Section 160(3): non-delegable matters require a majority of all Council
 members; other questions require a majority of votes cast. -/
 def MunicipalCouncilVote.passed (v : MunicipalCouncilVote) : Prop :=
-  (v.concernsNonDelegableFunction →
-    v.votesFor * 2 > v.totalMembers) ∧
-  (¬ v.concernsNonDelegableFunction →
-    v.votesFor > v.votesAgainst)
+  (v.passingBylaw →
+    (v.concernsNonDelegableFunction ∧
+      v.votesFor * 2 > v.totalMembers)) ∧
+  (¬ v.passingBylaw →
+    ((v.alternativeVotingRuleProvidedByConstitutionOrNationalLegislation →
+        v.alternativeVotingRuleSatisfied) ∧
+     (¬ v.alternativeVotingRuleProvidedByConstitutionOrNationalLegislation →
+        v.votesFor > v.votesAgainst)))
 
 /-- A vote is constitutionally well-formed only if quorum and ballot bounds
 are satisfied and the applicable voting threshold is met. -/
@@ -505,17 +511,55 @@ theorem municipal_vote_requires_majority_quorum
     v.membersPresent * 2 > v.totalMembers :=
   h.1
 
-theorem municipal_non_delegable_vote_requires_majority_of_all_members
+theorem municipal_non_delegable_non_bylaw_vote_uses_majority_of_votes_cast
     (v : MunicipalCouncilVote) (h : v.validDecision)
-    (hNonDelegable : v.concernsNonDelegableFunction) :
-    v.votesFor * 2 > v.totalMembers :=
-  h.2.2.1 hNonDelegable
+    (hNonDelegable : v.concernsNonDelegableFunction)
+    (hNotBylaw : ¬ v.passingBylaw)
+    (hNoAlternativeRule :
+      ¬ v.alternativeVotingRuleProvidedByConstitutionOrNationalLegislation) :
+    v.votesFor > v.votesAgainst :=
+  (h.2.2.2 hNotBylaw).2 hNoAlternativeRule
 
 theorem municipal_ordinary_vote_requires_majority_of_votes_cast
     (v : MunicipalCouncilVote) (h : v.validDecision)
     (hOrdinary : ¬ v.concernsNonDelegableFunction) :
     v.votesFor > v.votesAgainst :=
   h.2.2.2 hOrdinary
+
+theorem municipal_vote_with_alternative_constitutional_or_national_threshold
+    (v : MunicipalCouncilVote) (h : v.validDecision)
+    (hNotBylaw : ¬ v.passingBylaw)
+    (hAlternative :
+      v.alternativeVotingRuleProvidedByConstitutionOrNationalLegislation) :
+    v.alternativeVotingRuleSatisfied :=
+  (h.2.2.2 hNotBylaw).1 hAlternative
+
+/-- A non-delegable function such as budget approval may still pass under
+the ordinary majority-of-votes-cast rule; non-delegability is not itself a
+majority-of-all-members voting threshold. -/
+def municipal_non_delegable_budget_vote_by_votes_cast :
+    MunicipalCouncilVote where
+  membersPresent := 6
+  totalMembers := 10
+  votesFor := 4
+  votesAgainst := 2
+  concernsNonDelegableFunction := True
+  passingBylaw := False
+  allMembersGivenReasonableBylawNotice := False
+  proposedBylawPublishedForPublicComment := False
+
+theorem municipal_non_delegable_budget_vote_by_votes_cast_is_valid :
+    municipal_non_delegable_budget_vote_by_votes_cast.validDecision := by
+  norm_num [MunicipalCouncilVote.validDecision,
+    MunicipalCouncilVote.quorumSatisfied,
+    MunicipalCouncilVote.ballotWithinAttendance,
+    MunicipalCouncilVote.passed,
+    municipal_non_delegable_budget_vote_by_votes_cast]
+
+theorem municipal_non_delegable_budget_vote_need_not_have_majority_of_all_members :
+    ¬ (municipal_non_delegable_budget_vote_by_votes_cast.votesFor * 2 >
+      municipal_non_delegable_budget_vote_by_votes_cast.totalMembers) := by
+  norm_num [municipal_non_delegable_budget_vote_by_votes_cast]
 
 theorem municipal_vote_requires_ballot_within_attendance
     (v : MunicipalCouncilVote) (h : v.validDecision) :
