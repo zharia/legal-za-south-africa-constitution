@@ -113,6 +113,33 @@ theorem section215_budget_contents
     b.borrowingAndPublicLiabilityIntentionsShown :=
   h.2
 
+def section215_valid_public_budget : PublicBudget where
+  transparencyAccountabilityAndEffectiveFinancialManagement := True
+  revenueSourcesShown := True
+  revenueAndExpenditureEstimatesShown := True
+  expenditureAndComplianceShown := True
+  capitalAndCurrentExpenditureDifferentiated := True
+  anticipatedDeficitFinancingShown := True
+  borrowingAndPublicLiabilityIntentionsShown := True
+
+theorem section215_complete_budget_is_compliant :
+    section215_valid_public_budget.compliant := by
+  simp [PublicBudget.compliant, section215_valid_public_budget]
+
+def section215_invalid_budget_without_deficit_financing : PublicBudget where
+  transparencyAccountabilityAndEffectiveFinancialManagement := True
+  revenueSourcesShown := True
+  revenueAndExpenditureEstimatesShown := True
+  expenditureAndComplianceShown := True
+  capitalAndCurrentExpenditureDifferentiated := True
+  anticipatedDeficitFinancingShown := False
+  borrowingAndPublicLiabilityIntentionsShown := True
+
+theorem section215_budget_must_disclose_deficit_financing :
+    ¬ section215_invalid_budget_without_deficit_financing.compliant := by
+  simp [PublicBudget.compliant,
+    section215_invalid_budget_without_deficit_financing]
+
 structure TreasuryFramework where
   nationalTreasuryEstablishedByAct : Prop
   generallyRecognisedAccountingPractice : Prop
@@ -563,6 +590,30 @@ unless Parliament approves it through the required process completed within
 30 days. The Auditor-General report and provincial hearing are prerequisites
 to parliamentary approval or renewal, not duties triggered by a stop that
 Parliament never considers. -/
+def section215_valid_budget_legislative_framework :
+    BudgetLegislativeFramework where
+  budgetFormPrescribedForAllSpheres := True
+  nationalAndProvincialTablingDatesPrescribed := True
+  revenueSourcesShown := True
+  proposedExpenditureComplianceWithNationalLawShown := True
+
+theorem section215_national_legislation_must_prescribe_budget_framework :
+    section215_valid_budget_legislative_framework.valid := by
+  simp [BudgetLegislativeFramework.valid,
+    section215_valid_budget_legislative_framework]
+
+def section215_invalid_framework_without_tabling_dates :
+    BudgetLegislativeFramework where
+  budgetFormPrescribedForAllSpheres := True
+  nationalAndProvincialTablingDatesPrescribed := False
+  revenueSourcesShown := True
+  proposedExpenditureComplianceWithNationalLawShown := True
+
+theorem section215_framework_must_prescribe_tabling_dates :
+    ¬ section215_invalid_framework_without_tabling_dates.valid := by
+  simp [BudgetLegislativeFramework.valid,
+    section215_invalid_framework_without_tabling_dates]
+
 structure TreasuryTransferStopProcedure where
   seriousOrPersistentMaterialBreach : Prop
   treasuryHasPowerToStopTransfer : Prop
@@ -633,6 +684,54 @@ theorem section216_nonapproval_requires_retrospective_lapse :
     section216_stop_not_immediately_enforced_and_lapsed.stopLapsesRetrospectivelyUnlessApproved := by
   simp [TreasuryTransferStopProcedure.valid,
     section216_stop_not_immediately_enforced_and_lapsed]
+
+def section216_stop_at_120_day_limit :
+    TreasuryTransferStopProcedure where
+  seriousOrPersistentMaterialBreach := True
+  treasuryHasPowerToStopTransfer := True
+  stopDecisionMade := True
+  immediateEnforcementPermitted := True
+  stopActuallyEnforcedImmediately := False
+  daysTransferStopped := 120
+  parliamentaryApprovalProcessSubstantiallyLikeSection76 := False
+  processCompletedWithin30Days := False
+  parliamentApprovesStop := False
+  stopLapsesRetrospectivelyUnlessApproved := True
+  renewalDays := 0
+  renewalFollowsSubsection3Process := False
+  renewalProcessCompletedWithin30Days := False
+  parliamentApprovesRenewal := False
+  auditorGeneralReportsBeforeApprovalOrRenewal := False
+  provinceGivenOpportunityToAnswerBeforeCommittee := False
+
+theorem section216_120_day_initial_limit_is_inclusive :
+    section216_stop_at_120_day_limit.valid := by
+  simp [TreasuryTransferStopProcedure.valid,
+    section216_stop_at_120_day_limit]
+
+def section216_invalid_stop_over_120_days :
+    TreasuryTransferStopProcedure where
+  seriousOrPersistentMaterialBreach := True
+  treasuryHasPowerToStopTransfer := True
+  stopDecisionMade := True
+  immediateEnforcementPermitted := True
+  stopActuallyEnforcedImmediately := False
+  daysTransferStopped := 121
+  parliamentaryApprovalProcessSubstantiallyLikeSection76 := False
+  processCompletedWithin30Days := False
+  parliamentApprovesStop := False
+  stopLapsesRetrospectivelyUnlessApproved := True
+  renewalDays := 0
+  renewalFollowsSubsection3Process := False
+  renewalProcessCompletedWithin30Days := False
+  parliamentApprovesRenewal := False
+  auditorGeneralReportsBeforeApprovalOrRenewal := False
+  provinceGivenOpportunityToAnswerBeforeCommittee := False
+
+theorem section216_initial_stop_cannot_exceed_120_days :
+    ¬ section216_invalid_stop_over_120_days.valid := by
+  simp [TreasuryTransferStopProcedure.valid,
+    section216_invalid_stop_over_120_days]
 
 /-- Parliament is not obliged to renew an approved transfer stop. If it
 chooses to renew, the constitutional process and 120-day limit constrain that
