@@ -5072,3 +5072,9 @@ Next canonical work: section 46.
 - Preserved the separate out-of-schedule national-legislation assignment route under an Act of Parliament.
 - Updated all 15 Section 125 audit/remediation rows (audit 07afbc80b31273ac81a71400ab4ea65cf1a31ff6; queue 5cf0b80505b138e1b5dc30c198126c81873fb1d6).
 - Code commits 7c72793f8a9b6929f7340ad03839693e08fc0893 and 91f048691bfce970e696b525de1d68ab83bcaac2. Exact-head CI remains pending.
+
+## 26 December 2026 — Section 126 assignment safeguards
+
+- Completed the negative-case matrix for the statutory Municipal Council assignment: invalid where the enabling Act is absent or the assignment conflicts with it, in addition to the existing actor, recipient, agreement and proclamation cases.
+- Updated all four Section 126 audit/remediation rows (audit 27c4d215a80d4624df890220048ff654266bbd73; queue bf949d9c69f4ec4aed76a8b84385dfee465f817f).
+- Code commit 67e8d2aa53decf58c3667097cd12d533086f76b0. Exact-head CI remains pending.
