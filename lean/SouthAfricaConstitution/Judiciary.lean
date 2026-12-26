@@ -1559,7 +1559,8 @@ theorem section172_direct_appeal_requires_sufficient_interest_and_proper_object
       r.orderIsConstitutionallyInvalid ∧
       r.applicantHasSufficientInterest ∧
       r.directAppealSeeksConfirmationOrVariation := by
-  rcases h with ⟨_, _, _, _, _, hAppealRule, _⟩
+  rcases h with ⟨hLaw, hReferral, hRelief, hAdjourn,
+    hAppealRule, hApplicationRule⟩
   exact hAppealRule hAppeal
 
 theorem section172_direct_application_requires_sufficient_interest_and_proper_object
@@ -1569,7 +1570,8 @@ theorem section172_direct_application_requires_sufficient_interest_and_proper_ob
       r.orderIsConstitutionallyInvalid ∧
       r.applicantHasSufficientInterest ∧
       r.directApplicationSeeksConfirmationOrVariation := by
-  rcases h with ⟨_, _, _, _, _, _, hApplicationRule⟩
+  rcases h with ⟨hLaw, hReferral, hRelief, hAdjourn,
+    hAppealRule, hApplicationRule⟩
   exact hApplicationRule hApplication
 
 /-- Section 173: the specified superior courts retain inherent process and
