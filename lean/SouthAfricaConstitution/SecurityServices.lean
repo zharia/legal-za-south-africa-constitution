@@ -289,7 +289,7 @@ structure PoliceCommissionerAppointment where
   nationalCommissionerControlsAndManagesService : Prop
   controlConsistentWithNationalPolicyAndMinisterialDirections : Prop
   provincialCommissionerAppointedByNationalCommissionerWithProvincialExecutiveConcurrence : Prop
-  nationalCommissionerAndProvinceCannotAgreeOnAppointment : Prop
+  nationalCommissionerAndProvinceInitiallyUnableToAgreeOnAppointment : Prop
   ministerMediatesIfNationalCommissionerAndProvinceCannotAgree : Prop
   provincialCommissionerResponsibleForProvincialPolicing : Prop
   provincialResponsibilitiesPrescribedByNationalLegislation : Prop
@@ -307,7 +307,7 @@ def PoliceCommissionerAppointment.compliant
   a.nationalCommissionerControlsAndManagesService ∧
   a.controlConsistentWithNationalPolicyAndMinisterialDirections ∧
   a.provincialCommissionerAppointedByNationalCommissionerWithProvincialExecutiveConcurrence ∧
-  (a.nationalCommissionerAndProvinceCannotAgreeOnAppointment →
+  (a.nationalCommissionerAndProvinceInitiallyUnableToAgreeOnAppointment →
     a.ministerMediatesIfNationalCommissionerAndProvinceCannotAgree) ∧
   a.provincialCommissionerResponsibleForProvincialPolicing ∧
   a.provincialResponsibilitiesPrescribedByNationalLegislation ∧
@@ -329,7 +329,7 @@ def section207_loss_of_confidence_without_proceedings :
   nationalCommissionerControlsAndManagesService := True
   controlConsistentWithNationalPolicyAndMinisterialDirections := True
   provincialCommissionerAppointedByNationalCommissionerWithProvincialExecutiveConcurrence := True
-  nationalCommissionerAndProvinceCannotAgreeOnAppointment := False
+  nationalCommissionerAndProvinceInitiallyUnableToAgreeOnAppointment := False
   ministerMediatesIfNationalCommissionerAndProvinceCannotAgree := False
   provincialCommissionerResponsibleForProvincialPolicing := True
   provincialResponsibilitiesPrescribedByNationalLegislation := True
@@ -349,6 +349,34 @@ theorem section207_loss_of_confidence_does_not_compel_proceedings :
   simp [PoliceCommissionerAppointment.compliant,
     section207_loss_of_confidence_without_proceedings]
 
+/-- The appointment model distinguishes an initial failure to agree from
+the eventual concurrence required for appointment: the Cabinet member must
+mediate after the initial disagreement. -/
+def section207_mediated_provincial_appointment :
+    PoliceCommissionerAppointment where
+  nationalCommissionerAppointedByPresident := True
+  nationalCommissionerControlsAndManagesService := True
+  controlConsistentWithNationalPolicyAndMinisterialDirections := True
+  provincialCommissionerAppointedByNationalCommissionerWithProvincialExecutiveConcurrence := True
+  nationalCommissionerAndProvinceInitiallyUnableToAgreeOnAppointment := True
+  ministerMediatesIfNationalCommissionerAndProvinceCannotAgree := True
+  provincialCommissionerResponsibleForProvincialPolicing := True
+  provincialResponsibilitiesPrescribedByNationalLegislation := True
+  provincialCommissionerSubjectToNationalCommissionerControl := True
+  annualProvincialReportToLegislature := True
+  reportCopySentToNationalCommissioner := True
+  provincialExecutiveHasLostConfidence := False
+  lossOfConfidenceProceedingsMayBeInstituted := False
+  lossOfConfidenceProceedingsActuallyInstituted := False
+  institutedProceedingsFollowNationalLegislation := False
+
+theorem section207_initial_disagreement_requires_mediation :
+    section207_mediated_provincial_appointment.compliant ∧
+    section207_mediated_provincial_appointment.nationalCommissionerAndProvinceInitiallyUnableToAgreeOnAppointment ∧
+    section207_mediated_provincial_appointment.ministerMediatesIfNationalCommissionerAndProvinceCannotAgree := by
+  simp [PoliceCommissionerAppointment.compliant,
+    section207_mediated_provincial_appointment]
+
 /-- Section 209: intelligence services outside defence/police intelligence
 divisions require presidential establishment under national legislation. -/
 structure IntelligenceServiceEstablishment where
@@ -356,7 +384,8 @@ structure IntelligenceServiceEstablishment where
   establishedByPresident : Prop
   establishedInTermsOfNationalLegislation : Prop
   headAppointedByPresident : Prop
-  politicalResponsibilityAssumedByPresidentOrDesignatedToCabinetMember : Prop
+  presidentAssumesPoliticalResponsibilityForControlAndDirection : Prop
+  cabinetMemberDesignatedPoliticalResponsibilityForControlAndDirection : Prop
 
 /-- Sections 209(1)–(2): the establishment, presidential appointment of a
 head, and political-responsibility route in subsection (1)–(2) apply to
@@ -368,7 +397,10 @@ def IntelligenceServiceEstablishment.valid
     i.establishedByPresident ∧
     i.establishedInTermsOfNationalLegislation ∧
     i.headAppointedByPresident ∧
-    i.politicalResponsibilityAssumedByPresidentOrDesignatedToCabinetMember
+    ((i.presidentAssumesPoliticalResponsibilityForControlAndDirection ∧
+      ¬ i.cabinetMemberDesignatedPoliticalResponsibilityForControlAndDirection) ∨
+     (i.cabinetMemberDesignatedPoliticalResponsibilityForControlAndDirection ∧
+      ¬ i.presidentAssumesPoliticalResponsibilityForControlAndDirection))
 
 /-- The section 209(1) standalone-service establishment restrictions
 do not apply to an intelligence division of the defence force or police
@@ -380,15 +412,77 @@ def section209_existing_intelligence_division :
   establishedByPresident := False
   establishedInTermsOfNationalLegislation := False
   headAppointedByPresident := False
-  politicalResponsibilityAssumedByPresidentOrDesignatedToCabinetMember := False
+  presidentAssumesPoliticalResponsibilityForControlAndDirection := False
+  cabinetMemberDesignatedPoliticalResponsibilityForControlAndDirection := False
 
 theorem section209_division_excluded_from_standalone_service_route :
     section209_existing_intelligence_division.valid := by
   simp [IntelligenceServiceEstablishment.valid,
     section209_existing_intelligence_division]
 
+/-- For a standalone intelligence service, political responsibility is
+assigned through exactly one of the two constitutional routes. -/
+def section209_presidential_responsibility_route :
+    IntelligenceServiceEstablishment where
+  notDefenceOrPoliceIntelligenceDivision := True
+  establishedByPresident := True
+  establishedInTermsOfNationalLegislation := True
+  headAppointedByPresident := True
+  presidentAssumesPoliticalResponsibilityForControlAndDirection := True
+  cabinetMemberDesignatedPoliticalResponsibilityForControlAndDirection := False
+
+theorem section209_president_may_retain_political_responsibility :
+    section209_presidential_responsibility_route.valid := by
+  simp [IntelligenceServiceEstablishment.valid,
+    section209_presidential_responsibility_route]
+
+def section209_cabinet_designation_route :
+    IntelligenceServiceEstablishment where
+  notDefenceOrPoliceIntelligenceDivision := True
+  establishedByPresident := True
+  establishedInTermsOfNationalLegislation := True
+  headAppointedByPresident := True
+  presidentAssumesPoliticalResponsibilityForControlAndDirection := False
+  cabinetMemberDesignatedPoliticalResponsibilityForControlAndDirection := True
+
+theorem section209_president_may_designate_cabinet_member :
+    section209_cabinet_designation_route.valid := by
+  simp [IntelligenceServiceEstablishment.valid,
+    section209_cabinet_designation_route]
+
+def section209_invalid_both_responsibility_routes :
+    IntelligenceServiceEstablishment where
+  notDefenceOrPoliceIntelligenceDivision := True
+  establishedByPresident := True
+  establishedInTermsOfNationalLegislation := True
+  headAppointedByPresident := True
+  presidentAssumesPoliticalResponsibilityForControlAndDirection := True
+  cabinetMemberDesignatedPoliticalResponsibilityForControlAndDirection := True
+
+theorem section209_political_responsibility_routes_are_exclusive :
+    ¬ section209_invalid_both_responsibility_routes.valid := by
+  simp [IntelligenceServiceEstablishment.valid,
+    section209_invalid_both_responsibility_routes]
+
+def section209_invalid_no_responsibility_route :
+    IntelligenceServiceEstablishment where
+  notDefenceOrPoliceIntelligenceDivision := True
+  establishedByPresident := True
+  establishedInTermsOfNationalLegislation := True
+  headAppointedByPresident := True
+  presidentAssumesPoliticalResponsibilityForControlAndDirection := False
+  cabinetMemberDesignatedPoliticalResponsibilityForControlAndDirection := False
+
+theorem section209_political_responsibility_route_is_required :
+    ¬ section209_invalid_no_responsibility_route.valid := by
+  simp [IntelligenceServiceEstablishment.valid,
+    section209_invalid_no_responsibility_route]
+
 structure IntelligenceOversight where
   nationalLegislationRegulatesObjectsPowersAndFunctions : Prop
+  nationalLegislationIncludesDefenceAndPoliceIntelligenceDivisions : Prop
+  nationalLegislationProvidesForCoordinationOfAllIntelligenceServices : Prop
+  nationalLegislationProvidesForCivilianMonitoring : Prop
   servicesCoordinated : Prop
   civilianInspectorAppointedByPresident : Prop
   inspectorApprovedByNationalAssemblyResolution : Prop
@@ -398,6 +492,9 @@ structure IntelligenceOversight where
 def IntelligenceOversight.compliant
     (i : IntelligenceOversight) : Prop :=
   i.nationalLegislationRegulatesObjectsPowersAndFunctions ∧
+  i.nationalLegislationIncludesDefenceAndPoliceIntelligenceDivisions ∧
+  i.nationalLegislationProvidesForCoordinationOfAllIntelligenceServices ∧
+  i.nationalLegislationProvidesForCivilianMonitoring ∧
   i.servicesCoordinated ∧ i.civilianInspectorAppointedByPresident ∧
   i.inspectorApprovedByNationalAssemblyResolution ∧
   0 < i.totalAssemblyMembers ∧
@@ -662,13 +759,19 @@ theorem section209_intelligence_establishment
       i.establishedByPresident ∧
       i.establishedInTermsOfNationalLegislation ∧
       i.headAppointedByPresident ∧
-      i.politicalResponsibilityAssumedByPresidentOrDesignatedToCabinetMember := h
+      ((i.presidentAssumesPoliticalResponsibilityForControlAndDirection ∧
+        ¬ i.cabinetMemberDesignatedPoliticalResponsibilityForControlAndDirection) ∨
+       (i.cabinetMemberDesignatedPoliticalResponsibilityForControlAndDirection ∧
+        ¬ i.presidentAssumesPoliticalResponsibilityForControlAndDirection)) := h
 
 /-- Section 210: statutory regulation, coordination and civilian monitoring;
 the inspector's Assembly approval threshold is at least two thirds. -/
 theorem section210_intelligence_oversight
     (i : IntelligenceOversight) (h : i.compliant) :
     i.nationalLegislationRegulatesObjectsPowersAndFunctions ∧
+    i.nationalLegislationIncludesDefenceAndPoliceIntelligenceDivisions ∧
+    i.nationalLegislationProvidesForCoordinationOfAllIntelligenceServices ∧
+    i.nationalLegislationProvidesForCivilianMonitoring ∧
     i.servicesCoordinated ∧ i.civilianInspectorAppointedByPresident ∧
     i.inspectorApprovedByNationalAssemblyResolution ∧
     0 < i.totalAssemblyMembers ∧
@@ -678,6 +781,9 @@ theorem section210_intelligence_oversight
 def section210_valid_inspector_approval :
     IntelligenceOversight where
   nationalLegislationRegulatesObjectsPowersAndFunctions := True
+  nationalLegislationIncludesDefenceAndPoliceIntelligenceDivisions := True
+  nationalLegislationProvidesForCoordinationOfAllIntelligenceServices := True
+  nationalLegislationProvidesForCivilianMonitoring := True
   servicesCoordinated := True
   civilianInspectorAppointedByPresident := True
   inspectorApprovedByNationalAssemblyResolution := True
@@ -692,6 +798,9 @@ theorem section210_inspector_approval_requires_two_thirds_resolution :
 def section210_inspector_without_assembly_resolution :
     IntelligenceOversight where
   nationalLegislationRegulatesObjectsPowersAndFunctions := True
+  nationalLegislationIncludesDefenceAndPoliceIntelligenceDivisions := True
+  nationalLegislationProvidesForCoordinationOfAllIntelligenceServices := True
+  nationalLegislationProvidesForCivilianMonitoring := True
   servicesCoordinated := True
   civilianInspectorAppointedByPresident := True
   inspectorApprovedByNationalAssemblyResolution := False
@@ -706,6 +815,9 @@ theorem section210_inspector_appointment_alone_is_insufficient :
 def section210_inspector_below_two_thirds :
     IntelligenceOversight where
   nationalLegislationRegulatesObjectsPowersAndFunctions := True
+  nationalLegislationIncludesDefenceAndPoliceIntelligenceDivisions := True
+  nationalLegislationProvidesForCoordinationOfAllIntelligenceServices := True
+  nationalLegislationProvidesForCivilianMonitoring := True
   servicesCoordinated := True
   civilianInspectorAppointedByPresident := True
   inspectorApprovedByNationalAssemblyResolution := True
