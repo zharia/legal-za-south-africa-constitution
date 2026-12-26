@@ -8889,3 +8889,14 @@ The second section 6(1) verification run passed the Lean build and Chapter 14 au
 - Promoted section 72(1)(a) to MODELLED and synchronised the Chapter 4 audit, source coverage, remediation queue, declaration guard, global semantic baseline, coverage generator and report.
 - Current expected inventory: Chapter 4 161 MODELLED / 159 PARTIAL across 320 numbered clauses; global 489 MODELLED / 1,131 PARTIAL / 80 UNASSESSED across 1,700 clause/text records; remediation queue 1130 PARTIAL entries.
 - Section 72(2) exact-head Lean and deployment workflows are being verified; exact-head CI for this section 72(1)(a) increment is pending. All classifications remain HISTORICAL_SOURCE_ONLY.
+
+
+## 26 December 2026 — Section 72(1)(b), open proceedings and access safeguards
+
+- Formalised the Council's duty to conduct its business openly and hold Council and committee sittings in public. Added a positive universal witness and independent countermodels for closed Council business and a non-public committee sitting.
+- Formalised the permissive access powers by measure type: regulation of public/media access, searching a person, refusal of entry and removal. Positive witnesses cover all four; the model preserves the distinction between reasonableness (required for every exercised measure) and appropriateness (additionally required for refusal/removal).
+- Added independent countermodels for unreasonable access regulation, unreasonable searches, refusal without appropriateness and removal without appropriateness. Retained the explicit non-exercise witness: the Constitution permits these measures but does not compel them on every occasion.
+- Corrected the section 72(1)(a) audit trace: its BHF information-sufficiency theorem existed in Lean but was absent from the clause's declaration index. The audit guard remains strict; the clause register now points to the theorem.
+- Promoted section 72(1)(b) and its two operative child records to MODELLED; synchronised the Chapter 4 audit, source coverage, remediation queue, classification/declaration guards, global semantic baseline, coverage generator and coverage report.
+- Current expected inventory: Chapter 4 164 MODELLED / 156 PARTIAL across 320 numbered clauses; global 492 MODELLED / 1,128 PARTIAL / 80 UNASSESSED across 1,700 clause/text records; remediation queue 1127 PARTIAL entries.
+- Exact-head Lean workflow 7741 and deployment workflow 8069 were triggered for commit `8d9eb9d17bed973e7a1a2152ab29cc950237b5a9`; Lean validation is pending at the time of this update. All classifications remain HISTORICAL_SOURCE_ONLY.
