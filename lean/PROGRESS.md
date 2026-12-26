@@ -8900,3 +8900,12 @@ The second section 6(1) verification run passed the Lean build and Chapter 14 au
 - Promoted section 72(1)(b) and its two operative child records to MODELLED; synchronised the Chapter 4 audit, source coverage, remediation queue, classification/declaration guards, global semantic baseline, coverage generator and coverage report.
 - Current expected inventory: Chapter 4 164 MODELLED / 156 PARTIAL across 320 numbered clauses; global 492 MODELLED / 1,128 PARTIAL / 80 UNASSESSED across 1,700 clause/text records; remediation queue 1127 PARTIAL entries.
 - Exact-head Lean workflow 7749 passed for commit `2f480ea859c245cf222ee29d22e420cf285a580b`; deployment workflow 8077 also passed. The earlier failures were audit declaration-trace and generated-report synchronisation defects, both corrected without weakening the guards. All classifications remain HISTORICAL_SOURCE_ONLY.
+
+
+## 26 December 2026 — Section 73(1), universal Assembly introduction permission
+
+- Added a positive universal witness establishing that any Bill may be introduced in the National Assembly.
+- Added an omission countermodel rejecting a model that withholds that permission. The witness deliberately has no Bill actually introduced, preserving the distinction between constitutional permission and a duty to introduce.
+- Promoted section 73(1) to MODELLED and synchronised the Chapter 4 audit, source coverage, remediation queue, declaration/classification guard, global semantic baseline, coverage generator and report.
+- Current expected inventory: Chapter 4 165 MODELLED / 155 PARTIAL across 320 numbered clauses; global 493 MODELLED / 1,127 PARTIAL / 80 UNASSESSED across 1,700 clause/text records; remediation queue 1,126 PARTIAL entries.
+- Exact-head CI for this increment is pending. The preceding section 72(1)(b) exact-head Lean workflow 7749 and deployment 8077 passed. All classifications remain HISTORICAL_SOURCE_ONLY.
