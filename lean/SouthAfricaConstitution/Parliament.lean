@@ -12349,6 +12349,111 @@ theorem section74_9_qualifying_amendment_must_be_referred :
   simp [Section74AssentReferral.valid,
     section74_9_missing_assent_referral_countermodel]
 
+
+/-- A compact fixture for testing the numerical boundaries in section 74.
+All non-threshold subject-matter triggers are false; where the category
+requires NCOP approval, the six-province vote is supplied explicitly. -/
+def section74_threshold_fixture
+    (category : AmendmentCategory) (assemblyVotes provinces : Nat) :
+    ConstitutionalAmendmentVote where
+  category := category
+  assemblyVotesFor := assemblyVotes
+  assemblyTotalMembers := 12
+  provincesVotingFor := provinces
+  totalProvinces := 9
+  amendmentRelatesToMatterAffectingNCOP := False
+  altersProvincialBoundaries := False
+  altersProvincialPowers := False
+  altersProvincialFunctions := False
+  altersProvincialInstitutions := False
+  amendsProvisionDealingSpecificallyWithProvincialMatter := False
+  concernsOnlySpecificProvinceOrProvinces := False
+  affectedProvinceApprovalObtained := False
+
+/-- Section 74(1)(a): exactly 75% of Assembly members is sufficient
+for the entrenched section 1 / section 74(1) amendment category. -/
+def section74_1_exact_75_percent_boundary_witness :
+    ConstitutionalAmendmentVote :=
+  section74_threshold_fixture .section1OrSection74Subsection1 9 6
+
+theorem section74_1_exact_75_percent_boundary_is_valid :
+    section74_1_exact_75_percent_boundary_witness.valid := by
+  norm_num [section74_1_exact_75_percent_boundary_witness,
+    section74_threshold_fixture, ConstitutionalAmendmentVote.valid,
+    ConstitutionalAmendmentVote.assemblyThresholdMet,
+    ConstitutionalAmendmentVote.provinceApprovalRequired,
+    ConstitutionalAmendmentVote.provinceThresholdMet]
+
+/-- Eight of twelve is below the 75% threshold; the six-province
+approval condition is independently satisfied in this countermodel. -/
+def section74_1_below_75_percent_countermodel :
+    ConstitutionalAmendmentVote :=
+  section74_threshold_fixture .section1OrSection74Subsection1 8 6
+
+theorem section74_1_below_75_percent_is_invalid :
+    ¬ section74_1_below_75_percent_countermodel.valid := by
+  norm_num [section74_1_below_75_percent_countermodel,
+    section74_threshold_fixture, ConstitutionalAmendmentVote.valid,
+    ConstitutionalAmendmentVote.assemblyThresholdMet,
+    ConstitutionalAmendmentVote.provinceApprovalRequired,
+    ConstitutionalAmendmentVote.provinceThresholdMet]
+
+/-- Section 74(2)(a): exactly two thirds of Assembly members is
+sufficient for a Bill amending Chapter 2. -/
+def section74_2_exact_two_thirds_boundary_witness :
+    ConstitutionalAmendmentVote :=
+  section74_threshold_fixture .billOfRightsChapter2 8 6
+
+theorem section74_2_exact_two_thirds_boundary_is_valid :
+    section74_2_exact_two_thirds_boundary_witness.valid := by
+  norm_num [section74_2_exact_two_thirds_boundary_witness,
+    section74_threshold_fixture, ConstitutionalAmendmentVote.valid,
+    ConstitutionalAmendmentVote.assemblyThresholdMet,
+    ConstitutionalAmendmentVote.provinceApprovalRequired,
+    ConstitutionalAmendmentVote.provinceThresholdMet]
+
+/-- Seven of twelve is below the two-thirds threshold; the required
+six-province approval is independently satisfied. -/
+def section74_2_below_two_thirds_countermodel :
+    ConstitutionalAmendmentVote :=
+  section74_threshold_fixture .billOfRightsChapter2 7 6
+
+theorem section74_2_below_two_thirds_is_invalid :
+    ¬ section74_2_below_two_thirds_countermodel.valid := by
+  norm_num [section74_2_below_two_thirds_countermodel,
+    section74_threshold_fixture, ConstitutionalAmendmentVote.valid,
+    ConstitutionalAmendmentVote.assemblyThresholdMet,
+    ConstitutionalAmendmentVote.provinceApprovalRequired,
+    ConstitutionalAmendmentVote.provinceThresholdMet]
+
+/-- Section 74(1)(b) and (2)(b): six affirmative provinces meet the
+NCOP threshold, with the Assembly threshold independently satisfied. -/
+def section74_exact_six_provinces_boundary_witness :
+    ConstitutionalAmendmentVote :=
+  section74_threshold_fixture .section1OrSection74Subsection1 9 6
+
+theorem section74_exact_six_provinces_boundary_is_valid :
+    section74_exact_six_provinces_boundary_witness.valid := by
+  norm_num [section74_exact_six_provinces_boundary_witness,
+    section74_threshold_fixture, ConstitutionalAmendmentVote.valid,
+    ConstitutionalAmendmentVote.assemblyThresholdMet,
+    ConstitutionalAmendmentVote.provinceApprovalRequired,
+    ConstitutionalAmendmentVote.provinceThresholdMet]
+
+/-- Five affirmative provinces are insufficient even where the
+Assembly has met its separate 75% threshold. -/
+def section74_five_provinces_countermodel :
+    ConstitutionalAmendmentVote :=
+  section74_threshold_fixture .section1OrSection74Subsection1 9 5
+
+theorem section74_five_provinces_is_invalid :
+    ¬ section74_five_provinces_countermodel.valid := by
+  norm_num [section74_five_provinces_countermodel,
+    section74_threshold_fixture, ConstitutionalAmendmentVote.valid,
+    ConstitutionalAmendmentVote.assemblyThresholdMet,
+    ConstitutionalAmendmentVote.provinceApprovalRequired,
+    ConstitutionalAmendmentVote.provinceThresholdMet]
+
 /-- Section 75: ordinary Bills not affecting provinces follow the
 NCOP-pass/reject/amend route and, where necessary, Assembly reconsideration. -/
 inductive Section75CouncilDecision where
