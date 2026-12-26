@@ -69,6 +69,85 @@ def constitutionallyRecognisedCourtTypes : List Court :=
 theorem section166_has_five_court_classes :
     constitutionallyRecognisedCourtTypes.length = 5 := by rfl
 
+/-- Section 166(1)(c): a high court of appeal is a distinct statutory
+possibility within the third enumerated court category. It must be
+established by an Act of Parliament and hear appeals from a court of status
+similar to the High Court of South Africa. -/
+structure Section166HighCourtOfAppeal where
+  establishedByActOfParliament : Prop
+  hearsAppealsFromCourtOfSimilarStatusToHighCourt : Prop
+
+def Section166HighCourtOfAppeal.withinConstitutionalCategory
+    (c : Section166HighCourtOfAppeal) : Prop :=
+  c.establishedByActOfParliament ∧
+  c.hearsAppealsFromCourtOfSimilarStatusToHighCourt
+
+theorem section166_high_court_of_appeal_requires_act_and_qualifying_appeals
+    (c : Section166HighCourtOfAppeal)
+    (h : c.withinConstitutionalCategory) :
+    c.establishedByActOfParliament ∧
+      c.hearsAppealsFromCourtOfSimilarStatusToHighCourt := h
+
+def section166_valid_high_court_of_appeal : Section166HighCourtOfAppeal where
+  establishedByActOfParliament := True
+  hearsAppealsFromCourtOfSimilarStatusToHighCourt := True
+
+theorem section166_valid_high_court_of_appeal_satisfies_category :
+    section166_valid_high_court_of_appeal.withinConstitutionalCategory := by
+  simp [Section166HighCourtOfAppeal.withinConstitutionalCategory,
+    section166_valid_high_court_of_appeal]
+
+def section166_high_court_of_appeal_without_qualifying_source :
+    Section166HighCourtOfAppeal where
+  establishedByActOfParliament := True
+  hearsAppealsFromCourtOfSimilarStatusToHighCourt := False
+
+theorem section166_high_court_of_appeal_without_qualifying_source_is_invalid :
+    ¬ section166_high_court_of_appeal_without_qualifying_source.withinConstitutionalCategory := by
+  simp [Section166HighCourtOfAppeal.withinConstitutionalCategory,
+    section166_high_court_of_appeal_without_qualifying_source]
+
+/-- Section 166(1)(e): any other court must be established or recognised
+under an Act of Parliament. Similar-status courts are expressly included,
+but similarity to a High Court or Magistrates' Court is not imposed as a
+condition on every other statutory court. -/
+structure Section166OtherCourt where
+  establishedByActOfParliament : Prop
+  recognisedByActOfParliament : Prop
+  hasStatusSimilarToHighCourtOrMagistratesCourt : Prop
+
+def Section166OtherCourt.withinConstitutionalCategory
+    (c : Section166OtherCourt) : Prop :=
+  c.establishedByActOfParliament ∨ c.recognisedByActOfParliament
+
+theorem section166_other_court_requires_act_establishment_or_recognition
+    (c : Section166OtherCourt)
+    (h : c.withinConstitutionalCategory) :
+    c.establishedByActOfParliament ∨ c.recognisedByActOfParliament := h
+
+def section166_other_similar_status_court_is_included :
+    Section166OtherCourt where
+  establishedByActOfParliament := False
+  recognisedByActOfParliament := True
+  hasStatusSimilarToHighCourtOrMagistratesCourt := True
+
+theorem section166_similar_status_other_court_is_permitted :
+    section166_other_similar_status_court_is_included.withinConstitutionalCategory := by
+  simp [Section166OtherCourt.withinConstitutionalCategory,
+    section166_other_similar_status_court_is_included]
+
+def section166_other_statutory_court_need_not_have_similar_status :
+    Section166OtherCourt where
+  establishedByActOfParliament := True
+  recognisedByActOfParliament := False
+  hasStatusSimilarToHighCourtOrMagistratesCourt := False
+
+theorem section166_other_court_similarity_is_not_a_universal_condition :
+    section166_other_statutory_court_need_not_have_similar_status.withinConstitutionalCategory ∧
+      ¬ section166_other_statutory_court_need_not_have_similar_status.hasStatusSimilarToHighCourtOrMagistratesCourt := by
+  simp [Section166OtherCourt.withinConstitutionalCategory,
+    section166_other_statutory_court_need_not_have_similar_status]
+
 /-- Ontology: `ZA-CONST:Institution`. Section 167: the Constitutional Court has eleven judges and a minimum
 hearing panel of eight. -/
 structure ConstitutionalCourtComposition where
