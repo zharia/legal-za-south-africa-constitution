@@ -3152,6 +3152,7 @@ theorem section138_temporary_assignment_is_to_a_different_mec
 /-- Section 137: a Premier proclamation may transfer the administration
 of legislation entrusted to one MEC to a different MEC. -/
 def section137_valid_administration_transfer : ProvincialExecutiveFunctionTransfer where
+  executiveCouncilMECs := [1, 2]
   sourceMEC := 1
   recipientMEC := 2
   transferredByPremierProclamation := True
@@ -3166,6 +3167,7 @@ theorem section137_valid_administration_transfer_is_valid :
 /-- Section 137 also permits transfer of a legislative power or function
 entrusted to a different MEC. -/
 def section137_valid_power_transfer : ProvincialExecutiveFunctionTransfer where
+  executiveCouncilMECs := [3, 4]
   sourceMEC := 3
   recipientMEC := 4
   transferredByPremierProclamation := True
@@ -3180,6 +3182,7 @@ theorem section137_valid_power_transfer_is_valid :
 /-- A proclamation cannot transfer a function to the same MEC to whom
 the function was already entrusted. -/
 def section137_transfer_to_same_mec : ProvincialExecutiveFunctionTransfer where
+  executiveCouncilMECs := [5]
   sourceMEC := 5
   recipientMEC := 5
   transferredByPremierProclamation := True
@@ -3194,6 +3197,7 @@ theorem section137_transfer_to_same_mec_is_invalid :
 /-- Section 137 does not permit the transfer route without the Premier's
 proclamation. -/
 def section137_transfer_without_proclamation : ProvincialExecutiveFunctionTransfer where
+  executiveCouncilMECs := [1, 2]
   sourceMEC := 1
   recipientMEC := 2
   transferredByPremierProclamation := False
@@ -3208,6 +3212,7 @@ theorem section137_transfer_without_proclamation_is_invalid :
 /-- Section 138: a different MEC may temporarily exercise a function
 where its holder is absent. -/
 def section138_valid_absence_assignment : ProvincialTemporaryFunctionAssignment where
+  executiveCouncilMECs := [1, 2]
   sourceMEC := 1
   recipientMEC := 2
   otherMECAbsent := True
@@ -3223,6 +3228,7 @@ theorem section138_valid_absence_assignment_is_valid :
 /-- Section 138 also permits temporary assignment where the function's
 holder is unable to act. -/
 def section138_valid_inability_assignment : ProvincialTemporaryFunctionAssignment where
+  executiveCouncilMECs := [3, 4]
   sourceMEC := 3
   recipientMEC := 4
   otherMECAbsent := False
@@ -3238,6 +3244,7 @@ theorem section138_valid_inability_assignment_is_valid :
 /-- Section 138 cannot be used to assign a member's function back to that
 same member as a supposed temporary substitute. -/
 def section138_assignment_to_same_mec : ProvincialTemporaryFunctionAssignment where
+  executiveCouncilMECs := [7]
   sourceMEC := 7
   recipientMEC := 7
   otherMECAbsent := True
@@ -3254,6 +3261,7 @@ theorem section138_assignment_to_same_mec_is_invalid :
 the allegedly absent or unable MEC. -/
 def section138_assignment_of_unrelated_function :
     ProvincialTemporaryFunctionAssignment where
+  executiveCouncilMECs := [1, 2]
   sourceMEC := 1
   recipientMEC := 2
   otherMECAbsent := True
