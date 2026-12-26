@@ -1819,6 +1819,50 @@ def NationalDirectorProsecutionPowers.valid
       p.otherRelevantPartyRepresentationsTaken) ∧
     p.representationsTakenWithinSpecifiedPeriod)
 
+/-- A review is a discretionary NDPP power. The mandatory policy
+and directive functions remain in place even when the NDPP elects not to
+review a particular prosecution decision. -/
+def section179_policy_functions_without_review :
+    NationalDirectorProsecutionPowers where
+  policyDeterminedWithJusticeMinisterConcurrence := True
+  directorsConsultedOnPolicy := True
+  policyDirectivesIssued := True
+  mayInterveneWhenDirectivesNotCompliedWith := True
+  mayReviewDecisionToProsecuteOrNot := True
+  reviewOccurs := False
+  relevantDirectorConsultedForReview := False
+  accusedRepresentationsTaken := False
+  complainantRepresentationsTaken := False
+  otherPartyConsideredRelevant := False
+  otherRelevantPartyRepresentationsTaken := False
+  representationsTakenWithinSpecifiedPeriod := False
+
+theorem section179_review_power_does_not_compel_review :
+    section179_policy_functions_without_review.valid ∧
+      ¬ section179_policy_functions_without_review.reviewOccurs := by
+  simp [NationalDirectorProsecutionPowers.valid,
+    section179_policy_functions_without_review]
+
+def section179_review_omitting_relevant_party_representations :
+    NationalDirectorProsecutionPowers where
+  policyDeterminedWithJusticeMinisterConcurrence := True
+  directorsConsultedOnPolicy := True
+  policyDirectivesIssued := True
+  mayInterveneWhenDirectivesNotCompliedWith := True
+  mayReviewDecisionToProsecuteOrNot := True
+  reviewOccurs := True
+  relevantDirectorConsultedForReview := True
+  accusedRepresentationsTaken := True
+  complainantRepresentationsTaken := True
+  otherPartyConsideredRelevant := True
+  otherRelevantPartyRepresentationsTaken := False
+  representationsTakenWithinSpecifiedPeriod := True
+
+theorem section179_review_must_take_relevant_party_representations :
+    ¬ section179_review_omitting_relevant_party_representations.valid := by
+  simp [NationalDirectorProsecutionPowers.valid,
+    section179_review_omitting_relevant_party_representations]
+
 /-- Section 179(4)–(5)(b): prosecution policy and policy directives must
 be observed in the prosecution process. This process-level obligation is
 kept separate from the existence of the NDPP's powers. -/
