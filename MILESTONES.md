@@ -4700,3 +4700,15 @@ Next canonical work: section 46.
 - A semantic review corrected a non-isolating section 74(6)(b) countermodel: the NCOP-required baseline now meets the separate six-province threshold, so omission of Chairperson tabling is the tested defect. Positive witnesses now cover the compliant NCOP and non-NCOP processes, connected amendment content, affected-province approval, and both assent-referral routes.
 - The Lean tactic corrections and proof failures are documented in lean/PROGRESS.md. Exact-head verification passed on commit 1d9b18db5d74e34380837e9c3833b846d617f9d9: Lean workflow 7836 and deployment workflow 8166 both succeeded. All 25 Section 74 clause rows are now MODELLED; legal-currency status remains HISTORICAL_SOURCE_ONLY.
 - Remaining work: complete the semantic and declaration-guard audit, synchronise the 25 Section 74 clause rows and remediation queue only after the model and exact-head CI are verified, update generated coverage/report baselines, and then proceed to section 75. All status classifications remain HISTORICAL_SOURCE_ONLY.
+
+
+## 26 December 2026 — Section 75, ordinary Bills (complete)
+
+- Completed the section 75 ordinary-Bill process and NCOP voting rules.
+- The process model now enforces the two route exclusions, Assembly-to-NCOP referral, all three Council dispositions, the distinct unamended-passage assent route, Assembly reconsideration after rejection/amendments, amendment consideration, exclusive pass-again/discontinue outcomes, and assent after a paragraph (c) passage.
+- Added positive route witnesses and isolated countermodels for omitted duties, misrouted assent, missing reconsideration, ignored amendments and conflicting Assembly responses.
+- The NCOP vote model now covers one vote per delegate, exact one-third quorum, majority and both tie-break outcomes. A three-province/30-delegate witness proves the section 65 five-province threshold is not imported into section 75(2).
+- All 14 section 75 clause records are MODELLED; the remediation queue, source register, declaration guard and coverage report are synchronised.
+- Exact-head verification passed on commit `adafd9875c6f12b85eedf60d881d6fbfd879bbb9`: Lean workflow 7857 and deployment workflow 8188 both succeeded.
+- Legal-currency status remains HISTORICAL_SOURCE_ONLY. Next sequential provision: section 76.
+
