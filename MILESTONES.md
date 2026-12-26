@@ -5033,3 +5033,8 @@ Next canonical work: section 46.
 - Section 120 now represents ancillary matter as a list constrained to the closed four-category catalogue, expressly excludes unlisted matter, and retains the provincial-Act amendment-procedure requirement.
 - Updated all 12 Section 119–120 audit and remediation rows (audit 03d426e02761d09226d2db03483f3288eb7e959e; queue af102ecb7f2433899fd82551e9efd37259735493).
 - Code commit a44238c8e48bb702debe1db758b8d82b8d10b132. Exact-head CI remains pending.
+
+## 26 December 2026 — Section 120 proof application repair
+
+- Workflow 51955571154 identified one incorrect List.Subset proof application in the new ancillary-matter membership theorem.
+- Corrected the implicit-element application in commit 83ef3d5c420a6cb02706acbf7a79ec8666a7be5d. Exact-head CI remains pending.
