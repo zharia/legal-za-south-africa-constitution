@@ -5235,3 +5235,14 @@ Next canonical work: section 46.
 - Section 186 now has positive and negative witnesses for both broad community representation and broad reflection of national gender composition; no numerical quota was invented.
 - Section 187 now has countermodels for missing statutory regulation and functional necessity of the Gender Equality Commission's powers; existing no-exercise and missing-monitoring witnesses remain.
 - Updated Section 185(2), Section 186(1)–(2.2), and Section 187(2) audit/queue records. Repaired Section 182 proof projections after the statutory-regulation field addition. Exact-head CI pending.
+
+## 26 December 2026 — Chapter 9 formalisation continuation
+
+- Section 184(3): formalised the annual request's seven required subject areas, with a negative witness for omission of the environment category.
+- Section 185: separated the CRL Commission's primary objects, constitutional value bases and seven statutory powers; preserved the distinction between possessing powers and exercising them.
+- Section 187: separated the Gender Equality Commission's seven powers and made statutory regulation and functional necessity explicit.
+- Section 188(2): made discretionary Auditor-General audits subject to legislation and the constitutional funding/public-purpose gateways.
+- Repaired the Section 178 amendment-baseline trace theorem and reconciled remediation gap drift in Sections 174(3) and 186(1)–(2.2).
+- Updated `lean/PROGRESS.md`, `lean/WORKSTREAM_HANDOFF.md` and `lean/FORMALIZATION_STATUS.md`.
+- Exact-head workflow is still the verification gate; deployment success and successful Lean compilation do not establish full CI success or legal completeness.
+- The latest inventory remains 623 MODELLED, 997 PARTIAL and 80 UNASSESSED across 1,700 clause/text records. Chapter 9 remains PARTIAL / HISTORICAL_SOURCE_ONLY. Next canonical target: Section 189.
