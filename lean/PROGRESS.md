@@ -9502,3 +9502,14 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - Updated all four Section 126 audit and remediation rows (audit 27c4d215a80d4624df890220048ff654266bbd73; queue bf949d9c69f4ec4aed76a8b84385dfee465f817f).
 - Code commit: 67e8d2aa53decf58c3667097cd12d533086f76b0. Exact-head Lean CI after audit/queue/documentation synchronisation remains pending.
 - Section 126 remains PARTIAL / HISTORICAL_SOURCE_ONLY because the specific enabling Act, agreement, proclamation and factual authority must be checked in a real assignment.
+
+## 26 December 2026 — Section 131 Acting Premier succession order tightened
+
+- Re-audited the source's ordered succession against the model. The previous model required the first-tier designation and the unavailability predicates for fallback tiers, but did not prove that a first-tier designee was an Executive Council member and available, nor that the second-tier designee was an available Executive Council member designated by the other Council members.
+- The first tier now requires Premier designation, Executive Council membership and availability.
+- The second tier now requires designation by the other Executive Council members, the second designee's Executive Council membership and availability, and unavailability of the Premier-designated first-tier member.
+- The Speaker's residual tier remains available only when both preceding tiers are unavailable; the legislature's designation of another member terminates the Speaker's continuation.
+- Added a valid first-tier witness and negative witnesses for a non-Council first-tier designee, bypassing an available first-tier designee, and activating the Speaker while the second tier remains available.
+- Corrected the clause-audit trace: the prior 131(1)(b) row referenced the Speaker-tier theorem rather than the second-tier theorem. Updated all six section 131 audit and remediation rows (audit 080882464a3cdc5ffd448f4ff7c7c5924054cf00; queue 2e7186686f476b7886a6a3951614b0b935df31d0).
+- Code commits: model refinement 99c4e17d705d2d68624b32d7ddf69bb93ffb3929; witness refinement b42d05b5d1dc07d1b56047e61184a0e4aabdc0c3. Exact-head Lean CI after the final audit/queue/documentation synchronisation remains pending.
+- Section 131 remains PARTIAL / HISTORICAL_SOURCE_ONLY for the identity, availability, designation, provincial-law compliance and oath facts of a real succession.
