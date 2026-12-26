@@ -4927,3 +4927,12 @@ Next canonical work: section 46.
 - Updated all 12 Section 100 audit and remediation rows (audit f63ef89d68342f4665b98c07da755ca8ce451303; queue 07ac5ba6188954f87ded3a8126dafb8f9728a50e).
 - Section 100 remains PARTIAL / HISTORICAL_SOURCE_ONLY pending exact-head CI and factual, doctrinal and current-law review.
 
+## 26 December 2026 — Section 103 transfer-gate correction
+
+- Closed a loophole that allowed an actual provincial transfer to bypass the old transfer-in-terms-of-the-Act condition.
+- Any transfer now requires the redetermining constitutional amendment, the envisaged Act, its enactment and implementation, transfer under its terms, and amendment effectiveness.
+- Distinguished advance enactment from advance implementation; early implementation requires prior enactment. Added a valid advance-Act witness and countermodels for premature and out-of-Act transfers.
+- Lean workflow 8154 passed all 37 targets and repository guards on c91048b8042368cd85e1c531d566f9eeb496c27e.
+- Updated all 14 Section 103 audit and remediation rows (audit 92496339ab329d8038cd78a42e619bd275169fff; queue bbd3b1d765c9a7838f22168857a64cb905476a34).
+- Section 103 remains PARTIAL / HISTORICAL_SOURCE_ONLY pending exact-head CI and source/evidential review.
+
