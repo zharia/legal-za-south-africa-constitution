@@ -5195,7 +5195,7 @@ theorem section120_each_ancillary_matter_must_be_in_closed_catalogue
     (matter : ProvincialMoneyBillAncillaryMatter)
     (hIncluded : matter ∈ b.ancillaryMatters) :
     matter ∈ permittedProvincialMoneyBillAncillaryMatters :=
-  h.2.1 matter hIncluded
+  h.2.1 hIncluded
 
 theorem section120_provincial_act_must_provide_amendment_procedure
     (b : ProvincialMoneyBillScopeAndProcedure) (h : b.valid) :
