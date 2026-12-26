@@ -5363,3 +5363,7 @@ Next canonical work: section 46.
 ## 26 December 2026 — Finance model refinements
 
 Sections 213 and 226 now condition withdrawal-route requirements on an actual withdrawal. Section 214 separates the Act's required allocation content from consultation and factor preconditions triggered by enactment. Section 217 requires the national procurement-policy framework but does not compel adoption of a preference policy. Positive and negative boundary witnesses were added. Chapter 12's coverage baseline and generated report validator were synchronised to 630 MODELLED, 990 PARTIAL and 80 UNASSESSED. Exact-head integrated verification is pending; Chapter 13 and the wider Constitution remain unfinished.
+
+## 26 December 2026 — Chapter 13 targeted formalisation
+
+Sections 213, 214 and 217 were advanced to MODELLED across 25 numbered clause records. Added conditional withdrawal semantics, Section 214 enactment-triggered consultation/factor preconditions and Section 217's mandatory national framework with optional preference-policy adoption, including boundary witnesses. Audit, canonical coverage register, validator and coverage report are synchronised. Aggregate coverage is 655 MODELLED, 965 PARTIAL and 80 UNASSESSED. Exact-head integrated CI pending; Chapter 13 and Constitution-wide formalisation remain in progress.
