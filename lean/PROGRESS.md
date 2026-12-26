@@ -9732,3 +9732,11 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - The corrected code is committed as `0cf3d8d6034b38dc58fef4313d27aa62a92a4d38`. Exact-head CI is pending.
 
 - Follow-up correction: the first portability edit accidentally produced malformed tactic tokens by removing the opening bracket with the tactic name. The next CI run caught this immediately. Replaced all four malformed lines with explicit core `simp [definitions, witnesses]` proofs. Corrected source commit: `fb42be71427bc01994472592884cdff018c4fdbc`. Exact-head CI pending.
+
+## 26 December 2026 — Chapter 11 Section 206 alternative-route refinement
+
+- Section 206(5)(a) previously represented the province's permission to investigate police inefficiency/relationship breakdown and its permission to appoint a commission of inquiry as two conjunctive requirements. The source uses an alternative: a province may investigate, or appoint a commission.
+- Replaced the conjunction with an explicit disjunction. Actual investigation and actual appointment of a commission are separately linked to their respective permissions; neither is required to be exercised. The mandatory recommendation duty under subsection (5)(b) remains distinct.
+- Added a positive witness in which the direct-investigation route is available while the commission-of-inquiry route is not. Updated the Section 206(5) and (5.1) audit and remediation records to describe the alternative correctly.
+- Updated the Section 206(6) complaint proof projection after the predicate expansion.
+- Exact-head Lean build passed on code commit `867f12fdcf70b470941419ad928cf1cbe4a97009`. The 72 Chapter 11 audit records currently have no remediation-queue gap-text parity mismatches. Audit/queue documentation head is still running through CI.
