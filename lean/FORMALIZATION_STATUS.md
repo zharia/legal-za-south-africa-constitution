@@ -499,3 +499,13 @@ Workflow 8154 passed all 37 targets and repository guards on code commit c91048b
 
 Classification remains PARTIAL / HISTORICAL_SOURCE_ONLY. Actual implementing Acts, commencement facts, transfer records and legal classification remain evidence- and source-dependent.
 
+## Section 106(3) — exhaustive membership-loss rule (26 December 2026)
+
+ProvincialLegislatureMembership.lossRuleValid is now a biconditional between membershipLost and the disjunction of the three Section 106(3) grounds. This prevents the model from permitting membership termination on an unlisted ground while preserving the condition that unauthorised absence causes loss only where the legislature's rules and orders prescribe it.
+
+Added section106_membership_loss_requires_listed_ground and section106_membership_lost_without_listed_ground / section106_membership_loss_without_ground_is_invalid. All 14 Section 106 audit rows and 14 remediation rows were updated; the four subsection (3) records cite the new converse proof and countermodel (audit 0f59c191a4a38a721c609953f0fb1f0e3184d8e4; queue 035176a3da7eb41575d5995efd3d8fd88285348a).
+
+Code commit d45de1dd23adbb0bcd26a9364b38ae36b2afe11c. Workflow 8161 was pending at the time of this entry; exact-head verification remains open.
+
+Classification remains PARTIAL / HISTORICAL_SOURCE_ONLY. Actual eligibility, applicable rules/orders, national legislation, party membership and other evidence-dependent determinations remain external.
+
