@@ -2958,8 +2958,17 @@ structure ProvincialLocalGovernmentIntervention where
   administratorAppointedUntilNewCouncil : Prop
   writtenNoticeForSubsection1b : Prop
   noticeToMinisterAndLegislatureAndNCOPWithinDays : Nat
+  writtenNoticeToCabinetMemberResponsibleForLocalGovernment : Prop
+  writtenNoticeToRelevantProvincialLegislature : Prop
+  writtenNoticeToNCOP : Prop
+  noticeToCabinetMemberWithinDays : Nat
+  noticeToProvincialLegislatureWithinDays : Nat
+  noticeToNCOPWithinDays : Nat
   subsection2Continuation : ProvincialInterventionContinuation
   dissolutionNoticeImmediatelySubmitted : Prop
+  dissolutionNoticeToCabinetMemberResponsibleForLocalGovernment : Prop
+  dissolutionNoticeToRelevantProvincialLegislature : Prop
+  dissolutionNoticeToNCOP : Prop
   daysUntilDissolutionEffective : Nat
   dissolutionSetAsideWithin14Days : Prop
   budgetOrRevenueApprovalFailure : Prop
@@ -2981,6 +2990,9 @@ structure ProvincialLocalGovernmentIntervention where
   provincialExecutiveAssumesRecoveryImplementation : Prop
   recoveryImplementationLimitedToMunicipalInabilityOrNonImplementation : Prop
   subsection4Or5NoticeWithinSevenDays : Prop
+  subsection4Or5NoticeToCabinetMemberWithinSevenDays : Prop
+  subsection4Or5NoticeToRelevantProvincialLegislatureWithinSevenDays : Prop
+  subsection4Or5NoticeToNCOPWithinSevenDays : Prop
   provincialExecutiveCannotOrDoesNotOrInadequatelyExercisesPowers : Prop
   nationalExecutiveMustInterveneIfProvinceFails : Prop
   nationalExecutiveUsesSubsection4Or5Route : Prop
@@ -3005,18 +3017,27 @@ def ProvincialLocalGovernmentIntervention.valid
   (i.responsibilityAssumed →
     i.writtenNoticeForSubsection1b ∧
     i.noticeToMinisterAndLegislatureAndNCOPWithinDays ≤ 14 ∧
+    i.writtenNoticeToCabinetMemberResponsibleForLocalGovernment ∧
+    i.writtenNoticeToRelevantProvincialLegislature ∧
+    i.writtenNoticeToNCOP ∧
+    i.noticeToCabinetMemberWithinDays ≤ 14 ∧
+    i.noticeToProvincialLegislatureWithinDays ≤ 14 ∧
+    i.noticeToNCOPWithinDays ≤ 14 ∧
     i.subsection2Continuation.valid) ∧
   (i.dissolvesCouncilUnderExceptionalCircumstances →
     i.dissolutionNoticeImmediatelySubmitted ∧
+    i.dissolutionNoticeToCabinetMemberResponsibleForLocalGovernment ∧
+    i.dissolutionNoticeToRelevantProvincialLegislature ∧
+    i.dissolutionNoticeToNCOP ∧
     i.exceptionalCircumstancesWarrantDissolution ∧
     (i.dissolutionSetAsideWithin14Days → ¬ i.dissolutionTakesEffect) ∧
     (¬ i.dissolutionSetAsideWithin14Days →
       i.dissolutionTakesEffect ∧ i.daysUntilDissolutionEffective = 14)) ∧
   (i.budgetOrRevenueApprovalFailure →
     i.mandatoryBudgetIntervention ∧ i.budgetOrRevenueMeasuresApproved ∧
-    i.budgetInterventionDissolvesCouncil ∧
-    i.budgetInterventionAdministratorUntilNewCouncil ∧
-    i.temporaryBudgetOrRevenueMeasuresApproved) ∧
+    (i.budgetInterventionDissolvesCouncil →
+      i.budgetInterventionAdministratorUntilNewCouncil ∧
+      i.temporaryBudgetOrRevenueMeasuresApproved)) ∧
   ((i.financialCrisisOrSeriousPersistentMaterialBreach ∨
     i.municipalityAdmitsInabilityToMeetObligations) →
     i.recoveryPlanImposed ∧ i.recoveryPlanPreparedUnderNationalLaw ∧
@@ -3032,7 +3053,10 @@ def ProvincialLocalGovernmentIntervention.valid
   ((i.budgetOrRevenueApprovalFailure ∨
     i.financialCrisisOrSeriousPersistentMaterialBreach ∨
     i.municipalityAdmitsInabilityToMeetObligations) →
-    i.subsection4Or5NoticeWithinSevenDays) ∧
+    i.subsection4Or5NoticeWithinSevenDays ∧
+    i.subsection4Or5NoticeToCabinetMemberWithinSevenDays ∧
+    i.subsection4Or5NoticeToRelevantProvincialLegislatureWithinSevenDays ∧
+    i.subsection4Or5NoticeToNCOPWithinSevenDays) ∧
   ((i.budgetOrRevenueApprovalFailure ∨
     i.financialCrisisOrSeriousPersistentMaterialBreach ∨
     i.municipalityAdmitsInabilityToMeetObligations) ∧
