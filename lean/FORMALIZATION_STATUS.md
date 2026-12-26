@@ -688,3 +688,9 @@ The Public Protector's three primary powers under section 182(1) are now express
 ## Section 184 follow-up — 26 December 2026
 
 The Human Rights Commission's subsection (2) powers are now constrained by both express constitutional qualifications: they must be regulated by national legislation and be necessary to perform the Commission's functions. A theorem extracts both conditions; separate negative witnesses reject missing regulation and missing functional necessity. The existing no-exercise witness remains, because possessing a power does not compel its exercise in every case. Section 184(2), (2.1)–(2.4) audit/remediation rows are synchronised. Current statutory content and concrete necessity assessments remain external. Exact-head CI pending.
+
+## Sections 185–187 follow-up — 26 December 2026
+
+Section 185 now has negative witnesses for the absence of national-legislation regulation and functional necessity of the CRL Commission's seven powers; its no-exercise witness remains. Section 186 has a compliant witness and separate countermodels for missing broad community representation and missing broad gender reflection. The model does not invent a numerical quota for 'broadly'. Section 187 now has negative witnesses for missing regulation and functional necessity of the Gender Equality Commission's powers, while preserving its no-exercise and missing-monitoring countermodels. The affected audit/queue rows are synchronised.
+
+The Section 182 statutory-regulation field shifted the conjunction projections for judicial-decision exclusion and accessibility/public-report guarantees; those proofs have been repaired. Exact-head CI pending.
