@@ -5141,3 +5141,11 @@ Next canonical work: section 46.
 - Section 160's vote model separates majority quorum, ordinary majority-of-votes-cast, alternative constitutional/national thresholds, and the special majority-of-all-members by-law rule. Non-delegability is not conflated with the by-law threshold; the six-present/four-to-two budget-vote witness demonstrates the boundary.
 - Section 161's unnumbered operative span U062 now traces both the constitutional national-framework limit and the bounded statutory minimum/interim-default model under Municipal Structures Act 117 of 1998 s 28. The province-by-province enactment/current-validity register remains open.
 - Corrected Section 155 proof projections, Section 156 structure-field drift and malformed record syntax, and Section 160 concrete-witness proof reduction. Code commit 28f55e1291b2bf1a8cbd02c28220d5fd26efc8bb passed exact-head Lean workflow 51971957684. U062 register update 37d7e17ffdb04310ea14187d82b65a0b93546106 and subsequent documentation synchronisation require exact-head CI.
+
+
+## 26 December 2026 — Section 165 judicial safeguards
+
+- Decomposed the non-interference prohibition by actor; the State assistance/protection duty by legislative and other means and five distinct ends; the binding effect of orders by recipient class; and the Chief Justice's headship, establishment/monitoring responsibilities and all-courts scope.
+- Added an omission countermodel for accessibility under section 165(4).
+- Updated all six Section 165 audit and remediation rows (audit cb82ae034c808265f1670ede3a5c8c9701932b7a; queue 03b0fde9f1bfcbd96c382845bbc5d7333fc12530).
+- Code commit 32d03530963b6b6bfd0177b81eb1965a9c231d5a. Exact-head Lean verification is pending.
