@@ -5327,3 +5327,5 @@ Next canonical work: section 46.
 - Additional qualifications under section 193(1) now apply only when prescribed by national legislation; citizenship and fitness remain unconditional. Added positive and negative witnesses.
 - Civil-society involvement under section 193(6) is proved permissive, not compulsory, with valid examples both with and without participation.
 - Updated the affected Chapter 9 clause-audit and remediation records. Exact-head CI pending.
+
+- Section 194: added positive and negative boundary witnesses for the office-specific National Assembly removal thresholds (267/400 versus 266/400 for the Public Protector/Auditor-General; 201/400 versus 200/400 for a Commission member). Updated the corresponding audit and remediation rows. Exact-head CI pending.
