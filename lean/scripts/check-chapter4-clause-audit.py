@@ -702,6 +702,55 @@ def main() -> None:
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 77(2) must universally exclude non-permitted money Bill subject matter")
         if row["section"] == "76" and row["clause_path"] in {
+            "1", "1.1", "1.1.1", "1.1.2", "1.1.3", "1.2", "1.3",
+            "2", "2.1", "2.1.1", "2.1.2", "2.1.3", "2.2", "2.3",
+        }:
+            required = {
+                "Section76InitialBillProcess",
+                "Section76InitialBillProcess.valid",
+                "section76_1_council_passes_without_amendment_is_valid",
+                "section76_1_council_amended_bill_assembly_passes_is_valid",
+                "section76_1_council_rejects_mediation_is_valid",
+                "section76_1_assembly_refuses_council_amendments_mediation_is_valid",
+                "section76_2_assembly_passes_without_amendment_is_valid",
+                "section76_2_assembly_amended_bill_council_passes_is_valid",
+                "section76_2_assembly_rejects_mediation_is_valid",
+                "section76_2_council_refuses_assembly_amendments_mediation_is_valid",
+                "section76_1_requires_referral_to_ncop",
+                "section76_2_requires_referral_to_assembly",
+            }
+            if row["clause_path"] in {"1", "2"}:
+                required |= {
+                    "section76_unamended_pass_requires_assent_submission",
+                    "section76_amended_bill_requires_referral_to_originating_house",
+                    "section76_amended_bill_passage_requires_assent",
+                    "section76_rejection_requires_mediation_referral",
+                    "section76_refused_amended_bill_requires_both_versions_in_mediation",
+                    "section76_originating_house_responses_are_exclusive",
+                }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 76 initial House route is missing its positive or negative process witnesses")
+        if row["section"] == "76" and row["clause_path"] in {
+            "1.4", "1.4.1", "1.4.2", "1.4.3",
+            "2.4", "2.4.1", "2.4.2", "2.4.3",
+        }:
+            required = {
+                "Section76MediatedProcess",
+                "Section76MediatedProcess.valid",
+                "section76_integrated_assembly_rejection_fallback_is_valid",
+                "section76_integrated_council_originated_mediation_assent_is_valid",
+                "section76_integrated_assembly_amended_mediation_assent_is_valid",
+                "section76_integrated_council_amended_mediation_assent_is_valid",
+                "section76_integrated_assembly_alternative_version_is_valid",
+                "section76_integrated_council_alternative_version_is_valid",
+                "section76_mediation_requires_initial_referral",
+                "section76_mediation_must_match_initial_route",
+                "section76_mediation_cannot_select_unreferred_version_is_invalid",
+                "section76_alternative_version_requires_both_referred_is_invalid",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 76 mediation must be tied to the actual initial referral and referred Bill versions")
+        if row["section"] == "76" and row["clause_path"] in {
             "3", "3.1", "3.2", "3.3", "3.4", "3.5", "3.6",
             "4", "4.1", "4.2", "5", "5.1", "5.2", "5.2.1", "5.2.2", "6",
         }:
@@ -709,6 +758,10 @@ def main() -> None:
                 "3": {
                     "Section76Applicability",
                     "Section76Applicability.required",
+                    "Section76Applicability.subsectionThreeTriggers",
+                    "Section76Applicability.requiredUnderSubsectionOne",
+                    "Section76Applicability.requiredUnderSubsectionTwo",
+                    "section76_3_schedule4_trigger_supports_both_initial_routes",
                     "section76_3_schedule4_bill_uses_provincial_bill_procedure",
                     "section76_3_section65_2_bill_uses_provincial_bill_procedure",
                     "section76_3_section163_bill_uses_provincial_bill_procedure",
@@ -725,46 +778,71 @@ def main() -> None:
                 "3.6": {"section76_3_section197_bill_uses_provincial_bill_procedure"},
                 "4": {
                     "Section76Applicability.required",
+                    "Section76Applicability.subsectionFourTriggers",
+                    "section76_4_a_requires_subsection_one_only",
+                    "section76_4_b_requires_subsection_one_only",
+                    "section76_4_a_subsection_one_route_is_valid",
+                    "section76_4_a_bill_cannot_use_subsection_two_route",
                     "section76_4_a_bill_uses_provincial_bill_procedure",
                     "section76_chapter13_bill_with_provincial_financial_provision_uses_section76",
                 },
-                "4.1": {"section76_4_a_bill_uses_provincial_bill_procedure"},
+                "4.1": {
+                    "section76_4_a_requires_subsection_one_only",
+                    "section76_4_a_subsection_one_route_is_valid",
+                    "section76_4_a_bill_cannot_use_subsection_two_route",
+                    "section76_4_a_bill_uses_provincial_bill_procedure",
+                },
                 "4.2": {
+                    "section76_4_b_requires_subsection_one_only",
                     "section76_chapter13_bill_with_provincial_financial_provision_uses_section76",
                     "section76_chapter13_nonfinancial_bill_countermodel",
                     "section76_chapter13_nonfinancial_bill_does_not_trigger_76_4_b",
                 },
                 "5": {
+                    "section76_5_requires_subsection_one_only",
                     "section76_5_section42_6_bill_uses_subsection_one",
+                    "Section76FiveVote.valid",
                     "Section76ConstitutionalOfficeBearerVote.valid",
-                    "section76_5_section42_6_initial_passage_requires_member_majority",
-                    "section76_5_g_h_mediation_passage_requires_member_majority",
-                    "section76_5_e_i_j_mediation_passage_requires_two_thirds",
+                    "section76_5_initial_member_majority_is_valid",
+                    "section76_5_g_h_member_majority_is_valid",
+                    "section76_5_e_i_j_exact_two_thirds_is_valid",
                 },
                 "5.1": {
                     "section76_5_section42_6_initial_passage_requires_member_majority",
+                    "section76_5_initial_member_majority_is_valid",
                     "section76_5_initial_bare_majority_countermodel",
                     "section76_5_initial_passage_without_majority_is_invalid",
+                    "section76_five_vote_initial_exact_majority_is_valid",
+                    "section76_five_vote_initial_no_majority_is_invalid",
                 },
                 "5.2": {
                     "Section76ConstitutionalOfficeBearerVote",
                     "Section76ConstitutionalOfficeBearerVote.valid",
                     "section76_5_g_h_mediation_passage_requires_member_majority",
                     "section76_5_e_i_j_mediation_passage_requires_two_thirds",
+                    "section76_5_g_h_member_majority_is_valid",
+                    "section76_5_e_i_j_exact_two_thirds_is_valid",
                 },
                 "5.2.1": {
                     "section76_5_g_h_mediation_passage_requires_member_majority",
+                    "section76_5_g_h_member_majority_is_valid",
                     "section76_5_g_h_mediation_bare_majority_countermodel",
                     "section76_5_g_h_mediation_without_majority_is_invalid",
+                    "section76_five_vote_g_h_exact_majority_is_valid",
+                    "section76_five_vote_g_h_no_majority_is_invalid",
                 },
                 "5.2.2": {
                     "section76_5_e_i_j_mediation_passage_requires_two_thirds",
+                    "section76_5_e_i_j_exact_two_thirds_is_valid",
                     "section76_5_e_i_j_mediation_below_two_thirds_countermodel",
                     "section76_5_e_i_j_mediation_below_two_thirds_is_invalid",
+                    "section76_five_vote_e_i_j_exact_two_thirds_is_valid",
+                    "section76_five_vote_e_i_j_below_two_thirds_is_invalid",
                 },
                 "6": {
                     "section76_money_bill_exclusion_countermodel",
                     "section76_money_bill_is_excluded_even_if_schedule4",
+                    "section76_money_bill_excluded_from_both_initial_routes",
                 },
             }
             if not required_by_clause[row["clause_path"]].issubset(set(declarations)):
@@ -778,6 +856,7 @@ def main() -> None:
                 "section76_1_e_deadline_without_lapse_or_fallback_is_invalid",
                 "section76_1_e_two_thirds_fallback_countermodel",
                 "section76_1_e_two_thirds_fallback_prevents_lapse",
+                "section76_1_e_exact_deadline_lapse_is_valid",
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 76(1)(e) must preserve deadline and Assembly two-thirds fallback")
@@ -788,6 +867,7 @@ def main() -> None:
                 "section76_2_e_council_originated_bill_lapses_after_deadline",
                 "section76_2_e_council_originated_lapse_countermodel",
                 "section76_2_e_council_originated_bill_must_lapse",
+                "section76_2_e_exact_deadline_lapse_is_valid",
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 76(2)(e) must preserve unconditional Council-originated lapse")
@@ -799,7 +879,11 @@ def main() -> None:
         }:
             common = {
                 "MediatedBillVersion",
+                "Section76BillMediation",
+                "Section76BillMediation.valid",
                 "Section76BillMediation.outcomeRule",
+                "Section76BillMediation.assentCondition",
+                "Section76BillMediation.alternativeVersionFallback",
                 "section76_mediation_outcome_routes_preserve_lapse_and_assent_conditions",
             }
             required_by_clause = {
@@ -808,55 +892,77 @@ def main() -> None:
                     "section76_1_g_j_council_version_requires_assembly_pass_or_fallback",
                     "section76_1_h_j_alternative_version_requires_both_houses_or_fallback",
                     "section76_1_failed_mediation_outcome_without_lapse_or_fallback_is_invalid",
-                    "Section76BillMediation.alternativeVersionFallback",
-                    "section76_1_j_wrong_version_fallback_does_not_prevent_lapse",
+                    "section76_1_i_council_failure_two_thirds_fallback_is_valid",
                     "section76_1_j_original_bill_two_thirds_fallback_prevents_lapse",
                 },
                 "1.4": common,
                 "1.4.1": common,
                 "1.4.2": common,
                 "1.4.3": common,
-                "1.6": common | {"section76_1_f_i_assembly_version_requires_council_pass_or_fallback"},
+                "1.6": common | {
+                    "section76_1_f_i_assembly_version_requires_council_pass_or_fallback",
+                    "section76_1_f_assembly_version_council_passes_is_valid",
+                },
                 "1.7": common | {
                     "section76_1_g_j_council_version_requires_assembly_pass_or_fallback",
                     "section76_1_j_wrong_version_fallback_countermodel",
                     "section76_1_j_wrong_version_fallback_does_not_prevent_lapse",
                     "section76_1_j_original_bill_two_thirds_fallback_witness",
                     "section76_1_j_original_bill_two_thirds_fallback_prevents_lapse",
-                    "Section76BillMediation.alternativeVersionFallback",
                 },
                 "1.8": common | {
                     "section76_1_h_j_alternative_version_requires_both_houses_or_fallback",
-                    "Section76BillMediation.alternativeVersionFallback",
+                    "section76_1_h_alternative_version_both_houses_pass_is_valid",
                 },
                 "1.9": common | {
                     "section76_1_f_i_assembly_version_requires_council_pass_or_fallback",
-                    "section76_1_h_j_alternative_version_requires_both_houses_or_fallback",
-                    "Section76BillMediation.alternativeVersionFallback",
+                    "section76_1_i_council_failure_two_thirds_fallback_is_valid",
+                    "section76_1_i_no_fallback_lapse_is_valid",
                 },
                 "1.10": common | {
                     "section76_1_g_j_council_version_requires_assembly_pass_or_fallback",
                     "section76_1_h_j_alternative_version_requires_both_houses_or_fallback",
-                    "Section76BillMediation.alternativeVersionFallback",
+                    "section76_1_j_original_bill_two_thirds_fallback_prevents_lapse",
                 },
                 "2": common | {
                     "section76_2_g_assembly_amended_version_requires_council_pass",
-                    "section76_2_f_i_council_version_failure_causes_lapse",
-                    "section76_2_h_i_alternative_version_requires_both_houses",
-                    "section76_2_assembly_amended_version_council_passes_is_valid",
+                    "section76_2_f_j_council_version_fails_unless_original_bill_repassed",
+                    "section76_2_f_j_failure_lapses_unless_two_thirds",
+                    "section76_2_g_j_assembly_version_requires_two_thirds_fallback",
+                    "section76_2_h_j_alternative_version_requires_both_houses_or_fallback",
+                    "section76_2_j_assembly_version_two_thirds_fallback_is_valid",
+                    "section76_2_j_council_version_original_two_thirds_fallback_is_valid",
+                    "section76_2_j_alternative_version_fallback_is_valid",
                 },
                 "2.4": common,
                 "2.4.1": common,
                 "2.4.2": common,
                 "2.4.3": common,
-                "2.6": common | {"section76_2_f_i_council_version_failure_causes_lapse"},
+                "2.6": common | {
+                    "section76_2_f_j_council_version_fails_unless_original_bill_repassed",
+                    "section76_2_f_j_failure_lapses_unless_two_thirds",
+                    "section76_2_f_council_version_assembly_passes_is_valid",
+                },
                 "2.7": common | {
                     "section76_2_g_assembly_amended_version_requires_council_pass",
-                    "section76_2_g_council_failure_no_lapse_is_valid",
-                    "section76_2_g_council_failure_no_assent_is_valid",
+                    "section76_2_g_j_assembly_version_requires_two_thirds_fallback",
+                    "section76_2_g_assembly_version_council_passes_is_valid",
                 },
-                "2.8": common | {"section76_2_h_i_alternative_version_requires_both_houses"},
-                "2.9": common | {"section76_2_f_i_council_version_failure_causes_lapse", "section76_2_h_i_alternative_version_requires_both_houses"},
+                "2.8": common | {
+                    "section76_2_h_j_alternative_version_requires_both_houses_or_fallback",
+                    "section76_2_h_alternative_version_both_houses_pass_is_valid",
+                },
+                "2.9": common | {
+                    "section76_2_f_j_council_version_fails_unless_original_bill_repassed",
+                    "section76_2_g_j_assembly_version_requires_two_thirds_fallback",
+                    "section76_2_h_j_alternative_version_requires_both_houses_or_fallback",
+                    "section76_2_j_g_no_fallback_lapse_is_valid",
+                    "section76_2_j_f_no_fallback_lapse_is_valid",
+                    "section76_2_j_h_no_fallback_lapse_is_valid",
+                    "section76_2_j_assembly_version_without_fallback_is_invalid",
+                    "section76_2_j_council_version_without_fallback_is_invalid",
+                    "section76_2_j_alternative_version_without_fallback_is_invalid",
+                },
             }
             if not required_by_clause[row["clause_path"]].issubset(set(declarations)):
                 fail(f"line {line}: section 76 mediation outcome route is missing its clause-specific model/proof anchors")
