@@ -12069,9 +12069,9 @@ inductive Section74IntroductionContext where
 
 /-- Section 74(6) distinguishes written comments received from the public
 from those received from provincial legislatures. -/
-inductive Section74WrittenCommentSource where
-  | public
-  | provincialLegislature
+inductive Section74CommentOrigin where
+  | publicComment
+  | provincialLegislatureComment
   deriving DecidableEq, Repr
 
 /-- Section 74(5)–(7): detailed publication, consultation, comment-tabling
@@ -12089,9 +12089,9 @@ structure Section74DetailedPublicProcess where
   particularsSubmittedToNCOPForPublicDebate : Prop
   submissionCompliesWithNCOPRules : Prop
   billIntroduced : Prop
-  writtenCommentsReceived : Section74WrittenCommentSource → Prop
-  writtenCommentsSubmittedToSpeakerForTabling : Section74WrittenCommentSource → Prop
-  writtenCommentsSubmittedToNCOPChairpersonForTabling : Section74WrittenCommentSource → Prop
+  writtenCommentsReceived : Section74CommentOrigin → Prop
+  writtenCommentsSubmittedToSpeakerForTabling : Section74CommentOrigin → Prop
+  writtenCommentsSubmittedToNCOPChairpersonForTabling : Section74CommentOrigin → Prop
   introductionContext : Section74IntroductionContext
   daysFromIntroductionToAssemblyVote : Nat
   daysFromTablingToAssemblyVote : Nat
@@ -12122,10 +12122,10 @@ def Section74DetailedPublicProcess.valid
       p.particularsSubmittedToNCOPForPublicDebate ∧
       p.submissionCompliesWithNCOPRules)) ∧
   (p.billIntroduced →
-    ∀ source, p.writtenCommentsReceived source →
+    ∀ source : Section74CommentOrigin, p.writtenCommentsReceived source →
       p.writtenCommentsSubmittedToSpeakerForTabling source) ∧
   (p.billIntroduced →
-    ∀ source, p.ncopApprovalRequired ∧ p.writtenCommentsReceived source →
+    ∀ source : Section74CommentOrigin, p.ncopApprovalRequired ∧ p.writtenCommentsReceived source →
       p.writtenCommentsSubmittedToNCOPChairpersonForTabling source) ∧
   (p.billIntroduced →
     match p.introductionContext with
@@ -12299,7 +12299,7 @@ theorem section74_6_speaker_tabling_is_required :
     ¬ section74_6_missing_speaker_tabling_countermodel.valid := by
   intro h
   have hPublic : False :=
-    h.2.2.1 True.intro SouthAfricaConstitution.Parliament.Section74WrittenCommentSource.public True.intro
+    h.2.2.1 True.intro Section74CommentOrigin.publicComment True.intro
   exact hPublic
 
 
@@ -12309,15 +12309,15 @@ def section74_6_missing_public_comments_speaker_tabling_countermodel :
     Section74DetailedPublicProcess :=
   { section74_detailed_public_process_baseline with
     writtenCommentsSubmittedToSpeakerForTabling :=
-      fun source : SouthAfricaConstitution.Parliament.Section74WrittenCommentSource => source = SouthAfricaConstitution.Parliament.Section74WrittenCommentSource.provincialLegislature }
+      fun source : Section74CommentOrigin => source = Section74CommentOrigin.provincialLegislatureComment }
 
 theorem section74_6_public_comments_must_be_tabled_with_speaker :
     ¬ section74_6_missing_public_comments_speaker_tabling_countermodel.valid := by
   intro h
   have hPublic :
-      SouthAfricaConstitution.Parliament.Section74WrittenCommentSource.public =
-        SouthAfricaConstitution.Parliament.Section74WrittenCommentSource.provincialLegislature :=
-    h.2.2.1 True.intro SouthAfricaConstitution.Parliament.Section74WrittenCommentSource.public True.intro
+      Section74CommentOrigin.publicComment =
+        Section74CommentOrigin.provincialLegislatureComment :=
+    h.2.2.1 True.intro Section74CommentOrigin.publicComment True.intro
   cases hPublic
 
 /-- Independent countermodel: provincial-legislature comments are received
@@ -12326,15 +12326,15 @@ def section74_6_missing_provincial_comments_speaker_tabling_countermodel :
     Section74DetailedPublicProcess :=
   { section74_detailed_public_process_baseline with
     writtenCommentsSubmittedToSpeakerForTabling :=
-      fun source : SouthAfricaConstitution.Parliament.Section74WrittenCommentSource => source = SouthAfricaConstitution.Parliament.Section74WrittenCommentSource.public }
+      fun source : Section74CommentOrigin => source = Section74CommentOrigin.publicComment }
 
 theorem section74_6_provincial_comments_must_be_tabled_with_speaker :
     ¬ section74_6_missing_provincial_comments_speaker_tabling_countermodel.valid := by
   intro h
   have hProvincial :
-      SouthAfricaConstitution.Parliament.Section74WrittenCommentSource.provincialLegislature =
-        SouthAfricaConstitution.Parliament.Section74WrittenCommentSource.public :=
-    h.2.2.1 True.intro SouthAfricaConstitution.Parliament.Section74WrittenCommentSource.provincialLegislature True.intro
+      Section74CommentOrigin.provincialLegislatureComment =
+        Section74CommentOrigin.publicComment :=
+    h.2.2.1 True.intro Section74CommentOrigin.provincialLegislatureComment True.intro
   cases hProvincial
 
 /-- Section 74(6)(b): for amendments requiring NCOP approval, received
@@ -12348,7 +12348,7 @@ theorem section74_6_ncop_chairperson_tabling_is_required :
     ¬ section74_6_missing_ncop_chairperson_tabling_countermodel.valid := by
   intro h
   have hPublic : False :=
-    h.2.2.2.1 True.intro SouthAfricaConstitution.Parliament.Section74WrittenCommentSource.public ⟨True.intro, True.intro⟩
+    h.2.2.2.1 True.intro Section74CommentOrigin.publicComment ⟨True.intro, True.intro⟩
   exact hPublic
 
 
@@ -12358,15 +12358,15 @@ def section74_6_missing_public_comments_chairperson_tabling_countermodel :
     Section74DetailedPublicProcess :=
   { section74_detailed_ncop_approval_process_baseline with
     writtenCommentsSubmittedToNCOPChairpersonForTabling :=
-      fun source : SouthAfricaConstitution.Parliament.Section74WrittenCommentSource => source = SouthAfricaConstitution.Parliament.Section74WrittenCommentSource.provincialLegislature }
+      fun source : Section74CommentOrigin => source = Section74CommentOrigin.provincialLegislatureComment }
 
 theorem section74_6_public_comments_must_be_tabled_with_chairperson :
     ¬ section74_6_missing_public_comments_chairperson_tabling_countermodel.valid := by
   intro h
   have hPublic :
-      SouthAfricaConstitution.Parliament.Section74WrittenCommentSource.public =
-        SouthAfricaConstitution.Parliament.Section74WrittenCommentSource.provincialLegislature :=
-    h.2.2.2.1 True.intro SouthAfricaConstitution.Parliament.Section74WrittenCommentSource.public ⟨True.intro, True.intro⟩
+      Section74CommentOrigin.publicComment =
+        Section74CommentOrigin.provincialLegislatureComment :=
+    h.2.2.2.1 True.intro Section74CommentOrigin.publicComment ⟨True.intro, True.intro⟩
   cases hPublic
 
 /-- Independent countermodel: provincial-legislature comments are received
@@ -12375,15 +12375,15 @@ def section74_6_missing_provincial_comments_chairperson_tabling_countermodel :
     Section74DetailedPublicProcess :=
   { section74_detailed_ncop_approval_process_baseline with
     writtenCommentsSubmittedToNCOPChairpersonForTabling :=
-      fun source : SouthAfricaConstitution.Parliament.Section74WrittenCommentSource => source = SouthAfricaConstitution.Parliament.Section74WrittenCommentSource.public }
+      fun source : Section74CommentOrigin => source = Section74CommentOrigin.publicComment }
 
 theorem section74_6_provincial_comments_must_be_tabled_with_chairperson :
     ¬ section74_6_missing_provincial_comments_chairperson_tabling_countermodel.valid := by
   intro h
   have hProvincial :
-      SouthAfricaConstitution.Parliament.Section74WrittenCommentSource.provincialLegislature =
-        SouthAfricaConstitution.Parliament.Section74WrittenCommentSource.public :=
-    h.2.2.2.1 True.intro SouthAfricaConstitution.Parliament.Section74WrittenCommentSource.provincialLegislature ⟨True.intro, True.intro⟩
+      Section74CommentOrigin.provincialLegislatureComment =
+        Section74CommentOrigin.publicComment :=
+    h.2.2.2.1 True.intro Section74CommentOrigin.provincialLegislatureComment ⟨True.intro, True.intro⟩
   cases hProvincial
 
 /-- Section 74(7): a Bill introduced while the Assembly is sitting
@@ -12443,7 +12443,7 @@ theorem section74_5_public_debate_is_required_when_ncop_approval_is_not
 theorem section74_6_written_comments_are_tabled
     (p : Section74DetailedPublicProcess) (h : p.valid)
     (hIntroduced : p.billIntroduced)
-    (source : Section74WrittenCommentSource)
+    (source : Section74CommentOrigin)
     (hComments : p.writtenCommentsReceived source) :
     p.writtenCommentsSubmittedToSpeakerForTabling source :=
   h.2.2.1 hIntroduced source hComments
@@ -12452,7 +12452,7 @@ theorem section74_6_covered_comments_are_tabled_with_ncop_chairperson
     (p : Section74DetailedPublicProcess) (h : p.valid)
     (hIntroduced : p.billIntroduced)
     (hCovered : p.ncopApprovalRequired)
-    (source : Section74WrittenCommentSource)
+    (source : Section74CommentOrigin)
     (hComments : p.writtenCommentsReceived source) :
     p.writtenCommentsSubmittedToNCOPChairpersonForTabling source :=
   h.2.2.2.1 hIntroduced source ⟨hCovered, hComments⟩
