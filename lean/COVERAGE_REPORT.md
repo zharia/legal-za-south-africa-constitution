@@ -157,7 +157,8 @@ Chapter 11 sections 198–210 are linked to the SecurityServices model, covering
 
 | Coverage class | Clauses |
 |---|---:|
-| Partially modelled | 7 |
+| Modelled | 7 |
+| Partially modelled | 0 |
 
 All seven Chapter 12 records (sections 211–212) are MODELLED at source-bounded textual scope. Section 211 preserves constitutional recognition, the conditional operation of traditional authorities, and the courts' duty to apply applicable customary law subject to the Constitution and specific legislation; positive and negative witnesses test the applicability trigger and constitutional boundary. Section 212 preserves the permissive local institutional role and its local-community subject condition, plus the distinct national/provincial house and national-only council establishment routes and specified subject matter. Current customary-law content, statutory implementation, applicability in particular disputes, factual status and doctrinal development remain external; all seven records remain HISTORICAL_SOURCE_ONLY.
 
