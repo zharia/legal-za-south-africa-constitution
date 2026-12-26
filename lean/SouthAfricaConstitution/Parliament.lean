@@ -14192,7 +14192,7 @@ theorem section76_5_e_i_j_mediation_passage_requires_two_thirds
     (hPassed : v.assemblyBillPassedAfterMediationReferral)
     (hRoute : v.mediationCommitteeRoute = .subsection1_e_i_or_j) :
     3 * v.mediationVotesFor ≥ 2 * v.mediationTotalMembers := by
-  have hThreshold := h.2 ⟨hCovered, hPassed⟩
+  have hThreshold := h.2.2.2.2.2 ⟨hCovered, hPassed⟩
   cases route : v.mediationCommitteeRoute with
   | subsection1_g_or_h =>
       simp [route] at hRoute
@@ -14629,6 +14629,12 @@ def section76_integrated_assembly_alternative_version_assent_witness :
 theorem section76_integrated_assembly_alternative_version_is_valid :
     section76_integrated_assembly_alternative_version_assent_witness.valid := by
   simp [Section76MediatedProcess.valid, Section76InitialBillProcess.valid,
+    Section76Applicability.required,
+    Section76Applicability.requiredUnderSubsectionOne,
+    Section76Applicability.requiredUnderSubsectionTwo,
+    Section76Applicability.subsectionThreeTriggers,
+    Section76Applicability.subsectionFourTriggers,
+    Section76Applicability.subsectionFiveTrigger,
     Section76BillMediation.valid, Section76BillMediation.outcomeRule,
     Section76BillMediation.assentCondition,
     Section76BillMediation.alternativeVersionFallback,
@@ -14657,6 +14663,12 @@ def section76_integrated_council_alternative_version_assent_witness :
 theorem section76_integrated_council_alternative_version_is_valid :
     section76_integrated_council_alternative_version_assent_witness.valid := by
   simp [Section76MediatedProcess.valid, Section76InitialBillProcess.valid,
+    Section76Applicability.required,
+    Section76Applicability.requiredUnderSubsectionOne,
+    Section76Applicability.requiredUnderSubsectionTwo,
+    Section76Applicability.subsectionThreeTriggers,
+    Section76Applicability.subsectionFourTriggers,
+    Section76Applicability.subsectionFiveTrigger,
     Section76BillMediation.valid, Section76BillMediation.outcomeRule,
     Section76BillMediation.assentCondition,
     Section76BillMediation.alternativeVersionFallback,
@@ -14684,6 +14696,12 @@ def section76_alternative_version_requires_both_referred_countermodel :
 theorem section76_alternative_version_requires_both_referred_is_invalid :
     ¬ section76_alternative_version_requires_both_referred_countermodel.valid := by
   simp [Section76MediatedProcess.valid, Section76InitialBillProcess.valid,
+    Section76Applicability.required,
+    Section76Applicability.requiredUnderSubsectionOne,
+    Section76Applicability.requiredUnderSubsectionTwo,
+    Section76Applicability.subsectionThreeTriggers,
+    Section76Applicability.subsectionFourTriggers,
+    Section76Applicability.subsectionFiveTrigger,
     Section76BillMediation.valid, Section76BillMediation.outcomeRule,
     Section76BillMediation.assentCondition,
     Section76BillMediation.alternativeVersionFallback,
