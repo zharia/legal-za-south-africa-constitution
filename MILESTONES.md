@@ -5092,3 +5092,10 @@ Next canonical work: section 46.
 - Added Section 128 vacancy-election boundary cases: day 30 valid, day 31 invalid, and no Chief Justice date invalid; retained full Schedule 3 Part A forum and process checks.
 - Updated all 11 audit and remediation rows (audit 51377d5d8f4893a73c4fcd5e86d0ee2769ff8d39; queue 1bd605f4e465eab7ea38cfda966227424c8074a8).
 - Code commit e13eaf9332261921eb0d17e1885db75f3e1b62ef. Exact-head CI remains pending.
+
+## 26 December 2026 — Section 135 Schedule 2 oath-event binding
+
+- Replaced reliance on an unverified Boolean oath assertion with an actual Schedule 2 event record for each commenced MEC.
+- Bound the event to the provincial Executive Council member office, executive-office commitments, valid oath/affirmation invocation and Chief Justice/designated-judge administration.
+- Added an invalid administering-authority countermodel and synchronised the Section 135 audit/remediation row (audit 97279d390b505fd0ba815e0f6ef3172348d81d0a; queue d8f26115fe25efcb9cb91a6d6962593a4d6f7704).
+- Code commits 8b4b0d9079305f5c09055822a27052bccba8e9e5 and ab943f3b71ad8f581adc0285e97a9bca865efee7. Exact-head CI remains pending.
