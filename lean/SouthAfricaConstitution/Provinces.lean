@@ -4019,7 +4019,7 @@ theorem section106_enumerated_membership_loss_grounds_are_sufficient
     (m : ProvincialLegislatureMembership)
     (h : m.lossRuleValid)
     (hGround : m.lossGrounds) :
-    m.membershipLost := h.1 hGround
+    m.membershipLost := h.mpr hGround
 
 /-- Section 106(3) is exhaustive: membership may not be terminated
 without one of the three constitutionally listed grounds. -/
@@ -4027,7 +4027,7 @@ theorem section106_membership_loss_requires_listed_ground
     (m : ProvincialLegislatureMembership)
     (h : m.lossRuleValid)
     (hLost : m.membershipLost) :
-    m.lossGrounds := h.2 hLost
+    m.lossGrounds := h.mp hLost
 
 /-- Countermodel: a legislature cannot terminate membership when the
 member remains eligible, has no disqualifying absence, and remains a member
