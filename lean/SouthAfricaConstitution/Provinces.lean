@@ -4670,11 +4670,10 @@ theorem section113_legislature_may_require_delegate_attendance
     p.legislatureMayRequireAttendanceAtCommittees :=
   ⟨h.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2⟩
 
-/-- Sections 114–115: legislative powers, mandatory executive
-accountability/oversight mechanisms, and the legislature/committee powers
-to summon, require reports, compel compliance under specified authority,
-and receive public submissions. The compulsion power is tied to summons
-and reporting requirements under paragraphs (a) and (b). -/
+/-- Sections 114–115: provincial legislative powers, mandatory
+accountability/oversight duties, and the separate powers of the legislature
+and its committees to summon for evidence or documents, require reports,
+compel compliance under provincial authority, and receive public input. -/
 structure ProvincialLegislatureOversight where
   mayConsiderPassAmendOrRejectBills : Prop
   mayInitiateOrPrepareNonMoneyLegislation : Prop
@@ -4682,14 +4681,17 @@ structure ProvincialLegislatureOversight where
   mustMaintainOversightOfProvincialExecutiveAuthorityAndImplementation : Prop
   mustMaintainOversightOfProvincialOrgansOfState : Prop
   legislatureOrAnyCommitteeMayExerciseSection115Powers : Prop
-  maySummonAnyPersonToAppearBeforeLegislatureOrCommittee : Prop
-  summonedEvidenceMayBeGivenOnOathOrAffirmation : Prop
-  mayRequireProductionOfDocuments : Prop
+  maySummonAnyPersonToGiveEvidenceOnOathOrAffirmation : Prop
+  maySummonAnyPersonToProduceDocuments : Prop
   mayRequireAnyPersonOrProvincialInstitutionToReport : Prop
   mayCompelComplianceWithSummonsOrReportRequirement : Prop
-  compulsionAuthorisedByProvincialLegislationOrRulesAndOrders : Prop
-  compulsionLimitedToSummonsOrRequirementUnderParagraphAorB : Prop
-  mayReceivePetitionsRepresentationsOrSubmissionsFromInterestedPersonsOrInstitutions : Prop
+  compulsionIsActuallyExercised : Prop
+  compulsionHasProvincialLegislationOrRulesAndOrdersAuthority : Prop
+  compulsionTargetIsPersonOrInstitution : Prop
+  compulsionTargetIsSummonsOrReportRequirement : Prop
+  mayReceivePetitionsFromInterestedPersonsOrInstitutions : Prop
+  mayReceiveRepresentationsFromInterestedPersonsOrInstitutions : Prop
+  mayReceiveSubmissionsFromInterestedPersonsOrInstitutions : Prop
 
 def ProvincialLegislatureOversight.valid
     (o : ProvincialLegislatureOversight) : Prop :=
@@ -4699,73 +4701,77 @@ def ProvincialLegislatureOversight.valid
   o.mustMaintainOversightOfProvincialExecutiveAuthorityAndImplementation ∧
   o.mustMaintainOversightOfProvincialOrgansOfState ∧
   o.legislatureOrAnyCommitteeMayExerciseSection115Powers ∧
-  o.maySummonAnyPersonToAppearBeforeLegislatureOrCommittee ∧
-  o.summonedEvidenceMayBeGivenOnOathOrAffirmation ∧
-  o.mayRequireProductionOfDocuments ∧
+  o.maySummonAnyPersonToGiveEvidenceOnOathOrAffirmation ∧
+  o.maySummonAnyPersonToProduceDocuments ∧
   o.mayRequireAnyPersonOrProvincialInstitutionToReport ∧
   o.mayCompelComplianceWithSummonsOrReportRequirement ∧
-  o.compulsionAuthorisedByProvincialLegislationOrRulesAndOrders ∧
-  o.compulsionLimitedToSummonsOrRequirementUnderParagraphAorB ∧
-  o.mayReceivePetitionsRepresentationsOrSubmissionsFromInterestedPersonsOrInstitutions
+  (o.compulsionIsActuallyExercised →
+    (o.compulsionHasProvincialLegislationOrRulesAndOrdersAuthority ∧
+     o.compulsionTargetIsPersonOrInstitution ∧
+     o.compulsionTargetIsSummonsOrReportRequirement)) ∧
+  o.mayReceivePetitionsFromInterestedPersonsOrInstitutions ∧
+  o.mayReceiveRepresentationsFromInterestedPersonsOrInstitutions ∧
+  o.mayReceiveSubmissionsFromInterestedPersonsOrInstitutions
 
 theorem section114_legislature_may_consider_pass_amend_or_reject_bills
     (o : ProvincialLegislatureOversight) (h : o.valid) :
-    o.mayConsiderPassAmendOrRejectBills := by
-  rcases h with ⟨hBills, _, _, _, _, _, _, _, _, _, _, _, _, _⟩
-  exact hBills
+    o.mayConsiderPassAmendOrRejectBills := h.1
 
 theorem section114_legislature_may_initiate_or_prepare_non_money_legislation
     (o : ProvincialLegislatureOversight) (h : o.valid) :
-    o.mayInitiateOrPrepareNonMoneyLegislation := by
-  rcases h with ⟨_, hInitiate, _, _, _, _, _, _, _, _, _, _, _, _⟩
-  exact hInitiate
+    o.mayInitiateOrPrepareNonMoneyLegislation := h.2.1
 
 theorem section114_must_provide_executive_accountability_mechanisms
     (o : ProvincialLegislatureOversight) (h : o.valid) :
-    o.mustProvideExecutiveAccountabilityMechanisms := by
-  rcases h with ⟨_, _, hAccountability, _, _, _, _, _, _, _, _, _, _, _⟩
-  exact hAccountability
+    o.mustProvideExecutiveAccountabilityMechanisms := h.2.2.1
 
 theorem section114_oversight_covers_executive_authority_and_implementation
     (o : ProvincialLegislatureOversight) (h : o.valid) :
-    o.mustMaintainOversightOfProvincialExecutiveAuthorityAndImplementation := by
-  rcases h with ⟨_, _, _, hExecutiveOversight, _, _, _, _, _, _, _, _, _, _⟩
-  exact hExecutiveOversight
+    o.mustMaintainOversightOfProvincialExecutiveAuthorityAndImplementation :=
+  h.2.2.2.1
 
 theorem section114_oversight_covers_provincial_organs_of_state
     (o : ProvincialLegislatureOversight) (h : o.valid) :
-    o.mustMaintainOversightOfProvincialOrgansOfState := by
-  rcases h with ⟨_, _, _, _, hOrgansOversight, _, _, _, _, _, _, _, _, _⟩
-  exact hOrgansOversight
+    o.mustMaintainOversightOfProvincialOrgansOfState :=
+  h.2.2.2.2.1
 
 theorem section115_legislature_and_committees_may_summon_for_evidence_or_documents
     (o : ProvincialLegislatureOversight) (h : o.valid) :
     o.legislatureOrAnyCommitteeMayExerciseSection115Powers ∧
-    o.maySummonAnyPersonToAppearBeforeLegislatureOrCommittee ∧
-    o.summonedEvidenceMayBeGivenOnOathOrAffirmation ∧
-    o.mayRequireProductionOfDocuments := by
-  rcases h with ⟨_, _, _, _, _, hBody, hSummon, hOath, hDocuments, _, _, _, _, _⟩
-  exact ⟨hBody, hSummon, hOath, hDocuments⟩
+    o.maySummonAnyPersonToGiveEvidenceOnOathOrAffirmation ∧
+    o.maySummonAnyPersonToProduceDocuments := by
+  exact ⟨h.2.2.2.2.2.1, h.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.1⟩
 
 theorem section115_may_require_reports_from_persons_or_provincial_institutions
     (o : ProvincialLegislatureOversight) (h : o.valid) :
-    o.mayRequireAnyPersonOrProvincialInstitutionToReport := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, hReports, _, _, _, _⟩
-  exact hReports
+    o.mayRequireAnyPersonOrProvincialInstitutionToReport :=
+  h.2.2.2.2.2.2.2.2.1
 
-theorem section115_compulsion_is_authorised_and_limited_to_paragraphs_a_and_b
+theorem section115_actual_compulsion_requires_provincial_authority_and_permitted_target
+    (o : ProvincialLegislatureOversight) (h : o.valid)
+    (hExercise : o.compulsionIsActuallyExercised) :
+    o.compulsionHasProvincialLegislationOrRulesAndOrdersAuthority ∧
+    o.compulsionTargetIsPersonOrInstitution ∧
+    o.compulsionTargetIsSummonsOrReportRequirement :=
+  h.2.2.2.2.2.2.2.2.2.2 hExercise
+
+theorem section115_may_compel_compliance_under_limited_authority
     (o : ProvincialLegislatureOversight) (h : o.valid) :
     o.mayCompelComplianceWithSummonsOrReportRequirement ∧
-    o.compulsionAuthorisedByProvincialLegislationOrRulesAndOrders ∧
-    o.compulsionLimitedToSummonsOrRequirementUnderParagraphAorB := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, hCompel, hAuthority, hLimit, _⟩
-  exact ⟨hCompel, hAuthority, hLimit⟩
+    (o.compulsionIsActuallyExercised →
+      (o.compulsionHasProvincialLegislationOrRulesAndOrdersAuthority ∧
+       o.compulsionTargetIsPersonOrInstitution ∧
+       o.compulsionTargetIsSummonsOrReportRequirement)) :=
+  ⟨h.2.2.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.2⟩
 
 theorem section115_may_receive_interested_persons_submissions
     (o : ProvincialLegislatureOversight) (h : o.valid) :
-    o.mayReceivePetitionsRepresentationsOrSubmissionsFromInterestedPersonsOrInstitutions := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, hReceive⟩
-  exact hReceive
+    o.mayReceivePetitionsFromInterestedPersonsOrInstitutions ∧
+    o.mayReceiveRepresentationsFromInterestedPersonsOrInstitutions ∧
+    o.mayReceiveSubmissionsFromInterestedPersonsOrInstitutions :=
+  ⟨h.2.2.2.2.2.2.2.2.2.2.2.1,
+   h.2.2.2.2.2.2.2.2.2.2.2.2.1,
+   h.2.2.2.2.2.2.2.2.2.2.2.2.2⟩
 
 /-- Section 116: internal procedural autonomy, democratic constraints
 on rules, mandatory committee and minority-party provisions, proportional
