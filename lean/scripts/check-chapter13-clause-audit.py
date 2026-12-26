@@ -65,8 +65,10 @@ def main() -> None:
             fail(f"line {line}: source range outside en/13.md")
         if row["source_file"] != "en/13.md":
             fail(f"line {line}: unexpected source file")
-        if row["coverage_class"] != "PARTIAL":
-            fail(f"line {line}: Chapter 13 records must remain PARTIAL until doctrinal review")
+        if row["coverage_class"] not in {"MODELLED", "PARTIAL"}:
+            fail(f"line {line}: unsupported Chapter 13 coverage class")
+        if indexed_row["semantic_assessment"] != row["coverage_class"]:
+            fail(f"line {line}: semantic assessment differs from generated source index")
         if row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
             fail(f"line {line}: audit must not claim current-law currency")
         if not row["operative_rule_assessment"].strip() or not row["unresolved_gap"].strip():
@@ -91,7 +93,10 @@ def main() -> None:
 
     if seen != set(index_by_key):
         fail("audit does not cover the exact indexed Chapter 13 clause set")
-    print("Validated all 112 Chapter 13 clauses: 112 partial; historical-source-only.")
+    counts = {status: sum(row["coverage_class"] == status for row in audit)
+              for status in ("MODELLED", "PARTIAL")}
+    print("Validated all 112 Chapter 13 clauses: "
+          f"{counts['MODELLED']} modelled, {counts['PARTIAL']} partial; historical-source-only.")
 
 
 if __name__ == "__main__":
