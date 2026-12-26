@@ -3738,6 +3738,7 @@ def ProvincialBoundaryRedetermination.valid
   (r.hasTransfer →
     (r.geographicalAreaRedeterminedByConstitutionalAmendment ∧
       r.actProvidesForConsequenceMeasures ∧
+      r.implementingActEnacted ∧ r.implementingActImplemented ∧
       r.transferInTermsOfImplementingAct ∧
       r.amendmentHasTakenEffect))
 
@@ -3765,6 +3766,7 @@ theorem section103_transfer_waits_for_amendment
     (hTransfer : r.hasTransfer) :
     r.geographicalAreaRedeterminedByConstitutionalAmendment ∧
       r.actProvidesForConsequenceMeasures ∧
+      r.implementingActEnacted ∧ r.implementingActImplemented ∧
       r.transferInTermsOfImplementingAct ∧
       r.amendmentHasTakenEffect :=
   h.2.2.2 hTransfer
