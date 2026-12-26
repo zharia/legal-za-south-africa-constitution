@@ -658,3 +658,9 @@ Section 176 retains the earlier-of-12-years-or-age-70 Constitutional Court tenur
 Section 178 has been reviewed across membership, professional nominations, tenure, powers, non-appointment business, advisory authority, majority decisions and both alternate regimes. Subsection (1)(d)'s justice Cabinet member alternate is now explicitly modelled as designated by that Cabinet member and distinct from subsection (8). Subsection (1)(k)'s Division-specific participation requires the Judge President and Premier or their respective alternates; designation is conditional on an alternate being used, not an unconditional requirement to appoint both alternates. The Section 178(1)(d) and (k) audit/queue rows were synchronised. All relevant records remain PARTIAL / HISTORICAL_SOURCE_ONLY; concrete membership, meeting attendance, designations and current statutory arrangements remain external.
 
 Exact-head CI for the latest code/audit/queue/documentation head is pending. Next sequential target: Section 179, including the NDPP appointment and prosecutorial policy, independence, jurisdiction, review and consultation rules.
+
+## Section 176/178 refinements — 26 December 2026
+
+Section 176(3) has explicit compliant and noncompliant witnesses for judicial remuneration non-reduction, with the clause audit/queue synchronised.
+
+Section 178(1)(d) now explicitly models the justice Cabinet member's alternate as designated by that Cabinet member and disallows simultaneous membership by principal and alternate. Section 178(1)(k) now conditions the participation and designation rules on a Division-specific matter and on an alternate actually being used; it does not require both alternates unconditionally. The two clause audit/queue rows were updated. A CI-detected membership theorem projection error was corrected in commit `1061ed8fe8df734f66949b32ede05582bdee1d0e`; exact-head verification is pending.
