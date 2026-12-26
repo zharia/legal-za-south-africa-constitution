@@ -4893,3 +4893,13 @@ Next canonical work: section 46.
 - Corrected all six in one deterministic pass by matching each Section 90 queue row to its audit row and copying the audit's evidence-gap field verbatim. No legal status, Lean declaration, queue task, source range or classification was changed. Commit `6a1b0b0ac827dbebbeb0f1d251e5ca50ddb4a211`.
 - The same workflow built all 37 Lean targets and passed all other source, coverage, amendment, schedule and report checks; remediation parity was the sole reported failure. The next exact-head run is the gate for this repair.
 - This does not complete the constitutional formalisation. CI itself reports 623 MODELLED, 997 PARTIAL and 80 UNASSESSED clause/text records, with six source-heading defects, and explicitly classifies these as source-bounded formalisation counts rather than legal-currency findings. Chapter 5 currently has 97 PARTIAL clause records; Sections 91 onward therefore remain a substantive workstream, not a documentation-only exercise.
+
+## 26 December 2026 — Section 91 formalisation strengthened
+
+- Verified the Section 90 parity repair with workflow 8118.
+- Added a separate Section 91 operative model distinguishing Cabinet membership, presidential appointment, assignment of powers/functions and dismissal; Deputy President eligibility; Minister count partition; leader-of-government-business membership; and the Deputy President's assistance duty.
+- Proved that any natural-number count of Assembly-selected Ministers is permitted, exactly two outside-Assembly Ministers is valid, and three is invalid. Total Minister count is reconciled with the two selection categories.
+- Lean workflow 8122 passed all 37 targets and repository guards on b42354793699de7997097e8118b8496b19330959.
+- Updated the eight Section 91 clause-audit rows and eight remediation rows. Audit 9833e5930087abfdb37f2eb3e398eee8471d8d88; queue 4882d77c86efd768c5ee66f22205ece7ccd21059.
+- Section 91 remains PARTIAL / HISTORICAL_SOURCE_ONLY pending exact-head verification of the synchronised records and separate evidential, doctrinal and current-law review. Overall constitutional formalisation remains incomplete.
+
