@@ -1729,9 +1729,38 @@ def ActingPremierSuccession.valid
   a.hasPremierResponsibilitiesPowersAndFunctions ∧
   (a.assumesFunctions → a.oathTakenBeforeAssumption)
 
+/-- A Schedule 2 oath event for a provincial Executive Council member.
+The event uses the executive-office commitment, ordinary Chief Justice/
+designated-judge administration and the oath/affirmation form rules. -/
+def section135_valid_mec_schedule2_oath_event : Schedule2OathEvent where
+  office := .premierOrActingPremierOrProvincialExecutiveCouncilMember
+  judicialCourt := none
+  commitment := .executiveOffice {
+    faithfulToRepublic := True
+    obeyRespectAndUpholdConstitutionAndLaw := True
+    holdOfficeWithHonourAndDignity := True
+    beTrueAndFaithfulCounsellor := True
+    notDivulgeDirectlyOrIndirectlyAnyEntrustedSecretMatter := True
+    performFunctionsConscientiouslyAndToBestAbility := True
+  }
+  invocation := { form := .oath, saysSoHelpMeGod := true }
+  administeringAuthority := .chiefJusticeOrDesignatedJudge
+  legislativeVacancy := False
+  newChiefJusticeNotAlreadyJudge := False
+  deputyChiefJusticeAvailable := False
+  oathTakenInPresenceOfAssembly := False
+
+theorem section135_valid_mec_schedule2_oath_event_is_valid :
+    section135_valid_mec_schedule2_oath_event.valid := by
+  simp [Schedule2OathEvent.valid, Schedule2OathCommitment.matchesOffice,
+    Schedule2OathCommitment.compliant,
+    ExecutiveOfficeOathCommitment.compliant,
+    Schedule2Invocation.valid, section135_valid_mec_schedule2_oath_event]
+
 /-- One appointed Member of a provincial Executive Council. The
 legislature-membership and appointment conditions attach to each actual
-member, rather than being represented only by aggregate Boolean claims. -/
+member. A commenced MEC's Schedule 2 oath is bound to an actual event record,
+not merely an unverified Boolean assertion. -/
 structure ProvincialMECAppointment where
   isMemberOfProvincialLegislature : Prop
   appointedByPremier : Prop
@@ -1739,6 +1768,7 @@ structure ProvincialMECAppointment where
   individuallyAccountableToLegislature : Prop
   hasBegunPerformingFunctions : Prop
   hasTakenSchedule2OathOrAffirmation : Prop
+  schedule2OathEvent : Option Schedule2OathEvent := none
 
 /-- Sections 132–136: Executive Council membership, assignment,
 accountability, continuity, oath and ethics. The member roster excludes the
@@ -1771,7 +1801,10 @@ def ProvincialExecutiveCouncilGovernance.valid
     member.responsibleForAssignedFunctions ∧
     member.individuallyAccountableToLegislature ∧
     (member.hasBegunPerformingFunctions →
-      member.hasTakenSchedule2OathOrAffirmation)) ∧
+      (member.hasTakenSchedule2OathOrAffirmation ∧
+       ∃ event, member.schedule2OathEvent = some event ∧
+         event.office = .premierOrActingPremierOrProvincialExecutiveCouncilMember ∧
+         event.valid))) ∧
   c.powersAndFunctionsAssignedByPremier ∧ c.premierMayDismissMembers ∧
   c.collectivelyAccountableToLegislature ∧
   c.actsInAccordanceWithConstitution ∧
@@ -1983,7 +2016,7 @@ theorem section132_each_mec_is_a_legislature_member_and_premier_appointed
 
 /-- Five MECs is the inclusive lower boundary under section 132(1). -/
 def section132_five_mec_council : ProvincialExecutiveCouncilGovernance where
-  members := List.replicate 5 ⟨True, True, True, True, True, True⟩
+  members := List.replicate 5 ⟨True, True, True, True, True, True, some section135_valid_mec_schedule2_oath_event⟩
   powersAndFunctionsAssignedByPremier := True
   premierMayDismissMembers := True
   collectivelyAccountableToLegislature := True
@@ -2422,7 +2455,17 @@ theorem section135_each_mec_must_take_oath_before_performing_functions
     (hMember : member ∈ c.members)
     (hBegun : member.hasBegunPerformingFunctions) :
     member.hasTakenSchedule2OathOrAffirmation :=
-  ((h.2.2.1 member hMember).2.2.2.2) hBegun
+  ((h.2.2.1 member hMember).2.2.2.2 hBegun).1
+
+theorem section135_each_started_mec_has_a_valid_office_matched_schedule2_event
+    (c : ProvincialExecutiveCouncilGovernance)
+    (h : c.valid) (member : ProvincialMECAppointment)
+    (hMember : member ∈ c.members)
+    (hBegun : member.hasBegunPerformingFunctions) :
+    ∃ event, member.schedule2OathEvent = some event ∧
+      event.office = .premierOrActingPremierOrProvincialExecutiveCouncilMember ∧
+      event.valid :=
+  ((h.2.2.1 member hMember).2.2.2.2 hBegun).2
 
 theorem section136_national_ethics_code_must_be_prescribed_by_legislation
     (c : ProvincialExecutiveCouncilGovernance)
