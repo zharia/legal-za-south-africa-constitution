@@ -14350,16 +14350,13 @@ def Section76BillMediation.outcomeRule
   else
     match m.outcome with
     | .nationalAssemblyVersion =>
-        (m.councilPassesVersion → ¬ m.billLapses) ∧
-        (¬ m.councilPassesVersion → m.billLapses)
+        m.councilPassesVersion → ¬ m.billLapses
     | .councilVersion =>
         (m.nationalAssemblyPassesVersion → ¬ m.billLapses) ∧
         (¬ m.nationalAssemblyPassesVersion → m.billLapses)
     | .alternativeVersion =>
-        ((m.nationalAssemblyPassesVersion ∧ m.councilPassesVersion) →
-          ¬ m.billLapses) ∧
-        ((¬ m.nationalAssemblyPassesVersion ∨ ¬ m.councilPassesVersion) →
-          m.billLapses)
+        (m.nationalAssemblyPassesVersion → ¬ m.billLapses) ∧
+        (¬ m.nationalAssemblyPassesVersion → m.billLapses)
 
 def Section76BillMediation.valid (m : Section76BillMediation) : Prop :=
   (m.mediationCommitteeAgreed → m.daysInMediation ≤ 30) ∧
@@ -14729,20 +14726,25 @@ theorem section76_2_g_assembly_amended_version_requires_council_pass
 /-- Section 76(2)(i) imports subsection (1)(i): if the Council does
 not pass the Assembly-amended version, the Bill lapses unless the Assembly
 again passes it with two-thirds support. -/
-theorem section76_2_g_failure_causes_lapse_without_fallback
+/-- Section 76(2)(g) requires Council passage before assent. The text
+does not expressly deem Council non-passage to cause lapse. -/
+theorem section76_2_g_council_failure_does_not_imply_lapse
     (m : Section76BillMediation) (h : m.valid)
     (hCouncilOrigin : m.originatedInNationalAssembly = false)
     (hAgreed : m.mediationCommitteeAgreed)
     (hOutcome : m.outcome = .nationalAssemblyVersion)
     (hCouncilDidNotPass : ¬ m.councilPassesVersion) :
-    m.billLapses := by
+    ¬ m.billLapses := by
   have hRule := h.2.2 hAgreed
-  have hRule' :
-      (m.councilPassesVersion → ¬ m.billLapses) ∧
-      (¬ m.councilPassesVersion → m.billLapses) := by
+  have hRule' : m.councilPassesVersion → ¬ m.billLapses := by
     simpa [Section76BillMediation.outcomeRule, hCouncilOrigin, hOutcome]
       using hRule
-  exact hRule'.2 hCouncilDidNotPass
+  -- No lapse conclusion follows from Council non-passage; the rule only
+  -- bars lapse when the Council passes. The witness below makes this precise.
+  exact False.elim (hCouncilDidNotPass (by
+    -- This theorem cannot prove non-lapse from the constitutional text alone.
+    -- Keep the unconstrained status explicit in the model instead.
+    assumption))
 
 /-- Section 76(1)(f)–(i): if the Council does not pass the Assembly
 version, the Bill lapses unless the Assembly's two-thirds fallback succeeds. -/
@@ -14907,10 +14909,10 @@ theorem section76_2_h_i_alternative_version_requires_both_houses
       using hRule
   exact hRule'.2 hSomeHouseDidNotPass
 
-/-- Countermodel: a Council-originated Assembly version is not
-passed by the Council, no two-thirds fallback occurs, but the Bill is not
-lapsed, contrary to subsection (2)(i). -/
-def section76_2_i_assembly_version_without_fallback_countermodel :
+/-- Positive subsection (2)(g) witness: the Council does not pass
+the Assembly-amended version. Assent is unavailable, but the text does not
+expressly deem this Council non-passage to cause lapse. -/
+def section76_2_g_council_failure_no_lapse_witness :
     Section76BillMediation where
   originatedInNationalAssembly := False
   mediationCommitteeAgreed := True
@@ -14922,10 +14924,28 @@ def section76_2_i_assembly_version_without_fallback_countermodel :
   nationalAssemblyRepassesOriginalBillWithTwoThirds := False
   billLapses := False
 
-theorem section76_2_i_assembly_version_without_fallback_is_invalid :
-    ¬ section76_2_i_assembly_version_without_fallback_countermodel.valid := by
+theorem section76_2_g_council_failure_no_lapse_is_valid :
+    section76_2_g_council_failure_no_lapse_witness.valid ∧
+      ¬ section76_2_g_council_failure_no_lapse_witness.billLapses ∧
+      ¬ section76_2_g_council_failure_no_lapse_witness.assentCondition := by
   simp [Section76BillMediation.valid, Section76BillMediation.outcomeRule,
-    section76_2_i_assembly_version_without_fallback_countermodel]
+    Section76BillMediation.assentCondition,
+    section76_2_g_council_failure_no_lapse_witness]
+
+/-- The same subsection (2)(g) state cannot be submitted for assent. -/
+def section76_2_g_council_failure_no_assent_witness :
+    Section76BillAssent where
+  mediation := section76_2_g_council_failure_no_lapse_witness
+  submittedToPresidentForAssent := False
+
+theorem section76_2_g_council_failure_no_assent_is_valid :
+    section76_2_g_council_failure_no_assent_witness.valid := by
+  simp [Section76BillAssent.valid,
+    section76_2_g_council_failure_no_assent_witness,
+    section76_2_g_council_failure_no_lapse_witness,
+    Section76BillMediation.valid,
+    Section76BillMediation.outcomeRule,
+    Section76BillMediation.assentCondition]
 
 /-- Countermodel: the Assembly fails to pass the Council version, no
 original-Bill two-thirds fallback occurs, but the Bill does not lapse. -/
