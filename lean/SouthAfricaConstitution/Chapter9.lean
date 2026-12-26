@@ -937,6 +937,70 @@ def ElectoralCommissionResultDeadline.valid
   e.periodAsShortAsReasonablyPossible ∧
   e.declaresResultsWithinPrescribedPeriod
 
+/-- Section 190(1)(c): the Electoral Commission's general election-result
+duty and the legally prescribed deadline are one compliance obligation.
+The statutory period must be as short as reasonably possible, and the
+Commission must declare results within that very period. -/
+def ElectoralCommissionFunctions.fullCompliance
+    (e : ElectoralCommissionFunctions)
+    (deadline : ElectoralCommissionResultDeadline) : Prop :=
+  e.compliant ∧
+  deadline.valid ∧
+  (deadline.declaresResultsWithinPrescribedPeriod ↔
+    e.declaresResultsWithinStatutoryPeriod)
+
+theorem section190_result_deadline_is_integrated_with_election_duty
+    (e : ElectoralCommissionFunctions)
+    (deadline : ElectoralCommissionResultDeadline)
+    (h : e.fullCompliance deadline) :
+    e.managesNationalProvincialAndMunicipalElections ∧
+    e.ensuresFreeAndFairElections ∧
+    deadline.periodPrescribedByNationalLegislation ∧
+    deadline.periodAsShortAsReasonablyPossible ∧
+    deadline.declaresResultsWithinPrescribedPeriod ∧
+    e.declaresResultsWithinStatutoryPeriod := by
+  rcases h with ⟨hElection, hDeadline, hLinked⟩
+  exact ⟨hElection.1, hElection.2.1, hDeadline.1,
+    hDeadline.2.1, hDeadline.2.2, hLinked.mpr hDeadline.2.2⟩
+
+def section190_election_deadline_compliant_functions :
+    ElectoralCommissionFunctions where
+  managesNationalProvincialAndMunicipalElections := True
+  ensuresFreeAndFairElections := True
+  declaresResultsWithinStatutoryPeriod := True
+  nationalLegislationPrescribesAdditionalPowers := False
+  hasAdditionalPowersPrescribedByNationalLegislation := False
+
+def section190_election_deadline_compliant_period :
+    ElectoralCommissionResultDeadline where
+  periodPrescribedByNationalLegislation := True
+  periodAsShortAsReasonablyPossible := True
+  declaresResultsWithinPrescribedPeriod := True
+
+theorem section190_complete_election_deadline_witness :
+    section190_election_deadline_compliant_functions.fullCompliance
+      section190_election_deadline_compliant_period := by
+  simp [ElectoralCommissionFunctions.fullCompliance,
+    ElectoralCommissionFunctions.compliant,
+    ElectoralCommissionResultDeadline.valid,
+    section190_election_deadline_compliant_functions,
+    section190_election_deadline_compliant_period]
+
+def section190_election_deadline_not_reasonably_short :
+    ElectoralCommissionResultDeadline where
+  periodPrescribedByNationalLegislation := True
+  periodAsShortAsReasonablyPossible := False
+  declaresResultsWithinPrescribedPeriod := True
+
+theorem section190_election_duty_alone_does_not_validate_unreasonable_period :
+    ¬ section190_election_deadline_compliant_functions.fullCompliance
+      section190_election_deadline_not_reasonably_short := by
+  simp [ElectoralCommissionFunctions.fullCompliance,
+    ElectoralCommissionFunctions.compliant,
+    ElectoralCommissionResultDeadline.valid,
+    section190_election_deadline_compliant_functions,
+    section190_election_deadline_not_reasonably_short]
+
 /-- Section 191: Electoral Commission has at least three members, with
 number and terms prescribed by national legislation. -/
 structure ElectoralCommissionComposition where
