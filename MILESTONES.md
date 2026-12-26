@@ -5350,3 +5350,12 @@ Next canonical work: section 46.
 - Section 206(6): formalised the constitutional complaint subject matter and added an out-of-scope complaint countermodel.
 - Section 206(9): linked an actual appearance requirement to the legislature's constitutional power and added an unauthorised-demand countermodel.
 - Corrected CI-detected theorem projections; integrated Lean workflow passed at `eaea8135de8a7eecdf8865c5accbe1ea138f5a0c`. Exact-head verification of subsequent Section 199/206 updates remains pending.
+
+## 26 December 2026 — Chapter 12 source-bounded formalisation complete
+
+- Added Section 211(3) positive and negative witnesses for applicability, mandatory application and constitutional limits.
+- Added a Section 212(1) negative witness for a local institutional role outside matters affecting local communities.
+- Reviewed and retained the Section 211 recognition/conditional-functioning model and Section 212 house/council establishment routes.
+- Reclassified all seven Chapter 12 clause records as MODELLED at source-bounded textual scope. Their legal-currency status remains HISTORICAL_SOURCE_ONLY; statutory/current-law and factual review remain open.
+- Updated the audit, remediation queue, canonical coverage register, generated report and the validator/generator guards to reflect the repository's actual MODELLED semantics.
+- Aggregate: 630 MODELLED, 990 PARTIAL and 80 UNASSESSED. Code-only Lean build passed; exact-head integrated CI pending. Next target: Chapter 13, Section 213.
