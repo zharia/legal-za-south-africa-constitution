@@ -260,6 +260,7 @@ structure ProvincialPoliceOversight where
   commissionOfInquiryActuallyAppointed : Prop
   mustMakeRecommendationsToCabinetMember : Prop
   complaintLodgedByProvincialExecutive : Prop
+  complaintConcernsAllegedPoliceMisconductOrOffence : Prop
   independentComplaintsBodyEstablishedByNationalLegislation : Prop
   independentComplaintsBodyInvestigatesProvincialComplaint : Prop
   nationalLawProvidesMunicipalPoliceServiceFramework : Prop
@@ -289,10 +290,13 @@ def ProvincialPoliceOversight.compliant
   p.mustMakeRecommendationsToCabinetMember ∧
   p.independentComplaintsBodyEstablishedByNationalLegislation ∧
   (p.complaintLodgedByProvincialExecutive →
+    p.complaintConcernsAllegedPoliceMisconductOrOffence ∧
     p.independentComplaintsBodyInvestigatesProvincialComplaint) ∧
   p.nationalLawProvidesMunicipalPoliceServiceFramework ∧
   p.intergovernmentalPoliceCoordinationCommitteeEstablished ∧
-  p.provincialLegislatureMayRequireCommissionerToAppear
+  p.provincialLegislatureMayRequireCommissionerToAppear ∧
+  (p.provincialLegislatureActuallyRequiresCommissionerToAppear →
+    p.provincialLegislatureMayRequireCommissionerToAppear)
 
 structure PoliceCommissionerAppointment where
   nationalCommissionerAppointedByPresident : Prop
@@ -680,6 +684,7 @@ def section206_entitlements_without_exercise : ProvincialPoliceOversight where
   commissionOfInquiryActuallyAppointed := False
   mustMakeRecommendationsToCabinetMember := True
   complaintLodgedByProvincialExecutive := False
+  complaintConcernsAllegedPoliceMisconductOrOffence := False
   independentComplaintsBodyEstablishedByNationalLegislation := True
   independentComplaintsBodyInvestigatesProvincialComplaint := False
   nationalLawProvidesMunicipalPoliceServiceFramework := True
@@ -713,6 +718,7 @@ def section206_investigation_route_without_commission :
   commissionOfInquiryActuallyAppointed := False
   mustMakeRecommendationsToCabinetMember := True
   complaintLodgedByProvincialExecutive := False
+  complaintConcernsAllegedPoliceMisconductOrOffence := False
   independentComplaintsBodyEstablishedByNationalLegislation := True
   independentComplaintsBodyInvestigatesProvincialComplaint := False
   nationalLawProvidesMunicipalPoliceServiceFramework := True
