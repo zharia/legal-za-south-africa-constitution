@@ -1933,3 +1933,11 @@ Section 218 now models national, provincial and municipal government guarantees 
 Canonical coverage: 680 MODELLED, 940 PARTIAL, 80 UNASSESSED overall; 639 MODELLED and 940 PARTIAL among 1,579 numbered clauses; 121 standalone unnumbered records comprise 41 MODELLED and 80 UNASSESSED. Chapter 13: 50 MODELLED / 62 PARTIAL. The report generator and aggregate validator now derive and enforce these counts. Current-law/statutory guarantee conditions, actual reports, evidence and independent legal review remain open.
 
 Section 218 model commits: `ad11e9de4fc0712562173ff4603363286c5a3b54`, `d54f2ef11a8a42b0195dd627b601dad6140ebecb`; audit `467f30cc48a2fcb610892b326ed2aeeefe9a4784`; queue `9b073a172101e2553150a4af8f6a1d6f2652ed0c`. Exact-head verification of the complete documentation and generator chain is pending. Next target: Section 219.
+
+## Chapter 13 follow-up — Sections 213, 226 and 230A (27 December 2026)
+
+Section 213 and Section 226 Revenue Fund withdrawal restrictions now apply only when a withdrawal actually occurs; they do not compel withdrawals. Added positive/negative boundary witnesses for Section 213 and an unauthorised-withdrawal counterexample for Section 226.
+
+The review also found that the distinct Section 230A provision had an index and audit entry but no corresponding MunicipalLoan declaration in Finance.lean. Restored the model with the national-legislation compliance condition, current-expenditure bridging limit, purpose-limited future-Council commitment, and prior FFC consideration before enabling national legislation. Added a valid witness and three counterexamples.
+
+The four Section 230A audit and remediation rows, canonical coverage register, Chapter 13 generator, coverage report, formalisation status and golden path are synchronised. Chapter 13 is now 54 MODELLED / 58 PARTIAL; aggregate coverage is 684 MODELLED / 936 PARTIAL / 80 UNASSESSED. All remain HISTORICAL_SOURCE_ONLY. Integrated exact-head CI is pending; the preceding build compiled all 37 Lean targets but stopped at the missing Section 230A declaration guard, now addressed. Continue sequentially at Section 219; then return to Sections 220–230 and complete the remaining 58 PARTIAL records.
