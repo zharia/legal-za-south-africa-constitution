@@ -5004,3 +5004,10 @@ Next canonical work: section 46.
 - Retained the six committee attributes, minority-party participation, proportional party assistance and largest-opposition-leader recognition.
 - Updated all eight Section 116 audit and remediation rows (audit f5febe50c2670300c2a518cd4c6c5a4d93b5cdd3; queue 7cd7d8c0507d8aa705e3570f78574c8a5e5e7c9d).
 - Code commit be05b98c77d44105d8cd21b7ab53e8181f479b8a. Exact-head CI remains pending.
+
+## 26 December 2026 — Section 117 protected-material scope
+
+- Separated immunity for things said in, produced before, and submitted to the provincial legislature or its committees.
+- Retained the derivative-disclosure extension and four distinct liability protections, together with the national-law additional-privileges route and direct remuneration charge.
+- Updated all seven Section 117 audit and remediation rows (audit 440271e60f6e0ef033b9c1ea458a1c6f69baf2ab; queue 8b85d1e133d9af704b8033e01da92cd1bf902dc7).
+- Code commit 311a267f2ed871d0aff5410dab4787085a81931a. Exact-head CI remains pending.
