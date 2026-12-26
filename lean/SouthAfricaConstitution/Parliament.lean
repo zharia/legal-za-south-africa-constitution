@@ -14006,6 +14006,68 @@ theorem section76_amended_bill_requires_referral_to_originating_house :
     section76_amended_bill_not_referred_back_countermodel,
     section76_schedule4_non_money_applicability_witness]
 
+/-- Countermodel: the originating House passes the amended Bill,
+but the Bill is not submitted to the President for assent. -/
+def section76_amended_bill_passed_without_assent_countermodel :
+    Section76InitialBillProcess where
+  applicability := section76_schedule4_non_money_applicability_witness
+  originatedInNationalAssembly := True
+  initialHousePassedBill := True
+  billReferredToNCOP := True
+  billReferredToAssembly := False
+  receivingHouseDecision := .passesWithAmendments
+  unamendedBillSubmittedForAssent := False
+  amendedBillReferredToOriginatingHouse := True
+  originatingHousePassesAmendedBill := True
+  originatingHouseRefusesAmendedBill := False
+  amendedBillSubmittedForAssent := False
+  originalBillReferredToMediation := False
+  amendedBillReferredToMediation := False
+  submittedToPresidentForAssent := False
+
+theorem section76_amended_bill_passage_requires_assent :
+    ¬ section76_amended_bill_passed_without_assent_countermodel.valid := by
+  simp [Section76InitialBillProcess.valid,
+    Section76Applicability.required,
+    Section76Applicability.requiredUnderSubsectionOne,
+    Section76Applicability.requiredUnderSubsectionTwo,
+    Section76Applicability.subsectionThreeTriggers,
+    Section76Applicability.subsectionFourTriggers,
+    Section76Applicability.subsectionFiveTrigger,
+    section76_amended_bill_passed_without_assent_countermodel,
+    section76_schedule4_non_money_applicability_witness]
+
+/-- Countermodel: the originating House both passes and refuses the
+amended Bill; those responses are mutually exclusive. -/
+def section76_conflicting_originating_house_responses_countermodel :
+    Section76InitialBillProcess where
+  applicability := section76_schedule4_non_money_applicability_witness
+  originatedInNationalAssembly := True
+  initialHousePassedBill := True
+  billReferredToNCOP := True
+  billReferredToAssembly := False
+  receivingHouseDecision := .passesWithAmendments
+  unamendedBillSubmittedForAssent := False
+  amendedBillReferredToOriginatingHouse := True
+  originatingHousePassesAmendedBill := True
+  originatingHouseRefusesAmendedBill := True
+  amendedBillSubmittedForAssent := True
+  originalBillReferredToMediation := False
+  amendedBillReferredToMediation := False
+  submittedToPresidentForAssent := True
+
+theorem section76_originating_house_responses_are_exclusive :
+    ¬ section76_conflicting_originating_house_responses_countermodel.valid := by
+  simp [Section76InitialBillProcess.valid,
+    Section76Applicability.required,
+    Section76Applicability.requiredUnderSubsectionOne,
+    Section76Applicability.requiredUnderSubsectionTwo,
+    Section76Applicability.subsectionThreeTriggers,
+    Section76Applicability.subsectionFourTriggers,
+    Section76Applicability.subsectionFiveTrigger,
+    section76_conflicting_originating_house_responses_countermodel,
+    section76_schedule4_non_money_applicability_witness]
+
 /-- Countermodel: rejection is not followed by referral of the original
 Bill to the Mediation Committee. -/
 def section76_rejected_bill_not_referred_to_mediation_countermodel :
