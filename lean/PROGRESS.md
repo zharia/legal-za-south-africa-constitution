@@ -9212,3 +9212,10 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - Added the structural invariant that votesFor cannot exceed totalAssemblyMembers, a theorem deriving the bound from a valid removal, and a countermodel rejecting four supporting votes against a three-member denominator.
 - Preserved the existing threshold theorem's interface by explicitly projecting the original resolution, ground and threshold components after extending the validity conjunction.
 - Code commits: 68a69b33916741b9216d1010e04743ab2a3fdda0 and 28b2405c5e53edf2286baeac2800e9f857c27420. Exact-head Lean verification is pending; Section 89 audit/queue traces will be synchronised after the build.
+
+
+## 26 December 2026 — Section 89 audit/queue synchronisation
+
+- Updated all five Section 89 clause-audit rows and remediation entries with the vote-count bound theorem, impossible-vote countermodel, revised assessment and bounded evidential gap.
+- Audit commit d141f1e8ed6eade98b1e2b51eb0d4461bc21a65c; queue commit cfa5e0527bae2d1bfbf205373ec7b6858e34b083.
+- The exact-head workflow 8074 is queued on the code refinement; workflow 8072 is still running on the prior synchronised documentation head. A final exact-head run on the latest audit/queue head remains required.
