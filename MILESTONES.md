@@ -4745,3 +4745,12 @@ Next canonical work: section 46.
 - Global baseline: 622 MODELLED, 998 PARTIAL, 80 UNASSESSED of 1,700 clause/text records; numbered: 582 MODELLED, 997 PARTIAL. Chapter 4 numbered: 294 MODELLED, 26 PARTIAL.
 - Sections 81–82 have received additional models and are awaiting exact-head CI before promotion. Next after close-out: section 83.
 - Legal currency remains HISTORICAL_SOURCE_ONLY.
+
+
+## 26 December 2026 — Chapter 4 close-out verified; Section 83 refined
+
+- Sections 73–82 are complete at source-bounded semantic scope. Exact-head Lean workflow 7983 passed all 37 targets and repository guards.
+- Reconciled the three unnumbered operative provisions in sections 67, 81 and 82; their audit and canonical unnumbered-register classifications now agree and are MODELLED.
+- New aggregate: 623 MODELLED, 997 PARTIAL, 80 UNASSESSED of 1,700 clause/text records. Numbered: 582 MODELLED, 997 PARTIAL. Chapter 4 audit: 297 MODELLED, 26 PARTIAL; numbered clauses: 294 MODELLED, 26 PARTIAL.
+- Section 83 now separates the President's two titles and five affirmative duties, with an integrated witness and independent omission countermodels. It remains PARTIAL pending exact-head CI and open-textured interpretive review.
+- Next provision: section 84.
