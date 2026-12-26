@@ -427,6 +427,8 @@ structure SouthAfricanHumanRightsCommissionFunctions where
   powerToInvestigateAndReportOnHumanRightsObservance : Prop
   powerToTakeStepsToSecureAppropriateRedress : Prop
   powerToResearchAndEducate : Prop
+  powersRegulatedByNationalLegislation : Prop
+  powersNecessaryToPerformFunctions : Prop
   investigationAndReportingActuallyOccurs : Prop
   redressStepsActuallyTaken : Prop
   researchOrEducationActuallyOccurs : Prop
@@ -444,7 +446,9 @@ def SouthAfricanHumanRightsCommissionFunctions.compliant
   h.annualInformationRequest.valid ∧
   h.powerToInvestigateAndReportOnHumanRightsObservance ∧
   h.powerToTakeStepsToSecureAppropriateRedress ∧
-  h.powerToResearchAndEducate
+  h.powerToResearchAndEducate ∧
+  h.powersRegulatedByNationalLegislation ∧
+  h.powersNecessaryToPerformFunctions
 
 /-- Section 184(4): statutory additions attach if national legislation
 prescribes them; the Constitution does not require an additional statutory
@@ -472,6 +476,8 @@ def section184_powers_without_current_exercise :
   powerToInvestigateAndReportOnHumanRightsObservance := True
   powerToTakeStepsToSecureAppropriateRedress := True
   powerToResearchAndEducate := True
+  powersRegulatedByNationalLegislation := True
+  powersNecessaryToPerformFunctions := True
   investigationAndReportingActuallyOccurs := False
   redressStepsActuallyTaken := False
   researchOrEducationActuallyOccurs := False
@@ -487,6 +493,39 @@ theorem section184_power_does_not_compel_exercise :
     Section184AnnualInformationRequest.valid,
     section184_complete_annual_information_request,
     section184AnnualInformation,
+    section184_powers_without_current_exercise]
+
+theorem section184_powers_require_regulation_and_functional_necessity
+    (h : SouthAfricanHumanRightsCommissionFunctions) (proof : h.compliant) :
+    h.powersRegulatedByNationalLegislation ∧
+      h.powersNecessaryToPerformFunctions := by
+  rcases proof with ⟨_, _, _, _, _, _, _, hRegulated, hNecessary⟩
+  exact ⟨hRegulated, hNecessary⟩
+
+def section184_powers_without_statutory_regulation :=
+  { section184_powers_without_current_exercise with
+    powersRegulatedByNationalLegislation := False }
+
+theorem section184_powers_require_national_legislative_regulation :
+    ¬ section184_powers_without_statutory_regulation.compliant := by
+  simp [SouthAfricanHumanRightsCommissionFunctions.compliant,
+    Section184AnnualInformationRequest.valid,
+    section184_complete_annual_information_request,
+    section184AnnualInformation,
+    section184_powers_without_statutory_regulation,
+    section184_powers_without_current_exercise]
+
+def section184_powers_not_necessary_for_functions :=
+  { section184_powers_without_current_exercise with
+    powersNecessaryToPerformFunctions := False }
+
+theorem section184_powers_must_be_necessary_to_perform_functions :
+    ¬ section184_powers_not_necessary_for_functions.compliant := by
+  simp [SouthAfricanHumanRightsCommissionFunctions.compliant,
+    Section184AnnualInformationRequest.valid,
+    section184_complete_annual_information_request,
+    section184AnnualInformation,
+    section184_powers_not_necessary_for_functions,
     section184_powers_without_current_exercise]
 
 /-- Section 189: the Auditor-General's term is fixed and non-renewable,
