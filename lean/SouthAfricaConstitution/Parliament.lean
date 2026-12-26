@@ -14606,10 +14606,13 @@ theorem section76_2_g_assembly_amended_version_requires_council_pass
     (hCouncilPassed : m.councilPassesVersion) :
     ¬ m.billLapses := by
   have hRule := h.2.2 hAgreed
-  have hRule' : m.councilPassesVersion → ¬ m.billLapses := by
+  have hRule' :
+      (m.councilPassesVersion → ¬ m.billLapses) ∧
+      (¬ m.councilPassesVersion →
+        (m.billLapses ↔ ¬ m.nationalAssemblyRepassesWithTwoThirds)) := by
     simpa [Section76BillMediation.outcomeRule, hCouncilOrigin, hOutcome]
       using hRule
-  exact hRule' hCouncilPassed
+  exact hRule'.1 hCouncilPassed
 
 /-- Section 76(2)(j) imports subsection (1)(i): if the Council does
 not pass the Assembly-amended version, the Bill lapses unless the Assembly
@@ -14728,7 +14731,8 @@ theorem section76_2_f_j_council_version_fails_unless_original_bill_repassed
   have hRule := h.2.2 hAgreed
   have hRule' :
       (m.nationalAssemblyPassesVersion → ¬ m.billLapses) ∧
-      (¬ m.nationalAssemblyPassesVersion → m.billLapses) := by
+      (¬ m.nationalAssemblyPassesVersion →
+        (m.billLapses ↔ ¬ m.nationalAssemblyRepassesOriginalBillWithTwoThirds)) := by
     simpa [Section76BillMediation.outcomeRule, hCouncilOrigin, hOutcome]
       using hRule
   exact hRule'.2 hAssemblyDidNotPass
@@ -14986,6 +14990,7 @@ def section76_2_j_alternative_version_without_fallback_countermodel :
 theorem section76_2_j_alternative_version_without_fallback_is_invalid :
     ¬ section76_2_j_alternative_version_without_fallback_countermodel.valid := by
   simp [Section76BillMediation.valid, Section76BillMediation.outcomeRule,
+    Section76BillMediation.alternativeVersionFallback,
     section76_2_j_alternative_version_without_fallback_countermodel]
 
 /-- Section 76(1)(f)–(j): a failed required House vote cannot leave an
