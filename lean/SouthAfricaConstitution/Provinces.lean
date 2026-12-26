@@ -831,6 +831,43 @@ theorem section125_authority_without_capacity_is_invalid :
   simp [ProvincialExecutiveCapacity.valid,
     section125_authority_without_capacity_countermodel]
 
+/-- The Schedule 4/5 route is unavailable where the Constitution or an
+Act of Parliament provides otherwise, even if the province has capacity. -/
+def section125_schedule_implementation_with_constitutional_exception :
+    ProvincialExecutiveCapacity where
+  exercisesSection125_2bExecutiveAuthority := True
+  functionWithinSchedule4Or5FunctionalArea := True
+  constitutionOrActProvidesOtherwise := True
+  administrativeCapacityForFunction := True
+  nationalGovernmentAssistsCapacityDevelopment := True
+  capacityDisputeExists := False
+  capacityDisputeReferredToNCOP := False
+  daysToResolveDisputeAfterReferral := 0
+
+theorem section125_schedule_implementation_with_exception_is_invalid :
+    ¬ section125_schedule_implementation_with_constitutional_exception.valid := by
+  simp [ProvincialExecutiveCapacity.valid,
+    section125_schedule_implementation_with_constitutional_exception]
+
+/-- The Schedule 4/5 implementation route is valid where the matter is
+within the schedules, no constitutional/statutory exception applies, and
+the province has administrative capacity. -/
+def section125_schedule_implementation_with_capacity :
+    ProvincialExecutiveCapacity where
+  exercisesSection125_2bExecutiveAuthority := True
+  functionWithinSchedule4Or5FunctionalArea := True
+  constitutionOrActProvidesOtherwise := False
+  administrativeCapacityForFunction := True
+  nationalGovernmentAssistsCapacityDevelopment := True
+  capacityDisputeExists := False
+  capacityDisputeReferredToNCOP := False
+  daysToResolveDisputeAfterReferral := 0
+
+theorem section125_schedule_implementation_with_capacity_is_valid :
+    section125_schedule_implementation_with_capacity.valid := by
+  simp [ProvincialExecutiveCapacity.valid,
+    section125_schedule_implementation_with_capacity]
+
 /-- A capacity dispute is validly resolved at the outer 30-day
 constitutional limit when it is referred to the NCOP. -/
 def section125_capacity_dispute_resolved_on_day_30 : ProvincialExecutiveCapacity where
