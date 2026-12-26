@@ -2437,6 +2437,29 @@ theorem section135_mec_begins_without_oath_is_invalid :
   simp [ProvincialExecutiveCouncilGovernance.valid,
     section135_mec_begins_without_oath]
 
+/-- A council-wide assertion that the Premier assigns functions cannot
+cure a roster entry for which no powers or functions were assigned. -/
+def section132_one_mec_without_assigned_functions :
+    ProvincialExecutiveCouncilGovernance :=
+  { section132_five_mec_council with
+    members := List.replicate 4 section135_valid_mec_appointment ++
+      [{ section135_valid_mec_appointment with
+        powersAndFunctionsAssignedByPremier := False }] }
+
+theorem section132_one_mec_without_assigned_functions_is_invalid :
+    ¬ section132_one_mec_without_assigned_functions.valid := by
+  simp [ProvincialExecutiveCouncilGovernance.valid,
+    ProvincialMECAppointment.governanceValid,
+    section132_one_mec_without_assigned_functions,
+    section132_five_mec_council,
+    section135_valid_mec_appointment,
+    section135_valid_mec_schedule2_oath_event,
+    Schedule2OathEvent.valid,
+    Schedule2OathCommitment.matchesOffice,
+    Schedule2OathCommitment.compliant,
+    ExecutiveOfficeOathCommitment.compliant,
+    Schedule2Invocation.valid]
+
 theorem section132_premier_assigns_functions_and_may_dismiss
     (c : ProvincialExecutiveCouncilGovernance)
     (h : c.valid) :
@@ -2648,6 +2671,29 @@ theorem section136_mec_undertakes_other_paid_work_is_invalid :
     ¬ section136_mec_undertakes_other_paid_work.valid := by
   simp [ProvincialExecutiveCouncilGovernance.valid,
     section136_mec_undertakes_other_paid_work, section132_five_mec_council]
+
+/-- The ethics prohibitions apply to each MEC, not merely to an
+aggregate council-level status. -/
+def section136_one_mec_undertakes_other_paid_work :
+    ProvincialExecutiveCouncilGovernance :=
+  { section132_five_mec_council with
+    members := List.replicate 4 section135_valid_mec_appointment ++
+      [{ section135_valid_mec_appointment with
+        undertakesNoOtherPaidWork := False }] }
+
+theorem section136_one_mec_undertakes_other_paid_work_is_invalid :
+    ¬ section136_one_mec_undertakes_other_paid_work.valid := by
+  simp [ProvincialExecutiveCouncilGovernance.valid,
+    ProvincialMECAppointment.governanceValid,
+    section136_one_mec_undertakes_other_paid_work,
+    section132_five_mec_council,
+    section135_valid_mec_appointment,
+    section135_valid_mec_schedule2_oath_event,
+    Schedule2OathEvent.valid,
+    Schedule2OathCommitment.matchesOffice,
+    Schedule2OathCommitment.compliant,
+    ExecutiveOfficeOathCommitment.compliant,
+    Schedule2Invocation.valid]
 
 /-- Section 136(2)(b): conduct inconsistent with the MEC's office is
 prohibited. -/
