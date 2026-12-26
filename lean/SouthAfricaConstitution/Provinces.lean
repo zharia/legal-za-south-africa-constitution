@@ -613,8 +613,20 @@ def provincialExecutiveFunctions : List ProvincialExecutiveFunction :=
   , .prepareAndInitiateProvincialLegislation
   , .otherConstitutionalOrStatutoryFunction ]
 
+theorem section125_executive_function_catalogue_is_closed :
+    provincialExecutiveFunctions.length = 7 ∧
+    provincialExecutiveFunctions.Nodup := by
+  constructor <;> decide
+
+theorem section125_each_executive_function_category_is_enumerated
+    (f : ProvincialExecutiveFunction) :
+    f ∈ provincialExecutiveFunctions := by
+  cases f <;> simp [provincialExecutiveFunctions]
+
 structure ProvincialExecutiveCapacity where
   exercisesSection125_2bExecutiveAuthority : Prop
+  functionWithinSchedule4Or5FunctionalArea : Prop
+  constitutionOrActProvidesOtherwise : Prop
   administrativeCapacityForFunction : Prop
   nationalGovernmentAssistsCapacityDevelopment : Prop
   capacityDisputeExists : Prop
@@ -624,7 +636,9 @@ structure ProvincialExecutiveCapacity where
 def ProvincialExecutiveCapacity.valid
     (c : ProvincialExecutiveCapacity) : Prop :=
   (c.exercisesSection125_2bExecutiveAuthority →
-    c.administrativeCapacityForFunction) ∧
+    (c.functionWithinSchedule4Or5FunctionalArea ∧
+     ¬ c.constitutionOrActProvidesOtherwise ∧
+     c.administrativeCapacityForFunction)) ∧
   c.nationalGovernmentAssistsCapacityDevelopment ∧
   (c.capacityDisputeExists →
     c.capacityDisputeReferredToNCOP ∧
@@ -753,11 +767,20 @@ theorem section125_authority_is_exercised_with_executive_council
     (a : ProvincialExecutiveAuthority) (h : a.valid) :
     a.exercisedWithExecutiveCouncil := h.2.1
 
+theorem section125_schedule4_or_5_function_requires_area_no_exception_and_capacity
+    (c : ProvincialExecutiveCapacity) (h : c.valid)
+    (hExercisesAuthority : c.exercisesSection125_2bExecutiveAuthority) :
+    c.functionWithinSchedule4Or5FunctionalArea ∧
+    ¬ c.constitutionOrActProvidesOtherwise ∧
+    c.administrativeCapacityForFunction :=
+  h.1 hExercisesAuthority
+
 theorem section125_schedule4_or_5_function_requires_capacity
     (c : ProvincialExecutiveCapacity) (h : c.valid)
     (hExercisesAuthority : c.exercisesSection125_2bExecutiveAuthority) :
     c.administrativeCapacityForFunction :=
-  h.1 hExercisesAuthority
+  (section125_schedule4_or_5_function_requires_area_no_exception_and_capacity
+    c h hExercisesAuthority).2.2
 
 theorem section125_national_government_must_assist_capacity_development
     (c : ProvincialExecutiveCapacity) (h : c.valid) :
@@ -776,6 +799,8 @@ section 125(2)(b) executive authority without that capacity. -/
 def section125_no_capacity_no_authority_countermodel :
     ProvincialExecutiveCapacity where
   exercisesSection125_2bExecutiveAuthority := False
+  functionWithinSchedule4Or5FunctionalArea := False
+  constitutionOrActProvidesOtherwise := False
   administrativeCapacityForFunction := False
   nationalGovernmentAssistsCapacityDevelopment := True
   capacityDisputeExists := False
@@ -793,6 +818,8 @@ responsibility. -/
 def section125_authority_without_capacity_countermodel :
     ProvincialExecutiveCapacity where
   exercisesSection125_2bExecutiveAuthority := True
+  functionWithinSchedule4Or5FunctionalArea := True
+  constitutionOrActProvidesOtherwise := False
   administrativeCapacityForFunction := False
   nationalGovernmentAssistsCapacityDevelopment := True
   capacityDisputeExists := False
@@ -808,6 +835,8 @@ theorem section125_authority_without_capacity_is_invalid :
 constitutional limit when it is referred to the NCOP. -/
 def section125_capacity_dispute_resolved_on_day_30 : ProvincialExecutiveCapacity where
   exercisesSection125_2bExecutiveAuthority := False
+  functionWithinSchedule4Or5FunctionalArea := False
+  constitutionOrActProvidesOtherwise := False
   administrativeCapacityForFunction := False
   nationalGovernmentAssistsCapacityDevelopment := True
   capacityDisputeExists := True
@@ -823,6 +852,8 @@ theorem section125_capacity_dispute_resolved_on_day_30_is_valid :
 invalid under section 125(3). -/
 def section125_capacity_dispute_resolved_on_day_31 : ProvincialExecutiveCapacity where
   exercisesSection125_2bExecutiveAuthority := False
+  functionWithinSchedule4Or5FunctionalArea := False
+  constitutionOrActProvidesOtherwise := False
   administrativeCapacityForFunction := False
   nationalGovernmentAssistsCapacityDevelopment := True
   capacityDisputeExists := True
@@ -838,6 +869,8 @@ theorem section125_capacity_dispute_resolved_on_day_31_is_invalid :
 outside the NCOP referral route specified in section 125(3). -/
 def section125_capacity_dispute_not_referred_to_ncop : ProvincialExecutiveCapacity where
   exercisesSection125_2bExecutiveAuthority := False
+  functionWithinSchedule4Or5FunctionalArea := False
+  constitutionOrActProvidesOtherwise := False
   administrativeCapacityForFunction := False
   nationalGovernmentAssistsCapacityDevelopment := True
   capacityDisputeExists := True
