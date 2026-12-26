@@ -52,7 +52,8 @@ structure SecurityServiceConduct where
   doesNotPrejudiceLegitimatePartyInterests : Prop
   doesNotPartisanlyFurtherPartyInterests : Prop
   singleLawfulDefenceForce : Prop
-  singlePoliceService : Prop
+  defenceForceCount : Nat
+  policeServiceCount : Nat
   intelligenceServicesEstablishedInTermsOfConstitution : Prop
   multiPartyParliamentaryOversight : Prop
 
@@ -67,7 +68,8 @@ def SecurityServiceConduct.compliant
   s.doesNotPrejudiceLegitimatePartyInterests ∧
   s.doesNotPartisanlyFurtherPartyInterests ∧
   s.singleLawfulDefenceForce ∧
-  s.singlePoliceService ∧
+  s.defenceForceCount = 1 ∧
+  s.policeServiceCount = 1 ∧
   s.intelligenceServicesEstablishedInTermsOfConstitution ∧
   s.multiPartyParliamentaryOversight
 
@@ -542,7 +544,8 @@ theorem section199_security_service_conduct
     s.doesNotPrejudiceLegitimatePartyInterests ∧
     s.doesNotPartisanlyFurtherPartyInterests ∧
     s.singleLawfulDefenceForce ∧
-    s.singlePoliceService ∧
+    s.defenceForceCount = 1 ∧
+    s.policeServiceCount = 1 ∧
     s.intelligenceServicesEstablishedInTermsOfConstitution ∧
     s.multiPartyParliamentaryOversight := h
 
