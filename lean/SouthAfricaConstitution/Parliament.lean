@@ -12168,9 +12168,6 @@ def section74_detailed_ncop_approval_process_baseline :
     particularsSubmittedToNCOPForPublicDebate := False
     submissionCompliesWithNCOPRules := False }
 
-/-- Section 74(5)(a): an intended amendment Bill cannot proceed without
-Gazette publication of the proposed particulars. -/
-
 /-- The non-NCOP route is a positive witness for the complete detailed
 publication, consultation, tabling and sitting-time process. -/
 theorem section74_detailed_public_process_baseline_is_valid :
@@ -12196,6 +12193,8 @@ theorem section74_detailed_ncop_approval_process_baseline_is_valid :
     ConstitutionalAmendmentVote.otherAmendmentNCOPApprovalTrigger,
     ConstitutionalAmendmentVote.provinceThresholdMet]
 
+/-- Section 74(5)(a): an intended amendment Bill cannot proceed without
+Gazette publication of the proposed particulars. -/
 def section74_5_missing_gazette_publication_countermodel :
     Section74DetailedPublicProcess :=
   { section74_detailed_public_process_baseline with
