@@ -1614,3 +1614,8 @@ Section 86 is now active. Source comparison identified two missing express condi
 
 Next: verify workflow 8026, update the three Section 86 audit and remediation rows with the new declarations, then run exact-head CI on the synchronised head. Keep all legal-currency classifications HISTORICAL_SOURCE_ONLY. Section 87 follows section 86.
 
+
+
+## Section 86 audit guard correction
+
+Workflow 8046 compiled all 37 Lean targets, then failed the Chapter 5 audit guard because two field references were qualified with the structure name instead of using the actual field identifiers. The audit and queue now use candidateIsWomanOrMan and vacancyElectionTimeAndDateDeterminedByChiefJustice. Model semantics are unchanged. Corrections: audit 2ec7ffe4585a313bb518ce8fb2e17be19dd36478; queue 3cd1ea6ea4252c894cf190742db2cf3a903acd35. Run exact-head CI on the corrected synchronised head before proceeding to section 87.
