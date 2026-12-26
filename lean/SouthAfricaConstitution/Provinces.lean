@@ -3702,7 +3702,8 @@ structure ProvincialBoundaryRedetermination where
   measuresRegulateConsequencesWithinReasonableTime : Prop
   implementingActEnacted : Prop
   implementingActImplemented : Prop
-  implementingActMayPrecedeAmendmentTakingEffect : Prop
+  implementingActEnactedBeforeAmendmentTakesEffect : Prop
+  implementingActImplementedBeforeAmendmentTakesEffect : Prop
   amendmentHasTakenEffect : Prop
   transferInTermsOfImplementingAct : Prop
   transfersProvincialFunctions : Prop
@@ -3726,10 +3727,15 @@ def ProvincialBoundaryRedetermination.valid
        r.measuresRegulatePracticalConsequences ∧
        r.measuresRegulateOtherConsequences ∧
        r.measuresRegulateConsequencesWithinReasonableTime))) ∧
-  (r.implementingActMayPrecedeAmendmentTakingEffect →
-    (r.implementingActEnacted ∧ r.implementingActImplemented)) ∧
-  (r.transferInTermsOfImplementingAct ∧ r.hasTransfer →
-    r.amendmentHasTakenEffect)
+  (r.implementingActEnactedBeforeAmendmentTakesEffect →
+    (r.actProvidesForConsequenceMeasures ∧ r.implementingActEnacted)) ∧
+  (r.implementingActImplementedBeforeAmendmentTakesEffect →
+    (r.actProvidesForConsequenceMeasures ∧ r.implementingActEnacted ∧
+      r.implementingActImplemented)) ∧
+  (r.hasTransfer →
+    (r.actProvidesForConsequenceMeasures ∧
+      r.transferInTermsOfImplementingAct ∧
+      r.amendmentHasTakenEffect))
 
 theorem section103_nine_constitutional_provinces :
     provinces.length = 9 := by rfl
@@ -3752,9 +3758,102 @@ theorem section103_consequence_measures_preserve_all_express_categories
 theorem section103_transfer_waits_for_amendment
     (r : ProvincialBoundaryRedetermination)
     (h : r.valid)
-    (hTransfer : r.transferInTermsOfImplementingAct ∧ r.hasTransfer) :
-    r.amendmentHasTakenEffect :=
-  h.2.2 hTransfer
+    (hTransfer : r.hasTransfer) :
+    r.actProvidesForConsequenceMeasures ∧
+      r.transferInTermsOfImplementingAct ∧
+      r.amendmentHasTakenEffect :=
+  h.2.2.2 hTransfer
+
+/-- Section 103(3)(b): the implementing Act may be enacted and implemented
+before the constitutional amendment takes effect, provided that no
+provincial assets, functions, rights, obligations, duties or liabilities
+are transferred until the amendment is effective. -/
+def section103_advance_implementing_act_before_amendment :
+    ProvincialBoundaryRedetermination where
+  geographicalAreaRedeterminedByConstitutionalAmendment := True
+  actProvidesForConsequenceMeasures := True
+  measuresRegulateLegalConsequences := True
+  measuresRegulatePracticalConsequences := True
+  measuresRegulateOtherConsequences := True
+  measuresRegulateConsequencesWithinReasonableTime := True
+  implementingActEnacted := True
+  implementingActImplemented := True
+  implementingActEnactedBeforeAmendmentTakesEffect := True
+  implementingActImplementedBeforeAmendmentTakesEffect := True
+  amendmentHasTakenEffect := False
+  transferInTermsOfImplementingAct := False
+  transfersProvincialFunctions := False
+  transfersProvincialAssets := False
+  transfersProvincialRights := False
+  transfersProvincialObligations := False
+  transfersProvincialDuties := False
+  transfersProvincialLiabilities := False
+
+theorem section103_advance_implementing_act_is_permitted :
+    section103_advance_implementing_act_before_amendment.valid := by
+  simp [ProvincialBoundaryRedetermination.valid,
+    ProvincialBoundaryRedetermination.hasTransfer,
+    section103_advance_implementing_act_before_amendment]
+
+/-- Countermodel: a transfer of provincial functions before the
+constitutional amendment takes effect is invalid, even if made under the
+implementing Act. -/
+def section103_transfer_before_amendment_effect :
+    ProvincialBoundaryRedetermination where
+  geographicalAreaRedeterminedByConstitutionalAmendment := True
+  actProvidesForConsequenceMeasures := True
+  measuresRegulateLegalConsequences := True
+  measuresRegulatePracticalConsequences := True
+  measuresRegulateOtherConsequences := True
+  measuresRegulateConsequencesWithinReasonableTime := True
+  implementingActEnacted := True
+  implementingActImplemented := True
+  implementingActEnactedBeforeAmendmentTakesEffect := True
+  implementingActImplementedBeforeAmendmentTakesEffect := True
+  amendmentHasTakenEffect := False
+  transferInTermsOfImplementingAct := True
+  transfersProvincialFunctions := True
+  transfersProvincialAssets := False
+  transfersProvincialRights := False
+  transfersProvincialObligations := False
+  transfersProvincialDuties := False
+  transfersProvincialLiabilities := False
+
+theorem section103_transfer_before_amendment_effect_is_invalid :
+    ¬ section103_transfer_before_amendment_effect.valid := by
+  simp [ProvincialBoundaryRedetermination.valid,
+    ProvincialBoundaryRedetermination.hasTransfer,
+    section103_transfer_before_amendment_effect]
+
+/-- Countermodel: provincial transfers must be made in terms of the
+implementing Act, not merely after the constitutional amendment takes
+effect. -/
+def section103_transfer_outside_implementing_act :
+    ProvincialBoundaryRedetermination where
+  geographicalAreaRedeterminedByConstitutionalAmendment := True
+  actProvidesForConsequenceMeasures := True
+  measuresRegulateLegalConsequences := True
+  measuresRegulatePracticalConsequences := True
+  measuresRegulateOtherConsequences := True
+  measuresRegulateConsequencesWithinReasonableTime := True
+  implementingActEnacted := True
+  implementingActImplemented := True
+  implementingActEnactedBeforeAmendmentTakesEffect := False
+  implementingActImplementedBeforeAmendmentTakesEffect := False
+  amendmentHasTakenEffect := True
+  transferInTermsOfImplementingAct := False
+  transfersProvincialFunctions := True
+  transfersProvincialAssets := False
+  transfersProvincialRights := False
+  transfersProvincialObligations := False
+  transfersProvincialDuties := False
+  transfersProvincialLiabilities := False
+
+theorem section103_transfer_outside_implementing_act_is_invalid :
+    ¬ section103_transfer_outside_implementing_act.valid := by
+  simp [ProvincialBoundaryRedetermination.valid,
+    ProvincialBoundaryRedetermination.hasTransfer,
+    section103_transfer_outside_implementing_act]
 
 /-- The Twelfth Amendment had split commencement. Section 103(3), including
 the advance enactment/implementation authority in paragraph (b), took effect
