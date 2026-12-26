@@ -14300,8 +14300,7 @@ theorem section76_5_e_i_j_exact_two_thirds_is_valid :
   simp [Section76ConstitutionalOfficeBearerVote.valid,
     section76_5_e_i_j_exact_two_thirds_witness]
 
-/-- Section 76 mediation outcomes and the distinct Assembly-originated
-two-thirds fallback versus the NCOP-originated lapse rule. -/
+/-- Section 76 mediation outcomes, the 30-day deadline rule, and the subsection (1)(i)/(j) fallback imported for subsection (2) by paragraph (j). -/
 inductive MediatedBillVersion where
   | nationalAssemblyVersion
   | councilVersion
@@ -14371,9 +14370,9 @@ def Section76BillMediation.valid (m : Section76BillMediation) : Prop :=
       else m.billLapses)) ∧
   (m.mediationCommitteeAgreed → m.outcomeRule)
 
-/-- Section 76(1)(k) and (2)(f)–(h): assent follows only after
-the required House passage for the agreed version, or the Assembly's
-two-thirds fallback after an Assembly-originated mediation deadline. -/
+/-- Section 76(1)(k) and (2)(f)–(j): assent follows only after the required
+House passage for the agreed version or a two-thirds fallback expressly
+available under subsection (1), including the import in subsection (2)(j). -/
 structure Section76BillAssent where
   mediation : Section76BillMediation
   submittedToPresidentForAssent : Prop
@@ -14754,45 +14753,21 @@ theorem section76_1_h_j_alternative_version_requires_both_houses_or_fallback
       using hRule
   exact hRule'.2 hSomeHouseDidNotPass
 
-/-- Countermodel: a two-thirds Assembly vote cannot rescue an
-NCOP-originated Bill after the Assembly fails to pass the version referred
-under subsection (2). The subsection (1)(i)/(j) exceptions do not migrate
-into the subsection (2) route. -/
-def section76_2_no_two_thirds_fallback_countermodel :
-    Section76BillAssent where
-  mediation :=
-    { originatedInNationalAssembly := false
-      mediationCommitteeAgreed := True
-      daysInMediation := 20
-      outcome := .councilVersion
-      nationalAssemblyPassesVersion := False
-      councilPassesVersion := True
-      nationalAssemblyRepassesWithTwoThirds := True
-      nationalAssemblyRepassesOriginalBillWithTwoThirds := True
-      billLapses := False }
-  submittedToPresidentForAssent := True
-
-theorem section76_2_two_thirds_fallback_is_not_available :
-    ¬ section76_2_no_two_thirds_fallback_countermodel.valid := by
-  simp [Section76BillAssent.valid,
-    Section76BillMediation.valid,
-    Section76BillMediation.outcomeRule,
-    Section76BillMediation.assentCondition,
-    section76_2_no_two_thirds_fallback_countermodel]
-
-/-- A failed Council vote on a subsection (2)(f) version causes lapse;
-there is no Assembly two-thirds override in subsection (2). -/
-theorem section76_2_f_failure_causes_lapse_without_fallback
+/-- Section 76(2)(j) imports subsection (1)(i): a failed Council
+vote on the Assembly version causes lapse unless the Assembly repasses that
+version with two-thirds support. -/
+theorem section76_2_f_j_failure_lapses_unless_two_thirds
     (m : Section76BillMediation) (h : m.valid)
     (hCouncilOrigin : m.originatedInNationalAssembly = false)
     (hAgreed : m.mediationCommitteeAgreed)
     (hOutcome : m.outcome = .nationalAssemblyVersion)
     (hCouncilDidNotPass : ¬ m.councilPassesVersion) :
-    m.billLapses := by
+    m.billLapses ↔ ¬ m.nationalAssemblyRepassesWithTwoThirds := by
   have hRule := h.2.2 hAgreed
   have hRule' :
       (m.councilPassesVersion → ¬ m.billLapses) ∧
-      (¬ m.councilPassesVersion → m.billLapses) := by
+      (¬ m.councilPassesVersion →
+        (m.billLapses ↔ ¬ m.nationalAssemblyRepassesWithTwoThirds)) := by
     simpa [Section76BillMediation.outcomeRule, hCouncilOrigin, hOutcome]
       using hRule
   exact hRule'.2 hCouncilDidNotPass
