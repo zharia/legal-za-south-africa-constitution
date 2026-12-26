@@ -391,6 +391,7 @@ structure IntelligenceOversight where
   nationalLegislationRegulatesObjectsPowersAndFunctions : Prop
   servicesCoordinated : Prop
   civilianInspectorAppointedByPresident : Prop
+  inspectorApprovedByNationalAssemblyResolution : Prop
   inspectorVotesFor : Nat
   totalAssemblyMembers : Nat
 
@@ -398,6 +399,7 @@ def IntelligenceOversight.compliant
     (i : IntelligenceOversight) : Prop :=
   i.nationalLegislationRegulatesObjectsPowersAndFunctions ∧
   i.servicesCoordinated ∧ i.civilianInspectorAppointedByPresident ∧
+  i.inspectorApprovedByNationalAssemblyResolution ∧
   0 < i.totalAssemblyMembers ∧
   i.inspectorVotesFor ≤ i.totalAssemblyMembers ∧
   i.inspectorVotesFor * 3 ≥ i.totalAssemblyMembers * 2
@@ -668,9 +670,51 @@ theorem section210_intelligence_oversight
     (i : IntelligenceOversight) (h : i.compliant) :
     i.nationalLegislationRegulatesObjectsPowersAndFunctions ∧
     i.servicesCoordinated ∧ i.civilianInspectorAppointedByPresident ∧
+    i.inspectorApprovedByNationalAssemblyResolution ∧
     0 < i.totalAssemblyMembers ∧
     i.inspectorVotesFor ≤ i.totalAssemblyMembers ∧
     i.inspectorVotesFor * 3 ≥ i.totalAssemblyMembers * 2 := h
 
+def section210_valid_inspector_approval :
+    IntelligenceOversight where
+  nationalLegislationRegulatesObjectsPowersAndFunctions := True
+  servicesCoordinated := True
+  civilianInspectorAppointedByPresident := True
+  inspectorApprovedByNationalAssemblyResolution := True
+  inspectorVotesFor := 267
+  totalAssemblyMembers := 400
+
+theorem section210_inspector_approval_requires_two_thirds_resolution :
+    section210_valid_inspector_approval.compliant := by
+  decide [IntelligenceOversight.compliant,
+    section210_valid_inspector_approval]
+
+def section210_inspector_without_assembly_resolution :
+    IntelligenceOversight where
+  nationalLegislationRegulatesObjectsPowersAndFunctions := True
+  servicesCoordinated := True
+  civilianInspectorAppointedByPresident := True
+  inspectorApprovedByNationalAssemblyResolution := False
+  inspectorVotesFor := 267
+  totalAssemblyMembers := 400
+
+theorem section210_inspector_appointment_alone_is_insufficient :
+    ¬ section210_inspector_without_assembly_resolution.compliant := by
+  simp [IntelligenceOversight.compliant,
+    section210_inspector_without_assembly_resolution]
+
+def section210_inspector_below_two_thirds :
+    IntelligenceOversight where
+  nationalLegislationRegulatesObjectsPowersAndFunctions := True
+  servicesCoordinated := True
+  civilianInspectorAppointedByPresident := True
+  inspectorApprovedByNationalAssemblyResolution := True
+  inspectorVotesFor := 266
+  totalAssemblyMembers := 400
+
+theorem section210_inspector_requires_two_thirds_support :
+    ¬ section210_inspector_below_two_thirds.compliant := by
+  decide [IntelligenceOversight.compliant,
+    section210_inspector_below_two_thirds]
 
 end SouthAfricaConstitution.SecurityServices
