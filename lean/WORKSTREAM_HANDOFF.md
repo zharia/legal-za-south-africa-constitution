@@ -1624,3 +1624,8 @@ Workflow 8046 compiled all 37 Lean targets, then failed the Chapter 5 audit guar
 ## Current continuation — Chapter 5, Section 88
 
 Section 86 exact-head verification passed on workflow 8052, including the corrected Chapter 5 audit and remediation queue. Section 87's oath and solemn-affirmation witnesses passed workflow 8053; the oath-only closing clause is not imposed on affirmation. Section 87 audit/queue references are synchronised. Final exact-head verification of the latest documentation/audit head is pending. Next source unit: section 88 — Presidential term of office.
+
+
+## Current continuation — Chapter 5, Section 88
+
+Section 86's corrected source model and audit passed workflow 8052; Section 87's oath and solemn-affirmation witnesses passed workflow 8053. Section 88 now constrains a counted partial-vacancy period to an actual vacancy-filling election and includes a countermodel rejecting a counted interval without such an election. Workflow 8061 exposed a stale proof projection after the new condition was added; corrected in c051f17750359547fd7099ae42c83a237531f834. Exact-head verification is pending. Synchronise the two Section 88 audit/queue rows after the corrected build. Next source unit after Section 88: section 89.
