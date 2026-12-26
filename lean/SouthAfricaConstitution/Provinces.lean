@@ -3965,7 +3965,7 @@ absence ground is conditional on the legislature's rules and orders
 prescribing loss for the relevant circumstances. -/
 def ProvincialLegislatureMembership.lossRuleValid
     (m : ProvincialLegislatureMembership) : Prop :=
-  m.lossGrounds → m.membershipLost
+  m.membershipLost ↔ m.lossGrounds
 
 /-- Section 106(4): a vacancy, when it exists, must be filled under national
 legislation. The model does not invent the statutory filling mechanism. -/
@@ -4019,7 +4019,54 @@ theorem section106_enumerated_membership_loss_grounds_are_sufficient
     (m : ProvincialLegislatureMembership)
     (h : m.lossRuleValid)
     (hGround : m.lossGrounds) :
-    m.membershipLost := h hGround
+    m.membershipLost := h.1 hGround
+
+/-- Section 106(3) is exhaustive: membership may not be terminated
+without one of the three constitutionally listed grounds. -/
+theorem section106_membership_loss_requires_listed_ground
+    (m : ProvincialLegislatureMembership)
+    (h : m.lossRuleValid)
+    (hLost : m.membershipLost) :
+    m.lossGrounds := h.2 hLost
+
+/-- Countermodel: a legislature cannot terminate membership when the
+member remains eligible, has no disqualifying absence, and remains a member
+of the nominating party. -/
+def section106_membership_lost_without_listed_ground :
+    ProvincialLegislatureMembership where
+  citizenAndQualifiedToVoteForNationalAssembly := True
+  appointedByState := False
+  inServiceOfState := False
+  remuneratedForStateAppointmentOrService := False
+  premierOrExecutiveCouncilMember := False
+  compatibleOfficeFunctions := False
+  compatibleOfficeDeclaredByNationalLegislation := False
+  nationalAssemblyMember := False
+  permanentNCOPDelegate := False
+  municipalCouncillor := False
+  unrehabilitatedInsolvent := False
+  declaredOfUnsoundMindByCourtOfRepublic := False
+  convictedAfterSectionTookEffect := False
+  sentenceExceeds12Months := False
+  sentenceWithoutOptionOfFine := False
+  offenceCommittedInRepublicOrEquivalentForeignConduct := False
+  appealOrAppealPeriodConcluded := False
+  sentenceCompleted := False
+  yearsSinceSentenceCompleted := 0
+  candidateSatisfiesNationalLegislativeLimitsAndConditions := True
+  ceasesToBeEligible := False
+  absentWithoutPermission := False
+  legislatureRulesPrescribeLossForAbsence := False
+  ceasesMembershipOfNominatingParty := False
+  membershipLost := True
+  vacancyExists := False
+  vacancyFilledUnderNationalLegislation := False
+
+theorem section106_membership_loss_without_ground_is_invalid :
+    ¬ section106_membership_lost_without_listed_ground.lossRuleValid := by
+  simp [ProvincialLegislatureMembership.lossRuleValid,
+    ProvincialLegislatureMembership.lossGrounds,
+    section106_membership_lost_without_listed_ground]
 
 theorem section106_absence_loss_requires_legislative_rule
     (m : ProvincialLegislatureMembership)
