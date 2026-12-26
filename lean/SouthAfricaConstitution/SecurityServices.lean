@@ -11,14 +11,18 @@ namespace SouthAfricaConstitution.SecurityServices
 
 /-- Ontology: `ZA-CONST:LegalNorm`, `ZA-CONST:Duty` and `ZA-CONST:Competence`. -/
 structure NationalSecurityPrinciples where
+  resolveOfSouthAfricansAsIndividualsAndNation : Prop
   equalityPeaceHarmonyFreedomFromFearAndWant : Prop
+  seeksBetterLife : Prop
   armedConflictParticipationOnlyAsConstitutionOrLawPermits : Prop
   compliesWithLawIncludingInternationalLaw : Prop
   subjectToParliamentAndNationalExecutive : Prop
 
 def NationalSecurityPrinciples.compliant
     (p : NationalSecurityPrinciples) : Prop :=
+  p.resolveOfSouthAfricansAsIndividualsAndNation ∧
   p.equalityPeaceHarmonyFreedomFromFearAndWant ∧
+  p.seeksBetterLife ∧
   p.armedConflictParticipationOnlyAsConstitutionOrLawPermits ∧
   p.compliesWithLawIncludingInternationalLaw ∧
   p.subjectToParliamentAndNationalExecutive
@@ -508,7 +512,9 @@ def IntelligenceOversight.compliant
 cumulative and distinct. -/
 theorem section198_governing_principles
     (p : NationalSecurityPrinciples) (h : p.compliant) :
+    p.resolveOfSouthAfricansAsIndividualsAndNation ∧
     p.equalityPeaceHarmonyFreedomFromFearAndWant ∧
+    p.seeksBetterLife ∧
     p.armedConflictParticipationOnlyAsConstitutionOrLawPermits ∧
     p.compliesWithLawIncludingInternationalLaw ∧
     p.subjectToParliamentAndNationalExecutive := h
