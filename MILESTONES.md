@@ -4976,3 +4976,10 @@ Next canonical work: section 46.
 - Preserved constitutional exceptions to subsection (1), the deciding vote for equal votes, and the distinct permissive two-thirds deliberative-vote route.
 - Updated all seven Section 112 audit and remediation rows (audit 2519d5fccd9074664c11ac5bf73e270745644316; queue 20d608cff9e5d65891efd304ab4eadf6419cccf5).
 - Code commit 5ad65e130de6d33914d093a947408d729c3579b0, with theorem-order correction 2cd64fb7d09ee6a4a7f46179a2b7200b391cd1a7. Exact-head CI remains pending.
+
+## 26 December 2026 — Section 113 permanent delegate participation
+
+- Separated permanent delegates' attendance and speaking permissions for the provincial legislature and its committees.
+- Expressly prohibited voting in each forum and represented separately the legislature's power to require attendance at either forum.
+- Updated the section 113 audit and remediation row (audit 930bbf4f614aff42e81a74e948575fa01d2b2f45; queue 362532f0bd4fef41712133a841e2ee1761ce8200).
+- Code commit 17b1e1e087c0187f8ba59fde434788df68f3608c. Exact-head CI remains pending; Section 113 remains PARTIAL / HISTORICAL_SOURCE_ONLY.
