@@ -5268,3 +5268,10 @@ Next canonical work: section 46.
 - Exact-head CI pending on the corrected source and documentation.
 
 - Follow-up: CI caught a malformed tactic token in the first portability replacement. Replaced all four calls with explicit core `simp` proof blocks. Corrected source commit `fb42be71427bc01994472592884cdff018c4fdbc`; exact-head CI pending.
+
+## 26 December 2026 — Section 206 alternative provincial police oversight routes
+
+- Corrected Section 206(5)(a) to represent direct investigation and appointment of a commission of inquiry as alternatives, not cumulative requirements.
+- Linked actual exercise of each route to its own permission; retained the mandatory recommendation duty under subsection (5)(b).
+- Added a witness in which the investigation route is available without the commission route; updated Section 206(5)/(5.1) audit and remediation rows and repaired the Section 206(6) proof projection.
+- Lean build passed on code commit `867f12fdcf70b470941419ad928cf1cbe4a97009`; exact audit/queue documentation CI pending.
