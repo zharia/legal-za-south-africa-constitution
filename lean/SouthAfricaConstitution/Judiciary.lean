@@ -1583,7 +1583,11 @@ theorem section169_high_court_divisions_follow_statutory_framework
 /-- Section 170: lower-status courts may not determine legislative or
 presidential-conduct constitutionality. -/
 theorem section170_lower_court_constitutional_limit
-    (j : LowerCourtJurisdiction) (h : j.withinPower) : j.withinPower := h
+    (j : OtherCourtJurisdiction) (h : j.withinPower)
+    (hLower : j.courtBelowHighCourtStatus) :
+    ¬ j.enquiresIntoConstitutionalityOfLegislation ∧
+      ¬ j.rulesOnConstitutionalityOfPresidentialConduct :=
+  h.2.2 hLower
 
 /-- Section 171: court procedures and rules are provided for in national law. -/
 theorem section171_court_procedure_is_governed_by_national_law
