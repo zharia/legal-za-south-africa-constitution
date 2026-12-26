@@ -5335,3 +5335,11 @@ Next canonical work: section 46.
 - Section 195(4): policy appointments remain constitutionally not precluded; actual appointments in the public service trigger the duty of national-law regulation. Added witnesses and a negative countermodel.
 - Section 196(6): annual National Assembly reporting remains unconditional; provincial-legislature reporting is conditional on activities in that province. Added positive and negative witnesses.
 - Updated corresponding clause audit and remediation records. Exact-head CI pending.
+
+## 26 December 2026 — Section 210 intelligence oversight approval
+
+- Section 210's civilian inspector model now expressly distinguishes presidential appointment from National Assembly approval by resolution.
+- The approval threshold is at least two-thirds of actual Assembly membership; the model prevents zero denominators and overcounted affirmative votes.
+- Added positive and negative boundary cases (267/400 and 266/400) and a counterexample for appointment without Assembly approval.
+- Synchronised the Section 210 audit and remediation records. They remain PARTIAL pending detailed statutory and current-law reconciliation.
+- Integrated CI found unrelated Section 195 and Section 196 defects in PublicAdministration.lean; corrected in commit `f97a4aecb6405ac4c2f0157b4f31de3cd940f2df`. Exact-head verification for the subsequent audit/queue head is pending.
