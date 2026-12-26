@@ -9522,3 +9522,13 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - Updated all 11 Section 127–128 audit and remediation rows (audit 51377d5d8f4893a73c4fcd5e86d0ee2769ff8d39; queue 1bd605f4e465eab7ea38cfda966227424c8074a8).
 - Code commit: e13eaf9332261921eb0d17e1885db75f3e1b62ef. Exact-head Lean CI after audit/queue/documentation synchronisation remains pending.
 - Sections 127–128 remain PARTIAL / HISTORICAL_SOURCE_ONLY for the source and validity of particular Premier functions, election events, candidate eligibility and real-world compliance.
+
+## 26 December 2026 — Section 135 MEC oaths bound to Schedule 2 events
+
+- Closed the recorded gap in the Section 135 model: the previous rule relied on a Boolean assertion that an MEC had taken an oath or affirmation, without binding that assertion to a Schedule 2 event.
+- Added a valid Schedule 2 event for the provincial Executive Council member office category. It binds the office to the executive-office commitment record, the oath/solemn-affirmation form rule, and the Chief Justice/designated-judge administering authority.
+- Each MEC who has begun performing functions must now have taken the oath and carry a valid event record for the correct office category. A member who has not begun performing functions remains exempt from the precondition.
+- Added an event-level theorem and a countermodel in which the Boolean oath claim is true but the administering authority is impermissible; the council is rejected.
+- Updated the Section 135 clause-audit and remediation records (audit 97279d390b505fd0ba815e0f6ef3172348d81d0a; queue d8f26115fe25efcb9cb91a6d6962593a4d6f7704).
+- Code commit: 8b4b0d9079305f5c09055822a27052bccba8e9e5; follow-up witness commit: ab943f3b71ad8f581adc0285e97a9bca865efee7. Exact-head Lean CI after audit/queue/documentation synchronisation remains pending.
+- Section 135 remains PARTIAL / HISTORICAL_SOURCE_ONLY for the factual occurrence, date and authenticity of each MEC's oath event.
