@@ -1308,17 +1308,22 @@ theorem section92_unconstitutional_cabinet_conduct_is_invalid :
 /-- Section 93: no more than two Deputy Ministers may be appointed from
 outside the National Assembly. -/
 structure DeputyMinisterAppointments where
+  presidentHasPowerToAppoint : Prop
   totalDeputyMinistersAppointed : Nat
   appointedFromAssembly : Nat
   appointedFromOutsideAssembly : Nat
+  appointmentsAreForAssistingCabinetMembers : Prop
   mayBeDismissedByPresident : Prop
   accountableToParliamentWhenAppointedFromOutside : Prop
 
 def DeputyMinisterAppointments.valid (d : DeputyMinisterAppointments) : Prop :=
+  d.presidentHasPowerToAppoint ∧
   d.totalDeputyMinistersAppointed =
     d.appointedFromAssembly + d.appointedFromOutsideAssembly ∧
   d.appointedFromOutsideAssembly ≤ 2 ∧
   d.mayBeDismissedByPresident ∧
+  (0 < d.totalDeputyMinistersAppointed →
+    d.appointmentsAreForAssistingCabinetMembers) ∧
   (0 < d.appointedFromOutsideAssembly →
     d.accountableToParliamentWhenAppointedFromOutside)
 
@@ -3375,24 +3380,59 @@ outside the Assembly. -/
 theorem section93_deputy_minister_count_is_partitioned_by_assembly_status
     (d : DeputyMinisterAppointments) (h : d.valid) :
     d.totalDeputyMinistersAppointed =
-      d.appointedFromAssembly + d.appointedFromOutsideAssembly := h.1
+      d.appointedFromAssembly + d.appointedFromOutsideAssembly := h.2.1
 
 theorem section93_at_most_two_deputy_ministers_from_outside
     (d : DeputyMinisterAppointments) (h : d.valid) :
-    d.appointedFromOutsideAssembly ≤ 2 := h.2.1
+    d.appointedFromOutsideAssembly ≤ 2 := h.2.2.1
 
 theorem section93_outside_deputy_ministers_are_accountable
     (d : DeputyMinisterAppointments) (h : d.valid)
     (hOutside : 0 < d.appointedFromOutsideAssembly) :
     d.accountableToParliamentWhenAppointedFromOutside :=
-  h.2.2.2 hOutside
+  h.2.2.2.2.2 hOutside
+
+/-- Every natural-number count of Assembly-selected Deputy Ministers
+is permitted; the Constitution states no numerical ceiling for that group. -/
+def section93_unbounded_assembly_deputy_minister_witness
+    (n : Nat) : DeputyMinisterAppointments where
+  presidentHasPowerToAppoint := True
+  totalDeputyMinistersAppointed := n
+  appointedFromAssembly := n
+  appointedFromOutsideAssembly := 0
+  appointmentsAreForAssistingCabinetMembers := True
+  mayBeDismissedByPresident := True
+  accountableToParliamentWhenAppointedFromOutside := False
+
+theorem section93_any_assembly_deputy_minister_count_is_permitted
+    (n : Nat) :
+    (section93_unbounded_assembly_deputy_minister_witness n).valid := by
+  simp [DeputyMinisterAppointments.valid,
+    section93_unbounded_assembly_deputy_minister_witness]
+
+/-- Exactly two Deputy Ministers from outside the Assembly is permitted. -/
+def section93_two_outside_deputy_ministers : DeputyMinisterAppointments where
+  presidentHasPowerToAppoint := True
+  totalDeputyMinistersAppointed := 2
+  appointedFromAssembly := 0
+  appointedFromOutsideAssembly := 2
+  appointmentsAreForAssistingCabinetMembers := True
+  mayBeDismissedByPresident := True
+  accountableToParliamentWhenAppointedFromOutside := True
+
+theorem section93_two_outside_deputy_ministers_is_valid :
+    section93_two_outside_deputy_ministers.valid := by
+  simp [DeputyMinisterAppointments.valid,
+    section93_two_outside_deputy_ministers]
 
 /-- A zero-Deputy-Minister configuration is valid; subsection (2)
 accountability is conditional on appointments from outside the Assembly. -/
 def section93_no_deputy_ministers : DeputyMinisterAppointments where
+  presidentHasPowerToAppoint := True
   totalDeputyMinistersAppointed := 0
   appointedFromAssembly := 0
   appointedFromOutsideAssembly := 0
+  appointmentsAreForAssistingCabinetMembers := False
   mayBeDismissedByPresident := True
   accountableToParliamentWhenAppointedFromOutside := False
 
@@ -3403,9 +3443,11 @@ theorem section93_no_deputy_ministers_is_valid :
 /-- A valid mixed appointment count with one Deputy Minister from outside
 the Assembly. -/
 def section93_mixed_deputy_minister_appointments : DeputyMinisterAppointments where
+  presidentHasPowerToAppoint := True
   totalDeputyMinistersAppointed := 3
   appointedFromAssembly := 2
   appointedFromOutsideAssembly := 1
+  appointmentsAreForAssistingCabinetMembers := True
   mayBeDismissedByPresident := True
   accountableToParliamentWhenAppointedFromOutside := True
 
@@ -3416,9 +3458,11 @@ theorem section93_mixed_deputy_minister_appointments_is_valid :
 
 /-- A mismatched total cannot be reconciled with the two appointment classes. -/
 def section93_unreconciled_deputy_minister_count : DeputyMinisterAppointments where
+  presidentHasPowerToAppoint := True
   totalDeputyMinistersAppointed := 3
   appointedFromAssembly := 1
   appointedFromOutsideAssembly := 1
+  appointmentsAreForAssistingCabinetMembers := True
   mayBeDismissedByPresident := True
   accountableToParliamentWhenAppointedFromOutside := True
 
@@ -3429,9 +3473,11 @@ theorem section93_unreconciled_deputy_minister_count_is_invalid :
 
 /-- Three Deputy Ministers from outside the Assembly exceed the cap. -/
 def section93_three_outside_deputy_ministers : DeputyMinisterAppointments where
+  presidentHasPowerToAppoint := True
   totalDeputyMinistersAppointed := 3
   appointedFromAssembly := 0
   appointedFromOutsideAssembly := 3
+  appointmentsAreForAssistingCabinetMembers := True
   mayBeDismissedByPresident := True
   accountableToParliamentWhenAppointedFromOutside := True
 
