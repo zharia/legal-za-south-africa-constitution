@@ -1375,6 +1375,42 @@ theorem section189_term_bounds_and_nonrenewal
     (t : AuditorGeneralTenure) (h : t.valid) :
     5 ≤ t.yearsInOffice ∧ t.yearsInOffice ≤ 10 ∧ t.nonRenewable := h
 
+def section189_minimum_term_witness : AuditorGeneralTenure where
+  yearsInOffice := 5
+  nonRenewable := True
+
+def section189_maximum_term_witness : AuditorGeneralTenure where
+  yearsInOffice := 10
+  nonRenewable := True
+
+theorem section189_both_inclusive_boundaries_are_valid :
+    section189_minimum_term_witness.valid ∧
+    section189_maximum_term_witness.valid := by
+  simp [AuditorGeneralTenure.valid,
+    section189_minimum_term_witness,
+    section189_maximum_term_witness]
+
+def section189_too_short_term_countermodel : AuditorGeneralTenure where
+  yearsInOffice := 4
+  nonRenewable := True
+
+def section189_too_long_term_countermodel : AuditorGeneralTenure where
+  yearsInOffice := 11
+  nonRenewable := True
+
+def section189_renewable_term_countermodel : AuditorGeneralTenure where
+  yearsInOffice := 7
+  nonRenewable := False
+
+theorem section189_rejects_out_of_range_or_renewable_terms :
+    ¬ section189_too_short_term_countermodel.valid ∧
+    ¬ section189_too_long_term_countermodel.valid ∧
+    ¬ section189_renewable_term_countermodel.valid := by
+  simp [AuditorGeneralTenure.valid,
+    section189_too_short_term_countermodel,
+    section189_too_long_term_countermodel,
+    section189_renewable_term_countermodel]
+
 /-- Section 190(1): election management, fairness and the result-declaration
 deadline are distinct mandatory elements. -/
 theorem section190_election_management_and_fairness
