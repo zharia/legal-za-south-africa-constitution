@@ -5086,8 +5086,8 @@ theorem section146_delegated_national_law_without_ncop_approval_establishes_no_p
   constructor
   · intro hNational
     rcases hNational.2 with hNotActBased | hApproved
-    · exact h.2.2.1 hNotActBased
-    · exact h.2.2.2 hApproved
+    · exact False.elim (hNotActBased h.2.2.1)
+    · exact False.elim (h.2.2.2 hApproved)
   · intro hProvincial
     rcases h.2.1 with hSub2 | hSub3
     · exact hProvincial.2.1 hSub2
