@@ -505,7 +505,7 @@ ProvincialLegislatureMembership.lossRuleValid is now a biconditional between mem
 
 Added section106_membership_loss_requires_listed_ground and section106_membership_lost_without_listed_ground / section106_membership_loss_without_ground_is_invalid. All 14 Section 106 audit rows and 14 remediation rows were updated; the four subsection (3) records cite the new converse proof and countermodel (audit 0f59c191a4a38a721c609953f0fb1f0e3184d8e4; queue 035176a3da7eb41575d5995efd3d8fd88285348a).
 
-Code commit d45de1dd23adbb0bcd26a9364b38ae36b2afe11c. Workflow 8161 was pending at the time of this entry; exact-head verification remains open.
+Code commit d45de1dd23adbb0bcd26a9364b38ae36b2afe11c initially had reversed Iff proof directions; workflow 8161 identified them. Corrected in 35b989cec8d3bc54ee9aefc5c20b445899110729; workflow 8168 is queued. Exact-head verification remains open.
 
 Classification remains PARTIAL / HISTORICAL_SOURCE_ONLY. Actual eligibility, applicable rules/orders, national legislation, party membership and other evidence-dependent determinations remain external.
 
