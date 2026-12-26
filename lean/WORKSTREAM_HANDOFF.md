@@ -1857,3 +1857,17 @@ The Section 210 two-thirds Inspector approval model and Section 206 alternative 
 Section 199(1)'s three service classes were enumerated, but the conduct predicate only made the single lawful defence force explicit. Added direct obligations for a single police service and for intelligence services to be established in terms of the Constitution. Updated `SecurityServiceConduct.compliant`, `section199_security_service_conduct`, and the Section 199(1) audit/remediation entries. Code commit `64c5d5c1a31fa53cc0e9519cbb9e5bf0e5545942`; audit/queue commits `6945da70f76130a104148051f1a24185a774fbf5` and `d66b8ed5b50ee02e5aea8331325cd2cf657dce94`; progress documentation commit `4b9e04a2471ea165bb1d202d87a56fccc4b36404`. Verify exact-head CI before accepting this predicate change.
 
 Section 199 cardinality refinement: the first pass added boolean propositions for one police service and one defence force. The stronger current model replaces the police boolean with explicit natural-number invariants `defenceForceCount = 1` and `policeServiceCount = 1`, while keeping the separate "only lawful military force" rule and the constitutional establishment condition for intelligence services. Code commit `bc004ce626c38366f73f409975787bc19c9f3b01`; audit/queue commits `595cd461ed17978a1df01a413c1c1ddf4caabd94` and `259b63fcc3f3af60a35423ef688b7209b232e80f`; exact-head verification pending.
+
+## Chapter 9 Sections 189–192 continuation — 26 December 2026
+
+Sections 189, 191 and 192 now have complete source-bounded predicates, direct theorem anchors and boundary witnesses:
+
+- Section 189: fixed, non-renewable Auditor-General tenure bounded inclusively by five and ten years; positive endpoints and countermodels for four years, eleven years and renewable tenure. The canonical clause was already MODELLED but had been omitted from the Chapter 9 audit and remediation queue; both records are now present.
+- Section 191: Electoral Commission membership is at least three; national legislation must prescribe both membership number and terms. Added a three-member witness and countermodels for two members and omission of either statutory prescription.
+- Section 192: broadcasting authority must be established by national legislation, independent, regulate in the public interest, ensure fairness and ensure broad diversity of views representing South African society. Added one positive witness and a separate negative countermodel for each condition. The pinned source heading incorrectly says "193. Broadcasting Authority"; the canonical coverage register records the clause as Section 192 and preserves the heading defect. Do not rewrite the pinned source snapshot to conceal it.
+
+Code commits: Section 189 `6a136c9d571faa9d380b8fd215addc7723247f40`; Sections 191–192 `a78985792c931cbb9ce263cf6f6fb2f947b52cee`. Audit/queue commits: Section 189 `4cbc2c3bd083463830a4044393c04e509eb83fae` / `712cee3637c0cbafe2be41da9c1bbfb9264b8d52`; Sections 191–192 `63b81db5aa9b54b1d80215c7917bf3d00dfb953b` / `34a7314abf67ee57ba70b3c4a810fee538e0bd16`. Progress update `d344d557a1db983f2041b6b4893f5b247f4c2b8c`. Exact-head CI pending.
+
+### Next canonical task
+
+Continue Chapter 9 with Section 193 (appointments) and Section 194 (removal), checking every source clause against the existing predicates and witnesses. Do not promote them to MODELLED until their complete operative rules and proof boundaries are represented. Then complete the Chapter 9 source-heading/unnumbered audit and verify audit/queue parity before entering Chapter 10.
