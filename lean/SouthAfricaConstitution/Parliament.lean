@@ -12277,7 +12277,7 @@ def section74_6_missing_speaker_tabling_countermodel :
 theorem section74_6_speaker_tabling_is_required :
     ¬ section74_6_missing_speaker_tabling_countermodel.valid := by
   intro h
-  have hPublic := h.2.2.1 True.intro .public True.intro
+  have hPublic := h.2.2.1 True.intro Section74WrittenCommentSource.public True.intro
   exact hPublic
 
 
@@ -12287,12 +12287,12 @@ def section74_6_missing_public_comments_speaker_tabling_countermodel :
     Section74DetailedPublicProcess :=
   { section74_detailed_public_process_baseline with
     writtenCommentsSubmittedToSpeakerForTabling :=
-      fun source => source = .provincialLegislature }
+      fun source : Section74WrittenCommentSource => source = Section74WrittenCommentSource.provincialLegislature }
 
 theorem section74_6_public_comments_must_be_tabled_with_speaker :
     ¬ section74_6_missing_public_comments_speaker_tabling_countermodel.valid := by
   intro h
-  have hPublic := h.2.2.1 True.intro .public True.intro
+  have hPublic := h.2.2.1 True.intro Section74WrittenCommentSource.public True.intro
   cases hPublic
 
 /-- Independent countermodel: provincial-legislature comments are received
@@ -12301,12 +12301,12 @@ def section74_6_missing_provincial_comments_speaker_tabling_countermodel :
     Section74DetailedPublicProcess :=
   { section74_detailed_public_process_baseline with
     writtenCommentsSubmittedToSpeakerForTabling :=
-      fun source => source = .public }
+      fun source : Section74WrittenCommentSource => source = Section74WrittenCommentSource.public }
 
 theorem section74_6_provincial_comments_must_be_tabled_with_speaker :
     ¬ section74_6_missing_provincial_comments_speaker_tabling_countermodel.valid := by
   intro h
-  have hProvincial := h.2.2.1 True.intro .provincialLegislature True.intro
+  have hProvincial := h.2.2.1 True.intro Section74WrittenCommentSource.provincialLegislature True.intro
   cases hProvincial
 
 /-- Section 74(6)(b): for amendments requiring NCOP approval, received
@@ -12319,7 +12319,7 @@ def section74_6_missing_ncop_chairperson_tabling_countermodel :
 theorem section74_6_ncop_chairperson_tabling_is_required :
     ¬ section74_6_missing_ncop_chairperson_tabling_countermodel.valid := by
   intro h
-  have hPublic := h.2.2.2.1 True.intro .public ⟨True.intro, True.intro⟩
+  have hPublic := h.2.2.2.1 True.intro Section74WrittenCommentSource.public ⟨True.intro, True.intro⟩
   exact hPublic
 
 
@@ -12329,12 +12329,12 @@ def section74_6_missing_public_comments_chairperson_tabling_countermodel :
     Section74DetailedPublicProcess :=
   { section74_detailed_ncop_approval_process_baseline with
     writtenCommentsSubmittedToNCOPChairpersonForTabling :=
-      fun source => source = .provincialLegislature }
+      fun source : Section74WrittenCommentSource => source = Section74WrittenCommentSource.provincialLegislature }
 
 theorem section74_6_public_comments_must_be_tabled_with_chairperson :
     ¬ section74_6_missing_public_comments_chairperson_tabling_countermodel.valid := by
   intro h
-  have hPublic := h.2.2.2.1 True.intro .public ⟨True.intro, True.intro⟩
+  have hPublic := h.2.2.2.1 True.intro Section74WrittenCommentSource.public ⟨True.intro, True.intro⟩
   cases hPublic
 
 /-- Independent countermodel: provincial-legislature comments are received
@@ -12343,12 +12343,12 @@ def section74_6_missing_provincial_comments_chairperson_tabling_countermodel :
     Section74DetailedPublicProcess :=
   { section74_detailed_ncop_approval_process_baseline with
     writtenCommentsSubmittedToNCOPChairpersonForTabling :=
-      fun source => source = .public }
+      fun source : Section74WrittenCommentSource => source = Section74WrittenCommentSource.public }
 
 theorem section74_6_provincial_comments_must_be_tabled_with_chairperson :
     ¬ section74_6_missing_provincial_comments_chairperson_tabling_countermodel.valid := by
   intro h
-  have hProvincial := h.2.2.2.1 True.intro .provincialLegislature ⟨True.intro, True.intro⟩
+  have hProvincial := h.2.2.2.1 True.intro Section74WrittenCommentSource.provincialLegislature ⟨True.intro, True.intro⟩
   cases hProvincial
 
 /-- Section 74(7): a Bill introduced while the Assembly is sitting
@@ -12448,6 +12448,7 @@ def section74_7_vote_within_29_days_countermodel :
       affectedProvinceApprovalObtained := False }
   intendedToIntroduceUnderSection73_2 := True
   particularsPublishedInNationalGovernmentGazette := True
+  particularsPublishedForPublicComment := True
   publicationCompliesWithAssemblyRules := True
   daysBetweenPublicationAndIntroduction := 30
   particularsSubmittedToProvincialLegislaturesForViews := True
