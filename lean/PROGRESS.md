@@ -9078,3 +9078,10 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - Section 81 now explicitly represents assent/signature as the Bill-to-Act transition, mandatory prompt publication, and both commencement alternatives (publication date or date determined by the Act). Positive witnesses cover both alternatives; countermodels reject an unrelated date and late publication.
 - Section 82 now has a positive witness for the signed copy's conclusive evidential status and post-publication custody by the Constitutional Court, alongside countermodels for non-conclusive status and the wrong custodian.
 - Sections 81–82 remain PARTIAL pending exact-head verification of these final additions. The next constitutional-order task after this Chapter 4 close-out is section 83 (Chapter 5). All legal-currency classifications remain HISTORICAL_SOURCE_ONLY.
+
+
+## 26 December 2026 — Chapter 4 guard reconciliation after Section 77–80 promotion
+
+- The exact-head workflow 7965 built all 37 Lean targets successfully, including the new Section 81–82 code, but the Chapter 4 audit checker failed because its hard-coded expected-class set still listed Sections 77–80 as PARTIAL. The failure was a stale guard classification, not a Lean proof or queue error.
+- Updated `check-chapter4-clause-audit.py` to recognise Sections 77–80 as MODELLED and to report the new Chapter 4 split (291 MODELLED / 29 PARTIAL numbered clauses). Strengthened the unnumbered Sections 81–82 guard to require the new assent/Act-transition, publication, and positive safekeeping witnesses.
+- Checker updates are committed in `6f743090f317526fd66f2581b82e030beb37b01a` and `61bd9c1628afcd2c2b78bc028d7dc6e2e5619b4a`. Exact-head CI for the updated guard is pending. Sections 81–82 remain PARTIAL until that run passes; sections 77–80 remain MODELLED on the already-passing exact-head run 7952.
