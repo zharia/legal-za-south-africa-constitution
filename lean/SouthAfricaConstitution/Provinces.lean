@@ -458,6 +458,7 @@ def section128_vacancy_election_on_day_30 : PremierElection where
 theorem section128_vacancy_election_on_day_30_is_valid :
     section128_vacancy_election_on_day_30.valid := by
   simp [PremierElection.valid, section128_vacancy_election_on_day_30,
+    section128_valid_premier_schedule3_process,
     section128_valid_premier_schedule3_process_is_valid,
     section128_valid_premier_schedule3_rules_are_valid]
 
@@ -501,8 +502,8 @@ theorem section128_vacancy_election_without_chief_justice_date_is_invalid :
 /-- The six subsection (2) Premier functions are distinct entries; the
 general subsection (1) source of additional powers remains non-exhaustive. -/
 theorem section127_premier_function_catalogue_is_closed_and_distinct :
-    premierEnumeratedFunctions.length = 6 ∧
-    premierEnumeratedFunctions.Nodup := by
+    SouthAfricaConstitution.Provinces.premierEnumeratedFunctions.length = 6 ∧
+    SouthAfricaConstitution.Provinces.premierEnumeratedFunctions.Nodup := by
   constructor <;> decide
 
 /-- Section 129: five-day assumption, oath/affirmation and Schedule 2 form. -/
