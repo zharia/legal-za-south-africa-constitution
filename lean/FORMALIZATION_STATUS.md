@@ -400,3 +400,8 @@ Exact-head workflow 8035 passed all 37 Lean targets and repository guards, inclu
 ## Section 87 oath/affirmation checkpoint — 26 December 2026
 
 The Schedule 2 model distinguishes oath from solemn affirmation. The “So help me God” clause is conditional on oath mode; a positive solemn-affirmation witness with that field false remains valid and can support assumption of office within five days. Exact-head workflow 8053 passed all 37 targets and repository guards. The single Section 87 audit/queue row now includes both affirmation declarations. Section 87 remains PARTIAL under the Chapter 5 doctrinal-review gate and HISTORICAL_SOURCE_ONLY. Final exact-head verification of the synchronised documentation/audit head is pending.
+
+
+## Section 88 verification checkpoint — 26 December 2026
+
+Exact-head workflow 8061 passed all 37 targets and repository guards. The term-limit model constrains a counted partial-vacancy interval to a vacancy-filling election and prohibits counting that interval as a term; a theorem and countermodel cover the added condition. Both Section 88 audit/queue rows have been synchronised. Section 88 remains PARTIAL under the Chapter 5 doctrinal-review gate and HISTORICAL_SOURCE_ONLY. Final exact-head verification of the synchronised documentation/audit head is pending.
