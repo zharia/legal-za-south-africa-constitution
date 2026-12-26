@@ -9292,3 +9292,13 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - Section 91 remains PARTIAL / HISTORICAL_SOURCE_ONLY: the source-text rules and numerical boundaries are now represented, but actual appointment/selection/allocation/dismissal facts, lawful exercise of discretion, binding doctrinal review and current-law reconciliation remain separate gates. The audit and queue synchronisation still require exact-head CI.
 - Next: Section 92 onward, proceeding provision-by-provision and preserving the distinction between normative formalisation, evidence-dependent application and legal-currency review.
 
+## 26 December 2026 — Section 100 permissive powers formalised
+
+- Re-audited Section 100's existing intervention model against en/05.md. The model already captures the provincial executive failure trigger, constitutional/legislative source, directive contents, necessity and four enumerated grounds for assuming responsibility, written NCOP notice within 14 days, the 180-day approval/disapproval termination rules, and regular NCOP review while the intervention continues.
+- Identified two distinct permissive powers not separately represented: the NCOP's power to make appropriate recommendations under subsection (2)(c), and national legislation's power to regulate the process under subsection (3).
+- Added Section100RecommendationAuthority. Its model distinguishes the recommendation power from the mandatory review duty, constrains recommendations to a continuing intervention, proves the power need not be exercised, and rejects recommendations without authority.
+- Added Section100ProcessRegulationAuthority. It represents the national legislative competence, distinguishes competence from enactment, proves implementing legislation is not constitutionally mandatory, and rejects enacted regulation outside the section 100 process.
+- Lean workflow 8129 passed all 37 targets and repository guards on code commit 906804097b26c7437f4cb09fcf55c8bf28e8cd99.
+- Updated all 12 Section 100 clause-audit rows and all 12 corresponding remediation rows with the new declarations. Clause 2.3 now explicitly distinguishes regular review from permissive recommendations; clause 3 records permissive legislative competence without implying a duty to legislate. Audit commit 1e5f3026ced98731a89c05c19540d21f00f9a235; queue commit b521c6acb440645ce5f946d56d6ffbf4cfdc3aba.
+- Section 100 remains PARTIAL / HISTORICAL_SOURCE_ONLY because actual provincial failure, intervention merits, appropriateness, real dates/decisions and implementing legislation require evidence and doctrinal/current-law review. Exact-head CI after audit/queue/documentation synchronisation remains required.
+
