@@ -5380,8 +5380,17 @@ Sections 213, 214 and 217 were advanced to MODELLED across 25 numbered clause re
 
 - Corrected Section 213 and 226 withdrawal rules to be conditional on actual withdrawal.
 - Added Section 213 positive and negative witnesses for appropriation/direct-charge routes, no withdrawal and unreasonable exclusion; added a Section 226 unauthorised-withdrawal counterexample.
-- Restored the missing distinct Section 230A MunicipalLoan model, including the current-expenditure bridging limit, future-Council purpose limit and prior FFC consideration for enabling national legislation.
+- Refined the existing distinct Section 230A MunicipalLoan model, including the current-expenditure bridging limit, future-Council purpose limit and prior FFC consideration for enabling national legislation.
 - Added one valid Section 230A witness and three counterexamples.
 - Updated four Section 230A audit/remediation records, canonical coverage, Chapter 13 generator and coverage report.
-- Chapter 13: 54 MODELLED / 58 PARTIAL. Aggregate: 684 MODELLED / 936 PARTIAL / 80 UNASSESSED. All legal-currency classifications remain HISTORICAL_SOURCE_ONLY.
-- Integrated exact-head CI pending. Next target: Chapter 13, Section 219.
+- Chapter 13: 61 MODELLED / 51 PARTIAL. Aggregate: 691 MODELLED / 929 PARTIAL / 80 UNASSESSED. All legal-currency classifications remain HISTORICAL_SOURCE_ONLY.
+- Integrated exact-head CI pending. Next target: Chapter 13, Section 220.
+
+
+## 27 December 2026 — Section 219 source-bounded formalisation
+
+- Reviewed all five subsections against the pinned source and confirmed all office-holder categories, upper-limit groups, commission requirements and actor-specific recommendation-consideration conditions.
+- Added a counterexample for omission of the broadcasting authority from the subsection (5) framework.
+- Repaired brittle actor-specific theorem projections; updated all seven audit and remediation records and the canonical coverage register.
+- Updated the Chapter 13 coverage generator and report. Chapter 13 is 61 MODELLED / 51 PARTIAL; aggregate is 691 MODELLED / 929 PARTIAL / 80 UNASSESSED.
+- Legal currency remains HISTORICAL_SOURCE_ONLY. Exact-head CI pending. Next target: Section 220.
