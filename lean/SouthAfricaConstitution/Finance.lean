@@ -80,6 +80,7 @@ def EquitableRevenueAllocation.valid
 structure PublicBudget where
   transparencyAccountabilityAndEffectiveFinancialManagement : Prop
   revenueSourcesShown : Prop
+  revenueAndExpenditureEstimatesShown : Prop
   expenditureAndComplianceShown : Prop
   capitalAndCurrentExpenditureDifferentiated : Prop
   anticipatedDeficitFinancingShown : Prop
@@ -87,7 +88,8 @@ structure PublicBudget where
 
 def PublicBudget.compliant (b : PublicBudget) : Prop :=
   b.transparencyAccountabilityAndEffectiveFinancialManagement ∧
-  b.revenueSourcesShown ∧ b.expenditureAndComplianceShown ∧
+  b.revenueSourcesShown ∧ b.revenueAndExpenditureEstimatesShown ∧
+  b.expenditureAndComplianceShown ∧
   b.capitalAndCurrentExpenditureDifferentiated ∧
   b.anticipatedDeficitFinancingShown ∧
   b.borrowingAndPublicLiabilityIntentionsShown
@@ -98,14 +100,15 @@ structure TreasuryFramework where
   uniformExpenditureClassifications : Prop
   uniformTreasuryNormsAndStandards : Prop
   treasuryEnforcesComplianceWithMeasures : Prop
-  seriousOrPersistentMaterialBreach : Prop
+  mayStopTransfersForSeriousOrPersistentMaterialBreach : Prop
 
 def TreasuryFramework.valid (t : TreasuryFramework) : Prop :=
   t.nationalTreasuryEstablishedByAct ∧
   t.generallyRecognisedAccountingPractice ∧
   t.uniformExpenditureClassifications ∧
   t.uniformTreasuryNormsAndStandards ∧
-  t.treasuryEnforcesComplianceWithMeasures
+  t.treasuryEnforcesComplianceWithMeasures ∧
+  t.mayStopTransfersForSeriousOrPersistentMaterialBreach
 
 /-- Section 217(1): all five procurement principles apply together. -/
 
@@ -140,10 +143,37 @@ structure GovernmentLoanGuarantee where
 
 def GovernmentLoanGuarantee.valid (g : GovernmentLoanGuarantee) : Prop :=
   (g.guaranteeGranted →
-    g.compliesWithNationalLegislationConditions ∧
-    g.annualGuaranteeReportPublishedByGovernment) ∧
+    g.compliesWithNationalLegislationConditions) ∧
+  g.annualGuaranteeReportPublishedByGovernment ∧
   (g.nationalLegislationEnactedForGuaranteeConditions →
     g.FFCRecommendationsConsideredBeforeNationalLegislation)
+
+def section218_annual_report_when_no_guarantees :
+    GovernmentLoanGuarantee where
+  guaranteeGranted := False
+  compliesWithNationalLegislationConditions := False
+  annualGuaranteeReportPublishedByGovernment := True
+  nationalLegislationEnactedForGuaranteeConditions := False
+  FFCRecommendationsConsideredBeforeNationalLegislation := False
+
+theorem section218_annual_reporting_is_not_conditional_on_a_grant :
+    section218_annual_report_when_no_guarantees.valid ∧
+    ¬ section218_annual_report_when_no_guarantees.guaranteeGranted := by
+  simp [GovernmentLoanGuarantee.valid,
+    section218_annual_report_when_no_guarantees]
+
+def section218_missing_annual_report :
+    GovernmentLoanGuarantee where
+  guaranteeGranted := False
+  compliesWithNationalLegislationConditions := False
+  annualGuaranteeReportPublishedByGovernment := False
+  nationalLegislationEnactedForGuaranteeConditions := False
+  FFCRecommendationsConsideredBeforeNationalLegislation := False
+
+theorem section218_government_must_publish_annual_report :
+    ¬ section218_missing_annual_report.valid := by
+  simp [GovernmentLoanGuarantee.valid,
+    section218_missing_annual_report]
 
 structure PublicOfficeRemunerationFramework where
   frameworkEstablishedByAct : Prop
@@ -325,7 +355,10 @@ structure ProvincialRevenueFundControl where
   withdrawalsByProvincialAppropriation : Prop
   withdrawalsByConstitutionalOrProvincialActDirectCharge : Prop
   localGovernmentAllocationIsDirectCharge : Prop
-  nationalLawFrameworkForDirectChargesAndMunicipalPayments : Prop
+  nationalLegislationMayDetermineFramework : Prop
+  frameworkActuallyEnacted : Prop
+  frameworkProvidesForProvincialDirectChargeAuthorisation : Prop
+  frameworkRequiresPaymentOfAllocatedRevenueToMunicipalities : Prop
 
 def ProvincialRevenueFundControl.valid
     (f : ProvincialRevenueFundControl) : Prop :=
@@ -334,7 +367,32 @@ def ProvincialRevenueFundControl.valid
   (f.withdrawalsByProvincialAppropriation ∨
     f.withdrawalsByConstitutionalOrProvincialActDirectCharge) ∧
   f.localGovernmentAllocationIsDirectCharge ∧
-  f.nationalLawFrameworkForDirectChargesAndMunicipalPayments
+  f.nationalLegislationMayDetermineFramework ∧
+  (f.frameworkActuallyEnacted →
+    f.frameworkProvidesForProvincialDirectChargeAuthorisation ∧
+    f.frameworkRequiresPaymentOfAllocatedRevenueToMunicipalities)
+
+/-- Section 226(4): Parliament may enact a framework for the two specified
+provincial-fund/local-government mechanisms, but the Constitution does not
+require that optional framework to have been enacted. -/
+def section226_no_optional_framework_enacted :
+    ProvincialRevenueFundControl where
+  allProvincialGovernmentMoneyPaidIntoFund := True
+  moneyExcludedByActOfParliament := False
+  exclusionIsReasonable := False
+  withdrawalsByProvincialAppropriation := True
+  withdrawalsByConstitutionalOrProvincialActDirectCharge := False
+  localGovernmentAllocationIsDirectCharge := True
+  nationalLegislationMayDetermineFramework := True
+  frameworkActuallyEnacted := False
+  frameworkProvidesForProvincialDirectChargeAuthorisation := False
+  frameworkRequiresPaymentOfAllocatedRevenueToMunicipalities := False
+
+theorem section226_optional_framework_need_not_be_enacted :
+    section226_no_optional_framework_enacted.valid ∧
+    ¬ section226_no_optional_framework_enacted.frameworkActuallyEnacted := by
+  simp [ProvincialRevenueFundControl.valid,
+    section226_no_optional_framework_enacted]
 
 /-- Section 215(2): national legislation specifies budget form, tabling
 deadlines and revenue/expenditure compliance disclosures. -/
@@ -535,6 +593,8 @@ structure FinancialAndFiscalCommissionComposition where
   appropriateExpertise : Prop
   termsEstablishedByNationalLegislation : Prop
   presidentMayRemoveForMisconductIncapacityOrIncompetence : Prop
+  memberActuallyRemoved : Prop
+  removalGroundIsMisconductIncapacityOrIncompetence : Prop
 
 def FinancialAndFiscalCommissionComposition.valid
     (f : FinancialAndFiscalCommissionComposition) : Prop :=
@@ -551,7 +611,10 @@ def FinancialAndFiscalCommissionComposition.valid
   f.nationalLawProvidesForOrganisedLocalGovernmentParticipationInListCompilation ∧
   f.premiersConsultedOnTheirThreeNominees ∧
   f.organisedLocalGovernmentConsultedOnItsTwoNominees ∧
-  f.appropriateExpertise ∧ f.termsEstablishedByNationalLegislation
+  f.appropriateExpertise ∧ f.termsEstablishedByNationalLegislation ∧
+  f.presidentMayRemoveForMisconductIncapacityOrIncompetence ∧
+  (f.memberActuallyRemoved →
+    f.removalGroundIsMisconductIncapacityOrIncompetence)
 
 theorem section221_oneA_requires_both_list_compilation_participation_routes
     (f : FinancialAndFiscalCommissionComposition)
@@ -560,6 +623,13 @@ theorem section221_oneA_requires_both_list_compilation_participation_routes
     f.nationalLawProvidesForOrganisedLocalGovernmentParticipationInListCompilation := by
   rcases h with ⟨_, _, _, _, _, _, _, hPremiers, hOrganisedLocalGovernment, _⟩
   exact ⟨hPremiers, hOrganisedLocalGovernment⟩
+
+theorem section221_actual_removal_requires_constitutional_ground
+    (f : FinancialAndFiscalCommissionComposition) (h : f.valid)
+    (hRemoved : f.memberActuallyRemoved) :
+    f.presidentMayRemoveForMisconductIncapacityOrIncompetence ∧
+    f.removalGroundIsMisconductIncapacityOrIncompetence := by
+  exact ⟨h.2.2.2.2.2.2.2.2.2.2.2.2.2, h.2.2.2.2.2.2.2.2.2.2.2.2.2.2 hRemoved⟩
 
 /-- Section 222: regular FFC reports to Parliament and provincial
 legislatures. -/
