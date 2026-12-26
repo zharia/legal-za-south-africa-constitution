@@ -9472,3 +9472,15 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - Updated the section 123 audit and remediation row (audit c08f1f18c74306b5a9328e79e505be356f89aeb3; queue c0b3ab29c95e03fd8aadc87d000a6e4a7b0a4391). Section 124's existing audit row remains linked to its signed-copy/custody theorems.
 - Code commit: f901405c78569b308109ee87f72e814788f2ce2a. Exact-head CI after audit/queue/documentation synchronisation remains pending.
 - Sections 123–124 remain PARTIAL / HISTORICAL_SOURCE_ONLY for promptness, date interpretation, authenticity and actual custody-chain compliance.
+
+## 26 December 2026 — Section 125(2)(b) exceptions and capacity-assistance scope
+
+- Re-read the exact source clauses 125(2)(b)–(c) and 125(3)–(4). The existing capacity predicate constrained the Schedule 4/5 route but did not explicitly encode the two textual exceptions in paragraph (b): where the Constitution or an Act of Parliament provides otherwise.
+- Added a route-specific model for national legislation within Schedule 4/5 functional areas. Exercise under section 125(2)(b) now requires that neither exception applies and that the province has administrative capacity to assume effective responsibility.
+- Kept the limitation route-specific: an exception displaces reliance on section 125(2)(b), but the model does not claim that all other constitutional or statutory authority disappears.
+- Added positive, Act-exception and no-capacity witnesses, with theorems exposing each route condition.
+- Expanded the national capacity-development duty into its two textual means—legislative and other measures—and explicitly scoped the duty to all powers and functions referred to in subsection (2), rather than only paragraph (b).
+- Added a theorem confirming the seven separately enumerated subsection (2) executive-function classes.
+- Updated the relevant section 125(2), 125(2)(b) and 125(3) audit and remediation records (audit 4b160c02ef845d24e30baedfbf224b13a35bae8d; queue 709fa392de133c8ae0d6cc94a1f4b3fe31ee1305).
+- Code commit 21efd07388458c8d9627346cb344009d59079b1a. Exact-head Lean CI after proof correction and audit/queue/documentation synchronisation remains pending.
+- Section 125 remains PARTIAL / HISTORICAL_SOURCE_ONLY. The model does not determine real-world functional-area classification, the scope of a particular constitutional/statutory exception, actual provincial capacity, or adequacy of national assistance.
