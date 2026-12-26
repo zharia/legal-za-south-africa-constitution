@@ -167,3 +167,8 @@ The NCOP's open-business and public-sitting duties have positive and negative wi
 ### Section 73(1) — universal Assembly introduction permission
 
 Every Bill is permitted to be introduced in the National Assembly. A positive universal witness and an omission countermodel establish the permission; the model deliberately does not require that any Bill actually be introduced. The permission is distinct from the introducer restrictions and finance-Bill conditions in section 73(2). Section 73(1) is MODELLED / HISTORICAL_SOURCE_ONLY.
+
+
+### Section 73(3)–(5) — NCOP introduction and referral
+
+The NCOP route is available for a section 76(3) Bill only where the Bill is neither a money Bill nor a Bill providing for section 214 legislation. An eligible Bill may be introduced only by an NCOP member or committee. The model now has positive witnesses and countermodels for the eligibility exclusions and introducer restriction. It also models both mandatory referral directions after the relevant House has passed a Bill, with a positive joint witness and separate omission countermodels. These clauses are MODELLED / HISTORICAL_SOURCE_ONLY; classification, passage, referral timing and detailed procedure remain external.
