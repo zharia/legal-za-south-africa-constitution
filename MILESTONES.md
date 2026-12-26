@@ -5216,3 +5216,9 @@ Next canonical work: section 46.
 - Preserved countermodels for missing effectiveness protection and the two separate interference prohibitions. Updated Section 181(2)–(5) audit/queue rows.
 - Corrected Section 184's annual-information proof projection and nested request simplification after CI exposed those failures.
 - Exact-head CI pending.
+
+## 26 December 2026 — Section 182 statutory regulation
+
+- Added the missing Section 182(1) requirement that the Public Protector's three primary powers be regulated by national legislation.
+- Added a countermodel rejecting the primary powers without that statutory regulation; preserved the distinction between powers and actual exercise.
+- Updated Section 182(1), (1.1)–(1.3) audit and remediation rows. Exact-head CI pending.
