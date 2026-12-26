@@ -5288,3 +5288,5 @@ Next canonical work: section 46.
 - Section 211(2): separated conditional permission to function from actual operation; retained the qualification concerning authorities observing a system of customary law, applicable legislation/customs and amendments/repeal. Proved permission does not compel operation.
 - Section 212(2): enumerated all four specified subject-matter categories and added valid house/council witnesses plus invalid provincial-only council and out-of-scope subject-matter counterexamples.
 - Updated four Chapter 12 audit and remediation records. Exact-head Lean verification pending after correction of a conjunction-premise projection in the Section 211 temporal-scope theorem.
+
+- Section 212(1) refined to model a permissive local-role power: no role is mandatory, while any role provided by national legislation must concern matters affecting local communities. Added positive and no-role witnesses; audit and remediation row synchronised. Exact-head CI pending.
