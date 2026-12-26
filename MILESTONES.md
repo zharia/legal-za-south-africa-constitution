@@ -5290,3 +5290,12 @@ Next canonical work: section 46.
 - Updated four Chapter 12 audit and remediation records. Exact-head Lean verification pending after correction of a conjunction-premise projection in the Section 211 temporal-scope theorem.
 
 - Section 212(1) refined to model a permissive local-role power: no role is mandatory, while any role provided by national legislation must concern matters affecting local communities. Added positive and no-role witnesses; audit and remediation row synchronised. Exact-head CI pending.
+
+## 26 December 2026 — Chapter 13 Finance refinement
+
+- Section 215: explicit revenue/expenditure estimates and clause-level budget-content proof.
+- Section 216: explicit Treasury discretion to stop transfers for serious/persistent material breach.
+- Section 218: annual government guarantee reporting required irrespective of whether guarantees were granted.
+- Section 219: recommendation consideration is a precondition to actual legislation/implementation, not an untriggered duty; remuneration scope explicitly includes traditional leadership council and constitutional commission members; FFC member removal limited to specified grounds.
+- Section 226(4): optional national framework no longer modelled as mandatory; enacted-framework mechanisms remain separately constrained.
+- Updated the relevant Chapter 13 clause audit and remediation records. Code through Section 226 passed CI; subsequent Section 219 refinements require exact-head verification.
