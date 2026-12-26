@@ -1807,3 +1807,7 @@ Section 190's integrated result-deadline proof was repaired and exact-head CI pa
 ## Section 196 proof-toolchain correction — 26 December 2026
 
 The Section 196 CI rerun reached compilation and found four `norm_num` tactic calls in `PublicAdministration.lean`; that module imports core `Lean`, not Mathlib, so the tactic was unavailable. Replaced the four calls with core `decide` proofs for the concrete witnesses/countermodels. This does not weaken any predicate. Code commit: `0cf3d8d6034b38dc58fef4313d27aa62a92a4d38`. Exact-head CI remains pending.
+
+### Section 196 proof correction
+
+The initial replacement of unavailable `norm_num` accidentally dropped the opening bracket from the tactic invocation, leaving malformed tokens. CI caught this. The four concrete witness proofs are now written as explicit core `simp [definitions, witnesses]` calls. Corrected source commit: `fb42be71427bc01994472592884cdff018c4fdbc`; exact-head verification is pending.
