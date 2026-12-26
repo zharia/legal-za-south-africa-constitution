@@ -961,7 +961,7 @@ theorem section190_result_deadline_is_integrated_with_election_duty
     e.declaresResultsWithinStatutoryPeriod := by
   rcases h with ⟨hElection, hDeadline, hLinked⟩
   exact ⟨hElection.1, hElection.2.1, hDeadline.1,
-    hDeadline.2.1, hDeadline.2.2, hLinked.mpr hDeadline.2.2⟩
+    hDeadline.2.1, hDeadline.2.2, hLinked.mp hDeadline.2.2⟩
 
 def section190_election_deadline_compliant_functions :
     ElectoralCommissionFunctions where
