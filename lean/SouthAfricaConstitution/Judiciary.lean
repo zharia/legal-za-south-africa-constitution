@@ -639,7 +639,7 @@ structure NationalProsecutingAuthority where
   singleNationalAuthority : Prop
   establishedByNationalLegislation : Prop
   nationalDirectorHeadsAuthority : Prop
-  nationalDirectorAppointedByPresident : Prop
+  nationalDirectorAppointedByPresidentAsHeadOfNationalExecutive : Prop
   directorsAndProsecutorsProvidedByAct : Prop
   directorsAppropriatelyQualified : Prop
   directorsResponsibleForSpecificJurisdictionsSubjectToSubsection5 : Prop
@@ -652,7 +652,7 @@ structure NationalProsecutingAuthority where
 def NationalProsecutingAuthority.compliant
     (p : NationalProsecutingAuthority) : Prop :=
   p.singleNationalAuthority ∧ p.establishedByNationalLegislation ∧
-  p.nationalDirectorHeadsAuthority ∧ p.nationalDirectorAppointedByPresident ∧
+  p.nationalDirectorHeadsAuthority ∧ p.nationalDirectorAppointedByPresidentAsHeadOfNationalExecutive ∧
   p.directorsAndProsecutorsProvidedByAct ∧
   p.directorsAppropriatelyQualified ∧
   p.directorsResponsibleForSpecificJurisdictionsSubjectToSubsection5 ∧
@@ -1739,6 +1739,37 @@ def JudicialServiceCommissionAdditionalRules.valid
   ∀ alternate, alternate ∈ j.optionalAlternateAppointments →
     alternate.permitted
 
+/-- Section 179(1)(a): the National Director of Public Prosecutions
+is appointed by the President acting as head of the national executive. -/
+structure NationalDirectorAppointment where
+  appointedByPresidentAsHeadOfNationalExecutive : Prop
+
+def NationalDirectorAppointment.valid
+    (a : NationalDirectorAppointment) : Prop :=
+  a.appointedByPresidentAsHeadOfNationalExecutive
+
+theorem section179_ndpp_appointment_requires_presidential_executive_capacity
+    (a : NationalDirectorAppointment) (h : a.valid) :
+    a.appointedByPresidentAsHeadOfNationalExecutive := h
+
+def section179_ndpp_appointed_by_president_as_head :
+    NationalDirectorAppointment where
+  appointedByPresidentAsHeadOfNationalExecutive := True
+
+theorem section179_ndpp_appointment_by_president_as_head_is_valid :
+    section179_ndpp_appointed_by_president_as_head.valid := by
+  simp [NationalDirectorAppointment.valid,
+    section179_ndpp_appointed_by_president_as_head]
+
+def section179_ndpp_appointment_without_executive_capacity :
+    NationalDirectorAppointment where
+  appointedByPresidentAsHeadOfNationalExecutive := False
+
+theorem section179_ndpp_appointment_without_executive_capacity_is_invalid :
+    ¬ section179_ndpp_appointment_without_executive_capacity.valid := by
+  simp [NationalDirectorAppointment.valid,
+    section179_ndpp_appointment_without_executive_capacity]
+
 /-- Section 179(5): the National Director's intervention and review powers
 are discretionary, while prosecution-policy and directive duties are
 mandatory; review requires consultation and representations. -/
@@ -2593,7 +2624,7 @@ ministerial final responsibility. -/
 theorem section179_national_prosecuting_authority_structure_and_mandate
     (p : NationalProsecutingAuthority) (h : p.compliant) :
     p.singleNationalAuthority ∧ p.establishedByNationalLegislation ∧
-      p.nationalDirectorHeadsAuthority ∧ p.nationalDirectorAppointedByPresident ∧
+      p.nationalDirectorHeadsAuthority ∧ p.nationalDirectorAppointedByPresidentAsHeadOfNationalExecutive ∧
       p.mayInstituteCriminalProceedingsForState ∧
       p.incidentalFunctionsNecessaryToProceedings ∧
       p.actsWithoutFearFavourOrPrejudice ∧
