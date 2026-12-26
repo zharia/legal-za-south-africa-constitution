@@ -910,6 +910,7 @@ structure Section91Cabinet where
   presidentMayDismissDeputyPresident : Prop
   presidentMayDismissMinisters : Prop
   deputyPresidentSelectedFromAssembly : Prop
+  totalMinistersAppointed : Nat
   ministersSelectedFromAssembly : Nat
   ministersSelectedFromOutsideAssembly : Nat
   leaderOfGovernmentBusinessIsCabinetMember : Prop
@@ -928,6 +929,8 @@ def Section91Cabinet.valid (c : Section91Cabinet) : Prop :=
   c.deputyPresidentSelectedFromAssembly ∧
   c.leaderOfGovernmentBusinessIsCabinetMember ∧
   c.deputyPresidentAssistsPresidentInGovernmentFunctions ∧
+  c.totalMinistersAppointed =
+    c.ministersSelectedFromAssembly + c.ministersSelectedFromOutsideAssembly ∧
   c.ministersSelectedFromOutsideAssembly ≤ 2
 
 /-- The Cabinet includes the President and Deputy President independently
@@ -974,6 +977,7 @@ def section91_unbounded_assembly_minister_witness
   presidentMayDismissDeputyPresident := True
   presidentMayDismissMinisters := True
   deputyPresidentSelectedFromAssembly := True
+  totalMinistersAppointed := n
   ministersSelectedFromAssembly := n
   ministersSelectedFromOutsideAssembly := 0
   leaderOfGovernmentBusinessIsCabinetMember := True
@@ -988,6 +992,7 @@ theorem section91_any_assembly_minister_count_is_permitted
 /-- Boundary witness: exactly two outside-Assembly Ministers is permitted. -/
 def section91_two_outside_ministers_witness : Section91Cabinet :=
   { section91_unbounded_assembly_minister_witness 0 with
+    totalMinistersAppointed := 2
     ministersSelectedFromOutsideAssembly := 2 }
 
 theorem section91_two_outside_ministers_is_valid :
@@ -1000,6 +1005,7 @@ theorem section91_two_outside_ministers_is_valid :
 constitutional ceiling. -/
 def section91_three_outside_ministers_countermodel : Section91Cabinet :=
   { section91_unbounded_assembly_minister_witness 0 with
+    totalMinistersAppointed := 3
     ministersSelectedFromOutsideAssembly := 3 }
 
 theorem section91_three_outside_ministers_is_invalid :
@@ -1007,6 +1013,23 @@ theorem section91_three_outside_ministers_is_invalid :
   simp [Section91Cabinet.valid,
     section91_three_outside_ministers_countermodel,
     section91_unbounded_assembly_minister_witness]
+
+/-- The recorded Minister total is exactly partitioned into the
+Assembly-selected and outside-Assembly groups. -/
+theorem section91_minister_count_is_partitioned
+    (c : Section91Cabinet) (h : c.valid) :
+    c.totalMinistersAppointed =
+      c.ministersSelectedFromAssembly + c.ministersSelectedFromOutsideAssembly := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, hCount, _⟩
+  exact hCount
+
+/-- Presidential authority to dismiss the Deputy President and Ministers
+is represented independently from appointment and assignment. -/
+theorem section91_presidential_dismissal_authority_is_explicit
+    (c : Section91Cabinet) (h : c.valid) :
+    c.presidentMayDismissDeputyPresident ∧ c.presidentMayDismissMinisters := by
+  rcases h with ⟨_, _, _, _, _, _, _, hDeputy, hMinisters, _, _, _, _, _⟩
+  exact ⟨hDeputy, hMinisters⟩
 
 /-- Appointment of the leader of government business is constrained to a
 Cabinet member; the predicate does not incorrectly require the appointee
