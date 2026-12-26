@@ -5359,3 +5359,7 @@ Next canonical work: section 46.
 - Reclassified all seven Chapter 12 clause records as MODELLED at source-bounded textual scope. Their legal-currency status remains HISTORICAL_SOURCE_ONLY; statutory/current-law and factual review remain open.
 - Updated the audit, remediation queue, canonical coverage register, generated report and the validator/generator guards to reflect the repository's actual MODELLED semantics.
 - Aggregate: 630 MODELLED, 990 PARTIAL and 80 UNASSESSED. Code-only Lean build passed; exact-head integrated CI pending. Next target: Chapter 13, Section 213.
+
+## 26 December 2026 — Finance model refinements
+
+Sections 213 and 226 now condition withdrawal-route requirements on an actual withdrawal. Section 214 separates the Act's required allocation content from consultation and factor preconditions triggered by enactment. Section 217 requires the national procurement-policy framework but does not compel adoption of a preference policy. Positive and negative boundary witnesses were added. Chapter 12's coverage baseline and generated report validator were synchronised to 630 MODELLED, 990 PARTIAL and 80 UNASSESSED. Exact-head integrated verification is pending; Chapter 13 and the wider Constitution remain unfinished.
