@@ -1235,6 +1235,45 @@ theorem section175_acting_deputy_with_s1744_status_is_valid :
   simp [ActingJudicialAppointment.valid,
     section175_acting_deputy_with_s1744_status]
 
+/-- The President's discretion is not converted into a duty: even
+where the vacancy/absence conditions could exist, the model permits the
+President not to make an acting senior-court appointment. -/
+def section175_president_does_not_exercise_discretion :
+    ActingJudicialAppointment where
+  appointmentToActingDeputyChiefJustice := False
+  appointmentToActingConstitutionalCourtJudge := False
+  presidentHasAuthorityToAppointActingJudicialOfficer := True
+  vacancyOrAbsenceInOffice := True
+  recommendedByJusticeCabinetMember := True
+  chiefJusticeConcurs := True
+  actingDeputyChiefJusticeAppointeeWasAppointedUnderSection174_4 := False
+  appointmentToOtherCourt := False
+  appointedByJusticeCabinetMember := False
+  seniorJudgeConsulted := False
+
+theorem section175_presidential_power_is_not_a_duty :
+    section175_president_does_not_exercise_discretion.valid := by
+  simp [ActingJudicialAppointment.valid,
+    section175_president_does_not_exercise_discretion]
+
+def section175_acting_senior_appointment_without_vacancy :
+    ActingJudicialAppointment where
+  appointmentToActingDeputyChiefJustice := False
+  appointmentToActingConstitutionalCourtJudge := True
+  presidentHasAuthorityToAppointActingJudicialOfficer := True
+  vacancyOrAbsenceInOffice := False
+  recommendedByJusticeCabinetMember := True
+  chiefJusticeConcurs := True
+  actingDeputyChiefJusticeAppointeeWasAppointedUnderSection174_4 := True
+  appointmentToOtherCourt := False
+  appointedByJusticeCabinetMember := False
+  seniorJudgeConsulted := False
+
+theorem section175_senior_appointment_without_vacancy_or_absence_is_invalid :
+    ¬ section175_acting_senior_appointment_without_vacancy.valid := by
+  simp [ActingJudicialAppointment.valid,
+    section175_acting_senior_appointment_without_vacancy]
+
 def section175_other_court_acting_judge :
     ActingJudicialAppointment where
   appointmentToActingDeputyChiefJustice := False
