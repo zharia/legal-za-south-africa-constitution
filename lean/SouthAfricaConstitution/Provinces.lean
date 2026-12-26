@@ -4204,10 +4204,11 @@ theorem section108_caretaker_competence_runs_until_day_before_polling
     e.competenceContinuesUntilDayBeforeFirstPolling :=
   h.2.2.2.2 hTrigger
 
-/-- Section 109: the Premier's mandatory dissolution route requires
-both a majority resolution and three elapsed years. The Acting Premier's
-separate mandatory route requires a Premier-office vacancy and failure to
-elect a successor within 30 days after that vacancy. -/
+/-- Section 109: the Premier's mandatory dissolution duty is equivalent
+to the conjunction of a legislature resolution, a strict majority of the
+full membership, and at least three elapsed years. The Acting Premier's
+separate duty begins only after a Premier-office vacancy remains unfilled
+for the full 30-day period. -/
 structure ProvincialLegislatureDissolution where
   legislatureResolutionToDissolve : Prop
   votesFor : Nat
@@ -4215,17 +4216,22 @@ structure ProvincialLegislatureDissolution where
   yearsSinceElection : Nat
   premierMustDissolve : Prop
   vacancyInPremierOffice : Prop
-  newPremierNotElectedWithin30DaysAfterVacancy : Prop
+  daysSincePremierVacancy : Nat
+  newPremierElectedWithin30Days : Prop
   actingPremierMustDissolve : Prop
 
 def ProvincialLegislatureDissolution.valid
     (d : ProvincialLegislatureDissolution) : Prop :=
-  (d.premierMustDissolve →
-    d.legislatureResolutionToDissolve ∧
-    d.votesFor * 2 > d.totalMembers ∧ d.yearsSinceElection ≥ 3) ∧
-  (d.actingPremierMustDissolve →
-    d.vacancyInPremierOffice ∧
-    d.newPremierNotElectedWithin30DaysAfterVacancy)
+  0 < d.totalMembers ∧
+  d.votesFor ≤ d.totalMembers ∧
+  (d.premierMustDissolve ↔
+    (d.legislatureResolutionToDissolve ∧
+     d.votesFor * 2 > d.totalMembers ∧
+     d.yearsSinceElection ≥ 3)) ∧
+  (d.actingPremierMustDissolve ↔
+    (d.vacancyInPremierOffice ∧
+     d.daysSincePremierVacancy ≥ 30 ∧
+     ¬ d.newPremierElectedWithin30Days))
 
 theorem section109_premier_must_dissolve_after_majority_and_three_years
     (d : ProvincialLegislatureDissolution)
@@ -4234,15 +4240,91 @@ theorem section109_premier_must_dissolve_after_majority_and_three_years
     d.legislatureResolutionToDissolve ∧
     d.votesFor * 2 > d.totalMembers ∧
     d.yearsSinceElection ≥ 3 :=
-  h.1 hMustDissolve
+  h.2.2.1.mp hMustDissolve
+
+theorem section109_premier_must_dissolve_when_all_conditions_are_met
+    (d : ProvincialLegislatureDissolution)
+    (h : d.valid)
+    (hResolution : d.legislatureResolutionToDissolve)
+    (hMajority : d.votesFor * 2 > d.totalMembers)
+    (hThreeYears : d.yearsSinceElection ≥ 3) :
+    d.premierMustDissolve :=
+  h.2.2.1.mpr ⟨hResolution, hMajority, hThreeYears⟩
 
 theorem section109_acting_premier_must_dissolve_after_vacancy_and_30_day_failure
     (d : ProvincialLegislatureDissolution)
     (h : d.valid)
     (hMustDissolve : d.actingPremierMustDissolve) :
     d.vacancyInPremierOffice ∧
-    d.newPremierNotElectedWithin30DaysAfterVacancy :=
-  h.2 hMustDissolve
+    d.daysSincePremierVacancy ≥ 30 ∧
+    ¬ d.newPremierElectedWithin30Days :=
+  h.2.2.2.mp hMustDissolve
+
+theorem section109_acting_premier_must_dissolve_when_30_day_period_expires
+    (d : ProvincialLegislatureDissolution)
+    (h : d.valid)
+    (hVacancy : d.vacancyInPremierOffice)
+    (hThirtyDays : d.daysSincePremierVacancy ≥ 30)
+    (hNoElection : ¬ d.newPremierElectedWithin30Days) :
+    d.actingPremierMustDissolve :=
+  h.2.2.2.mpr ⟨hVacancy, hThirtyDays, hNoElection⟩
+
+/-- Exactly half of the full legislature is not a majority, even when the
+three-year condition and dissolution resolution are present. -/
+def section109_exact_half_vote_is_not_a_majority :
+    ProvincialLegislatureDissolution where
+  legislatureResolutionToDissolve := True
+  votesFor := 5
+  totalMembers := 10
+  yearsSinceElection := 3
+  premierMustDissolve := False
+  vacancyInPremierOffice := False
+  daysSincePremierVacancy := 0
+  newPremierElectedWithin30Days := False
+  actingPremierMustDissolve := False
+
+theorem section109_exact_half_vote_does_not_trigger_dissolution :
+    section109_exact_half_vote_is_not_a_majority.valid ∧
+    ¬ section109_exact_half_vote_is_not_a_majority.premierMustDissolve := by
+  constructor <;> decide
+
+/-- A vacancy that has existed for only 29 days has not yet reached the
+constitutional 30-day failure trigger. -/
+def section109_vacancy_at_day_29 :
+    ProvincialLegislatureDissolution where
+  legislatureResolutionToDissolve := False
+  votesFor := 0
+  totalMembers := 1
+  yearsSinceElection := 0
+  premierMustDissolve := False
+  vacancyInPremierOffice := True
+  daysSincePremierVacancy := 29
+  newPremierElectedWithin30Days := False
+  actingPremierMustDissolve := False
+
+theorem section109_day_29_does_not_trigger_acting_premier_dissolution :
+    section109_vacancy_at_day_29.valid ∧
+    ¬ section109_vacancy_at_day_29.actingPremierMustDissolve := by
+  constructor <;> decide
+
+/-- At day 30, a vacancy still unfilled within the constitutional period
+activates the Acting Premier's mandatory dissolution duty. -/
+def section109_vacancy_at_day_30 :
+    ProvincialLegislatureDissolution where
+  legislatureResolutionToDissolve := False
+  votesFor := 0
+  totalMembers := 1
+  yearsSinceElection := 0
+  premierMustDissolve := False
+  vacancyInPremierOffice := True
+  daysSincePremierVacancy := 30
+  newPremierElectedWithin30Days := False
+  actingPremierMustDissolve := True
+
+theorem section109_day_30_failure_triggers_acting_premier_dissolution :
+    section109_vacancy_at_day_30.valid ∧
+    section109_vacancy_at_day_30.actingPremierMustDissolve := by
+  constructor <;> decide
 
 /-- Sections 110–111: first sitting, ordinary and extraordinary sittings,
 Speaker/Deputy Speaker elections, presiding authority, Schedule 3 procedure,
