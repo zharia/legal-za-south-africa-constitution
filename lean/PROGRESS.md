@@ -9820,3 +9820,12 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - Chapter 9 Commission member: 201/400 is valid; 200/400 is rejected against the majority threshold.
 - Updated the Section 194(2), (2.1) and (2.2) audit/remediation entries with the witness/countermodel declarations and the remaining evidential boundary.
 - Code commit `5bbdf14df48e97a11526f75c3d2186016a9af675`; audit/queue commits `a2f66a11f1e9d02532d344960011f1743f562159` / `12cfb334dbf3dba66445c8a5f60d436e71eec09a`. Exact-head CI pending.
+
+## 26 December 2026 — Chapter 10 Sections 195 and 196 conditionality refinements
+
+- Section 195(4) review found that the model conflated the constitutional permission for policy-based appointments with the actual making of those appointments. The source says such appointments are not precluded; if they are made in the public service, national legislation must regulate them.
+- Separated the always-available constitutional permission from the actual-appointment trigger. The compliance predicate now requires the non-preclusion rule and conditionally requires statutory regulation only when policy appointments are actually made in the public service. Added a no-appointments witness, a regulated-appointments witness and a countermodel for unregulated actual appointments.
+- Updated the Section 195(4) audit/remediation record and corrected the section-level projection theorem to expose the new conditional rule.
+- Section 196(6) review found that provincial annual reporting was represented unconditionally. Added an explicit activitiesInProvince trigger: the annual report to the National Assembly remains unconditional, while a provincial-legislature report is required when the Commission has activities in that province. Added a no-activity/no-report witness and an activity-without-report countermodel.
+- Updated the Section 196(6), (6.1) and (6.2) audit/remediation records.
+- Code commits: 7ab078d7b5173ce751057cf120ceb9c3d299de04 and 0a1602058f6278a1d84457191063f85d7ebde78c. Audit/queue commits: Section 195(4) f196f191fcd9b5c3c8ab0c04d13bfafb96989cf2 / 323d682df71e93d3f547b6f27888c5ab443ffafd; Section 196(6) e956b4f31073cbe0c810ef50e9cd2f208d400240 / 088ac3c60c52768ffbf19ceb7832ba2234814828. Exact-head CI pending.
