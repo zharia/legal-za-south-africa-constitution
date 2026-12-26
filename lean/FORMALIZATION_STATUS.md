@@ -420,3 +420,8 @@ The Section 90 model now explicitly covers prior swearing or solemn affirmation 
 ## Section 90 remediation-queue correction — 26 December 2026
 
 Workflow 8093 built all Lean targets and passed all checks before the remediation-queue parity guard found eight Section 90 rows with misaligned columns. The queue was repaired from the matching audit rows in commit `01766deae69775cc89fd4d18be4f3e60d5fc673a`; line ranges, summaries, declaration references and evidence gaps are restored. Exact-head verification of the corrected queue and documentation remains pending. No Section 90 promotion is claimed.
+
+
+## Section 90 exact-head correction — 26 December 2026
+
+The model and audit references for Section 90 include all four succession tiers, constitutional activation triggers, presidential powers, Schedule 2 oath/affirmation, and the subsection (4) same-inter-election-period non-repetition rule. Workflow 8099 built all 37 Lean targets and passed every check through report reproducibility, then detected one evidence-gap trace mismatch between clause 90(1)'s audit and remediation records. The queue field was corrected to match the audit verbatim in commit `b34defa8b90908cd5c1ac212ea33c01df89efaab`. Exact-head CI on this correction remains outstanding. Section 90 remains PARTIAL and HISTORICAL_SOURCE_ONLY pending that verification and the bounded doctrinal review.
