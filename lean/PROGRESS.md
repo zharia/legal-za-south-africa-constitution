@@ -9678,3 +9678,10 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - Added a negative witness rejecting the claimed availability of the primary powers without the required statutory regulation, while retaining the existing witness that the powers need not all be exercised in a particular case. Updated the core theorem and Section 182(1), (1.1)–(1.3) audit/remediation rows.
 - Section 182 code commits 0e507222aac17ad95e4e8c4314a4306311f8cb38 and f37d287e341343c5b334ca6cd49fd76c308c8fa0; audit commit a2d91951b718c6747d1aae794e1b6346c694b7d0; queue commit b965729d44c328b9e8177499abfc500f998ce2e5. Exact-head CI is pending.
 - Section 181 universal-scope refinement and Section 184 proof repairs are recorded above; the current Chapter 9 work remains PARTIAL / HISTORICAL_SOURCE_ONLY pending current-law, statutory and doctrinal reconciliation.
+
+## 26 December 2026 — Section 184 powers refined
+
+- Section 184(2) expressly describes the Human Rights Commission's powers as regulated by national legislation and necessary to perform its functions. The previous model listed the four powers but omitted both qualifications. Added separate predicates for statutory regulation and functional necessity to the compliance model.
+- Added a theorem extracting both conditions, plus separate negative witnesses rejecting the claimed powers where statutory regulation is absent or where the powers are not necessary to perform the Commission's functions. The existing positive witness still shows that the powers need not all be exercised in every represented case.
+- Updated Section 184(2), (2.1)–(2.4) audit and remediation rows. All Chapter 9 rows remain PARTIAL / HISTORICAL_SOURCE_ONLY; current statutory detail and case-specific necessity remain external.
+- Code commit 0fa219f6e710f12b83edf46e9eac6248bf2f3688; audit commit a304c7b4a1b913e457a3a2a7e64db18eed2510a2; queue commit 8cbbe8addac511d07023baf45b638e5c11060b61. Exact-head CI pending.
