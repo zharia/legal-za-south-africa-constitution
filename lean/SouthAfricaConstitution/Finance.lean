@@ -134,7 +134,8 @@ def section217_no_preference_policy :
   policyActuallyImplemented := False
   preferenceCategoriesProvided := False
   protectsOrAdvancesPersonsDisadvantagedByUnfairDiscrimination := False
-  implementedWithinNationalLegislativeFramework := False
+  nationalFrameworkPrescribedByAct := True
+  policyImplementedWithinNationalFramework := False
 
 theorem section217_preference_policy_is_permissive :
     section217_no_preference_policy.valid ∧
@@ -147,7 +148,8 @@ def section217_invalid_policy_outside_national_framework :
   policyActuallyImplemented := True
   preferenceCategoriesProvided := True
   protectsOrAdvancesPersonsDisadvantagedByUnfairDiscrimination := True
-  implementedWithinNationalLegislativeFramework := False
+  nationalFrameworkPrescribedByAct := True
+  policyImplementedWithinNationalFramework := False
 
 theorem section217_implemented_policy_requires_national_framework :
     ¬ section217_invalid_policy_outside_national_framework.valid := by
@@ -171,17 +173,19 @@ structure ProcurementPreferencePolicy where
   policyActuallyImplemented : Prop
   preferenceCategoriesProvided : Prop
   protectsOrAdvancesPersonsDisadvantagedByUnfairDiscrimination : Prop
-  implementedWithinNationalLegislativeFramework : Prop
+  nationalFrameworkPrescribedByAct : Prop
+  policyImplementedWithinNationalFramework : Prop
 
-/-- Section 217(2) does not compel an organ of state to adopt a preference
-policy. Where such a policy is implemented, its permitted preference and
-advancement content must operate within the national legislative framework. -/
+/-- Section 217(3) requires national legislation to prescribe the framework.
+Section 217(2) does not compel an organ of state to adopt a preference policy;
+if one is implemented, its specified content must remain within that framework. -/
 def ProcurementPreferencePolicy.valid
     (p : ProcurementPreferencePolicy) : Prop :=
+  p.nationalFrameworkPrescribedByAct ∧
   (p.policyActuallyImplemented →
     (p.preferenceCategoriesProvided ∧
       p.protectsOrAdvancesPersonsDisadvantagedByUnfairDiscrimination ∧
-      p.implementedWithinNationalLegislativeFramework))
+      p.policyImplementedWithinNationalFramework))
 
 def section214_no_allocation_act_yet :
     EquitableRevenueAllocation where
