@@ -9219,3 +9219,12 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - Updated all five Section 89 clause-audit rows and remediation entries with the vote-count bound theorem, impossible-vote countermodel, revised assessment and bounded evidential gap.
 - Audit commit d141f1e8ed6eade98b1e2b51eb0d4461bc21a65c; queue commit cfa5e0527bae2d1bfbf205373ec7b6858e34b083.
 - The exact-head workflow 8074 is queued on the code refinement; workflow 8072 is still running on the prior synchronised documentation head. A final exact-head run on the latest audit/queue head remains required.
+
+
+## 26 December 2026 — Section 89 vote-count refinement verified; Section 90 active
+
+- Exact-head Lean workflow [8082](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51944810933) passed on commit `eaff9779e15feb92d9d46361728d73ffcbbac7b5`; deployment workflow [8420](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51944811828) also succeeded.
+- The verified head includes the Section 89 supporting-vote bound, derived theorem and impossible-vote countermodel, plus all five synchronised Chapter 5 audit rows and remediation entries. The vote count cannot exceed total Assembly membership while the two-thirds threshold and original theorem interface are preserved.
+- Section 89 remains PARTIAL under the Chapter 5 doctrinal-review gate; the formal model does not settle the legal interpretation of the three grounds or the evidence for a real Assembly vote.
+- Next source unit: **section 90 — Acting President**. Audit the existing succession and Schedule 2 oath/affirmation model against every clause, add any missing positive/negative witnesses or distinctions, synchronise the five audit rows and remediation queue, and run exact-head CI.
+- Legal-currency classification remains `HISTORICAL_SOURCE_ONLY`.
