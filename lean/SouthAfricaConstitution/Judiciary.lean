@@ -1189,18 +1189,20 @@ theorem section176_other_judge_not_yet_discharged_is_valid :
 /-- Section 177: removal requires both a JSC finding on a specified ground
 and a two-thirds National Assembly resolution; suspension is separate. -/
 structure JudicialRemoval where
-  JSCFindsIncapacityGrossIncompetenceOrGrossMisconduct : Prop
+  JSCFindsIncapacity : Prop
+  JSCFindsGrossIncompetence : Prop
+  JSCFindsGrossMisconduct : Prop
   nationalAssemblyVotesForRemoval : Nat
   totalNationalAssemblyMembers : Nat
   removalResolutionAdopted : Prop
   presidentRemovesJudge : Prop
   JSCProcedurePending : Prop
-  JSCAdvisesSuspension : Prop
   presidentSuspendsJudge : Prop
 
 def JudicialRemoval.valid (r : JudicialRemoval) : Prop :=
   (r.removalResolutionAdopted →
-    r.JSCFindsIncapacityGrossIncompetenceOrGrossMisconduct ∧
+    (r.JSCFindsIncapacity ∨ r.JSCFindsGrossIncompetence ∨
+      r.JSCFindsGrossMisconduct) ∧
     (0 < r.totalNationalAssemblyMembers ∧
       r.nationalAssemblyVotesForRemoval ≤ r.totalNationalAssemblyMembers ∧
       r.nationalAssemblyVotesForRemoval * 3 ≥
@@ -1208,13 +1210,13 @@ def JudicialRemoval.valid (r : JudicialRemoval) : Prop :=
     r.presidentRemovesJudge) ∧
   (r.presidentRemovesJudge →
     r.removalResolutionAdopted ∧
-    r.JSCFindsIncapacityGrossIncompetenceOrGrossMisconduct ∧
+    (r.JSCFindsIncapacity ∨ r.JSCFindsGrossIncompetence ∨
+      r.JSCFindsGrossMisconduct) ∧
     (0 < r.totalNationalAssemblyMembers ∧
       r.nationalAssemblyVotesForRemoval ≤ r.totalNationalAssemblyMembers ∧
       r.nationalAssemblyVotesForRemoval * 3 ≥
         r.totalNationalAssemblyMembers * 2)) ∧
-  (r.presidentSuspendsJudge →
-    r.JSCProcedurePending ∧ r.JSCAdvisesSuspension)
+  (r.presidentSuspendsJudge → r.JSCProcedurePending)
 
 /-- Section 178: Judicial Service Commission composition and decision
 rules, including the NCOP provincial support threshold. -/
@@ -2032,10 +2034,11 @@ theorem section176_tenure_and_remuneration_protections
 
 /-- Section 177(1)–(2): removal requires a specified JSC finding, a
 two-thirds National Assembly resolution and presidential removal. -/
-theorem section177_removal_requires_jsc_finding_and_two_thirds
+theorem section177_removal_requires_one_jsc_ground_and_two_thirds
     (r : JudicialRemoval) (h : r.valid)
     (hResolution : r.removalResolutionAdopted) :
-    r.JSCFindsIncapacityGrossIncompetenceOrGrossMisconduct ∧
+    (r.JSCFindsIncapacity ∨ r.JSCFindsGrossIncompetence ∨
+      r.JSCFindsGrossMisconduct) ∧
       (0 < r.totalNationalAssemblyMembers ∧
         r.nationalAssemblyVotesForRemoval ≤ r.totalNationalAssemblyMembers ∧
         r.nationalAssemblyVotesForRemoval * 3 ≥
@@ -2046,13 +2049,14 @@ theorem section177_removal_requires_jsc_finding_and_two_thirds
 /-- A zero-member National Assembly cannot satisfy the section 177(1)(b)
 two-thirds removal threshold. -/
 def section177_zero_member_assembly_removal : JudicialRemoval where
-  JSCFindsIncapacityGrossIncompetenceOrGrossMisconduct := True
+  JSCFindsIncapacity := False
+  JSCFindsGrossIncompetence := False
+  JSCFindsGrossMisconduct := True
   nationalAssemblyVotesForRemoval := 0
   totalNationalAssemblyMembers := 0
   removalResolutionAdopted := True
   presidentRemovesJudge := True
   JSCProcedurePending := False
-  JSCAdvisesSuspension := False
   presidentSuspendsJudge := False
 
 theorem section177_zero_member_assembly_removal_is_invalid :
@@ -2060,12 +2064,12 @@ theorem section177_zero_member_assembly_removal_is_invalid :
   simp [JudicialRemoval.valid,
     section177_zero_member_assembly_removal]
 
-/-- Section 177(3): suspension is distinct from removal and requires a
-pending JSC procedure and JSC advice. -/
-theorem section177_suspension_requires_jsc_procedure_and_advice
+/-- Section 177(3): suspension is discretionary and requires that the
+judge is the subject of a JSC procedure; no JSC advice requirement is added. -/
+theorem section177_suspension_requires_pending_jsc_procedure
     (r : JudicialRemoval) (h : r.valid)
     (hSuspend : r.presidentSuspendsJudge) :
-    r.JSCProcedurePending ∧ r.JSCAdvisesSuspension := h.2.2 hSuspend
+    r.JSCProcedurePending := h.2.2 hSuspend
 
 
 
@@ -2075,30 +2079,32 @@ theorem section177_president_cannot_remove_without_constitutional_predicates
     (r : JudicialRemoval) (h : r.valid)
     (hRemoval : r.presidentRemovesJudge) :
     r.removalResolutionAdopted ∧
-      r.JSCFindsIncapacityGrossIncompetenceOrGrossMisconduct ∧
+      (r.JSCFindsIncapacity ∨ r.JSCFindsGrossIncompetence ∨
+        r.JSCFindsGrossMisconduct) ∧
       (0 < r.totalNationalAssemblyMembers ∧
         r.nationalAssemblyVotesForRemoval ≤ r.totalNationalAssemblyMembers ∧
         r.nationalAssemblyVotesForRemoval * 3 ≥
           r.totalNationalAssemblyMembers * 2) :=
   h.2.1 hRemoval
 
-/-- Section 177(3) is discretionary: JSC advice and a pending procedure
-permit suspension but do not compel the President to suspend. -/
-def section177_advice_without_suspension : JudicialRemoval where
-  JSCFindsIncapacityGrossIncompetenceOrGrossMisconduct := False
+/-- Section 177(3) is discretionary: a pending JSC procedure permits
+suspension but does not compel the President to suspend. -/
+def section177_procedure_without_suspension : JudicialRemoval where
+  JSCFindsIncapacity := False
+  JSCFindsGrossIncompetence := False
+  JSCFindsGrossMisconduct := False
   nationalAssemblyVotesForRemoval := 0
   totalNationalAssemblyMembers := 400
   removalResolutionAdopted := False
   presidentRemovesJudge := False
   JSCProcedurePending := True
-  JSCAdvisesSuspension := True
   presidentSuspendsJudge := False
 
-theorem section177_advice_does_not_compel_suspension :
-    section177_advice_without_suspension.valid ∧
-      section177_advice_without_suspension.JSCAdvisesSuspension ∧
-      ¬ section177_advice_without_suspension.presidentSuspendsJudge := by
-  simp [JudicialRemoval.valid, section177_advice_without_suspension]
+theorem section177_procedure_does_not_compel_suspension :
+    section177_procedure_without_suspension.valid ∧
+      section177_procedure_without_suspension.JSCProcedurePending ∧
+      ¬ section177_procedure_without_suspension.presidentSuspendsJudge := by
+  simp [JudicialRemoval.valid, section177_procedure_without_suspension]
 
 /-- Section 178(6): a Commission decision requires support from a
 majority of the Commission's members, not merely a majority of votes cast. -/
