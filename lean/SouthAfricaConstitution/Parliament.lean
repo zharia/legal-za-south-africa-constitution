@@ -14904,6 +14904,256 @@ theorem section75_reconsideration_follows_council_amendment_or_rejection
 
 
 
+/-- Section 76(1)(f): the Mediation Committee agrees on the Bill as
+passed by the Assembly, and the Council passes that version. -/
+def section76_1_f_assembly_version_council_passes_assent_witness :
+    Section76BillAssent where
+  mediation :=
+    { originatedInNationalAssembly := True
+      mediationCommitteeAgreed := True
+      daysInMediation := 20
+      outcome := .nationalAssemblyVersion
+      nationalAssemblyPassesVersion := True
+      councilPassesVersion := True
+      nationalAssemblyRepassesWithTwoThirds := False
+      nationalAssemblyRepassesOriginalBillWithTwoThirds := False
+      billLapses := False }
+  submittedToPresidentForAssent := True
+
+theorem section76_1_f_assembly_version_council_passes_is_valid :
+    section76_1_f_assembly_version_council_passes_assent_witness.valid := by
+  simp [Section76BillAssent.valid, Section76BillMediation.valid,
+    Section76BillMediation.outcomeRule, Section76BillMediation.assentCondition,
+    section76_1_f_assembly_version_council_passes_assent_witness]
+
+/-- Section 76(1)(g): the Council-amended version is passed by the
+Assembly and submitted for assent. -/
+def section76_1_g_council_version_assembly_passes_assent_witness :
+    Section76BillAssent where
+  mediation :=
+    { originatedInNationalAssembly := True
+      mediationCommitteeAgreed := True
+      daysInMediation := 20
+      outcome := .councilVersion
+      nationalAssemblyPassesVersion := True
+      councilPassesVersion := True
+      nationalAssemblyRepassesWithTwoThirds := False
+      nationalAssemblyRepassesOriginalBillWithTwoThirds := False
+      billLapses := False }
+  submittedToPresidentForAssent := True
+
+theorem section76_1_g_council_version_assembly_passes_is_valid :
+    section76_1_g_council_version_assembly_passes_assent_witness.valid := by
+  simp [Section76BillAssent.valid, Section76BillMediation.valid,
+    Section76BillMediation.outcomeRule, Section76BillMediation.assentCondition,
+    section76_1_g_council_version_assembly_passes_assent_witness]
+
+/-- Section 76(1)(h): an alternative version is passed by both Houses
+before it is submitted for assent. -/
+def section76_1_h_alternative_version_both_houses_pass_assent_witness :
+    Section76BillAssent where
+  mediation :=
+    { originatedInNationalAssembly := True
+      mediationCommitteeAgreed := True
+      daysInMediation := 20
+      outcome := .alternativeVersion
+      nationalAssemblyPassesVersion := True
+      councilPassesVersion := True
+      nationalAssemblyRepassesWithTwoThirds := False
+      nationalAssemblyRepassesOriginalBillWithTwoThirds := False
+      billLapses := False }
+  submittedToPresidentForAssent := True
+
+theorem section76_1_h_alternative_version_both_houses_pass_is_valid :
+    section76_1_h_alternative_version_both_houses_pass_assent_witness.valid := by
+  simp [Section76BillAssent.valid, Section76BillMediation.valid,
+    Section76BillMediation.outcomeRule, Section76BillMediation.assentCondition,
+    section76_1_h_alternative_version_both_houses_pass_assent_witness]
+
+/-- Section 76(2)(f): the Council's version is passed by the Assembly
+after mediation and submitted for assent. -/
+def section76_2_f_council_version_assembly_passes_assent_witness :
+    Section76BillAssent where
+  mediation :=
+    { originatedInNationalAssembly := False
+      mediationCommitteeAgreed := True
+      daysInMediation := 20
+      outcome := .councilVersion
+      nationalAssemblyPassesVersion := True
+      councilPassesVersion := True
+      nationalAssemblyRepassesWithTwoThirds := False
+      nationalAssemblyRepassesOriginalBillWithTwoThirds := False
+      billLapses := False }
+  submittedToPresidentForAssent := True
+
+theorem section76_2_f_council_version_assembly_passes_is_valid :
+    section76_2_f_council_version_assembly_passes_assent_witness.valid := by
+  simp [Section76BillAssent.valid, Section76BillMediation.valid,
+    Section76BillMediation.outcomeRule, Section76BillMediation.assentCondition,
+    section76_2_f_council_version_assembly_passes_assent_witness]
+
+/-- Section 76(2)(g): the Assembly-amended version is passed by the
+Council and submitted for assent. -/
+def section76_2_g_assembly_version_council_passes_assent_witness :
+    Section76BillAssent where
+  mediation := section76_2_assembly_amended_version_council_passes_witness
+  submittedToPresidentForAssent := True
+
+theorem section76_2_g_assembly_version_council_passes_is_valid :
+    section76_2_g_assembly_version_council_passes_assent_witness.valid := by
+  simp [Section76BillAssent.valid, Section76BillMediation.valid,
+    Section76BillMediation.outcomeRule, Section76BillMediation.assentCondition,
+    section76_2_g_assembly_version_council_passes_assent_witness,
+    section76_2_assembly_amended_version_council_passes_witness]
+
+/-- Section 76(2)(h): an alternative version is passed by both Houses
+before it is submitted for assent. -/
+def section76_2_h_alternative_version_both_houses_pass_assent_witness :
+    Section76BillAssent where
+  mediation :=
+    { originatedInNationalAssembly := False
+      mediationCommitteeAgreed := True
+      daysInMediation := 20
+      outcome := .alternativeVersion
+      nationalAssemblyPassesVersion := True
+      councilPassesVersion := True
+      nationalAssemblyRepassesWithTwoThirds := False
+      nationalAssemblyRepassesOriginalBillWithTwoThirds := False
+      billLapses := False }
+  submittedToPresidentForAssent := True
+
+theorem section76_2_h_alternative_version_both_houses_pass_is_valid :
+    section76_2_h_alternative_version_both_houses_pass_assent_witness.valid := by
+  simp [Section76BillAssent.valid, Section76BillMediation.valid,
+    Section76BillMediation.outcomeRule, Section76BillMediation.assentCondition,
+    section76_2_h_alternative_version_both_houses_pass_assent_witness]
+
+/-- Section 76(1)(i): after the Council fails to pass the alternative
+version, the Assembly's two-thirds fallback prevents lapse and permits assent. -/
+def section76_1_i_council_failure_two_thirds_fallback_assent_witness :
+    Section76BillAssent where
+  mediation :=
+    { originatedInNationalAssembly := True
+      mediationCommitteeAgreed := True
+      daysInMediation := 20
+      outcome := .alternativeVersion
+      nationalAssemblyPassesVersion := False
+      councilPassesVersion := False
+      nationalAssemblyRepassesWithTwoThirds := True
+      nationalAssemblyRepassesOriginalBillWithTwoThirds := False
+      billLapses := False }
+  submittedToPresidentForAssent := True
+
+theorem section76_1_i_council_failure_two_thirds_fallback_is_valid :
+    section76_1_i_council_failure_two_thirds_fallback_assent_witness.valid := by
+  simp [Section76BillAssent.valid, Section76BillMediation.valid,
+    Section76BillMediation.outcomeRule, Section76BillMediation.assentCondition,
+    Section76_1_i_council_failure_two_thirds_fallback_assent_witness]
+
+/-- Section 76(2)(j) imports subsection (1)(i)'s fallback: after the
+Council fails to pass the Assembly version, the Assembly may repass it
+with two-thirds support. -/
+def section76_2_j_assembly_version_two_thirds_fallback_assent_witness :
+    Section76BillAssent where
+  mediation :=
+    { originatedInNationalAssembly := False
+      mediationCommitteeAgreed := True
+      daysInMediation := 20
+      outcome := .nationalAssemblyVersion
+      nationalAssemblyPassesVersion := False
+      councilPassesVersion := False
+      nationalAssemblyRepassesWithTwoThirds := True
+      nationalAssemblyRepassesOriginalBillWithTwoThirds := False
+      billLapses := False }
+  submittedToPresidentForAssent := True
+
+theorem section76_2_j_assembly_version_two_thirds_fallback_is_valid :
+    section76_2_j_assembly_version_two_thirds_fallback_assent_witness.valid := by
+  simp [Section76BillAssent.valid, Section76BillMediation.valid,
+    Section76BillMediation.outcomeRule, Section76BillMediation.assentCondition,
+    section76_2_j_assembly_version_two_thirds_fallback_assent_witness]
+
+/-- Section 76(2)(j) imports subsection (1)(j)'s fallback: after the
+Assembly fails to pass the Council version, it may repass the relevant
+original Bill with two-thirds support. -/
+def section76_2_j_council_version_original_two_thirds_fallback_assent_witness :
+    Section76BillAssent where
+  mediation :=
+    { originatedInNationalAssembly := False
+      mediationCommitteeAgreed := True
+      daysInMediation := 20
+      outcome := .councilVersion
+      nationalAssemblyPassesVersion := False
+      councilPassesVersion := True
+      nationalAssemblyRepassesWithTwoThirds := False
+      nationalAssemblyRepassesOriginalBillWithTwoThirds := True
+      billLapses := False }
+  submittedToPresidentForAssent := True
+
+theorem section76_2_j_council_version_original_two_thirds_fallback_is_valid :
+    section76_2_j_council_version_original_two_thirds_fallback_assent_witness.valid := by
+  simp [Section76BillAssent.valid, Section76BillMediation.valid,
+    Section76BillMediation.outcomeRule, Section76BillMediation.assentCondition,
+    section76_2_j_council_version_original_two_thirds_fallback_assent_witness]
+
+/-- Section 76(2)(j) also applies the alternative-version fallback when
+either House fails to pass the version agreed by the Mediation Committee. -/
+def section76_2_j_alternative_version_fallback_assent_witness :
+    Section76BillAssent where
+  mediation :=
+    { originatedInNationalAssembly := False
+      mediationCommitteeAgreed := True
+      daysInMediation := 20
+      outcome := .alternativeVersion
+      nationalAssemblyPassesVersion := False
+      councilPassesVersion := False
+      nationalAssemblyRepassesWithTwoThirds := True
+      nationalAssemblyRepassesOriginalBillWithTwoThirds := False
+      billLapses := False }
+  submittedToPresidentForAssent := True
+
+theorem section76_2_j_alternative_version_fallback_is_valid :
+    section76_2_j_alternative_version_fallback_assent_witness.valid := by
+  simp [Section76BillAssent.valid, Section76BillMediation.valid,
+    Section76BillMediation.outcomeRule, Section76BillMediation.assentCondition,
+    section76_2_j_alternative_version_fallback_assent_witness]
+
+/-- Exact 30-day lapse witness for an Assembly-originated Bill where the
+Mediation Committee cannot agree and the two-thirds fallback is absent. -/
+def section76_1_e_exact_deadline_lapse_witness : Section76BillMediation where
+  originatedInNationalAssembly := True
+  mediationCommitteeAgreed := False
+  daysInMediation := 30
+  outcome := .nationalAssemblyVersion
+  nationalAssemblyPassesVersion := False
+  councilPassesVersion := False
+  nationalAssemblyRepassesWithTwoThirds := False
+  nationalAssemblyRepassesOriginalBillWithTwoThirds := False
+  billLapses := True
+
+theorem section76_1_e_exact_deadline_lapse_is_valid :
+    section76_1_e_exact_deadline_lapse_witness.valid := by
+  simp [Section76BillMediation.valid,
+    section76_1_e_exact_deadline_lapse_witness]
+
+/-- Exact 30-day lapse witness for an NCOP-originated Bill where the
+Mediation Committee cannot agree; subsection (2)(e) has no fallback. -/
+def section76_2_e_exact_deadline_lapse_witness : Section76BillMediation where
+  originatedInNationalAssembly := False
+  mediationCommitteeAgreed := False
+  daysInMediation := 30
+  outcome := .councilVersion
+  nationalAssemblyPassesVersion := False
+  councilPassesVersion := False
+  nationalAssemblyRepassesWithTwoThirds := False
+  nationalAssemblyRepassesOriginalBillWithTwoThirds := False
+  billLapses := True
+
+theorem section76_2_e_exact_deadline_lapse_is_valid :
+    section76_2_e_exact_deadline_lapse_witness.valid := by
+  simp [Section76BillMediation.valid,
+    section76_2_e_exact_deadline_lapse_witness]
+
 /-- Section 76(5) special majority routes. Paragraphs (g) and (h) require
 a majority of all Assembly members; paragraphs (e), (i) and (j) require
 two thirds. This enum prevents treating the threshold as an unqualified
