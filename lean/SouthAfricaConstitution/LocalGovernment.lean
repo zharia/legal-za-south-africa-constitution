@@ -551,7 +551,7 @@ theorem municipal_non_delegable_budget_vote_by_votes_cast_is_valid :
 theorem municipal_non_delegable_budget_vote_need_not_have_majority_of_all_members :
     ¬ (municipal_non_delegable_budget_vote_by_votes_cast.votesFor * 2 >
       municipal_non_delegable_budget_vote_by_votes_cast.totalMembers) := by
-  decide
+  simp [municipal_non_delegable_budget_vote_by_votes_cast]
 
 theorem municipal_vote_requires_ballot_within_attendance
     (v : MunicipalCouncilVote) (h : v.validDecision) :
