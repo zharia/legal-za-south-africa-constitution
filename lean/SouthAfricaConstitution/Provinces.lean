@@ -7154,7 +7154,7 @@ theorem section146_5_provincial_law_prevails_only_when_subsections_2_and_3_do_no
     c.schedule4FunctionalArea ∧
       ¬ c.subsection2GroundApplies ∧
       ¬ c.subsection3GroundApplies :=
-  ⟨h.1, h.2.1, h.2.2.1⟩
+  ⟨h.1, h.2.1, h.2.2⟩
 
 /-- An Act-based national law with an established section 146(2) ground
 but no NCOP approval and no deemed approval does not automatically confer
