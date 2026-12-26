@@ -405,3 +405,8 @@ The Schedule 2 model distinguishes oath from solemn affirmation. The “So help 
 ## Section 88 verification checkpoint — 26 December 2026
 
 Exact-head workflow 8061 passed all 37 targets and repository guards. The term-limit model constrains a counted partial-vacancy interval to a vacancy-filling election and prohibits counting that interval as a term; a theorem and countermodel cover the added condition. Both Section 88 audit/queue rows have been synchronised. Section 88 remains PARTIAL under the Chapter 5 doctrinal-review gate and HISTORICAL_SOURCE_ONLY. Final exact-head verification of the synchronised documentation/audit head is pending.
+
+
+## Section 89 verification checkpoint — 26 December 2026
+
+Exact-head workflow 8082 passed all 37 Lean targets and repository guards on commit `eaff9779e15feb92d9d46361728d73ffcbbac7b5`; deployment workflow 8420 succeeded. The supporting-vote count is bounded by total Assembly membership, with a derived theorem and impossible-vote countermodel. All five Section 89 audit and remediation rows are synchronised. Section 89 remains PARTIAL under the Chapter 5 doctrinal-review gate and HISTORICAL_SOURCE_ONLY. Section 90 is the active source unit.
