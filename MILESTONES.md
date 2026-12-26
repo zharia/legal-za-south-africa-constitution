@@ -5085,3 +5085,10 @@ Next canonical work: section 46.
 - Added positive and negative witnesses, including invalid bypass of an available earlier designee.
 - Corrected the 131(1)(b) audit theorem link and synchronised all six audit/remediation rows (audit 080882464a3cdc5ffd448f4ff7c7c5924054cf00; queue 2e7186686f476b7886a6a3951614b0b935df31d0).
 - Code commits 99c4e17d705d2d68624b32d7ddf69bb93ffb3929 and b42d05b5d1dc07d1b56047e61184a0e4aabdc0c3. Exact-head CI remains pending.
+
+## 26 December 2026 — Sections 127–128 Premier powers and election
+
+- Proved the six Section 127(2) Premier function classes form a closed, distinct catalogue, without treating that list as exhaustive of all constitutional/statutory powers.
+- Added Section 128 vacancy-election boundary cases: day 30 valid, day 31 invalid, and no Chief Justice date invalid; retained full Schedule 3 Part A forum and process checks.
+- Updated all 11 audit and remediation rows (audit 51377d5d8f4893a73c4fcd5e86d0ee2769ff8d39; queue 1bd605f4e465eab7ea38cfda966227424c8074a8).
+- Code commit e13eaf9332261921eb0d17e1885db75f3e1b62ef. Exact-head CI remains pending.
