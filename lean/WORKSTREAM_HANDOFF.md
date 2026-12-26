@@ -1585,3 +1585,10 @@ Current inventory: Chapter 4 164 MODELLED / 156 PARTIAL across 320 numbered clau
 Section 73(1)'s universal permission for any Bill to be introduced in the National Assembly now has a positive witness and an omission countermodel. The witness does not introduce a Bill: permission is not misrepresented as compulsory introduction. The section 73(2) introducer classes and special finance-Bill restrictions remain separate.
 
 Current inventory: Chapter 4 165 MODELLED / 155 PARTIAL across 320 numbered clauses; global 493 MODELLED / 1,127 PARTIAL / 80 UNASSESSED; remediation queue 1,126. Exact-head CI for this increment pending. The preceding section 72(1)(b) exact-head Lean workflow 7749 and deployment 8077 passed. All statuses remain HISTORICAL_SOURCE_ONLY.
+
+
+## Active tranche — Section 73(3)–(5)
+
+Section 73(3) has a positive eligible NCOP-route witness and separate countermodels for both excluded categories. Section 73(4) has a positive NCOP-member introduction witness and an unauthorised-introducer countermodel. Section 73(5) has one positive witness discharging both referral duties and independent countermodels for omission of either referral. The audit, coverage register, remediation queue, declaration guards, generator and report have been synchronised.
+
+Current queue: 1,120 PARTIAL entries. Global register: 499 MODELLED / 1,121 PARTIAL / 80 UNASSESSED. Chapter 4 audit: 171 MODELLED / 150 PARTIAL rows; reconcile the distinction between all audit rows and the numbered-clause summary before asserting a final count. Exact-head CI pending. All statuses remain HISTORICAL_SOURCE_ONLY.
