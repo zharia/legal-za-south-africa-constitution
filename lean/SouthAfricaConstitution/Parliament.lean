@@ -14346,15 +14346,17 @@ def Section76BillMediation.outcomeRule
     match m.outcome with
     | .nationalAssemblyVersion =>
         (m.councilPassesVersion → ¬ m.billLapses) ∧
-        (¬ m.councilPassesVersion → m.billLapses)
+        (¬ m.councilPassesVersion →
+          (m.billLapses ↔ ¬ m.nationalAssemblyRepassesWithTwoThirds))
     | .councilVersion =>
         (m.nationalAssemblyPassesVersion → ¬ m.billLapses) ∧
-        (¬ m.nationalAssemblyPassesVersion → m.billLapses)
+        (¬ m.nationalAssemblyPassesVersion →
+          (m.billLapses ↔ ¬ m.nationalAssemblyRepassesOriginalBillWithTwoThirds))
     | .alternativeVersion =>
         ((m.nationalAssemblyPassesVersion ∧ m.councilPassesVersion) →
           ¬ m.billLapses) ∧
         ((¬ m.nationalAssemblyPassesVersion ∨ ¬ m.councilPassesVersion) →
-          m.billLapses)
+          (m.billLapses ↔ ¬ m.alternativeVersionFallback))
 
 def Section76BillMediation.valid (m : Section76BillMediation) : Prop :=
   (m.mediationCommitteeAgreed → m.daysInMediation ≤ 30) ∧
@@ -14387,10 +14389,14 @@ def Section76BillMediation.assentCondition
             m.alternativeVersionFallback
     else
       match m.outcome with
-      | .nationalAssemblyVersion => m.councilPassesVersion
-      | .councilVersion => m.nationalAssemblyPassesVersion
+      | .nationalAssemblyVersion =>
+          m.councilPassesVersion ∨ m.nationalAssemblyRepassesWithTwoThirds
+      | .councilVersion =>
+          m.nationalAssemblyPassesVersion ∨
+            m.nationalAssemblyRepassesOriginalBillWithTwoThirds
       | .alternativeVersion =>
-          m.nationalAssemblyPassesVersion ∧ m.councilPassesVersion) ∨
+          (m.nationalAssemblyPassesVersion ∧ m.councilPassesVersion) ∨
+            m.alternativeVersionFallback) ∨
   (¬ m.mediationCommitteeAgreed ∧
     m.originatedInNationalAssembly = true ∧
     30 ≤ m.daysInMediation ∧
