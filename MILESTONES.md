@@ -5275,3 +5275,10 @@ Next canonical work: section 46.
 - Linked actual exercise of each route to its own permission; retained the mandatory recommendation duty under subsection (5)(b).
 - Added a witness in which the investigation route is available without the commission route; updated Section 206(5)/(5.1) audit and remediation rows and repaired the Section 206(6) proof projection.
 - Lean build passed on code commit `867f12fdcf70b470941419ad928cf1cbe4a97009`; exact audit/queue documentation CI pending.
+
+## 26 December 2026 — Chapter 11 Sections 207–210
+
+- Section 207: clarified the initial-disagreement trigger for mandatory ministerial mediation in provincial commissioner appointments; eventual concurrence remains required. Added a valid mediated-appointment witness.
+- Section 209: made the President-retains-responsibility and Cabinet-designation routes explicit and exclusive for standalone intelligence services; added witnesses and invalid both/neither cases.
+- Section 210: made the national-legislation scope and its coordination/civilian-monitoring requirements explicit; retained the inspector's presidential appointment and two-thirds National Assembly approval, and added an overcount counterexample.
+- Updated 14 Chapter 11 clause-audit/remediation rows. Exact-head CI for the latest source and documentation head pending; historical-source and legal-review gates remain open.
