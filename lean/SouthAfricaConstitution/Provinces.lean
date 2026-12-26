@@ -442,6 +442,69 @@ theorem section128_premier_election_uses_wrong_schedule3_forum_is_invalid :
     section128_valid_premier_schedule3_rules,
     Schedule3Rulemaking.valid]
 
+/-- A vacancy election on the thirtieth day is within the constitutional
+outer limit when its date is determined by the Chief Justice. -/
+def section128_vacancy_election_on_day_30 : PremierElection where
+  electedByProvincialLegislature := True
+  electedFromAmongItsMembers := True
+  electionAtFirstSittingAfterProvincialElection := False
+  fillsPremierVacancy := True
+  vacancyElectionWithinDays := 30
+  vacancyDateDeterminedByChiefJustice := True
+  judgeDesignatedByChiefJusticePresides := True
+  schedule3Process := section128_valid_premier_schedule3_process
+  schedule3Rules := section128_valid_premier_schedule3_rules
+
+theorem section128_vacancy_election_on_day_30_is_valid :
+    section128_vacancy_election_on_day_30.valid := by
+  simp [PremierElection.valid, section128_vacancy_election_on_day_30,
+    section128_valid_premier_schedule3_process_is_valid,
+    section128_valid_premier_schedule3_rules_are_valid]
+
+/-- A vacancy election on day 31 exceeds the constitutional deadline. -/
+def section128_vacancy_election_on_day_31 : PremierElection where
+  electedByProvincialLegislature := True
+  electedFromAmongItsMembers := True
+  electionAtFirstSittingAfterProvincialElection := False
+  fillsPremierVacancy := True
+  vacancyElectionWithinDays := 31
+  vacancyDateDeterminedByChiefJustice := True
+  judgeDesignatedByChiefJusticePresides := True
+  schedule3Process := section128_valid_premier_schedule3_process
+  schedule3Rules := section128_valid_premier_schedule3_rules
+
+theorem section128_vacancy_election_on_day_31_is_invalid :
+    ¬ section128_vacancy_election_on_day_31.valid := by
+  simp [PremierElection.valid, section128_vacancy_election_on_day_31,
+    section128_valid_premier_schedule3_process_is_valid,
+    section128_valid_premier_schedule3_rules_are_valid]
+
+/-- A vacancy election must use the date determined by the Chief Justice. -/
+def section128_vacancy_election_without_chief_justice_date : PremierElection where
+  electedByProvincialLegislature := True
+  electedFromAmongItsMembers := True
+  electionAtFirstSittingAfterProvincialElection := False
+  fillsPremierVacancy := True
+  vacancyElectionWithinDays := 20
+  vacancyDateDeterminedByChiefJustice := False
+  judgeDesignatedByChiefJusticePresides := True
+  schedule3Process := section128_valid_premier_schedule3_process
+  schedule3Rules := section128_valid_premier_schedule3_rules
+
+theorem section128_vacancy_election_without_chief_justice_date_is_invalid :
+    ¬ section128_vacancy_election_without_chief_justice_date.valid := by
+  simp [PremierElection.valid,
+    section128_vacancy_election_without_chief_justice_date,
+    section128_valid_premier_schedule3_process_is_valid,
+    section128_valid_premier_schedule3_rules_are_valid]
+
+/-- The six subsection (2) Premier functions are distinct entries; the
+general subsection (1) source of additional powers remains non-exhaustive. -/
+theorem section127_premier_function_catalogue_is_closed_and_distinct :
+    premierEnumeratedFunctions.length = 6 ∧
+    premierEnumeratedFunctions.Nodup := by
+  constructor <;> decide
+
 /-- Section 129: five-day assumption, oath/affirmation and Schedule 2 form. -/
 theorem section129_assumption_within_five_days
     (a : PremierAssumptionOfOffice) (h : a.valid) :
