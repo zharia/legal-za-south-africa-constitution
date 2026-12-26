@@ -123,7 +123,7 @@ theorem section211_customary_authority_temporal_scope
     (hFunctions : r.traditionalAuthorityFunctions) :
     r.traditionalAuthoritySubjectToApplicableLegislationAndCustoms ∧
     r.applicableLegislationAndCustomsIncludeAmendmentsAndRepeal :=
-  h.2.2.2 hObserves hFunctions
+  h.2.2.2 ⟨hObserves, hFunctions⟩
 
 /-- Recognition does not compel a traditional authority to function.
 Where it does not function, subsection (2)'s operating condition is not
