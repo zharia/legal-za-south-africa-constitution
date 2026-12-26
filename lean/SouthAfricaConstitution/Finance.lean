@@ -532,26 +532,34 @@ theorem section219_implementation_requires_prior_recommendation_consideration :
 theorem section219_national_executive_implementation_requires_prior_consideration
     (r : PublicOfficeRemunerationFramework) (h : r.valid)
     (hImplemented : r.nationalExecutiveImplementsLegislation) :
-    r.nationalExecutiveConsideredRecommendations :=
-  h.2.2.2.2.2.1.1 hImplemented
+    r.nationalExecutiveConsideredRecommendations := by
+  rcases h with ⟨_, _, _, _, _, hRules, _⟩
+  rcases hRules with ⟨hNational, _, _, _⟩
+  exact hNational hImplemented
 
 theorem section219_provincial_executive_implementation_requires_prior_consideration
     (r : PublicOfficeRemunerationFramework) (h : r.valid)
     (hImplemented : r.provincialExecutiveImplementsLegislation) :
-    r.provincialExecutiveConsideredRecommendations :=
-  h.2.2.2.2.2.1.2.1 hImplemented
+    r.provincialExecutiveConsideredRecommendations := by
+  rcases h with ⟨_, _, _, _, _, hRules, _⟩
+  rcases hRules with ⟨_, hProvincial, _, _⟩
+  exact hProvincial hImplemented
 
 theorem section219_municipal_implementation_requires_prior_consideration
     (r : PublicOfficeRemunerationFramework) (h : r.valid)
     (hImplemented : r.municipalityImplementsLegislation) :
-    r.municipalityConsideredRecommendations :=
-  h.2.2.2.2.2.1.2.2.1 hImplemented
+    r.municipalityConsideredRecommendations := by
+  rcases h with ⟨_, _, _, _, _, hRules, _⟩
+  rcases hRules with ⟨_, _, hMunicipal, _⟩
+  exact hMunicipal hImplemented
 
 theorem section219_other_authority_implementation_requires_prior_consideration
     (r : PublicOfficeRemunerationFramework) (h : r.valid)
     (hImplemented : r.otherRelevantAuthorityImplementsLegislation) :
-    r.otherRelevantAuthorityConsideredRecommendations :=
-  h.2.2.2.2.2.1.2.2.2.1 hImplemented
+    r.otherRelevantAuthorityConsideredRecommendations := by
+  rcases h with ⟨_, _, _, _, _, hRules, _⟩
+  rcases hRules with ⟨_, _, _, hOther⟩
+  exact hOther hImplemented
 
 structure FinancialAndFiscalCommission where
   independentAndImpartial : Prop
@@ -704,7 +712,7 @@ theorem municipal_future_council_commitment_is_limited_to_loan_security
 
 /-! ## Detailed revenue-fund, budget, treasury and fiscal safeguards -/
 
-/-- Sections 213 and 226: national and provincial receipts enter the
+/- Sections 213 and 226: national and provincial receipts enter the
 respective Revenue Fund, subject only to reasonable statutory exclusions;
 withdrawals require appropriation or an authorised direct charge. -/
 /-- A compliant Section 230A arrangement exercises both borrowing
@@ -1089,7 +1097,7 @@ theorem section216_approval_requires_process_and_hearing
   rcases hStop hDecision with ⟨_, _, _, _, hApproval, _⟩
   exact hApproval hApproved
 
-/-- Section 219: public-office remuneration frameworks cover political and
+/- Section 219: public-office remuneration frameworks cover political and
 traditional offices, upper limits for subnational elected offices, and
 separate frameworks for constitutional office-holders and judges. -/
 /-- Section 219(1) and (5): each constitutional office-holder category
