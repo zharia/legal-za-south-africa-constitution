@@ -945,6 +945,131 @@ theorem section125_executive_must_follow_provincial_constitution_if_present
   rcases h with ⟨_, _, _, _, _, _, hProvincial⟩
   exact hProvincial hExists
 
+/-- Section 125(2)(b): the Schedule 4/5 implementation route is
+available only for national legislation in a listed functional area, only
+where neither the Constitution nor an Act of Parliament provides otherwise,
+and only to the extent the province has capacity to assume effective
+responsibility. This is a route-specific limitation; it does not deny that
+another constitutional or statutory route may apply. -/
+structure ProvincialScheduleImplementation where
+  legislationIsNational : Prop
+  matterWithinSchedule4Or5 : Prop
+  constitutionProvidesOtherwise : Prop
+  actOfParliamentProvidesOtherwise : Prop
+  administrativeCapacityForEffectiveResponsibility : Prop
+  authorityExercisedUnder125_2b : Prop
+
+def ProvincialScheduleImplementation.eligible
+    (s : ProvincialScheduleImplementation) : Prop :=
+  s.legislationIsNational ∧
+  s.matterWithinSchedule4Or5 ∧
+  ¬ s.constitutionProvidesOtherwise ∧
+  ¬ s.actOfParliamentProvidesOtherwise ∧
+  s.administrativeCapacityForEffectiveResponsibility
+
+def ProvincialScheduleImplementation.valid
+    (s : ProvincialScheduleImplementation) : Prop :=
+  s.authorityExercisedUnder125_2b → s.eligible
+
+theorem section125_2b_exercise_requires_national_scheduled_legislation
+    (s : ProvincialScheduleImplementation)
+    (h : s.valid) (hExercise : s.authorityExercisedUnder125_2b) :
+    s.legislationIsNational ∧ s.matterWithinSchedule4Or5 := by
+  have hEligible := h hExercise
+  exact ⟨hEligible.1, hEligible.2.1⟩
+
+theorem section125_2b_exceptions_displace_this_specific_route
+    (s : ProvincialScheduleImplementation)
+    (h : s.valid) (hExercise : s.authorityExercisedUnder125_2b) :
+    ¬ s.constitutionProvidesOtherwise ∧
+    ¬ s.actOfParliamentProvidesOtherwise := by
+  have hEligible := h hExercise
+  exact ⟨hEligible.2.2.1, hEligible.2.2.2.1⟩
+
+theorem section125_2b_requires_effective_administrative_capacity
+    (s : ProvincialScheduleImplementation)
+    (h : s.valid) (hExercise : s.authorityExercisedUnder125_2b) :
+    s.administrativeCapacityForEffectiveResponsibility :=
+  (h hExercise).2.2.2.2.2
+
+/-- Positive witness for the Schedule 4/5 route where no constitutional
+or statutory exception applies and the province has effective capacity. -/
+def section125_2b_valid_schedule_implementation :
+    ProvincialScheduleImplementation where
+  legislationIsNational := True
+  matterWithinSchedule4Or5 := True
+  constitutionProvidesOtherwise := False
+  actOfParliamentProvidesOtherwise := False
+  administrativeCapacityForEffectiveResponsibility := True
+  authorityExercisedUnder125_2b := True
+
+theorem section125_2b_valid_schedule_implementation_is_valid :
+    section125_2b_valid_schedule_implementation.valid := by
+  simp [ProvincialScheduleImplementation.valid,
+    ProvincialScheduleImplementation.eligible,
+    section125_2b_valid_schedule_implementation]
+
+/-- A Schedule 4/5 matter for which an Act provides otherwise cannot be
+treated as an exercise of the section 125(2)(b) route. -/
+def section125_2b_act_exception_countermodel :
+    ProvincialScheduleImplementation where
+  legislationIsNational := True
+  matterWithinSchedule4Or5 := True
+  constitutionProvidesOtherwise := False
+  actOfParliamentProvidesOtherwise := True
+  administrativeCapacityForEffectiveResponsibility := True
+  authorityExercisedUnder125_2b := True
+
+theorem section125_2b_act_exception_countermodel_is_invalid :
+    ¬ section125_2b_act_exception_countermodel.valid := by
+  simp [ProvincialScheduleImplementation.valid,
+    ProvincialScheduleImplementation.eligible,
+    section125_2b_act_exception_countermodel]
+
+/-- A province lacking effective administrative capacity cannot exercise
+section 125(2)(b) authority for the function in question. -/
+def section125_2b_no_capacity_countermodel :
+    ProvincialScheduleImplementation where
+  legislationIsNational := True
+  matterWithinSchedule4Or5 := True
+  constitutionProvidesOtherwise := False
+  actOfParliamentProvidesOtherwise := False
+  administrativeCapacityForEffectiveResponsibility := False
+  authorityExercisedUnder125_2b := True
+
+theorem section125_2b_no_capacity_countermodel_is_invalid :
+    ¬ section125_2b_no_capacity_countermodel.valid := by
+  simp [ProvincialScheduleImplementation.valid,
+    ProvincialScheduleImplementation.eligible,
+    section125_2b_no_capacity_countermodel]
+
+/-- Section 125(3): the national government's capacity-development duty
+has two distinct means and covers the powers and functions referred to in
+subsection (2), not merely the Schedule 4/5 authority in paragraph (b). -/
+structure ProvincialCapacityDevelopmentAssistance where
+  nationalGovernmentTakesLegislativeMeasures : Prop
+  nationalGovernmentTakesOtherMeasures : Prop
+  measuresDevelopCapacityForAllSubsection2PowersAndFunctions : Prop
+
+def ProvincialCapacityDevelopmentAssistance.valid
+    (a : ProvincialCapacityDevelopmentAssistance) : Prop :=
+  a.nationalGovernmentTakesLegislativeMeasures ∧
+  a.nationalGovernmentTakesOtherMeasures ∧
+  a.measuresDevelopCapacityForAllSubsection2PowersAndFunctions
+
+theorem section125_3_national_capacity_assistance_has_both_measure_types
+    (a : ProvincialCapacityDevelopmentAssistance) (h : a.valid) :
+    a.nationalGovernmentTakesLegislativeMeasures ∧
+    a.nationalGovernmentTakesOtherMeasures := ⟨h.1, h.2.1⟩
+
+theorem section125_3_assistance_covers_all_subsection2_functions
+    (a : ProvincialCapacityDevelopmentAssistance) (h : a.valid) :
+    a.measuresDevelopCapacityForAllSubsection2PowersAndFunctions := h.2.2
+
+/-- Section 125(2) enumerates seven executive-function classes. -/
+theorem section125_subsection2_has_seven_function_classes :
+    provincialExecutiveFunctions.length = 7 := by rfl
+
 /-- Section 126: all express assignment safeguards are separately
 recoverable from the validity predicate. -/
 theorem section126_assignment_must_be_made_by_executive_council_member
