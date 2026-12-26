@@ -629,7 +629,8 @@ theorem section221_actual_removal_requires_constitutional_ground
     (hRemoved : f.memberActuallyRemoved) :
     f.presidentMayRemoveForMisconductIncapacityOrIncompetence ∧
     f.removalGroundIsMisconductIncapacityOrIncompetence := by
-  exact ⟨h.2.2.2.2.2.2.2.2.2.2.2.2.2, h.2.2.2.2.2.2.2.2.2.2.2.2.2.2 hRemoved⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, hPower, hGround⟩
+  exact ⟨hPower, hGround hRemoved⟩
 
 /-- Section 222: regular FFC reports to Parliament and provincial
 legislatures. -/
