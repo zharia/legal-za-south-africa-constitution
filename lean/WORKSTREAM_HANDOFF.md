@@ -2453,3 +2453,9 @@ This entry supersedes the earlier Section 130 pending-CI notes.
 
 - The model now explicitly requires written dissolution notices under subsection (3), written intervention notices under subsection (6), a recovery plan aimed at securing basic-services/financial-commitments capacity under subsection (5)(a), and continued-functioning purposes for subsection (4) and (5)(b) measures.
 - Projection theorems and negative witnesses have been added; audit, validator and queue traces have been updated. The Section 139(6) positive seven-day witness now includes writtenness and the recovery-plan aim. Await exact-head CI before any promotion.
+
+
+### Section 139 explicit-purpose predicate follow-through
+
+- Writtenness is now separate from timing for subsection (3) dissolution notices and subsection (6) intervention notices. The recovery plan's constitutional aim and the continued-functioning purpose of temporary measures under subsections (4) and (5)(b) are explicit validity conditions, each with a projection and omission countermodel.
+- The seven-day positive witness was moved before all dependants; the dissolution-effect projection and day-15 notice countermodel were repaired. Audit, validator and queue parity has been refreshed. Run exact-head CI and close only after all 36 clauses pass review.
