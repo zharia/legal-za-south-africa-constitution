@@ -10454,3 +10454,8 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 - Added an explicit Section 129 proof-set requirement to the Chapter 6 validator. The single Section 129 clause is marked MODELLED, removed from the remediation queue and synchronised in canonical coverage and the generated report.
 - Updated totals: Chapter 6 165 MODELLED / 123 PARTIAL; numbered corpus 963 MODELLED / 616 PARTIAL; semantic register 1,004 MODELLED / 616 PARTIAL / 80 UNASSESSED.
 - Section 129 exact-head CI is pending. Do not claim closure or advance to Section 130 until the complete workflow passes.
+
+
+### Section 129 audit-guard correction
+
+- Workflow 9245 / run 52133504942 compiled the Lean targets successfully but the Chapter 6 audit guard found one missing reference: Schedule2Invocation.valid was used by the model but absent from the Section 129 audit declaration list. Added the missing source-to-proof trace in commit b493dd074376f8959a5bf7729c57b1c92a753206. The Section 129 audit remains MODELLED pending a fresh exact-head pass.
