@@ -94,6 +94,26 @@ def main() -> None:
     ):
         if declaration not in section67_module:
             fail(f"section 67 unnumbered-text model is missing declaration: {declaration}")
+    section161 = next(
+        (row for row in unnumbered_rows if row["record_id"] == "U062"), None
+    )
+    if section161 is None or (
+        section161["section"], section161["source_file"],
+        section161["line_start"], section161["line_end"],
+        section161["reconciliation_status"],
+    ) != ("161", "en/07.md", "162", "162", "NEW_MODEL_ADDED"):
+        fail("section 161 must remain linked to its reconciled unnumbered constitutional text")
+    section161_module = Path(section161["lean_module"]).read_text(encoding="utf-8")
+    for declaration in (
+        "MunicipalCouncilPrivilegeFramework.authorised",
+        "section161_provincial_privileges_require_national_framework",
+        "section161_valid_privilege_framework_is_authorised",
+        "section161_no_privileges_provided_is_authorised",
+        "section161_privileges_without_national_framework_are_unauthorised",
+        "section161_privileges_outside_national_framework_are_unauthorised",
+    ):
+        if declaration not in section161_module:
+            fail(f"section 161 unnumbered-text model is missing declaration: {declaration}")
     expected = {int(row["section"]): row for row in index_rows}
     sections = [row for row in rows if row["record_type"] == "section"]
     clauses = [row for row in rows if row["record_type"] == "clause"]
