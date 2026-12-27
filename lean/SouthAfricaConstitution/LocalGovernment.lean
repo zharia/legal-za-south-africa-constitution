@@ -1998,6 +1998,89 @@ theorem section153_requires_all_developmental_duties
     d.participatesInNationalDevelopmentProgrammes ∧
     d.participatesInProvincialDevelopmentProgrammes := h
 
+theorem section153_planning_process_prioritises_basic_needs
+    (d : MunicipalDevelopmentDuty) (h : d.compliant) :
+    d.prioritisesBasicCommunityNeeds := h.2.1
+
+theorem section153_planning_process_promotes_social_economic_development
+    (d : MunicipalDevelopmentDuty) (h : d.compliant) :
+    d.promotesSocialAndEconomicDevelopment := h.2.2.1
+
+theorem section153_participates_in_national_development_programmes
+    (d : MunicipalDevelopmentDuty) (h : d.compliant) :
+    d.participatesInNationalDevelopmentProgrammes := h.2.2.2.1
+
+theorem section153_participates_in_provincial_development_programmes
+    (d : MunicipalDevelopmentDuty) (h : d.compliant) :
+    d.participatesInProvincialDevelopmentProgrammes := h.2.2.2.2
+
+/-- Positive witness: the municipality structures its administration,
+budgeting and planning around community needs and development, and
+participates in both national and provincial programmes. -/
+def section153_compliant_development_duty : MunicipalDevelopmentDuty where
+  structuresAndManagesAdministrationBudgetingAndPlanning := True
+  prioritisesBasicCommunityNeeds := True
+  promotesSocialAndEconomicDevelopment := True
+  participatesInNationalDevelopmentProgrammes := True
+  participatesInProvincialDevelopmentProgrammes := True
+
+theorem section153_compliant_development_duty_is_valid :
+    section153_compliant_development_duty.compliant := by
+  simp [MunicipalDevelopmentDuty.compliant,
+    section153_compliant_development_duty]
+
+/-- Each of the five Section 153(1) requirements is independently
+necessary; this countermodel omits the planning-process duty. -/
+def section153_omits_planning_process_duty : MunicipalDevelopmentDuty :=
+  { section153_compliant_development_duty with
+    structuresAndManagesAdministrationBudgetingAndPlanning := False }
+
+theorem section153_omits_planning_process_duty_is_invalid :
+    ¬ section153_omits_planning_process_duty.compliant := by
+  simp [MunicipalDevelopmentDuty.compliant,
+    section153_omits_planning_process_duty,
+    section153_compliant_development_duty]
+
+def section153_omits_basic_needs_priority : MunicipalDevelopmentDuty :=
+  { section153_compliant_development_duty with
+    prioritisesBasicCommunityNeeds := False }
+
+theorem section153_omits_basic_needs_priority_is_invalid :
+    ¬ section153_omits_basic_needs_priority.compliant := by
+  simp [MunicipalDevelopmentDuty.compliant,
+    section153_omits_basic_needs_priority,
+    section153_compliant_development_duty]
+
+def section153_omits_social_economic_development : MunicipalDevelopmentDuty :=
+  { section153_compliant_development_duty with
+    promotesSocialAndEconomicDevelopment := False }
+
+theorem section153_omits_social_economic_development_is_invalid :
+    ¬ section153_omits_social_economic_development.compliant := by
+  simp [MunicipalDevelopmentDuty.compliant,
+    section153_omits_social_economic_development,
+    section153_compliant_development_duty]
+
+def section153_omits_national_programme_participation : MunicipalDevelopmentDuty :=
+  { section153_compliant_development_duty with
+    participatesInNationalDevelopmentProgrammes := False }
+
+theorem section153_omits_national_programme_participation_is_invalid :
+    ¬ section153_omits_national_programme_participation.compliant := by
+  simp [MunicipalDevelopmentDuty.compliant,
+    section153_omits_national_programme_participation,
+    section153_compliant_development_duty]
+
+def section153_omits_provincial_programme_participation : MunicipalDevelopmentDuty :=
+  { section153_compliant_development_duty with
+    participatesInProvincialDevelopmentProgrammes := False }
+
+theorem section153_omits_provincial_programme_participation_is_invalid :
+    ¬ section153_omits_provincial_programme_participation.compliant := by
+  simp [MunicipalDevelopmentDuty.compliant,
+    section153_omits_provincial_programme_participation,
+    section153_compliant_development_duty]
+
 
 /-! ## Direct proof anchors for Sections 154–157 -/
 
