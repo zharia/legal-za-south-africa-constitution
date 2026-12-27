@@ -76,6 +76,7 @@ def main() -> None:
         expected_class = "MODELLED" if row["section"] == "103" else "PARTIAL"
         if row["coverage_class"] != expected_class:
             fail(f"line {line}: expected {expected_class} for section {row['section']}, found {row['coverage_class']}")
+        declarations = [d.strip() for d in row["lean_declarations"].split(";") if d.strip()]
         if row["section"] == "103":
             required = {
                 "section103_provinces_are_distinct",
@@ -98,7 +99,6 @@ def main() -> None:
             fail(f"line {line}: audit must not claim current-law currency")
         if not row["operative_rule_assessment"].strip() or not row["unresolved_gap"].strip():
             fail(f"line {line}: operative rule and limitations are mandatory")
-        declarations = [d.strip() for d in row["lean_declarations"].split(";") if d.strip()]
         if not declarations:
             fail(f"line {line}: mapped clause needs at least one Lean declaration")
         for declaration in declarations:
