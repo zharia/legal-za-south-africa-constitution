@@ -4940,6 +4940,20 @@ theorem section140_unwritten_legislative_decision_is_invalid :
   simp [ProvincialExecutiveDecision.valid,
     section140_unwritten_legislative_decision]
 
+/-- A decision with legal consequences must be written even when it
+was not taken under legislation. -/
+def section140_unwritten_legal_consequence_decision :
+    ProvincialExecutiveDecision :=
+  { section140_unwritten_legislative_decision with
+    decisionTakenInTermsOfLegislation := False
+    decisionHasLegalConsequences := True }
+
+theorem section140_unwritten_legal_consequence_decision_is_invalid :
+    ¬ section140_unwritten_legal_consequence_decision.valid := by
+  simp [ProvincialExecutiveDecision.valid,
+    section140_unwritten_legal_consequence_decision,
+    section140_unwritten_legislative_decision]
+
 /-- A decision concerning a function assigned to another MEC requires
 that MEC's countersignature. -/
 def section140_uncountersigned_assigned_function_decision :
