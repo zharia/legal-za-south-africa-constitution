@@ -5746,3 +5746,11 @@ Chapter 13: 112 MODELLED / 0 PARTIAL. Aggregate: 742 MODELLED / 878 PARTIAL / 80
 - Section 155 passed exact-head workflow 9702 / run 52158454437: all 37 Lean targets and repository guards passed, including Chapter 7 audit, coverage-report reproducibility, global semantic totals and remediation-queue parity.
 - Section 156's nine numbered records are now MODELLED. Added four separate competence-basis witnesses and invalid-basis countermodels; explicit permissive by-law authority; both Section 156(3) conflict branches; the three cumulative Section 156(4) triggers with agreement of both spheres and no-trigger boundaries; and the conditional incidental-power boundary.
 - Chapter 7 now stands at 40 MODELLED / 63 PARTIAL. Global semantic totals: 1,167 MODELLED / 453 PARTIAL / 80 UNASSESSED. Exact-head CI pending; Section 157 is next.
+
+
+## 27 December 2026 — Section 156–157 formalisation
+
+- Section 156 now has separate positive witnesses for all four municipal competence bases, countermodels for missing statutory/schedule authority, explicit permissive by-law authority, both conflict-validity branches and the three conditional assignment triggers with separate no-trigger witnesses. The incidental-power right is separately conditional and permissive. All nine numbered records are MODELLED.
+- Section 157's electoral-system model was corrected so voter registration is a person-specific qualification rather than a property of the electoral system. Appointment and fair-representation conditions remain attached to appointed Council members, not the elected electoral system.
+- Added elected-only, appointed-only and mixed Council witnesses; ward/non-ward electoral-system witnesses; countermodels for omitted national authority, proportionality, party-list ordering, general proportionality, independent ward delimitation, appointed-member representation and fair representation; and registered/unregistered voter witnesses.
+- Twelve Section 157 numbered records are MODELLED. The blank subsection (4) parent and deleted paragraph (b) placeholder remain PARTIAL. Chapter 7: 52 MODELLED / 51 PARTIAL. Global semantic totals: 1,179 MODELLED / 441 PARTIAL / 80 UNASSESSED. Exact-head CI pending; Section 158 is next.
