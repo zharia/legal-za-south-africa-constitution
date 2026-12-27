@@ -2663,3 +2663,13 @@ This entry supersedes the earlier Section 130 pending-CI notes.
 - Chapter 7 now stands at 63 MODELLED / 40 PARTIAL. Chapter 6 remains 288/0. Global semantic totals: 1,190 MODELLED / 430 PARTIAL / 80 UNASSESSED; numbered corpus: 1,149 MODELLED / 430 PARTIAL. Chapters 5–13 retain 383 PARTIAL numbered clauses.
 - Exact-head CI is mandatory before verified closure. Section 160 is next: formalise the Council's decision authority and chairperson election, committee/personnel permissions, four non-delegable functions, majority quorum, distinct ordinary/by-law thresholds, by-law notice/publication, criteria/by-law powers, open proceedings and participation rights.
 - Continue directly on `master`; no branches or PRs. Preserve `HISTORICAL_SOURCE_ONLY` and the Section 146 missing-heading defect.
+
+
+## 27 December 2026 — Section 160 close-out candidate; Section 161 next
+
+- Section 159 passed exact-head workflow 9751 / run 52159668674: all 37 Lean targets, 103-row Chapter 7 audit, reproducible coverage report, source/amendment guards, global semantic totals and queue parity passed.
+- Section 160's 29 numbered records are MODELLED. Governance duties and permissions are separated; all four non-delegable functions are exhaustively listed; quorum, ordinary vote, subsection (2)/by-law vote, alternative rule, by-law notice/publication, criteria/by-law powers, open proceedings and participation rights have distinct proof coverage.
+- Section 160 includes a valid by-law vote and separate missing-notice/missing-publication countermodels. Non-delegable budget approval remains subject to ordinary majority-of-votes-cast rules rather than automatically inheriting the by-law threshold.
+- Chapter 7 stands at 92 MODELLED / 11 PARTIAL. Chapter 6 remains 288/0. Global semantic totals: 1,219 MODELLED / 401 PARTIAL / 80 UNASSESSED; numbered corpus: 1,178 MODELLED / 401 PARTIAL. Chapters 5–13 retain 354 PARTIAL numbered clauses.
+- Exact-head CI is mandatory before verified closure. Section 161 is next: provincial privileges and immunities are a permission conditioned on the national legislative framework, not a duty that privileges must be provided.
+- Continue directly on `master`; no branches or PRs. Preserve `HISTORICAL_SOURCE_ONLY` and the Section 146 missing-heading defect.
