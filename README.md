@@ -16,7 +16,7 @@
 
 ---
 
-> **Formalisation continuation:** the current state, verified baseline, ordered remaining work and explicit next task are maintained in the [workstream handoff](lean/WORKSTREAM_HANDOFF.md). The handoff is the authoritative restart point. Chapter 6 (Sections 103–150) is complete at clause level: 288 MODELLED / 0 PARTIAL. Chapter 7's 103 source-audit records are all MODELLED, with no PARTIAL records. Sections 161 and 164 are formally modelled as unnumbered provisions. Section 165's six Chapter 8 records are MODELLED; Chapter 8 now has 62 MODELLED / 62 PARTIAL: Sections 165–169 are verified and closed. Global semantic totals are 1,292 MODELLED / 328 PARTIAL / 80 UNASSESSED. Sections 170 and 171 are verified as unnumbered MODELLED operative-text records with explicit proof traces (U074/U075). Section 172 is verified and closed. Section 173 is the active unnumbered operative-text review. Section 146's missing heading remains an explicit defect in the pinned source. The remainder of the Constitution and schedules is still outstanding. Continue in constitutional order through the remaining provisions, schedules and annexures without waiting for another prompt.
+> **Formalisation continuation:** the current state, verified baseline, ordered remaining work and explicit next task are maintained in the [workstream handoff](lean/WORKSTREAM_HANDOFF.md). The handoff is the authoritative restart point. Chapter 6 (Sections 103–150) is complete at clause level: 288 MODELLED / 0 PARTIAL. Chapter 7's 103 source-audit records are all MODELLED, with no PARTIAL records. Sections 161 and 164 are formally modelled as unnumbered provisions. Section 165's six Chapter 8 records are MODELLED; Chapter 8 now has 62 MODELLED / 62 PARTIAL: Sections 165–169 are verified and closed. Global semantic totals are 1,292 MODELLED / 328 PARTIAL / 80 UNASSESSED. Sections 170 and 171 are verified as unnumbered MODELLED operative-text records with explicit proof traces (U074/U075). Section 172 is verified and closed. Section 173 is verified and closed as an unnumbered operative-text record (U077); Section 174 is next. Section 146's missing heading remains an explicit defect in the pinned source. The remainder of the Constitution and schedules is still outstanding. Continue in constitutional order through the remaining provisions, schedules and annexures without waiting for another prompt.
 
 ## Welcome
 
@@ -51,7 +51,7 @@ Ordinary Acts of Parliament, subordinate legislation, unrelated Gazette notices,
 
 ### Current execution
 
-Section 173 is an unnumbered operative provision and must remain in the unnumbered source register rather than being given artificial subclause numbers. Its formalisation is being strengthened to represent the three named courts, both distinct inherent powers and the interests-of-justice condition on exercise. Section 174 follows in constitutional order after Section 173's source-to-model trace and exact-head CI are complete.
+Section 173 is an unnumbered operative provision retained in the unnumbered source register (U077). Its model represents the three named courts, both distinct inherent powers and the interests-of-justice condition on exercise. It passed the full Lean build and repository guards in workflow [9940](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52168714923). Section 174 is next in constitutional order.
 
 The [workstream handoff](lean/WORKSTREAM_HANDOFF.md) is the authoritative restart point. The [Golden Path](lean/GOLDEN_PATH.md) controls the ordered completion gates; the [progress ledger](lean/PROGRESS.md) and [milestones](MILESTONES.md) record execution. A green Lean build is necessary but does not, by itself, establish semantic completeness or source reconciliation.
 
@@ -166,7 +166,7 @@ The current inventory records:
 
 The amendment replay is a chronological instrument-level ledger. It does not yet prove that every affected constitutional provision has been reconstructed from every successive amendment. The pinned English corpus remains an immutable historical snapshot; the source-to-current-text reconciliation must preserve each amendment's exact wording, commencement and express transitional effect. The Eighteenth Amendment commencement-date discrepancy remains explicitly unresolved rather than silently selected.
 
-Chapter 6's 288 numbered records and Chapter 7's 103 source-audit records are closed at their stated source-bounded scope. Chapter 8 has 62 MODELLED and 62 PARTIAL numbered records; Section 173 is currently being strengthened as an unnumbered operative-text record. Schedules, annexures, remaining provisions and complete amendment-to-provision lineage remain part of the outstanding constitutional work.
+Chapter 6's 288 numbered records and Chapter 7's 103 source-audit records are closed at their stated source-bounded scope. Chapter 8 has 62 MODELLED and 62 PARTIAL numbered records; Section 173 is verified as an unnumbered operative-text record (U077). Schedules, annexures, remaining provisions and complete amendment-to-provision lineage remain part of the outstanding constitutional work.
 
 ### What Lean verification means
 
@@ -239,8 +239,6 @@ Please open an [issue](https://github.com/zharia/south-africa-constitution/issue
 ## Further reading and authoritative sources
 
 - [The Constitution of the Republic of South Africa, 1996 — South African Government](https://www.gov.za/constitution)
-- [Constitutional Court: The certification process](https://www.concourt.org.za/index.php/about-us/the-constitution/the-certification-process)
-- [South African Parliament: About Parliament and the constitutional system](https://www.parliament.gov.za/about-parliament)
 - [Department of Justice: Constitutional amendments](https://www.justice.gov.za/constitution/amendments.html)
 - [Lean 4 documentation](https://lean-lang.org/)
 
