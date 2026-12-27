@@ -5439,3 +5439,10 @@ Sections 213, 214 and 217 were advanced to MODELLED across 25 numbered clause re
 - Added a compliant witness and independent countermodels for each of the three cumulative requirements.
 - Updated unnumbered-source reconciliation U103. Current statutory content and actual practice remain external.
 - Next target: Section 226 (Provincial Revenue Funds); exact-head CI pending.
+
+## 27 December 2026 — Section 226 source-bounded completion
+
+- Formalised all eight numbered clauses covering Provincial Revenue Funds, receipts, withdrawals, local-government direct charges and the optional national framework.
+- Added positive witnesses for no withdrawal, appropriation, direct charge and both framework states; added negative witnesses for omitted receipts, unreasonable exclusion, unauthorised withdrawal, missing direct charge and each omitted framework component.
+- Updated audit, remediation, canonical coverage, generator and report. The source heading defect remains explicitly tracked; legal currency remains HISTORICAL_SOURCE_ONLY.
+- Chapter 13: 84 MODELLED / 28 PARTIAL. Aggregate: 714 MODELLED / 906 PARTIAL / 80 UNASSESSED. Next target: Section 227; exact-head CI pending.
