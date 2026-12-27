@@ -73,7 +73,7 @@ def main() -> None:
             fail(f"line {line}: source range outside en/06.md")
         if row["source_file"] != "en/06.md":
             fail(f"line {line}: unexpected source file")
-        expected_class = "MODELLED" if row["section"] in ("103", "104", "105", "106", "107", "108", "109", "110", "111", "112", "113", "114", "115", "116", "117", "118", "119", "120", "121", "122", "123", "124", "125", "126", "127", "128", "129", "130", "131", "132", "133", "134", "135", "136", "137", "138", "139", "140", "141", "142", "143", "144", "145") else "PARTIAL"
+        expected_class = "MODELLED" if row["section"] in ("103", "104", "105", "106", "107", "108", "109", "110", "111", "112", "113", "114", "115", "116", "117", "118", "119", "120", "121", "122", "123", "124", "125", "126", "127", "128", "129", "130", "131", "132", "133", "134", "135", "136", "137", "138", "139", "140", "141", "142", "143", "144", "145", "146") else "PARTIAL"
         if row["coverage_class"] != expected_class:
             fail(f"line {line}: expected {expected_class} for section {row['section']}, found {row['coverage_class']}")
         declarations = [d.strip() for d in row["lean_declarations"].split(";") if d.strip()]
@@ -421,6 +421,88 @@ def main() -> None:
                         "section138_assignment_to_nonmember_is_invalid"}
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: Section 138 is missing temporary-assignment trigger, actor-eligibility or function-identity proof coverage")
+        if row["section"] == "146":
+            required_by_clause = {
+                "1": {"NationalProvincialConflictTest.precedenceGroundApplies",
+                      "section146_legislative_conflict_requires_schedule4_scope",
+                      "section146_national_ground_outside_schedule4_is_not_precedence"},
+                "2": {"NationalProvincialConflictTest.subsection2GroundApplies",
+                      "section146_subsection2_requires_schedule4_and_national_uniformity",
+                      "section146_subsection2_individual_provincial_ineffectiveness_is_ground",
+                      "section146_subsection2_ground_without_national_uniformity_is_invalid"},
+                "2.1": {"section146_subsection2a_requires_individual_provincial_ineffectiveness",
+                        "section146_subsection2_individual_provincial_ineffectiveness_is_ground"},
+                "2.2": {"NationalUniformityInstrument",
+                        "section146_uniformity_instrument_catalogue_is_exhaustive",
+                        "section146_subsection2b_requires_uniformity_and_national_instrument",
+                        "section146_legislative_conflict_subsection2b_requires_enumerated_instrument",
+                        "section146_uniformity_required_without_enumerated_instrument_is_not_ground"},
+                "2.2.1": {"section146_uniformity_by_norms_and_standards_is_ground"},
+                "2.2.2": {"section146_uniformity_by_frameworks_is_ground"},
+                "2.2.3": {"section146_uniformity_by_national_policies_is_ground"},
+                "2.3": {"section146_subsection2c_lists_six_national_purposes"},
+                "2.3.1": {"section146_subsection2c_includes_national_security"},
+                "2.3.2": {"section146_subsection2c_includes_economic_unity"},
+                "2.3.3": {"section146_subsection2c_includes_common_market_mobility"},
+                "2.3.4": {"section146_subsection2c_includes_cross_boundary_economic_activity"},
+                "2.3.5": {"section146_subsection2c_includes_equal_opportunity_or_service_access"},
+                "2.3.6": {"section146_subsection2c_includes_environmental_protection"},
+                "3": {"NationalProvincialConflictTest.subsection3GroundApplies",
+                      "section146_subsection3_requires_unreasonable_action_and_listed_harm",
+                      "section146_subsection3_prejudice_requires_unreasonable_action_purpose",
+                      "section146_subsection3_harm_without_unreasonable_action_is_invalid",
+                      "LegislativeConflict.subsection3GroundApplies",
+                      "section146_3_legislative_conflict_requires_unreasonable_action_purpose",
+                      "section146_3_legislative_conflict_requires_listed_provincial_harm"},
+                "3.1": {"ProvincialInterestType",
+                        "section146_subsection3_interest_catalogue_is_exhaustive",
+                        "section146_subsection3_economic_prejudice_is_ground",
+                        "section146_subsection3_health_prejudice_is_ground",
+                        "section146_subsection3_security_prejudice_is_ground",
+                        "section146_subsection3_prejudice_confined_to_acting_province_is_not_ground",
+                        "section146_subsection3_prejudice_must_affect_another_province_or_country",
+                        "section146_3_legislative_conflict_prejudice_must_affect_another_province_or_country"},
+                "3.2": {"section146_subsection3_impedes_national_economic_policy_is_ground",
+                        "section146_3_legislative_conflict_requires_listed_provincial_harm"},
+                "4": {"NationalProvincialConflictTest.necessityDisputeProperlyConsidered",
+                      "section146_court_gives_due_regard_to_ncop_on_subsection2c_dispute",
+                      "section146_necessity_dispute_due_regard_is_compliant",
+                      "section146_necessity_dispute_without_due_regard_is_noncompliant"},
+                "5": {"NationalProvincialConflictTest.provincialLawPrevails",
+                      "section146_no_national_precedence_ground_gives_provincial_precedence",
+                      "section146_missing_ncop_approval_is_not_itself_provincial_precedence",
+                      "section146_delegated_national_law_without_ncop_approval_establishes_no_precedence"},
+                "6": {"NationalProvincialConflictTest.ncopApprovalCondition",
+                      "NationalProvincialConflictTest.nationalLawPrevails",
+                      "section146_primary_act_not_subject_to_subsection6_gate",
+                      "section146_primary_national_act_not_subject_to_subsection6_gate",
+                      "section146_primary_provincial_act_not_subject_to_subsection6_gate",
+                      "section146_6_act_based_law_precedence_requires_ncop_approval",
+                      "section146_6_act_based_national_law_precedence_requires_ncop_approval",
+                      "section146_ncop_actual_approval_after_referral_is_approval_condition"},
+                "7": {"NationalProvincialConflictTest.ncopApprovalCondition",
+                      "section146_ncop_approval_condition_requires_referral",
+                      "section146_ncop_deemed_approval_after_thirty_days_without_decision",
+                      "section146_no_referral_no_deemed_approval",
+                      "section146_ncop_no_decision_at_day_30_is_deemed_approved",
+                      "section146_ncop_no_decision_at_day_29_is_not_deemed_approved"},
+                "8": {"NationalProvincialConflictTest.rejectionReasonsTimely",
+                      "section146_rejection_reasons_must_be_forwarded",
+                      "section146_rejection_reasons_must_be_forwarded_to_referring_authority",
+                      "section146_rejection_reasons_due_within_thirty_days",
+                      "section146_rejection_reasons_forwarding_is_not_satisfied_by_a_timely_number_alone",
+                      "section146_rejection_reasons_to_referrer_on_day_30_are_timely",
+                      "section146_rejection_reasons_to_referrer_on_day_31_are_not_timely",
+                      "section146_rejection_reasons_sent_to_wrong_authority_are_not_timely",
+                      "section146_rejection_reasons_timely_number_without_forwarding_is_invalid",
+                      "LegislativeConflict.rejectionReasonsTimely",
+                      "section146_legislative_conflict_rejection_reasons_must_be_forwarded",
+                      "section146_legislative_conflict_rejection_reasons_must_be_forwarded_to_referring_authority",
+                      "section146_legislative_conflict_rejection_reasons_must_be_forwarded_within_thirty_days"},
+            }
+            required = required_by_clause.get(row["clause_path"], set())
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 146 clause {row['clause_path']} is missing Schedule 4, precedence-ground, NCOP, timing or recipient proof coverage")
         if row["section"] == "145":
             required_by_clause = {
                 "1": {"section145_certified_text_requires_premier_assent_and_signature",
