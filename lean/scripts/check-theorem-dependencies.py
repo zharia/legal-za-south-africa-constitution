@@ -551,6 +551,22 @@ def main() -> None:
         "section196_national_removal_resolution_triggers_presidential_duty",
         "section196_provincial_removal_notification_triggers_presidential_duty",
         "section196_13_requires_national_legislation",
+        "section197_public_service_must_exist_for_republic",
+        "section197_public_service_function_must_follow_national_legislation",
+        "section197_public_service_structure_must_follow_national_legislation",
+        "section197_public_service_must_execute_lawful_policy",
+        "section197_employment_conditions_require_national_legislation",
+        "section197_employees_are_entitled_to_fair_pension",
+        "section197_fair_pension_must_be_legislatively_regulated",
+        "section197_no_employee_favoured_for_political_support",
+        "section197_no_employee_prejudiced_for_political_support",
+        "section197_provincial_government_responsible_for_recruitment",
+        "section197_provincial_government_responsible_for_appointment",
+        "section197_provincial_government_responsible_for_promotion",
+        "section197_provincial_government_responsible_for_transfer",
+        "section197_provincial_government_responsible_for_dismissal",
+        "section197_provincial_responsibility_is_confined_to_its_administration",
+        "section197_provincial_responsibility_requires_uniform_norms",
     ):
         if anchor not in documentation:
             raise SystemExit(f"THEOREM_DEPENDENCIES.md missing dependency-map anchor: {anchor}")
