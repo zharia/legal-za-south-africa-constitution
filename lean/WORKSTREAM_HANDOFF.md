@@ -1978,3 +1978,15 @@ The unnumbered Section 225 provision now explicitly models the Bank's powers and
 ## Section 226 handoff — Provincial Revenue Funds
 
 All eight numbered Section 226 clauses are now MODELLED at source-bounded textual scope. The model distinguishes the provincial receipt rule and reasonable-exclusion condition; actual-withdrawal trigger and two routes; the direct charge for section 214(1) local-government allocations; and the optional national framework with its two conditional components. Positive witnesses cover no withdrawal, both withdrawal routes, and both framework states. Countermodels reject omitted receipts, unreasonable exclusion, unauthorised withdrawal, missing local-government direct charge and omission of either component from an enacted framework. The audit, remediation queue, canonical coverage register, generator and report are synchronised. The missing source heading remains explicitly recorded. Legal currency remains HISTORICAL_SOURCE_ONLY. Chapter 13: 84 MODELLED / 28 PARTIAL; aggregate: 714 MODELLED / 906 PARTIAL / 80 UNASSESSED. Next target: Section 227. Exact-head CI pending.
+
+## 27 December 2026 — Current handoff
+
+Current head: `72dce51e1a2684d42c941cbed27a310e8005cf1a` on `master`.
+
+The s 213 and s 226 Revenue Fund models now distinguish fund-receipt/exclusion constraints from the conditional withdrawal-route rule. An actual withdrawal must use an appropriation or authorised direct charge; absence of a withdrawal is not itself a defect. Section 213 has positive/negative witnesses for both routes, no withdrawal, unauthorised withdrawal and unreasonable exclusion. Section 226 has a corresponding unauthorised-withdrawal counterexample plus its existing receipt, exclusion, direct-charge and optional-framework cases.
+
+The integrated workflow for this head is still running. The immediately preceding failed workflow found an unterminated comment at the end of Finance.lean; that orphaned Section 228 opener has been removed. Do not report the current head as verified until its exact-head workflow completes.
+
+Chapter 12 Sections 211–212 are now seven MODELLED clause records at source-bounded textual scope, but all remain HISTORICAL_SOURCE_ONLY. The remediation queue intentionally remains open for current-law, statutory, factual and independent legal review. The coverage validator and generator were changed to enforce audit/index consistency rather than hard-code the obsolete all-PARTIAL classification.
+
+Next action: inspect the exact-head CI result. If green, refresh generated coverage aggregates from the canonical register and proceed to Chapter 13 Section 213 (note: Section 213 is a fiscal provision in Chapter 13; use the canonical source index for the next uncompleted clause rather than confusing its section number with the chapter number). If the aggregate baseline still fails, reconcile the expected assessment counts from the canonical register and audit inputs; do not suppress the check.
