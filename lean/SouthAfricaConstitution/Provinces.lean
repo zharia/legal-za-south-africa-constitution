@@ -2448,6 +2448,19 @@ theorem section131_speaker_acts_until_legislature_designates_successor
       (show a.sourceValid from h.2.2.1)
   exact hValid.2.2.2 hNoDesignation
 
+theorem section131_speaker_ceases_when_legislature_designates_successor
+    (a : ActingPremierSuccession) (h : a.valid)
+    (hSource : a.source = .speakerPendingLegislatureDesignation)
+    (hDesignation : a.legislatureDesignatedAnotherMember) :
+    ¬ a.speakerContinuesActing := by
+  have hValid : a.premierDesignatedMemberUnavailable ∧
+      a.councilDesignatedMemberUnavailable ∧
+      (a.legislatureDesignatedAnotherMember → ¬ a.speakerContinuesActing) ∧
+      (¬ a.legislatureDesignatedAnotherMember → a.speakerContinuesActing) := by
+    simpa [ActingPremierSuccession.sourceValid, hSource] using
+      (show a.sourceValid from h.2.2.1)
+  exact hValid.2.2.1 hDesignation
+
 theorem section131_acting_premier_has_full_premier_powers
     (a : ActingPremierSuccession) (h : a.valid) :
     a.hasPremierResponsibilitiesPowersAndFunctions :=
@@ -2489,11 +2502,100 @@ def section131_valid_first_tier_acting_premier : ActingPremierSuccession where
   hasPremierResponsibilitiesPowersAndFunctions := True
   assumesFunctions := True
   oathTakenBeforeAssumption := True
+  schedule2OathEvent := some section129_valid_premier_schedule2_oath_event
 
 theorem section131_valid_first_tier_acting_premier_is_valid :
     section131_valid_first_tier_acting_premier.valid := by
   simp [ActingPremierSuccession.valid, ActingPremierSuccession.sourceValid,
     section131_valid_first_tier_acting_premier]
+
+/-- The solemn-affirmation alternative is also valid for an Acting
+Premier; section 131(3) does not force the oath form. -/
+def section131_valid_first_tier_acting_premier_by_affirmation :
+    ActingPremierSuccession :=
+  { section131_valid_first_tier_acting_premier with
+    schedule2OathEvent := some section129_valid_premier_schedule2_affirmation_event }
+
+theorem section131_valid_first_tier_acting_premier_by_affirmation_is_valid :
+    section131_valid_first_tier_acting_premier_by_affirmation.valid := by
+  simp [ActingPremierSuccession.valid, ActingPremierSuccession.sourceValid,
+    section131_valid_first_tier_acting_premier_by_affirmation,
+    section131_valid_first_tier_acting_premier,
+    section129_valid_premier_schedule2_affirmation_event,
+    Schedule2OathEvent.valid, Schedule2OathCommitment.matchesOffice,
+    Schedule2OathCommitment.compliant, ExecutiveOfficeOathCommitment.compliant,
+    Schedule2Invocation.valid]
+
+
+/-- The second tier is valid only after the Premier-designated member is
+unavailable and the other Executive Council members designate an available
+Executive Council member. -/
+def section131_valid_second_tier_acting_premier : ActingPremierSuccession where
+  premierAbsent := False
+  premierUnableToFulfilDuties := True
+  premierOfficeVacant := False
+  source := .executiveCouncilDesignatedMember
+  premierDesignationMade := False
+  premierDesignatedMemberIsExecutiveCouncilMember := False
+  premierDesignatedMemberAvailable := False
+  councilDesignationMadeByOtherMembers := True
+  councilDesignatedMemberIsExecutiveCouncilMember := True
+  councilDesignatedMemberAvailable := True
+  premierDesignatedMemberUnavailable := True
+  councilDesignatedMemberUnavailable := False
+  designationCompliesWithProvincialLaw := True
+  legislatureDesignatedAnotherMember := False
+  speakerContinuesActing := False
+  hasPremierResponsibilitiesPowersAndFunctions := True
+  assumesFunctions := False
+  oathTakenBeforeAssumption := False
+
+theorem section131_valid_second_tier_acting_premier_is_valid :
+    section131_valid_second_tier_acting_premier.valid := by
+  simp [ActingPremierSuccession.valid, ActingPremierSuccession.sourceValid,
+    section131_valid_second_tier_acting_premier]
+
+/-- The Speaker's residual tier is valid only after both Executive Council
+designation tiers are unavailable. -/
+def section131_valid_speaker_tier_acting_premier : ActingPremierSuccession where
+  premierAbsent := False
+  premierUnableToFulfilDuties := False
+  premierOfficeVacant := True
+  source := .speakerPendingLegislatureDesignation
+  premierDesignationMade := False
+  premierDesignatedMemberIsExecutiveCouncilMember := False
+  premierDesignatedMemberAvailable := False
+  councilDesignationMadeByOtherMembers := False
+  councilDesignatedMemberIsExecutiveCouncilMember := False
+  councilDesignatedMemberAvailable := False
+  premierDesignatedMemberUnavailable := True
+  councilDesignatedMemberUnavailable := True
+  designationCompliesWithProvincialLaw := True
+  legislatureDesignatedAnotherMember := False
+  speakerContinuesActing := True
+  hasPremierResponsibilitiesPowersAndFunctions := True
+  assumesFunctions := False
+  oathTakenBeforeAssumption := False
+
+theorem section131_valid_speaker_tier_acting_premier_is_valid :
+    section131_valid_speaker_tier_acting_premier.valid := by
+  simp [ActingPremierSuccession.valid, ActingPremierSuccession.sourceValid,
+    section131_valid_speaker_tier_acting_premier]
+
+/-- The Speaker stops acting once the legislature designates another
+member; continuing beyond that point is invalid. -/
+def section131_speaker_continues_after_successor_designated :
+    ActingPremierSuccession :=
+  { section131_valid_speaker_tier_acting_premier with
+    legislatureDesignatedAnotherMember := True
+    speakerContinuesActing := True }
+
+theorem section131_speaker_continues_after_successor_designated_is_invalid :
+    ¬ section131_speaker_continues_after_successor_designated.valid := by
+  simp [ActingPremierSuccession.valid, ActingPremierSuccession.sourceValid,
+    section131_speaker_continues_after_successor_designated,
+    section131_valid_speaker_tier_acting_premier]
+
 
 /-- A designation cannot place a non-Executive-Council member in the
 first-tier Acting Premier position. -/
