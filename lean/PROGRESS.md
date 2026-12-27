@@ -10766,3 +10766,10 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 - Added a positive Municipal Council set-aside witness alongside the responsible Cabinet member route, and an invalid dissolution countermodel without exceptional circumstances.
 - Added positive witnesses for the subsection (4) budget-intervention dissolution package, subsection (5)(b) recovery-plan dissolution plus administrator/temporary measures, subsection (5)(c) limited provincial assumption of recovery-plan implementation, and subsection (7) national substitution following provincial failure.
 - Added the new declarations to the relevant clause audit rows, per-clause validator proof sets and ten corresponding remediation-queue records. All 36 Section 139 audit rows still remain PARTIAL; no closure is claimed until exact-head CI and the full clause review pass.
+
+
+### Section 139 explicit writtenness and measure-purpose safeguards
+
+- Added explicit writtenness predicates for subsection (3) dissolution notices and subsection (6) intervention notices. Timely dispatch alone no longer satisfies the model; separate countermodels reject unwritten notices.
+- Added the express constitutional purpose for the subsection (5)(a) recovery plan: securing the municipality's ability to meet basic-services or financial-commitments obligations. Added the continued-functioning purpose to subsection (4) temporary budget/revenue measures and subsection (5)(b) temporary/other measures following Council dissolution.
+- Added projection theorems for each requirement and negative witnesses omitting each purpose. The affected audit rows and validator proof sets have been expanded, and all 17 queue records have been synchronised. Section 139 remains PARTIAL pending exact-head CI and clause close-out.
