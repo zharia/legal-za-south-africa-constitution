@@ -1,10 +1,12 @@
-# Formalisation workstream handoff — 26 December 2026
+# Formalisation workstream handoff — 28 December 2026
 
 ## Purpose and operating instruction
 
 This is the continuation brief for the next ChatGPT work session. The task is to complete the formalisation of the entire Constitution of the Republic of South Africa, 1996—not merely improve coverage registers or list future work.
 
-Continue directly on master. Do not create branches or pull requests. Do not stop after one small change, and do not ask the user to say “continue”. Work through the ordered tasks, verify the work, update this handoff and the progress/audit records, and then proceed to the next task.
+Continue directly on master. Do not create branches or pull requests. Do not stop after one small change, and do not ask the user to say “continue”. Work through the ordered constitutional tasks, verify the work, update this handoff and the progress/audit records, and then proceed to the next task.
+
+**Controlling scope restriction:** formalise only the Constitution of the Republic of South Africa, 1996, and the provisions of its eighteen enacted constitutional amendment Acts that alter the Constitution. Do not research, retrieve, model or audit ordinary Acts, regulations, proclamations, notices, errata, other instruments, case law, commentary, policy, practice or factual compliance. Where constitutional text refers to another law or instrument, record only the reference as a bounded dependency. This restriction supersedes any older handoff notes or progress entries that describe broader legal/current-law work.
 
 Do not claim the Constitution is fully formalised until every operative provision—including unnumbered text, schedules, transitional provisions and amendment/commencement effects—has been source-reconciled, semantically represented to an appropriate level, reviewed, and supported by successful exact-head CI. A Lean build alone is not legal completeness.
 
@@ -12,14 +14,14 @@ Do not claim the Constitution is fully formalised until every operative provisio
 
 - Repository: zharia/legal-za-south-africa-constitution.
 - Branch: master. Continue directly on master; do not create branches or pull requests.
-- The Constitution source corpus is indexed as 243 sections and 1,700 clause/text records. The last fully verified global baseline is 623 MODELLED, 997 PARTIAL and 80 UNASSESSED records; 1,579 numbered clauses comprise 582 MODELLED and 997 PARTIAL. The coverage report distinguishes the 121 standalone unnumbered records and three overlapping unnumbered source markers.
+- The Constitution source corpus is indexed as 243 sections and 1,700 clause/text records. Exact-head workflow 10202 passed all 37 Lean targets and repository guards on commit `2644484d3eba6d2774cbfe4638e26eae23ddf96b`. The verified semantic baseline is 1,456 MODELLED, 164 PARTIAL and 80 UNASSESSED; 1,579 numbered clauses comprise 1,415 MODELLED and 164 PARTIAL. The coverage report distinguishes the 121 standalone unnumbered records and three overlapping unnumbered source markers. Chapters 8 and 9 are closed at numbered-clause level (124/124 and 84/84 MODELLED). Section 196 is the next unfinished numbered source unit.
 - Chapters 1–4: Chapter 1 has 16 MODELLED / 8 PARTIAL; Chapter 2 has 226 MODELLED / 13 PARTIAL; Chapter 3 has 22 MODELLED; Chapter 4 has 294 MODELLED / 26 PARTIAL numbered clauses (297 MODELLED / 26 PARTIAL audit rows including the three marker rows). All remain HISTORICAL_SOURCE_ONLY.
 - Chapter 4 sections 73–82 are complete at source-bounded semantic scope. Section 76's full House/mediation transition model passed exact-head Lean workflow 7910. Sections 77–80 passed workflow 7952. Sections 81–82 and the unnumbered operative spans 67, 81 and 82 were reconciled and verified by workflow 7983.
 - Chapter 5 has 97 numbered clauses, all currently PARTIAL. Sections 83 and 84 have substantive refinements but remain PARTIAL pending their recorded interpretive boundaries and verification. Section 85 is the active source unit; its seven numbered clause records remain PARTIAL pending semantic completion and trace synchronisation.
 - Section 85 now has an exhaustive, duplicate-free enumeration of the five executive-function classes; a formal mapping from each enum constructor to its corresponding normative predicate; an equivalence theorem connecting the whole validity predicate to presidential vesting, Cabinet exercise and satisfaction of every enumerated function; a positive integrated witness; and countermodels for missing vesting, missing Cabinet exercise and an unsupported residual function. The national-legislation implementation exception is local to that function; a residual-function source requirement is conditional on the residual function being asserted.
 - Exact-head Lean workflow 8012 passed all 37 targets and all repository guards on commit `09a82e5951532b8981e2e4c5cbaf9fbd46552a49`. The preceding failures 8010/8011 exposed malformed documentation syntax, declaration ordering, a mis-scoped implication and incomplete constructors; those defects were corrected. Workflow 8015 is now verifying the function-to-obligation equivalence added in commit `c3f4ae0aa2ed6acebcfbafecb86b9705e616e244`; deployment workflow 8353 is also running. Do not promote Section 85 before the latest exact-head run and all audit/queue guards pass.
 - Latest formalisation status: lean/FORMALIZATION_STATUS.md. Chronological progress: lean/PROGRESS.md. The present continuation and next action are recorded at the end of this handoff.
-- Legal currency remains HISTORICAL_SOURCE_ONLY throughout. This is a source-bounded formalisation, not certification of current law, factual compliance or legal correctness. Full amendment/commencement concordance, schedules/annexures, interpretive authority, current-law verification and independent legal review remain open gates.
+- Legal currency remains HISTORICAL_SOURCE_ONLY throughout. This is a source-bounded formalisation, not certification of current law, factual compliance or legal correctness. Full amendment-to-provision concordance, schedules/annexures and the remaining constitutional provisions remain open. Do not add external legal or implementing-law work.
 
 ## Work just completed
 
@@ -2938,3 +2940,10 @@ The Section 179 integration build advanced into Chapter 9 and found a stale iden
 - The Chapter 9 audit, proof-enforcing validator, canonical coverage register, remediation queue, coverage checker, report generator and generated report have been advanced together. Chapter 9: 84 MODELLED / 0 PARTIAL. Global semantic inventory: 1,438 MODELLED / 182 PARTIAL / 80 UNASSESSED; numbered records: 1,352 MODELLED / 227 PARTIAL.
 - Sections 183, 189, 191 and 192 remain separately reconciled unnumbered provisions; the pinned source's misnumbered Broadcasting Authority heading is preserved as a source defect, not silently corrected.
 - Latest exact-head CI is pending. Do not treat the new Section 187–194 proof sets as verified until Lean and all repository guards pass. Next in constitutional order: Chapter 10, Section 195.
+
+
+## Verified continuation checkpoint — 28 December 2026
+
+Sections 179 and 180 are closed at clause level. Exact-head workflow 10202 passed all 37 Lean targets and repository guards on commit `2644484d3eba6d2774cbfe4638e26eae23ddf96b`. Chapter 8 has 124 MODELLED / 0 PARTIAL; Chapter 9 has 84 MODELLED / 0 PARTIAL. The semantic inventory is 1,456 MODELLED / 164 PARTIAL / 80 UNASSESSED; the numbered inventory is 1,415 MODELLED / 164 PARTIAL. The amendment replay validates 101 effects across all eighteen enacted constitutional amendment Acts, while full provision-by-provision concordance remains outstanding.
+
+**Next task:** continue at Section 196, expanding the existing Public Service Commission model into clause-specific, source-traceable proofs and a proof-enforcing audit. Do not mark a clause MODELLED merely because a section-level structure exists. Preserve the strict constitutional-text-only scope stated above.
