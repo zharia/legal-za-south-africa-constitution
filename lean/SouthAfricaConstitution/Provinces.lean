@@ -194,7 +194,7 @@ theorem section104_name_change_request_requires_two_thirds
     (h : p.valid)
     (hRequest : p.mayRequestProvinceNameChange) :
     p.nameChangeResolutionVotesFor * 3 ≥ p.totalLegislatureMembers * 2 := by
-  rcases h with ⟨_, _, _, _, _, _, hRequestRule, _, _, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, hRequestRule, _, _, _⟩
   exact (hRequestRule hRequest).1
 
 theorem section104_name_change_votes_cannot_exceed_members
@@ -202,7 +202,7 @@ theorem section104_name_change_votes_cannot_exceed_members
     (h : p.valid)
     (hRequest : p.mayRequestProvinceNameChange) :
     p.nameChangeResolutionVotesFor ≤ p.totalLegislatureMembers := by
-  rcases h with ⟨_, _, _, _, _, _, hRequestRule, _, _, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, hRequestRule, _, _, _⟩
   exact (hRequestRule hRequest).2
 
 theorem section104_provincial_constitution_constraints_are_conditional
@@ -213,7 +213,7 @@ theorem section104_provincial_constitution_constraints_are_conditional
     p.boundByProvincialConstitutionIfPassed ∧
     p.actsInAccordanceWithProvincialConstitutionIfPassed ∧
     p.actsWithinLimitsOfProvincialConstitutionIfPassed := by
-  rcases h with ⟨_, _, _, _, hProvincialRule, _, _, _, _, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, hProvincialRule, _, _, _, _, _⟩
   exact hProvincialRule hExists
 
 /-- Section 104(1)(c): the provincial legislature may assign any of
@@ -241,7 +241,7 @@ theorem section104_schedule4_incidental_legislation_classification
       p.matterReasonablyNecessaryForEffectiveExercise ∨
       p.matterIncidentalToEffectiveExercise) :
     p.treatedAsSchedule4LegislationForAllPurposes := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, hSchedule4Rule⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, hSchedule4Rule⟩
   exact hSchedule4Rule ⟨hSchedule4, hNecessaryOrIncidental⟩
 
 /-- Section 105: a provincial legislature has 30–80 members, elected through
