@@ -4093,6 +4093,7 @@ def section139_budget_failure_without_dissolution :
     budgetInterventionAdministratorUntilNewCouncil := False
     temporaryBudgetOrRevenueMeasuresApproved := False
     subsection4Or5NoticeWithinSevenDays := True
+    subsection4Or5WrittenNotice := True
     subsection4Or5NoticeToCabinetMemberWithinSevenDays := True
     subsection4Or5NoticeToRelevantProvincialLegislatureWithinSevenDays := True
     subsection4Or5NoticeToNCOPWithinSevenDays := True }
@@ -4123,6 +4124,7 @@ def section139_dissolution_set_aside_within_14_days :
     dissolvesCouncilUnderExceptionalCircumstances := True
     administratorAppointedUntilNewCouncil := True
     dissolutionNoticeImmediatelySubmitted := True
+    dissolutionNoticeIsWritten := True
     dissolutionNoticeToCabinetMemberResponsibleForLocalGovernment := True
     dissolutionNoticeToRelevantProvincialLegislature := True
     dissolutionNoticeToNCOP := True
@@ -4149,6 +4151,7 @@ def section139_dissolution_not_set_aside :
     dissolvesCouncilUnderExceptionalCircumstances := True
     administratorAppointedUntilNewCouncil := True
     dissolutionNoticeImmediatelySubmitted := True
+    dissolutionNoticeIsWritten := True
     dissolutionNoticeToCabinetMemberResponsibleForLocalGovernment := True
     dissolutionNoticeToRelevantProvincialLegislature := True
     dissolutionNoticeToNCOP := True
@@ -4874,7 +4877,8 @@ def section139_4_budget_intervention_with_dissolution :
   { section139_budget_failure_without_dissolution with
     budgetInterventionDissolvesCouncil := True
     budgetInterventionAdministratorUntilNewCouncil := True
-    temporaryBudgetOrRevenueMeasuresApproved := True }
+    temporaryBudgetOrRevenueMeasuresApproved := True
+    temporaryBudgetOrRevenueMeasuresProvideForContinuedFunctioning := True }
 
 theorem section139_4_budget_intervention_with_dissolution_is_valid :
     section139_4_budget_intervention_with_dissolution.valid := by
@@ -4937,9 +4941,11 @@ def section139_admitted_inability_recovery_plan :
     municipalityAdmitsInabilityToMeetObligations := True
     admittedInabilityConcernsBasicServicesOrFinancialCommitments := True
     recoveryPlanImposed := True
+    recoveryPlanAimsToSecureBasicServicesOrFinancialCommitments := True
     recoveryPlanPreparedUnderNationalLaw := True
     recoveryPlanBindsOnlyToExtentNecessary := True
     subsection4Or5NoticeWithinSevenDays := True
+    subsection4Or5WrittenNotice := True
     subsection4Or5NoticeToCabinetMemberWithinSevenDays := True
     subsection4Or5NoticeToRelevantProvincialLegislatureWithinSevenDays := True
     subsection4Or5NoticeToNCOPWithinSevenDays := True
@@ -4997,7 +5003,8 @@ def section139_recovery_plan_dissolution_package :
     councilCannotOrDoesNotApproveNecessaryRecoveryLegislativeMeasures := True
     councilDissolvedForRecoveryPlan := True
     recoveryPlanAdministratorUntilNewCouncil := True
-    recoveryPlanTemporaryBudgetOrRevenueOrOtherMeasuresApproved := True }
+    recoveryPlanTemporaryBudgetOrRevenueOrOtherMeasuresApproved := True
+    recoveryPlanMeasuresProvideForContinuedMunicipalFunctioning := True }
 
 theorem section139_recovery_plan_dissolution_package_is_valid :
     section139_recovery_plan_dissolution_package.valid := by
@@ -5042,6 +5049,82 @@ theorem section139_national_substitution_after_provincial_failure_is_valid :
     section139_national_substitution_after_provincial_failure,
     section139_subsection4or5_notice_exactly_seven_days,
     section139_no_intervention, ProvincialInterventionContinuation.valid]
+
+/-- Subsection (3) requires a written dissolution notice. -/
+def section139_dissolution_notice_not_written :
+    ProvincialLocalGovernmentIntervention :=
+  { section139_dissolution_set_aside_within_14_days with
+    dissolutionNoticeIsWritten := False }
+
+theorem section139_dissolution_notice_not_written_is_invalid :
+    ¬ section139_dissolution_notice_not_written.valid := by
+  simp [ProvincialLocalGovernmentIntervention.valid,
+    section139_dissolution_notice_not_written,
+    section139_dissolution_set_aside_within_14_days,
+    section139_no_intervention, ProvincialInterventionContinuation.valid,
+    Section139RecoveryPlanTrigger]
+
+/-- Subsection (6) requires written notice, not merely timely notice. -/
+def section139_subsection4or5_notice_not_written :
+    ProvincialLocalGovernmentIntervention :=
+  { section139_subsection4or5_notice_exactly_seven_days with
+    subsection4Or5WrittenNotice := False }
+
+theorem section139_subsection4or5_notice_not_written_is_invalid :
+    ¬ section139_subsection4or5_notice_not_written.valid := by
+  simp [ProvincialLocalGovernmentIntervention.valid,
+    Section139RecoveryPlanTrigger,
+    section139_subsection4or5_notice_not_written,
+    section139_subsection4or5_notice_exactly_seven_days,
+    section139_no_intervention, ProvincialInterventionContinuation.valid]
+
+/-- A recovery plan must aim to secure the municipality's ability to meet
+its basic-services or financial-commitments obligations. -/
+def section139_recovery_plan_without_constitutional_aim :
+    ProvincialLocalGovernmentIntervention :=
+  { section139_subsection4or5_notice_exactly_seven_days with
+    recoveryPlanAimsToSecureBasicServicesOrFinancialCommitments := False }
+
+theorem section139_recovery_plan_without_constitutional_aim_is_invalid :
+    ¬ section139_recovery_plan_without_constitutional_aim.valid := by
+  simp [ProvincialLocalGovernmentIntervention.valid,
+    Section139RecoveryPlanTrigger,
+    section139_recovery_plan_without_constitutional_aim,
+    section139_subsection4or5_notice_exactly_seven_days,
+    section139_no_intervention, ProvincialInterventionContinuation.valid]
+
+/-- Subsection (4) temporary measures must provide for the municipality's
+continued functioning when the Council is dissolved. -/
+def section139_4_temporary_measures_without_continuity_purpose :
+    ProvincialLocalGovernmentIntervention :=
+  { section139_4_budget_intervention_with_dissolution with
+    temporaryBudgetOrRevenueMeasuresProvideForContinuedFunctioning := False }
+
+theorem section139_4_temporary_measures_without_continuity_purpose_is_invalid :
+    ¬ section139_4_temporary_measures_without_continuity_purpose.valid := by
+  simp [ProvincialLocalGovernmentIntervention.valid,
+    Section139RecoveryPlanTrigger,
+    section139_4_temporary_measures_without_continuity_purpose,
+    section139_4_budget_intervention_with_dissolution,
+    section139_budget_failure_without_dissolution,
+    section139_no_intervention, ProvincialInterventionContinuation.valid]
+
+/-- Recovery-plan temporary/other measures must provide for continued
+municipal functioning. -/
+def section139_recovery_plan_measures_without_continuity_purpose :
+    ProvincialLocalGovernmentIntervention :=
+  { section139_recovery_plan_dissolution_package with
+    recoveryPlanMeasuresProvideForContinuedMunicipalFunctioning := False }
+
+theorem section139_recovery_plan_measures_without_continuity_purpose_is_invalid :
+    ¬ section139_recovery_plan_measures_without_continuity_purpose.valid := by
+  simp [ProvincialLocalGovernmentIntervention.valid,
+    Section139RecoveryPlanTrigger,
+    section139_recovery_plan_measures_without_continuity_purpose,
+    section139_recovery_plan_dissolution_package,
+    section139_subsection4or5_notice_exactly_seven_days,
+    section139_no_intervention, ProvincialInterventionContinuation.valid]
+
 
 theorem section139_recovery_implementation_preserves_extent_limit
     (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
@@ -5097,9 +5180,11 @@ def section139_subsection4or5_notice_exactly_seven_days :
     seriousOrPersistentMaterialBreach := True
     breachConcernsBasicServicesOrFinancialCommitments := True
     recoveryPlanImposed := True
+    recoveryPlanAimsToSecureBasicServicesOrFinancialCommitments := True
     recoveryPlanPreparedUnderNationalLaw := True
     recoveryPlanBindsOnlyToExtentNecessary := True
     subsection4Or5NoticeWithinSevenDays := True
+    subsection4Or5WrittenNotice := True
     subsection4Or5NoticeToCabinetMemberWithinSevenDays := True
     subsection4Or5NoticeToRelevantProvincialLegislatureWithinSevenDays := True
     subsection4Or5NoticeToNCOPWithinSevenDays := True
