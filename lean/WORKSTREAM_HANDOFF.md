@@ -2702,3 +2702,13 @@ This entry supersedes the earlier Section 130 pending-CI notes.
 - Chapter 7 stands at 101 MODELLED / 2 PARTIAL. Chapter 6 remains 288/0. Global semantic totals: 1,228 MODELLED / 392 PARTIAL / 80 UNASSESSED; numbered corpus: 1,187 MODELLED / 392 PARTIAL. Chapters 5–13 retain 345 PARTIAL numbered clauses.
 - Exact-head CI is mandatory before verified closure. Section 164 is next: provincial-constitution priority applies only to the extent it is permitted by the national Constitution; do not model provincial constitutions as overriding the national Constitution.
 - Continue directly on `master`; no branches or PRs. Preserve `HISTORICAL_SOURCE_ONLY` and the Section 146 missing-heading defect.
+
+
+## 27 December 2026 — Chapter 7 complete; Chapter 8 Section 165 next
+
+- Chapter 7's 103 source-audit records are now all MODELLED; none remain PARTIAL. Section 157(4)(b) is explicitly formalised as deleted historical text, not an operative rule. Section 161 (U062) and Section 164 (U064) are separately formalised as unnumbered provisions with proof-presence checks.
+- Section 164's residual competence is bounded: national legislation may prescribe an unaddressed local-government matter; provincial legislation may do so only within the national framework; matters already dealt with in the Constitution are outside this residual permission.
+- Sections 162–163 have positive/negative proofs and are awaiting integrated exact-head CI. Section 160/161 passed workflow 9767 / run 52160311771.
+- Chapter 7: 103 MODELLED / 0 PARTIAL. Chapter 6 remains 288/0. Global semantic totals: 1,230 MODELLED / 390 PARTIAL / 80 UNASSESSED; numbered corpus: 1,189 MODELLED / 390 PARTIAL. Chapters 5–13 retain 343 PARTIAL numbered clauses.
+- Next: Chapter 8, Section 165. Reconcile the exact source text and amendments first; formalise in constitutional order, clause by clause, with positive/negative witnesses and exact-head CI.
+- Continue directly on master; no branches or PRs. Preserve HISTORICAL_SOURCE_ONLY and all unresolved source defects.
