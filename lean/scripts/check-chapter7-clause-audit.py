@@ -75,7 +75,7 @@ def main() -> None:
         if not declarations:
             fail(f"line {line}: mapped clause needs at least one Lean declaration")
         if row["coverage_class"] == "MODELLED":
-            if row["section"] not in {"151", "152", "153", "154", "155", "156", "157", "158"}:
+            if row["section"] not in {"151", "152", "153", "154", "155", "156", "157", "158", "159"}:
                 fail(f"line {line}: no completed Chapter 7 proof-set policy for this section")
             required_by_section_and_clause = {
                 ("151", "1"): {"MunicipalityStatus.compliant",
@@ -343,6 +343,21 @@ def main() -> None:
                       "section158_vacancy_filled_under_national_law_is_valid",
                       "section158_vacancy_without_national_procedure_is_invalid",
                       "section158_no_vacancy_needs_no_filling_process_is_valid"},
+                ("159", "1"): {"MunicipalCouncilElectionCycle.valid",
+                      "section159_council_term_never_exceeds_five_years",
+                      "section159_five_year_term_at_limit_is_valid",
+                      "section159_six_year_term_is_invalid_proof"},
+                ("159", "2"): {"section159_dissolution_or_expiry_requires_election_within_90_days",
+                      "section159_election_on_day_90_is_valid",
+                      "section159_election_on_day_91_is_invalid",
+                      "section159_no_end_no_caretaker_trigger_is_valid"},
+                ("159", "3"): {"section159_ordinary_continuity_is_triggered_only_after_end_and_before_successor",
+                      "section159_ordinary_post_expiry_continuity_is_valid",
+                      "section159_ordinary_post_expiry_without_continuity_is_invalid",
+                      "section159_successor_declared_no_caretaker_requirement_is_valid",
+                      "section159_section139_dissolution_countermodel_is_valid",
+                      "section159_section139_dissolution_does_not_require_ordinary_continuation",
+                      "section159_no_end_no_caretaker_trigger_is_valid"},
             }
             required = required_by_section_and_clause.get(
                 (row["section"], row["clause_path"]), set())
