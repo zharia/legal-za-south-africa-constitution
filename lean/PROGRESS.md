@@ -10506,3 +10506,12 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 ### Section 130 proof simplification
 
 - Replaced a broad simp_all/case split in the subsection (4) consequence theorem with two direct branches on the permitted serious-violation and serious-misconduct grounds. The proof now reduces the corresponding match branch directly, avoiding unnecessary simplification over the wider module. Commit 07c21c16aac06b6139578fa3442f75a103813c90. Exact-head CI is required.
+
+
+## 27 December 2026 — Section 130 clause-level close-out candidate
+
+- Section 130(4) now uses the actual PremierRemovalResolution value rather than duplicated adoption, vote, removal and ground fields. Consequences are therefore conditional on that same valid resolution; this removes inconsistent parallel records.
+- Added the exact two-thirds removal witness, an exhaustive three-ground catalogue with individual proofs, serious-misconduct removal with both subsection (4) bars, an inability-ground removal without those bars, and countermodels for no adopted resolution, below-threshold removal and prohibited benefits/public office after serious misconduct.
+- All seven Section 130 audit rows are now MODELLED with clause-specific validator requirements. The seven remediation entries were removed; canonical coverage and the generated report were synchronised.
+- Updated totals: Chapter 6 172 MODELLED / 116 PARTIAL; numbered corpus 970 MODELLED / 609 PARTIAL; semantic register 1,011 MODELLED / 609 PARTIAL / 80 UNASSESSED.
+- A local cross-file reconciliation confirms all Section 130 audit declarations exist, no Section 130 records remain in the remediation queue, and the generated Chapter 6 narrative exactly matches the report. Exact-head CI remains the final gate; do not claim Section 130 verified until it passes.
