@@ -10569,3 +10569,8 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 ### Section 131 office-category witness correction
 
 - Workflow 9294 / run 52136876683 compiled the succession structure but left two proof goals: the oath and affirmation event office-category equalities. Replaced the shorthand reflexivity steps with explicit simplification of the corresponding Schedule 2 event definitions, retaining the independently proved event-validity theorems. Commit 9e1afd6b1fadf0840c4bce4d80f0c95cdbde7335. A fresh exact-head run is required.
+
+
+### Section 131 CI infrastructure retry
+
+- Workflow 9300 / run 52137339896 did not reach Lean: raw.githubusercontent.com returned HTTP 503 while the runner attempted to install elan. Re-ran the failed job. This is an external toolchain-installation failure, not a formalisation failure; await the retry result before making any source changes or claiming verification.
