@@ -5936,3 +5936,8 @@ Section 178 passed exact-head workflow 10059 / run 52173441173 on commit `b8a760
 ## 27 December 2026 — Final Chapter 8 provisions active
 
 Sections 179–180 are the remaining Chapter 8 target. The formal model now separates Section 179's mandatory duties from its discretionary powers and gives each review representation class a distinct proof. Section 180's residual competence is gated by both constitutional conditions (administration-of-justice subject matter and absence of constitutional treatment), with each listed permissive subject separately represented. CI verification is pending; no Act or non-constitutional instrument is being formalised.
+
+
+## 27 December 2026 — Chapter 8 clause audit provisionally complete
+
+Sections 179 and 180 have been added to the clause audit, proof validator, canonical coverage register and remediation-queue accounting. The 124 Chapter 8 numbered records are provisionally MODELLED, with no PARTIAL numbered records. The coverage report's exact reproducibility and current-head CI remain the acceptance gates. The active scope is Constitution plus enacted constitutional amendments only; all other Acts and instruments are excluded.
