@@ -5882,7 +5882,15 @@ theorem section141_no_confidence_with_both_targets_is_invalid :
 
 /-- Sections 142–145: adoption, permissible content, certification,
 assent, publication and custody of a provincial constitution. -/
+inductive ProvincialConstitutionInstrument
+  | originalConstitution
+  | constitutionalAmendment
+  deriving DecidableEq, Repr
+
+/-- Shared passage and commencement lifecycle for a new provincial constitution
+or an amendment to an existing provincial constitution. -/
 structure ProvincialConstitutionProcedure where
+  instrumentKind : ProvincialConstitutionInstrument
   votesFor : Nat
   totalLegislatureMembers : Nat
   textSubmittedBySpeakerToConstitutionalCourt : Prop
@@ -5985,6 +5993,7 @@ theorem section145_later_commencement_date_cannot_precede_publication
 cannot pass the certification gate or take effect. -/
 def section144_only_section142_certified :
     ProvincialConstitutionProcedure where
+  instrumentKind := .originalConstitution
   votesFor := 2
   totalLegislatureMembers := 3
   textSubmittedBySpeakerToConstitutionalCourt := True
@@ -6014,6 +6023,7 @@ theorem section144_missing_second_certification_prevents_effect :
 taken effect before Gazette publication. -/
 def section145_certified_but_unpublished :
     ProvincialConstitutionProcedure where
+  instrumentKind := .originalConstitution
   votesFor := 2
   totalLegislatureMembers := 3
   textSubmittedBySpeakerToConstitutionalCourt := True
@@ -6113,6 +6123,26 @@ theorem section142_exact_two_thirds_adoption_is_valid :
     section145_publication_default_commencement,
     section145_certified_but_unpublished]
 
+/-- The same two-thirds adoption route is available when the instrument
+amends an existing provincial constitution. -/
+def section142_amendment_exact_two_thirds_adoption :
+    ProvincialConstitutionProcedure :=
+  { section142_exact_two_thirds_adoption with
+    instrumentKind := .constitutionalAmendment }
+
+theorem section142_amendment_exact_two_thirds_adoption_is_valid :
+    section142_amendment_exact_two_thirds_adoption.valid := by
+  simpa [section142_amendment_exact_two_thirds_adoption] using
+    section142_exact_two_thirds_adoption_is_valid
+
+/-- The shared procedure is explicitly typed for either a new provincial
+constitution or a constitutional amendment. -/
+theorem section142_instrument_kind_is_constitution_or_amendment
+    (p : ProvincialConstitutionProcedure) :
+    p.instrumentKind = .originalConstitution ∨
+      p.instrumentKind = .constitutionalAmendment := by
+  cases p.instrumentKind <;> simp
+
 /-- One vote below the two-thirds threshold is insufficient. -/
 def section142_below_two_thirds_adoption :
     ProvincialConstitutionProcedure :=
@@ -6175,6 +6205,7 @@ theorem section142_provincial_constitution_requires_nonempty_legislature_and_bou
 legislature. The constitutional adoption model excludes that artefact. -/
 def section142_empty_legislature_procedure :
     ProvincialConstitutionProcedure where
+  instrumentKind := .constitutionalAmendment
   votesFor := 0
   totalLegislatureMembers := 0
   textSubmittedBySpeakerToConstitutionalCourt := False
