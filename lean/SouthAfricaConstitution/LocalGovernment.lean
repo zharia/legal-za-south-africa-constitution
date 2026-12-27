@@ -977,6 +977,62 @@ theorem section162_enforcement_without_publication_violates_subsection_one :
     section162_accessible_but_unpublished_countermodel]
 
 
+/-- Section 162(1): a published and publicly accessible by-law may
+be enforced, subject to other applicable legal requirements. -/
+def section162_published_accessible_bylaw : MunicipalBylawPublication where
+  publishedInRelevantProvincialGazette := True
+  municipalityRequestsPublication := True
+  provincialOfficialGazettePublishesUponRequest := True
+  publiclyAccessible := True
+  enforcementOccurs := True
+
+theorem section162_published_accessible_bylaw_is_compliant :
+    section162_published_accessible_bylaw.publicationRuleSatisfied ∧
+      section162_published_accessible_bylaw.accessibilityDutySatisfied := by
+  simp [MunicipalBylawPublication.publicationRuleSatisfied,
+    MunicipalBylawPublication.accessibilityDutySatisfied,
+    section162_published_accessible_bylaw]
+
+/-- Section 162(2): when a municipality requests publication, the
+provincial official gazette must publish the by-law. -/
+def section162_municipal_request_honoured : MunicipalBylawPublication where
+  publishedInRelevantProvincialGazette := True
+  municipalityRequestsPublication := True
+  provincialOfficialGazettePublishesUponRequest := True
+  publiclyAccessible := True
+  enforcementOccurs := False
+
+theorem section162_municipal_request_honoured_is_compliant :
+    section162_municipal_request_honoured.publicationRequestHonoured := by
+  simp [MunicipalBylawPublication.publicationRequestHonoured,
+    section162_municipal_request_honoured]
+
+def section162_municipal_request_ignored : MunicipalBylawPublication where
+  publishedInRelevantProvincialGazette := False
+  municipalityRequestsPublication := True
+  provincialOfficialGazettePublishesUponRequest := False
+  publiclyAccessible := False
+  enforcementOccurs := False
+
+theorem section162_municipal_request_ignored_is_invalid :
+    ¬ section162_municipal_request_ignored.publicationRequestHonoured := by
+  simp [MunicipalBylawPublication.publicationRequestHonoured,
+    section162_municipal_request_ignored]
+
+/-- Section 162(3): accessibility is a separate duty, independent of the
+publication precondition for enforcement. -/
+def section162_accessible_bylaw : MunicipalBylawPublication where
+  publishedInRelevantProvincialGazette := True
+  municipalityRequestsPublication := False
+  provincialOfficialGazettePublishesUponRequest := False
+  publiclyAccessible := True
+  enforcementOccurs := False
+
+theorem section162_accessible_bylaw_satisfies_accessibility_duty :
+    section162_accessible_bylaw.accessibilityDutySatisfied := by
+  simp [MunicipalBylawPublication.accessibilityDutySatisfied,
+    section162_accessible_bylaw]
+
 /-! ## Clause-level municipal powers, composition and democratic safeguards -/
 
 /-- Section 155: establishment criteria, independent boundary determination,
