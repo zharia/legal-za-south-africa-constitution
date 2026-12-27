@@ -1716,6 +1716,31 @@ theorem section127_premier_function_catalogue_is_exhaustive
     (f : PremierFunction) : f ∈ premierEnumeratedFunctions := by
   cases f <;> simp [premierEnumeratedFunctions]
 
+theorem section127_assent_and_signing_is_enumerated :
+    PremierFunction.assentAndSignProvincialBills ∈ premierEnumeratedFunctions := by
+  simp [premierEnumeratedFunctions]
+
+theorem section127_bill_reconsideration_is_enumerated :
+    PremierFunction.referBillToLegislatureForReconsideration ∈ premierEnumeratedFunctions := by
+  simp [premierEnumeratedFunctions]
+
+theorem section127_constitutional_court_referral_is_enumerated :
+    PremierFunction.referBillToConstitutionalCourt ∈ premierEnumeratedFunctions := by
+  simp [premierEnumeratedFunctions]
+
+theorem section127_extraordinary_sitting_is_enumerated :
+    PremierFunction.summonExtraordinaryLegislatureSitting ∈ premierEnumeratedFunctions := by
+  simp [premierEnumeratedFunctions]
+
+theorem section127_commission_of_inquiry_is_enumerated :
+    PremierFunction.appointCommissionOfInquiry ∈ premierEnumeratedFunctions := by
+  simp [premierEnumeratedFunctions]
+
+theorem section127_referendum_power_is_enumerated :
+    PremierFunction.callReferendumUnderNationalLegislation ∈ premierEnumeratedFunctions := by
+  simp [premierEnumeratedFunctions]
+
+
 /-- Section 130(3)–(4): removal requires two-thirds support and a specified
 ground; removal for serious violation or misconduct carries the additional
 benefit and public-office disqualification consequences. -/
