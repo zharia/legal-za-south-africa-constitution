@@ -10523,3 +10523,10 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 - Section 130 is closed at clause level. Term start/end, two-term maximum and vacancy-period exclusion are represented; removal requires an adopted provincial-legislature resolution and at least two-thirds support; the three grounds are a closed exhaustive catalogue; subsection (4) consequences are directly linked to the same removal resolution. The model distinguishes serious violation/misconduct bars from the inability ground, and tests exact two-thirds, below-threshold, no-resolution, barred-benefit and paragraph (c) cases.
 - Chapter 6: 172 MODELLED / 116 PARTIAL. Numbered corpus: 970 MODELLED / 609 PARTIAL. Semantic register: 1,011 MODELLED / 609 PARTIAL / 80 UNASSESSED. All remain HISTORICAL_SOURCE_ONLY.
 - Section 131 (Acting Premier) is next. Its existing model appears to cover the trigger, strictly ordered succession tiers, Executive Council membership/designation, Speaker fallback and Schedule 2 oath-before-assumption. Review each subclause, prove both oath and solemn-affirmation routes, add proof-set enforcement and close only after exact-head CI.
+
+
+## 27 December 2026 — Section 131 succession and oath model strengthened
+
+- Replaced the former boolean-only oath-before-assumption condition with an explicit optional Schedule2OathEvent. Whenever an Acting Premier assumes functions, validity now requires the correct Premier/Acting Premier/Executive Council office category, a valid Schedule 2 event and prior oath/affirmation.
+- Added a positive solemn-affirmation Acting Premier witness alongside the oath witness; added positive second-tier and Speaker-tier succession witnesses, a theorem for the Speaker's cessation when the legislature designates a successor, and a countermodel for the Speaker continuing after that designation.
+- Updated all six Section 131 audit records with clause-specific proof references and reconciled their six remediation-queue copies. Added per-clause proof requirements for 131(1), (1.1)–(1.3), (2) and (3). The records remain PARTIAL pending exact-head CI.
