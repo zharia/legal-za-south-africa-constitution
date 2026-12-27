@@ -803,6 +803,32 @@ theorem section160_4_countermodel_is_not_valid_bylaw_decision :
   omega
 
 
+/-- A Municipal Council's four subsection (2) functions are never
+delegable, irrespective of the Council's internal arrangements. -/
+def NonDelegableMunicipalFunction.mayBeDelegated
+    (_ : NonDelegableMunicipalFunction) : Prop := False
+
+theorem section160_each_listed_function_is_non_delegable
+    (f : NonDelegableMunicipalFunction) :
+    ¬ f.mayBeDelegated := by
+  cases f <;> simp [NonDelegableMunicipalFunction.mayBeDelegated]
+
+theorem section160_passing_bylaws_is_non_delegable :
+    ¬ NonDelegableMunicipalFunction.passBylaws.mayBeDelegated := by
+  simp [NonDelegableMunicipalFunction.mayBeDelegated]
+
+theorem section160_approving_budgets_is_non_delegable :
+    ¬ NonDelegableMunicipalFunction.approveBudgets.mayBeDelegated := by
+  simp [NonDelegableMunicipalFunction.mayBeDelegated]
+
+theorem section160_imposing_rates_and_taxes_is_non_delegable :
+    ¬ NonDelegableMunicipalFunction.imposeRatesTaxesLeviesAndDuties.mayBeDelegated := by
+  simp [NonDelegableMunicipalFunction.mayBeDelegated]
+
+theorem section160_raising_loans_is_non_delegable :
+    ¬ NonDelegableMunicipalFunction.raiseLoans.mayBeDelegated := by
+  simp [NonDelegableMunicipalFunction.mayBeDelegated]
+
 /-- Ontology: `ZA-CONST:Institution`, `ZA-CONST:Procedure` and
 `ZA-CONST:LegalNorm`. Section 160(7): Council business must be open; both
 Council and committee sittings may be closed only on a reasonable basis having
@@ -3544,6 +3570,231 @@ theorem section159_continuity_excludes_section139_dissolution
   h.2.2 ⟨hEnd, hNotIntervention, hNoSuccessor⟩
 
 /-! ## Direct proof anchors for Sections 161–164 -/
+
+/-- A positive Section 160(1) governance witness exercises each
+mandatory duty and each optional power only within its stated condition. -/
+def section160_compliant_governance : MunicipalCouncilGovernance where
+  councilMakesDecisionsOnMunicipalPowersAndFunctions := True
+  councilElectsChairperson := True
+  nationalLegislationPermitsCommittees := True
+  committeesElected := True
+  personnelEmployed := True
+  personnelNecessaryForEffectivePerformance := True
+
+theorem section160_compliant_governance_is_valid :
+    section160_compliant_governance.valid := by
+  simp [MunicipalCouncilGovernance.valid,
+    MunicipalCouncilGovernance.mayElectCommittees,
+    MunicipalCouncilGovernance.mayEmployNecessaryPersonnel,
+    section160_compliant_governance]
+
+def section160_council_omits_decision_duty :=
+  { section160_compliant_governance with
+    councilMakesDecisionsOnMunicipalPowersAndFunctions := False }
+
+theorem section160_council_omits_decision_duty_is_invalid :
+    ¬ section160_council_omits_decision_duty.valid := by
+  simp [MunicipalCouncilGovernance.valid,
+    MunicipalCouncilGovernance.mayElectCommittees,
+    MunicipalCouncilGovernance.mayEmployNecessaryPersonnel,
+    section160_council_omits_decision_duty,
+    section160_compliant_governance]
+
+def section160_council_omits_chairperson_election :=
+  { section160_compliant_governance with councilElectsChairperson := False }
+
+theorem section160_council_omits_chairperson_election_is_invalid :
+    ¬ section160_council_omits_chairperson_election.valid := by
+  simp [MunicipalCouncilGovernance.valid,
+    MunicipalCouncilGovernance.mayElectCommittees,
+    MunicipalCouncilGovernance.mayEmployNecessaryPersonnel,
+    section160_council_omits_chairperson_election,
+    section160_compliant_governance]
+
+def section160_committees_elected_without_national_authorisation :=
+  { section160_compliant_governance with
+    nationalLegislationPermitsCommittees := False }
+
+theorem section160_committees_elected_without_national_authorisation_is_invalid :
+    ¬ section160_committees_elected_without_national_authorisation.valid := by
+  simp [MunicipalCouncilGovernance.valid,
+    MunicipalCouncilGovernance.mayElectCommittees,
+    MunicipalCouncilGovernance.mayEmployNecessaryPersonnel,
+    section160_committees_elected_without_national_authorisation,
+    section160_compliant_governance]
+
+def section160_personnel_employed_without_necessity :=
+  { section160_compliant_governance with
+    personnelNecessaryForEffectivePerformance := False }
+
+theorem section160_personnel_employed_without_necessity_is_invalid :
+    ¬ section160_personnel_employed_without_necessity.valid := by
+  simp [MunicipalCouncilGovernance.valid,
+    MunicipalCouncilGovernance.mayElectCommittees,
+    MunicipalCouncilGovernance.mayEmployNecessaryPersonnel,
+    section160_personnel_employed_without_necessity,
+    section160_compliant_governance]
+
+/-- A fully compliant by-law vote meets quorum, the majority of all
+members, reasonable notice to every member and public-comment publication. -/
+def section160_valid_bylaw_vote : MunicipalCouncilVote where
+  membersPresent := 8
+  totalMembers := 10
+  votesFor := 6
+  votesAgainst := 2
+  concernsNonDelegableFunction := True
+  passingBylaw := True
+  allMembersGivenReasonableBylawNotice := True
+  proposedBylawPublishedForPublicComment := True
+
+theorem section160_valid_bylaw_vote_is_valid :
+    section160_valid_bylaw_vote.validBylawDecision := by
+  simp [MunicipalCouncilVote.validBylawDecision,
+    MunicipalCouncilVote.validDecision,
+    MunicipalCouncilVote.quorumSatisfied,
+    MunicipalCouncilVote.ballotWithinAttendance,
+    MunicipalCouncilVote.passed,
+    MunicipalCouncilVote.bylawProcedureSatisfied,
+    section160_valid_bylaw_vote]
+
+def section160_bylaw_vote_without_notice :=
+  { section160_valid_bylaw_vote with
+    allMembersGivenReasonableBylawNotice := False }
+
+theorem section160_bylaw_vote_without_notice_is_invalid :
+    ¬ section160_bylaw_vote_without_notice.validBylawDecision := by
+  simp [MunicipalCouncilVote.validBylawDecision,
+    MunicipalCouncilVote.validDecision,
+    MunicipalCouncilVote.quorumSatisfied,
+    MunicipalCouncilVote.ballotWithinAttendance,
+    MunicipalCouncilVote.passed,
+    MunicipalCouncilVote.bylawProcedureSatisfied,
+    section160_bylaw_vote_without_notice,
+    section160_valid_bylaw_vote]
+
+def section160_bylaw_vote_without_publication :=
+  { section160_valid_bylaw_vote with
+    proposedBylawPublishedForPublicComment := False }
+
+theorem section160_bylaw_vote_without_publication_is_invalid :
+    ¬ section160_bylaw_vote_without_publication.validBylawDecision := by
+  simp [MunicipalCouncilVote.validBylawDecision,
+    MunicipalCouncilVote.validDecision,
+    MunicipalCouncilVote.quorumSatisfied,
+    MunicipalCouncilVote.ballotWithinAttendance,
+    MunicipalCouncilVote.passed,
+    MunicipalCouncilVote.bylawProcedureSatisfied,
+    section160_bylaw_vote_without_publication,
+    section160_valid_bylaw_vote]
+
+/-- Criteria and by-law subject catalogues are exhaustive: their finite
+inductive types contain exactly the constitutional subject groups. -/
+theorem section160_every_criteria_subject_is_listed
+    (s : MunicipalCouncilCriteriaSubject) :
+    s ∈ section160_5_criteriaSubjects := by
+  cases s <;> simp [section160_5_criteriaSubjects]
+
+theorem section160_every_bylaw_subject_is_listed
+    (s : MunicipalCouncilBylawSubject) :
+    s ∈ section160_6_bylawSubjects := by
+  cases s <;> simp [section160_6_bylawSubjects]
+
+/-- Open Council business is valid; a closed Council/committee sitting
+requires a reasonableness predicate tied to the nature of its business. -/
+def section160_open_council_business : MunicipalCouncilOpenProceedings where
+  businessConductedOpenly := True
+  sittingClosed := False
+  committeeSittingClosed := False
+  anyClosureReasonableInLightOfNatureOfBusiness := False
+
+theorem section160_open_council_business_is_compliant :
+    section160_open_council_business.compliant := by
+  simp [MunicipalCouncilOpenProceedings.compliant,
+    section160_open_council_business]
+
+def section160_reasonably_closed_committee_sitting :=
+  { section160_open_council_business with
+    committeeSittingClosed := True
+    anyClosureReasonableInLightOfNatureOfBusiness := True }
+
+theorem section160_reasonably_closed_committee_sitting_is_compliant :
+    section160_reasonably_closed_committee_sitting.compliant := by
+  simp [MunicipalCouncilOpenProceedings.compliant,
+    section160_reasonably_closed_committee_sitting,
+    section160_open_council_business]
+
+def section160_unreasonably_closed_council_sitting :=
+  { section160_open_council_business with
+    sittingClosed := True
+    anyClosureReasonableInLightOfNatureOfBusiness := False }
+
+theorem section160_unreasonably_closed_council_sitting_is_invalid :
+    ¬ section160_unreasonably_closed_council_sitting.compliant := by
+  simp [MunicipalCouncilOpenProceedings.compliant,
+    section160_unreasonably_closed_council_sitting,
+    section160_open_council_business]
+
+def section160_business_not_conducted_openly :=
+  { section160_open_council_business with businessConductedOpenly := False }
+
+theorem section160_business_not_conducted_openly_is_invalid :
+    ¬ section160_business_not_conducted_openly.compliant := by
+  simp [MunicipalCouncilOpenProceedings.compliant,
+    section160_business_not_conducted_openly,
+    section160_open_council_business]
+
+/-- Member participation must include Council and committee proceedings,
+fair representation of parties/interests and democratic consistency. -/
+def section160_compliant_participation : MunicipalCouncilParticipation where
+  membersEntitledToParticipateInCouncilProceedings := True
+  membersEntitledToParticipateInCommitteeProceedings := True
+  partiesAndInterestsFairlyRepresented := True
+  participationConsistentWithDemocracy := True
+
+theorem section160_compliant_participation_is_valid :
+    section160_compliant_participation.compliant := by
+  simp [MunicipalCouncilParticipation.compliant,
+    section160_compliant_participation]
+
+def section160_participation_without_council_entitlement :=
+  { section160_compliant_participation with
+    membersEntitledToParticipateInCouncilProceedings := False }
+
+theorem section160_participation_without_council_entitlement_is_invalid :
+    ¬ section160_participation_without_council_entitlement.compliant := by
+  simp [MunicipalCouncilParticipation.compliant,
+    section160_participation_without_council_entitlement,
+    section160_compliant_participation]
+
+def section160_participation_without_committee_entitlement :=
+  { section160_compliant_participation with
+    membersEntitledToParticipateInCommitteeProceedings := False }
+
+theorem section160_participation_without_committee_entitlement_is_invalid :
+    ¬ section160_participation_without_committee_entitlement.compliant := by
+  simp [MunicipalCouncilParticipation.compliant,
+    section160_participation_without_committee_entitlement,
+    section160_compliant_participation]
+
+def section160_participation_without_fair_representation :=
+  { section160_compliant_participation with
+    partiesAndInterestsFairlyRepresented := False }
+
+theorem section160_participation_without_fair_representation_is_invalid :
+    ¬ section160_participation_without_fair_representation.compliant := by
+  simp [MunicipalCouncilParticipation.compliant,
+    section160_participation_without_fair_representation,
+    section160_compliant_participation]
+
+def section160_participation_inconsistent_with_democracy :=
+  { section160_compliant_participation with
+    participationConsistentWithDemocracy := False }
+
+theorem section160_participation_inconsistent_with_democracy_is_invalid :
+    ¬ section160_participation_inconsistent_with_democracy.compliant := by
+  simp [MunicipalCouncilParticipation.compliant,
+    section160_participation_inconsistent_with_democracy,
+    section160_compliant_participation]
 
 /-- Section 161: provincial privileges and immunities are authorised only
 within the framework of national legislation; the provision is permissive. -/
