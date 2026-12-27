@@ -2898,3 +2898,8 @@ Section 177 is provisionally modelled across all five audit records: the three a
 - Section 178 passed exact-head workflow 10059 / run 52173441173. All 37 Lean targets and repository guards passed; all nineteen records are MODELLED.
 - Chapter 8 now stands at 102 MODELLED / 22 PARTIAL; global semantic totals are 1,332 MODELLED / 288 PARTIAL / 80 UNASSESSED.
 - The Second, Sixth and Seventeenth Amendment effects are reconciled. Subsection (8) includes five alternate categories, including the Judge President under subsection (1)(c). Section 179 is now active.
+
+
+## Active work — Sections 179–180 (Constitution-only)
+
+The remaining Chapter 8 records are Sections 179 and 180. Section 179 has been decomposed into explicit clause projections for each constitutional function and power, including the mandatory policy/directive duties and discretionary intervention/review route. Review representations are separately projected for the accused, complainant and any other person/party considered relevant. Section 180 now has a distinct threshold for matters concerning administration of justice that are not dealt with in the Constitution; its three listed subject categories are separate permissive examples, not an independent power or a duty to legislate. A negative witness excludes matters already dealt with and matters outside administration of justice. No implementing Act or other instrument is part of this work. Exact-head CI is pending.
