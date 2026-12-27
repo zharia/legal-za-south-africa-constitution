@@ -1283,6 +1283,48 @@ theorem section184_commission_must_request_all_seven_rights_categories
 theorem section184_seven_rights_information_categories :
     section184AnnualInformation.length = 7 := by rfl
 
+theorem section184_respect_and_culture_promotion_is_mandatory
+    (h : SouthAfricanHumanRightsCommissionFunctions) (proof : h.compliant) :
+    h.promotesRespectAndCultureOfHumanRights := proof.1
+
+theorem section184_protection_development_and_attainment_is_mandatory
+    (h : SouthAfricanHumanRightsCommissionFunctions) (proof : h.compliant) :
+    h.promotesProtectionDevelopmentAndAttainment := proof.2.1
+
+theorem section184_monitoring_and_assessment_is_mandatory
+    (h : SouthAfricanHumanRightsCommissionFunctions) (proof : h.compliant) :
+    h.monitorsAndAssessesObservance := proof.2.2.1
+
+theorem section184_investigation_and_reporting_power
+    (h : SouthAfricanHumanRightsCommissionFunctions) (proof : h.compliant) :
+    h.powerToInvestigateAndReportOnHumanRightsObservance := by
+  rcases proof with ⟨_, _, _, _, hPower, _, _, _, _⟩
+  exact hPower
+
+theorem section184_appropriate_redress_power
+    (h : SouthAfricanHumanRightsCommissionFunctions) (proof : h.compliant) :
+    h.powerToTakeStepsToSecureAppropriateRedress := by
+  rcases proof with ⟨_, _, _, _, _, hRedress, _, _, _⟩
+  exact hRedress
+
+theorem section184_research_and_education_power
+    (h : SouthAfricanHumanRightsCommissionFunctions) (proof : h.compliant) :
+    h.powerToResearchAndEducate := by
+  rcases proof with ⟨_, _, _, _, _, _, hResearch, _, _⟩
+  exact hResearch
+
+theorem section184_each_subsection_two_power_is_legislatively_regulated
+    (h : SouthAfricanHumanRightsCommissionFunctions) (proof : h.compliant) :
+    h.powersRegulatedByNationalLegislation := by
+  rcases proof with ⟨_, _, _, _, _, _, _, hRegulated, _⟩
+  exact hRegulated
+
+theorem section184_each_subsection_two_power_is_functionally_necessary
+    (h : SouthAfricanHumanRightsCommissionFunctions) (proof : h.compliant) :
+    h.powersNecessaryToPerformFunctions := by
+  rcases proof with ⟨_, _, _, _, _, _, _, _, hNecessary⟩
+  exact hNecessary
+
 
 
 theorem section185_three_primary_objects
