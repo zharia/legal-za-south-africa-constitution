@@ -3136,3 +3136,23 @@ The four catalogue entries preserve the distinction between rights held by
 everyone (movement and exit) and those held by citizens (entry, remaining,
 residence and passport). The typed section 36 route does not alter those
 holder conditions.
+
+
+## Sections 173–174 — judicial authority, appointments and Schedule 2
+
+- `section173_authority_is_limited_to_three_named_courts`
+- `section173_process_regulation_requires_interests_of_justice`
+- `section173_common_law_development_requires_interests_of_justice`
+- `section174_cc_other_judge_rejection_with_supplement_is_valid`
+- `section174_other_court_judge_without_jsc_advice_is_invalid`
+- `section174_other_judicial_officer_fair_process_is_valid`
+- `section174_judge_oath_before_functions_is_valid`
+- `section174_other_officer_oath_before_functions_is_valid`
+- `section174_judicial_functions_before_oath_is_invalid`
+
+The Judiciary module imports the in-repository Schedules module because
+section 174(8) expressly requires the Schedule 2 oath or solemn affirmation
+before judicial functions begin. The proof chain binds judges/acting judges
+to Schedule 2 item 6(1)–(2), and other judicial officers to item 6(3)'s
+nationally prescribed route. This is a constitutional internal dependency;
+the contents of the referenced national legislation are not audited here.
