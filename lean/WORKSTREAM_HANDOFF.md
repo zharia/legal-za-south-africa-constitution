@@ -2366,3 +2366,15 @@ Section 127 has now been advanced from preliminary model to clause-level audit c
 - CI run 52130780905 built all 37 Lean targets but failed the Chapter 6 audit guard because six membership theorem declarations were inadvertently omitted during replacement of the old Section 127 block. They have been restored in commit `b4f2940ad62439c444cbf1599c11385a8c303090`.
 - Exact-head run 52131493115 was started for that correction. Subsequent audit, queue, coverage, validator, generator and report updates followed; therefore obtain a fresh workflow result for the current master head before claiming verification. The previous Section 126 run 52130567956 failed only at the generated-report freshness check; the report was corrected to match the generator narrative.
 - Next source unit after Section 127 is Section 128 (Election of Premiers), but do not begin it until the current Section 127 head passes the full Lean and repository-integrity workflow. Continue directly on master; no branches or PRs.
+
+
+## 27 December 2026 — Section 127 verified; Section 128 active
+
+This entry supersedes the prior statement that Section 127 awaited verification.
+
+- Section 127 is closed at clause level and exact-head verified by Lean workflow 52132037862 on commit `3ec28c6640ac76728fdc52d5cdf9f9d85ec533e5`. All 37 Lean targets and all repository guards passed. Chapter 6 is 161 MODELLED / 127 PARTIAL; the full numbered corpus is 959 MODELLED / 620 PARTIAL; the semantic register is 1,000 MODELLED / 620 PARTIAL / 80 UNASSESSED.
+- The generated coverage report is now aligned with its generator. The generator's fixed Chapter 6 and global semantic-count assertions were also advanced to 161/127 and 1,000/620/80; the full run confirms report reproducibility and exact queue parity.
+- Section 128 is now the active source unit. The existing PremierElection model already covers first-sitting versus vacancy elections, the Chief Justice's vacancy-date determination and 30-day limit, designated-judge presiding, and the full provincial Schedule 3 Part A process.
+- A source-to-model omission was found in section 128(1): the express candidate class (woman or man) was not represented. Commit `e0fcc8cbe8d2076eb0c6f0480e6f02eb001e3bc4` adds a separate candidate-category predicate, a projection theorem and a negative witness; audit row 128/1 is updated in `2a0e3ba19debc19d5772cf82f1b8fcef69555f9e`.
+- Section 128 remains PARTIAL. Review all three audit rows, confirm all express source conditions and boundary cases, add the Section 128 clause-specific proof requirements to the Chapter 6 validator, then promote the three rows only when complete. Reconcile the canonical coverage, remediation queue, generator/report, progress, milestones and handoff; require exact-head CI before proceeding to Section 129.
+- Continue directly on master. Do not create branches or pull requests. Preserve HISTORICAL_SOURCE_ONLY currency status.
