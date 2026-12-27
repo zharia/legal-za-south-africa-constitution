@@ -865,13 +865,13 @@ theorem section11_clause_198_1_1_source_proof
 international armed conflict requires a constitutional or national-law route. -/
 theorem section11_clause_198_1_2_source_proof
     (p : NationalSecurityPrinciples) (h : p.compliant) :
-    p.citizenArmedConflictParticipation.valid := h.2.2.2.2.2.2.2
+    p.citizenArmedConflictParticipation.valid := h.2.2.2.2.2.2.2.1
 
 /-- Section 198(1)(c): national security remains subject to law, including
 international law. -/
 theorem section11_clause_198_1_3_source_proof
     (p : NationalSecurityPrinciples) (h : p.compliant) :
-    p.compliesWithLawIncludingInternationalLaw := h.2.2.2.2.2.2.2.2
+    p.compliesWithLawIncludingInternationalLaw := h.2.2.2.2.2.2.2.2.1
 
 /-- Section 198(1)(d): national security is subject to Parliament and the
 national executive. -/
