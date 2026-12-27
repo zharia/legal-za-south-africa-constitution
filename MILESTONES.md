@@ -5784,3 +5784,10 @@ Chapter 13: 112 MODELLED / 0 PARTIAL. Aggregate: 742 MODELLED / 878 PARTIAL / 80
 - Section 160's 29 numbered records are MODELLED with separate positive/negative coverage for governance duties, committee/personnel permissions, non-delegable functions, voting/quorum, by-law procedures, criteria/by-law powers, open proceedings and participation rights.
 - Section 161's unnumbered paragraph U062 is formally modelled as permissive provincial competence bounded by the national framework. Positive, no-duty and two invalid-scope witnesses are linked from the unnumbered register; the coverage validator enforces their presence.
 - Chapter 7 numbered totals remain 92 MODELLED / 11 PARTIAL; global semantic totals remain 1,219 MODELLED / 401 PARTIAL / 80 UNASSESSED. Exact-head CI 9767 pending; Section 162 next.
+
+
+## 27 December 2026 — Section 160/161 verified; Section 162 formalised
+
+- Section 160's 29 numbered records and unnumbered Section 161 U062 passed exact-head workflow 9767 / run 52160311771. All 37 Lean targets, Chapter 7 audit, coverage report, global totals and queue parity passed.
+- Section 162 now has positive/negative witnesses for the Gazette enforcement precondition, publication on municipal request and public accessibility as a separate duty. All three numbered records are MODELLED and queue-cleared.
+- Chapter 7: 95 MODELLED / 8 PARTIAL. Global semantic totals: 1,222 MODELLED / 398 PARTIAL / 80 UNASSESSED. Exact-head CI pending; Section 163 is next.
