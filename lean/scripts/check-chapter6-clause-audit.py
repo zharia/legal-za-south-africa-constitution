@@ -73,7 +73,7 @@ def main() -> None:
             fail(f"line {line}: source range outside en/06.md")
         if row["source_file"] != "en/06.md":
             fail(f"line {line}: unexpected source file")
-        expected_class = "MODELLED" if row["section"] in ("103", "104", "105", "106", "107", "108", "109", "110", "111", "112", "113", "114", "115", "116", "117", "118", "119", "120", "121", "122", "123", "124", "125", "126", "127", "128", "129", "130", "131", "132", "133", "134", "135", "136", "137", "138", "139", "140") else "PARTIAL"
+        expected_class = "MODELLED" if row["section"] in ("103", "104", "105", "106", "107", "108", "109", "110", "111", "112", "113", "114", "115", "116", "117", "118", "119", "120", "121", "122", "123", "124", "125", "126", "127", "128", "129", "130", "131", "132", "133", "134", "135", "136", "137", "138", "139", "140", "141", "142") else "PARTIAL"
         if row["coverage_class"] != expected_class:
             fail(f"line {line}: expected {expected_class} for section {row['section']}, found {row['coverage_class']}")
         declarations = [d.strip() for d in row["lean_declarations"].split(";") if d.strip()]
@@ -421,6 +421,19 @@ def main() -> None:
                         "section138_assignment_to_nonmember_is_invalid"}
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: Section 138 is missing temporary-assignment trigger, actor-eligibility or function-identity proof coverage")
+        if row["section"] == "142":
+            required = {"ProvincialConstitutionProcedure.valid",
+                        "ProvincialConstitutionInstrument",
+                        "section142_provincial_constitution_requires_two_thirds",
+                        "section142_provincial_constitution_requires_nonempty_legislature_and_bounded_votes",
+                        "section142_empty_legislature_procedure",
+                        "section142_empty_legislature_procedure_is_invalid",
+                        "section142_exact_two_thirds_adoption_is_valid",
+                        "section142_below_two_thirds_adoption_is_invalid",
+                        "section142_amendment_exact_two_thirds_adoption_is_valid",
+                        "section142_instrument_kind_is_constitution_or_amendment"}
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 142 is missing its constitution/amendment, membership or two-thirds proof coverage")
         if row["section"] == "141":
             required_by_clause = {
                 "1": {
