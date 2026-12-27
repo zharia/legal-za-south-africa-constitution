@@ -5855,3 +5855,9 @@ Chapter 13: 112 MODELLED / 0 PARTIAL. Aggregate: 742 MODELLED / 878 PARTIAL / 80
 ### Section 169 formalisation increment
 
 - All 12 Section 169 records provisionally MODELLED with jurisdiction and Division-structure positive/negative witnesses. Chapter 8 52 MODELLED / 72 PARTIAL; global semantic totals 1,282 MODELLED / 338 PARTIAL / 80 UNASSESSED. Exact-head CI pending after generated-report reconciliation.
+
+
+### Section 169 verified; Section 170 unnumbered text opened
+
+- Section 169 passed exact-head workflow 9891 / run 52166244297. Chapter 8 52 MODELLED / 72 PARTIAL; global semantic totals 1,282 MODELLED / 338 PARTIAL / 80 UNASSESSED.
+- Section 170 is an unnumbered operative-text provision already classified MODELLED in canonical coverage. Next: strengthen its Act-determined jurisdiction and lower-court constitutional-prohibition witnesses without inventing clause numbering.
