@@ -16,14 +16,14 @@ Out of scope: ordinary Acts of Parliament, subordinate legislation, unrelated Ga
 
 ## Latest verified baseline
 
-Exact-head Lean workflow [9975](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52170304194) passed on commit `35b36d6b6880490d5f7f3c61717d835e154a4072`. All 37 Lean targets and repository guards passed.
+Exact-head Lean workflow [9999](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52171231188) passed on commit `6edf9d4bf2f23455b81565cdf341e466a49307b5`. All 37 Lean targets and repository guards passed.
 
-- Canonical semantic inventory: **1,700 records — 1,303 MODELLED, 317 PARTIAL, 80 UNASSESSED**.
-- Numbered clause inventory: **1,579 records — 1,262 MODELLED, 317 PARTIAL**.
+- Canonical semantic inventory: **1,700 records — 1,305 MODELLED, 315 PARTIAL, 80 UNASSESSED**.
+- Numbered clause inventory: **1,579 records — 1,264 MODELLED, 315 PARTIAL**.
 - Unnumbered source register: 124 source spans, comprising 44 source-to-model reconciled spans (three overlap numbered audit spans), 78 amendment/commencement notes, one structural caption and one superseded placeholder.
 - Chapter 6: **288/288 numbered clauses MODELLED**.
 - Chapter 7: **103/103 source-audit records MODELLED**.
-- Chapter 8: **73 MODELLED / 51 PARTIAL**. Sections 165–174 are verified and closed. Section 173 is separately reconciled as unnumbered operative-text record U077. Section 175 is next.
+- Chapter 8: **75 MODELLED / 49 PARTIAL**. Sections 165–175 are verified and closed. Section 173 is separately reconciled as unnumbered operative-text record U077. Section 176 is next.
 - Amendment replay: **101 effects across eighteen enacted constitutional amendment Acts**. The 18 amendment Act PDFs have recorded SHA-256 hashes. The replay is not yet an exhaustive provision-by-provision final-text concordance.
 - Six known source-heading defects remain explicit in the pinned corpus. They are not silently corrected from the Lean model or a later transcription.
 
@@ -42,6 +42,12 @@ All eleven numbered records are MODELLED. The model covers qualifications and fi
 The Sixth Amendment Act 34 of 2001, section 13, substituted subsections (3) and (4); section 18 substituted Schedule 2. The current source wording and amendment replay are reconciled. The Judiciary module imports the in-repository Schedules module to prove the section 174(8) cross-reference. The contents of the national legislation mentioned for other judicial officers remain outside scope.
 
 Exact-head workflow 9975 passed the full build and all repository guards, including the Section 174 clause-specific proof sets, amendment replay, canonical coverage, generated report and remediation-queue parity.
+
+### Section 175
+
+Both numbered records are MODELLED against the Seventeenth Amendment's complete section 9 substitution. Subsection (1) preserves the President's permissive acting senior-court appointment power, conditioned on vacancy/absence, the justice Cabinet member's recommendation and the Chief Justice's concurrence; the section 174(4) prior-appointment requirement applies only to an acting Deputy Chief Justice. Subsection (2)'s mandatory wording is preserved: when an acting appointment to another court is needed, the justice Cabinet member must appoint after consulting that court's senior judge. The need for an appointment is an external factual input, not an invented constitutional condition.
+
+The proof set includes positive and negative witnesses for missing recommendation, missing concurrence, the restricted Deputy Chief Justice eligibility condition, missing ministerial authority and missing senior-judge consultation. Exact-head workflow 9999 passed all 37 Lean targets and repository guards, including Chapter 8, amendment replay, canonical coverage, report reproducibility and queue parity.
 
 ## Remaining work — ordered
 
