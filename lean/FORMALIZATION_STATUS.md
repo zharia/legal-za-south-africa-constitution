@@ -7,24 +7,22 @@
 In scope:
 
 - the Constitution's Preamble, chapters, sections, subsections, paragraphs, unnumbered operative text, schedules, annexures and express transitional provisions;
-- the eighteen enacted constitutional amendment Acts and their exact amendment instructions;
-- commencement proclamations and errata that directly establish when constitutional amendments take effect;
-- express savings, repeal and transitional provisions contained in the Constitution or its constitutional amendment instruments; and
+- the eighteen enacted constitutional amendment Acts, but only their provisions that insert, substitute, amend, repeal or otherwise alter the Constitution, including commencement language printed in those amendment Acts themselves; and
 - provision-by-provision source lineage and Lean representation of the resulting constitutional text.
 
-Out of scope: ordinary Acts of Parliament, subordinate legislation, unrelated Gazette notices, judicial decisions, case-law interpretation, legal commentary, administrative practice, policy and factual compliance. A constitutional reference to an external law is recorded as a bounded dependency only; it does not authorise research or formalisation of that law. Proposed amendment Bills are not operative constitutional amendments.
+Out of scope: every other Act, regulation, proclamation, notice, erratum, subordinate instrument, judicial decision, case-law interpretation, legal commentary, administrative practice, policy and factual-compliance inquiry. A constitutional or amendment-text reference to another law or instrument is represented only as a bounded textual dependency; its contents and operation are not researched or formalised. If an amendment Act makes commencement depend on a separate instrument, record that dependency as unresolved without retrieving or analysing the instrument. Proposed amendment Bills are not operative constitutional amendments.
 
 ## Latest verified baseline
 
-Exact-head Lean workflow [10059](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52173441173) passed on commit `b8a7607c2e44343dc37de1d20bb2a7f8b0e4ad5d`. All 37 Lean targets and repository guards passed.
+Section 180 has been provisionally modelled and the Chapter 8 validator confirms 124/124 MODELLED records. Exact-head acceptance of the updated global coverage report remains pending.
 
-- Canonical semantic inventory: **1,700 records — 1,332 MODELLED, 288 PARTIAL, 80 UNASSESSED**.
-- Numbered clause inventory: **1,579 records — 1,291 MODELLED, 288 PARTIAL**.
+- Canonical semantic inventory: **1,700 records — 1,354 MODELLED, 266 PARTIAL, 80 UNASSESSED**.
+- Numbered clause inventory: **1,579 records — 1,313 MODELLED, 266 PARTIAL**.
 - Unnumbered source register: 124 source spans, comprising 44 source-to-model reconciled spans (three overlap numbered audit spans), 78 amendment/commencement notes, one structural caption and one superseded placeholder.
 - Chapter 6: **288/288 numbered clauses MODELLED**.
 - Chapter 7: **103/103 source-audit records MODELLED**.
-- Chapter 8: **102 MODELLED / 22 PARTIAL**. Sections 165–178 are verified and closed. Section 173 is separately reconciled as unnumbered operative-text record U077. Section 179 is next.
-- Amendment replay: **101 effects across eighteen enacted constitutional amendment Acts**. The 18 amendment Act PDFs have recorded SHA-256 hashes. The replay is not yet an exhaustive provision-by-provision final-text concordance.
+- Chapter 8: **124 MODELLED / 0 PARTIAL**. Sections 165–180 are provisionally closed at numbered-clause level. Section 173 remains separately reconciled as unnumbered operative-text record U077. Section 181 is next.
+- Amendment replay: **101 recorded effects across eighteen enacted constitutional amendment Acts**. Only constitutional amendment text is in scope; separate commencement instruments and other external materials are excluded. Exhaustive provision-by-provision final-text concordance remains outstanding.
 - Six known source-heading defects remain explicit in the pinned corpus. They are not silently corrected from the Lean model or a later transcription.
 
 ## Latest completed source units
