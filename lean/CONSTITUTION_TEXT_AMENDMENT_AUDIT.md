@@ -282,3 +282,8 @@ Section 177's five clause records passed exact-head workflow 10037 / run 5217238
 ## 27 December 2026 — Section 178 source-to-model checkpoint
 
 The nineteen Section 178 records are provisionally MODELLED. The current model and audit preserve all JSC membership categories, thresholds, professional appointment rules, tenure, powers, advisory rules, decision majority and alternates. A source-audit error was corrected: subsection (8) includes the Judge President designated under subsection (1)(c), making five alternate categories. The Second, Sixth and Seventeenth Amendment effects are reconciled; exact-head CI is pending.
+
+
+## 27 December 2026 — Section 178 verified; Section 179 next
+
+Section 178's nineteen clause records passed exact-head workflow 10059 / run 52173441173. The model preserves all JSC membership categories, exact thresholds, the professional appointment rules, tenure, powers, advisory/meeting rules, majority decisions and all five alternate categories. Section 179 is next.
