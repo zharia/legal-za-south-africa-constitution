@@ -10839,3 +10839,10 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 
 - Workflow 9495 / run 52150223035 passed exact-head CI after the report reconciliation: all 37 Lean targets passed; all 288 Chapter 6 audit rows validated at 232 MODELLED / 56 PARTIAL; the 1,943-record clause register reproduced; all 243 section and 1,700 clause/text records validated; semantic totals are 1,071 MODELLED / 549 PARTIAL / 80 UNASSESSED; the 549-entry remediation queue has exact audit parity; and `COVERAGE_REPORT.md` reproduced exactly.
 - Section 139 remains closed at clause level with all 36 numbered records MODELLED. Section 140 is active.
+
+
+## 27 December 2026 — Section 140 countersignature and writing triggers
+
+- Source review of section 140(2) confirmed that countersignature is required for a *written* Premier decision concerning a function assigned to another MEC. The earlier predicate applied to any such decision, including an unwritten, untriggered decision; corrected it to require both writtenness and the assigned-function relation.
+- Added a valid countersigned written decision and a valid unwritten/untriggered boundary witness. Added separate positive witnesses for each section 140(1) writing trigger (taken under legislation; legal consequences) alongside the existing unwritten countermodels.
+- Updated all eight Section 140 audit rows, rebuilt the per-clause validator map and reconciled all eight queue entries. Section 140 remains PARTIAL pending exact-head CI and any further source review.
