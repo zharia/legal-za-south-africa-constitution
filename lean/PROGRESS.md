@@ -11375,3 +11375,14 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 - Chapter 10 is provisionally 59 MODELLED / 4 PARTIAL; the four remaining partial records belong to Section 197. Global provisional totals are 1,497 MODELLED / 123 PARTIAL / 80 UNASSESSED; numbered totals are 1,456 MODELLED / 123 PARTIAL.
 - The expanded Lean code passed exact-head workflow 10210 (37 targets and repository guards) on commit 37b4d16636477a362db57e8314d025b1dfba182d. Audit/coverage/report integration remains pending its own exact-head run.
 - Next source unit: Section 197. External Acts remain bounded constitutional references only.
+
+
+## 28 December 2026 — Section 197 completed; Chapter 10 closed
+
+- Rebuilt Section 197(1)–(2) as seven distinct constitutional requirements: public-service existence within public administration for the Republic, statutory functioning, statutory structure, loyal execution of lawful policies, regulated employment conditions, fair-pension entitlement and statutory pension regulation.
+- Removed the former Section 197 fields for ability/objectivity/fairness and general non-discrimination: those were not expressed in Section 197 and must not be imported from Section 195.
+- Section 197(3) now has separate no-favour and no-prejudice prohibitions, each conditioned on political-party/cause support as the sole reason. Section 197(4) separately models provincial responsibility for recruitment, appointment, promotion, transfer and dismissal, the own-administration boundary and uniform public-service norms/standards.
+- Added positive and negative proofs for each requirement. All four Section 197 audit records and canonical coverage entries are MODELLED; four queue entries removed. Chapter 10 validator and theorem dependency guard now require the specific proof sets.
+- Chapter 10: 63 MODELLED / 0 PARTIAL. Provisional global totals: 1,501 MODELLED / 119 PARTIAL / 80 UNASSESSED; numbered clauses: 1,460 MODELLED / 119 PARTIAL.
+- Workflow 10237 completed all 37 Lean targets and all Chapter 8–10 clause validators. The generated report's Chapter 5–13 partial summary was corrected; exact-head CI is pending.
+- Next source unit: Section 198.
