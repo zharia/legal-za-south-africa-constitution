@@ -10854,3 +10854,10 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 - Promoted all eight Section 140 numbered records to MODELLED in the Chapter 6 audit and canonical coverage register; removed all eight from the remediation queue. Updated the validator, semantic baselines and generated coverage report.
 - Current counts: Chapter 6 240 MODELLED / 48 PARTIAL; numbered corpus 1,038 MODELLED / 541 PARTIAL; semantic register 1,079 MODELLED / 541 PARTIAL / 80 UNASSESSED; Chapters 5–13 retain 494 PARTIAL numbered records.
 - Section 141 is now active. Continue sequentially; preserve HISTORICAL_SOURCE_ONLY and do not infer current-law currency from formal proof.
+
+
+## 27 December 2026 — Section 141 no-confidence branch coverage
+
+- Reviewed the two operative Section 141 clauses. The existing model already enforces a strict majority of all members, non-empty membership, bounded votes, mutually exclusive constitutional targets, Council reconstitution for a Council-only motion, and resignation of the Premier plus all other MECs for a Premier-targeted motion.
+- Added the missing positive minimum-majority witness for a Premier-targeted motion and a negative countermodel showing that Council reconstitution alone cannot satisfy a Premier-targeted motion. Split the two clause audit rows so each carries its own consequence-specific proof set, and added a per-clause validator block plus exact queue reconciliation.
+- Section 141 remains PARTIAL pending exact-head CI. The Section 140 close-out coverage/count reconciliation is also awaiting its exact-head verification run 9519.
