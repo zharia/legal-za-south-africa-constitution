@@ -5673,3 +5673,10 @@ Chapter 13: 112 MODELLED / 0 PARTIAL. Aggregate: 742 MODELLED / 878 PARTIAL / 80
 - Formalised Speaker submission and the two independent, cumulative Constitutional Court certifications. Negative witnesses separately reject missing Speaker submission, missing section 142 certification and missing section 143 certification.
 - All four Section 144 numbered records are MODELLED in the audit and canonical coverage register, removed from the remediation queue, and guarded by clause-specific proof requirements. Exact-head CI pending.
 - Expected Chapter 6 totals: 255 MODELLED / 33 PARTIAL. Section 145 is next.
+
+
+## 27 December 2026 — Section 145 model completed
+
+- Formalised Premier assent/signature, Gazette publication, commencement at publication or a later specified date, conclusive evidentiary status and post-publication Constitutional Court custody. Added negative witnesses for each omitted/invalid stage and retained positive default/later commencement witnesses.
+- All three Section 145 numbered records are MODELLED in the audit and canonical coverage register, removed from the remediation queue, and guarded by clause-specific proof requirements. Exact-head CI pending.
+- Expected Chapter 6 totals: 258 MODELLED / 30 PARTIAL. Section 146 is next; its missing heading in the pinned source remains an explicit defect.
