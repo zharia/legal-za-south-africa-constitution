@@ -6022,49 +6022,6 @@ theorem section144_missing_second_certification_prevents_effect :
   simp [ProvincialConstitutionProcedure.lawHasTakenEffect,
     section144_only_section142_certified]
 
-/-- The Speaker's submission is a mandatory procedural step after the
-provincial legislature has passed or amended the text. -/
-def section144_speaker_fails_to_submit :
-    ProvincialConstitutionProcedure :=
-  { section145_publication_default_commencement with
-    textSubmittedBySpeakerToConstitutionalCourt := False }
-
-theorem section144_speaker_fails_to_submit_is_invalid :
-    ¬ section144_speaker_fails_to_submit.valid := by
-  simp [ProvincialConstitutionProcedure.valid,
-    section144_speaker_fails_to_submit,
-    section145_publication_default_commencement,
-    section145_certified_but_unpublished]
-
-/-- Certification of section 143 compliance alone cannot substitute for
-certification that the text was passed in accordance with section 142. -/
-def section144_only_section143_certified :
-    ProvincialConstitutionProcedure :=
-  { section145_publication_default_commencement with
-    courtCertifiesPassedInAccordanceWithSection142 := False
-    courtCertifiesWholeTextCompliesWithSection143 := True }
-
-theorem section144_missing_first_certification_prevents_effect :
-    ¬ section144_only_section143_certified.lawHasTakenEffect := by
-  simp [ProvincialConstitutionProcedure.lawHasTakenEffect,
-    section144_only_section143_certified,
-    section145_publication_default_commencement,
-    section145_certified_but_unpublished]
-
-theorem section144_missing_first_certification_is_invalid :
-    ¬ section144_only_section143_certified.valid := by
-  simp [ProvincialConstitutionProcedure.valid,
-    section144_only_section143_certified,
-    section145_publication_default_commencement,
-    section145_certified_but_unpublished]
-
-theorem section144_effect_requires_section142_and_section143_certification
-    (p : ProvincialConstitutionProcedure)
-    (h : p.lawHasTakenEffect) :
-    p.courtCertifiesPassedInAccordanceWithSection142 ∧
-      p.courtCertifiesWholeTextCompliesWithSection143 :=
-  section144_145_effect_requires_both_constitutional_court_certifications p h
-
 /-- Even a fully certified and signed provincial constitution has not
 taken effect before Gazette publication. -/
 def section145_certified_but_unpublished :
@@ -6179,8 +6136,11 @@ def section142_amendment_exact_two_thirds_adoption :
 
 theorem section142_amendment_exact_two_thirds_adoption_is_valid :
     section142_amendment_exact_two_thirds_adoption.valid := by
-  simpa [section142_amendment_exact_two_thirds_adoption] using
-    section142_exact_two_thirds_adoption_is_valid
+  simp [ProvincialConstitutionProcedure.valid,
+    section142_amendment_exact_two_thirds_adoption,
+    section142_exact_two_thirds_adoption,
+    section145_publication_default_commencement,
+    section145_certified_but_unpublished]
 
 /-- The shared procedure is explicitly typed for either a new provincial
 constitution or a constitutional amendment. -/
@@ -6316,7 +6276,7 @@ theorem section143_alternative_content_requires_schedules4_and5_competence
       p.mayProvideForTraditionalMonarch) :
     p.withinSchedules4And5Competence := by
   rcases h with ⟨_, _, _, hContent, _, _, _, _, _, _, _, _, _⟩
-  exact (hContent hAlternative).2.2.2.1
+  exact (hContent hAlternative).2.2.1
 
 theorem section143_alternative_content_requires_other_constitutional_powers
     (p : ProvincialConstitutionProcedure) (h : p.valid)
@@ -6324,7 +6284,7 @@ theorem section143_alternative_content_requires_other_constitutional_powers
       p.mayProvideForTraditionalMonarch) :
     p.withinOtherConstitutionalPowers := by
   rcases h with ⟨_, _, _, hContent, _, _, _, _, _, _, _, _, _⟩
-  exact (hContent hAlternative).2.2
+  exact (hContent hAlternative).2.2.2
 
 /-- Alternative content cannot disregard the section 1 values and Chapter 3. -/
 def section143_alternative_content_violates_section1_values :
@@ -6556,12 +6516,55 @@ theorem section145_published_text_not_entrusted_is_invalid :
     section145_publication_default_commencement,
     section145_certified_but_unpublished]
 
+/-- The Speaker's submission is a mandatory procedural step after the
+provincial legislature has passed or amended the text. -/
+def section144_speaker_fails_to_submit :
+    ProvincialConstitutionProcedure :=
+  { section145_publication_default_commencement with
+    textSubmittedBySpeakerToConstitutionalCourt := False }
+
+theorem section144_speaker_fails_to_submit_is_invalid :
+    ¬ section144_speaker_fails_to_submit.valid := by
+  simp [ProvincialConstitutionProcedure.valid,
+    section144_speaker_fails_to_submit,
+    section145_publication_default_commencement,
+    section145_certified_but_unpublished]
+
+/-- Certification of section 143 compliance alone cannot substitute for
+certification that the text was passed in accordance with section 142. -/
+def section144_only_section143_certified :
+    ProvincialConstitutionProcedure :=
+  { section145_publication_default_commencement with
+    courtCertifiesPassedInAccordanceWithSection142 := False
+    courtCertifiesWholeTextCompliesWithSection143 := True }
+
+theorem section144_missing_first_certification_prevents_effect :
+    ¬ section144_only_section143_certified.lawHasTakenEffect := by
+  simp [ProvincialConstitutionProcedure.lawHasTakenEffect,
+    section144_only_section143_certified,
+    section145_publication_default_commencement,
+    section145_certified_but_unpublished]
+
+theorem section144_missing_first_certification_is_invalid :
+    ¬ section144_only_section143_certified.valid := by
+  simp [ProvincialConstitutionProcedure.valid,
+    section144_only_section143_certified,
+    section145_publication_default_commencement,
+    section145_certified_but_unpublished]
+
+theorem section144_effect_requires_section142_and_section143_certification
+    (p : ProvincialConstitutionProcedure)
+    (h : p.lawHasTakenEffect) :
+    p.courtCertifiesPassedInAccordanceWithSection142 ∧
+      p.courtCertifiesWholeTextCompliesWithSection143 :=
+  section144_145_effect_requires_both_constitutional_court_certifications p h
+
+
 /-- Section 146: the full Schedule 4 conflict test. Each ground is
 represented independently; the three uniformity/necessity grounds in
 subsection (2) are distinct from the unreasonable-provincial-action ground
-in subsection (3). -/
-/-- The three expressly listed kinds of provincial interest protected by
-section 146(3)(a). -/
+in subsection (3). The three protected provincial interests are typed
+separately. -/
 inductive ProvincialInterestType
   | economic
   | health
@@ -6922,7 +6925,7 @@ def LegislativeConflict.groundApplies
       c.necessaryToPromoteEqualOpportunityOrServiceAccess
   | .environmentalProtection => c.necessaryToProtectEnvironment
   | .unreasonableProvincialPrejudiceToOtherProvinceOrCountry =>
-      c.provincialInterestPrejudiced
+      c.provincialInterestPrejudiced.isSome
   | .impedesNationalEconomicPolicy => c.provincialActionImpairsNationalEconomicPolicy
 
 /-- Section 146(6) concerns delegated legislation made under an Act of
@@ -10089,15 +10092,15 @@ theorem section146_5_provincial_law_prevails_only_when_subsections_2_and_3_do_no
       ¬ c.subsection3GroundApplies :=
   ⟨h.1, h.2.1, h.2.2⟩
 
-/-- An Act-based national law with an established section 146(2) ground
-but no NCOP approval and no deemed approval does not automatically confer
-provincial precedence under subsection (5). -/
 theorem section146_subsection2_individual_provincial_ineffectiveness_is_ground :
     section146_act_law_ground_without_ncop_approval.subsection2GroundApplies := by
   simp [NationalProvincialConflictTest.subsection2GroundApplies,
     NationalProvincialConflictTest.subsection2cPurposeApplies,
     section146_act_law_ground_without_ncop_approval]
 
+/-- An Act-based national law with an established section 146(2) ground
+but no NCOP approval and no deemed approval does not automatically confer
+provincial precedence under subsection (5). -/
 def section146_act_law_ground_without_ncop_approval :
     NationalProvincialConflictTest where
   schedule4FunctionalArea := True
