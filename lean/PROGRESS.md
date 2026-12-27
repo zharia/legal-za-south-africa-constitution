@@ -10202,3 +10202,11 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - Added an inclusive day-14 notice witness, a day-15 invalid countermodel, and an explicit theorem projecting the directive's description requirement.
 - Section 100 remains PARTIAL pending clause-specific validation and complete audit/report reconciliation. Chapter 5 remains 75 MODELLED / 22 PARTIAL. Aggregate remains 817 MODELLED / 803 PARTIAL / 80 UNASSESSED (1,700 records); numbered clauses remain 776 MODELLED / 803 PARTIAL.
 - Next target after Section 100: Section 101. Exact-head Lean CI is pending.
+
+## 27 December 2026 — Section 100 close-out
+
+Section 100 is now MODELLED at source-bounded textual scope across all 12 numbered audit records. The model distinguishes the permissive intervention power from a duty to intervene; the constitutional/legislative obligation source; appropriate intervention steps; both directive-description duties; the four subsection (1)(b)(ii) grounds, including the disjunctive essential-national-standards/minimum-service-standards alternatives; and the necessity limit on assumed responsibility. Subsection (2) is conditional on an intervention under subsection (1)(b): notice is due within 14 days, intervention must end on NCOP disapproval within 180 days or failure to obtain approval by the end of that period, and the NCOP must review a continuing intervention regularly. The recommendation power is distinct from the review duty, exists only during a continuing intervention, and need not be exercised. National legislation's process-regulation power remains permissive.
+
+Positive witnesses and countermodels cover the principal source, directive, ground, necessity, notice, termination, review, recommendation and regulation boundaries. The 12 Section 100 remediation entries have been closed. Chapter 5: 87 MODELLED / 10 PARTIAL. Aggregate: 829 MODELLED / 791 PARTIAL / 80 UNASSESSED (1,700 records); numbered clauses: 788 MODELLED / 791 PARTIAL. All classifications remain HISTORICAL_SOURCE_ONLY. Exact-head CI for the synchronised model/audit/coverage/report head is pending.
+
+Next canonical target: Section 101. Factual evidence, actual NCOP action, detailed implementing legislation, amendment/commencement currency, binding precedent and independent legal review remain external.
