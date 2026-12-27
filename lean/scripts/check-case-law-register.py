@@ -23,8 +23,8 @@ def main() -> None:
             raise SystemExit("Invalid case-law register header")
         rows = list(reader)
 
-    if len(rows) != 33:
-        raise SystemExit(f"Expected thirty-three authority records, found {len(rows)}")
+    if len(rows) != 34:
+        raise SystemExit(f"Expected thirty-four authority records, found {len(rows)}")
     citations = set()
     for line, row in enumerate(rows, start=2):
         if any(not row[field].strip() for field in EXPECTED):
@@ -41,6 +41,11 @@ def main() -> None:
         citations.add(row["neutral_citation"])
 
     by_citation = {row["neutral_citation"]: row for row in rows}
+    eff_2016 = by_citation.get("[2016] ZACC 11")
+    if eff_2016 is None or eff_2016["integration_status"] != "TARGETED_PROPOSITION_MODELLED" or "section83_binding_public_protector_remedial_action_must_be_obeyed" not in eff_2016["model_link"] or "section83_c_has_no_general_trigger_test" not in eff_2016["model_link"]:
+        raise SystemExit("EFF v Speaker section 83(b) and 83(c) propositions must be linked to the bounded model")
+    if "not encoded as cumulative elements or a universal trigger test" not in eff_2016["limitations"]:
+        raise SystemExit("EFF section 83(c) guideposts must retain their case-specific, non-exhaustive status")
     doctors = by_citation.get("[2006] ZACC 11")
     if doctors is None or "129" not in doctors["pinpoint_paragraphs"]:
         raise SystemExit("Doctors for Life must retain the two-component participation-duty pinpoint")
@@ -160,7 +165,7 @@ def main() -> None:
         authority = by_citation.get(citation)
         if authority is None or authority["integration_status"] != "TARGETED_PROPOSITION_MODELLED" or required_link not in authority["model_link"]:
             raise SystemExit(f"Section 22 authority {citation} must retain its bounded model/current-law link")
-    if (targeted, lineage, initial) != (25, 1, 7):
+    if (targeted, lineage, initial) != (26, 1, 7):
         raise SystemExit(f"Unexpected bounded case-law integration counts: {(targeted, lineage, initial)}")
     print(f"Validated {len(rows)} Constitutional Court authority records: {targeted} targeted propositions modelled, {lineage} interpretive-lineage model, {initial} initial references; none is represented as fully integrated.")
 
