@@ -10623,3 +10623,8 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 - Review of the pinned Section 139 text found two precision issues worth resolving before clause closure. The jurisdictional trigger now carries an explicit closed source type distinguishing an executive obligation under the Constitution from one under legislation; the model no longer leaves that source implicit.
 - Section 139(4) now distinguishes the provincial executive's mandatory duty to take appropriate steps to secure budget/revenue approval from the eventual outcome of whether the Municipal Council approves those measures. The latter is no longer a precondition of validity. Where dissolution is chosen, the administrator and temporary budget/revenue measures remain mandatory. Added a countermodel rejecting failure to take appropriate steps even where dissolution is not selected.
 - Added the new source and budget proof references to the clause audit and remediation queue, and proof-set enforcement for the affected Section 139 clauses. Commit `f0933a3e28146f2c9987294400380b62c6cdc44b`; exact-head CI pending. Section 139 remains PARTIAL.
+
+
+### Section 136(2)(a) audit proof-set correction
+
+- Workflow 9333 / run 52138465459 compiled all Lean targets but the clause guard found the Section 136(2)(a) audit row omitted the generic prohibition theorem `section136_members_may_not_undertake_other_paid_work`, although it contained the member-level countermodel. Added the theorem reference and reconciled the queue row in commits `961744ca0c457739b215e5eec891f3d26d149705` and `84c80791786eaf88b1cfff69b3e8e559fbc0d44a`. Exact-head CI required.
