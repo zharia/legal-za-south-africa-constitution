@@ -65,7 +65,7 @@ def main() -> None:
             fail(f"line {line}: source range outside en/05.md")
         if row["source_file"] != "en/05.md":
             fail(f"line {line}: unexpected source file")
-        expected_class = "MODELLED" if row["section"] in ("83", "84", "85", "86", "87", "88", "89", "90", "91", "92", "93", "94", "95", "96", "97", "98", "99") else "PARTIAL"
+        expected_class = "MODELLED" if row["section"] in ("83", "84", "85", "86", "87", "88", "89", "90", "91", "92", "93", "94", "95", "96", "97", "98", "99", "100") else "PARTIAL"
         if row["coverage_class"] != expected_class:
             fail(f"line {line}: expected {expected_class} for section {row['section']}, found {row['coverage_class']}")
         if row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
@@ -468,6 +468,52 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: Section 98 must preserve source/recipient identity, absence/inability triggers and permissive non-exercise")
+        elif row["section"] == "100":
+            required = {
+                "NationalProvincialIntervention", "NationalProvincialIntervention.groundSatisfied",
+                "NationalProvincialIntervention.procedurallyValid", "NationalInterventionGround",
+                "NationalInterventionAuthority", "NationalInterventionAuthority.valid",
+                "section100_intervention_requires_provincial_executive_failure",
+                "section100_failed_obligation_must_arise_under_constitution_or_legislation",
+                "section100_intervention_requires_appropriate_steps",
+                "section100_assumption_requires_ground_and_necessity",
+                "section100_each_enumerated_intervention_ground_has_a_valid_witness",
+                "section100_unsatisfied_selected_ground_is_invalid",
+                "section100_assumption_beyond_necessary_extent_is_invalid",
+                "section100_essential_national_standards_only_is_valid",
+                "section100_minimum_service_standards_only_is_valid",
+                "section100_issued_directive_requires_description",
+                "section100_directive_omits_failure_extent_is_invalid",
+                "section100_directive_omits_required_steps_is_invalid",
+                "section100_no_directive_issued_is_valid",
+                "section100_exercised_intervention_must_be_valid",
+                "section100_no_intervention_is_permitted_is_valid",
+                "section100_assumed_responsibility_requires_written_notice_within_14_days",
+                "section100_notice_on_day_fourteen_is_valid",
+                "section100_notice_on_day_fifteen_is_invalid",
+                "section100_intervention_must_end_after_ncop_disapproval",
+                "section100_intervention_continuing_after_prior_disapproval_is_invalid",
+                "section100_unapproved_intervention_continuing_after_180_days_is_invalid",
+                "section100_continuing_on_day_179_without_approval_is_valid",
+                "section100_continuing_on_day_180_without_approval_is_invalid",
+                "section100_continuing_intervention_requires_regular_review",
+                "section100_continuing_without_regular_review_is_invalid",
+                "Section100RecommendationAuthority", "Section100RecommendationAuthority.valid",
+                "section100_recommendation_power_exists",
+                "section100_recommendations_are_exercised_during_continuing_intervention",
+                "section100_recommendations_require_constitutional_authority",
+                "section100_recommendation_power_is_not_a_duty_to_recommend",
+                "section100_recommendation_without_authority_is_invalid",
+                "section100_no_recommendation_power_without_continuing_intervention",
+                "section100_recommendation_power_without_continuing_intervention_is_invalid",
+                "Section100ProcessRegulationAuthority", "Section100ProcessRegulationAuthority.valid",
+                "section100_national_legislation_has_process_regulation_power",
+                "section100_process_regulation_is_permissive_not_mandatory",
+                "section100_valid_process_regulation_is_valid",
+                "section100_regulation_outside_constitutional_process_is_invalid",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 100 must preserve intervention triggers, four grounds, directive/necessity limits, NCOP timing/review, recommendation modality and permissive regulation")
         elif row["section"] == "99":
             required = {
                 "InterSphereAssignmentRecipient",
@@ -494,9 +540,9 @@ def main() -> None:
     if seen != set(index_by_key):
         fail("audit does not cover the exact indexed Chapter 5 clause set")
     counts = Counter(row["coverage_class"] for row in audit)
-    if counts != Counter({"MODELLED": 75, "PARTIAL": 22}):
+    if counts != Counter({"MODELLED": 87, "PARTIAL": 10}):
         fail(f"unexpected Chapter 5 classification baseline: {counts}")
-    print("Validated all 97 Chapter 5 clauses: 75 modelled (Sections 83–99), 22 partial; historical-source-only.")
+    print("Validated all 97 Chapter 5 clauses: 87 modelled (Sections 83–100), 10 partial; historical-source-only.")
 
 
 if __name__ == "__main__":
