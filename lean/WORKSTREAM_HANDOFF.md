@@ -2459,3 +2459,8 @@ This entry supersedes the earlier Section 130 pending-CI notes.
 
 - Writtenness is now separate from timing for subsection (3) dissolution notices and subsection (6) intervention notices. The recovery plan's constitutional aim and the continued-functioning purpose of temporary measures under subsections (4) and (5)(b) are explicit validity conditions, each with a projection and omission countermodel.
 - The seven-day positive witness was moved before all dependants; the dissolution-effect projection and day-15 notice countermodel were repaired. Audit, validator and queue parity has been refreshed. Run exact-head CI and close only after all 36 clauses pass review.
+
+
+### Section 139(1)(b) purpose-specific proof coverage
+
+- Separate witnesses now instantiate essential national standards, minimum service standards, prejudice prevention, and economic unity; an invalid countermodel rejects assumption without any listed purpose. The four audit/queue rows and clause validator have been updated. Exact-head CI pending.
