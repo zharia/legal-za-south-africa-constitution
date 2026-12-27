@@ -16,7 +16,7 @@ The active scope excludes ordinary Acts, subordinate legislation, case law, judi
 
 ## Current baseline
 
-The latest verified source/model baseline is exact-head workflow [9940](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52168714923), which passed all 37 Lean targets and repository guards on commit `08492cb62c98ed5e88198e06364c86354cf10e45`.
+The latest verified source/model baseline is exact-head workflow [9975](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52170304194), which passed all 37 Lean targets and repository guards on commit `35b36d6b6880490d5f7f3c61717d835e154a4072`.
 
 - Canonical inventory: **1,700 clause/text records**, comprising 1,579 numbered clauses and 121 unique unnumbered records (the raw register has 124 spans, including three overlaps).
 - Semantic totals: **1,292 MODELLED / 328 PARTIAL / 80 UNASSESSED**.
