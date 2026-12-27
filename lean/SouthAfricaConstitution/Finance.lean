@@ -574,6 +574,61 @@ def FinancialAndFiscalCommission.compliant
   c.considersAllRelevantSection214Factors ∧
   c.reportsRegularlyToParliamentAndProvinces
 
+/-- Section 223: the South African Reserve Bank is the Republic's
+central bank and its regulation is provided by an Act of Parliament. -/
+structure ReserveBankEstablishment where
+  institutionIsSouthAfricanReserveBank : Prop
+  isCentralBankOfRepublic : Prop
+  regulatedByActOfParliament : Prop
+
+def ReserveBankEstablishment.valid
+    (r : ReserveBankEstablishment) : Prop :=
+  r.institutionIsSouthAfricanReserveBank ∧
+  r.isCentralBankOfRepublic ∧
+  r.regulatedByActOfParliament
+
+def section223_valid_establishment : ReserveBankEstablishment where
+  institutionIsSouthAfricanReserveBank := True
+  isCentralBankOfRepublic := True
+  regulatedByActOfParliament := True
+
+theorem section223_establishment_has_all_three_constitutional_features :
+    section223_valid_establishment.valid →
+      section223_valid_establishment.institutionIsSouthAfricanReserveBank ∧
+      section223_valid_establishment.isCentralBankOfRepublic ∧
+      section223_valid_establishment.regulatedByActOfParliament := by
+  intro h
+  exact h
+
+def section223_invalid_wrong_institution : ReserveBankEstablishment where
+  institutionIsSouthAfricanReserveBank := False
+  isCentralBankOfRepublic := True
+  regulatedByActOfParliament := True
+
+theorem section223_identity_is_constitutionally_fixed :
+    ¬ section223_invalid_wrong_institution.valid := by
+  simp [ReserveBankEstablishment.valid, section223_invalid_wrong_institution]
+
+def section223_invalid_not_central_bank_of_republic : ReserveBankEstablishment where
+  institutionIsSouthAfricanReserveBank := True
+  isCentralBankOfRepublic := False
+  regulatedByActOfParliament := True
+
+theorem section223_central_bank_status_is_required :
+    ¬ section223_invalid_not_central_bank_of_republic.valid := by
+  simp [ReserveBankEstablishment.valid,
+    section223_invalid_not_central_bank_of_republic]
+
+def section223_invalid_no_parliamentary_act : ReserveBankEstablishment where
+  institutionIsSouthAfricanReserveBank := True
+  isCentralBankOfRepublic := True
+  regulatedByActOfParliament := False
+
+theorem section223_parliamentary_act_regulation_is_required :
+    ¬ section223_invalid_no_parliamentary_act.valid := by
+  simp [ReserveBankEstablishment.valid,
+    section223_invalid_no_parliamentary_act]
+
 structure ReserveBankMandate where
   centralBankEstablishedByAct : Prop
   protectsCurrencyValue : Prop
