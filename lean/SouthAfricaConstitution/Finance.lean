@@ -2376,6 +2376,7 @@ structure MunicipalFiscalPowerDivision where
   effectivenessAndEfficiencyOfRevenueRaisingConsidered : Prop
   equityConsidered : Prop
   municipalitiesMayShareRevenue : Prop
+  municipalitiesActuallyShareRevenue : Prop
   organisedLocalGovernmentConsulted : Prop
   FFCConsulted : Prop
   FFCRecommendationsMade : Prop
@@ -2735,6 +2736,83 @@ theorem section229_overlapping_municipal_power_division
     d.fiscalCapacityOfEachMunicipalityConsidered ∧
     d.effectivenessAndEfficiencyOfRevenueRaisingConsidered ∧
     d.equityConsidered := h.1 hOverlap
+
+def section229_valid_overlapping_municipal_division :
+    MunicipalFiscalPowerDivision where
+  twoMunicipalitiesHaveSameFiscalPowerInSameArea := True
+  nationalLegislationEnacted := True
+  divisionProvidedByNationalLegislation := True
+  soundTaxationPrinciplesConsidered := True
+  powersAndFunctionsOfEachMunicipalityConsidered := True
+  fiscalCapacityOfEachMunicipalityConsidered := True
+  effectivenessAndEfficiencyOfRevenueRaisingConsidered := True
+  equityConsidered := True
+  municipalitiesMayShareRevenue := True
+  municipalitiesActuallyShareRevenue := False
+  organisedLocalGovernmentConsulted := True
+  FFCConsulted := True
+  FFCRecommendationsMade := True
+  FFCRecommendationsConsidered := True
+  nationalLegislationDoesNotPrecludeMunicipalRevenueSharing := True
+
+theorem section229_overlapping_division_has_all_five_criteria :
+    section229_valid_overlapping_municipal_division.valid ∧
+    section229_valid_overlapping_municipal_division.equityConsidered := by
+  simp [MunicipalFiscalPowerDivision.valid,
+    section229_valid_overlapping_municipal_division]
+
+def section229_invalid_overlap_without_equity_consideration :
+    MunicipalFiscalPowerDivision where
+  twoMunicipalitiesHaveSameFiscalPowerInSameArea := True
+  nationalLegislationEnacted := True
+  divisionProvidedByNationalLegislation := True
+  soundTaxationPrinciplesConsidered := True
+  powersAndFunctionsOfEachMunicipalityConsidered := True
+  fiscalCapacityOfEachMunicipalityConsidered := True
+  effectivenessAndEfficiencyOfRevenueRaisingConsidered := True
+  equityConsidered := False
+  municipalitiesMayShareRevenue := True
+  municipalitiesActuallyShareRevenue := False
+  organisedLocalGovernmentConsulted := True
+  FFCConsulted := True
+  FFCRecommendationsMade := False
+  FFCRecommendationsConsidered := False
+  nationalLegislationDoesNotPrecludeMunicipalRevenueSharing := True
+
+theorem section229_overlapping_division_must_consider_equity :
+    ¬ section229_invalid_overlap_without_equity_consideration.valid := by
+  simp [MunicipalFiscalPowerDivision.valid,
+    section229_invalid_overlap_without_equity_consideration]
+
+def section229_valid_no_overlap_no_national_legislation :
+    MunicipalFiscalPowerDivision where
+  twoMunicipalitiesHaveSameFiscalPowerInSameArea := False
+  nationalLegislationEnacted := False
+  divisionProvidedByNationalLegislation := False
+  soundTaxationPrinciplesConsidered := False
+  powersAndFunctionsOfEachMunicipalityConsidered := False
+  fiscalCapacityOfEachMunicipalityConsidered := False
+  effectivenessAndEfficiencyOfRevenueRaisingConsidered := False
+  equityConsidered := False
+  municipalitiesMayShareRevenue := True
+  municipalitiesActuallyShareRevenue := False
+  organisedLocalGovernmentConsulted := False
+  FFCConsulted := False
+  FFCRecommendationsMade := True
+  FFCRecommendationsConsidered := False
+  nationalLegislationDoesNotPrecludeMunicipalRevenueSharing := True
+
+theorem section229_division_and_consultation_are_conditioned :
+    section229_valid_no_overlap_no_national_legislation.valid := by
+  simp [MunicipalFiscalPowerDivision.valid,
+    section229_valid_no_overlap_no_national_legislation]
+
+/-- Sharing is constitutionally permitted but not compulsory. -/
+theorem section229_revenue_sharing_is_not_mandatory :
+    section229_valid_overlapping_municipal_division.valid ∧
+    ¬ section229_valid_overlapping_municipal_division.municipalitiesActuallyShareRevenue := by
+  simp [MunicipalFiscalPowerDivision.valid,
+    section229_valid_overlapping_municipal_division]
 
 /-- Section 229(5): consultation with organised local government and the
 Financial and Fiscal Commission, including consideration of Commission
