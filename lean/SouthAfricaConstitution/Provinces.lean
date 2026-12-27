@@ -6770,7 +6770,7 @@ theorem section146_subsection3_requires_unreasonable_action_and_listed_harm
     (c : NationalProvincialConflictTest)
     (h : c.subsection3GroundApplies) :
     c.aimedAtPreventingUnreasonableProvincialAction ∧
-      ((c.provincialActionPrejudicesEconomicHealthOrSecurityInterests ∧
+      ((c.provincialInterestPrejudiced.isSome ∧
         c.prejudiceAffectsAnotherProvinceOrCountry) ∨
        c.provincialActionImpairsNationalEconomicPolicy) := h
 
@@ -6891,7 +6891,7 @@ structure LegislativeConflict where
   necessaryToPromoteEqualOpportunityOrServiceAccess : Prop
   necessaryToProtectEnvironment : Prop
   aimedAtPreventingUnreasonableProvincialAction : Prop
-  provincialActionPrejudicesEconomicHealthOrSecurityInterests : Prop
+  provincialInterestPrejudiced : Prop
   prejudiceAffectsAnotherProvinceOrCountry : Prop
   provincialActionImpairsNationalEconomicPolicy : Prop
   ncopDecisionReached : Prop
@@ -6921,7 +6921,7 @@ def LegislativeConflict.groundApplies
       c.necessaryToPromoteEqualOpportunityOrServiceAccess
   | .environmentalProtection => c.necessaryToProtectEnvironment
   | .unreasonableProvincialPrejudiceToOtherProvinceOrCountry =>
-      c.provincialActionPrejudicesEconomicHealthOrSecurityInterests
+      c.provincialInterestPrejudiced
   | .impedesNationalEconomicPolicy => c.provincialActionImpairsNationalEconomicPolicy
 
 /-- Section 146(6) concerns delegated legislation made under an Act of
@@ -6956,7 +6956,7 @@ def LegislativeConflict.subsection3GroundApplies
   c.schedule4FunctionalArea ∧
   c.aimedAtPreventingUnreasonableProvincialAction ∧
   ((c.ground = .unreasonableProvincialPrejudiceToOtherProvinceOrCountry ∧
-      c.provincialActionPrejudicesEconomicHealthOrSecurityInterests ∧
+      c.provincialInterestPrejudiced.isSome ∧
       c.prejudiceAffectsAnotherProvinceOrCountry) ∨
     (c.ground = .impedesNationalEconomicPolicy ∧
       c.provincialActionImpairsNationalEconomicPolicy))
@@ -6975,7 +6975,7 @@ theorem section146_3_legislative_conflict_prejudice_must_affect_another_province
 
 theorem section146_3_legislative_conflict_requires_listed_provincial_harm
     (c : LegislativeConflict) (h : c.subsection3GroundApplies) :
-    c.provincialActionPrejudicesEconomicHealthOrSecurityInterests ∨
+    c.provincialInterestPrejudiced.isSome ∨
       c.provincialActionImpairsNationalEconomicPolicy := by
   rcases h.2.2 with hPrejudice | hPolicy
   · exact Or.inl hPrejudice.2.1
@@ -9810,7 +9810,7 @@ def section146_act_law_ground_without_ncop_approval :
   necessaryToPromoteEqualOpportunityOrServiceAccess := False
   necessaryToProtectEnvironment := False
   aimedAtPreventingUnreasonableProvincialAction := False
-  provincialActionPrejudicesEconomicHealthOrSecurityInterests := False
+  provincialInterestPrejudiced := none
   prejudiceAffectsAnotherProvinceOrCountry := False
   provincialActionImpairsNationalEconomicPolicy := False
   isDelegatedLegislationMadeUnderActOfParliamentOrProvincialAct := True
@@ -9860,7 +9860,7 @@ def section146_unreferred_law_after_thirty_days :
   necessaryToPromoteEqualOpportunityOrServiceAccess := False
   necessaryToProtectEnvironment := False
   aimedAtPreventingUnreasonableProvincialAction := False
-  provincialActionPrejudicesEconomicHealthOrSecurityInterests := False
+  provincialInterestPrejudiced := False
   prejudiceAffectsAnotherProvinceOrCountry := False
   provincialActionImpairsNationalEconomicPolicy := False
   isDelegatedLegislationMadeUnderActOfParliamentOrProvincialAct := True
