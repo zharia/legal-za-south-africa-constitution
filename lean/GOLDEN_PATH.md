@@ -18,10 +18,10 @@ No model may silently turn a contested interpretation, factual assumption, secon
 
 The canonical source inventory and build controls already exist. The current coverage register records **1,700 clause/text records**:
 
-- 1,579 numbered clauses: **699 MODELLED and 880 PARTIAL**.
+- 1,579 numbered clauses: **701 MODELLED and 878 PARTIAL**.
 - 121 unique canonical unnumbered records: **41 MODELLED and 80 UNASSESSED**. The raw unnumbered-source register contains 124 spans, including three that overlap Chapter 4 audit markers; 44 spans are model-scope reconciled (three overlapping and 41 standalone).
-- Aggregate: **740 MODELLED, 880 PARTIAL and 80 UNASSESSED**. The three overlapping Chapter 4 source markers are counted only once in the canonical register.
-- All fourteen numbered chapter audits remain HISTORICAL_SOURCE_ONLY. Chapter 1 has 16 MODELLED and eight PARTIAL; Chapter 2 has 226 MODELLED and 13 PARTIAL; Chapter 3 has 22 MODELLED; Chapter 4 has 294 MODELLED and 26 PARTIAL numbered clauses; Chapter 12 has seven MODELLED clauses; Chapter 13 has 110 MODELLED and two PARTIAL clauses (Sections 213–229 and Section 230A are MODELLED); Chapters 5–11 retain 831 PARTIAL numbered clauses; Chapter 14 has 24 MODELLED records.
+- Aggregate: **742 MODELLED, 878 PARTIAL and 80 UNASSESSED**. The three overlapping Chapter 4 source markers are counted only once in the canonical register.
+- All fourteen numbered chapter audits remain HISTORICAL_SOURCE_ONLY. Chapter 1 has 16 MODELLED and eight PARTIAL; Chapter 2 has 226 MODELLED and 13 PARTIAL; Chapter 3 has 22 MODELLED; Chapter 4 has 294 MODELLED and 26 PARTIAL numbered clauses; Chapter 12 has seven MODELLED clauses; Chapter 13 has 112 MODELLED and zero PARTIAL clauses (Sections 213–230 and Section 230A are MODELLED); Chapters 5–11 retain 831 PARTIAL numbered clauses; Chapter 14 has 24 MODELLED records.
 - The Preamble has its own source-span audit and is being refined to preserve the full wording and grouping of its acknowledgements and purposes. Its closing invocation is textual material, not an independently enforceable duty.
 - All 243 section headings are indexed, but source heading defects and unnumbered text are separately classified.
 - Schedule 2 has six item-level MODELLED records. Schedules 1, 1A, 3–7 and Annexures A–D still contain substantive or evidential gaps. Schedule 6 item-level model anchors do not mean the transitional schedule and annexures are fully formalised.
