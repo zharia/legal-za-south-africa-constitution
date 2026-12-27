@@ -241,6 +241,43 @@ def main() -> None:
                         "Schedule2Invocation.valid"}
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: Section 129 is missing its five-day, Schedule 2, oath/affirmation or precedence proof coverage")
+        if row["section"] == "130":
+            required_by_clause = {
+                "1": {"PremierTermBoundary.valid",
+                      "section130_term_begins_on_assumption",
+                      "section130_term_ends_on_vacancy_or_successor_assumption"},
+                "2": {"PremierTermLimit.valid",
+                      "section130_term_count_is_reconciled_to_full_and_partial_periods",
+                      "section130_no_more_than_two_terms",
+                      "section130_vacancy_period_is_not_a_term",
+                      "section130_two_terms_plus_vacancy_period_is_valid",
+                      "section130_three_full_terms_is_invalid",
+                      "section130_vacancy_period_wrongly_counted_is_invalid",
+                      "section130_unreconciled_term_total_is_invalid"},
+                "3": {"PremierRemovalResolution.valid",
+                      "section130_removal_requires_legislature_resolution",
+                      "section130_removal_requires_two_thirds_support",
+                      "section130_removal_ground_is_constitutional_violation_misconduct_or_inability",
+                      "section130_removal_ground_catalogue_is_exhaustive",
+                      "section130_removal_at_exactly_two_thirds_is_valid",
+                      "section130_removal_below_two_thirds_is_invalid_proof"},
+                "3.1": {"section130_serious_violation_ground_is_enumerated"},
+                "3.2": {"section130_serious_misconduct_ground_is_enumerated"},
+                "3.3": {"section130_inability_ground_is_enumerated"},
+                "4": {"PremierRemovalConsequences.valid",
+                      "section130_consequence_requires_adopted_resolution",
+                      "section130_consequence_model_requires_two_thirds_only_when_removed",
+                      "section130_serious_violation_or_misconduct_removal_bars_benefits_and_public_office",
+                      "section130_no_removal_below_two_thirds_is_valid_proof",
+                      "section130_valid_serious_misconduct_removal_consequences_is_valid",
+                      "section130_inability_removal_retains_benefits_and_public_office_is_valid",
+                      "section130_removal_without_adopted_resolution_is_invalid",
+                      "section130_serious_misconduct_removal_with_benefits_is_invalid",
+                      "section130_removal_below_two_thirds_is_invalid_proof"},
+            }
+            required = required_by_clause.get(row["clause_path"], set())
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 130 clause {row['clause_path']} is missing its term-limit, removal-ground, threshold or consequence proof coverage")
         if row["section"] == "121":
             required_by_clause = {
                 "1": {"ProvincialBillReconsideration.valid",
