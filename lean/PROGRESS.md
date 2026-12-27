@@ -10405,3 +10405,13 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 - Commit: c7f9d41b64ff6ada79cf429650dcbb5fa9abd70c. Exact-head CI has not yet been confirmed. Section 127 remains PARTIAL pending clause-audit/queue reconciliation, clause-specific proof review and the complete repository verification gate.
 - Section 126's preceding workflow 52130567956 built all 37 Lean targets and passed the source, chapter and coverage checks, but failed the generated coverage-report freshness check at line 116. The report/generator comparison is being reconciled before treating that milestone as verified.
 - Next task remains Section 127; do not advance to Section 128 until all eight Section 127 audit records have clause-specific semantic closure and exact-head CI.
+
+
+## 27 December 2026 — Section 127 clause audit and coverage advanced
+
+- Recast the Section 127 exercise domain so subsection (1)'s broader source-based authority is not confined to the six subsection (2) functions. The six-item subsection (2) catalogue remains closed, distinct and exhaustive; referendum compliance is conditional only on the referendum constructor.
+- Restored and retained an explicit membership theorem for each of the six function classes. Added the broader-authority witness and a constructor-exhaustiveness theorem.
+- Promoted all eight Section 127 clause-audit rows to MODELLED, added explicit per-clause proof requirements to the Chapter 6 validator, removed the eight completed records from the remediation queue and synchronised the canonical coverage register.
+- Updated the generated Chapter 6 narrative and coverage report. Chapter 6 now records 161 MODELLED / 127 PARTIAL numbered clauses; the canonical 1,579 numbered-clause inventory is 959 MODELLED / 620 PARTIAL, and the 1,700-record semantic register is 1,000 MODELLED / 620 PARTIAL / 80 UNASSESSED.
+- The first Section 127 CI attempt on c7f9d41b64ff6ada79cf429650dcbb5fa9abd70c built all 37 Lean targets but correctly caught six missing membership theorem declarations after the model block replacement. Those six declarations were restored in b4f2940ad62439c444cbf1599c11385a8c303090. Exact-head workflow 52131493115 is in progress; do not treat Section 127 as verified until it and all repository guards pass.
+- The Section 126 workflow 52130567956 had separately exposed a stale generated coverage report; the report was subsequently synchronised with the generator's 103–126 / 153-modelled narrative. The fresh exact-head run must confirm this correction as well.
