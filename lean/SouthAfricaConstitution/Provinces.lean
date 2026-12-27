@@ -4784,6 +4784,15 @@ theorem section139_3_effectiveness_clock_requires_municipal_council_receipt
     i h hDissolve with ⟨_, _, _, _, hReceipt, _, _, _, _⟩
   exact hReceipt
 
+/-- The subsection (3)(a) dissolution notice must be written. -/
+theorem section139_3_dissolution_notice_must_be_written
+    (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
+    (hDissolve : i.dissolvesCouncilUnderExceptionalCircumstances) :
+    i.dissolutionNoticeIsWritten := by
+  rcases h with ⟨_, _, _, _, _, hDissolution, _, _, _, _, _, _, _⟩
+  rcases hDissolution hDissolve with ⟨_, hWritten, _, _, _, _, _, _, _, _⟩
+  exact hWritten
+
 theorem section139_3_dissolution_requires_immediate_written_notice_to_all_recipients
     (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
     (hDissolve : i.dissolvesCouncilUnderExceptionalCircumstances) :
@@ -4888,6 +4897,17 @@ theorem section139_4_budget_intervention_with_dissolution_is_valid :
     section139_no_intervention, ProvincialInterventionContinuation.valid,
     Section139RecoveryPlanTrigger]
 
+/-- The subsection (4) temporary budget/revenue measures must provide
+for the continued functioning of the municipality. -/
+theorem section139_4_temporary_measures_must_provide_for_continued_functioning
+    (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
+    (hBudget : i.budgetOrRevenueApprovalFailure)
+    (hDissolves : i.budgetInterventionDissolvesCouncil) :
+    i.temporaryBudgetOrRevenueMeasuresProvideForContinuedFunctioning := by
+  rcases section139_budget_failure_requires_mandatory_intervention
+    i h hBudget with ⟨_, _, hDissolution⟩
+  exact (hDissolution hDissolves).2.2
+
 theorem section139_4_dissolution_requires_administrator_and_temporary_measures
     (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
     (hBudget : i.budgetOrRevenueApprovalFailure)
@@ -4971,6 +4991,16 @@ theorem section139_financial_crisis_or_admitted_inability_requires_recovery_plan
 /-- Section 139(5)(b): the dissolution route carries the administrator
 and temporary-budget/revenue/other-measures requirements once the exact
 legislative-measure trigger is present and the Council is dissolved. -/
+/-- Section 139(5)(a): the recovery plan must aim to secure the
+municipality's ability to meet basic-services or financial-commitments
+obligations. -/
+theorem section139_recovery_plan_must_have_constitutional_aim
+    (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
+    (hTrigger : Section139RecoveryPlanTrigger i) :
+    i.recoveryPlanAimsToSecureBasicServicesOrFinancialCommitments := by
+  rcases h with ⟨_, _, _, _, _, _, _, hRecoveryPlan, _, _, _, _, _⟩
+  exact (hRecoveryPlan hTrigger).2.1
+
 theorem section139_recovery_plan_dissolution_requires_follow_on_measures
     (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
     (hTrigger : i.councilCannotOrDoesNotApproveNecessaryRecoveryLegislativeMeasures) :
@@ -5126,6 +5156,15 @@ theorem section139_recovery_plan_measures_without_continuity_purpose_is_invalid 
     section139_no_intervention, ProvincialInterventionContinuation.valid]
 
 
+/-- Section 139(5)(b): the temporary budget/revenue/other measures
+approved after dissolution must provide for continued municipal functioning. -/
+theorem section139_recovery_plan_measures_must_provide_for_continued_functioning
+    (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
+    (hTrigger : i.councilCannotOrDoesNotApproveNecessaryRecoveryLegislativeMeasures) :
+    i.recoveryPlanMeasuresProvideForContinuedMunicipalFunctioning := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, hRecoveryRules, _, _, _, _⟩
+  exact (hRecoveryRules.1 hTrigger).2.2.2
+
 theorem section139_recovery_implementation_preserves_extent_limit
     (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
     (hNotDissolved : ¬ i.councilDissolvedForRecoveryPlan)
@@ -5149,6 +5188,14 @@ theorem section139_recovery_plan_requires_notice_within_seven_days
     i.subsection4Or5NoticeToNCOPDays ≤ 7 := by
   rcases h with ⟨_, _, _, _, _, _, _, _, _, hNotice, _, _, _⟩
   exact hNotice hTrigger
+
+/-- Section 139(6) requires the subsection (4)/(5) notice to be written. -/
+theorem section139_6_notice_must_be_written
+    (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
+    (hTrigger : i.budgetOrRevenueApprovalFailure ∨ Section139RecoveryPlanTrigger i) :
+    i.subsection4Or5WrittenNotice := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, hNotice, _, _, _⟩
+  exact (hNotice hTrigger).2.1
 
 theorem section139_6_notice_deadlines_are_at_most_seven_days
     (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
