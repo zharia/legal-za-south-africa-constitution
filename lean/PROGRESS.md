@@ -10802,3 +10802,9 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 
 - The subsection (1)(b)(ii) purpose now has independent witnesses for prejudice to another municipality and prejudice to the province as a whole. The validator also now enforces the subsection (4) non-dissolution budget-intervention witness as well as its dissolution branch.
 - CI 9462 exposed projection mismatches after the model began requiring writtenness and express continued-functioning/plan-aim predicates, and two orphaned documentation comments after moving the day-seven base witness. Corrected the projection proofs to preserve the earlier theorem interfaces while exposing new requirements through separate theorems; restored the subsection (5)(a)–(c) comment placement; corrected the affected validator trace. Exact-head CI remains pending.
+
+
+### Section 139 validator reconstruction after CI
+
+- Workflow 9473 built all 37 Lean targets successfully. The run then stopped in the Chapter 6 audit validator because incremental string edits had corrupted the Python `required_by_clause` dictionary (syntax error at line 526), not because of a Lean proof failure.
+- Rebuilt the entire Section 139 proof-guard dictionary from all 36 clause-audit rows, pinning 237 source-traced declaration references. This removes the malformed insertions and makes the validator enforce every declaration listed for each Section 139 clause. Exact-head CI is pending.
