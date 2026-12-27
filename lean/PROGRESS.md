@@ -11224,3 +11224,8 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 - Added isolated countermodels for missing presidential recommendation, missing Chief Justice concurrence, missing ministerial authority and missing senior-judge consultation. Preserved the section 174(4) eligibility restriction solely for an acting Deputy Chief Justice, and retained the President's permissive power under subsection (1).
 - Both Section 175 audit records and canonical coverage entries are provisionally MODELLED; two remediation-queue entries were removed. Expected Chapter 8 totals: 75 MODELLED / 49 PARTIAL; global semantic totals: 1,305 MODELLED / 315 PARTIAL / 80 UNASSESSED.
 - Added Section 175 proof requirements to the Chapter 8 validator, theorem dependency map and Seventeenth Amendment replay anchor. Exact-head workflow 9993 is the acceptance gate; do not close Section 175 until it passes all 37 targets and repository guards.
+
+
+### Section 175 proof-chain correction
+
+- Workflow 9993 compiled the surrounding model but found one stale conjunction projection in `section175_other_court_acting_appointment_conditions`: adding the explicit other-court appointment-need duty appended a fifth validity conjunct, so the existing consultation theorem needed to project the first component of the fourth pair. Corrected the proof to use `h.2.2.2.1` in commit `6435c1dc7d06d1b38289ecddce5a7ca43c4396e5`. Workflow 9998 is the fresh exact-head acceptance gate.
