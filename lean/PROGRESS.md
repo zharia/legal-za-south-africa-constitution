@@ -10432,3 +10432,9 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 - Added clause-specific Section 128 proof requirements to the Chapter 6 validator. All three Section 128 audit records are now MODELLED; three remediation-queue entries were removed; canonical coverage and the generated report were synchronised.
 - Updated totals: Chapter 6 164 MODELLED / 124 PARTIAL; numbered clauses 962 MODELLED / 617 PARTIAL; semantic register 1,003 MODELLED / 617 PARTIAL / 80 UNASSESSED.
 - Section 128 exact-head workflow 9225 (run 52132689836) is queued. The code, audit, queue, coverage, validator and report have not yet been verified together by that run. Do not close Section 128 or advance to Section 129 until all checks pass.
+
+
+### Section 128 CI correction
+
+- First Section 128 CI attempt (workflow 9225 / run 52132689836) caught four PremierElection witness literals that had not been updated with the new candidate-category field; the Lean target failed before repository guards. The four witness records (wrong Schedule 3 forum, day 30, day 31 and missing Chief Justice date) now explicitly set the candidate-category predicate in commit a5994535006d503179632d439c48db4a19ab1c57.
+- Fresh exact-head workflow 9229 / run 52132857424 is queued. Section 128 remains a close-out candidate, not yet verified.
