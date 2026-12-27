@@ -2470,3 +2470,8 @@ This entry supersedes the earlier Section 130 pending-CI notes.
 
 - The prejudice-prevention purpose now has separate positive witnesses for harm to another municipality and to the province as a whole. The subsection (4) validator requires both non-dissolution and dissolution route witnesses.
 - Workflow 9462 identified stale theorem projections after adding writtenness, recovery-plan aim and continued-functioning predicates, plus comment-placement errors caused by moving the seven-day witness ahead of its dependants. Projection theorems and comment ordering were corrected; rerun exact-head CI. Section 139 remains PARTIAL until every guard passes and the 36 rows are promoted together.
+
+
+### Section 139 validator rebuild
+
+- Lean compilation passed all 37 targets in workflow 9473; the repository audit stopped on a Python syntax error caused by malformed incremental edits to the Section 139 proof-set dictionary. Replaced the complete Section 139 validator block with a generated static map covering all 36 clause rows and 237 audit declarations. Run exact-head CI; if it passes, perform the final 36-row promotion and coverage reconciliation.
