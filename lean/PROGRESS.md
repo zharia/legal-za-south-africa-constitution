@@ -11277,3 +11277,8 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 - Corrected a material source-to-model audit error in subsection (8): the five alternate categories include the Judge President designated under subsection (1)(c), as well as the President's subsection (1)(j) designees, advocates, attorneys and law teacher. The current Lean enum already contains all five; the audit and Second Amendment replay row now correctly include the (1)(c) category. It was not appropriate to omit Judge Presidents.
 - Reconciled the Second, Sixth and Seventeenth Amendment replay rows: the successive office titles and the specific-High-Court-Division trigger are now distinguished; the Sixth Amendment's current SCA/Chief Justice deputy pairings are not conflated with the 1998 historical pairings.
 - All nineteen Section 178 audit rows and canonical coverage entries are provisionally MODELLED; queue rows removed. Expected Chapter 8 totals: 102 MODELLED / 22 PARTIAL; global semantic totals: 1,332 MODELLED / 288 PARTIAL / 80 UNASSESSED. Exact-head CI is pending.
+
+
+### Section 178 proof correction
+
+- Workflow 10057 compiled the expanded JSC model until the positive additional-rules witness, where Lean left the embedded member-tenure record opaque. Added the explicit `section178_members_before_tenure_ending_event` unfolding to both the positive and negative additional-rules proofs in commit `f46332a6c25be5e1d9d1125bc098a6655cc40ca5`. A fresh exact-head build is required.
