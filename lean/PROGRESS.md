@@ -11308,3 +11308,12 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 - The mandatory policy/concurrence/consultation and directive duties are kept distinct from discretionary intervention and review. Added process-observance positive/negative witnesses and rejected intervention where no policy-directive breach exists.
 - The 18 Section 179 audit records and canonical coverage entries are provisionally MODELLED; queue rows removed. No enacted constitutional amendment replay effect targets section 179; the current source is represented directly. All references to Acts remain bounded constitutional dependencies; no implementing Act is being audited.
 - Expected Chapter 8 totals: 120 MODELLED / 4 PARTIAL; global semantic totals: 1,350 MODELLED / 270 PARTIAL / 80 UNASSESSED. Exact-head CI is pending.
+
+
+## 27 December 2026 — Section 180 clause proofs and scope lock
+
+- Added the Section 180 residual competence gate and the three independent listed-subject proofs. The model distinguishes (i) a matter concerning administration of justice, (ii) a matter not dealt with in the Constitution, and (iii) Parliament's permission to legislate; it also proves that permission does not compel enactment.
+- Corrected an over-constrained first draft: the three listed subjects are examples, not simultaneous requirements for every residual matter. Their permissions now have independent witnesses under a qualifying residual-matter scenario.
+- Sections 179–180 are provisionally MODELLED across all 22 numbered records. Chapter 8 is provisionally 124/124 MODELLED. Global semantic totals provisionally 1,354/266/80.
+- Exact-head CI compiled the Lean model and validated the Chapter 8 audit, but a coverage-report reproducibility mismatch remains under investigation; acceptance is pending.
+- The scope mandate has been narrowed explicitly: Constitution plus enacted constitutional amendment Acts only. Separate proclamations, errata, ordinary legislation and every other external instrument are excluded.
