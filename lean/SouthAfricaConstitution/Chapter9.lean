@@ -2472,6 +2472,80 @@ theorem section194_office_specific_vote_boundaries :
 
 /-- Section 194(3): suspension is permissive after proceedings commence;
 removal by the President is mandatory upon the Assembly resolution. -/
+def section194_incapacity_ground_witness : Chapter9Removal :=
+  { section194_public_protector_two_thirds_witness with
+    ground := .incapacity
+    committeeFindingGround := .incapacity }
+
+def section194_incompetence_ground_witness : Chapter9Removal :=
+  { section194_public_protector_two_thirds_witness with
+    ground := .incompetence
+    committeeFindingGround := .incompetence }
+
+theorem section194_all_three_textual_grounds_are_representable :
+    section194_public_protector_two_thirds_witness.valid ∧
+    section194_incapacity_ground_witness.valid ∧
+    section194_incompetence_ground_witness.valid := by
+  simp [Chapter9Removal.valid, section194_public_protector_two_thirds_witness,
+    section194_incapacity_ground_witness, section194_incompetence_ground_witness]
+
+def section194_resolution_without_committee_finding : Chapter9Removal :=
+  { section194_public_protector_two_thirds_witness with
+    committeeFinding := False }
+
+theorem section194_resolution_requires_committee_finding :
+    ¬ section194_resolution_without_committee_finding.valid := by
+  simp [Chapter9Removal.valid, section194_resolution_without_committee_finding,
+    section194_public_protector_two_thirds_witness]
+
+def section194_committee_finding_on_wrong_ground : Chapter9Removal :=
+  { section194_public_protector_two_thirds_witness with
+    committeeFindingGround := .incapacity }
+
+theorem section194_committee_finding_must_match_ground :
+    ¬ section194_committee_finding_on_wrong_ground.valid := by
+  simp [Chapter9Removal.valid, section194_committee_finding_on_wrong_ground,
+    section194_public_protector_two_thirds_witness]
+
+def section194_resolution_without_specified_ground_finding : Chapter9Removal :=
+  { section194_public_protector_two_thirds_witness with
+    committeeFindingOnSpecifiedGround := False }
+
+theorem section194_committee_finding_must_be_on_specified_ground :
+    ¬ section194_resolution_without_specified_ground_finding.valid := by
+  simp [Chapter9Removal.valid,
+    section194_resolution_without_specified_ground_finding,
+    section194_public_protector_two_thirds_witness]
+
+def section194_president_fails_to_remove_after_resolution : Chapter9Removal :=
+  { section194_public_protector_two_thirds_witness with
+    presidentRemovesAfterResolution := False }
+
+theorem section194_presidential_removal_is_mandatory_after_resolution :
+    ¬ section194_president_fails_to_remove_after_resolution.valid := by
+  simp [Chapter9Removal.valid,
+    section194_president_fails_to_remove_after_resolution,
+    section194_public_protector_two_thirds_witness]
+
+def section194_president_removes_without_resolution : Chapter9Removal :=
+  { section194_public_protector_two_thirds_witness with
+    assemblyResolutionCallingForRemoval := False }
+
+theorem section194_president_cannot_remove_without_resolution :
+    ¬ section194_president_removes_without_resolution.valid := by
+  simp [Chapter9Removal.valid,
+    section194_president_removes_without_resolution,
+    section194_public_protector_two_thirds_witness]
+
+def section194_suspension_before_proceedings : Chapter9Removal :=
+  { section194_pre_resolution_suspension with
+    removalProceedingsStarted := False }
+
+theorem section194_suspension_requires_started_proceedings :
+    ¬ section194_suspension_before_proceedings.valid := by
+  simp [Chapter9Removal.valid, section194_suspension_before_proceedings,
+    section194_pre_resolution_suspension]
+
 theorem section194_presidential_suspension_and_removal
     (r : Chapter9Removal) (h : r.valid) :
     (r.assemblyResolutionCallingForRemoval →
