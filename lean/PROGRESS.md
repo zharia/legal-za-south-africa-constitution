@@ -10948,3 +10948,12 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 - Promoted all four Section 151 records to MODELLED, removed their queue entries, added proof-set enforcement to the Chapter 7 validator and updated the generated coverage report.
 - Current totals: Chapter 6 288 MODELLED / 0 PARTIAL; Chapter 7 4 MODELLED / 99 PARTIAL; numbered corpus 1,090 MODELLED / 489 PARTIAL; semantic register 1,131 MODELLED / 489 PARTIAL / 80 UNASSESSED; Chapters 5–13 retain 442 PARTIAL numbered records.
 - Section 151 remains pending exact-head CI. Section 152 is next; formalise municipal developmental duties and community participation without treating the duty as an unbounded guarantee of outcomes.
+
+
+## 27 December 2026 — Section 152 objects and striving duty
+
+- Added exact membership proofs for all five Section 152(1) objects, proved the catalogue has five entries and no duplicates, and retained the source order: democratic/accountable local government; sustainable community services; social/economic development; safe/healthy environment; community involvement.
+- Added a positive Section 152(2) witness and separate countermodels for omission of the striving duty, exceeding financial capacity and exceeding administrative capacity. The model represents a duty to strive, not a guaranteed achievement of outcomes.
+- Promoted all seven Section 152 audit records to MODELLED, removed their queue entries, added per-clause proof enforcement in the Chapter 7 validator and updated canonical coverage/report baselines.
+- Current totals: Chapter 6 288 MODELLED / 0 PARTIAL; Chapter 7 11 MODELLED / 92 PARTIAL; numbered corpus 1,097 MODELLED / 482 PARTIAL; semantic register 1,138 MODELLED / 482 PARTIAL / 80 UNASSESSED; Chapters 5–13 retain 435 PARTIAL numbered records.
+- Section 152 remains pending exact-head CI. Section 153 is next; keep the two administrative/planning duties and their purposes separate from participation in national and provincial development programmes.
