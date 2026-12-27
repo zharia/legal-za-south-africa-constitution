@@ -174,3 +174,7 @@ The pardon doctrine is bounded to the Court's holdings on no entitlement to a pa
 ## 27 December 2026 — Chapter 5 sequential formalisation position
 
 Sections 83–91 are now MODELLED at source-bounded textual scope. Sections 87–90 cover presidential assumption, term, removal and acting-presidency; Section 91 covers Cabinet composition, presidential appointment/assignment/dismissal, Deputy President eligibility and assistance, the leader-of-government-business membership condition, and the separate numerical treatment of Ministers selected from within and outside the Assembly. Chapter 5 stands at 51 MODELLED / 46 PARTIAL. The next canonical target is Section 92. All classifications remain HISTORICAL_SOURCE_ONLY; amendment/commencement reconciliation, implementing legislation, current-law analysis, binding precedent and independent legal review remain open.
+
+## 27 December 2026 — Chapter 5 sequential formalisation position
+
+Sections 83–92 are now MODELLED at source-bounded textual scope. Section 91 formalises Cabinet composition and Minister selection; Section 92 separately formalises conditional responsibility for assigned functions, collective and individual parliamentary accountability, constitutional conduct and full/regular reporting. Chapter 5 stands at 56 MODELLED / 41 PARTIAL. The next canonical target is Section 93. Amendment/commencement reconciliation, implementing legislation, current-law analysis, binding precedent and independent legal review remain open.

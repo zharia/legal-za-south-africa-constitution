@@ -2125,3 +2125,11 @@ Section 91 is MODELLED at source-bounded textual scope. Two complementary Cabine
 All eight Section 91 audit rows are MODELLED and the eight remediation entries have been removed. The Chapter 5 validator, canonical coverage register, generated report and aggregate guards are synchronised. Chapter 5: 51 MODELLED / 46 PARTIAL. Aggregate: 793 MODELLED / 827 PARTIAL / 80 UNASSESSED (1,700 records); numbered clauses: 752 MODELLED / 827 PARTIAL. All remain HISTORICAL_SOURCE_ONLY. Exact-head CI is pending.
 
 Next canonical target: Section 92. Actual appointments, assignment/dismissal decisions, amendment/commencement, current-law, precedent and independent legal review remain external.
+
+## 27 December 2026 — Section 92 close-out and current handoff
+
+Section 92 is MODELLED at source-bounded textual scope. Its five clause records are covered by a parent-level compliance projection, direct extraction theorems and independent countermodels. Assignment-related responsibility is conditional on assignment; collective and individual accountability are independent requirements; constitutional conduct and full, regular parliamentary reporting are separately represented. A no-assignment witness protects the conditional boundary.
+
+Five Section 92 audit rows are MODELLED and five remediation entries have been removed. The Chapter 5 validator, canonical coverage register, report generator, generated report and aggregate guards are synchronised. Chapter 5: 56 MODELLED / 41 PARTIAL. Aggregate: 798 MODELLED / 822 PARTIAL / 80 UNASSESSED (1,700 records); numbered clauses: 757 MODELLED / 822 PARTIAL. All remain HISTORICAL_SOURCE_ONLY. Exact-head CI is pending.
+
+Next canonical target: Section 93. The model does not determine whether assignments or reports in a particular real-world case are lawful or adequate.

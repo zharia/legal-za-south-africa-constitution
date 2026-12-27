@@ -715,3 +715,9 @@ Chonco [2009] ZACC 25 is integrated at proposition level. Its Section 84(2)(j) d
 Sections 83–91 are MODELLED at source-bounded textual scope. Section 91's Cabinet composition, appointment/assignment/dismissal, Deputy President eligibility and assistance, leader-of-government-business condition, and Minister-count constraints are supported by complementary formal structures, positive witnesses, countermodels and extraction theorems. Chapter 5 stands at 51 MODELLED / 46 PARTIAL. The next canonical target is Section 92.
 
 The overall project is not yet a complete formalisation of the Constitution. The remaining partial/unassessed clause inventory, historical-source-only limitation, amendment and commencement reconciliation, current-law verification, schedules/annexures, applicable legislation, precedent coverage and independent legal review remain open. The formal model does not determine factual compliance or legal outcomes in particular disputes.
+
+## Chapter 5 sequential close-out position — 27 December 2026
+
+Sections 83–92 are MODELLED at source-bounded textual scope. Section 92's conditional assignment-responsibility duties, independent collective/individual accountability, constitutional-conduct duty and full/regular reporting obligations are covered by explicit predicates, projections, positive witnesses and omission countermodels. Chapter 5 stands at 56 MODELLED / 41 PARTIAL. The next canonical target is Section 93.
+
+The overall project is not yet a complete formalisation of the Constitution. The remaining partial/unassessed clause inventory, historical-source-only limitation, amendment and commencement reconciliation, current-law verification, schedules/annexures, applicable legislation, precedent coverage and independent legal review remain open. The formal model does not determine factual compliance or legal outcomes in particular disputes.

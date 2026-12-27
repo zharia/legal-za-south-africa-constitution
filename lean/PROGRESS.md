@@ -10114,3 +10114,13 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - All eight Section 91 clause rows are now MODELLED / HISTORICAL_SOURCE_ONLY. Their eight remediation entries have been closed. The Chapter 5 validator now requires the composition, authority, eligibility, selection, membership and assistance proof chain.
 - Chapter 5: 51 MODELLED / 46 PARTIAL. Aggregate: 793 MODELLED / 827 PARTIAL / 80 UNASSESSED (1,700 records); numbered clauses: 752 MODELLED / 827 PARTIAL. No current-law status is implied.
 - Next canonical target: Section 92. Exact-head CI for this synchronised code/audit/queue/coverage/report/documentation head is pending.
+
+
+## 27 December 2026 — Section 92 accountability formalisation close-out
+
+- Section 92's five source-audit records are now MODELLED / HISTORICAL_SOURCE_ONLY. The parent-level compliance projection exposes both conditional assignment-responsibility duties, collective and individual parliamentary accountability, constitutional conduct, and the full reporting requirements.
+- The assignment predicates remain conditional: responsibility for the Deputy President's or a Minister's assigned executive functions attaches when the President has made the corresponding assignment. The model does not turn Section 92 into a duty to make assignments.
+- Independent countermodels reject individual accountability without collective accountability and the converse; ignored Deputy President/Minister assignments; unconstitutional Cabinet conduct; incomplete or irregular reports; and reports outside Parliament or outside matters under the member's control. Positive witnesses cover a fully compliant Cabinet and the no-assignment boundary.
+- Five remediation entries have been closed. Chapter 5 validator, coverage register, aggregate guards, report generator and generated report are synchronised.
+- Chapter 5: 56 MODELLED / 41 PARTIAL. Aggregate: 798 MODELLED / 822 PARTIAL / 80 UNASSESSED (1,700 records); numbered clauses: 757 MODELLED / 822 PARTIAL. Legal-currency classifications remain HISTORICAL_SOURCE_ONLY.
+- Next canonical target: Section 93. Exact-head CI for the synchronised Section 92 head is pending.
