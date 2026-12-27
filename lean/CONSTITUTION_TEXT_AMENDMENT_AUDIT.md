@@ -267,3 +267,8 @@ Section 176(1) is reconciled to section 15 of the Sixth Amendment. The current t
 ## 27 December 2026 — Section 176 verified; Section 177 next
 
 Section 176's three clauses passed exact-head workflow 10016 / run 52171769009. The Sixth Amendment's section 15 substitution is reconciled; no later Section 176 amendment is identified. Section 177 is next in constitutional order.
+
+
+## 27 December 2026 — Section 177 source-to-model checkpoint
+
+Section 177's five records are provisionally MODELLED. The model separates the three alternative JSC findings, the full-membership two-thirds threshold, the President's mandatory removal duty and the separate discretionary suspension power. The constitutional text is the source; no case-law definitions of the grounds are imported. Exact-head CI remains pending.
