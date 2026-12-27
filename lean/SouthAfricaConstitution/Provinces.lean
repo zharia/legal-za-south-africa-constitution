@@ -5449,7 +5449,8 @@ def ProvincialExecutiveDecision.valid
     (d : ProvincialExecutiveDecision) : Prop :=
   ((d.decisionTakenInTermsOfLegislation ∨ d.decisionHasLegalConsequences) →
     d.decisionInWriting) ∧
-  (d.concernsFunctionAssignedToOtherMEC → d.countersignedByAssignedMEC) ∧
+  ((d.decisionInWriting ∧ d.concernsFunctionAssignedToOtherMEC) →
+    d.countersignedByAssignedMEC) ∧
   (d.subordinateInstrumentsExist →
     d.subordinateInstrumentsPubliclyAccessible) ∧
   (d.subordinateInstrumentsExist ∧ d.legislationSpecifiesTabling →
@@ -5498,10 +5499,11 @@ theorem section140_decisions_with_legal_consequences_must_be_written
     d.decisionInWriting :=
   section140_decisions_with_legal_effect_must_be_written d h (Or.inr hConsequences)
 
-theorem section140_assigned_function_decisions_require_countersignature
+theorem section140_written_assigned_function_decisions_require_countersignature
     (d : ProvincialExecutiveDecision) (h : d.valid)
+    (hWritten : d.decisionInWriting)
     (hAssigned : d.concernsFunctionAssignedToOtherMEC) :
-    d.countersignedByAssignedMEC := h.2.1 hAssigned
+    d.countersignedByAssignedMEC := h.2.1 ⟨hWritten, hAssigned⟩
 
 theorem section140_subordinate_instruments_must_be_publicly_accessible
     (d : ProvincialExecutiveDecision) (h : d.valid)
@@ -5662,6 +5664,48 @@ theorem section140_uncountersigned_assigned_function_decision_is_invalid :
     ¬ section140_uncountersigned_assigned_function_decision.valid := by
   simp [ProvincialExecutiveDecision.valid,
     section140_uncountersigned_assigned_function_decision]
+/-- A written decision concerning another MEC's assigned function
+is valid when that MEC countersigns it. -/
+def section140_written_assigned_function_decision_with_countersignature :
+    ProvincialExecutiveDecision where
+  decisionTakenInTermsOfLegislation := True
+  decisionHasLegalConsequences := False
+  decisionInWriting := True
+  concernsFunctionAssignedToOtherMEC := True
+  countersignedByAssignedMEC := True
+  subordinateInstrumentsExist := False
+  subordinateInstrumentsPubliclyAccessible := False
+  legislationSpecifiesTabling := False
+  instrumentsTabledAsRequired := False
+  legislationSpecifiesApproval := False
+  instrumentsApprovedAsRequired := False
+
+theorem section140_written_assigned_function_decision_with_countersignature_is_valid :
+    section140_written_assigned_function_decision_with_countersignature.valid := by
+  simp [ProvincialExecutiveDecision.valid,
+    section140_written_assigned_function_decision_with_countersignature]
+
+/-- An untriggered, unwritten decision is not subject to the countersignature
+rule merely because it concerns a function assigned to another MEC. -/
+def section140_unwritten_untriggered_assigned_function_decision :
+    ProvincialExecutiveDecision where
+  decisionTakenInTermsOfLegislation := False
+  decisionHasLegalConsequences := False
+  decisionInWriting := False
+  concernsFunctionAssignedToOtherMEC := True
+  countersignedByAssignedMEC := False
+  subordinateInstrumentsExist := False
+  subordinateInstrumentsPubliclyAccessible := False
+  legislationSpecifiesTabling := False
+  instrumentsTabledAsRequired := False
+  legislationSpecifiesApproval := False
+  instrumentsApprovedAsRequired := False
+
+theorem section140_unwritten_untriggered_assigned_function_decision_is_valid :
+    section140_unwritten_untriggered_assigned_function_decision.valid := by
+  simp [ProvincialExecutiveDecision.valid,
+    section140_unwritten_untriggered_assigned_function_decision]
+
 
 theorem section141_no_confidence_requires_majority_of_all_members
     (m : ProvincialNoConfidenceMotion) (h : m.valid) :
