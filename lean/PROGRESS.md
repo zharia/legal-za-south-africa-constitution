@@ -10693,3 +10693,8 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 ### Coverage-report Chapters 5–13 aggregate correction
 
 - The report reproducibility pass then identified the next stale value: Chapters 5–13 contained 556 PARTIAL clause-audit rows, not 562. Recounted the nine chapter audit files directly and corrected the aggregate in commit `01a4ba040c767e6c655214d5634c1c50747c6e39`. This is a documentation-only correction; classifications are unchanged.
+
+
+### Coverage-report global numbered totals correction
+
+- Workflow 9378 / run 52140437718 passed the Lean build and all clause/queue checks but found the global numbered-clause summary still showed the pre-Section-131 totals. The correct aggregate is 976 MODELLED / 603 PARTIAL (1,579 total), consistent with the per-chapter breakdown. Updated the report in commit `633a31d5fd04436df8f0b3a900585792290e8760`; exact-head reproducibility check pending.
