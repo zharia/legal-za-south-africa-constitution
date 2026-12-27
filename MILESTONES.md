@@ -5739,3 +5739,10 @@ Chapter 13: 112 MODELLED / 0 PARTIAL. Aggregate: 742 MODELLED / 878 PARTIAL / 80
 - Formalised the national/provincial establishment framework: national municipality types, category thresholds, independent boundary authority, B/C power division subject to section 229, equitable/sustainable service consideration, provincial municipality types, establishment under the national framework, monitoring/support and capacity development. Each mandatory limb has a negative witness.
 - Formalised Section 155(7) as permissive and bounded regulatory authority; positive and negative witnesses preserve the Schedule 4/5 scope, effective-performance purpose, municipal executive-authority object and national section 44 condition.
 - All 15 Section 155 numbered records are MODELLED and queue-cleared. Chapter 7: 31 MODELLED / 72 PARTIAL. Global semantic totals: 1,158 MODELLED / 462 PARTIAL / 80 UNASSESSED. Exact-head CI pending; Section 156 is next.
+
+
+## 27 December 2026 — Section 155 verified; Section 156 formalised
+
+- Section 155 passed exact-head workflow 9702 / run 52158454437: all 37 Lean targets and repository guards passed, including Chapter 7 audit, coverage-report reproducibility, global semantic totals and remediation-queue parity.
+- Section 156's nine numbered records are now MODELLED. Added four separate competence-basis witnesses and invalid-basis countermodels; explicit permissive by-law authority; both Section 156(3) conflict branches; the three cumulative Section 156(4) triggers with agreement of both spheres and no-trigger boundaries; and the conditional incidental-power boundary.
+- Chapter 7 now stands at 40 MODELLED / 63 PARTIAL. Global semantic totals: 1,167 MODELLED / 453 PARTIAL / 80 UNASSESSED. Exact-head CI pending; Section 157 is next.
