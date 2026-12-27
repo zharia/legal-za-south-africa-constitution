@@ -5844,3 +5844,9 @@ Chapter 13: 112 MODELLED / 0 PARTIAL. Aggregate: 742 MODELLED / 878 PARTIAL / 80
 
 - Section 167 passed exact-head workflow 9862 / run 52165157126. Chapter 8 now 32 MODELLED / 92 PARTIAL; semantic totals 1,262 MODELLED / 358 PARTIAL / 80 UNASSESSED.
 - Section 168 is active with eight provisional MODELLED records. Added SCA composition and statutory-determination countermodels, appeal-source and connected-issue guards, labour/competition statutory exclusion, and the separate statutory-referral route. Exact-head CI pending.
+
+
+## 27 December 2026 — Section 168 verified; Section 169 opened
+
+- Section 168 passed exact-head workflow 9875 / run 52165702377. Chapter 8 40 MODELLED / 84 PARTIAL; global semantic totals 1,270 MODELLED / 350 PARTIAL / 80 UNASSESSED.
+- Section 169 is active. Strengthened High Court jurisdiction and Division structure witnesses, preserving the enacted Seventeenth Amendment text and the explicit pinned-source discrepancy. Its 12 records remain PARTIAL pending proof-set enforcement and exact-head CI.
