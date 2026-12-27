@@ -1028,7 +1028,9 @@ theorem section91_cabinet_membership_is_explicit
 
 theorem section91_ministers_are_cabinet_members
     (c : Section91Cabinet) (h : c.valid) :
-    c.ministersAreCabinetMembers := h.2.2.2.2
+    c.ministersAreCabinetMembers := by
+  rcases h with ⟨_, _, _, hMinisters, ..⟩
+  exact hMinisters
 
 /-- Appointment and assignment of powers/functions are distinct
 constitutional acts and are each represented explicitly. -/
@@ -1134,7 +1136,9 @@ theorem section91_leader_of_government_business_is_presidentially_appointed_cabi
 
 theorem section91_president_appoints_leader_of_government_business
     (c : Section91Cabinet) (h : c.valid) :
-    c.presidentAppointsLeaderOfGovernmentBusiness := h.2.2.2.2.2.2.2.2.2.2.2.1
+    c.presidentAppointsLeaderOfGovernmentBusiness := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, hAppointment, ..⟩
+  exact hAppointment
 
 /-- Appointment of the leader of government business is constrained to a
 Cabinet member; it need not be a Minister rather than the Deputy President
