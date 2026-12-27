@@ -2773,6 +2773,42 @@ theorem section132_five_mec_council_is_valid :
     section135_valid_mec_schedule2_oath_event_is_valid,
     section132_five_mec_council]
 
+/-- Ten MECs is the inclusive upper boundary under section 132(1). -/
+def section132_ten_mec_council : ProvincialExecutiveCouncilGovernance where
+  members := provincialMECsWithCount section135_valid_mec_appointment 10
+  powersAndFunctionsAssignedByPremier := True
+  premierMayDismissMembers := True
+  collectivelyAccountableToLegislature := True
+  actsInAccordanceWithConstitution := True
+  provincialConstitutionHasBeenPassed := True
+  actsInAccordanceWithProvincialConstitution := True
+  fullAndRegularReports := True
+  provincialLegislatureElectionHeld := False
+  newlyElectedPremierHasAssumedOffice := False
+  executiveCouncilContinues := False
+  nationalEthicsCodePrescribedByNationalLegislation := True
+  compliesWithNationalEthicsCode := True
+  undertakesNoOtherPaidWork := True
+  doesNotActInconsistentlyWithOffice := True
+  doesNotExposeToConflictOfInterestRisk := True
+  doesNotUsePositionForImproperBenefit := True
+  doesNotUseEntrustedInformationForImproperBenefit := True
+
+theorem section132_ten_mec_council_is_valid :
+    section132_ten_mec_council.valid := by
+  simp [ProvincialExecutiveCouncilGovernance.valid,
+    ProvincialMECAppointment.governanceValid,
+    Schedule2OathEvent.valid,
+    Schedule2OathCommitment.matchesOffice,
+    Schedule2OathCommitment.compliant,
+    ExecutiveOfficeOathCommitment.compliant,
+    Schedule2Invocation.valid,
+    section135_valid_mec_schedule2_oath_event,
+    provincialMECsWithCount, provincialMECsWithIds,
+    mkProvincialMECAppointment, section135_valid_mec_appointment,
+    section135_valid_mec_schedule2_oath_event_is_valid,
+    section132_ten_mec_council]
+
 /-- Four MECs are insufficient, even if every listed member otherwise
 satisfies the appointment and legislature-membership requirements. -/
 def section132_four_mec_council : ProvincialExecutiveCouncilGovernance where
@@ -3058,6 +3094,22 @@ theorem section133_no_provincial_constitution_council_is_valid :
     mkProvincialMECAppointment, section135_valid_mec_appointment,
     section135_valid_mec_schedule2_oath_event_is_valid,
     section133_no_provincial_constitution_council]
+
+/-- Section 133(3)(b): full and regular reporting is an independent
+obligation; constitutional compliance cannot substitute for missing reports. -/
+def section133_council_without_full_regular_reports :
+    ProvincialExecutiveCouncilGovernance :=
+  { section133_no_provincial_constitution_council with
+    fullAndRegularReports := False }
+
+theorem section133_council_without_full_regular_reports_is_invalid :
+    ¬ section133_council_without_full_regular_reports.valid := by
+  intro h
+  have hReports :=
+    (section133_constitutional_compliance_and_regular_reports
+      section133_council_without_full_regular_reports h).2.2
+  change False at hReports
+  exact hReports
 
 /-- Where a provincial constitution has been passed, failure to act in
 accordance with it invalidates the section 133 governance model. -/
