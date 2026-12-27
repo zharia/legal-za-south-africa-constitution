@@ -2509,3 +2509,9 @@ This entry supersedes the earlier Section 130 pending-CI notes.
 - All eight Section 140 numbered records are now MODELLED. The model distinguishes the two writing triggers, requires countersignature only for written decisions concerning another MEC's assigned function, preserves the unwritten/untriggered boundary, and models subordinate-instrument public access and conditional tabling/approval duties.
 - Updated counts: Chapter 6 240 MODELLED / 48 PARTIAL; numbered corpus 1,038 MODELLED / 541 PARTIAL; semantic register 1,079 MODELLED / 541 PARTIAL / 80 UNASSESSED. Chapters 5–13 retain 494 PARTIAL numbered records.
 - Section 141 is the next active unit. Continue on master; preserve HISTORICAL_SOURCE_ONLY and all source defects.
+
+
+### Section 141 active: separate no-confidence consequences
+
+- Section 141's strict-majority, non-empty membership, vote bounds and exclusive target model was already present. Added a Premier-targeted minimum-majority positive witness and a countermodel rejecting mere Council reconstitution when the Premier is the target. Audit rows now distinguish the Council-only and Premier-targeted consequences; per-clause validator and queue entries are updated.
+- Section 141 remains PARTIAL pending exact-head CI. Verify the Section 140 coverage close-out run 9519, then rerun on the latest Section 141 head.
