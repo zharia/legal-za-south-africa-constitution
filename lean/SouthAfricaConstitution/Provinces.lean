@@ -5766,6 +5766,81 @@ member). Each exclusion is represented separately, including both limbs of
 the paid-state-service trigger, its two exceptions, the three incompatible
 memberships, and the temporal and procedural elements of the criminal
 disqualification. -/
+/--
+A source-faithful refinement of the criminal disqualification in
+Constitution section 106(1)(e). The numeric sentence length is kept explicit
+so that the strict "more than 12 months" boundary is machine-checkable.
+The appeal-finality gate models the rule that a person is not regarded as
+having been sentenced until an appeal is determined or the appeal period
+expires. The five-year tail begins only after completion of the sentence.
+-/
+structure Section106CriminalRecord where
+  convictionAfterSectionTookEffect : Prop
+  sentenceMonths : Nat
+  sentenceHasOptionOfFine : Prop
+  conductIsDomesticOrEquivalentForeign : Prop
+  appealDeterminedOrTimeExpired : Prop
+  sentenceCompleted : Prop
+  yearsSinceSentenceCompleted : Nat
+
+def Section106CriminalRecord.disqualified
+    (r : Section106CriminalRecord) : Prop :=
+  r.convictionAfterSectionTookEffect ∧
+  r.sentenceMonths > 12 ∧
+  ¬ r.sentenceHasOptionOfFine ∧
+  r.conductIsDomesticOrEquivalentForeign ∧
+  r.appealDeterminedOrTimeExpired ∧
+  ¬ (r.sentenceCompleted ∧ r.yearsSinceSentenceCompleted ≥ 5)
+
+def section106_criminal_record_base : Section106CriminalRecord where
+  convictionAfterSectionTookEffect := True
+  sentenceMonths := 13
+  sentenceHasOptionOfFine := False
+  conductIsDomesticOrEquivalentForeign := True
+  appealDeterminedOrTimeExpired := True
+  sentenceCompleted := True
+  yearsSinceSentenceCompleted := 4
+
+theorem section106_thirteen_month_sentence_is_within_disqualification :
+    section106_criminal_record_base.disqualified := by
+  norm_num [Section106CriminalRecord.disqualified,
+    section106_criminal_record_base]
+
+def section106_exactly_twelve_months : Section106CriminalRecord :=
+  { section106_criminal_record_base with sentenceMonths := 12 }
+
+theorem section106_twelve_month_sentence_is_not_more_than_twelve :
+    ¬ section106_exactly_twelve_months.disqualified := by
+  norm_num [Section106CriminalRecord.disqualified,
+    section106_exactly_twelve_months, section106_criminal_record_base]
+
+def section106_appeal_pending : Section106CriminalRecord :=
+  { section106_criminal_record_base with
+    appealDeterminedOrTimeExpired := False }
+
+theorem section106_pending_appeal_precludes_sentence_disqualification :
+    ¬ section106_appeal_pending.disqualified := by
+  norm_num [Section106CriminalRecord.disqualified,
+    section106_appeal_pending, section106_criminal_record_base]
+
+def section106_fine_option_available : Section106CriminalRecord :=
+  { section106_criminal_record_base with sentenceHasOptionOfFine := True }
+
+theorem section106_fine_option_precludes_sentence_disqualification :
+    ¬ section106_fine_option_available.disqualified := by
+  norm_num [Section106CriminalRecord.disqualified,
+    section106_fine_option_available, section106_criminal_record_base]
+
+def section106_disqualification_ends_at_five_years :
+    Section106CriminalRecord :=
+  { section106_criminal_record_base with yearsSinceSentenceCompleted := 5 }
+
+theorem section106_five_year_boundary_ends_disqualification :
+    ¬ section106_disqualification_ends_at_five_years.disqualified := by
+  norm_num [Section106CriminalRecord.disqualified,
+    section106_disqualification_ends_at_five_years,
+    section106_criminal_record_base]
+
 structure ProvincialLegislatureMembership where
   citizenAndQualifiedToVoteForNationalAssembly : Prop
   appointedByState : Prop

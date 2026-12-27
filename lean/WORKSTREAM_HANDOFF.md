@@ -2242,3 +2242,13 @@ Chapter 5's numbered-clause formalisation is now closed at the stated source-bou
 - Exact-head CI is required before treating this close-out as validated. Schedule 1A geometry, amendment commencement evidence, particular implementing Acts, real transfers, current-law currency, applicable legislation, precedent and independent legal review remain external.
 
 Next canonical target: Section 104, provincial legislative authority.
+
+
+## 27 December 2026 — Section 106 criminal-disqualification refinement
+
+- Reconciled the Chapter 5 close-out against the exact audit: all 97 numbered clauses in Sections 83–102 are MODELLED. The source-heading defect for Section 95 is preserved and explicitly mapped to its canonical provision.
+- Began the next Chapter 6 target, Section 106. Its existing ProvincialLegislatureMembership model represents voter qualification, paid-State-service exclusions and exceptions, incompatible legislative memberships, insolvency, court declaration, criminal disqualification, the candidacy exception, exhaustive membership-loss grounds and the national-legislation vacancy rule.
+- Added a separate numeric criminal-record refinement so the strict sentence threshold is explicit: more than 12 months, no option of a fine, domestic or equivalent foreign conduct, post-commencement conviction, appeal finality, and expiry only five years after sentence completion.
+- Added machine-checked witnesses at the 12/13-month boundary, pending-appeal condition, fine-option exclusion and five-year expiry boundary.
+- Section 106 remains PARTIAL / HISTORICAL_SOURCE_ONLY pending clause-level proof/validator integration and authoritative reconciliation of the cross-referenced electoral qualification, compatibility declarations, applicable national legislation and fact-dependent statuses. No current-law certification is claimed.
+- Chapter 6 remains 32 MODELLED / 256 PARTIAL until the Section 106 audit is closed. Next canonical target: finish Section 106, then proceed to Section 107.
