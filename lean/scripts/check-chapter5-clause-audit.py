@@ -65,7 +65,7 @@ def main() -> None:
             fail(f"line {line}: source range outside en/05.md")
         if row["source_file"] != "en/05.md":
             fail(f"line {line}: unexpected source file")
-        expected_class = "MODELLED" if row["section"] in ("83", "84", "85", "86", "87", "88", "89", "90", "91", "92") else "PARTIAL"
+        expected_class = "MODELLED" if row["section"] in ("83", "84", "85", "86", "87", "88", "89", "90", "91", "92", "93") else "PARTIAL"
         if row["coverage_class"] != expected_class:
             fail(f"line {line}: expected {expected_class} for section {row['section']}, found {row['coverage_class']}")
         if row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
@@ -361,6 +361,26 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: Section 92 must preserve conditional assignment responsibility, both accountability forms, constitutional conduct and full/regular reporting")
+        elif row["section"] == "93":
+            required = {
+                "DeputyMinisterAppointments", "DeputyMinisterAppointments.valid",
+                "section93_all_constraints_follow_from_validity",
+                "section93_president_has_deputy_minister_appointment_power",
+                "section93_president_may_dismiss_deputy_ministers",
+                "section93_deputy_ministers_assist_cabinet_members",
+                "section93_outside_deputy_ministers_are_accountable",
+                "section93_deputy_minister_count_is_partitioned_by_assembly_status",
+                "section93_at_most_two_deputy_ministers_from_outside",
+                "section93_unbounded_assembly_deputy_minister_witness",
+                "section93_any_assembly_deputy_minister_count_is_permitted",
+                "section93_two_outside_deputy_ministers_is_valid",
+                "section93_no_deputy_ministers_is_valid",
+                "section93_mixed_deputy_minister_appointments_is_valid",
+                "section93_unreconciled_deputy_minister_count_is_invalid",
+                "section93_three_outside_deputy_ministers_is_invalid",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 93 must preserve appointment, purpose, dismissal, count limits and conditional accountability")
         for declaration in declarations:
             if declaration not in lean_text:
                 fail(f"line {line}: referenced Lean declaration is missing: {declaration}")
@@ -368,9 +388,9 @@ def main() -> None:
     if seen != set(index_by_key):
         fail("audit does not cover the exact indexed Chapter 5 clause set")
     counts = Counter(row["coverage_class"] for row in audit)
-    if counts != Counter({"MODELLED": 56, "PARTIAL": 41}):
+    if counts != Counter({"MODELLED": 60, "PARTIAL": 37}):
         fail(f"unexpected Chapter 5 classification baseline: {counts}")
-    print("Validated all 97 Chapter 5 clauses: 56 modelled (Sections 83–92), 41 partial; historical-source-only.")
+    print("Validated all 97 Chapter 5 clauses: 60 modelled (Sections 83–93), 37 partial; historical-source-only.")
 
 
 if __name__ == "__main__":

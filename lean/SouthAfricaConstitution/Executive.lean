@@ -1470,6 +1470,21 @@ def DeputyMinisterAppointments.valid (d : DeputyMinisterAppointments) : Prop :=
   (0 < d.appointedFromOutsideAssembly →
     d.accountableToParliamentWhenAppointedFromOutside)
 
+/-- Parent-level projection: validity preserves the presidential
+appointment/dismissal powers, exact count partition, outside-Assembly ceiling,
+and the conditional assistance and accountability duties. -/
+theorem section93_all_constraints_follow_from_validity
+    (d : DeputyMinisterAppointments) (h : d.valid) :
+    d.presidentHasPowerToAppoint ∧
+    d.totalDeputyMinistersAppointed =
+      d.appointedFromAssembly + d.appointedFromOutsideAssembly ∧
+    d.appointedFromOutsideAssembly ≤ 2 ∧
+    d.mayBeDismissedByPresident ∧
+    (0 < d.totalDeputyMinistersAppointed →
+      d.appointmentsAreForAssistingCabinetMembers) ∧
+    (0 < d.appointedFromOutsideAssembly →
+      d.accountableToParliamentWhenAppointedFromOutside) := h
+
 /-- Section 96: Cabinet members and Deputy Ministers are subject to the
 statutory ethics code and the express conflict/enrichment prohibitions. -/
 structure ExecutiveEthics where
