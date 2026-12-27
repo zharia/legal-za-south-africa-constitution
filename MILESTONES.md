@@ -5941,3 +5941,8 @@ Sections 179–180 are the remaining Chapter 8 target. The formal model now sepa
 ## 27 December 2026 — Chapter 8 clause audit provisionally complete
 
 Sections 179 and 180 have been added to the clause audit, proof validator, canonical coverage register and remediation-queue accounting. The 124 Chapter 8 numbered records are provisionally MODELLED, with no PARTIAL numbered records. The coverage report's exact reproducibility and current-head CI remain the acceptance gates. The active scope is Constitution plus enacted constitutional amendments only; all other Acts and instruments are excluded.
+
+
+## 27 December 2026 — Chapter 9 formalisation checkpoint
+
+Sections 181, 182 and 184 have been provisionally formalised with clause-specific proof sets; Section 183 remains a modelled unnumbered provision. Chapter 9 is 30 MODELLED / 54 PARTIAL, and the global semantic register is 1,384 MODELLED / 236 PARTIAL / 80 UNASSESSED. Section 185 is next. External Acts and instruments remain out of scope.
