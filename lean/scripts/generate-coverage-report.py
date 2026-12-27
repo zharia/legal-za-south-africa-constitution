@@ -140,7 +140,7 @@ def render() -> str:
     if len(chapter7_audit) != 103:
         raise SystemExit(f"Expected 103 Chapter 7 clause audit rows, found {len(chapter7_audit)}")
     chapter7_classes = Counter(r["coverage_class"] for r in chapter7_audit)
-    if chapter7_classes != Counter({"MODELLED": 60, "PARTIAL": 43}):
+    if chapter7_classes != Counter({"MODELLED": 63, "PARTIAL": 40}):
         raise SystemExit(f"Unexpected Chapter 7 clause audit classification: {chapter7_classes}")
     if len(chapter8_audit) != 124:
         raise SystemExit(f"Expected 124 Chapter 8 clause audit rows, found {len(chapter8_audit)}")
@@ -191,7 +191,7 @@ def render() -> str:
         raise SystemExit("Section index contains duplicate or missing section numbers")
     if any(r["semantic_assessment"] != "UNASSESSED" for r in sections):
         raise SystemExit("Section heading records must remain UNASSESSED")
-    if Counter(r["semantic_assessment"] for r in clauses) != Counter({"MODELLED": 1187, "PARTIAL": 433, "UNASSESSED": 80}):
+    if Counter(r["semantic_assessment"] for r in clauses) != Counter({"MODELLED": 1190, "PARTIAL": 430, "UNASSESSED": 80}):
         raise SystemExit("Clause assessment counts differ from the Chapter 14 audit baseline")
 
     by_source = Counter(r["source_file"] for r in clauses)
@@ -332,7 +332,7 @@ def render() -> str:
         "|---|---:|",
         f"| Partially modelled | {chapter7_classes['PARTIAL']} |",
         "",
-        "Chapter 7 numbered clauses in sections 151–164 are linked to the LocalGovernment model. The audit covers municipal status and objects, developmental duties, establishment, powers and functions, councils, internal procedures, publication of by-laws and organised local government. Section 163 now has an explicit statutory-framework predicate for section 76 enactment, recognition of municipal organisations and the three required participation procedures. Sixty Chapter 7 records (Sections 151–158) are MODELLED with clause-specific positive/negative proof witnesses; the remaining 43 Chapter 7 numbered records remain PARTIAL and HISTORICAL_SOURCE_ONLY. Sections 161 and 164 also have unnumbered operative-text records reconciled to MunicipalCouncilPrivilegeFramework.authorised and ResidualLocalGovernmentLegislation.authorisedPrescription; both are MODELLED at source-to-model scope.",
+        "Chapter 7 numbered clauses in sections 151–164 are linked to the LocalGovernment model. The audit covers municipal status and objects, developmental duties, establishment, powers and functions, councils, internal procedures, publication of by-laws and organised local government. Section 163 now has an explicit statutory-framework predicate for section 76 enactment, recognition of municipal organisations and the three required participation procedures. Sixty-three Chapter 7 records (Sections 151–159) are MODELLED with clause-specific positive/negative proof witnesses; the remaining 40 Chapter 7 numbered records remain PARTIAL and HISTORICAL_SOURCE_ONLY. Sections 161 and 164 also have unnumbered operative-text records reconciled to MunicipalCouncilPrivilegeFramework.authorised and ResidualLocalGovernmentLegislation.authorisedPrescription; both are MODELLED at source-to-model scope.",
         "",
         "## Chapter 8 clause audit",
         "",
