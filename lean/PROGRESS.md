@@ -11181,3 +11181,13 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 
 - Exact-head workflow 9924 / run 52168021992 passed on commit ae0aa2b5256f1a7372f6cd41f0e754b451cba74a. All 37 Lean targets compiled; Chapter 8 validated 62 MODELLED / 62 PARTIAL; generated report was reproducible; 243 section records and 1,700 clause/text records validated; six source-heading defects remain explicit; global totals were 1,292 MODELLED / 328 PARTIAL / 80 UNASSESSED; remediation queue parity passed at 328 PARTIAL.
 - Section 172 is closed at clause level. Section 173 is next and is unnumbered operative text, already MODELLED in canonical coverage. Strengthen its source-to-model proof trace for the three named superior courts, both inherent powers (process regulation and common-law development), and the interests-of-justice condition; do not invent numbered subclauses.
+
+
+## 27 December 2026 — Scope reset and Section 173 formalisation
+
+- The active workstream is explicitly confined to the Constitution of the Republic of South Africa, 1996, and enacted constitutional amendments. Ordinary Acts, subordinate legislation, unrelated instruments, case law, judicial commentary, policy and administrative practice are not research targets. Constitutional references to external laws remain bounded dependencies; they do not open separate audits.
+- Section 173 source text (English corpus `en/08.md:141`) is an unnumbered operative provision substituted by the Seventeenth Amendment. It remains an unnumbered record; no artificial clause numbering has been introduced.
+- Added a closed `Section173Court` type for the Constitutional Court, Supreme Court of Appeal and High Court of South Africa, and a `Section173Authority` model with separate process-regulation and common-law-development powers. Each named court has an explicit positive authority witness. Either power, when exercised, requires consideration of the interests of justice.
+- Added positive witnesses for each power and negative witnesses for exercising either power without the interests-of-justice consideration. Preserved the distinction between possession of inherent power and a duty to exercise it in every case.
+- Updated U077 in `UNNUMBERED_TEXT_REGISTER.tsv` with the complete declaration trace and strengthened `check-unnumbered-text-register.py` to require the new Section 173 proof set. Exact-head CI is pending; Section 173 is not yet closed.
+- Updated README, AGENTS and Golden Path to make the Constitution-and-enacted-amendments-only boundary controlling and to remove stale unrelated statutory-audit material from the public project status. Next: run full CI, resolve any Lean/guard failures, close U077 only after exact-head verification, then proceed to Section 174.
