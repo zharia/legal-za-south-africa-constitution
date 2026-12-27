@@ -144,8 +144,6 @@ theorem section104_legislative_authority_is_vested_in_provincial_legislature
     (h : a.valid) :
     a.legislativeAuthorityVestedInProvincialLegislature := h.1
 
-/-- Section 104(1)(b)(i): provincial legislative authority extends to
-matters within Schedule 4. -/
 /-- Section 104(1)(a): a provincial legislature may pass a constitution
 for its province or amend one passed in accordance with sections 142 and 143. -/
 theorem section104_may_pass_or_amend_provincial_constitution
