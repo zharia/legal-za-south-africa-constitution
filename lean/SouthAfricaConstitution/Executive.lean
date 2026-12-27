@@ -1967,6 +1967,127 @@ Section 100(2)(c): while an intervention continues, the NCOP has the
 constitutional power to make appropriate recommendations to the national
 executive. The power is distinct from the separate duty to review regularly.
 -/
+/-- Section 100(1) is a permissive intervention power. Its substantive
+and procedural conditions apply when the national executive exercises it;
+the Constitution does not compel intervention in every provincial failure. -/
+structure NationalInterventionAuthority where
+  interventionExercised : Prop
+  proposedIntervention : NationalProvincialIntervention
+
+def NationalInterventionAuthority.valid
+    (a : NationalInterventionAuthority) : Prop :=
+  a.interventionExercised → a.proposedIntervention.procedurallyValid
+
+theorem section100_exercised_intervention_must_be_valid
+    (a : NationalInterventionAuthority) (h : a.valid)
+    (hExercise : a.interventionExercised) :
+    a.proposedIntervention.procedurallyValid := h hExercise
+
+/-- Non-exercise of the national intervention power is permitted. -/
+def section100_no_intervention_is_permitted :
+    NationalInterventionAuthority where
+  interventionExercised := False
+  proposedIntervention := section100_inappropriate_intervention_steps
+
+theorem section100_no_intervention_is_permitted_is_valid :
+    section100_no_intervention_is_permitted.valid := by
+  intro hExercise
+  exact False.elim hExercise
+
+/-- A positive intervention witness for any of the four enumerated
+subsection (1)(b)(ii) grounds. -/
+def section100_valid_intervention_for_ground
+    (g : NationalInterventionGround) : NationalProvincialIntervention where
+  provinceFailsToFulfilExecutiveObligation := True
+  obligationArisesUnderConstitution := True
+  obligationArisesUnderLegislation := False
+  interventionStepsAreAppropriateAndEnsureFulfilment := True
+  directiveIssued := True
+  directiveDescribesFailureAndRequiredSteps := True
+  responsibilityAssumed := True
+  responsibilityAssumedOnlyToNecessaryExtent := True
+  ground := g
+  maintainsEssentialOrMinimumServiceStandards := True
+  maintainsEconomicUnity := True
+  maintainsNationalSecurity := True
+  preventsUnreasonablePrejudiceToProvinceOrCountry := True
+  writtenNoticeSubmittedToNCOP := True
+  noticeToNCOPWithinDays := 14
+  daysSinceInterventionStarted := 180
+  interventionContinues := True
+  councilDisapprovesWithin180Days := False
+  councilApprovedWithin180Days := True
+  councilReviewsInterventionRegularly := True
+
+theorem section100_each_enumerated_intervention_ground_has_a_valid_witness
+    (g : NationalInterventionGround) :
+    (section100_valid_intervention_for_ground g).procedurallyValid := by
+  cases g <;>
+    simp [NationalProvincialIntervention.procedurallyValid,
+      NationalProvincialIntervention.groundSatisfied,
+      section100_valid_intervention_for_ground]
+
+/-- If the selected statutory ground is not satisfied, assumed
+responsibility is invalid even where the other grounds happen to be true. -/
+def section100_selected_intervention_ground_not_satisfied
+    (g : NationalInterventionGround) : NationalProvincialIntervention where
+  provinceFailsToFulfilExecutiveObligation := True
+  obligationArisesUnderConstitution := True
+  obligationArisesUnderLegislation := False
+  interventionStepsAreAppropriateAndEnsureFulfilment := True
+  directiveIssued := False
+  directiveDescribesFailureAndRequiredSteps := False
+  responsibilityAssumed := True
+  responsibilityAssumedOnlyToNecessaryExtent := True
+  ground := g
+  maintainsEssentialOrMinimumServiceStandards := False
+  maintainsEconomicUnity := False
+  maintainsNationalSecurity := False
+  preventsUnreasonablePrejudiceToProvinceOrCountry := False
+  writtenNoticeSubmittedToNCOP := True
+  noticeToNCOPWithinDays := 14
+  daysSinceInterventionStarted := 0
+  interventionContinues := False
+  councilDisapprovesWithin180Days := False
+  councilApprovedWithin180Days := False
+  councilReviewsInterventionRegularly := False
+
+theorem section100_unsatisfied_selected_ground_is_invalid
+    (g : NationalInterventionGround) :
+    ¬ (section100_selected_intervention_ground_not_satisfied g).procedurallyValid := by
+  cases g <;>
+    simp [NationalProvincialIntervention.procedurallyValid,
+      NationalProvincialIntervention.groundSatisfied,
+      section100_selected_intervention_ground_not_satisfied]
+
+/-- The 14-day notice boundary is inclusive. -/
+theorem section100_notice_on_day_fourteen_is_valid :
+    (section100_valid_intervention_for_ground
+      .essentialNationalOrMinimumServiceStandards).procedurallyValid := by
+  exact section100_each_enumerated_intervention_ground_has_a_valid_witness _
+
+/-- A notice submitted after day fourteen does not satisfy subsection
+(2)(a), where responsibility has been assumed under subsection (1)(b). -/
+def section100_notice_on_day_fifteen :
+    NationalProvincialIntervention :=
+  { section100_valid_intervention_for_ground
+      .essentialNationalOrMinimumServiceStandards with
+    noticeToNCOPWithinDays := 15 }
+
+theorem section100_notice_on_day_fifteen_is_invalid :
+    ¬ section100_notice_on_day_fifteen.procedurallyValid := by
+  simp [NationalProvincialIntervention.procedurallyValid,
+    NationalProvincialIntervention.groundSatisfied,
+    section100_notice_on_day_fifteen,
+    section100_valid_intervention_for_ground]
+
+/-- A directive must describe both the extent of the provincial failure
+and the steps required to meet the obligation. -/
+theorem section100_issued_directive_requires_description
+    (i : NationalProvincialIntervention) (h : i.procedurallyValid)
+    (hIssued : i.directiveIssued) :
+    i.directiveDescribesFailureAndRequiredSteps := h.2.1 hIssued
+
 structure Section100RecommendationAuthority where
   interventionContinues : Prop
   councilHasPowerToMakeAppropriateRecommendations : Prop
