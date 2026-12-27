@@ -539,6 +539,34 @@ theorem section196_provincial_removal_duty_requires_written_notification :
     section196_provincial_removal_without_premier_notification,
     section196_provincial_commissioner_before_removal_resolution]
 
+
+def section196_removal_without_relevant_committee_finding :
+    PublicServiceCommissionerTenure :=
+  { section196_provincial_commissioner_before_removal_resolution with
+    committeeBelongsToNationalOrRelevantProvincialLegislature := False }
+
+theorem section196_removal_requires_relevant_legislative_committee_finding :
+    ¬ section196_removal_without_relevant_committee_finding.valid := by
+  simp [PublicServiceCommissionerTenure.valid,
+    section196_removal_without_relevant_committee_finding,
+    section196_provincial_commissioner_before_removal_resolution]
+
+def section196_removal_resolution_without_majority :
+    PublicServiceCommissionerTenure :=
+  { section196_provincial_commissioner_before_removal_resolution with
+    nominatedByPremier := False
+    removalResolutionAdopted := True
+    removalResolutionVotes := 40
+    totalRelevantLegislatureMembers := 80
+    premierProvidesWrittenRemovalNotification := False
+    presidentRemovesAfterResolutionOrPremierNotice := False }
+
+theorem section196_removal_resolution_requires_majority :
+    ¬ section196_removal_resolution_without_majority.valid := by
+  simp [PublicServiceCommissionerTenure.valid,
+    section196_removal_resolution_without_majority,
+    section196_provincial_commissioner_before_removal_resolution]
+
 /-- Section 196(13): provincial commissioners nominated under
 subsection (7)(b) may exercise Commission powers/functions in their
 provinces to the extent prescribed by national legislation. The authority
