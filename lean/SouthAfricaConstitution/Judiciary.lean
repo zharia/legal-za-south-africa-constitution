@@ -3127,6 +3127,30 @@ theorem section171_court_procedure_is_governed_by_national_law
     p.allCourtsFunctionUnderNationalLegislation ∧
       p.rulesAndProceduresProvidedByNationalLegislation := h
 
+/-- Section 171 positive witness: both the functioning of every court
+and the provision of its rules and procedures are grounded in national
+legislation. -/
+def section171_valid_court_procedure_framework : CourtProcedureFramework where
+  allCourtsFunctionUnderNationalLegislation := True
+  rulesAndProceduresProvidedByNationalLegislation := True
+
+theorem section171_valid_court_procedure_framework_is_valid :
+    section171_valid_court_procedure_framework.valid := by
+  simp [CourtProcedureFramework.valid,
+    section171_valid_court_procedure_framework]
+
+theorem section171_courts_must_function_under_national_legislation :
+    ¬ { section171_valid_court_procedure_framework with
+        allCourtsFunctionUnderNationalLegislation := False }.valid := by
+  simp [CourtProcedureFramework.valid,
+    section171_valid_court_procedure_framework]
+
+theorem section171_rules_and_procedures_require_national_legislation :
+    ¬ { section171_valid_court_procedure_framework with
+        rulesAndProceduresProvidedByNationalLegislation := False }.valid := by
+  simp [CourtProcedureFramework.valid,
+    section171_valid_court_procedure_framework]
+
 /-- Section 172(1): inconsistency requires invalidity to the extent of
 inconsistency; remedial tailoring remains discretionary. -/
 theorem section172_constitutional_remedy_obligations
