@@ -73,7 +73,7 @@ def main() -> None:
             fail(f"line {line}: source range outside en/06.md")
         if row["source_file"] != "en/06.md":
             fail(f"line {line}: unexpected source file")
-        expected_class = "MODELLED" if row["section"] in ("103", "104", "105", "106", "107", "108", "109", "110", "111", "112", "113", "114", "115", "116", "117", "118", "119", "120", "121", "122", "123", "124", "125", "126") else "PARTIAL"
+        expected_class = "MODELLED" if row["section"] in ("103", "104", "105", "106", "107", "108", "109", "110", "111", "112", "113", "114", "115", "116", "117", "118", "119", "120", "121", "122", "123", "124", "125", "126", "127") else "PARTIAL"
         if row["coverage_class"] != expected_class:
             fail(f"line {line}: expected {expected_class} for section {row['section']}, found {row['coverage_class']}")
         declarations = [d.strip() for d in row["lean_declarations"].split(";") if d.strip()]
@@ -173,6 +173,27 @@ def main() -> None:
             required = required_by_clause.get(row["clause_path"], set())
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: Section 120 clause-specific money-Bill proof coverage is missing")
+        if row["section"] == "127":
+            required_by_clause = {
+                "1": {"PremierFunctionAuthority", "PremierFunctionExercise.valid",
+                      "section127_premier_function_requires_constitutional_or_legislative_source",
+                      "section127_other_entrusted_function_exercise_is_valid",
+                      "section127_premier_function_without_source_is_invalid"},
+                "2": {"premier_has_six_enumerated_function_classes",
+                      "premier_enumerated_function_classes_are_distinct",
+                      "section127_premier_function_catalogue_is_exhaustive"},
+                "2.1": {"section127_assent_and_signing_is_enumerated"},
+                "2.2": {"section127_bill_reconsideration_is_enumerated"},
+                "2.3": {"section127_constitutional_court_referral_is_enumerated"},
+                "2.4": {"section127_extraordinary_sitting_is_enumerated"},
+                "2.5": {"section127_commission_of_inquiry_is_enumerated"},
+                "2.6": {"section127_referendum_power_is_enumerated",
+                        "section127_referendum_must_follow_national_legislation",
+                        "section127_referendum_contrary_to_national_legislation_is_invalid"},
+            }
+            required = required_by_clause.get(row["clause_path"], set())
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 127 clause {row['clause_path']} is missing its source-domain, catalogue or function-specific proof coverage")
         if row["section"] == "121":
             required_by_clause = {
                 "1": {"ProvincialBillReconsideration.valid",
@@ -486,7 +507,7 @@ def main() -> None:
 
     if seen != set(index_by_key):
         fail("audit does not cover the exact indexed Chapter 6 clause set")
-    print("Validated all 288 Chapter 6 clauses: 153 modelled (Sections 103–126), 135 partial; historical-source-only.")
+    print("Validated all 288 Chapter 6 clauses: 161 modelled (Sections 103–127), 127 partial; historical-source-only.")
 
 
 if __name__ == "__main__":
