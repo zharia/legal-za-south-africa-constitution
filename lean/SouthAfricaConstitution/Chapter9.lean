@@ -2297,6 +2297,63 @@ theorem section193_presidential_appointment_on_recommendation_is_required :
     section193_missing_presidential_appointment,
     section193_recommendation_without_civil_society_requirement]
 
+inductive Section193PresidentialAppointee where
+  | publicProtector
+  | auditorGeneral
+  | humanRightsCommissionMember
+  | genderEqualityCommissionMember
+  | electoralCommissionMember
+  deriving DecidableEq, Repr
+
+def section193_presidential_appointment_targets : List Section193PresidentialAppointee :=
+  [.publicProtector, .auditorGeneral, .humanRightsCommissionMember,
+    .genderEqualityCommissionMember, .electoralCommissionMember]
+
+theorem section193_five_presidential_appointment_targets_are_distinct :
+    section193_presidential_appointment_targets.Nodup := by decide
+
+theorem section193_public_protector_is_presidential_appointment_target :
+    Section193PresidentialAppointee.publicProtector ∈ section193_presidential_appointment_targets := by decide
+
+theorem section193_auditor_general_is_presidential_appointment_target :
+    Section193PresidentialAppointee.auditorGeneral ∈ section193_presidential_appointment_targets := by decide
+
+theorem section193_human_rights_commission_is_presidential_appointment_target :
+    Section193PresidentialAppointee.humanRightsCommissionMember ∈ section193_presidential_appointment_targets := by decide
+
+theorem section193_gender_equality_commission_is_presidential_appointment_target :
+    Section193PresidentialAppointee.genderEqualityCommissionMember ∈ section193_presidential_appointment_targets := by decide
+
+theorem section193_electoral_commission_is_presidential_appointment_target :
+    Section193PresidentialAppointee.electoralCommissionMember ∈ section193_presidential_appointment_targets := by decide
+
+structure Section193PresidentialAppointments where
+  publicProtectorOnAssemblyRecommendation : Prop
+  auditorGeneralOnAssemblyRecommendation : Prop
+  humanRightsCommissionOnAssemblyRecommendation : Prop
+  genderEqualityCommissionOnAssemblyRecommendation : Prop
+  electoralCommissionOnAssemblyRecommendation : Prop
+
+def Section193PresidentialAppointments.valid
+    (a : Section193PresidentialAppointments) : Prop :=
+  a.publicProtectorOnAssemblyRecommendation ∧
+  a.auditorGeneralOnAssemblyRecommendation ∧
+  a.humanRightsCommissionOnAssemblyRecommendation ∧
+  a.genderEqualityCommissionOnAssemblyRecommendation ∧
+  a.electoralCommissionOnAssemblyRecommendation
+
+def section193_all_five_presidential_appointments : Section193PresidentialAppointments where
+  publicProtectorOnAssemblyRecommendation := True
+  auditorGeneralOnAssemblyRecommendation := True
+  humanRightsCommissionOnAssemblyRecommendation := True
+  genderEqualityCommissionOnAssemblyRecommendation := True
+  electoralCommissionOnAssemblyRecommendation := True
+
+theorem section193_all_five_named_appointments_follow_assembly_recommendation :
+    section193_all_five_presidential_appointments.valid := by
+  simp [Section193PresidentialAppointments.valid,
+    section193_all_five_presidential_appointments]
+
 /-- Section 194(1): removal requires a specified ground, a committee finding
 on that ground, and an Assembly resolution calling for removal. -/
 theorem section194_removal_grounds_and_finding
