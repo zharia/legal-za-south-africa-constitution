@@ -16,13 +16,13 @@ The active scope is limited to the Constitution and the eighteen enacted constit
 
 ## Current baseline
 
-Sections 179–180 are closed at clause level. Section 196's expanded commissioner model compiled with all 37 Lean targets and repository guards in workflow [10210](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52185945359) on commit 37b4d16636477a362db57e8314d025b1dfba182d. The Section 196 audit/coverage integration is awaiting exact-head verification.
+Sections 179–180 are closed at clause level. Chapter 10 Sections 195–197 now have 63/63 numbered records MODELLED. Workflow [10237](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52187197311) completed all 37 Lean targets and all Chapter 8–10 clause validators; the corrected generated-report summary is awaiting exact-head verification.
 
 - Canonical inventory: **1,700 clause/text records**, comprising 1,579 numbered clauses and 121 unique unnumbered records (the raw register has 124 spans, including three overlaps).
-- Semantic totals: **1,497 MODELLED / 123 PARTIAL / 80 UNASSESSED**.
+- Semantic totals: **1,501 MODELLED / 119 PARTIAL / 80 UNASSESSED**.
 - Chapter 6: **288 MODELLED / 0 PARTIAL**.
 - Chapter 7: **103 source-audit records MODELLED**.
-- Chapter 8: **124 MODELLED / 0 PARTIAL**. Sections 165–180 are closed at numbered-clause level; Section 173 remains separately reconciled as unnumbered record U077; Section 197 is the next unfinished numbered section.
+- Chapter 8: **124 MODELLED / 0 PARTIAL**. Sections 165–180 are closed at numbered-clause level; Section 173 remains separately reconciled as unnumbered record U077; Section 198 is the next unfinished numbered section.
 - Amendment replay: **101 recorded effects across eighteen enacted constitutional amendment Acts**. This is an instrument-level replay; exhaustive provision-by-provision lineage remains outstanding.
 - Schedules and annexures remain a major unfinished workstream. Schedule coverage and amendment effects must be reconciled to the actual constitutional text, not to ordinary implementing laws.
 
@@ -412,3 +412,8 @@ Exact-head workflow 10202 passed all 37 Lean targets and repository guards on co
 ## Section 196 model refinement — 28 December 2026
 
 The commissioner model now represents the constitutional "a woman or a man" eligibility description, the three alternative removal grounds as separate predicates, the relevant legislative committee finding, strict-majority removal resolutions, and the separate national Assembly and provincial Premier-notification routes to mandatory presidential removal. Positive and negative witnesses cover the newly separated conditions. The Lean proof code passed workflow 10210; the 41-row audit/coverage/queue/report integration is the current exact-head acceptance task. Section 197 is next.
+
+
+## Chapter 10 close-out — 28 December 2026
+
+Sections 195, 196 and 197 now have 63/63 numbered records MODELLED. Section 197's model was rewritten to match the constitutional text exactly, removing imported criteria not stated in that section and splitting the political-neutrality and provincial-responsibility limbs. The current provisional semantic inventory is 1,501 MODELLED / 119 PARTIAL / 80 UNASSESSED. Workflow 10237 compiled all 37 targets and passed the Chapter 8–10 clause validators; a stale report summary was corrected and exact-head verification is pending. Section 198 is next.
