@@ -14,14 +14,14 @@ Out of scope: every other Act, regulation, proclamation, notice, erratum, subord
 
 ## Latest verified baseline
 
-Exact-head workflow [10202](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52185038608) passed all 37 Lean targets and repository guards on commit `2644484d3eba6d2774cbfe4638e26eae23ddf96b`. Chapter 8 (Sections 165–180) and Chapter 9 (Sections 181–194) are closed at numbered-clause level. Sections 183, 189, 191 and 192 remain separately reconciled unnumbered operative provisions.
+Exact-head Lean proof workflow [10210](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52185945359) passed all 37 targets and repository guards on commit 37b4d16636477a362db57e8314d025b1dfba182d. Chapter 8 (Sections 165–180) and Chapter 9 (Sections 181–194) are closed at numbered-clause level. Section 196's new commissioner-eligibility and removal-ground refinements compile; its clause-audit/coverage/queue integration is pending exact-head verification.
 
 - Canonical semantic inventory: **1,700 records — 1,456 MODELLED, 164 PARTIAL, 80 UNASSESSED**.
 - Numbered clause inventory: **1,579 records — 1,415 MODELLED, 164 PARTIAL**.
 - Unnumbered source register: 124 source spans, comprising 44 source-to-model reconciled spans (three overlap numbered audit spans), 78 amendment/commencement notes, one structural caption and one superseded placeholder.
 - Chapter 6: **288/288 numbered clauses MODELLED**.
 - Chapter 7: **103/103 source-audit records MODELLED**.
-- Chapter 8: **124 MODELLED / 0 PARTIAL**. Sections 165–180 are closed at numbered-clause level. Section 173 remains separately reconciled as unnumbered operative-text record U077. Section 196 is next.
+- Chapter 8: **124 MODELLED / 0 PARTIAL**. Sections 165–180 are closed at numbered-clause level. Section 173 remains separately reconciled as unnumbered operative-text record U077. Section 197 is next.
 - Amendment replay: **101 recorded effects across eighteen enacted constitutional amendment Acts**. Only constitutional amendment text is in scope; separate commencement instruments and other external materials are excluded. Exhaustive provision-by-provision final-text concordance remains outstanding.
 - Six known source-heading defects remain explicit in the pinned corpus. They are not silently corrected from the Lean model or a later transcription.
 
@@ -115,3 +115,13 @@ A provision is not complete merely because a Lean declaration exists or a build 
 - Chapter 8 is 124 MODELLED / 0 PARTIAL. Chapter 9 is 84 MODELLED / 0 PARTIAL.
 - Exact-head workflow 10202 passed all 37 Lean targets and repository guards on commit `2644484d3eba6d2774cbfe4638e26eae23ddf96b`. The amendment replay validated 101 effects across all eighteen enacted constitutional amendment Acts.
 - Canonical inventory: 1,456 MODELLED / 164 PARTIAL / 80 UNASSESSED; numbered inventory: 1,415 MODELLED / 164 PARTIAL. These are source-bounded classifications, not legal-currency findings.
+
+
+### Section 196 clause-level formalisation — 28 December 2026
+
+- Expanded the commissioner eligibility model to represent the Constitution's express "a woman or a man" description separately from citizenship, fitness/propriety and relevant knowledge/experience.
+- Replaced the aggregated removal-ground predicate with three explicit alternatives: misconduct, incapacity and incompetence. Added independent incapacity and incompetence witnesses and a countermodel rejecting removal without any listed ground.
+- Added countermodels for absence of the relevant legislative committee finding and failure to obtain a majority; added positive national and provincial removal-route witnesses, including the Premier's written-notification condition.
+- Promoted all 41 Section 196 audit rows to MODELLED with clause-specific declaration sets; removed 41 remediation rows; promoted the corresponding 41 canonical coverage records; extended the Chapter 10 validator and theorem-dependency guard.
+- Updated the report generator, independent semantic coverage checker and generated report for Chapter 10: 59 MODELLED / 4 PARTIAL. Provisional global totals are 1,497 MODELLED / 123 PARTIAL / 80 UNASSESSED; numbered clauses are 1,456 MODELLED / 123 PARTIAL.
+- The Lean proof code passed workflow 10210 (37 targets and repository guards) on commit 37b4d16636477a362db57e8314d025b1dfba182d. The complete audit/coverage/report integration is pending exact-head CI. Section 197 is next.
