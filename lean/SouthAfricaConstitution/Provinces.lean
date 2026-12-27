@@ -6487,6 +6487,75 @@ theorem section145_published_signed_text_must_be_entrusted_for_safekeeping
   rcases h with ⟨_, _, _, _, _, _, _, _, _, _, hCustody, _, _⟩
   exact hCustody hPublished
 
+/-- Premier assent and signature are independently mandatory after
+Constitutional Court certification. -/
+def section145_no_premier_assent_or_signature :
+    ProvincialConstitutionProcedure :=
+  { section145_publication_default_commencement with
+    premierAssentsAndSigns := False }
+
+theorem section145_no_premier_assent_or_signature_is_invalid :
+    ¬ section145_no_premier_assent_or_signature.valid := by
+  simp [ProvincialConstitutionProcedure.valid,
+    section145_no_premier_assent_or_signature,
+    section145_publication_default_commencement,
+    section145_certified_but_unpublished]
+
+/-- Publication without the constitutionally required commencement
+condition does not make the provincial constitution effective. -/
+def section145_publication_without_commencement :
+    ProvincialConstitutionProcedure :=
+  { section145_publication_default_commencement with
+    commencementOnPublicationOrLaterConstitutionalDate := False }
+
+theorem section145_publication_without_commencement_is_invalid :
+    ¬ section145_publication_without_commencement.valid := by
+  simp [ProvincialConstitutionProcedure.valid,
+    section145_publication_without_commencement,
+    section145_publication_default_commencement,
+    section145_certified_but_unpublished]
+
+/-- A later commencement date cannot be earlier than Gazette publication. -/
+def section145_later_date_before_publication :
+    ProvincialConstitutionProcedure :=
+  { section145_publication_default_commencement with
+    constitutionSpecifiedEffectiveDay := some 99
+    actualEffectiveDay := 99 }
+
+theorem section145_later_date_before_publication_is_invalid :
+    ¬ section145_later_date_before_publication.valid := by
+  simp [ProvincialConstitutionProcedure.valid,
+    section145_later_date_before_publication,
+    section145_publication_default_commencement,
+    section145_certified_but_unpublished]
+
+/-- The signed text's conclusive evidentiary status is mandatory. -/
+def section145_signed_text_not_conclusive :
+    ProvincialConstitutionProcedure :=
+  { section145_publication_default_commencement with
+    signedTextConclusiveEvidence := False }
+
+theorem section145_signed_text_not_conclusive_is_invalid :
+    ¬ section145_signed_text_not_conclusive.valid := by
+  simp [ProvincialConstitutionProcedure.valid,
+    section145_signed_text_not_conclusive,
+    section145_publication_default_commencement,
+    section145_certified_but_unpublished]
+
+/-- After Gazette publication, the signed text must be entrusted to the
+Constitutional Court for safekeeping. -/
+def section145_published_text_not_entrusted :
+    ProvincialConstitutionProcedure :=
+  { section145_publication_default_commencement with
+    signedTextEntrustedToConstitutionalCourt := False }
+
+theorem section145_published_text_not_entrusted_is_invalid :
+    ¬ section145_published_text_not_entrusted.valid := by
+  simp [ProvincialConstitutionProcedure.valid,
+    section145_published_text_not_entrusted,
+    section145_publication_default_commencement,
+    section145_certified_but_unpublished]
+
 /-- Section 146: the full Schedule 4 conflict test. Each ground is
 represented independently; the three uniformity/necessity grounds in
 subsection (2) are distinct from the unreasonable-provincial-action ground
