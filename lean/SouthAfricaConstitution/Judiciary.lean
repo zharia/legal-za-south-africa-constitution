@@ -4072,6 +4072,102 @@ theorem section177_two_thirds_boundary_is_sufficient :
     section177_two_thirds_removal_boundary_valid.valid := by
   simp [JudicialRemoval.valid, section177_two_thirds_removal_boundary_valid]
 
+
+/-- Reusable valid removal record for each of the three separate JSC grounds. -/
+def section177_removal_case
+    (incapacity grossIncompetence grossMisconduct : Prop) :
+    JudicialRemoval where
+  JSCFindsIncapacity := incapacity
+  JSCFindsGrossIncompetence := grossIncompetence
+  JSCFindsGrossMisconduct := grossMisconduct
+  nationalAssemblyVotesForRemoval := 267
+  totalNationalAssemblyMembers := 400
+  removalResolutionAdopted := True
+  presidentRemovesJudge := True
+  JSCProcedurePending := False
+  JSCAdvisesSuspension := False
+  presidentSuspendsJudge := False
+
+theorem section177_incapacity_ground_is_sufficient :
+    (section177_removal_case True False False).valid := by
+  simp [section177_removal_case, JudicialRemoval.valid]
+
+theorem section177_gross_incompetence_ground_is_sufficient :
+    (section177_removal_case False True False).valid := by
+  simp [section177_removal_case, JudicialRemoval.valid]
+
+theorem section177_gross_misconduct_ground_is_sufficient :
+    (section177_removal_case False False True).valid := by
+  simp [section177_removal_case, JudicialRemoval.valid]
+
+def section177_removal_without_any_jsc_ground :
+    JudicialRemoval :=
+  section177_removal_case False False False
+
+theorem section177_removal_without_any_jsc_ground_is_invalid :
+    ¬ section177_removal_without_any_jsc_ground.valid := by
+  simp [section177_removal_without_any_jsc_ground,
+    section177_removal_case, JudicialRemoval.valid]
+
+/-- Once a qualifying subsection (1) resolution is adopted, subsection (2)
+makes the President's removal of the judge mandatory. -/
+theorem section177_president_must_remove_after_resolution
+    (r : JudicialRemoval) (h : r.valid)
+    (hResolution : r.removalResolutionAdopted) :
+    r.presidentRemovesJudge := (h.1 hResolution).2.2
+
+def section177_resolution_without_presidential_removal :
+    JudicialRemoval where
+  JSCFindsIncapacity := True
+  JSCFindsGrossIncompetence := False
+  JSCFindsGrossMisconduct := False
+  nationalAssemblyVotesForRemoval := 267
+  totalNationalAssemblyMembers := 400
+  removalResolutionAdopted := True
+  presidentRemovesJudge := False
+  JSCProcedurePending := False
+  JSCAdvisesSuspension := False
+  presidentSuspendsJudge := False
+
+theorem section177_resolution_without_presidential_removal_is_invalid :
+    ¬ section177_resolution_without_presidential_removal.valid := by
+  simp [JudicialRemoval.valid,
+    section177_resolution_without_presidential_removal]
+
+def section177_suspension_without_jsc_advice :
+    JudicialRemoval where
+  JSCFindsIncapacity := False
+  JSCFindsGrossIncompetence := False
+  JSCFindsGrossMisconduct := False
+  nationalAssemblyVotesForRemoval := 0
+  totalNationalAssemblyMembers := 400
+  removalResolutionAdopted := False
+  presidentRemovesJudge := False
+  JSCProcedurePending := True
+  JSCAdvisesSuspension := False
+  presidentSuspendsJudge := True
+
+theorem section177_suspension_without_jsc_advice_is_invalid :
+    ¬ section177_suspension_without_jsc_advice.valid := by
+  simp [JudicialRemoval.valid, section177_suspension_without_jsc_advice]
+
+def section177_suspension_without_pending_procedure :
+    JudicialRemoval where
+  JSCFindsIncapacity := False
+  JSCFindsGrossIncompetence := False
+  JSCFindsGrossMisconduct := False
+  nationalAssemblyVotesForRemoval := 0
+  totalNationalAssemblyMembers := 400
+  removalResolutionAdopted := False
+  presidentRemovesJudge := False
+  JSCProcedurePending := False
+  JSCAdvisesSuspension := True
+  presidentSuspendsJudge := True
+
+theorem section177_suspension_without_pending_procedure_is_invalid :
+    ¬ section177_suspension_without_pending_procedure.valid := by
+  simp [JudicialRemoval.valid, section177_suspension_without_pending_procedure]
+
 def section177_below_two_thirds_removal_boundary : JudicialRemoval where
   JSCFindsIncapacity := True
   JSCFindsGrossIncompetence := False
