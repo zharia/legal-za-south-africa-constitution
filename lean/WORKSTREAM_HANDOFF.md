@@ -2531,3 +2531,12 @@ This entry supersedes the earlier Section 130 pending-CI notes.
 - Section 142 is promoted to MODELLED in the Chapter 6 audit and canonical coverage register, removed from the queue, and guarded by a dedicated per-section proof-set validator. Expected totals: Chapter 6 243/45; numbered clauses 1,041/538; semantic register 1,082/538/80.
 - Exact-head CI is required before claiming Section 142 verified. Next, Section 143: separate the unconditional consistency prohibition from the conditional permission for alternative provincial structures/procedures or a traditional monarch; independently enforce section 1 values, Chapter 3, Schedules 4 and 5 competence, and other constitutional powers. Do not let one competence predicate stand in for the other.
 - Continue on `master`, no branches or PRs. Keep `HISTORICAL_SOURCE_ONLY`; Section 146's missing source heading remains an explicit defect.
+
+
+## 27 December 2026 — Section 143 close-out candidate; Section 144 next
+
+- Section 143's eight clause rows are MODELLED and removed from the remediation queue. The model now separates national-Constitution consistency; the two permitted alternative-content categories; section 1 values; Chapter 3; Schedules 4/5 competence; and powers/functions conferred by other constitutional provisions.
+- Positive witnesses cover both differing provincial structures/procedures and the traditional-monarch alternative. Separate negative witnesses reject inconsistency, section 1 values failure, Chapter 3 failure, Schedules 4/5 overreach and overreach beyond other constitutional powers.
+- Expected totals: Chapter 6 251/37; numbered corpus 1,049/530; semantic register 1,090/530/80. Exact-head CI remains the verification gate.
+- Section 144 is next. Formalise the Speaker's mandatory submission and the two distinct certification predicates: (a) passed in accordance with section 142 and (b) whole-text compliance with section 143. Preserve both as necessary; certification is not itself the later assent/publication/commencement stage under section 145.
+- Continue on `master`; no branches or PRs. Preserve `HISTORICAL_SOURCE_ONLY` and the explicit missing Section 146 heading defect.
