@@ -5456,3 +5456,9 @@ The National and Provincial Revenue Fund models now make withdrawal-route compli
 Completed the source-bounded model/audit close-out for all six numbered Section 227 clauses. The audit now links the equitable-share entitlements, purpose, conditional/unconditional allocation permissions, own-revenue non-deduction, no-compensation rules, Section 216 transfer exception and conditional provincial self-funding rule to explicit Finance declarations and witnesses. The six audit and canonical coverage rows are MODELLED; all remain HISTORICAL_SOURCE_ONLY and their remediation entries remain OPEN for current-law, fiscal, statutory and independent review.
 
 Coverage now stands at 720 MODELLED, 900 PARTIAL and 80 UNASSESSED. Chapter 13 stands at 90 MODELLED and 22 PARTIAL. Next sequential target: Section 228. Exact-head integrated verification of the updated coverage generator and documentation is pending.
+
+## 27 December 2026 — Section 228 formalisation milestone
+
+Completed a source-bounded model and clause-audit close-out for all six numbered Section 228 clauses. Provincial own-tax and flat-rate surcharge exclusions are modelled as separate category domains. The surcharge base must be nationally imposed; actual exercise remains optional; all three non-prejudice restrictions are independently represented; the mandatory national Act framework and conditional FFC recommendation consideration are proved with positive and negative witnesses.
+
+All six audit and canonical coverage rows are MODELLED, while remaining HISTORICAL_SOURCE_ONLY. Remediation stays OPEN for operative statutory, FFC, economic-evidence, current-law and independent-review work. Chapter 13 now stands at 96 MODELLED / 16 PARTIAL. Aggregate coverage is 726 MODELLED, 894 PARTIAL and 80 UNASSESSED. Next sequential target: Section 229. Integrated exact-head verification of the updated coverage generator and documentation remains pending.
