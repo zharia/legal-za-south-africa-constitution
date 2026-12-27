@@ -292,3 +292,8 @@ Section 178's nineteen clause records passed exact-head workflow 10059 / run 521
 ## 27 December 2026 — Section 179 source-to-model checkpoint
 
 The eighteen Section 179 records are provisionally MODELLED. The model covers the single NPA, NDPP appointment, prosecutorial powers, DPP qualifications and jurisdictions, independence, mandatory policy/directive duties, discretionary intervention/review, consultation and representations, ministerial final responsibility and residual national-legislation reservation. No constitutional amendment replay effect targets section 179. References to ordinary Acts are treated as bounded dependencies only. Exact-head CI remains pending.
+
+
+## 27 December 2026 — Sections 179–180 provisionally reconciled
+
+Section 179's eighteen numbered clauses and Section 180's four numbered clauses are now represented by clause-specific Lean proofs and audit records. Section 180's residual power is restricted to matters concerning administration of justice that are not dealt with in the Constitution; its three examples remain permissive and do not compel enactment. Chapter 8 stands provisionally at 124/124 MODELLED. The global report and exact-head CI remain pending. Scope is confined to constitutional text and enacted constitutional amendments.
