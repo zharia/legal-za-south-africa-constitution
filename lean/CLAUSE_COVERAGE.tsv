@@ -849,22 +849,22 @@ section	102		en/05.md	194	197	SouthAfricaConstitution/Executive.lean	HEADING_LOC
 clause	102	1	en/05.md	196	196	SouthAfricaConstitution/Executive.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	If the National Assembly, by a vote supported by a majority of its members, passes a motion of no confidence in the Cabinet excluding the President, the President must reconstitute the Cabinet.	102
 clause	102	2	en/05.md	197	197	SouthAfricaConstitution/Executive.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	If the National Assembly, by a vote supported by a majority of its members, passes a motion of no confidence in the President, the President and the other members of the Cabinet and any Deputy Ministers must resign.	102
 section	103		en/06.md	7	37	SouthAfricaConstitution/Provinces.lean	HEADING_LOCATED_UNASSESSED	UNASSESSED	NOT_A_CURRENT_LAW_AUDIT	AMENDMENT_OR_COMMENCEMENT_NOTE_PRESENT; Provinces	103
-clause	103	1	en/06.md	9	9	SouthAfricaConstitution/Provinces.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	The Republic has the following provinces:	103
-clause	103	1.1	en/06.md	10	10	SouthAfricaConstitution/Provinces.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	Eastern Cape;	103
-clause	103	1.2	en/06.md	11	11	SouthAfricaConstitution/Provinces.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	Free State;	103
-clause	103	1.3	en/06.md	12	12	SouthAfricaConstitution/Provinces.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	Gauteng;	103
-clause	103	1.4	en/06.md	13	13	SouthAfricaConstitution/Provinces.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	KwaZulu-Natal;	103
-clause	103	1.5	en/06.md	14	14	SouthAfricaConstitution/Provinces.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	Limpopo;	103
-clause	103	1.6	en/06.md	15	15	SouthAfricaConstitution/Provinces.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	Mpumalanga;	103
-clause	103	1.7	en/06.md	16	16	SouthAfricaConstitution/Provinces.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	Northern Cape;	103
-clause	103	1.8	en/06.md	17	17	SouthAfricaConstitution/Provinces.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	North West;	103
-clause	103	1.9	en/06.md	18	18	SouthAfricaConstitution/Provinces.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	Western Cape.	103
+clause	103	1	en/06.md	9	9	SouthAfricaConstitution/Provinces.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	The Republic has the following provinces:	103
+clause	103	1.1	en/06.md	10	10	SouthAfricaConstitution/Provinces.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	Eastern Cape;	103
+clause	103	1.2	en/06.md	11	11	SouthAfricaConstitution/Provinces.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	Free State;	103
+clause	103	1.3	en/06.md	12	12	SouthAfricaConstitution/Provinces.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	Gauteng;	103
+clause	103	1.4	en/06.md	13	13	SouthAfricaConstitution/Provinces.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	KwaZulu-Natal;	103
+clause	103	1.5	en/06.md	14	14	SouthAfricaConstitution/Provinces.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	Limpopo;	103
+clause	103	1.6	en/06.md	15	15	SouthAfricaConstitution/Provinces.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	Mpumalanga;	103
+clause	103	1.7	en/06.md	16	16	SouthAfricaConstitution/Provinces.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	Northern Cape;	103
+clause	103	1.8	en/06.md	17	17	SouthAfricaConstitution/Provinces.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	North West;	103
+clause	103	1.9	en/06.md	18	18	SouthAfricaConstitution/Provinces.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	Western Cape.	103
 clause	103	text	en/06.md	20	21	SouthAfricaConstitution/Provinces.lean	SOURCE_METADATA_CLASSIFIED	UNASSESSED	NOT_A_CURRENT_LAW_AUDIT	> [Sub-s. (1) substituted by s. 3 of the Constitution Eleventh Amendment Act of 2003 and substituted by s. 1 of the Constitution Twelfth Amendment Act of 2005] {:.note}	103
-clause	103	2	en/06.md	23	23	SouthAfricaConstitution/Provinces.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	The geographical areas of the respective provinces comprise the sum of the indicated geographical areas reflected in the various maps referred to in the Notice listed in Schedule 1A.	103
+clause	103	2	en/06.md	23	23	SouthAfricaConstitution/Provinces.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	The geographical areas of the respective provinces comprise the sum of the indicated geographical areas reflected in the various maps referred to in the Notice listed in Schedule 1A.	103
 clause	103	text	en/06.md	25	26	SouthAfricaConstitution/Provinces.lean	SOURCE_METADATA_CLASSIFIED	UNASSESSED	NOT_A_CURRENT_LAW_AUDIT	> [Sub-s. (2) substituted by s. 1 of the Constitution Twelfth Amendment Act of 2005.] {:.note}	103
-clause	103	3	en/06.md	28	28	SouthAfricaConstitution/Provinces.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY		103
-clause	103	3.1	en/06.md	29	29	SouthAfricaConstitution/Provinces.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	Whenever the geographical area of a province is re-determined by an amendment to the Constitution, an Act of Parliament may provide for measures to regulate, within a reasonable time, the legal, practical and any other consequences of the r	103
-clause	103	3.2	en/06.md	30	30	SouthAfricaConstitution/Provinces.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	An Act of Parliament envisaged in paragraph (a) may be enacted and implemented before such amendment to the Constitution takes effect, but any provincial functions, assets, rights, obligations, duties or liabilities may only be transferred 	103
+clause	103	3	en/06.md	28	28	SouthAfricaConstitution/Provinces.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY		103
+clause	103	3.1	en/06.md	29	29	SouthAfricaConstitution/Provinces.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	Whenever the geographical area of a province is re-determined by an amendment to the Constitution, an Act of Parliament may provide for measures to regulate, within a reasonable time, the legal, practical and any other consequences of the r	103
+clause	103	3.2	en/06.md	30	30	SouthAfricaConstitution/Provinces.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	An Act of Parliament envisaged in paragraph (a) may be enacted and implemented before such amendment to the Constitution takes effect, but any provincial functions, assets, rights, obligations, duties or liabilities may only be transferred 	103
 clause	103	text	en/06.md	32	33	SouthAfricaConstitution/Provinces.lean	SOURCE_METADATA_CLASSIFIED	UNASSESSED	NOT_A_CURRENT_LAW_AUDIT	> [S.103 substituted by s. 1 of the Constitution Twelfth Amendment Act of 2005.] {:.note}	103
 section	104		en/06.md	38	52	SouthAfricaConstitution/Provinces.lean	HEADING_LOCATED_UNASSESSED	UNASSESSED	NOT_A_CURRENT_LAW_AUDIT	NO_NOTE_DETECTED; Legislative authority of provinces	104
 clause	104	1	en/06.md	40	40	SouthAfricaConstitution/Provinces.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	The legislative authority of a province is vested in its provincial legislature, and confers on the provincial legislature the power—	104

@@ -244,3 +244,16 @@ Next canonical target: Section 102, including the distinct majority threshold an
 - Exact-head CI is required before treating this close-out as validated. Actual Assembly membership/vote evidence, parliamentary procedure, implementation timing, current-law reconciliation, binding precedent and independent legal review remain external.
 
 Chapter 5's numbered-clause formalisation is now closed at the stated source-bounded scope. The next workstream is Chapter 6, beginning with Section 103; its 288 numbered records remain PARTIAL.
+
+
+## 27 December 2026 — Section 103 provincial foundation formalisation close-out
+
+- Section 103's 14 numbered source records are now MODELLED at source-bounded textual scope. The nine provinces are represented as a duplicate-free ordered catalogue; the Northern Province/Limpopo amendment lineage is retained without creating a tenth province.
+- Section 103(2) preserves the map-based geographical-area rule as a dependency on the Schedule 1A Notice maps; map geometry itself is not reconstructed or certified.
+- Section 103(3)(a) distinguishes Parliament's permissive power to enact consequence measures from any obligation to enact them, while requiring all three consequence classes and reasonable timing when such an Act is provided.
+- Section 103(3)(b) distinguishes permitted advance enactment/implementation from the strict transfer gate: transfers of provincial functions, assets, rights, obligations, duties or liabilities require an enacted and implemented measures Act, transfer under its terms, and an effective constitutional amendment. Positive witnesses and independent countermodels cover non-enactment, all six transfer categories, missing enactment, missing implementation and absent redetermination.
+- Added Section 103-specific Chapter 6 validator coverage, promoted all 14 audit rows, removed them from the PARTIAL-only remediation queue, and synchronised the generated clause register/report and aggregate guards.
+- Chapter 6: 14 MODELLED / 274 PARTIAL. Aggregate semantic inventory: 853 MODELLED / 767 PARTIAL / 80 UNASSESSED (1,700 records). Numbered clauses: 812 MODELLED / 767 PARTIAL. All classifications remain HISTORICAL_SOURCE_ONLY.
+- Exact-head CI is required before treating this close-out as validated. Schedule 1A geometry, amendment commencement evidence, particular implementing Acts, real transfers, current-law currency, applicable legislation, precedent and independent legal review remain external.
+
+Next canonical target: Section 104, provincial legislative authority.

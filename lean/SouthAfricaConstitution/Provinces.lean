@@ -5494,6 +5494,104 @@ theorem section103_transfer_outside_implementing_act_is_invalid :
     ProvincialBoundaryRedetermination.hasTransfer,
     section103_transfer_outside_implementing_act]
 
+theorem section103_provinces_are_distinct : provinces.Nodup := by
+  decide
+
+theorem section103_provinces_match_constitutional_order :
+    provinces =
+      [ .easternCape, .freeState, .gauteng, .kwaZuluNatal, .limpopo
+      , .mpumalanga, .northernCape, .northWest, .westernCape ] := by
+  rfl
+
+/-- The measures Act power is permissive; redetermination alone does not
+compel Parliament to enact an Act. -/
+def section103_no_consequence_measures_act :
+    ProvincialBoundaryRedetermination where
+  geographicalAreaRedeterminedByConstitutionalAmendment := True
+  actProvidesForConsequenceMeasures := False
+  measuresRegulateLegalConsequences := False
+  measuresRegulatePracticalConsequences := False
+  measuresRegulateOtherConsequences := False
+  measuresRegulateConsequencesWithinReasonableTime := False
+  implementingActEnacted := False
+  implementingActImplemented := False
+  implementingActEnactedBeforeAmendmentTakesEffect := False
+  implementingActImplementedBeforeAmendmentTakesEffect := False
+  amendmentHasTakenEffect := True
+  transferInTermsOfImplementingAct := False
+  transfersProvincialFunctions := False
+  transfersProvincialAssets := False
+  transfersProvincialRights := False
+  transfersProvincialObligations := False
+  transfersProvincialDuties := False
+  transfersProvincialLiabilities := False
+
+theorem section103_no_consequence_measures_act_is_permitted :
+    section103_no_consequence_measures_act.valid := by
+  simp [ProvincialBoundaryRedetermination.valid,
+    ProvincialBoundaryRedetermination.hasTransfer,
+    section103_no_consequence_measures_act]
+
+def section103_all_transfers_after_amendment :
+    ProvincialBoundaryRedetermination where
+  geographicalAreaRedeterminedByConstitutionalAmendment := True
+  actProvidesForConsequenceMeasures := True
+  measuresRegulateLegalConsequences := True
+  measuresRegulatePracticalConsequences := True
+  measuresRegulateOtherConsequences := True
+  measuresRegulateConsequencesWithinReasonableTime := True
+  implementingActEnacted := True
+  implementingActImplemented := True
+  implementingActEnactedBeforeAmendmentTakesEffect := False
+  implementingActImplementedBeforeAmendmentTakesEffect := False
+  amendmentHasTakenEffect := True
+  transferInTermsOfImplementingAct := True
+  transfersProvincialFunctions := True
+  transfersProvincialAssets := True
+  transfersProvincialRights := True
+  transfersProvincialObligations := True
+  transfersProvincialDuties := True
+  transfersProvincialLiabilities := True
+
+theorem section103_all_transfers_after_amendment_are_valid :
+    section103_all_transfers_after_amendment.valid := by
+  simp [ProvincialBoundaryRedetermination.valid,
+    ProvincialBoundaryRedetermination.hasTransfer,
+    section103_all_transfers_after_amendment]
+
+def section103_transfer_without_enacted_act :
+    ProvincialBoundaryRedetermination :=
+  { section103_all_transfers_after_amendment with implementingActEnacted := False }
+
+theorem section103_transfer_without_enacted_act_is_invalid :
+    ¬ section103_transfer_without_enacted_act.valid := by
+  simp [ProvincialBoundaryRedetermination.valid,
+    ProvincialBoundaryRedetermination.hasTransfer,
+    section103_transfer_without_enacted_act,
+    section103_all_transfers_after_amendment]
+
+def section103_transfer_without_implemented_act :
+    ProvincialBoundaryRedetermination :=
+  { section103_all_transfers_after_amendment with implementingActImplemented := False }
+
+theorem section103_transfer_without_implemented_act_is_invalid :
+    ¬ section103_transfer_without_implemented_act.valid := by
+  simp [ProvincialBoundaryRedetermination.valid,
+    ProvincialBoundaryRedetermination.hasTransfer,
+    section103_transfer_without_implemented_act,
+    section103_all_transfers_after_amendment]
+
+def section103_transfer_without_redetermination :
+    ProvincialBoundaryRedetermination :=
+  { section103_all_transfers_after_amendment with geographicalAreaRedeterminedByConstitutionalAmendment := False }
+
+theorem section103_transfer_without_redetermination_is_invalid :
+    ¬ section103_transfer_without_redetermination.valid := by
+  simp [ProvincialBoundaryRedetermination.valid,
+    ProvincialBoundaryRedetermination.hasTransfer,
+    section103_transfer_without_redetermination,
+    section103_all_transfers_after_amendment]
+
 /-- The Twelfth Amendment had split commencement. Section 103(3), including
 the advance enactment/implementation authority in paragraph (b), took effect
 on publication; the substituted provincial list, map-based areas and the

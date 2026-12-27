@@ -73,8 +73,27 @@ def main() -> None:
             fail(f"line {line}: source range outside en/06.md")
         if row["source_file"] != "en/06.md":
             fail(f"line {line}: unexpected source file")
-        if row["coverage_class"] != "PARTIAL":
-            fail(f"line {line}: Chapter 6 records must remain PARTIAL until doctrinal review")
+        expected_class = "MODELLED" if row["section"] == "103" else "PARTIAL"
+        if row["coverage_class"] != expected_class:
+            fail(f"line {line}: expected {expected_class} for section {row['section']}, found {row['coverage_class']}")
+        if row["section"] == "103":
+            required = {
+                "section103_provinces_are_distinct",
+                "section103_provinces_match_constitutional_order",
+                "section103_geographical_area_uses_schedule1a_maps",
+                "section103_consequence_measures_preserve_all_express_categories",
+                "section103_transfer_waits_for_amendment",
+                "section103_advance_implementing_act_is_permitted",
+                "section103_no_consequence_measures_act_is_permitted",
+                "section103_all_transfers_after_amendment_are_valid",
+                "section103_transfer_before_amendment_effect_is_invalid",
+                "section103_transfer_outside_implementing_act_is_invalid",
+                "section103_transfer_without_enacted_act_is_invalid",
+                "section103_transfer_without_implemented_act_is_invalid",
+                "section103_transfer_without_redetermination_is_invalid",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 103 must preserve the nine-province catalogue, map-based areas, permissive measures power and transfer timing/Act gates")
         if row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
             fail(f"line {line}: audit must not claim current-law currency")
         if not row["operative_rule_assessment"].strip() or not row["unresolved_gap"].strip():
@@ -88,7 +107,7 @@ def main() -> None:
 
     if seen != set(index_by_key):
         fail("audit does not cover the exact indexed Chapter 6 clause set")
-    print("Validated all 288 Chapter 6 clauses: 288 partial; historical-source-only.")
+    print("Validated all 288 Chapter 6 clauses: 14 modelled (Section 103), 274 partial; historical-source-only.")
 
 
 if __name__ == "__main__":
