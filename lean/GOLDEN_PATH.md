@@ -12,17 +12,17 @@ The enacted constitutional text is the canonical object. Formalisation must dist
 4. **Assumptions and dependencies** — facts or external-law matters that the Constitution itself references but that are not independently researched or formalised in this workstream.
 5. **Derivation** — what follows from the foregoing textual premises, proved by Lean rather than asserted in commentary.
 
-The active scope excludes ordinary Acts, subordinate legislation, case law, judicial commentary, policy, administrative practice and factual compliance. A cross-reference to another law is represented only as a bounded dependency in the constitutional model. Proposed amendment Bills are not operative amendments. MODELLED means the stated source-bounded constitutional rule is represented and anchored; it does not certify legal advice, factual compliance or questions outside the constitutional text.
+The active scope is limited to the Constitution and the eighteen enacted constitutional amendment Acts, and only to the provisions of those amendment Acts that alter the Constitution. All other Acts and instruments—including separate commencement proclamations, notices and errata—are excluded. A reference in constitutional or amendment text to another law or instrument is recorded only as a bounded textual dependency; its contents are not retrieved, researched or formalised. Proposed amendment Bills are not operative amendments. MODELLED means the stated source-bounded constitutional rule is represented and anchored; it does not certify legal advice, factual compliance or questions outside the constitutional text.
 
 ## Current baseline
 
-The latest verified source/model baseline is exact-head workflow [9999](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52171231188), which passed all 37 Lean targets and repository guards on commit `6edf9d4bf2f23455b81565cdf341e466a49307b`.
+Section 180 is provisionally modelled and the Chapter 8 validator confirms 124/124 numbered records. The current exact-head workflow is the acceptance gate for the updated global coverage report.
 
 - Canonical inventory: **1,700 clause/text records**, comprising 1,579 numbered clauses and 121 unique unnumbered records (the raw register has 124 spans, including three overlaps).
-- Semantic totals: **1,292 MODELLED / 328 PARTIAL / 80 UNASSESSED**.
+- Semantic totals: **1,354 MODELLED / 266 PARTIAL / 80 UNASSESSED**.
 - Chapter 6: **288 MODELLED / 0 PARTIAL**.
 - Chapter 7: **103 source-audit records MODELLED**.
-- Chapter 8: **62 MODELLED / 62 PARTIAL**. Sections 165–172 are verified and closed; Section 173 is now verified as unnumbered record U077; Section 174 is next.
+- Chapter 8: **124 MODELLED / 0 PARTIAL**. Sections 165–180 are provisionally closed at numbered-clause level; Section 173 remains separately reconciled as unnumbered record U077; Section 181 is next.
 - Amendment replay: **101 recorded effects across eighteen enacted constitutional amendment Acts**. This is an instrument-level replay; exhaustive provision-by-provision lineage remains outstanding.
 - Schedules and annexures remain a major unfinished workstream. Schedule coverage and amendment effects must be reconciled to the actual constitutional text, not to ordinary implementing laws.
 
