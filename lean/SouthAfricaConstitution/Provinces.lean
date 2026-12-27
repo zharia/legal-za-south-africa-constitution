@@ -6089,6 +6089,8 @@ theorem section106_ordinary_eligible_witness_is_eligible :
     section106_ordinary_eligible_witness.eligible := by
   simp [ProvincialLegislatureMembership.eligible,
     ProvincialLegislatureMembership.criminalDisqualificationDoesNotApply,
+    ProvincialLegislatureMembership.criminalRecord,
+    Section106CriminalRecord.disqualified,
     section106_ordinary_eligible_witness]
 
 /-- Countermodel: paid State employment without either constitutional
@@ -6103,6 +6105,8 @@ theorem section106_paid_state_service_without_exception_is_invalid :
     ¬ section106_paid_state_service_without_exception.eligible := by
   simp [ProvincialLegislatureMembership.eligible,
     ProvincialLegislatureMembership.criminalDisqualificationDoesNotApply,
+    ProvincialLegislatureMembership.criminalRecord,
+    Section106CriminalRecord.disqualified,
     section106_paid_state_service_without_exception,
     section106_ordinary_eligible_witness]
 
@@ -6119,6 +6123,8 @@ theorem section106_premier_paid_state_service_exception_is_eligible :
     section106_premier_paid_state_service_exception.eligible := by
   simp [ProvincialLegislatureMembership.eligible,
     ProvincialLegislatureMembership.criminalDisqualificationDoesNotApply,
+    ProvincialLegislatureMembership.criminalRecord,
+    Section106CriminalRecord.disqualified,
     section106_premier_paid_state_service_exception,
     section106_ordinary_eligible_witness]
 
@@ -6136,6 +6142,8 @@ theorem section106_compatible_office_bearer_exception_is_eligible :
     section106_compatible_office_bearer_exception.eligible := by
   simp [ProvincialLegislatureMembership.eligible,
     ProvincialLegislatureMembership.criminalDisqualificationDoesNotApply,
+    ProvincialLegislatureMembership.criminalRecord,
+    Section106CriminalRecord.disqualified,
     section106_compatible_office_bearer_exception,
     section106_ordinary_eligible_witness]
 
@@ -6180,6 +6188,8 @@ theorem section106_unrehabilitated_insolvent_cannot_use_candidate_exception :
   simp [ProvincialLegislatureMembership.mayStandAsCandidate,
     ProvincialLegislatureMembership.eligible,
     ProvincialLegislatureMembership.criminalDisqualificationDoesNotApply,
+    ProvincialLegislatureMembership.criminalRecord,
+    Section106CriminalRecord.disqualified,
     section106_insolvent_candidate_countermodel,
     section106_ordinary_eligible_witness]
 
@@ -6196,6 +6206,8 @@ theorem section106_unsound_mind_precludes_candidate_exception :
   simp [ProvincialLegislatureMembership.mayStandAsCandidate,
     ProvincialLegislatureMembership.eligible,
     ProvincialLegislatureMembership.criminalDisqualificationDoesNotApply,
+    ProvincialLegislatureMembership.criminalRecord,
+    Section106CriminalRecord.disqualified,
     section106_unsound_mind_candidate_countermodel,
     section106_ordinary_eligible_witness]
 
@@ -6217,6 +6229,8 @@ theorem section106_active_criminal_disqualification_is_excluded :
     ¬ section106_active_criminal_disqualification.eligible := by
   simp [ProvincialLegislatureMembership.eligible,
     ProvincialLegislatureMembership.criminalDisqualificationDoesNotApply,
+    ProvincialLegislatureMembership.criminalRecord,
+    Section106CriminalRecord.disqualified,
     section106_active_criminal_disqualification,
     section106_ordinary_eligible_witness]
 
@@ -6231,6 +6245,8 @@ theorem section106_criminal_disqualification_expires_at_five_years :
     section106_criminal_disqualification_expired_at_five_years.eligible := by
   simp [ProvincialLegislatureMembership.eligible,
     ProvincialLegislatureMembership.criminalDisqualificationDoesNotApply,
+    ProvincialLegislatureMembership.criminalRecord,
+    Section106CriminalRecord.disqualified,
     section106_criminal_disqualification_expired_at_five_years,
     section106_active_criminal_disqualification,
     section106_ordinary_eligible_witness]
@@ -6242,6 +6258,8 @@ theorem section106_criminally_disqualified_cannot_stand_as_candidate :
   simp [ProvincialLegislatureMembership.mayStandAsCandidate,
     ProvincialLegislatureMembership.eligible,
     ProvincialLegislatureMembership.criminalDisqualificationDoesNotApply,
+    ProvincialLegislatureMembership.criminalRecord,
+    Section106CriminalRecord.disqualified,
     section106_active_criminal_disqualification,
     section106_ordinary_eligible_witness]
 
