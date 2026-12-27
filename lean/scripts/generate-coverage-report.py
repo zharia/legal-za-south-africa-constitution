@@ -187,7 +187,7 @@ def render() -> str:
     if len(chapter10_audit) != 63:
         raise SystemExit(f"Expected 63 Chapter 10 clause audit rows, found {len(chapter10_audit)}")
     chapter10_classes = Counter(r["coverage_class"] for r in chapter10_audit)
-    if chapter10_classes != Counter({"MODELLED": 59, "PARTIAL": 4}):
+    if chapter10_classes != Counter({"MODELLED": 63, "PARTIAL": 0}):
         raise SystemExit(f"Unexpected Chapter 10 clause audit classification: {chapter10_classes}")
     if len(chapter11_audit) != 72:
         raise SystemExit(f"Expected 72 Chapter 11 clause audit rows, found {len(chapter11_audit)}")
@@ -223,7 +223,7 @@ def render() -> str:
         raise SystemExit("Section index contains duplicate or missing section numbers")
     if any(r["semantic_assessment"] != "UNASSESSED" for r in sections):
         raise SystemExit("Section heading records must remain UNASSESSED")
-    if Counter(effective_statuses) != Counter({"MODELLED": 1497, "PARTIAL": 123, "UNASSESSED": 80}):
+    if Counter(effective_statuses) != Counter({"MODELLED": 1501, "PARTIAL": 119, "UNASSESSED": 80}):
         raise SystemExit(f"Clause assessment counts differ from the audited baseline: {Counter(effective_statuses)}")
 
     by_source = Counter(r["source_file"] for r in clauses)
@@ -389,7 +389,7 @@ def render() -> str:
         f"| Modelled | {chapter10_classes['MODELLED']} |",
         f"| Partially modelled | {chapter10_classes['PARTIAL']} |",
         "",
-        "Chapter 10 sections 195–197 are linked to the PublicAdministration model. Section 195 is MODELLED across all 18 numbered records, covering the nine constitutional values and the legislative framework. Section 196 is MODELLED across all 41 numbered records: one national Commission, independence and protection, its six standing functions and conditional additional functions, accountability and annual reports, the fourteen-member composition, national/provincial appointment routes and majority thresholds, appointment procedure reservation, commissioner eligibility and five-year renewable-once tenure, the three alternative removal grounds, committee findings, legislative majority resolutions, mandatory presidential removal on the two constitutional routes, and provincial commissioners' conditional authority. Section 197's four numbered records remain PARTIAL and HISTORICAL_SOURCE_ONLY. References to Acts remain bounded constitutional dependencies; no external Act or instrument is formalised.",
+        "Chapter 10 sections 195–197 are linked to the PublicAdministration model. Section 195 is MODELLED across all 18 numbered records, covering the nine constitutional values and legislative framework. Section 196 is MODELLED across all 41 numbered records, covering the single national Commission, independence and protection, its standing and conditional functions, accountability and annual reports, the fourteen-member composition, national/provincial appointment routes and majority thresholds, appointment-procedure reservation, commissioner eligibility and renewable-once tenure, the three alternative removal grounds, committee findings, majority resolutions, the two presidential-removal triggers and conditional provincial exercise. Section 197 is MODELLED across all four numbered records: the public service's constitutional existence, statutory functioning and structure, loyal execution of lawful policy, employment regulation and fair-pension entitlement; separate political favour/prejudice prohibitions; and all five provincial personnel responsibilities within the provincial-administration and uniform-norms boundaries. References to other Acts remain bounded constitutional dependencies; no external Act or instrument is formalised.",
         "",
         "## Chapter 11 clause audit",
         "",
