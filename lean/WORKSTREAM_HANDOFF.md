@@ -2540,3 +2540,11 @@ This entry supersedes the earlier Section 130 pending-CI notes.
 - Expected totals: Chapter 6 251/37; numbered corpus 1,049/530; semantic register 1,090/530/80. Exact-head CI remains the verification gate.
 - Section 144 is next. Formalise the Speaker's mandatory submission and the two distinct certification predicates: (a) passed in accordance with section 142 and (b) whole-text compliance with section 143. Preserve both as necessary; certification is not itself the later assent/publication/commencement stage under section 145.
 - Continue on `master`; no branches or PRs. Preserve `HISTORICAL_SOURCE_ONLY` and the explicit missing Section 146 heading defect.
+
+
+## 27 December 2026 — Section 144 close-out candidate; Section 145 next
+
+- Section 144's four clause records are MODELLED and removed from the remediation queue. The model enforces the Speaker's submission duty and keeps the two Constitutional Court certifications separate and cumulative. A missing section 142 certification and a missing section 143 certification each independently prevent effect; missing Speaker submission is invalid.
+- Expected totals: Chapter 6 255/33; numbered corpus 1,053/526; semantic register 1,094/526/80. Exact-head CI is required before closure is treated as verified.
+- Section 145 is next. Audit Premier assent and signature, Gazette publication, commencement on publication or a later date specified by the provincial constitution/amendment, signed text as conclusive evidence, and custody with the Constitutional Court after publication. Keep those stages distinct from the Section 144 certification gate.
+- Continue on `master`; no branches or PRs. Preserve `HISTORICAL_SOURCE_ONLY` and the missing Section 146 heading defect.
