@@ -73,7 +73,7 @@ def main() -> None:
             fail(f"line {line}: source range outside en/06.md")
         if row["source_file"] != "en/06.md":
             fail(f"line {line}: unexpected source file")
-        expected_class = "MODELLED" if row["section"] in ("103", "104") else "PARTIAL"
+        expected_class = "MODELLED" if row["section"] in ("103", "104", "105") else "PARTIAL"
         if row["coverage_class"] != expected_class:
             fail(f"line {line}: expected {expected_class} for section {row['section']}, found {row['coverage_class']}")
         declarations = [d.strip() for d in row["lean_declarations"].split(";") if d.strip()]
@@ -115,6 +115,29 @@ def main() -> None:
             required = required_by_clause.get(row["clause_path"], set())
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: Section 104 clause {row['clause_path']} is missing its clause-specific semantic declarations")
+        if row["section"] == "105":
+            required_by_clause = {
+                "1": {"section105_members_are_elected_under_that_system",
+                      "section105_electoral_system_is_nationally_prescribed",
+                      "section105_electoral_system_uses_provincial_common_roll_segment",
+                      "section105_minimum_voting_age_is_eighteen",
+                      "section105_system_generally_proportional"},
+                "1.1": {"section105_electoral_system_is_nationally_prescribed"},
+                "1.2": {"section105_electoral_system_uses_provincial_common_roll_segment"},
+                "1.3": {"section105_minimum_voting_age_is_eighteen"},
+                "1.4": {"section105_system_generally_proportional"},
+                "2": {"section105_membership_between_thirty_and_eighty",
+                      "section105_membership_numbers_may_differ_between_provinces",
+                      "section105_membership_formula_is_prescribed_by_national_law",
+                      "section105_thirty_member_boundary_is_valid",
+                      "section105_eighty_member_boundary_is_valid",
+                      "section105_twenty_nine_members_is_invalid",
+                      "section105_eighty_one_members_is_invalid",
+                      "section105_seventeen_year_minimum_is_invalid"},
+            }
+            required = required_by_clause.get(row["clause_path"], set())
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 105 clause {row['clause_path']} is missing its clause-specific election or membership proof coverage")
         if row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
             fail(f"line {line}: audit must not claim current-law currency")
         if not row["operative_rule_assessment"].strip() or not row["unresolved_gap"].strip():
@@ -127,7 +150,7 @@ def main() -> None:
 
     if seen != set(index_by_key):
         fail("audit does not cover the exact indexed Chapter 6 clause set")
-    print("Validated all 288 Chapter 6 clauses: 26 modelled (Sections 103–104), 262 partial; historical-source-only.")
+    print("Validated all 288 Chapter 6 clauses: 32 modelled (Sections 103–105), 256 partial; historical-source-only.")
 
 
 if __name__ == "__main__":
