@@ -4761,6 +4761,23 @@ theorem section139_assumption_to_prevent_unreasonable_prejudice_is_valid :
     section139_no_intervention, ProvincialInterventionContinuation.valid,
     Section139RecoveryPlanTrigger]
 
+/-- The second prejudice-prevention alternative protects the province
+as a whole, independently of the interests of another municipality. -/
+def section139_assumption_to_prevent_prejudice_to_province :
+    ProvincialLocalGovernmentIntervention :=
+  { section139_2_notice_exactly_fourteen_days with
+    maintainsEconomicUnity := False
+    preventsUnreasonablePrejudiceToProvinceAsWhole := True }
+
+theorem section139_assumption_to_prevent_prejudice_to_province_is_valid :
+    section139_assumption_to_prevent_prejudice_to_province.valid := by
+  simp [ProvincialLocalGovernmentIntervention.valid,
+    section139_assumption_to_prevent_prejudice_to_province,
+    section139_2_notice_exactly_fourteen_days,
+    section139_no_intervention, ProvincialInterventionContinuation.valid,
+    Section139RecoveryPlanTrigger]
+
+
 /-- Assuming responsibility without any of the listed constitutional
 purposes is not a valid subsection (1)(b) intervention. -/
 def section139_assumption_without_constitutional_purpose :
