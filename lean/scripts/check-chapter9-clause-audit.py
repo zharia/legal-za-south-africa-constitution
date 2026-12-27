@@ -146,8 +146,36 @@ def main() -> None:
             required = required_by_clause.get(row["clause_path"], set())
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: Section 186 clause {row['clause_path']} is missing its national-law or broad-representation proof set")
+        elif row["section"] == "187":
+            if row["coverage_class"] != "MODELLED":
+                fail(f"line {line}: Section 187 must be MODELLED with mandate, seven-power and conditional additional-power proofs")
+            required_by_clause = {
+                "1": {"GenderEqualityCommissionFunctions.compliant", "section187_gender_equality_mandate", "section187_complete_witness_is_compliant", "section187_respect_mandate_is_mandatory", "section187_protection_development_attainment_is_mandatory"},
+                "2": {"GenderEqualityCommissionFunctions.compliant", "section187_complete_witness_is_compliant", "section187_powers_are_vested_not_compulsorily_exercised", "section187_power_does_not_compel_exercise", "section187_each_listed_power_is_separately_required", "section187_powers_require_national_legislative_regulation", "section187_powers_must_be_necessary_for_primary_objects", "section187_investigation_power_is_distinct_and_required", "section187_research_power_is_distinct_and_required", "section187_education_power_is_distinct_and_required", "section187_lobbying_power_is_distinct_and_required", "section187_advisory_power_is_distinct_and_required", "section187_reporting_power_is_distinct_and_required"},
+                "3": {"GenderEqualityCommissionFunctions.additionalPowersRule", "section187_additional_statutory_powers", "section187_prescribed_additional_powers_are_recognised", "section187_prescribed_additional_power_must_be_given_effect"},
+            }
+            required = required_by_clause.get(row["clause_path"], set())
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 187 clause {row['clause_path']} is missing its gender-equality mandate or power proof set")
+        elif row["section"] == "188":
+            if row["coverage_class"] != "MODELLED":
+                fail(f"line {line}: Section 188 must be MODELLED with mandatory audit, discretionary gateway and reporting proofs")
+            required_by_clause = {
+                "1": {"AuditorGeneralFunctions.compliant", "section188_mandatory_audit_scope", "section188_complete_mandatory_witness_is_compliant", "section188_national_provincial_audit_is_mandatory", "section188_municipal_audit_is_mandatory", "section188_other_required_entity_audit_is_mandatory", "section188_national_provincial_report_is_mandatory", "section188_other_required_entity_report_is_mandatory"},
+                "1.1": {"AuditorGeneralFunctions.compliant", "section188_complete_mandatory_witness_is_compliant", "section188_national_provincial_audit_is_mandatory", "section188_national_provincial_report_is_mandatory"},
+                "1.2": {"AuditorGeneralFunctions.compliant", "section188_complete_mandatory_witness_is_compliant", "section188_municipal_audit_is_mandatory"},
+                "1.3": {"AuditorGeneralFunctions.compliant", "section188_complete_mandatory_witness_is_compliant", "section188_other_required_entity_audit_is_mandatory", "section188_other_required_entity_report_is_mandatory"},
+                "2": {"AuditorGeneralDiscretionaryAudit.withinPower", "section188_discretionary_audit_scope", "section188_discretionary_audit_is_subject_to_legislation", "section188_funding_route_is_within_discretionary_power", "section188_public_purpose_route_is_within_discretionary_power", "section188_discretionary_power_requires_one_textual_gateway", "section188_discretionary_power_includes_audit_and_report"},
+                "2.1": {"AuditorGeneralDiscretionaryAudit.withinPower", "section188_funding_route_is_within_discretionary_power"},
+                "2.2": {"AuditorGeneralDiscretionaryAudit.withinPower", "section188_public_purpose_route_is_within_discretionary_power"},
+                "3": {"AuditorGeneralReporting.valid", "section188_public_reporting", "section188_other_authority_submission_is_conditional", "section188_prescribed_authority_must_receive_report", "section188_all_reports_must_be_public"},
+                "4": {"AuditorGeneralFunctions.additionalPowersRule", "section188_additional_statutory_powers"},
+            }
+            required = required_by_clause.get(row["clause_path"], set())
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 188 clause {row['clause_path']} is missing its audit remit, discretionary gateway or reporting proof set")
         elif row["coverage_class"] != "PARTIAL":
-            fail(f"line {line}: Chapter 9 records after Section 186 must remain PARTIAL until their own clause review")
+            fail(f"line {line}: Chapter 9 records after Section 188 must remain PARTIAL until their own clause review")
         if row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
             fail(f"line {line}: audit must not claim current-law currency")
         if not row["operative_rule_assessment"].strip() or not row["unresolved_gap"].strip():
