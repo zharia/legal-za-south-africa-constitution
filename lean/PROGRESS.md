@@ -10541,3 +10541,8 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 
 - Added countermodels proving that an Acting Premier cannot assume functions without a Schedule 2 event, and cannot rely on an otherwise valid Schedule 2 event for the Minister office category. Updated the clause 3 audit proof set and reconciled its remediation-queue trace. Both oath and solemn-affirmation positive routes remain represented.
 - Current Section 131 model/audit/validator/queue head is pending exact-head CI; all six audit records remain PARTIAL until verified and promoted.
+
+
+### Section 131 field-placement correction
+
+- Workflow 9283 / run 52136246212 caught a duplicate schedule2OathEvent field on PremierAssumptionOfOffice and the corresponding missing field on ActingPremierSuccession. The field was moved to the correct structure in commit a41412c4e88f925a8823d67dc6c5c4ad502ea359; Section 129's existing non-optional Schedule2OathEvent field remains unchanged. A fresh exact-head Lean run is required.
