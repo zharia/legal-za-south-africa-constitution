@@ -16,13 +16,13 @@ The active scope is limited to the Constitution and the eighteen enacted constit
 
 ## Current baseline
 
-Section 180 is provisionally modelled and the Chapter 8 validator confirms 124/124 numbered records. The current exact-head workflow is the acceptance gate for the updated global coverage report.
+Sections 179–180 are closed at clause level. Exact-head workflow [10202](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52185038608) passed all 37 Lean targets and repository guards on commit `2644484d3eba6d2774cbfe4638e26eae23ddf96b`.
 
 - Canonical inventory: **1,700 clause/text records**, comprising 1,579 numbered clauses and 121 unique unnumbered records (the raw register has 124 spans, including three overlaps).
-- Semantic totals: **1,354 MODELLED / 266 PARTIAL / 80 UNASSESSED**.
+- Semantic totals: **1,456 MODELLED / 164 PARTIAL / 80 UNASSESSED**.
 - Chapter 6: **288 MODELLED / 0 PARTIAL**.
 - Chapter 7: **103 source-audit records MODELLED**.
-- Chapter 8: **124 MODELLED / 0 PARTIAL**. Sections 165–180 are provisionally closed at numbered-clause level; Section 173 remains separately reconciled as unnumbered record U077; Section 181 is next.
+- Chapter 8: **124 MODELLED / 0 PARTIAL**. Sections 165–180 are closed at numbered-clause level; Section 173 remains separately reconciled as unnumbered record U077; Section 196 is the next unfinished numbered section.
 - Amendment replay: **101 recorded effects across eighteen enacted constitutional amendment Acts**. This is an instrument-level replay; exhaustive provision-by-provision lineage remains outstanding.
 - Schedules and annexures remain a major unfinished workstream. Schedule coverage and amendment effects must be reconciled to the actual constitutional text, not to ordinary implementing laws.
 
@@ -402,3 +402,8 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 - The Chapter 9 audit, proof-enforcing validator, canonical coverage register, remediation queue, coverage checker, report generator and generated report have been advanced together. Chapter 9: 84 MODELLED / 0 PARTIAL. Global semantic inventory: 1,438 MODELLED / 182 PARTIAL / 80 UNASSESSED; numbered records: 1,352 MODELLED / 227 PARTIAL.
 - Sections 183, 189, 191 and 192 remain separately reconciled unnumbered provisions; the pinned source's misnumbered Broadcasting Authority heading is preserved as a source defect, not silently corrected.
 - Latest exact-head CI is pending. Do not treat the new Section 187–194 proof sets as verified until Lean and all repository guards pass. Next in constitutional order: Chapter 10, Section 195.
+
+
+## Verified baseline — 28 December 2026
+
+Exact-head workflow 10202 passed all 37 Lean targets and repository guards on commit `2644484d3eba6d2774cbfe4638e26eae23ddf96b`. Chapters 8 and 9 are closed at numbered-clause level (124/124 and 84/84 MODELLED respectively). The canonical semantic inventory is 1,456 MODELLED / 164 PARTIAL / 80 UNASSESSED. The next unfinished numbered unit is Section 196. The amendment replay validates 101 recorded effects across all eighteen enacted constitutional amendment Acts; full provision-by-provision concordance remains open.
