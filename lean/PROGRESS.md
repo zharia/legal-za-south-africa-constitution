@@ -10152,3 +10152,13 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - The Section 95 remediation entry has been closed. Chapter 5 validator, coverage register, aggregate guards, report generator and generated report are synchronised.
 - Chapter 5: 62 MODELLED / 35 PARTIAL. Aggregate: 804 MODELLED / 816 PARTIAL / 80 UNASSESSED (1,700 records); numbered clauses: 763 MODELLED / 816 PARTIAL. Legal-currency classifications remain HISTORICAL_SOURCE_ONLY.
 - Next canonical target: Section 96. Exact-head CI for the synchronised Section 95 head is pending.
+
+
+## 27 December 2026 — Section 96 ethics formalisation close-out
+
+- Section 96's five source-audit records are now MODELLED / HISTORICAL_SOURCE_ONLY. The model expressly scopes the rules to the President, Deputy President, Ministers and Deputy Ministers.
+- The ethics-code duty is linked to prescription by national legislation and compliance with that code. The four position/information × self/third-party enrichment/benefit prohibitions are independent fields, not a collapsed generic ban.
+- Added a positive compliant assessment and three missing countermodels. Together with the existing entrusted-information/third-party-benefit countermodel, all four combinations are independently rejected when breached. Existing countermodels also preserve the independent conflict-risk prohibition and reject a code not prescribed by national legislation.
+- Five remediation entries have been closed. Chapter 5 validator, coverage register, report generator, generated report and aggregate guards are synchronised.
+- Chapter 5: 67 MODELLED / 30 PARTIAL. Aggregate: 809 MODELLED / 811 PARTIAL / 80 UNASSESSED (1,700 records); numbered clauses: 768 MODELLED / 811 PARTIAL. Legal-currency classifications remain HISTORICAL_SOURCE_ONLY.
+- Next canonical target: Section 97. Exact-head CI for the synchronised Section 96 head is pending.

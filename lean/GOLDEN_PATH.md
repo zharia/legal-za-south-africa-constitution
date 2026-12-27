@@ -190,3 +190,7 @@ Sections 83–94 are now MODELLED at source-bounded textual scope. Section 94 co
 ## 27 December 2026 — Chapter 5 sequential formalisation position
 
 Sections 83–95 are now MODELLED at source-bounded textual scope. Section 95 links the Deputy President, Ministers and Deputy Ministers to the correct Schedule 2 office-specific oath/affirmation commitments and requires completion before functions begin. Both oath and solemn-affirmation forms have positive witnesses. Chapter 5 stands at 62 MODELLED / 35 PARTIAL. The next canonical target is Section 96. Schedule 2 current-law and commencement reconciliation, factual event evidence, applicable legislation, binding precedent and independent legal review remain open.
+
+## 27 December 2026 — Chapter 5 sequential formalisation position
+
+Sections 83–96 are now MODELLED at source-bounded textual scope. Section 96 distinguishes the statutory ethics-code requirement, paid-work prohibition, inconsistent-conduct prohibition, conflict-risk prohibition, and all four uses of office/information to enrich oneself or improperly benefit another person. Its subject domain is explicit. Chapter 5 stands at 67 MODELLED / 30 PARTIAL. The next canonical target is Section 97. Detailed ethics-code content, applicable legislation, current-law status, binding precedent and independent legal review remain open.

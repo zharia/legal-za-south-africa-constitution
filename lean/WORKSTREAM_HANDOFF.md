@@ -2157,3 +2157,11 @@ Section 95 is MODELLED at source-bounded textual scope. The oath model binds the
 The Section 95 audit row is MODELLED and its remediation entry has been removed. The Chapter 5 validator, canonical coverage register, report generator, generated report and aggregate guards are synchronised. Chapter 5: 62 MODELLED / 35 PARTIAL. Aggregate: 804 MODELLED / 816 PARTIAL / 80 UNASSESSED (1,700 records); numbered clauses: 763 MODELLED / 816 PARTIAL. All remain HISTORICAL_SOURCE_ONLY. Exact-head CI is pending.
 
 Next canonical target: Section 96. Real-world oath events, Schedule 2 legal currency and evidence of timely completion remain external.
+
+## 27 December 2026 — Section 96 close-out and current handoff
+
+Section 96 is MODELLED at source-bounded textual scope. The subject domain covers the President, Deputy President, Ministers and Deputy Ministers. The model separately represents the national-legislation ethics-code duty, other-paid-work ban, inconsistent-conduct ban, conflict-risk ban and all four position/information × self/third-party benefit prohibitions. A positive compliant witness and independent countermodels guard each boundary.
+
+All five Section 96 audit rows are MODELLED and the five remediation entries have been removed. The Chapter 5 validator, canonical coverage register, report generator, generated report and aggregate guards are synchronised. Chapter 5: 67 MODELLED / 30 PARTIAL. Aggregate: 809 MODELLED / 811 PARTIAL / 80 UNASSESSED (1,700 records); numbered clauses: 768 MODELLED / 811 PARTIAL. All remain HISTORICAL_SOURCE_ONLY. Exact-head CI is pending.
+
+Next canonical target: Section 97. The detailed content and current legal status of the national ethics code, as well as factual compliance, remain external.

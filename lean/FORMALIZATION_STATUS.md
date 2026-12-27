@@ -739,3 +739,9 @@ The overall project is not yet a complete formalisation of the Constitution. The
 Sections 83–95 are MODELLED at source-bounded textual scope. Section 95's oath/affirmation requirement is tied to the office-specific Schedule 2 commitments and administering rules, with both forms witnessed and a prior-completion countermodel. Chapter 5 stands at 62 MODELLED / 35 PARTIAL. The next canonical target is Section 96.
 
 The overall project is not yet a complete formalisation of the Constitution. The remaining partial/unassessed clause inventory, historical-source-only limitation, amendment and commencement reconciliation, current-law verification, schedules/annexures, applicable legislation, precedent coverage and independent legal review remain open. The formal model does not determine factual compliance or legal outcomes in particular disputes.
+
+## Chapter 5 sequential close-out position — 27 December 2026
+
+Sections 83–96 are MODELLED at source-bounded textual scope. Section 96's subject scope, statutory ethics-code requirement and independent prohibitions are represented, including all four uses of position/entrusted information to enrich oneself or improperly benefit another. Chapter 5 stands at 67 MODELLED / 30 PARTIAL. The next canonical target is Section 97.
+
+The overall project is not yet a complete formalisation of the Constitution. The remaining partial/unassessed clause inventory, historical-source-only limitation, amendment and commencement reconciliation, current-law verification, schedules/annexures, applicable legislation, precedent coverage and independent legal review remain open. The formal model does not determine factual compliance or legal outcomes in particular disputes.
