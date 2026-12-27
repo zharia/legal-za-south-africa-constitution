@@ -5538,3 +5538,10 @@ Chapter 13: 112 MODELLED / 0 PARTIAL. Aggregate: 742 MODELLED / 878 PARTIAL / 80
 - Independent countermodels cover the wrong electing actor, non-member candidate, non-textual candidate category, invalid election occasion, wrong Schedule 3 forum, absent designated judge, day 31 and absent Chief Justice date.
 - All three clause records are marked MODELLED, with clause-specific proof requirements enforced by the Chapter 6 validator. The remediation queue and canonical coverage register are synchronised. Chapter 6 is 164 MODELLED / 124 PARTIAL; the numbered corpus is 962 MODELLED / 617 PARTIAL; the semantic register is 1,003 MODELLED / 617 PARTIAL / 80 UNASSESSED.
 - Exact-head workflow 9225 (52132689836) is queued. Section 128 is not verified until the current head passes every Lean and repository guard.
+
+
+## 27 December 2026 — Section 128 verified; Section 129 opened
+
+- Section 128 passed exact-head workflow 9230 / run 52132898302: all 37 Lean targets, all Chapter 6 audit rows, generated coverage, global semantic totals and exact remediation-queue parity passed. Section 128's three numbered records are MODELLED.
+- Chapter 6 now stands at 164 MODELLED / 124 PARTIAL. The numbered corpus stands at 962 MODELLED / 617 PARTIAL. The semantic register stands at 1,003 MODELLED / 617 PARTIAL / 80 UNASSESSED.
+- Section 129 is next. Its existing model covers the five-day assumption deadline, Premier-specific Schedule 2 office category, oath/affirmation validity and oath-before-assumption order, with late, mismatched-office and pre-oath countermodels. Complete proof-set enforcement and audit/coverage reconciliation before closure.
