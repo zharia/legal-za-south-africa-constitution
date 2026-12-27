@@ -2643,3 +2643,14 @@ This entry supersedes the earlier Section 130 pending-CI notes.
 - Chapter 7 stands at 52 MODELLED / 51 PARTIAL. Chapter 6 remains 288/0. Global semantic totals: 1,179 MODELLED / 441 PARTIAL / 80 UNASSESSED; numbered corpus: 1,138 MODELLED / 441 PARTIAL. Chapters 5–13 retain 394 PARTIAL numbered clauses.
 - Exact-head CI is mandatory before verified closure. Section 158 is next: formalise the membership eligibility baseline, remunerated municipal employment exemption, other-sphere employment disqualification, national-election/section 47 disqualifications, incompatible office exceptions, candidate exceptions and vacancy filling under national legislation.
 - Continue directly on `master`; no branches or PRs. Preserve `HISTORICAL_SOURCE_ONLY` and the Section 146 missing-heading defect.
+
+
+## 27 December 2026 — Section 158 close-out candidate; Section 159 next
+
+- Section 155 passed exact-head workflow 9702 / run 52158454437. Sections 156–157 and the current Section 158 increment are pending integrated exact-head CI.
+- Section 156 has nine MODELLED records covering four competence bases, permissive by-law authority, both section 149 conflict branches, all three assignment triggers and both spheres' agreement, and the incidental-power condition.
+- Section 157 has twelve MODELLED records. Person-specific voter registration is now separate from the electoral-system structure; elected-only, appointed-only and mixed Council routes are witnessed. The blank subsection (4) parent and deleted paragraph (b) placeholder remain PARTIAL.
+- Section 158's eight records are MODELLED. Membership baseline and all five incompatibility classes have positive/negative or exception witnesses; subsection (2) candidacy is distinct from membership eligibility and cannot override section 47 disqualification; subsection (3) has positive, negative and no-vacancy boundary witnesses.
+- Chapter 7 stands at 60 MODELLED / 43 PARTIAL. Chapter 6 remains 288/0. Global semantic totals: 1,187 MODELLED / 433 PARTIAL / 80 UNASSESSED; numbered corpus: 1,146 MODELLED / 433 PARTIAL. Chapters 5–13 retain 386 PARTIAL numbered clauses.
+- Exact-head CI is mandatory before verified closure. Section 159 is next: model the maximum five-year term, election within 90 days after dissolution/expiry, and the Council's caretaker continuity only after dissolution/expiry, only until successor declaration, and not where dissolution followed a section 139 intervention.
+- Continue directly on `master`; no branches or PRs. Preserve `HISTORICAL_SOURCE_ONLY` and the Section 146 missing-heading defect.
