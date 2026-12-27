@@ -1458,6 +1458,38 @@ def FinancialAndFiscalCommissionReporting.valid
   r.reportsRegularlyToParliament ∧
   r.reportsRegularlyToProvincialLegislatures
 
+def section222_valid_reporting :
+    FinancialAndFiscalCommissionReporting where
+  reportsRegularlyToParliament := True
+  reportsRegularlyToProvincialLegislatures := True
+
+theorem section222_both_reporting_duties_are_required :
+    section222_valid_reporting.valid →
+      section222_valid_reporting.reportsRegularlyToParliament ∧
+      section222_valid_reporting.reportsRegularlyToProvincialLegislatures := by
+  intro h
+  exact h
+
+def section222_invalid_omission_of_parliamentary_reporting :
+    FinancialAndFiscalCommissionReporting where
+  reportsRegularlyToParliament := False
+  reportsRegularlyToProvincialLegislatures := True
+
+theorem section222_parliamentary_reporting_cannot_be_omitted :
+    ¬ section222_invalid_omission_of_parliamentary_reporting.valid := by
+  simp [FinancialAndFiscalCommissionReporting.valid,
+    section222_invalid_omission_of_parliamentary_reporting]
+
+def section222_invalid_omission_of_provincial_reporting :
+    FinancialAndFiscalCommissionReporting where
+  reportsRegularlyToParliament := True
+  reportsRegularlyToProvincialLegislatures := False
+
+theorem section222_provincial_reporting_cannot_be_omitted :
+    ¬ section222_invalid_omission_of_provincial_reporting.valid := by
+  simp [FinancialAndFiscalCommissionReporting.valid,
+    section222_invalid_omission_of_provincial_reporting]
+
 /-- Section 227: equitable and other allocations to provinces/local
 government; own-source revenue is not deducted, and national transfers are
 prompt and without deduction except under section 216. -/
