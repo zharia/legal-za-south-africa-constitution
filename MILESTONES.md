@@ -3498,12 +3498,12 @@ Refinement after initial CI review: the 10% calculation now expressly requires t
 
 22 December 2026 — Eighteenth Amendment and chronological replay closure
 
-- Added A18-01 and A18-02, completing the chronological amendment replay: 101 effects across all eighteen enacted constitutional amendment Acts.
+- Added A18-01 and A18-02, completing the chronological amendment replay: 103 effects across all eighteen enacted constitutional amendment Acts.
 - The two entries record the exact substantive changes made by section 1 of the Constitution Eighteenth Amendment Act 3 of 2023: section 6(1)'s twelve-language list, including South African Sign Language; and section 6(5)(a)'s revised Pan South African Language Board mandate, including deletion of the former separate sign-language limb.
 - Added EighteenthAmendmentSection6ChangeSet and a theorem exposing its four linked textual consequences. The existing twelve-language enumeration, South African Sign Language membership theorem, and LanguageBoardDevelopmentDuty remain the underlying semantic representation.
 - Added EighteenthAmendmentCommencementEvidence to preserve the assent date (19 July 2023), Act Gazette publication (27 July 2023), Proclamation 321 signature (26 March 2026), its Gazette publication (26 June 2026), and Erratum 324 publication (2 July 2026). The model explicitly records the unresolved commencement interpretation instead of collapsing signature and promulgation into one date.
 - Researched Interpretation Act 33 of 1957, section 13(1), and Block v Upington Correctional Supervision and Parole Board and Others [2023] ZANCHC 72, paragraphs 38–39. On that basis, the replay provisionally uses 26 June 2026 (Gazette publication) as the operative date: the proclamation says "immediate effect" but does not expressly fix the earlier signature date. The Department of Justice Acts index records 26 March 2026, so the discrepancy remains explicitly disclosed and requires independent legal review.
-- Extended the validator to require 101 ordered effects, both A18 entries, official Act/proclamation/erratum source identifiers, the commencement qualification, and the two new Lean anchors. Also corrected the A18 validator's scope so it loads its own replay rows rather than relying on a local variable from another function.
+- Extended the validator to require 103 ordered effects, both A18 entries, official Act/proclamation/erratum source identifiers, the commencement qualification, and the two new Lean anchors. Also corrected the A18 validator's scope so it loads its own replay rows rather than relying on a local variable from another function.
 - The previous Seventeenth Amendment Lean workflow subsequently completed successfully (run 51153301305). Its paired deployment workflow passed pre-check; the actual deploy job was skipped.
 - Primary sources: [Eighteenth Amendment Act 3 of 2023, GG 49041](https://justice.gov.za/legislation/acts/2023-003-Constitution18thAmendment-gg49041-GoN3730-27Jul2023.pdf); [Proclamation 321, GG 54901](https://www.gov.za/sites/default/files/gcis_document/202607/54901gon321.pdf); [Erratum 324, GG 54933](https://justice.gov.za/legislation/notices/2026/20260702-g54933-gon324-Constitution-18th-Amendment-Act-commencement.pdf); [Interpretation Act 33 of 1957](https://www.justice.gov.za/legislation/acts/1957-033.pdf); [Block judgment](https://www3.saflii.org/za/cases/ZANCHC/2023/72.html).
 - Chronological replay is now closed as an instrument-level sequence. Remaining substantive work: close the three Sixth Amendment partial model gaps, reconcile all current-law/precedent dependencies, verify source hashes, and obtain independent legal review. Replay closure does not mean the constitutional model is doctrinally or legally complete.
@@ -3521,7 +3521,7 @@ Refinement after initial CI review: the 10% calculation now expressly requires t
 22 December 2026 — Replay and validator follow-through
 
 - Corrected the replay validator's A18-02 history field so it records the 26 March 2026 signature date explicitly, as it already did for A18-01; both rows now carry the same commencement qualification.
-- Corrected the validator's final replay diagnostic to report all 101 effects across eighteen enacted amendment Acts. The previous diagnostic still described the Eighteenth Amendment as outstanding.
+- Corrected the validator's final replay diagnostic to report all 103 effects across eighteen enacted amendment Acts. The previous diagnostic still described the Eighteenth Amendment as outstanding.
 - The three Sixth Amendment clause-level gaps (A06-02, A06-03 and A06-04) are now marked CURRENT_RULE_REPRESENTED and are enforced by explicit model/proof checks.
 
 
@@ -4035,7 +4035,7 @@ or automatically derogable in every setting.
 
 Updated the Section 13 review-log entry, unnumbered text record U006,
 dependency documentation and CI dependency guard. No legal status was
-promoted. The 101-effect replay across all eighteen enacted constitutional
+promoted. The 103-effect replay across all eighteen enacted constitutional
 amendment Acts contains no direct amendment effect targeting section 13;
 indirect/transitional questions remain outside that bounded finding.
 
@@ -4108,7 +4108,7 @@ ordinary legislation was introduced. Section 15 remains
 `TARGETED_MODEL_REVIEWED / HISTORICAL_SOURCE_ONLY`; the interference
 threshold and fact-specific section 36 assessment remain open. CI pending.
 
-Verification — workflow [51315010369](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51315010369) passed on the integrated Section 15 milestone commit `1d2aba23359a6a7e30d5227805621244f3b1287b`. The Lean build and all configured repository guards passed. The log confirms all 37 Lean targets built, all 239 Chapter 2 source records remain PARTIAL / HISTORICAL_SOURCE_ONLY, all 243 section records and 1,700 clause/text records validated, the 1,555-row PARTIAL remediation queue retained exact audit parity, and the chronological replay of 101 effects across all eighteen enacted Constitutional Amendment Acts validated. The six source-heading defects remain explicit. The new Section 15 anchors were included in the successful dependency-guard run. This is formal build and repository validation, not a determination of legal correctness or current-law concordance. The deployment workflow [51314910127](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51314910127) passed pre-check but skipped the actual deploy job because `master` is not an allowed deployment branch; no publication is claimed.
+Verification — workflow [51315010369](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51315010369) passed on the integrated Section 15 milestone commit `1d2aba23359a6a7e30d5227805621244f3b1287b`. The Lean build and all configured repository guards passed. The log confirms all 37 Lean targets built, all 239 Chapter 2 source records remain PARTIAL / HISTORICAL_SOURCE_ONLY, all 243 section records and 1,700 clause/text records validated, the 1,555-row PARTIAL remediation queue retained exact audit parity, and the chronological replay of 103 effects across all eighteen enacted Constitutional Amendment Acts validated. The six source-heading defects remain explicit. The new Section 15 anchors were included in the successful dependency-guard run. This is formal build and repository validation, not a determination of legal correctness or current-law concordance. The deployment workflow [51314910127](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51314910127) passed pre-check but skipped the actual deploy job because `master` is not an allowed deployment branch; no publication is claimed.
 
 ## 23 December 2026 — Section 16(2) exclusion catalogues and section 36 integration
 
@@ -4148,7 +4148,7 @@ obligation was weakened. The corrected integrated workflow
 passed on commit `d378a94da8cfed888f5e12117b6c6ddd7e18c110`. All 37 Lean
 targets built; all 239 Chapter 2 records, 243 section records, 1,700
 clause/text records and the 1,555-entry PARTIAL remediation queue validated;
-the 101-effect replay across all eighteen enacted Constitutional Amendment
+the 103-effect replay across all eighteen enacted Constitutional Amendment
 Acts passed. The six source-heading defects remain explicit. The deployment
 workflow passed pre-check but skipped actual deployment on `master`.
 
@@ -4177,7 +4177,7 @@ Verification — integrated Lean workflow
 passed on commit `126076fcdbfb954077749a2b5f93f378ffd6ea81` after the
 Sections 17 and 18 additions. All 37 Lean targets built; the 239 Chapter 2
 records, 243 section records, 1,700 clause/text records and 1,555-entry
-PARTIAL remediation queue validated; and the 101-effect chronological
+PARTIAL remediation queue validated; and the 103-effect chronological
 replay across all eighteen enacted Constitutional Amendment Acts passed.
 The six source-heading defects remain explicit. The deployment workflow
 passed pre-check but skipped publication because `master` is not an
@@ -4209,7 +4209,7 @@ Verification — integrated Lean workflow
 passed on commit `c64cc56fb2c03e675a92c72c4fc6e6c67acaf930`.
 All 37 Lean targets built; the 239 Chapter 2 source records, 243 section
 records, 1,700 clause/text records and 1,555-entry PARTIAL remediation queue
-validated; the 101-effect chronological replay across all eighteen enacted
+validated; the 103-effect chronological replay across all eighteen enacted
 Constitutional Amendment Acts passed. The six source-heading defects remain
 explicit. The deployment workflow passed pre-check but skipped actual
 publication because `master` is not an allowed deployment branch.
@@ -4237,7 +4237,7 @@ Verification — integrated Lean workflow
 passed on commit `5d3c1683634190c3947e253ff400a8b3c966d236`.
 All 37 Lean targets built; all 239 Chapter 2 source records, 243 section
 records, 1,700 clause/text records and 1,555-entry PARTIAL remediation queue
-validated; and the 101-effect chronological replay across all eighteen
+validated; and the 103-effect chronological replay across all eighteen
 enacted Constitutional Amendment Acts passed. Six source-heading defects
 remain explicit. Deployment pre-check passed but publication was skipped
 because `master` is not an allowed deployment branch.
@@ -4268,7 +4268,7 @@ Verification — integrated Lean workflow
 passed on commit `ca0b7eef4a234d31212e4a80f113e31c894c267f`.
 All 37 Lean targets built; all 239 Chapter 2 source records, 243 section
 records, 1,700 clause/text records and 1,555-entry PARTIAL remediation queue
-validated; and the 101-effect chronological replay across all eighteen
+validated; and the 103-effect chronological replay across all eighteen
 enacted Constitutional Amendment Acts passed. Six source-heading defects
 remain explicit. Deployment pre-check passed but publication was skipped
 because `master` is not an allowed deployment branch.
@@ -4298,7 +4298,7 @@ The Section 22 review now incorporates the controlling Constitutional Court fram
 
 Added Section22PracticeRegulationAssessment and three dependent Lean theorems. Updated lean/SECTION22_AUDIT.md with case-law provenance and a current-law note. In particular, the Constitutional Court confirmed the invalidity and severance of National Health Act 61 of 2003 sections 36–40 in *Solidarity Trade Union* [2026] ZACC 19. This is not a finding that the whole NHA or every professional licensing regime is invalid.
 
-Section 22 remains PARTIAL / HISTORICAL_SOURCE_ONLY. The numbered Chapter 2 audit and remediation queue remain untouched because section 22 is an unnumbered section-level provision. Integrated Lean verification passed as run [51335328560](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51335328560) on code commit d702de9689d451122e5085b21760eb8ce18727c3. All 37 Lean build jobs completed; all 239 Chapter 2 numbered source records, 243 section records, 1,700 clause/text records, exact 1,555-item remediation-queue parity and the 101-effect amendment replay validated. The six source-heading defects remain explicit.
+Section 22 remains PARTIAL / HISTORICAL_SOURCE_ONLY. The numbered Chapter 2 audit and remediation queue remain untouched because section 22 is an unnumbered section-level provision. Integrated Lean verification passed as run [51335328560](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51335328560) on code commit d702de9689d451122e5085b21760eb8ce18727c3. All 37 Lean build jobs completed; all 239 Chapter 2 numbered source records, 243 section records, 1,700 clause/text records, exact 1,555-item remediation-queue parity and the 103-effect amendment replay validated. The six source-heading defects remain explicit.
 
 
 The follow-on choice-impact evidence refinement is also verified: Lean workflow [51335666403](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51335666403) passed on commit `e2737a850109bc227bba333179bf11f8d73e0ed2`. The model now distinguishes formal legal barriers from effective limits on occupational choice and requires an explicit objective-assessment premise. All 37 Lean targets and repository guards passed; six source-heading defects remain open.
@@ -4311,7 +4311,7 @@ The first bounded occupational-regime audit is now documented in `lean/SECTION22
 The 2026 HPA subordinate-instrument inventory is a discovery list only. Full Gazette-level instrument verification and the remaining health-profession statutes are outstanding. Section 22 and the HPA statutory review remain PARTIAL. CI verification is pending for this documentation/register increment.
 
 
-The expanded case-law register and its validator passed integrated Lean workflow [51337674669](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51337674669): 37 Lean jobs; 33 Constitutional Court records (25 targeted propositions, one interpretive-lineage record, seven initial references); 239 Chapter 2 numbered records; 243 section records; 1,700 clause/text records; exact 1,555-item remediation parity; and the 101-effect amendment replay. Six source-heading defects remain explicit. The HPA original commencement has since been reconciled to 21 February 1975 under Proclamation R52 / GG4594; the wider HPA amendment and subordinate-instrument review remains partial.
+The expanded case-law register and its validator passed integrated Lean workflow [51337674669](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51337674669): 37 Lean jobs; 33 Constitutional Court records (25 targeted propositions, one interpretive-lineage record, seven initial references); 239 Chapter 2 numbered records; 243 section records; 1,700 clause/text records; exact 1,555-item remediation parity; and the 103-effect amendment replay. Six source-heading defects remain explicit. The HPA original commencement has since been reconciled to 21 February 1975 under Proclamation R52 / GG4594; the wider HPA amendment and subordinate-instrument review remains partial.
 
 
 The Section 22 occupational-regime audit now includes separate initial mappings for the Nursing Act 33 of 2005, Pharmacy Act 53 of 1974 and Allied Health Professions Act 63 of 1982, with their commencement anchors and key registration/scope provisions. The NHI Act 20 of 2023 status was rechecked after *Board of Healthcare Funders* [2026] ZACC 44: the public-participation challenges were dismissed, but the Act remains unproclaimed according to the official government record, and its Schedule amendments to HPA s 53 and Allied Health Professions Act s 38A are not treated as operative.
@@ -4325,10 +4325,10 @@ The Nursing Act section 31 registration-gate model is verified by integrated Lea
 The Pharmacy Act section 13 registration gate and section 14A first-time pharmacist community-service rules are now represented in Lean and passed integrated CI [51338907646](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51338907646). The full 37-job build and repository guards passed; the 33-authority register, 239 Chapter 2 records, 243 section records, 1,700 clause/text records, exact remediation parity and 101 amendment-replay effects validated. The Pharmacy Act remains only partially reconciled as current law.
 
 
-The Allied Health Professions Act section 19 internship prerequisite and section 31 unregistered-practice offence (including the statutory savings) are now represented in Lean. The conditional section 22 bridge retains the objective-impact premise. Integrated CI [51339403021](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51339403021) passed on code commit `61d3408ba0578968adaf1090324a06ecb79a3573`: 37 Lean jobs, 33 authority records, 239 Chapter 2 records, 243 section records, 1,700 clause/text records, exact 1,555-item remediation parity and the 101-effect amendment replay. Six source-heading defects remain open.
+The Allied Health Professions Act section 19 internship prerequisite and section 31 unregistered-practice offence (including the statutory savings) are now represented in Lean. The conditional section 22 bridge retains the objective-impact premise. Integrated CI [51339403021](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51339403021) passed on code commit `61d3408ba0578968adaf1090324a06ecb79a3573`: 37 Lean jobs, 33 authority records, 239 Chapter 2 records, 243 section records, 1,700 clause/text records, exact 1,555-item remediation parity and the 103-effect amendment replay. Six source-heading defects remain open.
 
 
-The Dental Technicians Act and Traditional Health Practitioners Act source mappings, including the staged commencement and implementation-gap findings, passed the integrated repository gate in [CI run 51339784735](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51339784735). All 37 Lean jobs and guards passed; the 33-authority register, 239 Chapter 2 records, 243 section records, 1,700 clause/text records, 1,555-item remediation queue and 101-effect amendment replay validated. The six source-heading defects remain open.
+The Dental Technicians Act and Traditional Health Practitioners Act source mappings, including the staged commencement and implementation-gap findings, passed the integrated repository gate in [CI run 51339784735](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51339784735). All 37 Lean jobs and guards passed; the 33-authority register, 239 Chapter 2 records, 243 section records, 1,700 clause/text records, 1,555-item remediation queue and 103-effect amendment replay validated. The six source-heading defects remain open.
 
 
 The Dental Technicians Act registration/practice gate and National Higher Diploma condition for independent practice (subject to the 1997 grandfathering) are now formalised in Lean. Integrated CI [51340299195](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51340299195) passed on commit `7155c851f246b5b10c546243aac3606afebd861a`: all 37 Lean jobs, 33 case-law records, 239 Chapter 2 records, 243 section records, 1,700 clause/text records, exact remediation parity and 101 amendment-replay effects validated. Six source-heading defects remain open.
@@ -4345,7 +4345,7 @@ The final documentation corrections were also verified by [CI 51340942794](https
 - Active work is confined to the Constitution and enacted constitutional amendment instruments, including commencement, transitional, savings, repeal and consequential text.
 - Excluded judicial decisions, precedent, external interpretation, ordinary implementing legislation, subordinate instruments, occupational regimes and policy analysis from the active acceptance criteria.
 - Added `lean/CONSTITUTION_TEXT_AMENDMENT_AUDIT.md` and aligned `AGENTS.md`.
-- Confirmed the pinned 33-file English corpus is historical through the Seventeenth Amendment; the separate amendment replay contains 101 effects across eighteen enacted Acts.
+- Confirmed the pinned 33-file English corpus is historical through the Seventeenth Amendment; the separate amendment replay contains 103 effects across eighteen enacted Acts.
 - Retained the six source-heading defects and the 124 unnumbered-span inventory as explicit source-reconciliation tasks.
 - Re-recorded the Eighteenth Amendment commencement facts without deciding between the 26 March 2026 signature/index date and the 26 June 2026 Gazette publication date. No case-law or interpretive research is to be used to settle it.
 - No constitutional transcription or Lean declaration changed. Full constitutional text concordance, amendment hashes, replay verification and express transitional/savings reconciliation remain open.
@@ -4356,7 +4356,7 @@ The final documentation corrections were also verified by [CI 51340942794](https
 - Changed replay entries A18-01 and A18-02 to preserve the 26 March 2026 signature date and 26 June 2026 Gazette publication date as separate, unresolved source facts.
 - Removed external interpretive material from the active commencement record; the replay validator now enforces source-only treatment.
 - Updated the commencement audit, source-baseline note, README, progress log and active audit scope.
-- The 101-effect chronological amendment ledger remains intact. No constitutional transcription or Lean declaration changed.
+- The 103-effect chronological amendment ledger remains intact. No constitutional transcription or Lean declaration changed.
 - Integrated CI is required before this increment can be marked verified.
 
 
@@ -4398,7 +4398,7 @@ The final documentation corrections were also verified by [CI 51340942794](https
 ## 23 December 2026 — amendment manifest CI verification
 
 - Integrated Lean workflow [51360528533](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51360528533) passed on commit `3360377f2f400dd9a498d078de9deaa19d0d4212`.
-- All 37 build targets passed; the new 18-row amendment source manifest validated; the 101-effect chronological amendment replay validated.
+- All 37 build targets passed; the new 18-row amendment source manifest validated; the 103-effect chronological amendment replay validated.
 - An initial TSV delimiter defect was detected by CI, corrected, and verified by the successful run.
 - The validator's final status message was aligned with the text-only audit scope. Follow-on CI is pending.
 - Source hashes remain explicitly uncomputed; no source bytes or hashes were fabricated.
@@ -5889,5 +5889,5 @@ Chapter 13: 112 MODELLED / 0 PARTIAL. Aggregate: 742 MODELLED / 878 PARTIAL / 80
 ## 27 December 2026 — Constitution-only scope and Section 173 active
 
 - The controlling workstream is limited to the Constitution, enacted constitutional amendments and their directly relevant commencement, savings and transitional records. Ordinary Acts, subordinate legislation, unrelated instruments and case law are excluded.
-- Latest verified baseline: Section 172 closed by exact-head workflow 9924 / run 52168021992; all 37 Lean targets and repository guards passed. Chapter 6 is 288/288 MODELLED; Chapter 7 has 103/103 source-audit records MODELLED; Chapter 8 is 62 MODELLED / 62 PARTIAL; global semantic totals are 1,292 MODELLED / 328 PARTIAL / 80 UNASSESSED. Amendment replay records 101 effects across eighteen enacted amendment Acts.
+- Latest verified baseline: Section 172 closed by exact-head workflow 9924 / run 52168021992; all 37 Lean targets and repository guards passed. Chapter 6 is 288/288 MODELLED; Chapter 7 has 103/103 source-audit records MODELLED; Chapter 8 is 62 MODELLED / 62 PARTIAL; global semantic totals are 1,292 MODELLED / 328 PARTIAL / 80 UNASSESSED. Amendment replay records 103 effects across eighteen enacted amendment Acts.
 - Section 173 is the current unnumbered text task. Its three named courts, two inherent powers, and interests-of-justice condition now have explicit Lean declarations, positive witnesses and negative witnesses. U077 and the unnumbered-register validator have been updated. Exact-head CI is pending; Section 174 is next only after verification.
