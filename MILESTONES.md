@@ -5769,3 +5769,11 @@ Chapter 13: 112 MODELLED / 0 PARTIAL. Aggregate: 742 MODELLED / 878 PARTIAL / 80
 - Sections 156–158 passed exact-head workflow 9739 / run 52159418502: all 37 Lean targets and repository guards passed.
 - Section 159 now has positive/negative witnesses for the five-year term cap, 90-day election deadline, and caretaker continuity trigger/exception/endpoint. All three numbered records are MODELLED and queue-cleared.
 - Chapter 7: 63 MODELLED / 40 PARTIAL. Global semantic totals: 1,190 MODELLED / 430 PARTIAL / 80 UNASSESSED. Exact-head CI pending; Section 160 is next.
+
+
+## 27 December 2026 — Section 159 verified; Section 160 formalised
+
+- Section 159 passed exact-head workflow 9751 / run 52159668674: all 37 Lean targets and repository guards passed.
+- Section 160's 29 numbered records are MODELLED. The model separates mandatory governance duties from conditional permissions, enumerates all four non-delegable functions, and formalises quorum/voting/by-law thresholds, notice/publication, criteria and by-law powers, open proceedings and participation rights.
+- Added positive and negative witnesses for by-law passage, notice/publication, governance conditions, non-delegation, open/closed proceedings and participation conditions.
+- Chapter 7: 92 MODELLED / 11 PARTIAL. Global semantic totals: 1,219 MODELLED / 401 PARTIAL / 80 UNASSESSED. Exact-head CI pending; Section 161 is next.
