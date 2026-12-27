@@ -3323,6 +3323,34 @@ theorem section157_voter_not_registered_is_ineligible :
   simp [MunicipalVoterEligibility.eligible,
     section157_voter_not_registered_on_municipal_segment]
 
+/-- Section 157(4) source structure: paragraph (a) remains operative;
+paragraph (b) is retained only as a historical deletion marker after the
+Twelfth Amendment and creates no current constitutional requirement. -/
+inductive Section157SubsectionFourSourceEntry where
+  | paragraphAActive
+  | paragraphBDeletedByTwelfthAmendment
+  deriving DecidableEq, Repr
+
+def section157_subsection_four_source_entries :
+    List Section157SubsectionFourSourceEntry :=
+  [.paragraphAActive, .paragraphBDeletedByTwelfthAmendment]
+
+def section157_subsection_four_current_entries :
+    List Section157SubsectionFourSourceEntry :=
+  [.paragraphAActive]
+
+theorem section157_4_parent_has_only_one_current_operational_paragraph :
+    section157_subsection_four_current_entries = [.paragraphAActive] := by
+  rfl
+
+theorem section157_4_2_is_deleted_historical_placeholder :
+    .paragraphBDeletedByTwelfthAmendment ∈ section157_subsection_four_source_entries := by
+  simp [section157_subsection_four_source_entries]
+
+theorem section157_4_2_is_not_a_current_operational_requirement :
+    .paragraphBDeletedByTwelfthAmendment ∉ section157_subsection_four_current_entries := by
+  simp [section157_subsection_four_current_entries]
+
 /-! ## Sections 158–160: direct clause-level proof anchors -/
 
 /-- Section 158(1): eligibility begins with citizenship and qualification
