@@ -23,7 +23,7 @@ The latest verified baseline is exact-head workflow [9924](https://github.com/zh
 - Chapter 6: **288 MODELLED / 0 PARTIAL**.
 - Chapter 7: **103 source-audit records MODELLED**.
 - Chapter 8: **62 MODELLED / 62 PARTIAL**. Sections 165–172 are verified and closed; Section 173 is the active unnumbered-text unit.
-- Amendment replay: **101 recorded effects across eighteen enacted constitutional amendment Acts**. This is an instrument-level replay; exhaustive provision-by-provision lineage remains outstanding.
+- Amendment replay: **103 recorded effects across eighteen enacted constitutional amendment Acts**. This is an instrument-level replay; exhaustive provision-by-provision lineage remains outstanding.
 - Schedules and annexures remain a major unfinished workstream. Schedule coverage and amendment effects must be reconciled to the actual constitutional text, not to ordinary implementing laws.
 
 The source inventory, clause audits, unnumbered register, amendment replay and their validators are the evidence for all status changes. Importing a module or passing CI does not establish semantic completeness.
