@@ -945,6 +945,16 @@ theorem section11_clause_199_7_2_source_proof
   rcases h with ⟨_, _, _, _, _, _, _, hPartisan, _, _, _, _, _, _, _⟩
   exact hPartisan
 
+
+/-- Section 199(7): both political-partisanship prohibitions apply to the
+security services and their members in the performance of their functions. -/
+theorem section11_clause_199_7_source_proof
+    (s : SecurityServiceConduct) (h : s.compliant) :
+    s.doesNotPrejudiceLegitimatePartyInterests ∧
+    s.doesNotPartisanlyFurtherPartyInterests :=
+  ⟨section11_clause_199_7_1_source_proof s h,
+    section11_clause_199_7_2_source_proof s h⟩
+
 /-- Section 199(8): multi-party parliamentary committees oversee all security
 services, with the manner fixed by legislation or Parliament's rules/orders. -/
 theorem section11_clause_199_8_source_proof
