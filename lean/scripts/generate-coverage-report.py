@@ -437,7 +437,9 @@ def main() -> None:
                 "COVERAGE_REPORT.md is stale; run scripts/generate-coverage-report.py "
                 f"(expected {len(expected)} chars/{len(expected_lines)} lines, "
                 f"found {len(actual)} chars/{len(actual_lines)} lines; "
-                f"first differing line {first_difference})"
+                f"first differing line {first_difference}: "
+                f"expected {expected_lines[first_difference - 1]!r}; "
+                f"found {actual_lines[first_difference - 1]!r})"
             )
         print("Clause coverage report is reproducible.")
         return
