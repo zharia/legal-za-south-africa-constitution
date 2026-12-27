@@ -2408,3 +2408,15 @@ This entry supersedes the earlier Section 128 pending-CI notes.
 - Section 130 is active. Preliminary model: PremierTermBoundary, PremierTermLimit, PremierRemovalResolution, PremierRemovalConsequences. Strengthen subsection (4) so an actual removal is explicitly tied to an adopted subsection (3) resolution; add a valid exact two-thirds removal witness, and an inability-ground removal witness showing that the subsection (4) benefit/public-office bars do not apply to paragraph (c). Keep serious-violation and serious-misconduct bars distinct and conditional on actual removal.
 - Add proof-set requirements for section 130(1), (2), (3), (3)(a)–(c) and (4). Promote all seven audit rows only after clause-specific positive/negative witnesses, queue/coverage/report reconciliation and exact-head CI.
 - Continue directly on master; no branches or PRs. Preserve HISTORICAL_SOURCE_ONLY status.
+
+
+## 27 December 2026 — Section 130 verified; Section 131 active
+
+This entry supersedes the earlier Section 130 pending-CI notes.
+
+- Section 130 passed exact-head workflow 9273 / run 52135556673 on commit `717d00595598e2f98a3a141e14882f6d1d57f34f`. All 37 Lean targets and every repository guard passed, including the 288-row Chapter 6 audit, 1,943-record generated source register/report, 1,700-record semantic coverage and exact remediation-queue parity.
+- Section 130 is closed. The subsection (4) consequences model now contains the actual PremierRemovalResolution rather than duplicate vote/ground/adoption fields. The two-thirds threshold, adopted resolution, three exhaustive grounds, and the different consequences for serious violation/misconduct versus inability are explicitly linked.
+- Current totals: Chapter 6 172 MODELLED / 116 PARTIAL; numbered corpus 970 MODELLED / 609 PARTIAL; semantic register 1,011 MODELLED / 609 PARTIAL / 80 UNASSESSED.
+- Section 131 is the active provision. Existing model: ActingPremierSuccession with absence/inability/vacancy triggers; strict first-tier Premier designee, second-tier Executive Council designee only when the first is unavailable, and Speaker only when both tiers are unavailable; the Speaker ceases when the legislature designates a successor; Acting Premier has full Premier powers; Schedule 2 oath/affirmation precedes assumption.
+- Review Section 131's exact wording and provincial-law delegation, add positive and negative witnesses for both Schedule 2 oath and solemn affirmation, enforce clause-specific proof sets for 131(1), (1.1)–(1.3), (2) and (3), then close audit/queue/coverage/report and require exact-head CI before Section 132.
+- Continue directly on master; no branches or PRs. Preserve HISTORICAL_SOURCE_ONLY.
