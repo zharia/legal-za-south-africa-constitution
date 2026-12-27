@@ -16,7 +16,7 @@
 
 ---
 
-> **Formalisation continuation:** the current state, verified baseline, ordered remaining work and explicit next task are maintained in the [workstream handoff](lean/WORKSTREAM_HANDOFF.md). The handoff is the authoritative restart point. Chapter 6 (Sections 103–150) is complete at clause level: 288 MODELLED / 0 PARTIAL. Chapter 7's 103 source-audit records are MODELLED. Chapter 8 has 124 MODELLED / 0 PARTIAL numbered records. Chapter 9 now has 84 MODELLED / 0 PARTIAL numbered records; Sections 183, 189, 191 and 192 are separately reconciled unnumbered operative-text records. Provisional global semantic totals are 1,438 MODELLED / 182 PARTIAL / 80 UNASSESSED. Section 195 is next. The formalisation remains limited to the Constitution and its enacted constitutional amendments; all other Acts and instruments are excluded. The rest of the Constitution and schedules remains outstanding.
+> **Formalisation continuation:** the current state, verified baseline, ordered remaining work and explicit next task are maintained in the [workstream handoff](lean/WORKSTREAM_HANDOFF.md), the authoritative restart point. Chapters 6–10 are closed at numbered-clause level; Chapter 8 has 124/124, Chapter 9 has 84/84 and Chapter 10 has 63/63 MODELLED. Chapter 11 now has 15/72 MODELLED, beginning with Sections 198–199. Verified semantic totals: 1,516 MODELLED / 104 PARTIAL / 80 UNASSESSED across 1,700 records. Section 200 is next. Scope is confined to the Constitution and the provisions of its enacted constitutional amendments that alter it; every other Act, instrument, case, commentary and external source is excluded.
 
 ## Welcome
 
@@ -34,17 +34,17 @@ The ambition is straightforward, but substantial: make the Constitution not only
 
 ## Formalisation status — 28 December 2026
 
-The latest Lean build, workflow [10237](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52187197311), completed all 37 targets and all clause validators; it exposed one stale generated-report summary, now corrected. Exact-head verification of the corrected report and final documentation is pending.
+The latest exact-head Lean workflow [10245](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52187840929) passed all 37 targets and repository guards on commit `ad6f7e106ec7db06c8b96cf225fd189acdbc767d`. The current Section 198–199 proof and audit integration is being verified separately.
 
 - **Chapter 6:** 288/288 numbered clauses MODELLED.
 - **Chapter 7:** all 103 source-audit records MODELLED.
 - **Chapter 8:** 124/124 numbered clauses MODELLED; Sections 165–180 closed, including the Section 179 prosecuting authority and Section 180 residual legislative competence.
 - **Chapter 9:** 84/84 numbered clauses MODELLED; Sections 183, 189, 191 and 192 remain separately reconciled as unnumbered operative text.
 - **Chapter 10:** 63/63 numbered clauses MODELLED across Sections 195–197.
-- **Global semantic inventory:** 1,501 MODELLED / 119 PARTIAL / 80 UNASSESSED across 1,700 records.
+- **Global semantic inventory:** 1,516 MODELLED / 104 PARTIAL / 80 UNASSESSED across 1,700 records.
 - **Numbered clause inventory:** 1,460 MODELLED / 119 PARTIAL across 1,579 numbered records.
 - **Amendment replay:** 101 recorded effects across all eighteen enacted constitutional amendment Acts. Full provision-by-provision amendment-to-final-text concordance remains open.
-- **Next numbered source unit:** Sections 195–197 are closed at numbered-clause level; Section 198 is next. Schedules, annexures, remaining provisions and amendment-to-provision concordance remain open.
+- **Next numbered source unit:** Sections 195–197 are closed at numbered-clause level; Section 200 is next. Schedules, annexures, remaining provisions and amendment-to-provision concordance remain open.
 
 ### Active scope — Constitution and constitutional amendments only
 
