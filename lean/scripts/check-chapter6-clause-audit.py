@@ -73,7 +73,7 @@ def main() -> None:
             fail(f"line {line}: source range outside en/06.md")
         if row["source_file"] != "en/06.md":
             fail(f"line {line}: unexpected source file")
-        expected_class = "MODELLED" if row["section"] in ("103", "104", "105", "106", "107", "108", "109", "110", "111", "112", "113", "114", "115", "116", "117", "118", "119", "120", "121", "122", "123", "124", "125", "126", "127", "128", "129", "130", "131", "132", "133", "134", "135", "136", "137", "138", "139", "140", "141", "142", "143", "144") else "PARTIAL"
+        expected_class = "MODELLED" if row["section"] in ("103", "104", "105", "106", "107", "108", "109", "110", "111", "112", "113", "114", "115", "116", "117", "118", "119", "120", "121", "122", "123", "124", "125", "126", "127", "128", "129", "130", "131", "132", "133", "134", "135", "136", "137", "138", "139", "140", "141", "142", "143", "144", "145") else "PARTIAL"
         if row["coverage_class"] != expected_class:
             fail(f"line {line}: expected {expected_class} for section {row['section']}, found {row['coverage_class']}")
         declarations = [d.strip() for d in row["lean_declarations"].split(";") if d.strip()]
@@ -421,6 +421,29 @@ def main() -> None:
                         "section138_assignment_to_nonmember_is_invalid"}
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: Section 138 is missing temporary-assignment trigger, actor-eligibility or function-identity proof coverage")
+        if row["section"] == "145":
+            required_by_clause = {
+                "1": {"section145_certified_text_requires_premier_assent_and_signature",
+                      "section145_no_premier_assent_or_signature",
+                      "section145_no_premier_assent_or_signature_is_invalid"},
+                "2": {"section145_signed_text_must_be_published_in_national_gazette",
+                      "section145_commencement_is_publication_or_later_constitutional_date",
+                      "section145_effective_date_matches_publication_or_later_specified_date",
+                      "section145_later_commencement_date_cannot_precede_publication",
+                      "section145_publication_default_commencement_is_valid_and_effective",
+                      "section145_later_specified_commencement_is_valid_and_effective",
+                      "section145_nonpublication_prevents_effect",
+                      "section145_publication_without_commencement_is_invalid",
+                      "section145_later_date_before_publication_is_invalid",
+                      "section145_wrong_effective_date_is_invalid"},
+                "3": {"section145_signed_text_is_conclusive_evidence",
+                      "section145_published_signed_text_must_be_entrusted_for_safekeeping",
+                      "section145_signed_text_not_conclusive_is_invalid",
+                      "section145_published_text_not_entrusted_is_invalid"},
+            }
+            required = required_by_clause.get(row["clause_path"], set())
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 145 clause {row['clause_path']} is missing assent, publication, commencement, evidentiary or custody proof coverage")
         if row["section"] == "144":
             required_by_clause = {
                 "1": {"ProvincialConstitutionProcedure.valid",
