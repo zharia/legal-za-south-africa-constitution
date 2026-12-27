@@ -2574,3 +2574,11 @@ This entry supersedes the earlier Section 130 pending-CI notes.
 - Expected totals: Chapter 6 285/3; numbered corpus 1,083/496; semantic register 1,124/496/80. Exact-head CI is mandatory.
 - Section 148 is next. The existing `ConflictResolutionPrinciples` model should be audited for the precise condition: the dispute must concern a conflict between national and provincial law/constitution and the court must be unable to resolve that conflict. Do not extend national precedence to unrelated unresolved disputes.
 - Continue on `master`; no branches or PRs. Preserve `HISTORICAL_SOURCE_ONLY` and source provenance limitations.
+
+
+## 27 December 2026 — Chapter 6 clause audit complete; Section 151 next
+
+- Sections 148–150 are now MODELLED with positive and negative proof witnesses and per-section validator enforcement. Section 148's conflict-specific unresolved-dispute trigger, Section 149's non-invalidation/temporary-inoperability rule, and Section 150's reasonable conflict-avoiding interpretation duty are separately guarded.
+- Chapter 6 now stands at 288 MODELLED / 0 PARTIAL numbered records. Global semantic totals: 1,127 MODELLED / 493 PARTIAL / 80 UNASSESSED; numbered corpus: 1,086 MODELLED / 493 PARTIAL.
+- Exact-head CI is mandatory before declaring Chapter 6 verified. Section 151 is the next active provision in Chapter 7. Continue sequentially through all remaining chapters, schedules and annexures; whole-constitution formalisation is not complete merely because Chapter 6 is closed.
+- Keep the Section 146 missing heading as a pinned-source defect. Continue on `master`, no branches or PRs; preserve `HISTORICAL_SOURCE_ONLY`.
