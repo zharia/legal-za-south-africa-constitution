@@ -65,7 +65,7 @@ def main() -> None:
             fail(f"line {line}: source range outside en/05.md")
         if row["source_file"] != "en/05.md":
             fail(f"line {line}: unexpected source file")
-        expected_class = "MODELLED" if row["section"] in ("83", "84") else "PARTIAL"
+        expected_class = "MODELLED" if row["section"] in ("83", "84", "85") else "PARTIAL"
         if row["coverage_class"] != expected_class:
             fail(f"line {line}: expected {expected_class} for section {row['section']}, found {row['coverage_class']}")
         if row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
@@ -181,6 +181,47 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: Section 85 must preserve its collective Cabinet mode as distinct from Section 84")
+        elif row["section"] == "85":
+            required = {
+                "ExecutiveFunction", "section85ExecutiveFunctions",
+                "section85_executive_functions_are_nodup",
+                "section85_every_executive_function_is_enumerated",
+                "NationalExecutiveAuthority", "NationalExecutiveAuthority.valid",
+                "NationalExecutiveAuthority.satisfiesFunction",
+                "section85_validity_iff_all_enumerated_functions_satisfied",
+                "section85_complete_authority_witness",
+                "section85_complete_authority_witness_is_valid",
+                "section85_authority_is_vested_in_president",
+                "section85_default_implementation_duty",
+                "section85_exception_preserves_other_executive_functions",
+                "section85_authority_without_presidential_vesting",
+                "section85_presidential_vesting_is_required",
+                "section85_authority_without_cabinet_exercise",
+                "section85_cabinet_exercise_is_required",
+                "section85_constitutional_implementation_exception",
+                "section85_constitutional_exception_is_valid",
+                "section85_statutory_implementation_exception",
+                "section85_statutory_exception_is_valid",
+                "section85_no_exception_no_implementation",
+                "section85_no_exception_no_implementation_is_invalid",
+                "section85_other_function_without_source",
+                "section85_other_function_requires_constitutional_or_national_source",
+                "section85_authority_without_policy_function",
+                "section85_policy_function_is_required",
+                "section85_authority_without_coordination_function",
+                "section85_coordination_function_is_required",
+                "section85_authority_without_legislative_function",
+                "section85_legislative_function_is_required",
+                "section85_authority_without_residual_function",
+                "section85_residual_function_is_not_compulsory",
+                "ExecutiveFunctionaryMode", "section84FunctionaryMode",
+                "section85FunctionaryMode",
+                "section84_functionary_mode_is_president_alone",
+                "section85_functionary_mode_is_collective",
+                "section84_and_section85_functionary_modes_are_distinct",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 85 must preserve all five executive-function classes, the local implementation exception, and the Section 84/85 functionary boundary")
         for declaration in declarations:
             if declaration not in lean_text:
                 fail(f"line {line}: referenced Lean declaration is missing: {declaration}")
@@ -188,9 +229,9 @@ def main() -> None:
     if seen != set(index_by_key):
         fail("audit does not cover the exact indexed Chapter 5 clause set")
     counts = Counter(row["coverage_class"] for row in audit)
-    if counts != Counter({"MODELLED": 17, "PARTIAL": 80}):
+    if counts != Counter({"MODELLED": 24, "PARTIAL": 73}):
         fail(f"unexpected Chapter 5 classification baseline: {counts}")
-    print("Validated all 97 Chapter 5 clauses: 17 modelled (Sections 83–84), 80 partial; historical-source-only.")
+    print("Validated all 97 Chapter 5 clauses: 24 modelled (Sections 83–85), 73 partial; historical-source-only.")
 
 
 if __name__ == "__main__":
