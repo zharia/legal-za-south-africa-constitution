@@ -1384,6 +1384,22 @@ theorem section185_council_recommendation_is_legislation_bounded
   rcases h with ⟨_, _, _, _, _, _, _, _, _, hCouncils, _, _, _, _, _, _, _, _, _⟩
   exact hCouncils
 
+theorem section185_respect_for_community_rights_is_primary_object
+    (c : CulturalReligiousLinguisticCommissionFunctions) (h : c.compliant) :
+    c.promotesRespectForCommunityRights := h.1
+
+theorem section185_community_harmony_object_and_its_three_bases
+    (c : CulturalReligiousLinguisticCommissionFunctions) (h : c.compliant) :
+    c.promotesPeace ∧ c.promotesFriendship ∧ c.promotesHumanity ∧
+      c.promotesTolerance ∧ c.promotesNationalUnity ∧
+      c.primaryObjectsBasedOnEquality ∧
+      c.primaryObjectsBasedOnNonDiscrimination ∧
+      c.primaryObjectsBasedOnFreeAssociation := by
+  rcases h with ⟨_, hPeace, hFriendship, hHumanity, hTolerance, hUnity,
+    hEquality, hNonDiscrimination, hFreeAssociation, _, _, _, _, _, _, _, _, _, _⟩
+  exact ⟨hPeace, hFriendship, hHumanity, hTolerance, hUnity,
+    hEquality, hNonDiscrimination, hFreeAssociation⟩
+
 
 
 theorem section186_composition_requirements
