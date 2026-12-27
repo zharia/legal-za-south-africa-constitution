@@ -64,6 +64,7 @@ def main() -> None:
             fail(f"line {line}: source range outside en/08.md")
         if row["source_file"] != "en/08.md":
             fail(f"line {line}: unexpected source file")
+        declarations = [d.strip() for d in row["lean_declarations"].split(";") if d.strip()]
         if row["section"] == "165":
             if row["coverage_class"] != "MODELLED":
                 fail(f"line {line}: Section 165 must carry its clause-specific formalisation")
@@ -103,8 +104,22 @@ def main() -> None:
             required = required_by_clause.get(row["clause_path"], set())
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: Section 165 clause {row['clause_path']} is missing its positive/negative proof coverage")
+        elif row["section"] == "166":
+            if row["coverage_class"] != "MODELLED":
+                fail("Section 166 must carry its clause-specific court-category formalisation")
+            required_by_clause = {
+                "1": {"Court", "constitutionallyRecognisedCourtTypes", "section166_has_five_court_classes", "section166_court_category_list_is_exact", "section166_constitutional_court_is_enumerated", "section166_supreme_court_of_appeal_is_enumerated", "section166_high_court_of_south_africa_is_enumerated", "section166_magistrates_courts_are_enumerated", "section166_other_statutory_or_recognised_courts_are_enumerated", "Section166HighCourtOfAppeal.withinConstitutionalCategory", "section166_high_court_of_appeal_requires_act_and_qualifying_appeals", "Section166OtherCourt.withinConstitutionalCategory", "section166_other_court_requires_act_establishment_or_recognition", "section166_other_court_without_act_basis_is_invalid"},
+                "1.1": {"Court.constitutionalCourt", "section166_constitutional_court_is_enumerated"},
+                "1.2": {"Court.supremeCourtOfAppeal", "section166_supreme_court_of_appeal_is_enumerated"},
+                "1.3": {"Court.highCourtOfSouthAfrica", "section166_high_court_of_south_africa_is_enumerated", "Section166HighCourtOfAppeal.withinConstitutionalCategory", "section166_valid_high_court_of_appeal_satisfies_category", "section166_high_court_of_appeal_requires_act_and_qualifying_appeals", "section166_high_court_of_appeal_without_qualifying_source_is_invalid", "section166_high_court_of_appeal_without_act_is_invalid"},
+                "1.4": {"Court.magistratesCourt", "section166_magistrates_courts_are_enumerated"},
+                "1.5": {"Court.otherStatutoryOrRecognisedCourt", "section166_other_statutory_or_recognised_courts_are_enumerated", "Section166OtherCourt.withinConstitutionalCategory", "section166_other_court_requires_act_establishment_or_recognition", "section166_other_court_establishment_route_is_sufficient", "section166_other_court_recognition_route_is_sufficient", "section166_other_court_without_act_basis_is_invalid", "section166_similar_status_other_court_is_permitted", "section166_similar_to_high_court_is_included", "section166_similar_to_magistrates_court_is_included", "section166_other_court_similarity_is_not_a_universal_condition"},
+            }
+            required = required_by_clause.get(row["clause_path"], set())
+            if not required.issubset(set(declarations)):
+                fail("Section 166 clause is missing category, statutory-route or countermodel proof coverage")
         elif row["coverage_class"] != "PARTIAL":
-            fail(f"line {line}: later Chapter 8 records must remain PARTIAL until doctrinal review")
+            fail("Later Chapter 8 records must remain PARTIAL until doctrinal review")
         if row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
             fail(f"line {line}: audit must not claim current-law currency")
         if not row["operative_rule_assessment"].strip() or not row["unresolved_gap"].strip():
@@ -118,7 +133,9 @@ def main() -> None:
 
     if seen != set(index_by_key):
         fail("audit does not cover the exact indexed Chapter 8 clause set")
-    print("Validated all 124 Chapter 8 clauses: 6 modelled, 118 partial; historical-source-only.")
+    modelled = sum(row["coverage_class"] == "MODELLED" for row in audit)
+    partial = sum(row["coverage_class"] == "PARTIAL" for row in audit)
+    print(f"Validated all 124 Chapter 8 clauses: {modelled} modelled, {partial} partial; historical-source-only.")
 
 
 if __name__ == "__main__":
