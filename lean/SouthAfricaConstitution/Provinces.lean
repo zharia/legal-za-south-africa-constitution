@@ -6247,25 +6247,25 @@ theorem section143_alternative_content_requires_section1_values
     (p : ProvincialConstitutionProcedure) (h : p.valid)
     (hAlternative : p.mayVaryProvincialStructuresAndProcedures ∨
       p.mayProvideForTraditionalMonarch) :
-    p.section1ValuesAndChapter3Respected :=
-  (section143_permitted_alternative_content_must_respect_values_and_competence
-    p h hAlternative).1
+    p.section1ValuesAndChapter3Respected := by
+  rcases h with ⟨_, _, _, hContent, _, _, _, _, _, _, _, _, _⟩
+  exact (hContent hAlternative).1
 
 theorem section143_alternative_content_requires_schedules4_and5_competence
     (p : ProvincialConstitutionProcedure) (h : p.valid)
     (hAlternative : p.mayVaryProvincialStructuresAndProcedures ∨
       p.mayProvideForTraditionalMonarch) :
-    p.withinSchedules4And5Competence :=
-  (section143_permitted_alternative_content_must_respect_values_and_competence
-    p h hAlternative).2.1
+    p.withinSchedules4And5Competence := by
+  rcases h with ⟨_, _, _, hContent, _, _, _, _, _, _, _, _, _⟩
+  exact (hContent hAlternative).2.1
 
 theorem section143_alternative_content_requires_other_constitutional_powers
     (p : ProvincialConstitutionProcedure) (h : p.valid)
     (hAlternative : p.mayVaryProvincialStructuresAndProcedures ∨
       p.mayProvideForTraditionalMonarch) :
-    p.withinOtherConstitutionalPowers :=
-  (section143_permitted_alternative_content_must_respect_values_and_competence
-    p h hAlternative).2.2
+    p.withinOtherConstitutionalPowers := by
+  rcases h with ⟨_, _, _, hContent, _, _, _, _, _, _, _, _, _⟩
+  exact (hContent hAlternative).2.2
 
 /-- Alternative content cannot disregard the section 1 values and Chapter 3. -/
 def section143_alternative_content_violates_section1_values :
