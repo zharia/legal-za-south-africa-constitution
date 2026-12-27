@@ -2860,3 +2860,8 @@ This entry supersedes the earlier Section 130 pending-CI notes.
 - Section 175 passed exact-head workflow 9999 / run 52171231188. All 37 Lean targets and repository guards passed; both clauses are MODELLED.
 - The model now preserves subsection (2)'s mandatory 'must appoint' wording, conditional on the factual need for an acting appointment, and requires consultation with the senior judge. Subsection (1)'s presidential power remains permissive and subject to vacancy/absence, recommendation and Chief Justice concurrence.
 - Chapter 8 is 75 MODELLED / 49 PARTIAL; global semantic totals are 1,305 MODELLED / 315 PARTIAL / 80 UNASSESSED. Section 176 is next.
+
+
+## 27 December 2026 — Section 176 active
+
+Section 176 is being closed across its three numbered clauses. The model separates the Sixth Amendment's non-renewable Constitutional Court term and earlier-of-12-years/age-70 rule from the independent remuneration non-reduction guarantee. The external statutory extension and other-judge discharge references remain bounded dependencies. The audit and canonical coverage rows are provisionally MODELLED; workflow 10016 is the exact-head acceptance gate.
