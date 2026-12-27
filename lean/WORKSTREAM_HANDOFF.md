@@ -2173,3 +2173,11 @@ Section 97 is MODELLED at source-bounded textual scope. The administration-of-le
 All three Section 97 audit rows are MODELLED and the three remediation entries have been removed. The Chapter 5 validator, canonical coverage register, report generator, generated report and aggregate guards are synchronised. Chapter 5: 70 MODELLED / 27 PARTIAL. Aggregate: 812 MODELLED / 808 PARTIAL / 80 UNASSESSED (1,700 records); numbered clauses: 771 MODELLED / 808 PARTIAL. All remain HISTORICAL_SOURCE_ONLY. Exact-head CI is pending.
 
 Next canonical target: Section 98. The model does not identify the underlying legislation or validate a particular proclamation's legal scope, wording, publication or commencement.
+
+## 27 December 2026 — Section 98 close-out and current handoff
+
+Section 98 is MODELLED at source-bounded textual scope. A temporary assignment requires a source member who is absent or unable, a function belonging to that source member, and a distinct Cabinet-member recipient. Explicit member identifiers and a same-member countermodel preserve the word "another". A separate authority wrapper preserves the permissive modality: non-exercise is valid and the conditions attach only to an actual assignment.
+
+The Section 98 audit row is MODELLED and its remediation entry has been removed. The Chapter 5 validator, canonical coverage register, report generator, generated report and aggregate guards are synchronised. Chapter 5: 71 MODELLED / 26 PARTIAL. Aggregate: 813 MODELLED / 807 PARTIAL / 80 UNASSESSED (1,700 records); numbered clauses: 772 MODELLED / 807 PARTIAL. All remain HISTORICAL_SOURCE_ONLY. Exact-head CI is pending.
+
+Next canonical target: Section 99. Evidence of absence/inability, source/recipient identities, and case-specific assignment validity remain external.

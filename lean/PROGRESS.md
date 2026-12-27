@@ -10172,3 +10172,13 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - Three remediation entries have been closed. Chapter 5 validator, canonical coverage register, report generator, generated report and aggregate guards are synchronised.
 - Chapter 5: 70 MODELLED / 27 PARTIAL. Aggregate: 812 MODELLED / 808 PARTIAL / 80 UNASSESSED (1,700 records); numbered clauses: 771 MODELLED / 808 PARTIAL. Legal-currency classifications remain HISTORICAL_SOURCE_ONLY.
 - Next canonical target: Section 98. Exact-head CI for the synchronised Section 97 head is pending.
+
+
+## 27 December 2026 — Section 98 temporary-assignment formalisation close-out
+
+- Section 98's single source-audit record is now MODELLED / HISTORICAL_SOURCE_ONLY. The source member must be absent from office or unable to exercise the relevant function; the function must belong to that source member; and the recipient must be a Cabinet member distinct from the source member.
+- Added explicit source/recipient identity fields and a countermodel rejecting self-assignment, closing a gap that the earlier Cabinet-recipient predicate did not exclude.
+- Added a permissive-authority wrapper: non-exercise remains valid, and the absence/inability and recipient constraints attach only when an assignment is actually made. Positive witnesses cover absence and inability separately; countermodels reject missing triggers, non-Cabinet recipients and self-assignment.
+- The Section 98 remediation entry has been closed. Chapter 5 validator, canonical coverage register, report generator, generated report and aggregate guards are synchronised.
+- Chapter 5: 71 MODELLED / 26 PARTIAL. Aggregate: 813 MODELLED / 807 PARTIAL / 80 UNASSESSED (1,700 records); numbered clauses: 772 MODELLED / 807 PARTIAL. Legal-currency classifications remain HISTORICAL_SOURCE_ONLY.
+- Next canonical target: Section 99. Exact-head CI for the synchronised Section 98 head is pending.
