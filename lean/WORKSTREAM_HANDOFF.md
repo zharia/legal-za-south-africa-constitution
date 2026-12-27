@@ -1990,3 +1990,13 @@ The integrated workflow for this head is still running. The immediately precedin
 Chapter 12 Sections 211–212 are now seven MODELLED clause records at source-bounded textual scope, but all remain HISTORICAL_SOURCE_ONLY. The remediation queue intentionally remains open for current-law, statutory, factual and independent legal review. The coverage validator and generator were changed to enforce audit/index consistency rather than hard-code the obsolete all-PARTIAL classification.
 
 Next action: inspect the exact-head CI result. If green, refresh generated coverage aggregates from the canonical register and proceed to Chapter 13 Section 213 (note: Section 213 is a fiscal provision in Chapter 13; use the canonical source index for the next uncompleted clause rather than confusing its section number with the chapter number). If the aggregate baseline still fails, reconcile the expected assessment counts from the canonical register and audit inputs; do not suppress the check.
+
+## 27 December 2026 — Section 227 close-out and current frontier
+
+Section 227's six numbered clauses are now MODELLED at source-bounded textual scope. The Finance model covers the provincial and local equitable-share entitlements and purpose; conditional/unconditional allocation permissions; own-revenue non-deduction; no national compensation duty for under-collection; prompt and deduction-free provincial transfer subject to the Section 216 stop; and conditional self-funding of additional provincial-constitution resources. Positive/negative witnesses are linked in the audit.
+
+The six audit records, remediation entries and canonical source-index rows are synchronised. All six remain HISTORICAL_SOURCE_ONLY, with remediation OPEN for fiscal/application evidence, statutory and current-law questions, and independent review.
+
+Current aggregate: 720 MODELLED, 900 PARTIAL and 80 UNASSESSED across 1,700 clause/text records. Of 1,579 numbered clauses, 679 are MODELLED and 900 PARTIAL. Chapter 13 is 90 MODELLED / 22 PARTIAL. The coverage generator's expected counts, generated report, formalisation status and golden-path summary have been updated. Next sequential target: Section 228.
+
+The Revenue Fund withdrawal correction in Sections 213 and 226 is also in Finance.lean: withdrawal-route constraints are conditional on an actual withdrawal. Exact-head integrated CI for the current documentation/coverage head is pending; do not claim verification until it passes.
