@@ -2692,3 +2692,13 @@ This entry supersedes the earlier Section 130 pending-CI notes.
 - Current totals: Chapter 7 95 MODELLED / 8 PARTIAL; Chapter 6 288/0; global semantic 1,222 MODELLED / 398 PARTIAL / 80 UNASSESSED; numbered corpus 1,181 MODELLED / 398 PARTIAL.
 - Exact-head CI is mandatory before verified Section 162 closure. Section 163 is next: national legislation must recognise national and provincial organisations representing municipalities and establish consultation, NCOP-representative designation and section 221(1)(c) participation procedures.
 - Continue directly on `master`; no branches or PRs. Preserve `HISTORICAL_SOURCE_ONLY` and the Section 146 missing-heading defect.
+
+
+## 27 December 2026 — Sections 162–163 close-out candidate; Section 164 next
+
+- Section 160/161 passed exact-head workflow 9767 / run 52160311771. All 37 Lean targets and repository guards passed.
+- Section 162's three records are MODELLED: Gazette publication before enforcement, Gazette publication on municipal request, and public accessibility remain separate rules with independent positive/negative witnesses.
+- Section 163's six records are MODELLED: section 76 enactment, recognition of national/provincial municipal organisations, and procedures for consultation, NCOP designation and section 221(1)(c) participation have separate proof anchors and omission countermodels.
+- Chapter 7 stands at 101 MODELLED / 2 PARTIAL. Chapter 6 remains 288/0. Global semantic totals: 1,228 MODELLED / 392 PARTIAL / 80 UNASSESSED; numbered corpus: 1,187 MODELLED / 392 PARTIAL. Chapters 5–13 retain 345 PARTIAL numbered clauses.
+- Exact-head CI is mandatory before verified closure. Section 164 is next: provincial-constitution priority applies only to the extent it is permitted by the national Constitution; do not model provincial constitutions as overriding the national Constitution.
+- Continue directly on `master`; no branches or PRs. Preserve `HISTORICAL_SOURCE_ONLY` and the Section 146 missing-heading defect.
