@@ -5586,3 +5586,8 @@ Chapter 13: 112 MODELLED / 0 PARTIAL. Aggregate: 742 MODELLED / 878 PARTIAL / 80
 ### Section 139 route coverage expanded
 
 - Added positive and negative witnesses for both set-aside actors, exceptional-circumstances necessity, budget-intervention dissolution, both recovery-plan response branches, and national substitution after provincial failure. Clause audit, validator and remediation queue now carry the corresponding proof traces. Exact-head CI and full Section 139 clause review remain pending.
+
+
+### Section 139 writtenness and purpose refinement
+
+- Explicitly modelled written dissolution notices and written subsection (4)/(5) notices, the recovery-plan constitutional aim, and the continued-functioning purposes of temporary/other measures. Added projection theorems and omission countermodels; updated audit, validator and queue. Exact-head CI pending.
