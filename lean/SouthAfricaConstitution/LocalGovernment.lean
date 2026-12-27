@@ -1915,6 +1915,79 @@ theorem section152_striving_duty_is_capacity_qualified
     d.strivesToAchieveSection152Objects ∧
     d.withinFinancialCapacity ∧ d.withinAdministrativeCapacity := h
 
+theorem section152_object_catalogue_is_duplicate_free :
+    section152Objects.Nodup := by
+  simp [section152Objects]
+
+theorem section152_includes_democratic_accountable_local_government :
+    LocalGovernmentObject.democraticAndAccountableLocalGovernment ∈ section152Objects := by
+  simp [section152Objects]
+
+theorem section152_includes_sustainable_community_services :
+    LocalGovernmentObject.sustainableCommunityServices ∈ section152Objects := by
+  simp [section152Objects]
+
+theorem section152_includes_social_and_economic_development :
+    LocalGovernmentObject.socialAndEconomicDevelopment ∈ section152Objects := by
+  simp [section152Objects]
+
+theorem section152_includes_safe_and_healthy_environment :
+    LocalGovernmentObject.safeAndHealthyEnvironment ∈ section152Objects := by
+  simp [section152Objects]
+
+theorem section152_includes_community_involvement :
+    LocalGovernmentObject.communityInvolvement ∈ section152Objects := by
+  simp [section152Objects]
+
+/-- Positive witness: a municipality strives for all five objects within
+both independent capacity constraints. -/
+def section152_compliant_municipal_objects_duty : MunicipalObjectsDuty where
+  strivesToAchieveSection152Objects := True
+  withinFinancialCapacity := True
+  withinAdministrativeCapacity := True
+
+theorem section152_compliant_municipal_objects_duty_is_valid :
+    section152_compliant_municipal_objects_duty.compliant := by
+  simp [MunicipalObjectsDuty.compliant,
+    section152_compliant_municipal_objects_duty]
+
+/-- The constitutional duty is to strive; omission of the striving duty
+itself is non-compliant. -/
+def section152_municipality_does_not_strive :
+    MunicipalObjectsDuty :=
+  { section152_compliant_municipal_objects_duty with
+    strivesToAchieveSection152Objects := False }
+
+theorem section152_municipality_does_not_strive_is_invalid :
+    ¬ section152_municipality_does_not_strive.compliant := by
+  simp [MunicipalObjectsDuty.compliant,
+    section152_municipality_does_not_strive,
+    section152_compliant_municipal_objects_duty]
+
+/-- The striving duty is qualified by financial capacity. -/
+def section152_striving_exceeds_financial_capacity :
+    MunicipalObjectsDuty :=
+  { section152_compliant_municipal_objects_duty with
+    withinFinancialCapacity := False }
+
+theorem section152_striving_exceeds_financial_capacity_is_invalid :
+    ¬ section152_striving_exceeds_financial_capacity.compliant := by
+  simp [MunicipalObjectsDuty.compliant,
+    section152_striving_exceeds_financial_capacity,
+    section152_compliant_municipal_objects_duty]
+
+/-- The striving duty is independently qualified by administrative capacity. -/
+def section152_striving_exceeds_administrative_capacity :
+    MunicipalObjectsDuty :=
+  { section152_compliant_municipal_objects_duty with
+    withinAdministrativeCapacity := False }
+
+theorem section152_striving_exceeds_administrative_capacity_is_invalid :
+    ¬ section152_striving_exceeds_administrative_capacity.compliant := by
+  simp [MunicipalObjectsDuty.compliant,
+    section152_striving_exceeds_administrative_capacity,
+    section152_compliant_municipal_objects_duty]
+
 /-- Section 153(1): the administration/planning requirements and participation
 in national and provincial development programmes are cumulative duties. -/
 theorem section153_requires_all_developmental_duties
