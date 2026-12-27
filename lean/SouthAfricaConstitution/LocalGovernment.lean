@@ -3043,6 +3043,168 @@ theorem section158_candidate_exception_is_bounded
   · exact False.elim (hNotEligible hEligible)
   · exact hException
 
+/-- A baseline eligible municipal councillor satisfies the citizenship
+and voting qualification and has none of the enumerated incompatibilities. -/
+def section158_ordinary_eligible_member : MunicipalCouncilMembership where
+  citizenAndQualifiedToVoteForCouncil := True
+  employedByOrAppointedToMunicipalityForRemuneration := False
+  exemptedFromMunicipalEmploymentDisqualificationByNationalLaw := False
+  stateEmployeeInAnotherSphereForRemuneration := False
+  disqualifiedByNationalLawForOtherSphereEmployment := False
+  disqualifiedFromNationalAssemblyVoting := False
+  disqualifiedUnderSection47_1_c_d_or_e := False
+  memberOfNationalAssembly := False
+  ncopDelegate := False
+  provincialLegislatureMember := False
+  localGovernmentNCOPRepresentative := False
+  memberOfAnotherMunicipalCouncil := False
+  representsCouncilInDifferentCategoryMunicipality := False
+  nationalLawPermitsCandidacyDespiteSpecifiedIncompatibility := False
+
+theorem section158_ordinary_eligible_member_is_eligible :
+    section158_ordinary_eligible_member.eligible := by
+  simp [MunicipalCouncilMembership.eligible,
+    section158_ordinary_eligible_member]
+
+def section158_remunerated_municipal_employee_without_exemption :=
+  { section158_ordinary_eligible_member with
+    employedByOrAppointedToMunicipalityForRemuneration := True }
+
+theorem section158_remunerated_municipal_employee_without_exemption_is_ineligible :
+    ¬ section158_remunerated_municipal_employee_without_exemption.eligible := by
+  simp [MunicipalCouncilMembership.eligible,
+    section158_remunerated_municipal_employee_without_exemption,
+    section158_ordinary_eligible_member]
+
+def section158_other_sphere_employee_disqualified_by_national_law :=
+  { section158_ordinary_eligible_member with
+    stateEmployeeInAnotherSphereForRemuneration := True
+    disqualifiedByNationalLawForOtherSphereEmployment := True }
+
+theorem section158_other_sphere_employee_disqualified_by_national_law_is_ineligible :
+    ¬ section158_other_sphere_employee_disqualified_by_national_law.eligible := by
+  simp [MunicipalCouncilMembership.eligible,
+    section158_other_sphere_employee_disqualified_by_national_law,
+    section158_ordinary_eligible_member]
+
+def section158_person_disqualified_from_national_assembly_voting :=
+  { section158_ordinary_eligible_member with
+    disqualifiedFromNationalAssemblyVoting := True }
+
+theorem section158_national_assembly_voting_disqualification_is_ineligible :
+    ¬ section158_person_disqualified_from_national_assembly_voting.eligible := by
+  simp [MunicipalCouncilMembership.eligible,
+    section158_person_disqualified_from_national_assembly_voting,
+    section158_ordinary_eligible_member]
+
+def section158_provincial_legislature_member :=
+  { section158_ordinary_eligible_member with
+    provincialLegislatureMember := True }
+
+theorem section158_provincial_legislature_member_is_ineligible :
+    ¬ section158_provincial_legislature_member.eligible := by
+  simp [MunicipalCouncilMembership.eligible,
+    section158_provincial_legislature_member,
+    section158_ordinary_eligible_member]
+
+def section158_other_municipal_council_member_same_category :=
+  { section158_ordinary_eligible_member with
+    memberOfAnotherMunicipalCouncil := True
+    representsCouncilInDifferentCategoryMunicipality := False }
+
+theorem section158_other_municipal_council_member_same_category_is_ineligible :
+    ¬ section158_other_municipal_council_member_same_category.eligible := by
+  simp [MunicipalCouncilMembership.eligible,
+    section158_other_municipal_council_member_same_category,
+    section158_ordinary_eligible_member]
+
+def section158_other_municipal_council_representative_different_category :=
+  { section158_ordinary_eligible_member with
+    memberOfAnotherMunicipalCouncil := True
+    representsCouncilInDifferentCategoryMunicipality := True }
+
+theorem section158_other_municipal_council_representative_different_category_is_eligible :
+    section158_other_municipal_council_representative_different_category.eligible := by
+  simp [MunicipalCouncilMembership.eligible,
+    section158_other_municipal_council_representative_different_category,
+    section158_ordinary_eligible_member]
+
+def section158_other_sphere_employee_not_disqualified_by_national_law :=
+  { section158_ordinary_eligible_member with
+    stateEmployeeInAnotherSphereForRemuneration := True
+    disqualifiedByNationalLawForOtherSphereEmployment := False }
+
+theorem section158_other_sphere_employee_not_disqualified_by_national_law_is_eligible :
+    section158_other_sphere_employee_not_disqualified_by_national_law.eligible := by
+  simp [MunicipalCouncilMembership.eligible,
+    section158_other_sphere_employee_not_disqualified_by_national_law,
+    section158_ordinary_eligible_member]
+
+def section158_municipal_employee_exempted_by_national_law :=
+  { section158_ordinary_eligible_member with
+    employedByOrAppointedToMunicipalityForRemuneration := True
+    exemptedFromMunicipalEmploymentDisqualificationByNationalLaw := True }
+
+theorem section158_municipal_employee_exempted_by_national_law_is_eligible :
+    section158_municipal_employee_exempted_by_national_law.eligible := by
+  simp [MunicipalCouncilMembership.eligible,
+    section158_municipal_employee_exempted_by_national_law,
+    section158_ordinary_eligible_member]
+
+/-- Section 158(2) can permit candidacy despite the specified municipal
+employment incompatibility, but does not convert the candidate into an
+eligible Council member. -/
+def section158_candidate_permitted_despite_municipal_employment :=
+  { section158_remunerated_municipal_employee_without_exemption with
+    nationalLawPermitsCandidacyDespiteSpecifiedIncompatibility := True }
+
+theorem section158_candidate_exception_permits_specified_incompatibility :
+    section158_candidate_permitted_despite_municipal_employment.mayStandAsCandidate := by
+  simp [MunicipalCouncilMembership.eligible,
+    MunicipalCouncilMembership.mayStandAsCandidate,
+    section158_candidate_permitted_despite_municipal_employment,
+    section158_remunerated_municipal_employee_without_exemption,
+    section158_ordinary_eligible_member]
+
+theorem section158_candidate_exception_does_not_make_member_eligible :
+    ¬ section158_candidate_permitted_despite_municipal_employment.eligible := by
+  simp [MunicipalCouncilMembership.eligible,
+    section158_candidate_permitted_despite_municipal_employment,
+    section158_remunerated_municipal_employee_without_exemption,
+    section158_ordinary_eligible_member]
+
+/-- Section 158(3): an existing vacancy must be filled under national
+legislation. -/
+def section158_vacancy_filled_under_national_law : MunicipalCouncilVacancy where
+  vacancyExists := True
+  nationalLegislationProvidesFillingProcedure := True
+  vacancyFilledUnderThatLegislation := True
+
+theorem section158_vacancy_filled_under_national_law_is_valid :
+    section158_vacancy_filled_under_national_law.valid := by
+  simp [MunicipalCouncilVacancy.valid,
+    section158_vacancy_filled_under_national_law]
+
+def section158_vacancy_without_national_procedure : MunicipalCouncilVacancy where
+  vacancyExists := True
+  nationalLegislationProvidesFillingProcedure := False
+  vacancyFilledUnderThatLegislation := False
+
+theorem section158_vacancy_without_national_procedure_is_invalid :
+    ¬ section158_vacancy_without_national_procedure.valid := by
+  simp [MunicipalCouncilVacancy.valid,
+    section158_vacancy_without_national_procedure]
+
+def section158_no_vacancy_needs_no_filling_process : MunicipalCouncilVacancy where
+  vacancyExists := False
+  nationalLegislationProvidesFillingProcedure := False
+  vacancyFilledUnderThatLegislation := False
+
+theorem section158_no_vacancy_needs_no_filling_process_is_valid :
+    section158_no_vacancy_needs_no_filling_process.valid := by
+  simp [MunicipalCouncilVacancy.valid,
+    section158_no_vacancy_needs_no_filling_process]
+
 /-! ## Historical Eighth Amendment municipal floor-crossing regime
 
 The Eighth Amendment's Schedule 6A was a temporary constitutional regime,
