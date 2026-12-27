@@ -10491,3 +10491,8 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 
 - Further tightened subsection (4): PremierRemovalConsequences now contains the actual PremierRemovalResolution value instead of duplicated vote totals, ground, adoption and removal predicates. Validity therefore depends on that same resolution's validity and removal state; subsection (4) bars are evaluated against its ground. This removes the possibility of inconsistent parallel resolution/consequence records.
 - The Section 130 audit and queue traces already name the linked consequence type and projection theorem. Exact-head CI is required again after this structural refinement.
+
+
+### Section 130 exact-threshold trace restoration
+
+- The consequence-model refactor inadvertently displaced the standalone exact two-thirds witness while preserving its audit declaration. Workflow 9260 / run 52134832185 caught the missing declaration before any coverage promotion. Restored the 30-member/20-vote witness and proof immediately after the closed removal-ground catalogue in commit 3a30c68b1f33ade8dd24f1bf0d58dbfd2238791e.
