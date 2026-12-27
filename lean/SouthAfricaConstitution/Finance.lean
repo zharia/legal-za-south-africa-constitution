@@ -1732,7 +1732,7 @@ def section227_valid_funding_framework :
   noNationalDutyToCompensateUndercollectingMunicipalityAgainstFiscalCapacityAndTaxBase := True
   provincialEquitableShareTransferredPromptly := True
   provincialEquitableShareTransferredWithoutDeduction := True
-  transferStoppedInTermsOfSection216 := True
+  transferStoppedInTermsOfSection216 := False
   additionalResourcesRequiredUnderProvincialConstitution := True
   provinceProvidesForItselfThoseAdditionalResources := True
 
@@ -1774,7 +1774,7 @@ def section227_invalid_omitted_provincial_entitlement :
   noNationalDutyToCompensateUndercollectingMunicipalityAgainstFiscalCapacityAndTaxBase := True
   provincialEquitableShareTransferredPromptly := True
   provincialEquitableShareTransferredWithoutDeduction := True
-  transferStoppedInTermsOfSection216 := True
+  transferStoppedInTermsOfSection216 := False
   additionalResourcesRequiredUnderProvincialConstitution := False
   provinceProvidesForItselfThoseAdditionalResources := False
 
@@ -1799,7 +1799,7 @@ def section227_invalid_omitted_local_government_entitlement :
   noNationalDutyToCompensateUndercollectingMunicipalityAgainstFiscalCapacityAndTaxBase := True
   provincialEquitableShareTransferredPromptly := True
   provincialEquitableShareTransferredWithoutDeduction := True
-  transferStoppedInTermsOfSection216 := True
+  transferStoppedInTermsOfSection216 := False
   additionalResourcesRequiredUnderProvincialConstitution := False
   provinceProvidesForItselfThoseAdditionalResources := False
 
@@ -1824,7 +1824,7 @@ def section227_invalid_provincial_own_revenue_deduction :
   noNationalDutyToCompensateUndercollectingMunicipalityAgainstFiscalCapacityAndTaxBase := True
   provincialEquitableShareTransferredPromptly := True
   provincialEquitableShareTransferredWithoutDeduction := True
-  transferStoppedInTermsOfSection216 := True
+  transferStoppedInTermsOfSection216 := False
   additionalResourcesRequiredUnderProvincialConstitution := False
   provinceProvidesForItselfThoseAdditionalResources := False
 
@@ -1849,7 +1849,7 @@ def section227_invalid_municipal_own_revenue_deduction :
   noNationalDutyToCompensateUndercollectingMunicipalityAgainstFiscalCapacityAndTaxBase := True
   provincialEquitableShareTransferredPromptly := True
   provincialEquitableShareTransferredWithoutDeduction := True
-  transferStoppedInTermsOfSection216 := True
+  transferStoppedInTermsOfSection216 := False
   additionalResourcesRequiredUnderProvincialConstitution := False
   provinceProvidesForItselfThoseAdditionalResources := False
 
@@ -1874,7 +1874,7 @@ def section227_invalid_late_provincial_transfer :
   noNationalDutyToCompensateUndercollectingMunicipalityAgainstFiscalCapacityAndTaxBase := True
   provincialEquitableShareTransferredPromptly := False
   provincialEquitableShareTransferredWithoutDeduction := True
-  transferStoppedInTermsOfSection216 := True
+  transferStoppedInTermsOfSection216 := False
   additionalResourcesRequiredUnderProvincialConstitution := False
   provinceProvidesForItselfThoseAdditionalResources := False
 
@@ -1938,7 +1938,7 @@ def section227_invalid_failure_to_self_fund_additional_resources :
   noNationalDutyToCompensateUndercollectingMunicipalityAgainstFiscalCapacityAndTaxBase := True
   provincialEquitableShareTransferredPromptly := True
   provincialEquitableShareTransferredWithoutDeduction := True
-  transferStoppedInTermsOfSection216 := True
+  transferStoppedInTermsOfSection216 := False
   additionalResourcesRequiredUnderProvincialConstitution := True
   provinceProvidesForItselfThoseAdditionalResources := False
 
