@@ -10793,3 +10793,6 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 
 - Added separate positive witnesses for maintaining essential national standards, meeting established minimum service standards, and preventing unreasonable prejudice to another municipality. The existing day-14 witness instantiates maintaining economic unity. Added a countermodel showing that assuming responsibility without any enumerated purpose is invalid.
 - Updated the four affected audit rows, per-clause validator requirements and remediation-queue copies. This makes the five permitted purposes explicit rather than relying only on the broad five-way disjunction. Section 139 remains PARTIAL pending exact-head CI and complete clause close-out.
+
+
+- Extended the Section 139(1)(b)(ii) witness set to cover both protected interests separately: another municipality and the province as a whole. The audit, validator and queue now require both alternatives.
