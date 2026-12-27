@@ -3823,8 +3823,6 @@ def ProvincialInterventionContinuation.valid
     c.councilReviewsInterventionRegularly ∧
     c.councilHasPowerToRecommendMeasures
 
-/-- Section 139: the intervention routes have different triggers, mandatory
-steps, notice periods and termination safeguards. -/
 /-- Section 139 intervention jurisdiction is tied to an executive
 obligation sourced in the Constitution or legislation. -/
 inductive Section139MunicipalObligationSource
@@ -3832,6 +3830,8 @@ inductive Section139MunicipalObligationSource
   | legislation
   deriving DecidableEq, Repr
 
+/-- Section 139: the intervention routes have different triggers, mandatory
+steps, notice periods and termination safeguards. -/
 structure ProvincialLocalGovernmentIntervention where
   obligationSource : Section139MunicipalObligationSource := .constitution
   municipalityFailsExecutiveObligation : Prop
