@@ -64,8 +64,34 @@ def main() -> None:
             fail(f"line {line}: source range outside en/10.md")
         if row["source_file"] != "en/10.md":
             fail(f"line {line}: unexpected source file")
-        if row["coverage_class"] != "PARTIAL":
-            fail(f"line {line}: Chapter 10 records must remain PARTIAL until doctrinal review")
+        if row["section"] == "195":
+            if row["coverage_class"] != "MODELLED":
+                fail(f"line {line}: Section 195 must be MODELLED with separate values, scope and legislative-framework proofs")
+            required_by_clause = {
+                "1": {"PublicServiceStandards.compliant", "section195_public_service_standards", "section195_complete_public_service_standards_are_compliant", "section195_nine_enumerated_values", "section195_professional_ethics_is_required", "section195_efficient_economic_effective_resource_use_is_required", "section195_development_orientation_is_required", "section195_impartial_fair_equitable_service_is_required", "section195_responsiveness_to_peoples_needs_is_required", "section195_public_policy_participation_is_required", "section195_accountability_is_required", "section195_timely_accessible_accurate_information_is_required", "section195_human_resource_and_career_development_is_required", "section195_broad_representation_is_required", "section195_ability_objectivity_and_fairness_are_required", "section195_redress_of_past_imbalances_is_required"},
+                "1.1": {"PublicServiceStandards.compliant", "section195_professional_ethics_is_required"},
+                "1.2": {"PublicServiceStandards.compliant", "section195_efficient_economic_effective_resource_use_is_required"},
+                "1.3": {"PublicServiceStandards.compliant", "section195_development_orientation_is_required"},
+                "1.4": {"PublicServiceStandards.compliant", "section195_impartial_fair_equitable_service_is_required"},
+                "1.5": {"PublicServiceStandards.compliant", "section195_responsiveness_to_peoples_needs_is_required", "section195_public_policy_participation_is_required"},
+                "1.6": {"PublicServiceStandards.compliant", "section195_accountability_is_required"},
+                "1.7": {"PublicServiceStandards.compliant", "section195_timely_accessible_accurate_information_is_required"},
+                "1.8": {"PublicServiceStandards.compliant", "section195_human_resource_and_career_development_is_required"},
+                "1.9": {"PublicServiceStandards.compliant", "section195_broad_representation_is_required", "section195_ability_objectivity_and_fairness_are_required", "section195_redress_of_past_imbalances_is_required"},
+                "2": {"PublicAdministrationLegislativeFramework.valid", "section195_legislative_framework", "section195_principles_apply_in_every_sphere", "section195_principles_apply_to_organs_of_state", "section195_principles_apply_to_public_enterprises"},
+                "2.1": {"PublicAdministrationLegislativeFramework.valid", "section195_principles_apply_in_every_sphere"},
+                "2.2": {"PublicAdministrationLegislativeFramework.valid", "section195_principles_apply_to_organs_of_state"},
+                "2.3": {"PublicAdministrationLegislativeFramework.valid", "section195_principles_apply_to_public_enterprises"},
+                "3": {"PublicAdministrationLegislativeFramework.valid", "section195_legislative_framework", "section195_national_legislation_must_ensure_promotion"},
+                "4": {"PublicAdministrationLegislativeFramework.valid", "section195_policy_appointment_rule_is_conditional", "section195_actual_policy_appointments_require_regulation", "section195_unregulated_policy_appointments_invalid"},
+                "5": {"PublicAdministrationLegislativeFramework.valid", "section195_differentiation_is_permitted_not_required"},
+                "6": {"PublicAdministrationLegislativeFramework.valid", "section195_legislative_framework", "section195_nature_and_functions_are_relevant_legislative_factors"},
+            }
+            required = required_by_clause.get(row["clause_path"], set())
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 195 clause {row['clause_path']} is missing its constitutional value or legislative-framework proof set")
+        elif row["coverage_class"] != "PARTIAL":
+            fail(f"line {line}: Chapter 10 records after Section 195 must remain PARTIAL until their own clause review")
         if row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
             fail(f"line {line}: audit must not claim current-law currency")
         if not row["operative_rule_assessment"].strip() or not row["unresolved_gap"].strip():
