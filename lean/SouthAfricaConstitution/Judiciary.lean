@@ -3121,9 +3121,9 @@ def section179_intervention_without_directive_breach :
   interventionOccurs := True
 
 theorem section179_intervention_without_directive_breach_is_invalid :
-    ¬ section179_intervention_without_directive.valid := by
+    ¬ section179_intervention_without_directive_breach.valid := by
   simp [ProsecutionDirectiveIntervention.valid,
-    section179_intervention_without_directive]
+    section179_intervention_without_directive_breach]
 
 /-- Section 180: national legislation may address judicial training,
 complaints and participation of non-judicial persons in decisions. -/
@@ -5412,16 +5412,16 @@ theorem section180_lists_permissive_legislative_subjects :
     section180_residual_matter_left_unlegislated.mayProvideForJudicialTraining ∧
       section180_residual_matter_left_unlegislated.mayProvideForJudicialComplaintsProcedures ∧
       section180_residual_matter_left_unlegislated.mayProvideForNonJudicialParticipationInCourtDecisions :=
-  ⟨rfl, rfl, rfl⟩
+  ⟨trivial, trivial, trivial⟩
 
 theorem section180_judicial_training_is_a_listed_permissive_subject :
-    section180_residual_matter_left_unlegislated.mayProvideForJudicialTraining := rfl
+    section180_residual_matter_left_unlegislated.mayProvideForJudicialTraining := by trivial
 
 theorem section180_judicial_complaints_are_a_listed_permissive_subject :
-    section180_residual_matter_left_unlegislated.mayProvideForJudicialComplaintsProcedures := rfl
+    section180_residual_matter_left_unlegislated.mayProvideForJudicialComplaintsProcedures := by trivial
 
 theorem section180_nonjudicial_participation_is_a_listed_permissive_subject :
-    section180_residual_matter_left_unlegislated.mayProvideForNonJudicialParticipationInCourtDecisions := rfl
+    section180_residual_matter_left_unlegislated.mayProvideForNonJudicialParticipationInCourtDecisions := by trivial
 
 
 theorem section180_residual_legislative_permission_does_not_compel_enactment :
