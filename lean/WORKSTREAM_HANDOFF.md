@@ -2779,3 +2779,10 @@ This entry supersedes the earlier Section 130 pending-CI notes.
 - Positive/negative witnesses cover each exception and statutory condition; both Division variants (with and without a Deputy Judge President) are valid. The enacted Seventeenth Amendment wording is retained and the pinned consolidated-source discrepancy remains explicitly recorded.
 - Canonical coverage and queue parity are reconciled. Provisional totals: Chapter 8 52 MODELLED / 72 PARTIAL; numbered corpus 1,241 MODELLED / 338 PARTIAL; semantic register 1,282 MODELLED / 338 PARTIAL / 80 UNASSESSED.
 - Workflow 9886 compiled all 37 targets and passed the Chapter 8 validator; its only failure was stale generated coverage report. The exact generated report is now installed; fresh exact-head CI is required before Section 169 closure and Section 170 start.
+
+
+## 27 December 2026 — Section 169 verified; Section 170 unnumbered text active
+
+- Section 169 passed exact-head workflow 9891 / run 52166244297: all 37 Lean targets, Chapter 8 audit, source/amendment guards, generated register/report, semantic totals and remediation-queue parity passed. Chapter 8 is 52 MODELLED / 72 PARTIAL; semantic register 1,282 MODELLED / 338 PARTIAL / 80 UNASSESSED.
+- Section 169 is closed. Section 170 is unnumbered operative text and has no numbered audit row; its existing canonical text record is already MODELLED. Strengthen the proof witnesses for Act-determined subject-matter authority and the lower-than-High-Court prohibition on enquiring into legislation's constitutionality or ruling on the President's conduct. Preserve its unnumbered source status and do not fabricate clause numbering.
+- Continue to Section 171 after the Section 170 text record and proof trace are reconciled. All records remain HISTORICAL_SOURCE_ONLY.
