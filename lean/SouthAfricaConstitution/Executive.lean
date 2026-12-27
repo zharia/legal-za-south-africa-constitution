@@ -1023,13 +1023,13 @@ theorem section91_cabinet_membership_is_explicit
     (c : Section91Cabinet) (h : c.valid) :
     c.presidentIsCabinetHead ∧ c.presidentIsCabinetMember ∧
       c.deputyPresidentIsCabinetMember ∧ c.ministersAreCabinetMembers := by
-  rcases h with ⟨hHead, hPresident, hDeputy, hMinisters, ..⟩
+  rcases h with ⟨hHead, hPresident, hDeputy, hMinisters, _, _, _, _, _, _, _, _, _, _, _, _⟩
   exact ⟨hHead, hPresident, hDeputy, hMinisters⟩
 
 theorem section91_ministers_are_cabinet_members
     (c : Section91Cabinet) (h : c.valid) :
     c.ministersAreCabinetMembers := by
-  rcases h with ⟨_, _, _, hMinisters, ..⟩
+  rcases h with ⟨_, _, _, hMinisters, _, _, _, _, _, _, _, _, _, _, _, _⟩
   exact hMinisters
 
 /-- Appointment and assignment of powers/functions are distinct
@@ -1041,7 +1041,7 @@ theorem section91_presidential_appointment_and_assignment_are_distinct
       c.presidentAssignsDeputyPresidentPowersAndFunctions ∧
       c.presidentAssignsMinisterPowersAndFunctions := by
   rcases h with ⟨_, _, _, _, hDeputyAppointment, hMinisterAppointment,
-    hDeputyAssignment, hMinisterAssignment, ..⟩
+    hDeputyAssignment, hMinisterAssignment, _, _, _, _, _, _, _, _⟩
   exact ⟨hDeputyAppointment, hMinisterAppointment,
     hDeputyAssignment, hMinisterAssignment⟩
 
@@ -1051,7 +1051,7 @@ Ministers selected from outside the Assembly. -/
 theorem section91_deputy_president_eligibility_is_separate
     (c : Section91Cabinet) (h : c.valid) :
     c.deputyPresidentSelectedFromAssembly := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, hEligible, ..⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, hEligible, _, _, _, _, _⟩
   exact hEligible
 
 /-- The Constitution supplies no numerical ceiling for Ministers selected
@@ -1122,7 +1122,7 @@ is represented independently from appointment and assignment. -/
 theorem section91_presidential_dismissal_authority_is_explicit
     (c : Section91Cabinet) (h : c.valid) :
     c.presidentMayDismissDeputyPresident ∧ c.presidentMayDismissMinisters := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, hDeputy, hMinisters, ..⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, hDeputy, hMinisters, _, _, _, _, _, _⟩
   exact ⟨hDeputy, hMinisters⟩
 
 /-- The President must appoint the leader of government business, and that
@@ -1131,7 +1131,7 @@ theorem section91_leader_of_government_business_is_presidentially_appointed_cabi
     (c : Section91Cabinet) (h : c.valid) :
     c.presidentAppointsLeaderOfGovernmentBusiness ∧
       c.leaderOfGovernmentBusinessIsCabinetMember := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, hAppointment, hMember, ..⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, hAppointment, hMember, _, _, _⟩
   exact ⟨hAppointment, hMember⟩
 
 theorem section91_president_appoints_leader_of_government_business
@@ -1146,7 +1146,7 @@ or another Cabinet member. -/
 theorem section91_leader_of_government_business_is_cabinet_member
     (c : Section91Cabinet) (h : c.valid) :
     c.leaderOfGovernmentBusinessIsCabinetMember := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, hMember, ..⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, hMember, _, _, _⟩
   exact hMember
 
 /-- The Deputy President's assistance is a mandatory Cabinet duty. -/
