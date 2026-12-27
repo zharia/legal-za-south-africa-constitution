@@ -10639,3 +10639,8 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 
 - Expanded the Chapter 6 guard from only the general intervention trigger and budget-intervention refinement to all 36 Section 139 numbered/subnumbered audit rows. Each row now has a clause-specific required proof set for intervention routes, directives, assumed responsibility, dissolution, notice recipients/deadlines, Minister/NCOP continuation thresholds, budget response, recovery-plan consequences, national substitution and implementation regulation.
 - Cross-checked all 36 audit rows against the Lean source: every referenced declaration is present. Section 139 remains PARTIAL until the full exact-head workflow passes; the model's new obligation-source and budget-duty refinements are included in the pending build.
+
+
+### Section 139 dissolution witness trace
+
+- Workflow 9346 / run 52138991151 compiled the 37-target Lean build and reached the expanded Section 139 clause guard. It found that the set-aside and no-set-aside positive witnesses were named in the clause narrative but their theorem declarations were not both listed in the 139(1)(c) and 139(3)(b) audit rows. Added both theorem references and reconciled both queue copies in commits `1f0fe350ad1e8e4e60e873798ddb2eb69512577c` and `62723a2030f9d499e5d11bf34f282386916af332`. Fresh exact-head CI required.
