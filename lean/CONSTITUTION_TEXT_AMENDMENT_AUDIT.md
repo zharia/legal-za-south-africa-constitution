@@ -252,3 +252,8 @@ The eleven Section 174 clause records are source-to-model reconciled and exact-h
 ## 27 December 2026 — Section 175 amendment-to-model checkpoint
 
 The current Section 175 text is the Seventeenth Amendment's section 9 substitution. The two appointment routes are kept distinct. In particular, subsection (2)'s 'must appoint' is modelled as a mandatory duty when an acting appointment is needed, not as a discretionary permission; the need itself remains a factual input. The Section 175 audit and validator have been provisionally advanced, with exact-head CI pending. No ordinary implementing Act or case-law research is part of this task.
+
+
+## 27 December 2026 — Section 175 verified; Section 176 next
+
+The two Section 175 clause records passed exact-head workflow 9999 / run 52171231188. The model preserves the Seventeenth Amendment's two distinct appointment routes and the mandatory subsection (2) duty. Section 176 is next; its subsection (1) was substituted by the Sixth Amendment.
