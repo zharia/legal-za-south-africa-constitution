@@ -2865,3 +2865,10 @@ This entry supersedes the earlier Section 130 pending-CI notes.
 ## 27 December 2026 — Section 176 active
 
 Section 176 is being closed across its three numbered clauses. The model separates the Sixth Amendment's non-renewable Constitutional Court term and earlier-of-12-years/age-70 rule from the independent remuneration non-reduction guarantee. The external statutory extension and other-judge discharge references remain bounded dependencies. The audit and canonical coverage rows are provisionally MODELLED; workflow 10016 is the exact-head acceptance gate.
+
+
+## 27 December 2026 — Section 176 verified; Section 177 active
+
+- Section 176 passed exact-head workflow 10016 / run 52171769009. All 37 Lean targets and repository guards passed; all three clauses are MODELLED.
+- Chapter 8 now stands at 78 MODELLED / 46 PARTIAL; global semantic totals are 1,308 MODELLED / 312 PARTIAL / 80 UNASSESSED.
+- The term calculation is independent of remuneration. The Sixth Amendment substitution is the current section 176(1) wording; no later enacted amendment to section 176 is identified in the Seventeenth Amendment. Section 177 is next.
