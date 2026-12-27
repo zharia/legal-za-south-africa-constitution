@@ -143,9 +143,10 @@ Chapter 9 numbered clauses in sections 181–194 are linked to the Chapter9 mode
 
 | Coverage class | Clauses |
 |---|---:|
-| Partially modelled | 45 |
+| Modelled | 59 |
+| Partially modelled | 4 |
 
-Chapter 10 sections 195–197 are linked to the PublicAdministration model, covering public-administration values and standards, the independent Public Service Commission and public-service organisation and employment. Section 195 is MODELLED across all 18 numbered records: nine constitutional principles are represented through twelve separate service-standard limbs with individual omission countermodels; the principles apply to every sphere, organs of state and public enterprises; national legislation must ensure their promotion; policy appointments remain permissible but require regulation when made in the public service; differentiation remains permissive; and the nature and functions of different sectors/institutions are relevant legislative factors. The remaining 45 numbered records in Sections 196–197 remain PARTIAL and HISTORICAL_SOURCE_ONLY; no implementing Act or other instrument is formalised.
+Chapter 10 sections 195–197 are linked to the PublicAdministration model. Section 195 is MODELLED across all 18 numbered records, covering the nine constitutional values and the legislative framework. Section 196 is MODELLED across all 41 numbered records: one national Commission, independence and protection, its six standing functions and conditional additional functions, accountability and annual reports, the fourteen-member composition, national/provincial appointment routes and majority thresholds, appointment procedure reservation, commissioner eligibility and five-year renewable-once tenure, the three alternative removal grounds, committee findings, legislative majority resolutions, mandatory presidential removal on the two constitutional routes, and provincial commissioners' conditional authority. Section 197's four numbered records remain PARTIAL and HISTORICAL_SOURCE_ONLY. References to Acts remain bounded constitutional dependencies; no external Act or instrument is formalised.
 
 ## Chapter 11 clause audit
 
@@ -188,8 +189,8 @@ The generated source register incorporates all fourteen clause audits. Chapters 
 - The 1,700 clause/text records are a navigational index into the pinned English Markdown snapshot.
 - Generated clause paths are inferred from Markdown list indentation and have not been editorially validated.
 - A Lean module mapping is not proof that the clause's complete legal meaning is formalised.
-- The Chapter 1–14 audits classify 1,579 numbered clauses: 164 PARTIAL and 1415 MODELLED; 121 standalone unnumbered text records are 41 MODELLED, 0 PARTIAL and 80 UNASSESSED metadata/structural/superseded records. Three additional unnumbered Chapter 4 source markers overlap audited spans and are counted only once.
-- By chapter, numbered clauses classified PARTIAL: 8 Chapter 1, 13 Chapter 2, 26 Chapter 4, 45 Chapter 10, 72 Chapter 11; MODELLED: 16 Chapter 1, 226 Chapter 2, 22 Chapter 3, 294 Chapter 4, 97 Chapter 5, 288 Chapter 6, 103 Chapter 7, 124 Chapter 8, 84 Chapter 9, 18 Chapter 10, 7 Chapter 12, 112 Chapter 13, 24 Chapter 14. All are historical-source-only; legal-currency status is not implied.
+- The Chapter 1–14 audits classify 1,579 numbered clauses: 123 PARTIAL and 1456 MODELLED; 121 standalone unnumbered text records are 41 MODELLED, 0 PARTIAL and 80 UNASSESSED metadata/structural/superseded records. Three additional unnumbered Chapter 4 source markers overlap audited spans and are counted only once.
+- By chapter, numbered clauses classified PARTIAL: 8 Chapter 1, 13 Chapter 2, 26 Chapter 4, 4 Chapter 10, 72 Chapter 11; MODELLED: 16 Chapter 1, 226 Chapter 2, 22 Chapter 3, 294 Chapter 4, 97 Chapter 5, 288 Chapter 6, 103 Chapter 7, 124 Chapter 8, 84 Chapter 9, 59 Chapter 10, 7 Chapter 12, 112 Chapter 13, 24 Chapter 14. All are historical-source-only; legal-currency status is not implied.
 - The 46 targeted review-log entries record selected section-level model refinements only; they do not certify exhaustive review of every subsection or paragraph within those sections.
 - The 33 Bill of Rights entries, 13 Chapter 14 entries, and all fourteen clause audit files are explicitly HISTORICAL_SOURCE_ONLY; none establishes current-law currency or factual compliance.
 - Current-law verification, amendment/commencement analysis, binding precedent integration and independent legal review remain separate tasks.
