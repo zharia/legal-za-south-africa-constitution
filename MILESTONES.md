@@ -5878,3 +5878,9 @@ Chapter 13: 112 MODELLED / 0 PARTIAL. Aggregate: 742 MODELLED / 878 PARTIAL / 80
 
 - All ten Section 172 records provisionally MODELLED with positive/negative witnesses for invalidity, remedial discretion, retrospective limitation, suspension, superior-court validity orders, confirmation/referral and direct appeal/application.
 - Chapter 8 62 MODELLED / 62 PARTIAL; semantic totals 1,292 MODELLED / 328 PARTIAL / 80 UNASSESSED. Exact-head CI pending after report regeneration.
+
+
+### Section 172 verified; Section 173 unnumbered text opened
+
+- Section 172 passed exact-head workflow 9924 / run 52168021992. Chapter 8 62 MODELLED / 62 PARTIAL; global semantic totals 1,292 MODELLED / 328 PARTIAL / 80 UNASSESSED.
+- Section 173 is an unnumbered operative-text record already MODELLED; add explicit court-category, power and interests-of-justice witnesses without fabricating clause numbering.
