@@ -10677,3 +10677,9 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 ### Section 140(1)(b) projection trace
 
 - Workflow 9362 / run 52139637056 found that the Section 140(1)(b) row contained its independent countermodel but omitted the specific theorem projecting the legal-consequences writing trigger. Added `section140_decisions_with_legal_consequences_must_be_written` and reconciled the queue entry in commits `99184a6e94cb60fc284666262cf519eeef11fabd` and `e87f0adb8ca01a750a4373729c981f16d2e894ac`. Exact-head CI required.
+
+
+## 27 December 2026 — Sections 142–145 provincial-constitution proof coverage
+
+- Added clause-specific proof traces for Section 142's exact two-thirds adoption threshold, below-threshold rejection and non-empty legislature denominator; Section 143's national-Constitution consistency and competence/value limits on alternative provincial structures; Section 144's Speaker submission and cumulative Constitutional Court certification; and Section 145's Premier assent/signature, Gazette publication, commencement, conclusive evidentiary status and safekeeping.
+- Reconciled all 16 audit/queue rows for Sections 142–145 and added per-section proof-set enforcement. The source heading for Section 146 remains absent in the pinned corpus; do not reconstruct its text from adjacent provisions or the Lean model. Exact-head CI pending.
