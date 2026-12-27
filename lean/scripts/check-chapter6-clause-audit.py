@@ -434,6 +434,8 @@ def main() -> None:
                     "section140_existing_instrument_not_accessible",
                     "section140_existing_instrument_not_accessible_is_invalid",
                     "section140_written_assigned_function_decisions_require_countersignature",
+                    "section140_written_legislative_decision_is_valid",
+                    "section140_written_legal_consequence_decision_is_valid",
                 },
                 "1.1": {
                     "ProvincialExecutiveDecision.valid",
@@ -448,6 +450,7 @@ def main() -> None:
                     "section140_unwritten_legislative_decision_is_invalid",
                     "section140_decisions_taken_under_legislation_must_be_written",
                     "section140_written_assigned_function_decisions_require_countersignature",
+                    "section140_written_legislative_decision_is_valid",
                 },
                 "1.2": {
                     "ProvincialExecutiveDecision.valid",
@@ -462,6 +465,7 @@ def main() -> None:
                     "section140_unwritten_legal_consequence_decision_is_invalid",
                     "section140_decisions_with_legal_consequences_must_be_written",
                     "section140_written_assigned_function_decisions_require_countersignature",
+                    "section140_written_legal_consequence_decision_is_valid",
                 },
                 "2": {
                     "ProvincialExecutiveDecision.valid",
