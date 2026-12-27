@@ -11364,3 +11364,14 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 - Exact-head workflow 10202 passed all 37 Lean targets and repository guards on commit `2644484d3eba6d2774cbfe4638e26eae23ddf96b`. Chapter 8: 124 MODELLED / 0 PARTIAL. Chapter 9: 84 MODELLED / 0 PARTIAL. Global semantic inventory: 1,456 MODELLED / 164 PARTIAL / 80 UNASSESSED; numbered clauses: 1,415 MODELLED / 164 PARTIAL.
 - The amendment replay validated 101 effects across all eighteen enacted constitutional amendment Acts. Full provision-by-provision amendment-to-final-text concordance remains open.
 - Next unfinished numbered source unit: Section 196. All work remains confined to constitutional text and enacted constitutional amendments; references to other laws remain bounded dependencies only.
+
+
+## 28 December 2026 — Section 196 expanded and clause-audited
+
+- The Section 196 commissioner model now represents the constitutional "a woman or a man" eligibility description independently from citizenship, fitness and relevant knowledge/experience.
+- The removal-ground model now distinguishes misconduct, incapacity and incompetence as three alternatives. Added independent incapacity/incompetence witnesses, a no-ground countermodel, a relevant-committee-finding countermodel and a below-majority countermodel.
+- Added positive national and provincial removal-route witnesses. The provincial route requires the Premier's written notification before the President's removal duty is triggered.
+- Promoted 41 Section 196 audit records and canonical coverage entries to MODELLED, removed 41 remediation records, and extended the Chapter 10 proof validator and theorem-dependency guard.
+- Chapter 10 is provisionally 59 MODELLED / 4 PARTIAL; the four remaining partial records belong to Section 197. Global provisional totals are 1,497 MODELLED / 123 PARTIAL / 80 UNASSESSED; numbered totals are 1,456 MODELLED / 123 PARTIAL.
+- The expanded Lean code passed exact-head workflow 10210 (37 targets and repository guards) on commit 37b4d16636477a362db57e8314d025b1dfba182d. Audit/coverage/report integration remains pending its own exact-head run.
+- Next source unit: Section 197. External Acts remain bounded constitutional references only.
