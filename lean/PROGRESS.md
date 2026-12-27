@@ -10706,3 +10706,8 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 - Promoted all 18 numbered records across Sections 132–138 to MODELLED, removed them from the remediation queue and synchronised canonical coverage. The shared governance model is supported by the ten-MEC upper-bound witness, individual assignment countermodel, Section 133 reporting countermodel, MEC oath and solemn-affirmation event proofs, ethics countermodels, and the Section 137/138 transfer trigger/actor/function guards.
 - New expected totals: Chapter 6 196 MODELLED / 92 PARTIAL; numbered corpus 994 MODELLED / 585 PARTIAL; semantic register 1,035 MODELLED / 585 PARTIAL / 80 UNASSESSED. Chapters 5–13 retain 538 PARTIAL numbered records. These are promotion totals pending exact-head CI on the reconciled status/report changes.
 - Section 139 remains the next active substantive clause group; Sections 140–145 now have strengthened proof-set guards and witnesses but remain PARTIAL. Section 146's heading is absent in the pinned corpus; its text and clause records are not to be silently reconstructed or renumbered.
+
+
+### Section 132–138 status-validator baseline correction
+
+- Workflow 9390 / run 52140938622 found that the Chapter 6 validator's expected MODELLED section set still ended at Section 131 after the 18 Section 132–138 audit rows had been promoted. Extended the expected set through Section 138 in commit `ddaee2102e0a64f4ead106664b136b511da74efc`. No proof or classification changed; exact-head CI required.
