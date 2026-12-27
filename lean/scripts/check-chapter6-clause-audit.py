@@ -73,7 +73,7 @@ def main() -> None:
             fail(f"line {line}: source range outside en/06.md")
         if row["source_file"] != "en/06.md":
             fail(f"line {line}: unexpected source file")
-        expected_class = "MODELLED" if row["section"] in ("103", "104", "105", "106", "107", "108", "109", "110") else "PARTIAL"
+        expected_class = "MODELLED" if row["section"] in ("103", "104", "105", "106", "107", "108", "109", "110", "111", "112") else "PARTIAL"
         if row["coverage_class"] != expected_class:
             fail(f"line {line}: expected {expected_class} for section {row['section']}, found {row['coverage_class']}")
         declarations = [d.strip() for d in row["lean_declarations"].split(";") if d.strip()]
@@ -137,6 +137,48 @@ def main() -> None:
             required = required_by_clause.get(row["clause_path"], set())
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: Section 108 election cycle clause-specific proof coverage is missing")
+        if row["section"] == "111":
+            required_by_clause = {
+                "1": {"section111_speaker_and_deputy_must_be_elected_when_required"},
+                "2": {"section111_presiding_authority_and_schedule3_procedure",
+                      "Schedule3ElectionProcess.valid",
+                      "schedule3_process_forum_and_meeting_binding",
+                      "schedule3_process_nomination_chain"},
+                "3": {"section111_presiding_authority_and_schedule3_procedure",
+                      "Schedule3ElectionProcess.valid",
+                      "schedule3_process_candidate_eligibility",
+                      "schedule3_process_single_candidate_branch",
+                      "schedule3_process_contested_candidate_branch",
+                      "schedule3_process_candidate_branches_exclusive"},
+                "4": {"section111_removal_resolution_requires_valid_full_membership_quorum",
+                      "section111_exact_half_removal_quorum",
+                      "section111_exact_half_is_not_a_valid_removal_quorum"},
+                "5": {"section111_other_presiding_officers_may_be_elected_under_rules"},
+            }
+            required = required_by_clause.get(row["clause_path"], set())
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 111 election, Schedule 3 or removal-quorum proof coverage is missing")
+        if row["section"] == "112":
+            required_by_clause = {
+                "1": {"ProvincialLegislatureDecision.valid",
+                      "section112_questions_decided_by_majority_of_votes_cast",
+                      "section112_counts_are_bounded_by_full_membership_and_attendance"},
+                "1.1": {"section112_bill_quorum_requires_strict_majority",
+                        "section112_bill_quorum_rejects_exactly_half"},
+                "1.2": {"section112_other_question_quorum_requires_one_third",
+                        "section112_one_third_boundary_is_valid",
+                        "section112_below_one_third_is_invalid"},
+                "1.3": {"section112_questions_decided_by_majority_of_votes_cast"},
+                "2": {"section112_presiding_member_has_no_ordinary_deliberative_vote"},
+                "2.1": {"section112_equal_votes_require_presiding_deciding_vote",
+                        "section112_deciding_vote_must_choose_one_side",
+                        "section112_deciding_vote_is_only_used_on_equal_votes"},
+                "2.2": {"section112_two_thirds_question_permits_deliberative_vote",
+                        "section112_deliberative_vote_is_limited_to_two_thirds_question"},
+            }
+            required = required_by_clause.get(row["clause_path"], set())
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 112 quorum, voting or presiding-member proof coverage is missing")
         if row["section"] == "110":
             required_by_clause = {
                 "1": {"ProvincialLegislatureSittings.valid",
@@ -243,7 +285,7 @@ def main() -> None:
 
     if seen != set(index_by_key):
         fail("audit does not cover the exact indexed Chapter 6 clause set")
-    print("Validated all 288 Chapter 6 clauses: 60 modelled (Sections 103–110), 228 partial; historical-source-only.")
+    print("Validated all 288 Chapter 6 clauses: 72 modelled (Sections 103–112), 216 partial; historical-source-only.")
 
 
 if __name__ == "__main__":
