@@ -4529,7 +4529,8 @@ theorem section178_valid_additional_rules_is_valid :
     JudicialServiceCommissionMemberTenure.valid,
     section178_members_before_tenure_ending_event,
     JudicialServiceCommissionDeputyAlternates.compliant,
-    JudicialServiceCommissionAlternateAppointment.permitted]
+    JudicialServiceCommissionAlternateAppointment.permitted,
+    section178_members_remain_in_office_before_replacement_or_vacancy]
 
 def section178_professional_excess_without_consultation :
     JudicialServiceCommissionAdditionalRules :=
@@ -4602,6 +4603,84 @@ theorem section179_review_requires_consultation_and_representations
         p.otherRelevantPartyRepresentationsTaken) ∧
       p.representationsTakenWithinSpecifiedPeriod := by
   exact h.2.2.2.2.2 hReview
+
+/-- Section 179(1): the Constitution requires one national
+prosecuting authority structured by national legislation. -/
+theorem section179_single_national_authority_and_legislative_structure
+    (p : NationalProsecutingAuthority) (h : p.compliant) :
+    p.singleNationalAuthority ∧ p.establishedByNationalLegislation :=
+  ⟨h.1, h.2.1⟩
+
+/-- Section 179(1)(a): the NDPP heads the authority and is appointed by the
+President acting as head of the national executive. -/
+theorem section179_ndpp_heads_authority_and_is_executively_appointed
+    (p : NationalProsecutingAuthority) (h : p.compliant) :
+    p.nationalDirectorHeadsAuthority ∧
+      p.nationalDirectorAppointedByPresidentAsHeadOfNationalExecutive :=
+  ⟨h.2.2.1, h.2.2.2.1⟩
+
+/-- Section 179(1)(b): the Directors and prosecutors are provided for by
+national legislation. -/
+theorem section179_directors_and_prosecutors_are_legislatively_provided
+    (p : NationalProsecutingAuthority) (h : p.compliant) :
+    p.directorsAndProsecutorsProvidedByAct := h.2.2.2.2.1
+
+/-- Section 179(2): the prosecuting authority has the prosecution power and
+the necessary incidental functions. -/
+theorem section179_prosecution_power_and_incidental_functions
+    (p : NationalProsecutingAuthority) (h : p.compliant) :
+    p.mayInstituteCriminalProceedingsForState ∧
+      p.incidentalFunctionsNecessaryToProceedings := by
+  rcases h with ⟨_, _, _, _, _, _, _, hPower, hIncidental, _, _, _⟩
+  exact ⟨hPower, hIncidental⟩
+
+/-- Section 179(3): national legislation must ensure appropriate
+qualifications and specific-jurisdiction responsibility. -/
+theorem section179_directors_qualification_and_jurisdiction
+    (p : NationalProsecutingAuthority) (h : p.compliant) :
+    p.directorsAppropriatelyQualified ∧
+      p.directorsResponsibleForSpecificJurisdictionsSubjectToSubsection5 := by
+  rcases h with ⟨_, _, _, _, _, hQualified, hJurisdictions, _, _, _, _, _⟩
+  exact ⟨hQualified, hJurisdictions⟩
+
+/-- Section 179(4): the prosecuting authority's functions are exercised
+without fear, favour or prejudice. -/
+theorem section179_prosecutorial_independence
+    (p : NationalProsecutingAuthority) (h : p.compliant) :
+    p.actsWithoutFearFavourOrPrejudice := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, hIndependent, _, _⟩
+  exact hIndependent
+
+/-- Section 179(6): final responsibility rests with the justice Cabinet
+member. -/
+theorem section179_ministerial_final_responsibility
+    (p : NationalProsecutingAuthority) (h : p.compliant) :
+    p.justiceMinisterHasFinalResponsibility := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, hResponsibility, _⟩
+  exact hResponsibility
+
+/-- Section 179(7): all other prosecuting-authority matters are reserved
+to national legislation. -/
+theorem section179_other_matters_reserved_to_national_legislation
+    (p : NationalProsecutingAuthority) (h : p.compliant) :
+    p.otherMattersDeterminedByNationalLegislation := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, hOther⟩
+  exact hOther
+
+/-- Section 179(5)(a)–(b): policy determination, concurrence, consultation
+and issuing directives are mandatory constitutional functions. -/
+theorem section179_policy_and_directive_duties
+    (p : NationalDirectorProsecutionPowers) (h : p.valid) :
+    p.policyDeterminedWithJusticeMinisterConcurrence ∧
+      p.directorsConsultedOnPolicy ∧ p.policyDirectivesIssued := by
+  exact ⟨h.1, h.2.1, h.2.2.1⟩
+
+/-- Section 179(5)(c): intervention is an available power, not a duty to
+intervene in every instance of non-compliance. -/
+theorem section179_intervention_power_is_conditional
+    (i : ProsecutionDirectiveIntervention) (h : i.valid) :
+    i.ndppHasInterventionPower ∧
+      (i.interventionOccurs → i.directivesNotCompliedWith) := h
 
 def OtherAdministrationOfJusticeMatters.valid
     (m : OtherAdministrationOfJusticeMatters) : Prop :=
@@ -4997,14 +5076,47 @@ theorem section174_judicial_functions_before_oath_is_invalid :
 dealt with in the Constitution; the listed subjects remain permissive. -/
 def OtherAdministrationOfJusticeMatters.permitted
     (m : OtherAdministrationOfJusticeMatters) : Prop :=
-  m.valid ∧
+  m.matterConcerningAdministrationOfJustice ∧
+    m.valid ∧
     (m.nationalLegislationMayProvideForMatter ↔
       m.matterNotDealtWithInConstitution)
 
 theorem section180_residual_legislation_requires_unaddressed_matter
     (m : OtherAdministrationOfJusticeMatters) (h : m.permitted)
     (hUnaddressed : m.matterNotDealtWithInConstitution) :
-    m.nationalLegislationMayProvideForMatter := h.2.mpr hUnaddressed
+    m.nationalLegislationMayProvideForMatter := h.2.2.mpr hUnaddressed
+
+theorem section180_permission_requires_administration_of_justice
+    (m : OtherAdministrationOfJusticeMatters) (h : m.permitted) :
+    m.matterConcerningAdministrationOfJustice := h.1
+
+theorem section180_judicial_training_is_a_listed_permissive_subject
+    (m : OtherAdministrationOfJusticeMatters) (h : m.permitted) :
+    m.mayProvideForJudicialTraining := h.2.1.1
+
+theorem section180_judicial_complaints_are_a_listed_permissive_subject
+    (m : OtherAdministrationOfJusticeMatters) (h : m.permitted) :
+    m.mayProvideForJudicialComplaintsProcedures := h.2.1.2.1
+
+theorem section180_nonjudicial_participation_is_a_listed_permissive_subject
+    (m : OtherAdministrationOfJusticeMatters) (h : m.permitted) :
+    m.mayProvideForNonJudicialParticipationInCourtDecisions := h.2.1.2.2
+
+def section180_nonjustice_matter_claiming_residual_power :
+    OtherAdministrationOfJusticeMatters where
+  matterConcerningAdministrationOfJustice := False
+  matterNotDealtWithInConstitution := True
+  nationalLegislationMayProvideForMatter := True
+  nationalLegislationEnactedForMatter := False
+  mayProvideForJudicialTraining := True
+  mayProvideForJudicialComplaintsProcedures := True
+  mayProvideForNonJudicialParticipationInCourtDecisions := True
+
+theorem section180_residual_power_requires_justice_matter :
+    ¬ section180_nonjustice_matter_claiming_residual_power.permitted := by
+  simp [OtherAdministrationOfJusticeMatters.permitted,
+    OtherAdministrationOfJusticeMatters.valid,
+    section180_nonjustice_matter_claiming_residual_power]
 
 /-- A residual administration-of-justice matter may remain unlegislated:
 section 180 grants legislative competence but does not impose a duty to
