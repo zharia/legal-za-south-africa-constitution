@@ -64,8 +64,47 @@ def main() -> None:
             fail(f"line {line}: source range outside en/08.md")
         if row["source_file"] != "en/08.md":
             fail(f"line {line}: unexpected source file")
-        if row["coverage_class"] != "PARTIAL":
-            fail(f"line {line}: Chapter 8 records must remain PARTIAL until doctrinal review")
+        if row["section"] == "165":
+            if row["coverage_class"] != "MODELLED":
+                fail(f"line {line}: Section 165 must carry its clause-specific formalisation")
+            required_by_clause = {
+                "1": {"JudicialAuthority.compliant",
+                      "section165_judicial_authority_vested_in_courts",
+                      "section165_compliant_judicial_authority_is_valid",
+                      "section165_judicial_authority_not_vested_in_courts_is_invalid"},
+                "2": {"section165_judicial_independence_and_impartiality",
+                      "section165_compliant_judicial_authority_is_valid",
+                      "section165_courts_not_independent_is_invalid",
+                      "section165_courts_not_subject_only_to_law_is_invalid",
+                      "section165_courts_apply_law_with_favour_is_invalid"},
+                "3": {"section165_prohibits_interference_with_courts",
+                      "section165_compliant_judicial_authority_is_valid",
+                      "section165_person_interference_is_invalid",
+                      "section165_state_organ_interference_is_invalid"},
+                "4": {"section165_state_must_assist_and_protect_courts",
+                      "section165_4_accessibility_is_a_distinct_required_end",
+                      "section165_compliant_judicial_authority_is_valid",
+                      "section165_state_omits_legislative_support_is_invalid",
+                      "section165_state_omits_other_support_is_invalid",
+                      "section165_state_measures_omit_independence_is_invalid",
+                      "section165_state_measures_omit_impartiality_is_invalid",
+                      "section165_state_measures_omit_dignity_is_invalid",
+                      "section165_4_missing_accessibility_countermodel",
+                      "section165_state_measures_omit_effectiveness_is_invalid"},
+                "5": {"section165_court_orders_are_binding",
+                      "section165_compliant_judicial_authority_is_valid",
+                      "section165_court_order_not_binding_on_persons_is_invalid",
+                      "section165_court_order_not_binding_on_state_organs_is_invalid"},
+                "6": {"section165_chief_justice_heads_judiciary",
+                      "section165_compliant_judicial_authority_is_valid",
+                      "section165_chief_justice_not_head_is_invalid",
+                      "section165_chief_justice_not_monitoring_norms_is_invalid"},
+            }
+            required = required_by_clause.get(row["clause_path"], set())
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 165 clause {row['clause_path']} is missing its positive/negative proof coverage")
+        elif row["coverage_class"] != "PARTIAL":
+            fail(f"line {line}: later Chapter 8 records must remain PARTIAL until doctrinal review")
         if row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
             fail(f"line {line}: audit must not claim current-law currency")
         if not row["operative_rule_assessment"].strip() or not row["unresolved_gap"].strip():
@@ -79,7 +118,7 @@ def main() -> None:
 
     if seen != set(index_by_key):
         fail("audit does not cover the exact indexed Chapter 8 clause set")
-    print("Validated all 124 Chapter 8 clauses: 124 partial; historical-source-only.")
+    print("Validated all 124 Chapter 8 clauses: 6 modelled, 118 partial; historical-source-only.")
 
 
 if __name__ == "__main__":
