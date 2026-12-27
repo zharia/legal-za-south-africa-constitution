@@ -152,7 +152,6 @@ Chapter 10 sections 195–197 are linked to the PublicAdministration model. Sect
 
 | Coverage class | Clauses |
 |---|---:|
-| Modelled | 15 |
 | Partially modelled | 57 |
 
 Chapter 11 sections 198–210 are linked to the SecurityServices model, covering national-security principles, the defence force, police service, civilian secretariats, provincial policing responsibilities, intelligence services and oversight. Sections 198–199 have 15 clause-specific source proofs and are MODELLED; the remaining 57 numbered records are PARTIAL pending their own clause-specific proof sets. All records remain HISTORICAL_SOURCE_ONLY; no factual application or external implementing instrument is inferred. Section 204 remains unnumbered source text and is not treated as a numbered clause.
