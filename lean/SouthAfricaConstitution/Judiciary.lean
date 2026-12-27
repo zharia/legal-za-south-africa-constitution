@@ -4377,6 +4377,184 @@ theorem section178_additional_membership_and_alternate_rules
   rcases h with ⟨_, _, _, _, _, _, hTenure, hDeputies, hAlternates⟩
   exact ⟨hTenure, hDeputies, hAlternates⟩
 
+
+/-- Positive source witness for every current section 178(1) membership
+category and the Division-specific participation condition. -/
+def section178_valid_composition : JudicialServiceCommissionComposition where
+  chiefJusticePresides := True
+  supremeCourtOfAppealPresidentIncluded := True
+  judgePresidentDesignatedByJudgesPresidents := True
+  justiceCabinetMemberOrAlternateIncluded := True
+  practisingAdvocatesNominatedAndAppointed := 2
+  practisingAttorneysNominatedAndAppointed := 2
+  lawTeacherDesignatedByUniversityTeachers := True
+  nationalAssemblyDesignees := 6
+  oppositionMembersAmongAssemblyDesignees := 3
+  NCOPPermanentDelegates := 4
+  provincesSupportingNCOPDesignation := 6
+  presidentialDesigneesAfterPartyConsultation := 4
+  divisionMatterUnderConsideration := True
+  judgePresidentParticipatesWhenRelevant := True
+  judgePresidentAlternateParticipatesWhenRelevant := False
+  judgePresidentAlternateDesignatedByJudgePresident := False
+  provincialPremierParticipatesWhenRelevant := True
+  provincialPremierAlternateParticipatesWhenRelevant := False
+  provincialPremierAlternateDesignatedByPremier := False
+  commissionDecisionsSupportedByMajority := True
+  nonAppointmentBusinessExcludesAssemblyAndNCOPDesignees := True
+  commissionHasConstitutionalAndStatutoryPowers := True
+  mayAdviseNationalGovernmentOnJudiciaryAndJustice := True
+
+theorem section178_valid_composition_is_valid :
+    section178_valid_composition.valid := by
+  simp [JudicialServiceCommissionComposition.valid,
+    section178_valid_composition]
+
+theorem section178_required_officeholders_are_present
+    (j : JudicialServiceCommissionComposition) (h : j.valid) :
+    j.chiefJusticePresides ∧
+      j.supremeCourtOfAppealPresidentIncluded ∧
+      j.judgePresidentDesignatedByJudgesPresidents ∧
+      j.justiceCabinetMemberOrAlternateIncluded ∧
+      j.lawTeacherDesignatedByUniversityTeachers := by
+  rcases h with ⟨hCJ, hSCA, hJP, hJustice, _, _, hTeacher, _, _, _, _, _, _, _, _, _, _⟩
+  exact ⟨hCJ, hSCA, hJP, hJustice, hTeacher⟩
+
+def section178_composition_missing_chief_justice_presiding :
+    JudicialServiceCommissionComposition :=
+  { section178_valid_composition with chiefJusticePresides := False }
+
+theorem section178_composition_missing_chief_justice_presiding_is_invalid :
+    ¬ section178_composition_missing_chief_justice_presiding.valid := by
+  simp [JudicialServiceCommissionComposition.valid,
+    section178_composition_missing_chief_justice_presiding,
+    section178_valid_composition]
+
+def section178_composition_with_only_two_opposition_members :
+    JudicialServiceCommissionComposition :=
+  { section178_valid_composition with oppositionMembersAmongAssemblyDesignees := 2 }
+
+theorem section178_composition_with_only_two_opposition_members_is_invalid :
+    ¬ section178_composition_with_only_two_opposition_members.valid := by
+  simp [JudicialServiceCommissionComposition.valid,
+    section178_composition_with_only_two_opposition_members,
+    section178_valid_composition]
+
+def section178_composition_with_five_supporting_provinces :
+    JudicialServiceCommissionComposition :=
+  { section178_valid_composition with provincesSupportingNCOPDesignation := 5 }
+
+theorem section178_composition_with_five_supporting_provinces_is_invalid :
+    ¬ section178_composition_with_five_supporting_provinces.valid := by
+  simp [JudicialServiceCommissionComposition.valid,
+    section178_composition_with_five_supporting_provinces,
+    section178_valid_composition]
+
+def section178_division_matter_without_premier_participation :
+    JudicialServiceCommissionComposition :=
+  { section178_valid_composition with
+    provincialPremierParticipatesWhenRelevant := False
+    provincialPremierAlternateParticipatesWhenRelevant := False }
+
+theorem section178_division_matter_without_premier_participation_is_invalid :
+    ¬ section178_division_matter_without_premier_participation.valid := by
+  simp [JudicialServiceCommissionComposition.valid,
+    section178_division_matter_without_premier_participation,
+    section178_valid_composition]
+
+/-- Section 178(8)(c): the Judges Presidents may designate an alternate
+for the Judge President member, in the same manner, for temporary inability. -/
+def section178_judge_president_alternate :
+    JudicialServiceCommissionAlternateAppointment where
+  category := .judgePresidentDesignatedByJudgesPresidents
+  designatedByOriginalAppointingOrNominatingAuthority := True
+  designatedInSameMannerAsOriginal := True
+  originalMemberTemporarilyUnable := True
+  reason := .incapacity
+
+theorem section178_judge_president_alternate_is_permitted :
+    section178_judge_president_alternate.permitted := by
+  simp [JudicialServiceCommissionAlternateAppointment.permitted,
+    section178_judge_president_alternate]
+
+def section178_judge_president_alternate_wrong_manner :
+    JudicialServiceCommissionAlternateAppointment :=
+  { section178_judge_president_alternate with
+    designatedInSameMannerAsOriginal := False }
+
+theorem section178_judge_president_alternate_wrong_manner_is_invalid :
+    ¬ section178_judge_president_alternate_wrong_manner.permitted := by
+  simp [JudicialServiceCommissionAlternateAppointment.permitted,
+    section178_judge_president_alternate_wrong_manner,
+    section178_judge_president_alternate]
+
+def section178_judge_president_alternate_without_temporary_inability :
+    JudicialServiceCommissionAlternateAppointment :=
+  { section178_judge_president_alternate with
+    originalMemberTemporarilyUnable := False }
+
+theorem section178_judge_president_alternate_without_temporary_inability_is_invalid :
+    ¬ section178_judge_president_alternate_without_temporary_inability.permitted := by
+  simp [JudicialServiceCommissionAlternateAppointment.permitted,
+    section178_judge_president_alternate_without_temporary_inability,
+    section178_judge_president_alternate]
+
+/-- Positive subsection (2) witness: advocates exceed vacancies and the
+President consults the profession; attorneys exactly equal vacancies. -/
+def section178_valid_additional_rules :
+    JudicialServiceCommissionAdditionalRules where
+  advocateNominees := 3
+  advocateVacancies := 2
+  advocatesAppointed := 2
+  attorneyNominees := 2
+  attorneyVacancies := 2
+  attorneysAppointed := 2
+  presidentAppointsAllWhenNomineesEqualVacancies := True
+  consultsProfessionWhenNomineesExceedVacancies := True
+  appointmentsRepresentProfessionAsWhole := True
+  memberTenure := section178_members_before_tenure_ending_event
+  deputyAlternates := {
+    chiefJusticeTemporarilyUnable := False
+    deputyChiefJusticeActsAsAlternate := False
+    supremeCourtOfAppealPresidentTemporarilyUnable := False
+    deputyPresidentOfSupremeCourtOfAppealActsAsAlternate := False
+  }
+  optionalAlternateAppointments := [section178_judge_president_alternate]
+
+theorem section178_valid_additional_rules_is_valid :
+    section178_valid_additional_rules.valid := by
+  simp [JudicialServiceCommissionAdditionalRules.valid,
+    section178_valid_additional_rules,
+    section178_judge_president_alternate,
+    JudicialServiceCommissionMemberTenure.valid,
+    JudicialServiceCommissionDeputyAlternates.compliant,
+    JudicialServiceCommissionAlternateAppointment.permitted]
+
+def section178_professional_excess_without_consultation :
+    JudicialServiceCommissionAdditionalRules :=
+  { section178_valid_additional_rules with
+    consultsProfessionWhenNomineesExceedVacancies := False }
+
+theorem section178_professional_excess_without_consultation_is_invalid :
+    ¬ section178_professional_excess_without_consultation.valid := by
+  simp [JudicialServiceCommissionAdditionalRules.valid,
+    section178_professional_excess_without_consultation,
+    section178_valid_additional_rules,
+    section178_judge_president_alternate,
+    JudicialServiceCommissionMemberTenure.valid,
+    JudicialServiceCommissionDeputyAlternates.compliant,
+    JudicialServiceCommissionAlternateAppointment.permitted]
+
+def section178_majority_decision_is_valid : JudicialServiceCommissionDecision where
+  totalCommissionMembers := 15
+  votesSupportingDecision := 8
+  decisionAdopted := True
+
+theorem section178_majority_decision_is_valid_proof :
+    section178_majority_decision_is_valid.valid := by
+  simp [JudicialServiceCommissionDecision.valid,
+    section178_majority_decision_is_valid]
+
 /-- Section 179(1)–(4),(6): the national authority's single structure,
 prosecutorial mandate, statutory director allocation, independence and
 ministerial final responsibility. -/
