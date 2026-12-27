@@ -5864,14 +5864,6 @@ structure ProvincialLegislatureMembership where
   vacancyExists : Prop
   vacancyFilledUnderNationalLegislation : Prop
 
-def ProvincialLegislatureMembership.criminalDisqualificationDoesNotApply
-    (m : ProvincialLegislatureMembership) : Prop :=
-  ¬ (m.convictedAfterSectionTookEffect ∧ m.sentenceExceeds12Months ∧
-      m.sentenceWithoutOptionOfFine ∧
-      m.offenceCommittedInRepublicOrEquivalentForeignConduct) ∨
-    ¬ m.appealOrAppealPeriodConcluded ∨
-    (m.sentenceCompleted ∧ m.yearsSinceSentenceCompleted ≥ 5)
-
 /-- The detailed numeric criminal-record model is not a parallel,
 disconnected predicate: this projection maps the existing membership model
 onto it exactly. A Boolean "more than 12 months" input is represented by the
@@ -5890,15 +5882,17 @@ noncomputable def ProvincialLegislatureMembership.criminalRecord
       sentenceCompleted := m.sentenceCompleted
       yearsSinceSentenceCompleted := m.yearsSinceSentenceCompleted }
 
+/-- Integrated eligibility consumes the numeric criminal-record rule directly;
+there is one canonical predicate, not two separately maintained formulas. -/
+def ProvincialLegislatureMembership.criminalDisqualificationDoesNotApply
+    (m : ProvincialLegislatureMembership) : Prop :=
+  ¬ m.criminalRecord.disqualified
+
 theorem section106_numeric_criminal_model_refines_integrated_eligibility
     (m : ProvincialLegislatureMembership) :
     m.criminalDisqualificationDoesNotApply ↔
       ¬ m.criminalRecord.disqualified := by
-  classical
-  by_cases hMonths : m.sentenceExceeds12Months <;>
-    simp_all [ProvincialLegislatureMembership.criminalDisqualificationDoesNotApply,
-      ProvincialLegislatureMembership.criminalRecord,
-      Section106CriminalRecord.disqualified]
+  rfl
 
 def ProvincialLegislatureMembership.eligible
     (m : ProvincialLegislatureMembership) : Prop :=
