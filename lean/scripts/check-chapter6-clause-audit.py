@@ -73,7 +73,7 @@ def main() -> None:
             fail(f"line {line}: source range outside en/06.md")
         if row["source_file"] != "en/06.md":
             fail(f"line {line}: unexpected source file")
-        expected_class = "MODELLED" if row["section"] in ("103", "104", "105", "106", "107", "108", "109") else "PARTIAL"
+        expected_class = "MODELLED" if row["section"] in ("103", "104", "105", "106", "107", "108", "109", "110") else "PARTIAL"
         if row["coverage_class"] != expected_class:
             fail(f"line {line}: expected {expected_class} for section {row['section']}, found {row['coverage_class']}")
         declarations = [d.strip() for d in row["lean_declarations"].split(";") if d.strip()]
@@ -137,6 +137,19 @@ def main() -> None:
             required = required_by_clause.get(row["clause_path"], set())
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: Section 108 election cycle clause-specific proof coverage is missing")
+        if row["section"] == "110":
+            required_by_clause = {
+                "1": {"ProvincialLegislatureSittings.valid",
+                      "section110_first_sitting_within_14_days_under_designated_judge",
+                      "section110_first_sitting_on_day_14_is_valid",
+                      "section110_first_sitting_on_day_15_is_invalid",
+                      "section110_legislature_controls_other_sittings_and_recess_periods"},
+                "2": {"section110_premier_may_summon_extraordinary_sitting_at_any_time"},
+                "3": {"section110_legislature_may_determine_ordinary_sitting_place"},
+            }
+            required = required_by_clause.get(row["clause_path"], set())
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 110 sitting powers or 14-day boundary proof coverage is missing")
         if row["section"] == "109":
             required = {"ProvincialLegislatureDissolution.valid",
                         "section109_premier_must_dissolve_after_majority_and_three_years",
@@ -230,7 +243,7 @@ def main() -> None:
 
     if seen != set(index_by_key):
         fail("audit does not cover the exact indexed Chapter 6 clause set")
-    print("Validated all 288 Chapter 6 clauses: 57 modelled (Sections 103–109), 231 partial; historical-source-only.")
+    print("Validated all 288 Chapter 6 clauses: 60 modelled (Sections 103–110), 228 partial; historical-source-only.")
 
 
 if __name__ == "__main__":

@@ -2275,3 +2275,12 @@ Next canonical target: Section 104, provincial legislative authority.
 - Chapter 6 now stands at 57 MODELLED / 231 PARTIAL of 288 numbered records. Aggregate numbered-clause inventory: 855 MODELLED / 724 PARTIAL (1,579 clauses). The semantic register has 896 MODELLED / 724 PARTIAL / 80 UNASSESSED records (1,700 total).
 - All three sections remain HISTORICAL_SOURCE_ONLY. The models do not determine current-law currency, calendar-counting rules, actual election or vacancy facts, the validity of individual oaths, or the evidential validity of a particular proclamation.
 - Next target: Section 110 (provincial legislature sittings), followed by Sections 111–112.
+
+
+## 27 December 2026 — Section 110 close-out
+
+- Section 110 is MODELLED across all three numbered records: the first sitting must occur within 14 days after election-result declaration and be set by a judge designated by the Chief Justice; the legislature's ordinary sitting/recess powers; the Premier's permissive extraordinary-sitting power for special business; and the legislature's ordinary sitting-place power.
+- Added positive and negative first-sitting boundary witnesses: day 14 is valid; day 15 is invalid.
+- Chapter 6 now stands at 60 MODELLED / 228 PARTIAL of 288 numbered records. Aggregate numbered-clause inventory: 858 MODELLED / 721 PARTIAL (1,579 clauses). The semantic register has 899 MODELLED / 721 PARTIAL / 80 UNASSESSED records (1,700 total).
+- Section 110 remains HISTORICAL_SOURCE_ONLY. The model does not establish the judge's actual designation, the election-result declaration date, the content of special business or the exercise of permissive scheduling powers.
+- Next target: Section 111 (presiding officers), with its Schedule 3 procedure dependency kept distinct; then Section 112 (quorum and voting).
