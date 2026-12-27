@@ -64,6 +64,9 @@ def main() -> None:
             fail(f"line {line}: source range outside en/10.md")
         if row["source_file"] != "en/10.md":
             fail(f"line {line}: unexpected source file")
+        declarations = [d.strip() for d in row["lean_declarations"].split(";") if d.strip()]
+        if not declarations:
+            fail(f"line {line}: mapped clause needs at least one Lean declaration")
         if row["section"] == "195":
             if row["coverage_class"] != "MODELLED":
                 fail(f"line {line}: Section 195 must be MODELLED with separate values, scope and legislative-framework proofs")
@@ -96,9 +99,6 @@ def main() -> None:
             fail(f"line {line}: audit must not claim current-law currency")
         if not row["operative_rule_assessment"].strip() or not row["unresolved_gap"].strip():
             fail(f"line {line}: operative rule and limitations are mandatory")
-        declarations = [d.strip() for d in row["lean_declarations"].split(";") if d.strip()]
-        if not declarations:
-            fail(f"line {line}: mapped clause needs at least one Lean declaration")
         for declaration in declarations:
             if declaration not in lean_text:
                 fail(f"line {line}: referenced Lean declaration is missing: {declaration}")
