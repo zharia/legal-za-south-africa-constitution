@@ -1847,6 +1847,59 @@ theorem section99_assignment_without_proclamation_is_invalid :
   simp [InterSphereFunctionAssignment.valid,
     section99_assignment_without_proclamation]
 
+/-- Countermodel: a power/function not exercised under an Act of
+Parliament cannot be assigned through Section 99. -/
+def section99_assignment_without_act_basis : InterSphereFunctionAssignment where
+  recipient := .provincialExecutiveCouncilMember
+  powerOrFunctionExercisedUnderActOfParliament := False
+  agreementBetweenCabinetMemberAndRecipient := True
+  consistentWithEnablingAct := True
+  takesEffectByPresidentialProclamation := True
+
+theorem section99_assignment_without_act_basis_is_invalid :
+    ¬ section99_assignment_without_act_basis.valid := by
+  simp [InterSphereFunctionAssignment.valid,
+    section99_assignment_without_act_basis]
+
+/-- Countermodel: an assignment inconsistent with its enabling Act is
+invalid even where agreement and proclamation exist. -/
+def section99_assignment_inconsistent_with_act : InterSphereFunctionAssignment where
+  recipient := .municipalCouncil
+  powerOrFunctionExercisedUnderActOfParliament := True
+  agreementBetweenCabinetMemberAndRecipient := True
+  consistentWithEnablingAct := False
+  takesEffectByPresidentialProclamation := True
+
+theorem section99_assignment_inconsistent_with_act_is_invalid :
+    ¬ section99_assignment_inconsistent_with_act.valid := by
+  simp [InterSphereFunctionAssignment.valid,
+    section99_assignment_inconsistent_with_act]
+
+/-- Section 99 is permissive. Its agreement, enabling-Act consistency and
+proclamation conditions apply only when an inter-sphere assignment is made. -/
+structure PresidentialInterSphereAssignmentAuthority where
+  assignmentExercised : Prop
+  proposedAssignment : InterSphereFunctionAssignment
+
+def PresidentialInterSphereAssignmentAuthority.valid
+    (a : PresidentialInterSphereAssignmentAuthority) : Prop :=
+  a.assignmentExercised → a.proposedAssignment.valid
+
+def section99_no_inter_sphere_assignment_is_permitted :
+    PresidentialInterSphereAssignmentAuthority where
+  assignmentExercised := False
+  proposedAssignment := section99_assignment_without_act_basis
+
+theorem section99_no_inter_sphere_assignment_is_permitted_is_valid :
+    section99_no_inter_sphere_assignment_is_permitted.valid := by
+  intro hExercise
+  exact False.elim hExercise
+
+theorem section99_exercised_assignment_must_be_valid
+    (a : PresidentialInterSphereAssignmentAuthority)
+    (h : a.valid) (hExercise : a.assignmentExercised) :
+    a.proposedAssignment.valid := h hExercise
+
 /-- Section 100: intervention is triggered by provincial failure to fulfil
 an executive obligation and is limited to the necessary constitutional
 grounds and procedural safeguards. -/
