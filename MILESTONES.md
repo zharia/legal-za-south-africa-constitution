@@ -5709,3 +5709,10 @@ Chapter 13: 112 MODELLED / 0 PARTIAL. Aggregate: 742 MODELLED / 878 PARTIAL / 80
 - Formalised municipal status, Council authority, self-government on own initiative subject to higher law, and all sixteen national/provincial non-interference combinations. Positive and negative witnesses added.
 - All four Section 151 numbered records are MODELLED and queue-cleared; Chapter 7 validator now requires their proof set while retaining the other 99 records as PARTIAL.
 - Section 152 is next. Exact-head CI pending.
+
+
+## 27 December 2026 — Section 152 model completed
+
+- Formalised the five distinct local-government objects, with duplicate-free/source-ordered catalogue and per-object membership proofs. Formalised the municipality's capacity-qualified duty to strive, with separate financial and administrative capacity countermodels.
+- All seven Section 152 numbered records are MODELLED and queue-cleared; Chapter 7 validator now requires the clause-specific proof sets.
+- Section 153 is next. Exact-head CI pending.
