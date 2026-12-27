@@ -324,6 +324,7 @@ def PublicServiceCommissionAppointment.valid
 /-- Section 196(11)–(13): commissioner eligibility, renewable-once tenure,
 removal and the President's duty to give effect to the resolution. -/
 structure PublicServiceCommissionerTenure where
+  womanOrMan : Prop
   southAfricanCitizen : Prop
   fitAndProper : Prop
   knowledgeOrExperienceInAdministrationManagementOrPublicServices : Prop
@@ -333,7 +334,9 @@ structure PublicServiceCommissionerTenure where
   appointedByPresident : Prop
   nominatedByPremier : Prop
   removalProposed : Prop
-  misconductIncapacityOrIncompetenceFoundByCommittee : Prop
+  misconductFoundByCommittee : Prop
+  incapacityFoundByCommittee : Prop
+  incompetenceFoundByCommittee : Prop
   committeeBelongsToNationalOrRelevantProvincialLegislature : Prop
   removalResolutionAdopted : Prop
   removalResolutionVotes : Nat
@@ -347,12 +350,13 @@ the resolution is adopted, the President's removal duty follows the route
 applicable to the commissioner's nominating authority. -/
 def PublicServiceCommissionerTenure.valid
     (c : PublicServiceCommissionerTenure) : Prop :=
-  c.southAfricanCitizen ∧ c.fitAndProper ∧
+  c.womanOrMan ∧ c.southAfricanCitizen ∧ c.fitAndProper ∧
   c.knowledgeOrExperienceInAdministrationManagementOrPublicServices ∧
   c.termYears = 5 ∧ 1 ≤ c.termsServed ∧ c.termsServed ≤ 2 ∧
   c.additionalTermOnlyOnce ∧ c.appointedByPresident ∧
   (c.removalProposed →
-    c.misconductIncapacityOrIncompetenceFoundByCommittee ∧
+    (c.misconductFoundByCommittee ∨ c.incapacityFoundByCommittee ∨
+      c.incompetenceFoundByCommittee) ∧
     c.committeeBelongsToNationalOrRelevantProvincialLegislature) ∧
   (c.removalResolutionAdopted →
     c.removalProposed ∧
@@ -371,6 +375,7 @@ legislature's removal resolution. The President's removal duty is not
 triggered merely by the committee stage. -/
 def section196_provincial_commissioner_before_removal_resolution :
     PublicServiceCommissionerTenure where
+  womanOrMan := True
   southAfricanCitizen := True
   fitAndProper := True
   knowledgeOrExperienceInAdministrationManagementOrPublicServices := True
@@ -380,7 +385,9 @@ def section196_provincial_commissioner_before_removal_resolution :
   appointedByPresident := True
   nominatedByPremier := True
   removalProposed := True
-  misconductIncapacityOrIncompetenceFoundByCommittee := True
+  misconductFoundByCommittee := True
+  incapacityFoundByCommittee := False
+  incompetenceFoundByCommittee := False
   committeeBelongsToNationalOrRelevantProvincialLegislature := True
   removalResolutionAdopted := False
   removalResolutionVotes := 0
@@ -419,6 +426,115 @@ theorem section196_removal_votes_cannot_exceed_legislature_membership :
     ¬ section196_invalid_overcounted_removal_vote.valid := by
   simp [PublicServiceCommissionerTenure.valid,
     section196_invalid_overcounted_removal_vote]
+
+
+/-- Section 196(10): the constitutional description "a woman or a man"
+is represented as an express eligibility condition, separately from
+citizenship, fitness and relevant knowledge/experience. -/
+def section196_commissioner_not_within_woman_or_man_description :
+    PublicServiceCommissionerTenure :=
+  { section196_provincial_commissioner_before_removal_resolution with
+    womanOrMan := False }
+
+theorem section196_commissioner_must_meet_woman_or_man_description :
+    ¬ section196_commissioner_not_within_woman_or_man_description.valid := by
+  simp [PublicServiceCommissionerTenure.valid,
+    section196_commissioner_not_within_woman_or_man_description,
+    section196_provincial_commissioner_before_removal_resolution]
+
+/-- Each of the three removal grounds is independently sufficient to satisfy
+the ground limb when the relevant committee has made the finding. -/
+def section196_removal_for_incapacity :
+    PublicServiceCommissionerTenure :=
+  { section196_provincial_commissioner_before_removal_resolution with
+    misconductFoundByCommittee := False
+    incapacityFoundByCommittee := True
+    incompetenceFoundByCommittee := False }
+
+theorem section196_incapacity_is_an_independent_removal_ground :
+    section196_removal_for_incapacity.valid := by
+  simp [PublicServiceCommissionerTenure.valid,
+    section196_removal_for_incapacity,
+    section196_provincial_commissioner_before_removal_resolution]
+
+def section196_removal_for_incompetence :
+    PublicServiceCommissionerTenure :=
+  { section196_provincial_commissioner_before_removal_resolution with
+    misconductFoundByCommittee := False
+    incapacityFoundByCommittee := False
+    incompetenceFoundByCommittee := True }
+
+theorem section196_incompetence_is_an_independent_removal_ground :
+    section196_removal_for_incompetence.valid := by
+  simp [PublicServiceCommissionerTenure.valid,
+    section196_removal_for_incompetence,
+    section196_provincial_commissioner_before_removal_resolution]
+
+def section196_removal_without_any_constitutional_ground :
+    PublicServiceCommissionerTenure :=
+  { section196_provincial_commissioner_before_removal_resolution with
+    misconductFoundByCommittee := False
+    incapacityFoundByCommittee := False
+    incompetenceFoundByCommittee := False }
+
+theorem section196_removal_requires_one_of_three_findings :
+    ¬ section196_removal_without_any_constitutional_ground.valid := by
+  simp [PublicServiceCommissionerTenure.valid,
+    section196_removal_without_any_constitutional_ground,
+    section196_provincial_commissioner_before_removal_resolution]
+
+/-- A national-commissioner removal resolution adopted by a strict majority
+requires the President to remove the commissioner. -/
+def section196_national_commissioner_after_removal_resolution :
+    PublicServiceCommissionerTenure :=
+  { section196_provincial_commissioner_before_removal_resolution with
+    nominatedByPremier := False
+    removalResolutionAdopted := True
+    removalResolutionVotes := 41
+    totalRelevantLegislatureMembers := 80
+    premierProvidesWrittenRemovalNotification := False
+    presidentRemovesAfterResolutionOrPremierNotice := True }
+
+theorem section196_national_removal_resolution_triggers_presidential_duty :
+    section196_national_commissioner_after_removal_resolution.valid ∧
+    section196_national_commissioner_after_removal_resolution.presidentRemovesAfterResolutionOrPremierNotice := by
+  simp [PublicServiceCommissionerTenure.valid,
+    section196_national_commissioner_after_removal_resolution,
+    section196_provincial_commissioner_before_removal_resolution]
+
+/-- A provincial commissioner's removal resolution triggers the President's
+duty only on the Premier's written notification. -/
+def section196_provincial_commissioner_after_premier_notification :
+    PublicServiceCommissionerTenure :=
+  { section196_provincial_commissioner_before_removal_resolution with
+    removalResolutionAdopted := True
+    removalResolutionVotes := 41
+    totalRelevantLegislatureMembers := 80
+    premierProvidesWrittenRemovalNotification := True
+    presidentRemovesAfterResolutionOrPremierNotice := True }
+
+theorem section196_provincial_removal_notification_triggers_presidential_duty :
+    section196_provincial_commissioner_after_premier_notification.valid ∧
+    section196_provincial_commissioner_after_premier_notification.presidentRemovesAfterResolutionOrPremierNotice := by
+  simp [PublicServiceCommissionerTenure.valid,
+    section196_provincial_commissioner_after_premier_notification,
+    section196_provincial_commissioner_before_removal_resolution]
+
+def section196_provincial_removal_without_premier_notification :
+    PublicServiceCommissionerTenure :=
+  { section196_provincial_commissioner_before_removal_resolution with
+    removalResolutionAdopted := True
+    removalResolutionVotes := 41
+    totalRelevantLegislatureMembers := 80
+    premierProvidesWrittenRemovalNotification := False
+    presidentRemovesAfterResolutionOrPremierNotice := False }
+
+theorem section196_provincial_removal_duty_requires_written_notification :
+    section196_provincial_removal_without_premier_notification.valid ∧
+    ¬ section196_provincial_removal_without_premier_notification.presidentRemovesAfterResolutionOrPremierNotice := by
+  simp [PublicServiceCommissionerTenure.valid,
+    section196_provincial_removal_without_premier_notification,
+    section196_provincial_commissioner_before_removal_resolution]
 
 /-- Section 196(13): provincial commissioners nominated under
 subsection (7)(b) may exercise Commission powers/functions in their
