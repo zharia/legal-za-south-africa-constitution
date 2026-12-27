@@ -523,6 +523,183 @@ theorem section195_legislative_framework
       f.policyAppointmentsInPublicServiceRegulatedByNationalLaw) ∧
     f.natureAndFunctionsTakenIntoAccountWhenRegulating := h
 
+/-- Complete positive witness for every separate section 195(1)
+standard. The twelve predicates preserve the text's distinct limbs rather
+than compressing them into a single undifferentiated quality. -/
+def section195_complete_public_service_standards : PublicServiceStandards where
+  highStandardOfProfessionalEthicsPromotedAndMaintained := True
+  efficientEconomicAndEffectiveResourceUsePromoted := True
+  developmentOrientedAdministration := True
+  servicesImpartialFairEquitableAndUnbiased := True
+  respondsToPeoplesNeeds := True
+  publicEncouragedToParticipateInPolicyMaking := True
+  accountableAdministration := True
+  timelyAccessibleAndAccurateInformationProvided := True
+  goodHRManagementAndCareerDevelopment := True
+  broadRepresentation := True
+  employmentBasedOnAbilityObjectivityAndFairness := True
+  pastImbalancesRedressed := True
+
+theorem section195_complete_public_service_standards_are_compliant :
+    section195_complete_public_service_standards.compliant := by
+  simp [PublicServiceStandards.compliant,
+    section195_complete_public_service_standards]
+
+def section195_omits_professional_ethics : PublicServiceStandards :=
+  { section195_complete_public_service_standards with
+    highStandardOfProfessionalEthicsPromotedAndMaintained := False }
+
+theorem section195_professional_ethics_is_required :
+    ¬ section195_omits_professional_ethics.compliant := by
+  simp [PublicServiceStandards.compliant, section195_omits_professional_ethics,
+    section195_complete_public_service_standards]
+
+def section195_omits_efficient_resource_use : PublicServiceStandards :=
+  { section195_complete_public_service_standards with
+    efficientEconomicAndEffectiveResourceUsePromoted := False }
+
+theorem section195_efficient_economic_effective_resource_use_is_required :
+    ¬ section195_omits_efficient_resource_use.compliant := by
+  simp [PublicServiceStandards.compliant, section195_omits_efficient_resource_use,
+    section195_complete_public_service_standards]
+
+def section195_omits_development_orientation : PublicServiceStandards :=
+  { section195_complete_public_service_standards with
+    developmentOrientedAdministration := False }
+
+theorem section195_development_orientation_is_required :
+    ¬ section195_omits_development_orientation.compliant := by
+  simp [PublicServiceStandards.compliant, section195_omits_development_orientation,
+    section195_complete_public_service_standards]
+
+def section195_omits_fair_service_delivery : PublicServiceStandards :=
+  { section195_complete_public_service_standards with
+    servicesImpartialFairEquitableAndUnbiased := False }
+
+theorem section195_impartial_fair_equitable_service_is_required :
+    ¬ section195_omits_fair_service_delivery.compliant := by
+  simp [PublicServiceStandards.compliant, section195_omits_fair_service_delivery,
+    section195_complete_public_service_standards]
+
+def section195_omits_responsiveness : PublicServiceStandards :=
+  { section195_complete_public_service_standards with
+    respondsToPeoplesNeeds := False }
+
+theorem section195_responsiveness_to_peoples_needs_is_required :
+    ¬ section195_omits_responsiveness.compliant := by
+  simp [PublicServiceStandards.compliant, section195_omits_responsiveness,
+    section195_complete_public_service_standards]
+
+def section195_omits_public_policy_participation : PublicServiceStandards :=
+  { section195_complete_public_service_standards with
+    publicEncouragedToParticipateInPolicyMaking := False }
+
+theorem section195_public_policy_participation_is_required :
+    ¬ section195_omits_public_policy_participation.compliant := by
+  simp [PublicServiceStandards.compliant,
+    section195_omits_public_policy_participation,
+    section195_complete_public_service_standards]
+
+def section195_omits_accountability : PublicServiceStandards :=
+  { section195_complete_public_service_standards with
+    accountableAdministration := False }
+
+theorem section195_accountability_is_required :
+    ¬ section195_omits_accountability.compliant := by
+  simp [PublicServiceStandards.compliant, section195_omits_accountability,
+    section195_complete_public_service_standards]
+
+def section195_omits_transparent_information : PublicServiceStandards :=
+  { section195_complete_public_service_standards with
+    timelyAccessibleAndAccurateInformationProvided := False }
+
+theorem section195_timely_accessible_accurate_information_is_required :
+    ¬ section195_omits_transparent_information.compliant := by
+  simp [PublicServiceStandards.compliant, section195_omits_transparent_information,
+    section195_complete_public_service_standards]
+
+def section195_omits_human_resource_development : PublicServiceStandards :=
+  { section195_complete_public_service_standards with
+    goodHRManagementAndCareerDevelopment := False }
+
+theorem section195_human_resource_and_career_development_is_required :
+    ¬ section195_omits_human_resource_development.compliant := by
+  simp [PublicServiceStandards.compliant,
+    section195_omits_human_resource_development,
+    section195_complete_public_service_standards]
+
+def section195_omits_broad_representation : PublicServiceStandards :=
+  { section195_complete_public_service_standards with
+    broadRepresentation := False }
+
+theorem section195_broad_representation_is_required :
+    ¬ section195_omits_broad_representation.compliant := by
+  simp [PublicServiceStandards.compliant, section195_omits_broad_representation,
+    section195_complete_public_service_standards]
+
+def section195_omits_ability_objectivity_fairness : PublicServiceStandards :=
+  { section195_complete_public_service_standards with
+    employmentBasedOnAbilityObjectivityAndFairness := False }
+
+theorem section195_ability_objectivity_and_fairness_are_required :
+    ¬ section195_omits_ability_objectivity_fairness.compliant := by
+  simp [PublicServiceStandards.compliant,
+    section195_omits_ability_objectivity_fairness,
+    section195_complete_public_service_standards]
+
+def section195_omits_redress_of_past_imbalances : PublicServiceStandards :=
+  { section195_complete_public_service_standards with
+    pastImbalancesRedressed := False }
+
+theorem section195_redress_of_past_imbalances_is_required :
+    ¬ section195_omits_redress_of_past_imbalances.compliant := by
+  simp [PublicServiceStandards.compliant,
+    section195_omits_redress_of_past_imbalances,
+    section195_complete_public_service_standards]
+
+def section195_scope_missing_sphere : PublicAdministrationLegislativeFramework :=
+  { section195_no_policy_appointments with appliesToEverySphere := False }
+
+theorem section195_principles_apply_in_every_sphere :
+    ¬ section195_scope_missing_sphere.valid := by
+  simp [PublicAdministrationLegislativeFramework.valid,
+    section195_scope_missing_sphere, section195_no_policy_appointments]
+
+def section195_scope_missing_organs_of_state : PublicAdministrationLegislativeFramework :=
+  { section195_no_policy_appointments with appliesToOrgansOfState := False }
+
+theorem section195_principles_apply_to_organs_of_state :
+    ¬ section195_scope_missing_organs_of_state.valid := by
+  simp [PublicAdministrationLegislativeFramework.valid,
+    section195_scope_missing_organs_of_state, section195_no_policy_appointments]
+
+def section195_scope_missing_public_enterprises : PublicAdministrationLegislativeFramework :=
+  { section195_no_policy_appointments with appliesToPublicEnterprises := False }
+
+theorem section195_principles_apply_to_public_enterprises :
+    ¬ section195_scope_missing_public_enterprises.valid := by
+  simp [PublicAdministrationLegislativeFramework.valid,
+    section195_scope_missing_public_enterprises, section195_no_policy_appointments]
+
+def section195_missing_national_legislation : PublicAdministrationLegislativeFramework :=
+  { section195_no_policy_appointments with
+    nationalLegislationEnsuresPromotionOfValues := False }
+
+theorem section195_national_legislation_must_ensure_promotion :
+    ¬ section195_missing_national_legislation.valid := by
+  simp [PublicAdministrationLegislativeFramework.valid,
+    section195_missing_national_legislation, section195_no_policy_appointments]
+
+def section195_omits_nature_and_functions_factor : PublicAdministrationLegislativeFramework :=
+  { section195_no_policy_appointments with
+    natureAndFunctionsTakenIntoAccountWhenRegulating := False }
+
+theorem section195_nature_and_functions_are_relevant_legislative_factors :
+    ¬ section195_omits_nature_and_functions_factor.valid := by
+  simp [PublicAdministrationLegislativeFramework.valid,
+    section195_omits_nature_and_functions_factor,
+    section195_no_policy_appointments]
+
 /-- Section 196(1)–(5): singular national commission, independence,
 non-interference, state protection, accountability and annual reporting. -/
 theorem section196_commission_safeguards
