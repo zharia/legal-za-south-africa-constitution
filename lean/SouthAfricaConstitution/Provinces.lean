@@ -7077,9 +7077,10 @@ theorem section146_legislative_conflict_requires_schedule4_scope
     · exact hSubsection3.1
   · exact hProvincial.1
 
-/-- Sections 148–150: unresolved conflict, temporary inoperability and
-conflict-avoiding interpretation are conditional judicial rules. Section 149
-is deliberately neutral as to which level's legislation prevails. -/
+/-- Sections 148–150 close Chapter 6's conflict-resolution sequence:
+unresolved conflict, temporary inoperability and conflict-avoiding
+interpretation are conditional judicial rules. Section 149 is deliberately
+neutral as to which level's legislation prevails. -/
 structure ConflictResolutionPrinciples where
   disputeConcerningConflict : Prop
   disputeCannotBeResolvedByCourt : Prop
