@@ -732,13 +732,56 @@ functions are determined by an Act and exercised subject to its conditions. -/
 structure ReserveBankStatutoryPowers where
   powersAndFunctionsDeterminedByNationalAct : Prop
   powersAndFunctionsCustomarilyExercisedByCentralBanks : Prop
-  exercisesPowersSubjectToStatutoryConditions : Prop
+  exercisesOrPerformsPowersAndFunctionsSubjectToStatutoryConditions : Prop
 
 def ReserveBankStatutoryPowers.valid
     (p : ReserveBankStatutoryPowers) : Prop :=
   p.powersAndFunctionsDeterminedByNationalAct ∧
   p.powersAndFunctionsCustomarilyExercisedByCentralBanks ∧
-  p.exercisesPowersSubjectToStatutoryConditions
+  p.exercisesOrPerformsPowersAndFunctionsSubjectToStatutoryConditions
+
+def section225_valid_statutory_powers : ReserveBankStatutoryPowers where
+  powersAndFunctionsDeterminedByNationalAct := True
+  powersAndFunctionsCustomarilyExercisedByCentralBanks := True
+  exercisesOrPerformsPowersAndFunctionsSubjectToStatutoryConditions := True
+
+theorem section225_all_three_statutory_power_conditions :
+    section225_valid_statutory_powers.valid →
+      section225_valid_statutory_powers.powersAndFunctionsDeterminedByNationalAct ∧
+      section225_valid_statutory_powers.powersAndFunctionsCustomarilyExercisedByCentralBanks ∧
+      section225_valid_statutory_powers.exercisesOrPerformsPowersAndFunctionsSubjectToStatutoryConditions := by
+  intro h
+  exact h
+
+def section225_invalid_powers_not_determined_by_act : ReserveBankStatutoryPowers where
+  powersAndFunctionsDeterminedByNationalAct := False
+  powersAndFunctionsCustomarilyExercisedByCentralBanks := True
+  exercisesOrPerformsPowersAndFunctionsSubjectToStatutoryConditions := True
+
+theorem section225_powers_must_be_determined_by_act :
+    ¬ section225_invalid_powers_not_determined_by_act.valid := by
+  simp [ReserveBankStatutoryPowers.valid,
+    section225_invalid_powers_not_determined_by_act]
+
+def section225_invalid_non_customary_powers : ReserveBankStatutoryPowers where
+  powersAndFunctionsDeterminedByNationalAct := True
+  powersAndFunctionsCustomarilyExercisedByCentralBanks := False
+  exercisesOrPerformsPowersAndFunctionsSubjectToStatutoryConditions := True
+
+theorem section225_customary_central_bank_scope_is_required :
+    ¬ section225_invalid_non_customary_powers.valid := by
+  simp [ReserveBankStatutoryPowers.valid,
+    section225_invalid_non_customary_powers]
+
+def section225_invalid_unconditioned_exercise_or_performance : ReserveBankStatutoryPowers where
+  powersAndFunctionsDeterminedByNationalAct := True
+  powersAndFunctionsCustomarilyExercisedByCentralBanks := True
+  exercisesOrPerformsPowersAndFunctionsSubjectToStatutoryConditions := False
+
+theorem section225_statutory_conditions_govern_exercise_and_performance :
+    ¬ section225_invalid_unconditioned_exercise_or_performance.valid := by
+  simp [ReserveBankStatutoryPowers.valid,
+    section225_invalid_unconditioned_exercise_or_performance]
 
 /-- Provincial and municipal fiscal powers are constitutionally bounded. -/
 inductive ProvincialProhibitedTax where
