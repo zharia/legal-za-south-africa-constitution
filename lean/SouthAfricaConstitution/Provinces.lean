@@ -4725,7 +4725,8 @@ theorem section139_2_notice_fifteen_days_to_ncop_is_invalid :
   simp [ProvincialLocalGovernmentIntervention.valid,
     section139_2_notice_fifteen_days_to_ncop,
     section139_2_notice_exactly_fourteen_days,
-    section139_no_intervention, ProvincialInterventionContinuation.valid]
+    section139_no_intervention, ProvincialInterventionContinuation.valid,
+    Section139RecoveryPlanTrigger]
 
 theorem section139_2_notice_deadline_is_fourteen_days
     (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
