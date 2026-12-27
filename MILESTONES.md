@@ -5861,3 +5861,8 @@ Chapter 13: 112 MODELLED / 0 PARTIAL. Aggregate: 742 MODELLED / 878 PARTIAL / 80
 
 - Section 169 passed exact-head workflow 9891 / run 52166244297. Chapter 8 52 MODELLED / 72 PARTIAL; global semantic totals 1,282 MODELLED / 338 PARTIAL / 80 UNASSESSED.
 - Section 170 is an unnumbered operative-text provision already classified MODELLED in canonical coverage. Next: strengthen its Act-determined jurisdiction and lower-court constitutional-prohibition witnesses without inventing clause numbering.
+
+
+### Section 170 unnumbered text proof trace
+
+- Strengthened the already-MODELLED unnumbered Section 170 text with Act-determined jurisdiction and lower-court constitutional-prohibition witnesses, including no-Act, already-covered-court and non-universal-prohibition boundaries. Canonical coverage notes now carry the proof trace. Numbered coverage totals unchanged; Section 171 next.
