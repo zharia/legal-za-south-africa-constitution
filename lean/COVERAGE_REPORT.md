@@ -37,8 +37,8 @@ This report distinguishes source indexing from semantic legal review.
 
 | Status | Clause/text records |
 |---|---:|
-| MODELLED | 865 |
-| PARTIAL | 755 |
+| MODELLED | 871 |
+| PARTIAL | 749 |
 | UNASSESSED | 80 |
 
 ## Source mapping status
@@ -110,10 +110,10 @@ Chapter 5 source records in sections 83–102 are linked to the Executive model,
 
 | Coverage class | Clauses |
 |---|---:|
-| Modelled | 26 |
-| Partially modelled | 262 |
+| Modelled | 32 |
+| Partially modelled | 256 |
 
-Chapter 6 source records in sections 103–150 are linked to the Provinces model, covering provincial legislative institutions, elections, executive powers, provincial constitutions and national/provincial conflicts. Sections 103–104 account for 26 numbered records MODELLED at source-bounded textual scope. Section 103 preserves the nine provinces in exact order without duplicates; map-based geographical areas; Parliament's permissive consequence-measures power; all four consequence-measures limits; and the distinction between advance enactment/implementation and post-amendment transfer. Section 104 represents four distinct provincial legislative subject-matter routes, provincial-constitution authority and its conditional constraints, municipal delegation, the two-thirds name-change threshold, Schedule 4 incidental powers, and both national-legislation recommendation grounds. The remaining 262 numbered records remain PARTIAL and HISTORICAL_SOURCE_ONLY. Section 146 remains a missing heading in the pinned corpus and is not silently reconstructed from the Lean model.
+Chapter 6 source records in sections 103–150 are linked to the Provinces model, covering provincial legislative institutions, elections, executive powers, provincial constitutions and national/provincial conflicts. Sections 103–105 account for 32 numbered records MODELLED at source-bounded textual scope. Section 103 preserves the nine provinces in exact order without duplicates; map-based geographical areas; Parliament's permissive consequence-measures power; all four consequence-measures limits; and the distinction between advance enactment/implementation and post-amendment transfer. Section 104 represents four distinct provincial legislative subject-matter routes, provincial-constitution authority and its conditional constraints, municipal delegation, the two-thirds name-change threshold, Schedule 4 incidental powers, and both national-legislation recommendation grounds. Section 105 models the election relationship and all express electoral-system characteristics, including national prescription, provincial common-roll basis, minimum voting age of 18, general proportionality, the 30–80 membership interval, differing provincial membership numbers, and a nationally prescribed membership formula. Exact-boundary witnesses and out-of-range countermodels guard the membership interval. The remaining 256 numbered records remain PARTIAL and HISTORICAL_SOURCE_ONLY. Section 146 remains a missing heading in the pinned corpus and is not silently reconstructed from the Lean model.
 
 ## Chapter 7 clause audit
 
@@ -181,15 +181,15 @@ Chapter 13 sections 213–230 are linked to the Finance model, covering the Nati
 | Partially modelled | 0 |
 | Unmodelled | 0 |
 
-The generated source register incorporates all fourteen clause audits. Chapters 5–13 retain 708 PARTIAL numbered records. All remaining chapter records are classified in the clause-level summary below. All remain HISTORICAL_SOURCE_ONLY and do not establish current law.
+The generated source register incorporates all fourteen clause audits. Chapters 5–13 retain 702 PARTIAL numbered records. All remaining chapter records are classified in the clause-level summary below. All remain HISTORICAL_SOURCE_ONLY and do not establish current law.
 
 ## Interpretation
 
 - The 1,700 clause/text records are a navigational index into the pinned English Markdown snapshot.
 - Generated clause paths are inferred from Markdown list indentation and have not been editorially validated.
 - A Lean module mapping is not proof that the clause's complete legal meaning is formalised.
-- The Chapter 1–14 audits classify 1,579 numbered clauses: 755 PARTIAL and 824 MODELLED; 121 standalone unnumbered text records are 41 MODELLED, 0 PARTIAL and 80 UNASSESSED metadata/structural/superseded records. Three additional unnumbered Chapter 4 source markers overlap audited spans and are counted only once.
-- By chapter, numbered clauses classified PARTIAL: 8 Chapter 1, 13 Chapter 2, 26 Chapter 4, 262 Chapter 6, 103 Chapter 7, 124 Chapter 8, 84 Chapter 9, 63 Chapter 10, 72 Chapter 11; MODELLED: 16 Chapter 1, 226 Chapter 2, 22 Chapter 3, 294 Chapter 4, 97 Chapter 5, 26 Chapter 6, 7 Chapter 12, 112 Chapter 13, 24 Chapter 14. All are historical-source-only; legal-currency status is not implied.
+- The Chapter 1–14 audits classify 1,579 numbered clauses: 749 PARTIAL and 830 MODELLED; 121 standalone unnumbered text records are 41 MODELLED, 0 PARTIAL and 80 UNASSESSED metadata/structural/superseded records. Three additional unnumbered Chapter 4 source markers overlap audited spans and are counted only once.
+- By chapter, numbered clauses classified PARTIAL: 8 Chapter 1, 13 Chapter 2, 26 Chapter 4, 256 Chapter 6, 103 Chapter 7, 124 Chapter 8, 84 Chapter 9, 63 Chapter 10, 72 Chapter 11; MODELLED: 16 Chapter 1, 226 Chapter 2, 22 Chapter 3, 294 Chapter 4, 97 Chapter 5, 32 Chapter 6, 7 Chapter 12, 112 Chapter 13, 24 Chapter 14. All are historical-source-only; legal-currency status is not implied.
 - The 46 targeted review-log entries record selected section-level model refinements only; they do not certify exhaustive review of every subsection or paragraph within those sections.
 - The 33 Bill of Rights entries, 13 Chapter 14 entries, and all fourteen clause audit files are explicitly HISTORICAL_SOURCE_ONLY; none establishes current-law currency or factual compliance.
 - Current-law verification, amendment/commencement analysis, binding precedent integration and independent legal review remain separate tasks.

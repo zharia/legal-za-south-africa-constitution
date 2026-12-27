@@ -10263,3 +10263,15 @@ Next canonical target: Section 105, composition and election of provincial legis
 - The first Section 104 validator run correctly rejected a too-global declaration requirement applied to every clause row. The validator now checks the declarations appropriate to each exact clause path, and subsection (1)(a)'s provincial-constitution power has its own extraction theorem.
 
 - The source-to-register generator was synchronised with the Section 104 audit promotion: all twelve Section 104 source spans are now MODELLED in CLAUSE_COVERAGE.tsv. Aggregate semantic counts are 865 MODELLED / 755 PARTIAL / 80 UNASSESSED (1,700 records); the chapter audit totals are 824 MODELLED / 755 PARTIAL across 1,579 numbered clauses. The coverage-report generator now includes both Chapter 6 classes and the Section 104 narrative.
+
+
+## 27 December 2026 — Section 105 provincial legislature composition and election
+
+- Strengthened `ProvincialLegislatureElection` to distinguish the fact of members being elected under the system from the system's express characteristics: national prescription, the province's segment of the common voters roll, minimum voting age 18, and general proportionality.
+- Section 105(2) separately represents the 30–80 membership interval, the permission for provincial membership numbers to differ, and the requirement that each number be determined by a formula prescribed by national legislation.
+- Added extraction theorems, compliant witnesses at both 30 and 80 members, countermodels for 29 and 81 members, and a countermodel for a voting-age threshold below 18.
+- Promoted all six Section 105 clause-audit rows to MODELLED, removed the six corresponding remediation entries, extended the Chapter 6 validator with clause-specific declaration requirements, and updated the generated source register and coverage report.
+- Chapter 6 now stands at 32 MODELLED / 256 PARTIAL. Aggregate semantic inventory: 871 MODELLED / 749 PARTIAL / 80 UNASSESSED (1,700 records). Numbered-clause audit inventory: 830 MODELLED / 749 PARTIAL (1,579 clauses). All classifications remain HISTORICAL_SOURCE_ONLY.
+- National electoral-system and membership-formula legislation, actual electoral administration, common-roll evidence, current-law verification, precedent and independent legal review remain external.
+
+Next canonical target: Section 106, provincial legislature membership and eligibility.
