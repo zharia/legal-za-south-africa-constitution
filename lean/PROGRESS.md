@@ -10920,3 +10920,12 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 - Promoted all 22 Section 146 audit records to MODELLED, removed their queue entries, added per-clause proof-set enforcement and synchronised canonical coverage and generated report.
 - Expected totals: Chapter 6 280 MODELLED / 8 PARTIAL; numbered corpus 1,078 MODELLED / 501 PARTIAL; semantic register 1,119 MODELLED / 501 PARTIAL / 80 UNASSESSED; Chapters 5–13 retain 454 PARTIAL numbered records.
 - Section 146 remains pending exact-head CI. Section 147 is next; inspect the existing cross-reference model and distinguish Schedule 4 provincial constitutions from the Section 146 legislative-conflict precedence rules.
+
+
+## 27 December 2026 — Section 147 constitutional-conflict priority formalisation
+
+- Added positive witnesses for all four Section 147 priority routes: constitutionally required/envisaged national legislation over a provincial-constitution provision; section 44(2) intervention over a conflicting provincial-constitution provision; Schedule 4 provincial-constitution conflict subject to Section 146 satisfaction and application; and section 44(2) national legislation over Schedule 5 provincial legislation.
+- Added negative witnesses rejecting denial of required national priority, failure to apply Section 146 in a Schedule 4 constitutional conflict, and the mistaken inference that Schedule 5 status alone activates the section 44(2) priority.
+- Promoted all five Section 147 audit rows to MODELLED, removed queue entries, added clause-specific proof enforcement and synchronised canonical coverage and generated report.
+- Expected totals: Chapter 6 285 MODELLED / 3 PARTIAL; numbered corpus 1,083 MODELLED / 496 PARTIAL; semantic register 1,124 MODELLED / 496 PARTIAL / 80 UNASSESSED; Chapters 5–13 retain 449 PARTIAL numbered records.
+- Section 147 remains pending exact-head CI. Section 148 is next; preserve the distinction between unresolved conflict-of-laws disputes and ordinary unresolvable disputes.
