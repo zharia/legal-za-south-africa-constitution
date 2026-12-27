@@ -73,7 +73,7 @@ def main() -> None:
             fail(f"line {line}: source range outside en/06.md")
         if row["source_file"] != "en/06.md":
             fail(f"line {line}: unexpected source file")
-        expected_class = "MODELLED" if row["section"] in ("103", "104", "105", "106", "107", "108", "109", "110", "111", "112", "113", "114", "115", "116", "117", "118", "119", "120", "121", "122", "123", "124", "125", "126", "127", "128", "129", "130", "131", "132", "133", "134", "135", "136", "137", "138") else "PARTIAL"
+        expected_class = "MODELLED" if row["section"] in ("103", "104", "105", "106", "107", "108", "109", "110", "111", "112", "113", "114", "115", "116", "117", "118", "119", "120", "121", "122", "123", "124", "125", "126", "127", "128", "129", "130", "131", "132", "133", "134", "135", "136", "137", "138", "139") else "PARTIAL"
         if row["coverage_class"] != expected_class:
             fail(f"line {line}: expected {expected_class} for section {row['section']}, found {row['coverage_class']}")
         declarations = [d.strip() for d in row["lean_declarations"].split(";") if d.strip()]
@@ -1049,7 +1049,7 @@ def main() -> None:
 
     if seen != set(index_by_key):
         fail("audit does not cover the exact indexed Chapter 6 clause set")
-    print("Validated all 288 Chapter 6 clauses: 196 modelled (Sections 103–138), 92 partial; historical-source-only.")
+    print("Validated all 288 Chapter 6 clauses: 232 modelled (Sections 103–139), 56 partial; historical-source-only.")
 
 
 if __name__ == "__main__":
