@@ -5931,3 +5931,8 @@ Section 177 passed exact-head workflow 10037 / run 52172386233 on commit `a85191
 ## 27 December 2026 — Section 178 close-out; Section 179 opened
 
 Section 178 passed exact-head workflow 10059 / run 52173441173 on commit `b8a7607c2e44343dc37de1d20bb2a7f8b0e4ad5d`. All nineteen records are MODELLED; Chapter 8 is 102 MODELLED / 22 PARTIAL. The Second, Sixth and Seventeenth Amendment lineage is reconciled. Section 179 is next.
+
+
+## 27 December 2026 — Final Chapter 8 provisions active
+
+Sections 179–180 are the remaining Chapter 8 target. The formal model now separates Section 179's mandatory duties from its discretionary powers and gives each review representation class a distinct proof. Section 180's residual competence is gated by both constitutional conditions (administration-of-justice subject matter and absence of constitutional treatment), with each listed permissive subject separately represented. CI verification is pending; no Act or non-constitutional instrument is being formalised.
