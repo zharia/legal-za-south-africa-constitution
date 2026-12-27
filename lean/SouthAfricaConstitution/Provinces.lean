@@ -5797,7 +5797,7 @@ def section106_criminal_record_base : Section106CriminalRecord where
 
 theorem section106_thirteen_month_sentence_is_within_disqualification :
     section106_criminal_record_base.disqualified := by
-  norm_num [Section106CriminalRecord.disqualified,
+  decide [Section106CriminalRecord.disqualified,
     section106_criminal_record_base]
 
 def section106_exactly_twelve_months : Section106CriminalRecord :=
@@ -5805,7 +5805,7 @@ def section106_exactly_twelve_months : Section106CriminalRecord :=
 
 theorem section106_twelve_month_sentence_is_not_more_than_twelve :
     ¬ section106_exactly_twelve_months.disqualified := by
-  norm_num [Section106CriminalRecord.disqualified,
+  decide [Section106CriminalRecord.disqualified,
     section106_exactly_twelve_months, section106_criminal_record_base]
 
 def section106_appeal_pending : Section106CriminalRecord :=
@@ -5814,7 +5814,7 @@ def section106_appeal_pending : Section106CriminalRecord :=
 
 theorem section106_pending_appeal_precludes_sentence_disqualification :
     ¬ section106_appeal_pending.disqualified := by
-  norm_num [Section106CriminalRecord.disqualified,
+  decide [Section106CriminalRecord.disqualified,
     section106_appeal_pending, section106_criminal_record_base]
 
 def section106_fine_option_available : Section106CriminalRecord :=
@@ -5822,7 +5822,7 @@ def section106_fine_option_available : Section106CriminalRecord :=
 
 theorem section106_fine_option_precludes_sentence_disqualification :
     ¬ section106_fine_option_available.disqualified := by
-  norm_num [Section106CriminalRecord.disqualified,
+  decide [Section106CriminalRecord.disqualified,
     section106_fine_option_available, section106_criminal_record_base]
 
 def section106_disqualification_ends_at_five_years :
@@ -5831,7 +5831,7 @@ def section106_disqualification_ends_at_five_years :
 
 theorem section106_five_year_boundary_ends_disqualification :
     ¬ section106_disqualification_ends_at_five_years.disqualified := by
-  norm_num [Section106CriminalRecord.disqualified,
+  decide [Section106CriminalRecord.disqualified,
     section106_disqualification_ends_at_five_years,
     section106_criminal_record_base]
 
