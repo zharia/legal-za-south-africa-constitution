@@ -350,13 +350,11 @@ theorem section105_eighty_member_boundary_is_valid :
 
 theorem section105_twenty_nine_members_is_invalid :
     ¬ (section105_valid_election_with_member_count 29).valid := by
-  norm_num [ProvincialLegislatureElection.valid,
-    section105_valid_election_with_member_count]
+  decide
 
 theorem section105_eighty_one_members_is_invalid :
     ¬ (section105_valid_election_with_member_count 81).valid := by
-  norm_num [ProvincialLegislatureElection.valid,
-    section105_valid_election_with_member_count]
+  decide
 
 def section105_wrong_voting_age_countermodel :
     ProvincialLegislatureElection :=
