@@ -273,3 +273,6 @@ The constitutional source and amendment records are:
 
 The active task is confined to constitutional text and enacted constitutional amendments. Ordinary legislation, subordinate instruments, case-law research, policy and administrative practice are not workstream targets. Where a constitutional provision refers to an external law, the model records only the constitutional reference and its boundary; it does not expand into a separate audit of that law.
 
+
+
+**Current formalisation note:** Section 179 has provisional clause-level models and proof declarations; its final verified status awaits exact-head CI. A stale Section 185 witness identifier was corrected in commit `5a3d7bb08d0da347245e9578a78034109e26af72`.
