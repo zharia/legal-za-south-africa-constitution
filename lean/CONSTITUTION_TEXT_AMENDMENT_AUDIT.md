@@ -257,3 +257,8 @@ The current Section 175 text is the Seventeenth Amendment's section 9 substituti
 ## 27 December 2026 — Section 175 verified; Section 176 next
 
 The two Section 175 clause records passed exact-head workflow 9999 / run 52171231188. The model preserves the Seventeenth Amendment's two distinct appointment routes and the mandatory subsection (2) duty. Section 176 is next; its subsection (1) was substituted by the Sixth Amendment.
+
+
+## 27 December 2026 — Section 176 source-to-model checkpoint
+
+Section 176(1) is reconciled to section 15 of the Sixth Amendment. The current text has no later amendment identified in the Seventeenth Amendment. The term model now isolates the non-renewable earlier-of-12-years-or-age-70 rule and statutory extension from the separate salary/allowance/benefit protection. Section 176(2)'s Act reference remains a bounded dependency; no external Act is audited. Exact-head CI is pending.
