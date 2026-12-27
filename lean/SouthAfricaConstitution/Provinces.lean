@@ -5800,6 +5800,39 @@ theorem section141_minimum_majority_vote_is_valid :
   simp [ProvincialNoConfidenceMotion.valid,
     section141_minimum_majority_vote]
 
+/-- Six of ten members also suffices for a motion of no confidence in the
+Premier; the Premier and every other Executive Council member must resign. -/
+def section141_minimum_majority_premier_no_confidence :
+    ProvincialNoConfidenceMotion where
+  votesFor := 6
+  totalMembers := 10
+  excludesPremier := False
+  targetsPremier := True
+  premierReconstitutesExecutiveCouncil := False
+  premierAndCouncilResign := True
+
+theorem section141_minimum_majority_premier_no_confidence_is_valid :
+    section141_minimum_majority_premier_no_confidence.valid := by
+  simp [ProvincialNoConfidenceMotion.valid,
+    section141_minimum_majority_premier_no_confidence]
+
+/-- A Premier-targeted motion cannot be satisfied merely by reconstituting
+the Council; the Premier and all other members must resign. -/
+def section141_premier_no_confidence_without_full_resignation :
+    ProvincialNoConfidenceMotion where
+  votesFor := 6
+  totalMembers := 10
+  excludesPremier := False
+  targetsPremier := True
+  premierReconstitutesExecutiveCouncil := True
+  premierAndCouncilResign := False
+
+theorem section141_premier_no_confidence_without_full_resignation_is_invalid :
+    ¬ section141_premier_no_confidence_without_full_resignation.valid := by
+  simp [ProvincialNoConfidenceMotion.valid,
+    section141_premier_no_confidence_without_full_resignation]
+
+
 theorem section141_no_confidence_motion_has_exactly_one_constitutional_target
     (m : ProvincialNoConfidenceMotion) (h : m.valid) :
     (m.excludesPremier ∨ m.targetsPremier) ∧
