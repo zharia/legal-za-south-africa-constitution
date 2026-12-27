@@ -5606,3 +5606,8 @@ Chapter 13: 112 MODELLED / 0 PARTIAL. Aggregate: 742 MODELLED / 878 PARTIAL / 80
 ### Section 139 final semantic refinement before close-out
 
 - Added separate witnesses for prejudice to another municipality and to the province as a whole; the Section 139(4) validator now requires the non-dissolution as well as dissolution route. Workflow 9462 exposed projection and documentation-placement errors after the latest source-fidelity refinements; these have been corrected and exact-head CI is pending.
+
+
+### Section 139 validator reconstruction
+
+- Workflow 9473 compiled all 37 Lean targets but the Python clause-audit validator failed on malformed Section 139 proof-set syntax. Rebuilt the guard from the 36 clause-audit rows, pinning 237 declaration references. Exact-head CI pending.
