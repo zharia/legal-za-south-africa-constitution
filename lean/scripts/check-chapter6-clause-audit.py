@@ -311,7 +311,9 @@ def main() -> None:
                       "section131_valid_first_tier_acting_premier_by_affirmation_is_valid",
                       "Schedule2OathEvent.valid",
                       "Schedule2OathCommitment.compliant",
-                      "Schedule2Invocation.valid"},
+                      "Schedule2Invocation.valid",
+                      "section131_assumes_without_schedule2_event_is_invalid",
+                      "section131_assumes_with_wrong_schedule2_office_is_invalid"},
             }
             required = required_by_clause.get(row["clause_path"], set())
             if not required.issubset(set(declarations)):
