@@ -24,9 +24,9 @@ def PresidentialOffice.compliant (p : PresidentialOffice) : Prop :=
   p.headOfState ∧ p.headOfNationalExecutive ∧
   p.upholdsDefendsAndRespectsConstitution ∧ p.promotesNationalUnityAndRepublic
 
-/-- Ontology: `ZA-CONST:Power` and `ZA-CONST:Competence`. Section 84(1)–(2): enumerated presidential powers and responsibilities.
-The model distinguishes the President's general constitutional/statutory
-authority from the specific Head-of-State functions listed in subsection (2). -/
+/-- Section 84(2): the eleven enumerated presidential responsibility classes.
+This list is not the full Section 84(1) power universe; that broader,
+source-backed scope is modelled separately by Section84GeneralPower. -/
 inductive PresidentialFunction where
   | assentAndSignBills
   | referBillBackToAssembly
@@ -65,7 +65,9 @@ theorem section84_every_function_is_enumerated
     f ∈ section84EnumeratedFunctions := by
   cases f <;> simp [section84EnumeratedFunctions]
 
-/-- Ontology: `ZA-CONST:Power` and `ZA-CONST:Competence`. -/
+/-- One of the eleven Section 84(2) listed responsibility classes and its
+specific source and conditional requirements. This is not the complete
+Section 84(1) universe of presidential powers. -/
 structure PresidentialPowers where
   powersEntrustedByConstitutionOrLegislation : Prop
   function : PresidentialFunction
@@ -80,6 +82,30 @@ def PresidentialPowers.valid (p : PresidentialPowers) : Prop :=
        p.appointmentIsOutsideHeadOfNationalExecutiveRole
    | _ => True)
 
+
+/-- The broader Section 84(1) power universe. The optional necessity
+assessments distinguish the Head of State and head of the national executive
+separately. `none` means unassessed, not false. An absent enumerated
+responsibility means the power is not one of subsection (2)'s eleven classes. -/
+structure Section84GeneralPower where
+  powersEntrustedByConstitutionOrLegislation : Prop
+  necessaryForHeadOfStateFunctions : Option Bool
+  necessaryForHeadOfNationalExecutiveFunctions : Option Bool
+  enumeratedResponsibility : Option PresidentialFunction
+
+def Section84GeneralPower.valid (p : Section84GeneralPower) : Prop :=
+  p.powersEntrustedByConstitutionOrLegislation
+
+/-- Project a subsection (2) responsibility into the broader subsection (1)
+power universe. Necessity remains unassessed rather than being inferred from
+the fact that a responsibility is enumerated. -/
+def PresidentialPowers.asSection84GeneralPower (p : PresidentialPowers) :
+    Section84GeneralPower where
+  powersEntrustedByConstitutionOrLegislation :=
+    p.powersEntrustedByConstitutionOrLegislation
+  necessaryForHeadOfStateFunctions := none
+  necessaryForHeadOfNationalExecutiveFunctions := none
+  enumeratedResponsibility := some p.function
 
 inductive ExecutiveFunction where
   | implementNationalLegislation
@@ -2349,6 +2375,75 @@ theorem section84_other_appointment_in_executive_head_capacity_is_invalid :
     ¬ section84_other_appointment_in_executive_head_capacity.valid := by
   simp [PresidentialPowers.valid,
     section84_other_appointment_in_executive_head_capacity]
+
+
+
+/-- Every enumerated subsection (2) responsibility is also represented in
+the broader subsection (1) source-backed power universe. -/
+theorem section84_enumerated_responsibility_projects_to_general_power
+    (p : PresidentialPowers) (h : p.valid) :
+    p.asSection84GeneralPower.valid ∧
+    p.asSection84GeneralPower.enumeratedResponsibility = some p.function := by
+  exact ⟨h.1, rfl⟩
+
+/-- An unlisted power may be necessary for Head-of-State functions without
+being a subsection (2) enumerated responsibility. -/
+def section84_unlisted_head_of_state_necessary_power_witness :
+    Section84GeneralPower where
+  powersEntrustedByConstitutionOrLegislation := True
+  necessaryForHeadOfStateFunctions := some true
+  necessaryForHeadOfNationalExecutiveFunctions := some false
+  enumeratedResponsibility := none
+
+/-- An unlisted power may instead be necessary for head-of-national-executive
+functions. The two capacity assessments are not collapsed. -/
+def section84_unlisted_head_of_national_executive_necessary_power_witness :
+    Section84GeneralPower where
+  powersEntrustedByConstitutionOrLegislation := True
+  necessaryForHeadOfStateFunctions := some false
+  necessaryForHeadOfNationalExecutiveFunctions := some true
+  enumeratedResponsibility := none
+
+theorem section84_unlisted_necessary_power_witnesses_are_valid :
+    section84_unlisted_head_of_state_necessary_power_witness.valid ∧
+    section84_unlisted_head_of_national_executive_necessary_power_witness.valid ∧
+    section84_unlisted_head_of_state_necessary_power_witness.enumeratedResponsibility = none ∧
+    section84_unlisted_head_of_national_executive_necessary_power_witness.enumeratedResponsibility = none := by
+  simp [Section84GeneralPower.valid,
+    section84_unlisted_head_of_state_necessary_power_witness,
+    section84_unlisted_head_of_national_executive_necessary_power_witness]
+
+theorem section84_necessity_assessments_separate_both_capacities :
+    section84_unlisted_head_of_state_necessary_power_witness.necessaryForHeadOfStateFunctions = some true ∧
+    section84_unlisted_head_of_state_necessary_power_witness.necessaryForHeadOfNationalExecutiveFunctions = some false ∧
+    section84_unlisted_head_of_national_executive_necessary_power_witness.necessaryForHeadOfStateFunctions = some false ∧
+    section84_unlisted_head_of_national_executive_necessary_power_witness.necessaryForHeadOfNationalExecutiveFunctions = some true := by
+  rfl
+
+/-- Subsection (2)'s eleven responsibilities do not exhaust subsection (1)'s
+broader source-backed power universe. -/
+theorem section84_subsection2_is_not_exhaustive_of_subsection1_powers :
+    ∃ p : Section84GeneralPower, p.valid ∧ p.enumeratedResponsibility = none :=
+  ⟨section84_unlisted_head_of_state_necessary_power_witness,
+    by rfl, rfl⟩
+
+/-- Necessity for either presidential capacity does not create an
+unentrusted power independently of the constitutional/statutory source. -/
+def section84_necessity_without_source_countermodel :
+    Section84GeneralPower where
+  powersEntrustedByConstitutionOrLegislation := False
+  necessaryForHeadOfStateFunctions := some true
+  necessaryForHeadOfNationalExecutiveFunctions := some true
+  enumeratedResponsibility := none
+
+theorem section84_necessity_alone_does_not_create_presidential_power :
+    ¬ section84_necessity_without_source_countermodel.valid := by
+  simp [Section84GeneralPower.valid,
+    section84_necessity_without_source_countermodel]
+
+theorem section84_general_power_requires_constitutional_or_legislative_entrustment
+    (p : Section84GeneralPower) (h : p.valid) :
+    p.powersEntrustedByConstitutionOrLegislation := h
 
 /-- Section 85: executive authority is vested in the President and exercised
 together with the other Cabinet members. -/

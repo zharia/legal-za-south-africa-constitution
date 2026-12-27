@@ -130,7 +130,7 @@ def render() -> str:
     if len(chapter5_audit) != 97:
         raise SystemExit(f"Expected 97 Chapter 5 clause audit rows, found {len(chapter5_audit)}")
     chapter5_classes = Counter(r["coverage_class"] for r in chapter5_audit)
-    if chapter5_classes != Counter({"MODELLED": 4, "PARTIAL": 93}):
+    if chapter5_classes != Counter({"MODELLED": 17, "PARTIAL": 80}):
         raise SystemExit(f"Unexpected Chapter 5 clause audit classification: {chapter5_classes}")
     if len(chapter6_audit) != 288:
         raise SystemExit(f"Expected 288 Chapter 6 clause audit rows, found {len(chapter6_audit)}")
@@ -191,7 +191,7 @@ def render() -> str:
         raise SystemExit("Section index contains duplicate or missing section numbers")
     if any(r["semantic_assessment"] != "UNASSESSED" for r in sections):
         raise SystemExit("Section heading records must remain UNASSESSED")
-    if Counter(r["semantic_assessment"] for r in clauses) != Counter({"MODELLED": 746, "PARTIAL": 874, "UNASSESSED": 80}):
+    if Counter(r["semantic_assessment"] for r in clauses) != Counter({"MODELLED": 759, "PARTIAL": 861, "UNASSESSED": 80}):
         raise SystemExit("Clause assessment counts differ from the Chapter 14 audit baseline")
 
     by_source = Counter(r["source_file"] for r in clauses)
@@ -315,7 +315,7 @@ def render() -> str:
         f"| Modelled | {chapter5_classes['MODELLED']} |",
         f"| Partially modelled | {chapter5_classes['PARTIAL']} |",
         "",
-        "Chapter 5 source records in sections 83–102 are linked to the Executive model, including presidential powers, election and succession, Cabinet, executive accountability, assignments, provincial intervention and no-confidence procedures. Section 83 is MODELLED at source-bounded textual scope: its two presidential titles and five affirmative duties are separately represented, with a positive witness and independent omission countermodels. EFF v Speaker is integrated as bounded interpretation: binding Public Protector remedial action must be obeyed where binding and issued under section 182(1)(c), while section 83(c) guideposts remain case-specific and non-exhaustive with no general trigger test. The remaining 93 numbered records are PARTIAL and HISTORICAL_SOURCE_ONLY. Section 95 remains a missing source heading in the pinned corpus and is not silently reconstructed from the Lean model.",
+        "Chapter 5 source records in sections 83–102 are linked to the Executive model, including presidential powers, election and succession, Cabinet, executive accountability, assignments, provincial intervention and no-confidence procedures. Sections 83 and 84 are MODELLED at source-bounded textual scope. Section 83 preserves its two presidential titles and five affirmative duties, the integrated PresidentialOffice projection, independent omission countermodels, and bounded EFF v Speaker interpretation. Section 84 distinguishes the broader source-backed power universe in subsection (1) from the eleven enumerated responsibility classes in subsection (2); it separately records necessity for Head-of-State and head-of-national-executive functions, preserves unassessed status, proves that necessity alone cannot create an unentrusted power, and demonstrates that subsection (2) does not exhaust subsection (1). The Act-of-Parliament condition for referenda and the appointment-capacity exclusion remain explicit. The remaining 80 numbered records are PARTIAL and HISTORICAL_SOURCE_ONLY. Section 95 remains a missing source heading in the pinned corpus and is not silently reconstructed from the Lean model.",
         "",
         "## Chapter 6 clause audit",
         "",

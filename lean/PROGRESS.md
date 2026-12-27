@@ -10042,3 +10042,13 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - The four Section 83 audit rows and canonical coverage records are MODELLED / HISTORICAL_SOURCE_ONLY; the four queue entries have been removed. Chapter 5 now has 4 MODELLED / 93 PARTIAL.
 - Aggregate coverage is 746 MODELLED / 874 PARTIAL / 80 UNASSESSED (1,700 records); numbered clauses are 705 MODELLED / 874 PARTIAL. Exact-head CI for commit 874b2e9d39caa0418293ea316a5700fb58a1b9fe passed all 37 Lean targets and the source, ontology, chapter-audit, amendment, theorem-dependency, schedule, coverage and generated-report guards.
 - Next target: Section 84.
+
+
+## 27 December 2026 — Section 84 general-power model and audit close-out
+
+- The prior Section 84 model accurately enumerated the eleven subsection (2) responsibilities and guarded the referendum and appointment conditions, but its single finite function type could be mistaken for the full subsection (1) power universe.
+- Added Section84GeneralPower to model subsection (1) separately. Its validity requires constitutional or legislative entrustment; it records optional, independent necessity assessments for Head-of-State and head-of-national-executive functions; and it permits an absent subsection (2) classification for a source-backed unlisted power.
+- Added a projection from each enumerated PresidentialPowers value into the general power model, separate positive witnesses for both capacity-specific necessity classes, an unlisted-power witness, and a countermodel showing that necessity without constitutional/statutory entrustment is insufficient.
+- Promoted the 13 Section 84 audit rows and canonical coverage entries to MODELLED / HISTORICAL_SOURCE_ONLY; removed the 13 corresponding remediation entries. Chapter 5: 17 MODELLED / 80 PARTIAL. Aggregate: 759 MODELLED / 861 PARTIAL / 80 UNASSESSED; numbered clauses: 718 MODELLED / 861 PARTIAL.
+- Exact-head CI is pending for this commit. The legal evaluation of whether a particular power is entrusted or necessary, actual exercise, current-law reconciliation, precedent and independent review remain external.
+- Next target: Section 85.

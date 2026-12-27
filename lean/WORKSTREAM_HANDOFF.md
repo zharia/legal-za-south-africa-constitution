@@ -2046,3 +2046,16 @@ The four Section 83 audit rows and canonical register entries are MODELLED / HIS
 The Chapter 5 audit, canonical register, remediation queue, validator and report generator are synchronized. Exact-head CI for commit 874b2e9d39caa0418293ea316a5700fb58a1b9fe passed all 37 Lean targets and the source, ontology, chapter-audit, amendment, theorem-dependency, schedule, coverage and generated-report guards.
 
 Next target: Section 84. All legal-currency statuses remain HISTORICAL_SOURCE_ONLY. Open-textured duties, actual conduct, current-law reconciliation, binding precedent beyond the targeted EFF propositions, schedules and annexures, and independent legal review remain open.
+
+
+## 27 December 2026 — Section 84 close-out and current handoff
+
+Current branch: master. All work remains directly on master; no branches or pull requests have been created.
+
+Section 84(1) now has a distinct general-power model separate from the eleven Section 84(2) responsibility classes. Constitutional/statutory entrustment is mandatory; necessity for Head-of-State and head-of-national-executive functions is represented independently and may remain unassessed; the 11-item subsection (2) list is exhaustive for that subsection but not for the broader subsection (1) power universe. Necessity alone cannot create an unentrusted power. The listed responsibilities project into the general model, and the existing referendum and appointment-capacity conditions remain guarded.
+
+All 13 Section 84 audit rows and canonical coverage entries are MODELLED / HISTORICAL_SOURCE_ONLY; their remediation queue entries have been removed. Chapter 5: 17 MODELLED / 80 PARTIAL. Aggregate: 759 MODELLED / 861 PARTIAL / 80 UNASSESSED (1,700 records); numbered clauses: 718 MODELLED / 861 PARTIAL.
+
+The Section 84 exact-head workflow is pending. Do not claim integration success until Lean compilation, chapter audit, aggregate coverage and generated-report checks all pass.
+
+Next target: Section 85. Open-textured necessity assessments, actual exercises of power, current-law reconciliation, precedent, schedules and annexures, and independent legal review remain open.

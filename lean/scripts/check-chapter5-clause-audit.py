@@ -65,7 +65,7 @@ def main() -> None:
             fail(f"line {line}: source range outside en/05.md")
         if row["source_file"] != "en/05.md":
             fail(f"line {line}: unexpected source file")
-        expected_class = "MODELLED" if row["section"] == "83" else "PARTIAL"
+        expected_class = "MODELLED" if row["section"] in ("83", "84") else "PARTIAL"
         if row["coverage_class"] != expected_class:
             fail(f"line {line}: expected {expected_class} for section {row['section']}, found {row['coverage_class']}")
         if row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
@@ -118,6 +118,40 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 83 must preserve all five separate affirmative duties")
+        elif row["section"] == "84":
+            required = {
+                "PresidentialFunction",
+                "section84EnumeratedFunctions",
+                "PresidentialPowers",
+                "PresidentialPowers.valid",
+                "section84_enumerated_functions_are_eleven",
+                "section84_enumerated_functions_are_nodup",
+                "section84_every_function_is_enumerated",
+                "section84_valid_power_witness",
+                "section84_every_enumerated_function_has_valid_witness",
+                "section84_function_without_source_countermodel",
+                "section84_every_power_requires_constitutional_or_legislative_source",
+                "section84_referendum_requires_act",
+                "section84_referendum_without_act",
+                "section84_referendum_without_act_is_invalid",
+                "section84_other_appointments_are_outside_executive_head_role",
+                "section84_other_appointment_in_executive_head_capacity",
+                "section84_other_appointment_in_executive_head_capacity_is_invalid",
+                "Section84GeneralPower",
+                "Section84GeneralPower.valid",
+                "PresidentialPowers.asSection84GeneralPower",
+                "section84_enumerated_responsibility_projects_to_general_power",
+                "section84_unlisted_head_of_state_necessary_power_witness",
+                "section84_unlisted_head_of_national_executive_necessary_power_witness",
+                "section84_unlisted_necessary_power_witnesses_are_valid",
+                "section84_necessity_assessments_separate_both_capacities",
+                "section84_subsection2_is_not_exhaustive_of_subsection1_powers",
+                "section84_necessity_without_source_countermodel",
+                "section84_necessity_alone_does_not_create_presidential_power",
+                "section84_general_power_requires_constitutional_or_legislative_entrustment",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 84 must preserve the broad source-backed power scope and all eleven listed responsibilities")
         for declaration in declarations:
             if declaration not in lean_text:
                 fail(f"line {line}: referenced Lean declaration is missing: {declaration}")
@@ -125,9 +159,9 @@ def main() -> None:
     if seen != set(index_by_key):
         fail("audit does not cover the exact indexed Chapter 5 clause set")
     counts = Counter(row["coverage_class"] for row in audit)
-    if counts != Counter({"MODELLED": 4, "PARTIAL": 93}):
+    if counts != Counter({"MODELLED": 17, "PARTIAL": 80}):
         fail(f"unexpected Chapter 5 classification baseline: {counts}")
-    print("Validated all 97 Chapter 5 clauses: 4 modelled (Section 83), 93 partial; historical-source-only.")
+    print("Validated all 97 Chapter 5 clauses: 17 modelled (Sections 83–84), 80 partial; historical-source-only.")
 
 
 if __name__ == "__main__":

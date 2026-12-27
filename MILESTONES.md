@@ -5495,3 +5495,13 @@ Chapter 13: 112 MODELLED / 0 PARTIAL. Aggregate: 742 MODELLED / 878 PARTIAL / 80
 - Chapter 5: 4 MODELLED / 93 PARTIAL. Aggregate: 746 MODELLED / 874 PARTIAL / 80 UNASSESSED across 1,700 records; numbered clauses: 705 MODELLED / 874 PARTIAL.
 - The Chapter 5 audit and queue were advanced before the corresponding guard/report update. Exact-head CI for commit 874b2e9d39caa0418293ea316a5700fb58a1b9fe passed all 37 Lean targets and the source, ontology, chapter-audit, amendment, theorem-dependency, schedule, coverage and generated-report guards.
 - Next target: Section 84. All classifications remain HISTORICAL_SOURCE_ONLY.
+
+
+## 27 December 2026 — Section 84 general presidential power scope formalised
+
+- Separated the broad Section 84(1) power universe from the eleven enumerated Section 84(2) responsibility classes. The general model requires constitutional or legislative entrustment and keeps necessity for Head-of-State and head-of-national-executive functions as distinct, optional assessments; an unassessed value is not treated as false.
+- Proved that an enumerated subsection (2) responsibility projects into the broader subsection (1) model, while source-backed but unlisted powers remain valid. Separate witnesses demonstrate necessity in each presidential capacity; a countermodel proves necessity alone cannot create an unentrusted power.
+- Preserved the Act-of-Parliament condition for national referenda and the exclusion of appointments made as head of the national executive. The eleven-function enumeration remains exhaustive for subsection (2), but is not misrepresented as exhaustive of subsection (1).
+- Promoted all 13 Section 84 audit and canonical coverage records to MODELLED / HISTORICAL_SOURCE_ONLY and removed them from the PARTIAL remediation queue. Chapter 5 now has 17 MODELLED / 80 PARTIAL.
+- Aggregate coverage: 759 MODELLED / 861 PARTIAL / 80 UNASSESSED across 1,700 records; numbered clauses: 718 MODELLED / 861 PARTIAL. Exact-head CI for the Section 84 commit is pending; no success is claimed before the workflow completes.
+- Next target: Section 85.
