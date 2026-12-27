@@ -10683,3 +10683,8 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 
 - Added clause-specific proof traces for Section 142's exact two-thirds adoption threshold, below-threshold rejection and non-empty legislature denominator; Section 143's national-Constitution consistency and competence/value limits on alternative provincial structures; Section 144's Speaker submission and cumulative Constitutional Court certification; and Section 145's Premier assent/signature, Gazette publication, commencement, conclusive evidentiary status and safekeeping.
 - Reconciled all 16 audit/queue rows for Sections 142–145 and added per-section proof-set enforcement. The source heading for Section 146 remains absent in the pinned corpus; do not reconstruct its text from adjacent provisions or the Lean model. Exact-head CI pending.
+
+
+### Coverage-report narrative rendering correction
+
+- Workflow 9369 / run 52139841218 passed the Lean build and clause audit but the reproducibility check found that the Section 131 Chapter 6 narrative had been copied into `COVERAGE_REPORT.md` as the generator's JSON-quoted source literal rather than as rendered prose. Replaced it with the decoded narrative string in commit `071f9396643379878918da6f7ca66f752cd3297e`; no source model or classification changed. Exact-head report check pending.
