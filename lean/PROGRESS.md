@@ -10725,3 +10725,9 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 - Sections 132–138 are now closed at clause level: 18 numbered records MODELLED, removed from the remediation queue and synchronised in canonical coverage/report.
 - Verified totals: Chapter 6 196 MODELLED / 92 PARTIAL; numbered corpus 994 MODELLED / 585 PARTIAL; semantic register 1,035 MODELLED / 585 PARTIAL / 80 UNASSESSED. The classifications remain HISTORICAL_SOURCE_ONLY.
 - Section 139 remains the active refinement. Section 139(6) now has numeric seven-day recipient-specific deadlines and day-seven/day-eight witnesses; that later change awaits exact-head CI. Sections 140–145 and 147–150 have clause proof guards but remain PARTIAL pending deliberate closure review. Section 146's heading remains absent from the pinned source.
+
+
+### Section 139 numeric notice refinement verified
+
+- Exact-head workflow 9398 / run 52141356955 passed all 37 Lean targets and repository guards after the Section 139(6) numeric notice refinement. The Chapter 6 audit, source register, remediation queue and reproducible report remained valid; current totals remain 196 MODELLED / 92 PARTIAL for Chapter 6 and 1,035 MODELLED / 585 PARTIAL / 80 UNASSESSED in the semantic register.
+- The Section 139(6) model now separately bounds the Cabinet member, provincial legislature and NCOP notice elapsed days at seven, with an exact day-seven positive witness and an eight-day negative countermodel. Section 139 remains PARTIAL pending broader purpose-specific and route-specific positive witnesses before clause closure.
