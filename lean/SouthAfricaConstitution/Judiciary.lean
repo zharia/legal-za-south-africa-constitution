@@ -4948,7 +4948,6 @@ theorem section179_intervention_power_is_conditional
 
 def OtherAdministrationOfJusticeMatters.valid
     (m : OtherAdministrationOfJusticeMatters) : Prop :=
-  m.matterConcerningAdministrationOfJustice ∧
   m.mayProvideForJudicialTraining ∧
   m.mayProvideForJudicialComplaintsProcedures ∧
   m.mayProvideForNonJudicialParticipationInCourtDecisions
@@ -4960,7 +4959,7 @@ theorem section180_lists_permissive_legislative_subjects
     m.mayProvideForJudicialTraining ∧
       m.mayProvideForJudicialComplaintsProcedures ∧
       m.mayProvideForNonJudicialParticipationInCourtDecisions :=
-  ⟨h.2.1, h.2.2.1, h.2.2.2⟩
+  ⟨h.1, h.2.1, h.2.2⟩
 
 /-- Section 174(5): at least four Constitutional Court members must have
 been judges when appointed to that Court. -/
