@@ -5838,3 +5838,9 @@ Chapter 13: 112 MODELLED / 0 PARTIAL. Aggregate: 742 MODELLED / 878 PARTIAL / 80
 
 - All 20 Section 167 records now have clause-specific positive/negative proof traces. Added witnesses for Constitutional Court composition, minimum panel, jurisdiction routes, all six exclusive categories, direct access/appeal conditions, invalidity-order confirmation and the inclusive constitutional-matter definition.
 - Chapter 8 provisional coverage: 32 MODELLED / 92 PARTIAL. Global semantic totals: 1,262 MODELLED / 358 PARTIAL / 80 UNASSESSED. Exact-head CI pending after generated report reconciliation.
+
+
+## 27 December 2026 — Section 167 verified; Section 168 opened
+
+- Section 167 passed exact-head workflow 9862 / run 52165157126. Chapter 8 now 32 MODELLED / 92 PARTIAL; semantic totals 1,262 MODELLED / 358 PARTIAL / 80 UNASSESSED.
+- Section 168 is active with eight provisional MODELLED records. Added SCA composition and statutory-determination countermodels, appeal-source and connected-issue guards, labour/competition statutory exclusion, and the separate statutory-referral route. Exact-head CI pending.
