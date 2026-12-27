@@ -3858,6 +3858,7 @@ structure ProvincialLocalGovernmentIntervention where
   dissolutionNoticeToCabinetMemberResponsibleForLocalGovernment : Prop
   dissolutionNoticeToRelevantProvincialLegislature : Prop
   dissolutionNoticeToNCOP : Prop
+  dissolutionNoticeReceivedByMunicipalCouncil : Prop := False
   /-- Elapsed days measured from the Municipal Council's receipt of the
   dissolution notice, the express statutory clock in section 139(3)(b). -/
   daysFromMunicipalCouncilReceiptUntilDissolutionEffective : Nat := 14
@@ -3945,6 +3946,7 @@ def ProvincialLocalGovernmentIntervention.valid
     i.dissolutionNoticeToCabinetMemberResponsibleForLocalGovernment ∧
     i.dissolutionNoticeToRelevantProvincialLegislature ∧
     i.dissolutionNoticeToNCOP ∧
+    i.dissolutionNoticeReceivedByMunicipalCouncil ∧
     i.exceptionalCircumstancesWarrantDissolution ∧
     (i.dissolutionSetAsideWithin14Days ↔
       (i.setAsideByResponsibleCabinetMember ∨ i.setAsideByMunicipalCouncil)) ∧
@@ -4111,6 +4113,7 @@ def section139_dissolution_set_aside_within_14_days :
     dissolutionNoticeToCabinetMemberResponsibleForLocalGovernment := True
     dissolutionNoticeToRelevantProvincialLegislature := True
     dissolutionNoticeToNCOP := True
+    dissolutionNoticeReceivedByMunicipalCouncil := True
     daysFromMunicipalCouncilReceiptUntilDissolutionEffective := 14
     dissolutionSetAsideWithin14Days := True
     setAsideByResponsibleCabinetMember := True
@@ -4559,6 +4562,54 @@ theorem section139_2_notice_requires_all_three_recipients
     i h hAssume with ⟨_, _, hCabinet, hLegislature, hNCOP, _, _, _⟩
   exact ⟨hCabinet, hLegislature, hNCOP⟩
 
+/-- All three subsection (2) recipients may be notified on day 14. -/
+def section139_2_notice_exactly_fourteen_days :
+    ProvincialLocalGovernmentIntervention :=
+  { section139_no_intervention with
+    municipalityFailsExecutiveObligation := True
+    responsibilityAssumed := True
+    maintainsEconomicUnity := True
+    assumedResponsibilityLimitedToExtentNecessary := True
+    writtenNoticeForSubsection1b := True
+    noticeToMinisterAndLegislatureAndNCOPWithinDays := 14
+    writtenNoticeToCabinetMemberResponsibleForLocalGovernment := True
+    writtenNoticeToRelevantProvincialLegislature := True
+    writtenNoticeToNCOP := True
+    noticeToCabinetMemberWithinDays := 14
+    noticeToProvincialLegislatureWithinDays := 14
+    noticeToNCOPWithinDays := 14
+    subsection2Continuation := {
+      daysSinceInterventionStarted := 27
+      interventionContinues := True
+      ministerDisapprovedWithin28Days := False
+      ministerApprovalObtained := False
+      ncopDisapprovedWithin180Days := False
+      ncopApprovalObtained := False
+      councilReviewsInterventionRegularly := True
+      councilHasPowerToRecommendMeasures := True
+    }
+    interventionStepsAreAppropriate := True }
+
+theorem section139_2_notice_exactly_fourteen_days_is_valid :
+    section139_2_notice_exactly_fourteen_days.valid := by
+  simp [ProvincialLocalGovernmentIntervention.valid,
+    section139_2_notice_exactly_fourteen_days,
+    section139_no_intervention, ProvincialInterventionContinuation.valid]
+
+/-- A single recipient notified on day 15 breaches subsection (2)'s
+14-day deadline even when the other recipients are notified on time. -/
+def section139_2_notice_fifteen_days_to_ncop :
+    ProvincialLocalGovernmentIntervention :=
+  { section139_2_notice_exactly_fourteen_days with
+    noticeToNCOPWithinDays := 15 }
+
+theorem section139_2_notice_fifteen_days_to_ncop_is_invalid :
+    ¬ section139_2_notice_fifteen_days_to_ncop.valid := by
+  simp [ProvincialLocalGovernmentIntervention.valid,
+    section139_2_notice_fifteen_days_to_ncop,
+    section139_2_notice_exactly_fourteen_days,
+    section139_no_intervention, ProvincialInterventionContinuation.valid]
+
 theorem section139_2_notice_deadline_is_fourteen_days
     (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
     (hAssume : i.responsibilityAssumed) :
@@ -4603,6 +4654,16 @@ theorem section139_dissolution_requires_immediate_notice_and_14_day_period
       i.dissolutionTakesEffect ∧ i.daysFromMunicipalCouncilReceiptUntilDissolutionEffective = 14) :=
   section139_dissolution_requires_immediate_notice_and_conditional_14_day_effect
     i h hDissolve
+
+/-- The Municipal Council's receipt of the dissolution notice is an
+express precondition to the subsection (3)(b) 14-day effectiveness clock. -/
+theorem section139_3_effectiveness_clock_requires_municipal_council_receipt
+    (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
+    (hDissolve : i.dissolvesCouncilUnderExceptionalCircumstances) :
+    i.dissolutionNoticeReceivedByMunicipalCouncil := by
+  rcases section139_dissolution_requires_immediate_notice_and_conditional_14_day_effect
+    i h hDissolve with ⟨_, _, _, _, hReceipt, _, _, _⟩
+  exact hReceipt
 
 theorem section139_3_dissolution_requires_immediate_written_notice_to_all_recipients
     (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
