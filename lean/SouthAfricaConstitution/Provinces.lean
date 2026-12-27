@@ -253,48 +253,121 @@ a nationally prescribed, proportional system based on the province's segment
 of the common voters roll, with minimum voting age 18. -/
 structure ProvincialLegislatureElection where
   numberOfMembers : Nat
+  membersElectedUnderThatSystem : Prop
   electoralSystemPrescribedByNationalLegislation : Prop
   basedOnProvincialSegmentOfCommonVotersRoll : Prop
   minimumVotingAge : Nat
   generallyProportionalRepresentation : Prop
-  statutoryMembershipFormulaProvided : Prop
+  membershipNumbersMayDifferAmongProvinces : Prop
+  membershipNumberDeterminedByFormulaPrescribedInNationalLegislation : Prop
 
 def ProvincialLegislatureElection.valid
     (e : ProvincialLegislatureElection) : Prop :=
   30 ≤ e.numberOfMembers ∧ e.numberOfMembers ≤ 80 ∧
+  e.membersElectedUnderThatSystem ∧
   e.electoralSystemPrescribedByNationalLegislation ∧
   e.basedOnProvincialSegmentOfCommonVotersRoll ∧
   e.minimumVotingAge = 18 ∧
   e.generallyProportionalRepresentation ∧
-  e.statutoryMembershipFormulaProvided
+  e.membershipNumbersMayDifferAmongProvinces ∧
+  e.membershipNumberDeterminedByFormulaPrescribedInNationalLegislation
 
-/-- Section 105(1): every express electoral-system condition is retained. -/
+/-- Section 105(1): members are elected under the constitutionally
+prescribed electoral system; the model keeps the election relation distinct
+from the characteristics of that system. -/
+theorem section105_members_are_elected_under_that_system
+    (e : ProvincialLegislatureElection) (h : e.valid) :
+    e.membersElectedUnderThatSystem := by
+  rcases h with ⟨_, _, hElected, _, _, _, _, _, _⟩
+  exact hElected
+
 theorem section105_electoral_system_is_nationally_prescribed
     (e : ProvincialLegislatureElection) (h : e.valid) :
-    e.electoralSystemPrescribedByNationalLegislation := h.2.2.1
+    e.electoralSystemPrescribedByNationalLegislation := by
+  rcases h with ⟨_, _, _, hNational, _, _, _, _, _⟩
+  exact hNational
 
 theorem section105_electoral_system_uses_provincial_common_roll_segment
     (e : ProvincialLegislatureElection) (h : e.valid) :
-    e.basedOnProvincialSegmentOfCommonVotersRoll := h.2.2.2.1
+    e.basedOnProvincialSegmentOfCommonVotersRoll := by
+  rcases h with ⟨_, _, _, _, hRoll, _, _, _, _⟩
+  exact hRoll
 
 theorem section105_minimum_voting_age_is_eighteen
     (e : ProvincialLegislatureElection) (h : e.valid) :
-    e.minimumVotingAge = 18 := h.2.2.2.2.1
+    e.minimumVotingAge = 18 := by
+  rcases h with ⟨_, _, _, _, _, hAge, _, _, _⟩
+  exact hAge
 
 theorem section105_system_generally_proportional
     (e : ProvincialLegislatureElection) (h : e.valid) :
-    e.generallyProportionalRepresentation := h.2.2.2.2.2.1
+    e.generallyProportionalRepresentation := by
+  rcases h with ⟨_, _, _, _, _, _, hProportional, _, _⟩
+  exact hProportional
 
-/-- Section 105(2): the membership range and statutory formula requirement
-are separately recoverable from the model. -/
+/-- Section 105(2): the membership range, the permission for provincial
+membership numbers to differ, and the prescribed formula are separate
+constitutional elements. -/
 theorem section105_membership_between_thirty_and_eighty
     (e : ProvincialLegislatureElection) (h : e.valid) :
     30 ≤ e.numberOfMembers ∧ e.numberOfMembers ≤ 80 :=
   ⟨h.1, h.2.1⟩
 
+theorem section105_membership_numbers_may_differ_between_provinces
+    (e : ProvincialLegislatureElection) (h : e.valid) :
+    e.membershipNumbersMayDifferAmongProvinces := by
+  rcases h with ⟨_, _, _, _, _, _, _, hMayDiffer, _⟩
+  exact hMayDiffer
+
 theorem section105_membership_formula_is_prescribed_by_national_law
     (e : ProvincialLegislatureElection) (h : e.valid) :
-    e.statutoryMembershipFormulaProvided := h.2.2.2.2.2.2
+    e.membershipNumberDeterminedByFormulaPrescribedInNationalLegislation := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, hFormula⟩
+  exact hFormula
+
+/-- A reusable compliant witness with all non-numerical Section 105
+conditions satisfied and an explicitly selected membership size. -/
+def section105_valid_election_with_member_count
+    (n : Nat) : ProvincialLegislatureElection where
+  numberOfMembers := n
+  membersElectedUnderThatSystem := True
+  electoralSystemPrescribedByNationalLegislation := True
+  basedOnProvincialSegmentOfCommonVotersRoll := True
+  minimumVotingAge := 18
+  generallyProportionalRepresentation := True
+  membershipNumbersMayDifferAmongProvinces := True
+  membershipNumberDeterminedByFormulaPrescribedInNationalLegislation := True
+
+theorem section105_thirty_member_boundary_is_valid :
+    (section105_valid_election_with_member_count 30).valid := by
+  simp [ProvincialLegislatureElection.valid,
+    section105_valid_election_with_member_count]
+
+theorem section105_eighty_member_boundary_is_valid :
+    (section105_valid_election_with_member_count 80).valid := by
+  simp [ProvincialLegislatureElection.valid,
+    section105_valid_election_with_member_count]
+
+theorem section105_twenty_nine_members_is_invalid :
+    ¬ (section105_valid_election_with_member_count 29).valid := by
+  norm_num [ProvincialLegislatureElection.valid,
+    section105_valid_election_with_member_count]
+
+theorem section105_eighty_one_members_is_invalid :
+    ¬ (section105_valid_election_with_member_count 81).valid := by
+  norm_num [ProvincialLegislatureElection.valid,
+    section105_valid_election_with_member_count]
+
+def section105_wrong_voting_age_countermodel :
+    ProvincialLegislatureElection :=
+  { section105_valid_election_with_member_count 30 with
+    minimumVotingAge := 17 }
+
+theorem section105_seventeen_year_minimum_is_invalid :
+    ¬ section105_wrong_voting_age_countermodel.valid := by
+  simp [ProvincialLegislatureElection.valid,
+    section105_wrong_voting_age_countermodel,
+    section105_valid_election_with_member_count]
 
 def provincialLegislatureTermYears : Nat := 5
 
