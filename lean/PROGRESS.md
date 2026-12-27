@@ -10666,3 +10666,9 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 ### Section 140(1)(a) theorem trace
 
 - Workflow 9359 / run 52139486998 reached the Section 140 proof guard and found that the 140(1)(a) row named the shared writing theorem and countermodel but omitted the specific projection theorem for decisions taken under legislation. Added `section140_decisions_taken_under_legislation_must_be_written` and reconciled the queue entry in commits `b7ca63655fd2341027b83938cf9a1fcde0d43d95` and `88b862cc9e41b5f9cc27f8ee1937e6b9c67b7921`. Exact-head CI required.
+
+
+## 27 December 2026 — Section 141 no-confidence proof coverage
+
+- Added the exact-half invalid and minimum-strict-majority valid witnesses to both Section 141 audit rows, preserving the rule that the threshold is a majority of all provincial legislature members, not a majority of votes cast.
+- Added clause-level guard requirements for non-empty/bounded membership, strict-majority threshold, exactly one constitutional target, the distinct Council-only reconstitution and Premier-plus-Council resignation consequences, and no-target/both-target countermodels. The two queue rows are synchronised. Exact-head CI pending.
