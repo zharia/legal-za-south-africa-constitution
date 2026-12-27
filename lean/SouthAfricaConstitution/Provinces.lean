@@ -3116,9 +3116,7 @@ def section133_council_without_full_regular_reports :
 theorem section133_council_without_full_regular_reports_is_invalid :
     ¬ section133_council_without_full_regular_reports.valid := by
   intro h
-  have hReports :=
-    (section133_constitutional_compliance_and_regular_reports
-      section133_council_without_full_regular_reports h).2.2
+  rcases h with ⟨_, _, _, _, _, _, _, _, hReports, _, _, _, _, _, _, _, _, _⟩
   change False at hReports
   exact hReports
 
