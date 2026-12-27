@@ -10467,3 +10467,11 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 - Section 129 is closed at clause level. The model proves the five-day deadline, correct Premier Schedule 2 office category, six executive-office commitments, Chief Justice/designated-judge administering authority, oath-before-assumption order, and both the oath and solemn-affirmation routes. Day five is valid; day six, a ministerial office category and assumption before oath/affirmation are rejected.
 - Chapter 6 remains 165 MODELLED / 123 PARTIAL; numbered clauses 963 MODELLED / 616 PARTIAL; semantic register 1,004 MODELLED / 616 PARTIAL / 80 UNASSESSED.
 - Section 130 is the next active unit. Its preliminary model covers term commencement/termination, two-term limit and excluded vacancy period, two-thirds removal threshold and three grounds, and benefit/public-office consequences for serious violation or misconduct. Review the link between valid removal and subsection (4) consequences; add exact-threshold positive witnesses and clause-specific proof enforcement before promotion.
+
+
+## 27 December 2026 — Section 130 removal semantics strengthened
+
+- Review of the existing Section 130(4) model found that consequences were represented separately from the removal resolution and did not explicitly require an adopted subsection (3) resolution. Added a resolution-adoption predicate to the consequence model and a projection theorem requiring it whenever removal occurs.
+- Added an exhaustive closed catalogue for the three removal grounds and individual proof anchors for paragraphs (a), (b) and (c). Added an exact two-thirds positive removal witness, a valid serious-misconduct removal with both subsection (4) bars, an inability-ground removal where those bars do not apply, and countermodels for removal without an adopted resolution, retention of prohibited benefits/public office after serious misconduct, and below-threshold removal.
+- Added per-clause Section 130 proof requirements to the Chapter 6 validator. All seven audit rows remain PARTIAL until the strengthened model and validator pass CI; then promote them and reconcile queue, coverage, generator/report and global totals.
+- Workflow 9253 / run 52134175080 is running against the Section 130 semantic refinement. No Section 130 closure claim is made yet.
