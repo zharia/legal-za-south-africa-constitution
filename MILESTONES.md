@@ -5591,3 +5591,8 @@ Chapter 13: 112 MODELLED / 0 PARTIAL. Aggregate: 742 MODELLED / 878 PARTIAL / 80
 ### Section 139 writtenness and purpose refinement
 
 - Explicitly modelled written dissolution notices and written subsection (4)/(5) notices, the recovery-plan constitutional aim, and the continued-functioning purposes of temporary/other measures. Added projection theorems and omission countermodels; updated audit, validator and queue. Exact-head CI pending.
+
+
+### Section 139 explicit-purpose predicates
+
+- Added writtenness as a separate condition for subsection (3) and subsection (6) notices; added the constitutional aim of recovery plans and continued-functioning purposes for temporary measures under subsections (4) and (5)(b). Projection theorems and omission countermodels are traced through the audit and validator. Exact-head CI pending.
