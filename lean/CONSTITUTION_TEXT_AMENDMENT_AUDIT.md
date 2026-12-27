@@ -247,3 +247,8 @@ The eleven Section 174 numbered records are being reconciled to the current cons
 ## 27 December 2026 — Section 174 verified; Section 175 next
 
 The eleven Section 174 clause records are source-to-model reconciled and exact-head CI verified by workflow 9975 / run 52170304194 (37 Lean targets and all repository guards). The Sixth Amendment's section 13 and section 18 effects are reconciled; Schedule 2 is linked to section 174(8). Section 175, substituted by section 9 of the Seventeenth Amendment, is next. This work remains limited to the Constitution and enacted constitutional amendments.
+
+
+## 27 December 2026 — Section 175 amendment-to-model checkpoint
+
+The current Section 175 text is the Seventeenth Amendment's section 9 substitution. The two appointment routes are kept distinct. In particular, subsection (2)'s 'must appoint' is modelled as a mandatory duty when an acting appointment is needed, not as a discretionary permission; the need itself remains a factual input. The Section 175 audit and validator have been provisionally advanced, with exact-head CI pending. No ordinary implementing Act or case-law research is part of this task.
