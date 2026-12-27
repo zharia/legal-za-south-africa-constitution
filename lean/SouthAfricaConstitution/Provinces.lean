@@ -3855,6 +3855,7 @@ structure ProvincialLocalGovernmentIntervention where
   noticeToNCOPWithinDays : Nat
   subsection2Continuation : ProvincialInterventionContinuation
   dissolutionNoticeImmediatelySubmitted : Prop
+  dissolutionNoticeIsWritten : Prop := False
   dissolutionNoticeToCabinetMemberResponsibleForLocalGovernment : Prop
   dissolutionNoticeToRelevantProvincialLegislature : Prop
   dissolutionNoticeToNCOP : Prop
@@ -3873,12 +3874,14 @@ structure ProvincialLocalGovernmentIntervention where
   budgetInterventionDissolvesCouncil : Prop
   budgetInterventionAdministratorUntilNewCouncil : Prop
   temporaryBudgetOrRevenueMeasuresApproved : Prop
+  temporaryBudgetOrRevenueMeasuresProvideForContinuedFunctioning : Prop := False
   financialAffairsCrisis : Prop := False
   seriousOrPersistentMaterialBreach : Prop := False
   breachConcernsBasicServicesOrFinancialCommitments : Prop := False
   municipalityAdmitsInabilityToMeetObligations : Prop
   admittedInabilityConcernsBasicServicesOrFinancialCommitments : Prop := False
   recoveryPlanImposed : Prop
+  recoveryPlanAimsToSecureBasicServicesOrFinancialCommitments : Prop := False
   recoveryPlanPreparedUnderNationalLaw : Prop
   recoveryPlanBindsOnlyToExtentNecessary : Prop
   councilCannotOrDoesNotApproveNecessaryRecoveryLegislativeMeasures : Prop
@@ -3886,9 +3889,11 @@ structure ProvincialLocalGovernmentIntervention where
   councilDissolvedForRecoveryPlan : Prop
   recoveryPlanAdministratorUntilNewCouncil : Prop
   recoveryPlanTemporaryBudgetOrRevenueOrOtherMeasuresApproved : Prop
+  recoveryPlanMeasuresProvideForContinuedMunicipalFunctioning : Prop := False
   provincialExecutiveAssumesRecoveryImplementation : Prop
   recoveryImplementationLimitedToMunicipalInabilityOrNonImplementation : Prop
   subsection4Or5NoticeWithinSevenDays : Prop
+  subsection4Or5WrittenNotice : Prop := False
   subsection4Or5NoticeToCabinetMemberWithinSevenDays : Prop
   subsection4Or5NoticeToRelevantProvincialLegislatureWithinSevenDays : Prop
   subsection4Or5NoticeToNCOPWithinSevenDays : Prop
@@ -3943,6 +3948,7 @@ def ProvincialLocalGovernmentIntervention.valid
     i.subsection2Continuation.valid) ∧
   (i.dissolvesCouncilUnderExceptionalCircumstances →
     i.dissolutionNoticeImmediatelySubmitted ∧
+    i.dissolutionNoticeIsWritten ∧
     i.dissolutionNoticeToCabinetMemberResponsibleForLocalGovernment ∧
     i.dissolutionNoticeToRelevantProvincialLegislature ∧
     i.dissolutionNoticeToNCOP ∧
@@ -3958,14 +3964,18 @@ def ProvincialLocalGovernmentIntervention.valid
     i.mandatoryBudgetIntervention ∧ i.appropriateBudgetInterventionStepsTaken ∧
     (i.budgetInterventionDissolvesCouncil →
       i.budgetInterventionAdministratorUntilNewCouncil ∧
-      i.temporaryBudgetOrRevenueMeasuresApproved)) ∧
+      i.temporaryBudgetOrRevenueMeasuresApproved ∧
+      i.temporaryBudgetOrRevenueMeasuresProvideForContinuedFunctioning)) ∧
   ((Section139RecoveryPlanTrigger i) →
-    i.recoveryPlanImposed ∧ i.recoveryPlanPreparedUnderNationalLaw ∧
+    i.recoveryPlanImposed ∧
+    i.recoveryPlanAimsToSecureBasicServicesOrFinancialCommitments ∧
+    i.recoveryPlanPreparedUnderNationalLaw ∧
     i.recoveryPlanBindsOnlyToExtentNecessary) ∧
   ((i.councilCannotOrDoesNotApproveNecessaryRecoveryLegislativeMeasures →
       i.councilDissolvedForRecoveryPlan ∧
       i.recoveryPlanAdministratorUntilNewCouncil ∧
-      i.recoveryPlanTemporaryBudgetOrRevenueOrOtherMeasuresApproved) ∧
+      i.recoveryPlanTemporaryBudgetOrRevenueOrOtherMeasuresApproved ∧
+      i.recoveryPlanMeasuresProvideForContinuedMunicipalFunctioning) ∧
     ((¬ i.councilDissolvedForRecoveryPlan ∧
       i.municipalityCannotOrDoesNotOtherwiseImplementRecoveryPlan) →
       i.provincialExecutiveAssumesRecoveryImplementation ∧
@@ -3973,6 +3983,7 @@ def ProvincialLocalGovernmentIntervention.valid
   ((i.budgetOrRevenueApprovalFailure ∨
     Section139RecoveryPlanTrigger i) →
     i.subsection4Or5NoticeWithinSevenDays ∧
+    i.subsection4Or5WrittenNotice ∧
     i.subsection4Or5NoticeToCabinetMemberWithinSevenDays ∧
     i.subsection4Or5NoticeToRelevantProvincialLegislatureWithinSevenDays ∧
     i.subsection4Or5NoticeToNCOPWithinSevenDays ∧
