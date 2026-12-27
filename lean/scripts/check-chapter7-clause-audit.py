@@ -75,7 +75,7 @@ def main() -> None:
         if not declarations:
             fail(f"line {line}: mapped clause needs at least one Lean declaration")
         if row["coverage_class"] == "MODELLED":
-            if row["section"] not in {"151", "152", "153", "154", "155", "156", "157"}:
+            if row["section"] not in {"151", "152", "153", "154", "155", "156", "157", "158"}:
                 fail(f"line {line}: no completed Chapter 7 proof-set policy for this section")
             required_by_section_and_clause = {
                 ("151", "1"): {"MunicipalityStatus.compliant",
@@ -308,6 +308,41 @@ def main() -> None:
                 ("157", "6"): {"section157_appointments_require_fair_representation",
                       "section157_appointed_members_only_is_valid",
                       "section157_appointed_members_without_fair_representation_is_invalid"},
+                ("158", "1"): {"MunicipalCouncilMembership.eligible",
+                      "section158_membership_requires_citizen_qualified_to_vote",
+                      "section158_ordinary_eligible_member_is_eligible",
+                      "section158_remunerated_municipal_employee_without_exemption_is_ineligible",
+                      "section158_other_sphere_employee_disqualified_by_national_law_is_ineligible",
+                      "section158_national_assembly_voting_disqualification_is_ineligible",
+                      "section158_national_assembly_membership_not_saved_by_ncop_exception",
+                      "section158_provincial_legislature_member_is_ineligible",
+                      "section158_other_municipal_council_member_same_category_is_ineligible"},
+                ("158", "1.1"): {"section158_municipal_employment_requires_exemption",
+                      "section158_remunerated_municipal_employee_without_exemption_is_ineligible",
+                      "section158_municipal_employee_exempted_by_national_law_is_eligible"},
+                ("158", "1.2"): {"section158_other_sphere_disqualification_is_legislation_dependent",
+                      "section158_other_sphere_employee_disqualified_by_national_law_is_ineligible",
+                      "section158_other_sphere_employee_not_disqualified_by_national_law_is_eligible"},
+                ("158", "1.3"): {"section158_national_assembly_disqualifications_exclude",
+                      "section158_national_assembly_voting_disqualification_is_ineligible",
+                      "section158_section47_disqualification_not_candidate"},
+                ("158", "1.4"): {"section158_legislative_membership_requires_exception",
+                      "section158_national_assembly_membership_not_saved_by_ncop_exception",
+                      "section158_local_government_ncop_delegate_falls_within_exception",
+                      "section158_provincial_legislature_member_is_ineligible"},
+                ("158", "1.5"): {"section158_other_council_membership_requires_different_category",
+                      "section158_other_municipal_council_member_same_category_is_ineligible",
+                      "section158_other_municipal_council_representative_different_category_is_eligible"},
+                ("158", "2"): {"MunicipalCouncilMembership.mayStandAsCandidate",
+                      "section158_candidate_exception_is_bounded",
+                      "section158_candidate_exception_permits_specified_incompatibility",
+                      "section158_candidate_exception_does_not_make_member_eligible",
+                      "section158_section47_disqualification_not_candidate"},
+                ("158", "3"): {"MunicipalCouncilVacancy.valid",
+                      "section158_vacancy_filled_under_national_legislation",
+                      "section158_vacancy_filled_under_national_law_is_valid",
+                      "section158_vacancy_without_national_procedure_is_invalid",
+                      "section158_no_vacancy_needs_no_filling_process_is_valid"},
             }
             required = required_by_section_and_clause.get(
                 (row["section"], row["clause_path"]), set())
