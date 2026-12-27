@@ -404,6 +404,7 @@ structure PremierAssumptionOfOffice where
   daysAfterElection : Nat
   schedule2OathEvent : Schedule2OathEvent
   oathTakenBeforeAssumption : Prop
+  schedule2OathEvent : Option Schedule2OathEvent := none
 
 /-- Section 129 binds the Premier to the Premier/Acting Premier/Executive
 Council office category in Schedule 2 and requires the oath or affirmation
@@ -2227,7 +2228,11 @@ def ActingPremierSuccession.valid
   a.designationCompliesWithProvincialLaw ∧
   a.sourceValid ∧
   a.hasPremierResponsibilitiesPowersAndFunctions ∧
-  (a.assumesFunctions → a.oathTakenBeforeAssumption)
+  (a.assumesFunctions →
+    (a.oathTakenBeforeAssumption ∧
+      ∃ event, a.schedule2OathEvent = some event ∧
+        event.office = .premierOrActingPremierOrProvincialExecutiveCouncilMember ∧
+        event.valid))
 
 /-- A Schedule 2 oath event for a provincial Executive Council member.
 The event uses the executive-office commitment, ordinary Chief Justice/
@@ -2452,7 +2457,15 @@ theorem section131_oath_precedes_assumption_of_functions
     (a : ActingPremierSuccession) (h : a.valid)
     (hAssumes : a.assumesFunctions) :
     a.oathTakenBeforeAssumption :=
-  h.2.2.2.2 hAssumes
+  (h.2.2.2.2 hAssumes).1
+
+theorem section131_schedule2_oath_or_affirmation_event_is_valid_before_assumption
+    (a : ActingPremierSuccession) (h : a.valid)
+    (hAssumes : a.assumesFunctions) :
+    ∃ event, a.schedule2OathEvent = some event ∧
+      event.office = .premierOrActingPremierOrProvincialExecutiveCouncilMember ∧
+      event.valid :=
+  (h.2.2.2.2 hAssumes).2
 
 /-- A valid first-tier Acting Premier: the Premier has designated an
 available member of the Executive Council, and the designation complies
