@@ -10780,3 +10780,10 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 - Added explicit writtenness to subsection (3) dissolution notices and subsection (6) intervention notices. The corresponding validity conditions now reject a merely timely but unwritten notice; separate countermodels test both omissions.
 - Added the express subsection (5)(a) recovery-plan aim (securing the municipality's ability to meet basic-services or financial-commitments obligations), plus the continued-functioning purpose for subsection (4) temporary budget/revenue measures and subsection (5)(b) temporary/other measures after dissolution.
 - Added projection theorems and negative witnesses for each condition; extended audit proof traces, validator guards and queue parity across the affected clauses. The seven-day positive witness now carries writtenness and recovery-plan aim; dissolution witnesses carry writtenness. Exact-head CI is still required.
+
+
+### Section 139 explicit constitutional-purpose predicates
+
+- Refined the subsection (3) model to require a written dissolution notice, and subsection (6) to require written intervention notice independently of the seven-day timing/recipient conditions.
+- Added the explicit recovery-plan aim required by subsection (5)(a), and explicit continued-municipal-functioning purposes for temporary measures under subsection (4) and subsection (5)(b). The positive witnesses now carry these predicates; omission countermodels and projection theorems make each requirement independently testable.
+- Reordered the seven-day positive witness ahead of dependent route witnesses after CI exposed forward-reference errors; repaired the Section 139(3) effect theorem's nested-conjunction projection and the day-15 notice countermodel's trigger simplification. Audit/validator/queue are synchronised. Exact-head CI pending.
