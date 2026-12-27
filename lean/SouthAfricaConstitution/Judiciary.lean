@@ -4983,14 +4983,6 @@ def OtherAdministrationOfJusticeMatters.valid
     (m : OtherAdministrationOfJusticeMatters) : Prop :=
   m.matterConcerningAdministrationOfJustice
 
-/-- Section 180's listed subjects are permissive legislative
-competences; their availability is not itself an enactment event. -/
-theorem section180_lists_permissive_legislative_subjects
-    (m : OtherAdministrationOfJusticeMatters) (h : m.valid) :
-    m.mayProvideForJudicialTraining ∧
-      m.mayProvideForJudicialComplaintsProcedures ∧
-      m.mayProvideForNonJudicialParticipationInCourtDecisions :=
-  ⟨h.1, h.2.1, h.2.2⟩
 
 /-- Section 174(5): at least four Constitutional Court members must have
 been judges when appointed to that Court. -/
@@ -5383,17 +5375,6 @@ theorem section180_permission_requires_administration_of_justice
     (m : OtherAdministrationOfJusticeMatters) (h : m.permitted) :
     m.matterConcerningAdministrationOfJustice := h.1
 
-theorem section180_judicial_training_is_a_listed_permissive_subject :
-    section180_residual_matter_left_unlegislated.mayProvideForJudicialTraining := by
-  rfl
-
-theorem section180_judicial_complaints_are_a_listed_permissive_subject :
-    section180_residual_matter_left_unlegislated.mayProvideForJudicialComplaintsProcedures := by
-  rfl
-
-theorem section180_nonjudicial_participation_is_a_listed_permissive_subject :
-    section180_residual_matter_left_unlegislated.mayProvideForNonJudicialParticipationInCourtDecisions := by
-  rfl
 
 def section180_nonjustice_matter_claiming_residual_power :
     OtherAdministrationOfJusticeMatters where
@@ -5423,6 +5404,25 @@ def section180_residual_matter_left_unlegislated :
   mayProvideForJudicialTraining := True
   mayProvideForJudicialComplaintsProcedures := True
   mayProvideForNonJudicialParticipationInCourtDecisions := True
+
+/-- The three listed subjects are expressly permissive examples. This
+witness shows each permission without turning the examples into cumulative
+conditions on every residual matter. -/
+theorem section180_lists_permissive_legislative_subjects :
+    section180_residual_matter_left_unlegislated.mayProvideForJudicialTraining ∧
+      section180_residual_matter_left_unlegislated.mayProvideForJudicialComplaintsProcedures ∧
+      section180_residual_matter_left_unlegislated.mayProvideForNonJudicialParticipationInCourtDecisions :=
+  ⟨rfl, rfl, rfl⟩
+
+theorem section180_judicial_training_is_a_listed_permissive_subject :
+    section180_residual_matter_left_unlegislated.mayProvideForJudicialTraining := rfl
+
+theorem section180_judicial_complaints_are_a_listed_permissive_subject :
+    section180_residual_matter_left_unlegislated.mayProvideForJudicialComplaintsProcedures := rfl
+
+theorem section180_nonjudicial_participation_is_a_listed_permissive_subject :
+    section180_residual_matter_left_unlegislated.mayProvideForNonJudicialParticipationInCourtDecisions := rfl
+
 
 theorem section180_residual_legislative_permission_does_not_compel_enactment :
     section180_residual_matter_left_unlegislated.permitted ∧
