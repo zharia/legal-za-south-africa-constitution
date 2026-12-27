@@ -2133,3 +2133,11 @@ Section 92 is MODELLED at source-bounded textual scope. Its five clause records 
 Five Section 92 audit rows are MODELLED and five remediation entries have been removed. The Chapter 5 validator, canonical coverage register, report generator, generated report and aggregate guards are synchronised. Chapter 5: 56 MODELLED / 41 PARTIAL. Aggregate: 798 MODELLED / 822 PARTIAL / 80 UNASSESSED (1,700 records); numbered clauses: 757 MODELLED / 822 PARTIAL. All remain HISTORICAL_SOURCE_ONLY. Exact-head CI is pending.
 
 Next canonical target: Section 93. The model does not determine whether assignments or reports in a particular real-world case are lawful or adequate.
+
+## 27 December 2026 — Section 93 close-out and current handoff
+
+Section 93 is MODELLED at source-bounded textual scope. Its model preserves presidential appointment/dismissal powers, the assistance purpose for appointed Deputy Ministers, the exact total-count partition, an unrestricted Assembly-selected count, the ceiling of two outside-Assembly appointees, and parliamentary accountability conditional on outside-Assembly appointment. Positive witnesses and countermodels guard the numerical and conditional boundaries.
+
+All four Section 93 audit rows are MODELLED and the four remediation entries have been removed. The Chapter 5 validator, canonical coverage register, report generator, generated report and aggregate guards are synchronised. Chapter 5: 60 MODELLED / 37 PARTIAL. Aggregate: 802 MODELLED / 818 PARTIAL / 80 UNASSESSED (1,700 records); numbered clauses: 761 MODELLED / 818 PARTIAL. All remain HISTORICAL_SOURCE_ONLY. Exact-head CI is pending.
+
+Next canonical target: Section 94. Actual appointment facts, the practical adequacy of assistance, the lawfulness of presidential discretion and the adequacy of accountability in a particular case remain external.

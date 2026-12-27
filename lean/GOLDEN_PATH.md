@@ -178,3 +178,7 @@ Sections 83–91 are now MODELLED at source-bounded textual scope. Sections 87�
 ## 27 December 2026 — Chapter 5 sequential formalisation position
 
 Sections 83–92 are now MODELLED at source-bounded textual scope. Section 91 formalises Cabinet composition and Minister selection; Section 92 separately formalises conditional responsibility for assigned functions, collective and individual parliamentary accountability, constitutional conduct and full/regular reporting. Chapter 5 stands at 56 MODELLED / 41 PARTIAL. The next canonical target is Section 93. Amendment/commencement reconciliation, implementing legislation, current-law analysis, binding precedent and independent legal review remain open.
+
+## 27 December 2026 — Chapter 5 sequential formalisation position
+
+Sections 83–93 are now MODELLED at source-bounded textual scope. Section 92 captures conditional responsibility for assigned functions, collective and individual parliamentary accountability, constitutional conduct and full/regular reporting. Section 93 captures Deputy Minister appointment/dismissal, the assistance purpose, separate numerical treatment of Assembly and outside-Assembly appointees, and conditional accountability for outside appointees. Chapter 5 stands at 60 MODELLED / 37 PARTIAL. The next canonical target is Section 94. Amendment/commencement reconciliation, implementing legislation, current-law analysis, binding precedent and independent legal review remain open.

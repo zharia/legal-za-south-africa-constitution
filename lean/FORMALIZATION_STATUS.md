@@ -721,3 +721,9 @@ The overall project is not yet a complete formalisation of the Constitution. The
 Sections 83–92 are MODELLED at source-bounded textual scope. Section 92's conditional assignment-responsibility duties, independent collective/individual accountability, constitutional-conduct duty and full/regular reporting obligations are covered by explicit predicates, projections, positive witnesses and omission countermodels. Chapter 5 stands at 56 MODELLED / 41 PARTIAL. The next canonical target is Section 93.
 
 The overall project is not yet a complete formalisation of the Constitution. The remaining partial/unassessed clause inventory, historical-source-only limitation, amendment and commencement reconciliation, current-law verification, schedules/annexures, applicable legislation, precedent coverage and independent legal review remain open. The formal model does not determine factual compliance or legal outcomes in particular disputes.
+
+## Chapter 5 sequential close-out position — 27 December 2026
+
+Sections 83–93 are MODELLED at source-bounded textual scope. Section 93's appointment/dismissal authority, conditional assistance duty, Assembly/outside-Assembly count boundaries and conditional parliamentary accountability are captured by an explicit predicate, parent-level projection, positive witnesses and countermodels. Chapter 5 stands at 60 MODELLED / 37 PARTIAL. The next canonical target is Section 94.
+
+The overall project is not yet a complete formalisation of the Constitution. The remaining partial/unassessed clause inventory, historical-source-only limitation, amendment and commencement reconciliation, current-law verification, schedules/annexures, applicable legislation, precedent coverage and independent legal review remain open. The formal model does not determine factual compliance or legal outcomes in particular disputes.

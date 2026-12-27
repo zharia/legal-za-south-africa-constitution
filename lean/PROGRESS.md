@@ -10124,3 +10124,13 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - Five remediation entries have been closed. Chapter 5 validator, coverage register, aggregate guards, report generator and generated report are synchronised.
 - Chapter 5: 56 MODELLED / 41 PARTIAL. Aggregate: 798 MODELLED / 822 PARTIAL / 80 UNASSESSED (1,700 records); numbered clauses: 757 MODELLED / 822 PARTIAL. Legal-currency classifications remain HISTORICAL_SOURCE_ONLY.
 - Next canonical target: Section 93. Exact-head CI for the synchronised Section 92 head is pending.
+
+
+## 27 December 2026 — Section 93 Deputy Minister formalisation close-out
+
+- Section 93's four source-audit records are now MODELLED / HISTORICAL_SOURCE_ONLY. A parent-level theorem exposes the complete validity predicate: presidential appointment authority, exact partition of the Deputy Minister total, the two-person outside-Assembly ceiling, presidential dismissal power, assistance when appointments are made, and parliamentary accountability when outside-Assembly appointments are made.
+- The model preserves the conditional structure of subsections (1) and (2). It does not require assistance or outside-appointment accountability where the corresponding appointments do not exist.
+- Positive witnesses cover zero appointments, every natural-number count of Assembly-selected Deputy Ministers, and exactly two outside-Assembly appointees. Countermodels reject an unreconciled total and three outside-Assembly appointees.
+- Four remediation entries have been closed. Chapter 5 validator, canonical coverage register, report generator, generated report and aggregate guards are synchronised.
+- Chapter 5: 60 MODELLED / 37 PARTIAL. Aggregate: 802 MODELLED / 818 PARTIAL / 80 UNASSESSED (1,700 records); numbered clauses: 761 MODELLED / 818 PARTIAL. Legal-currency classifications remain HISTORICAL_SOURCE_ONLY.
+- Next canonical target: Section 94. Exact-head CI for the synchronised Section 93 head is pending.
