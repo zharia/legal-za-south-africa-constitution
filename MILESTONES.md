@@ -5514,3 +5514,12 @@ Chapter 13: 112 MODELLED / 0 PARTIAL. Aggregate: 742 MODELLED / 878 PARTIAL / 80
 - Section 126 exact-head workflow 52130567956 built all 37 Lean targets but failed the generated coverage-report freshness check at line 116. This remains a blocking verification defect; no green-CI claim is made.
 - Section 127 review identified that the preliminary exercise type improperly restricted subsection (1)'s broader constitutional/statutory authority universe to the six subsection (2) functions. Commit c7f9d41b64ff6ada79cf429650dcbb5fa9abd70c introduces a separate authority type, retains referendum-specific compliance, and adds an exhaustive proof for the six-item subsection (2) catalogue plus a positive witness for another source-backed function.
 - Section 127 remains PARTIAL pending clause-level audit/queue/coverage reconciliation and exact-head CI. It is the next sequential source unit; Section 128 must not begin before its eight records are closed.
+
+
+## 27 December 2026 — Section 127 clause-level model and audit candidate
+
+- Corrected the model's authority boundary: subsection (1) permits all functions entrusted by the Constitution or legislation, while subsection (2) separately enumerates six responsibilities. The exercise model now admits other source-backed functions without adding them to the six-item list.
+- The six enumerated function classes each have a membership theorem; the closed catalogue has a constructor-exhaustiveness theorem. The referendum-specific national-legislation condition remains isolated to subsection (2)(f).
+- All eight Section 127 audit rows are now MODELLED with clause-specific proof requirements; the remediation queue and canonical coverage register are synchronised. Chapter 6: 161 MODELLED / 127 PARTIAL. Numbered corpus: 959 MODELLED / 620 PARTIAL. Semantic register: 1,000 MODELLED / 620 PARTIAL / 80 UNASSESSED.
+- CI caught six omitted membership-theorem declarations in the first model-block replacement; they were restored. A fresh exact-head workflow is required after the subsequent audit and report updates. Section 127 is not considered verified until the complete gate passes.
+- Next sequential source unit: Section 128. It is blocked until Section 127's current exact head passes CI.
