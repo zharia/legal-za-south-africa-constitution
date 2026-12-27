@@ -596,6 +596,80 @@ def main() -> None:
                         "section145_nonpublication_prevents_effect"}
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: Section 145 is missing assent, publication, commencement or evidentiary-custody proof coverage")
+        if row["section"] == "146":
+            required_by_clause = {
+                "1": {"NationalProvincialConflictTest.precedenceGroundApplies",
+                      "section146_legislative_conflict_requires_schedule4_scope"},
+                "2": {"section146_subsection2_requires_schedule4_and_national_uniformity"},
+                "2.1": {"section146_subsection2a_requires_individual_provincial_ineffectiveness"},
+                "2.2": {"section146_subsection2b_requires_uniformity_and_national_instrument"},
+                "2.2.1": {"section146_subsection2b_requires_uniformity_and_national_instrument"},
+                "2.2.2": {"section146_subsection2b_requires_uniformity_and_national_instrument"},
+                "2.2.3": {"section146_subsection2b_requires_uniformity_and_national_instrument"},
+                "2.3": {"section146_subsection2c_lists_six_national_purposes"},
+                "2.3.1": {"section146_subsection2c_lists_six_national_purposes"},
+                "2.3.2": {"section146_subsection2c_lists_six_national_purposes"},
+                "2.3.3": {"section146_subsection2c_lists_six_national_purposes"},
+                "2.3.4": {"section146_subsection2c_lists_six_national_purposes"},
+                "2.3.5": {"section146_subsection2c_lists_six_national_purposes"},
+                "2.3.6": {"section146_subsection2c_lists_six_national_purposes"},
+                "3": {"section146_subsection3_requires_unreasonable_action_and_listed_harm",
+                      "section146_3_legislative_conflict_requires_unreasonable_action_purpose",
+                      "section146_3_legislative_conflict_requires_listed_provincial_harm",
+                      "section146_legislative_conflict_requires_schedule4_scope"},
+                "3.1": {"section146_subsection3_prejudice_must_affect_another_province_or_country",
+                        "section146_3_legislative_conflict_prejudice_must_affect_another_province_or_country"},
+                "3.2": {"section146_subsection3_requires_unreasonable_action_and_listed_harm",
+                        "section146_3_legislative_conflict_requires_unreasonable_action_purpose"},
+                "4": {"section146_court_gives_due_regard_to_ncop_on_subsection2c_dispute"},
+                "5": {"section146_5_provincial_law_prevails_only_when_subsections_2_and_3_do_not_apply",
+                      "section146_delegated_national_law_without_ncop_approval_establishes_no_precedence"},
+                "6": {"section146_ncop_approval_condition_requires_referral",
+                      "section146_6_act_based_law_precedence_requires_ncop_approval",
+                      "section146_primary_national_act_not_subject_to_subsection6_gate",
+                      "section146_primary_provincial_act_not_subject_to_subsection6_gate"},
+                "7": {"section146_ncop_deemed_approval_after_thirty_days_without_decision",
+                      "section146_no_referral_no_deemed_approval"},
+                "8": {"section146_rejection_reasons_must_be_forwarded",
+                      "section146_rejection_reasons_due_within_thirty_days",
+                      "section146_rejection_reasons_forwarding_is_not_satisfied_by_a_timely_number_alone"},
+            }
+            required = required_by_clause.get(row["clause_path"], set())
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 146 clause {row['clause_path']} is missing its Schedule 4, national-precedence, NCOP or conflict-resolution proof coverage")
+        if row["section"] == "147":
+            required_by_clause = {
+                "1": {"OtherNationalProvincialConflict.valid",
+                      "section147_provincial_constitution_yields_to_required_national_law",
+                      "section147_section44_2_intervention_yields_to_national_law",
+                      "section147_schedule4_constitutional_conflict_applies_section146"},
+                "1.1": {"section147_provincial_constitution_yields_to_required_national_law"},
+                "1.2": {"section147_section44_2_intervention_yields_to_national_law"},
+                "1.3": {"section147_schedule4_constitutional_conflict_requires_section146_conditions",
+                        "section147_schedule4_conflict_without_section146_conditions_is_invalid"},
+                "2": {"section147_section44_2_schedule5_conflict_yields_to_national_law"},
+            }
+            required = required_by_clause.get(row["clause_path"], set())
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 147 clause {row['clause_path']} is missing its provincial-constitution or Schedule 5 precedence proof coverage")
+        if row["section"] == "148":
+            required = {"ConflictResolutionPrinciples.compliant",
+                        "section148_unresolved_conflict_gives_precedence_to_national_law",
+                        "section148_unrelated_unresolvable_dispute_is_compliant"}
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 148 is missing qualifying-dispute and unrelated-dispute countermodel coverage")
+        if row["section"] == "149":
+            required = {"ConflictResolutionPrinciples.compliant",
+                        "section149_precedence_does_not_invalidate_other_legislation",
+                        "section149_precedence_makes_other_legislation_inoperative_while_conflict_remains",
+                        "section149_other_legislation_inoperative_only_while_conflict_remains"}
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 149 is missing non-invalidation and conflict-duration proof coverage")
+        if row["section"] == "150":
+            required = {"ConflictResolutionPrinciples.compliant",
+                        "section150_court_prefers_reasonable_conflict_avoiding_interpretation"}
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 150 is missing the conflict-avoiding interpretation proof")
         if row["section"] == "121":
             required_by_clause = {
                 "1": {"ProvincialBillReconsideration.valid",
