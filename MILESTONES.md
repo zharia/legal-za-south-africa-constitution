@@ -5731,3 +5731,11 @@ Chapter 13: 112 MODELLED / 0 PARTIAL. Aggregate: 742 MODELLED / 878 PARTIAL / 80
 - Section 154(2) now has an affected-draft positive witness requiring public-comment publication before introduction and three distinct representation opportunities; an unaffected-draft boundary witness; and countermodels for no/late publication and omission of each opportunity. The model requires the opportunity, not actual submissions.
 - Both Section 154 clause records are MODELLED and queue-cleared. Chapter 7 validator requirements now use (section, clause_path) keys, correcting a dictionary-key collision that previously overwrote requirements for repeated clause labels.
 - Current Chapter 7 totals: 16 MODELLED / 87 PARTIAL. Aggregate semantic totals: 1,143 MODELLED / 477 PARTIAL / 80 UNASSESSED. Exact-head CI pending; Section 155 is next.
+
+
+## 27 December 2026 — Section 155 formalised; Section 156 opened
+
+- Formalised all three municipality-category definitions with positive witnesses and separate countermodels for category A exclusivity, category B shared authority and category C's multi-municipality area.
+- Formalised the national/provincial establishment framework: national municipality types, category thresholds, independent boundary authority, B/C power division subject to section 229, equitable/sustainable service consideration, provincial municipality types, establishment under the national framework, monitoring/support and capacity development. Each mandatory limb has a negative witness.
+- Formalised Section 155(7) as permissive and bounded regulatory authority; positive and negative witnesses preserve the Schedule 4/5 scope, effective-performance purpose, municipal executive-authority object and national section 44 condition.
+- All 15 Section 155 numbered records are MODELLED and queue-cleared. Chapter 7: 31 MODELLED / 72 PARTIAL. Global semantic totals: 1,158 MODELLED / 462 PARTIAL / 80 UNASSESSED. Exact-head CI pending; Section 156 is next.
