@@ -405,6 +405,7 @@ theorem section196_committee_stage_does_not_itself_remove_commissioner :
 
 def section196_invalid_overcounted_removal_vote :
     PublicServiceCommissionerTenure where
+  womanOrMan := True
   southAfricanCitizen := True
   fitAndProper := True
   knowledgeOrExperienceInAdministrationManagementOrPublicServices := True
@@ -414,7 +415,9 @@ def section196_invalid_overcounted_removal_vote :
   appointedByPresident := True
   nominatedByPremier := False
   removalProposed := True
-  misconductIncapacityOrIncompetenceFoundByCommittee := True
+  misconductFoundByCommittee := True
+  incapacityFoundByCommittee := False
+  incompetenceFoundByCommittee := False
   committeeBelongsToNationalOrRelevantProvincialLegislature := True
   removalResolutionAdopted := True
   removalResolutionVotes := 81
@@ -997,12 +1000,13 @@ theorem section196_national_appointment_requires_committee_recommendation :
 five-year renewable-once tenure and the conditional removal route. -/
 theorem section196_commissioner_eligibility_tenure_and_removal
     (c : PublicServiceCommissionerTenure) (h : c.valid) :
-    c.southAfricanCitizen ∧ c.fitAndProper ∧
+    c.womanOrMan ∧ c.southAfricanCitizen ∧ c.fitAndProper ∧
     c.knowledgeOrExperienceInAdministrationManagementOrPublicServices ∧
     c.termYears = 5 ∧ 1 ≤ c.termsServed ∧ c.termsServed ≤ 2 ∧
     c.additionalTermOnlyOnce ∧ c.appointedByPresident ∧
     (c.removalProposed →
-      c.misconductIncapacityOrIncompetenceFoundByCommittee ∧
+      (c.misconductFoundByCommittee ∨ c.incapacityFoundByCommittee ∨
+        c.incompetenceFoundByCommittee) ∧
       c.committeeBelongsToNationalOrRelevantProvincialLegislature) ∧
     (c.removalResolutionAdopted →
       c.removalProposed ∧
