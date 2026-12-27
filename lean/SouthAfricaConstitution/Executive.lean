@@ -1917,11 +1917,13 @@ structure NationalProvincialIntervention where
   obligationArisesUnderLegislation : Prop
   interventionStepsAreAppropriateAndEnsureFulfilment : Prop
   directiveIssued : Prop
-  directiveDescribesFailureAndRequiredSteps : Prop
+  directiveDescribesExtentOfFailure : Prop
+  directiveStatesRequiredSteps : Prop
   responsibilityAssumed : Prop
   responsibilityAssumedOnlyToNecessaryExtent : Prop
   ground : NationalInterventionGround
-  maintainsEssentialOrMinimumServiceStandards : Prop
+  maintainsEssentialNationalStandards : Prop
+  meetsEstablishedMinimumServiceStandards : Prop
   maintainsEconomicUnity : Prop
   maintainsNationalSecurity : Prop
   preventsUnreasonablePrejudiceToProvinceOrCountry : Prop
@@ -1937,7 +1939,8 @@ def NationalProvincialIntervention.groundSatisfied
     (i : NationalProvincialIntervention) : Prop :=
   match i.ground with
   | .essentialNationalOrMinimumServiceStandards =>
-      i.maintainsEssentialOrMinimumServiceStandards
+      (i.maintainsEssentialNationalStandards ∨
+        i.meetsEstablishedMinimumServiceStandards)
   | .economicUnity => i.maintainsEconomicUnity
   | .nationalSecurity => i.maintainsNationalSecurity
   | .preventUnreasonablePrejudiceToOtherProvinceOrCountry =>
@@ -1949,7 +1952,8 @@ def NationalProvincialIntervention.procedurallyValid
     (i.obligationArisesUnderConstitution ∨
       i.obligationArisesUnderLegislation) ∧
     i.interventionStepsAreAppropriateAndEnsureFulfilment) ∧
-  (i.directiveIssued → i.directiveDescribesFailureAndRequiredSteps) ∧
+  (i.directiveIssued →
+    i.directiveDescribesExtentOfFailure ∧ i.directiveStatesRequiredSteps) ∧
   (i.responsibilityAssumed →
     i.groundSatisfied ∧ i.responsibilityAssumedOnlyToNecessaryExtent) ∧
   (i.responsibilityAssumed →
@@ -1987,11 +1991,13 @@ def section100_valid_intervention_for_ground
   obligationArisesUnderLegislation := False
   interventionStepsAreAppropriateAndEnsureFulfilment := True
   directiveIssued := True
-  directiveDescribesFailureAndRequiredSteps := True
+  directiveDescribesExtentOfFailure := True
+  directiveStatesRequiredSteps := True
   responsibilityAssumed := True
   responsibilityAssumedOnlyToNecessaryExtent := True
   ground := g
-  maintainsEssentialOrMinimumServiceStandards := True
+  maintainsEssentialNationalStandards := True
+  meetsEstablishedMinimumServiceStandards := True
   maintainsEconomicUnity := True
   maintainsNationalSecurity := True
   preventsUnreasonablePrejudiceToProvinceOrCountry := True
@@ -2033,11 +2039,13 @@ def section100_selected_intervention_ground_not_satisfied
   obligationArisesUnderLegislation := False
   interventionStepsAreAppropriateAndEnsureFulfilment := True
   directiveIssued := False
-  directiveDescribesFailureAndRequiredSteps := False
+  directiveDescribesExtentOfFailure := False
+  directiveStatesRequiredSteps := False
   responsibilityAssumed := True
   responsibilityAssumedOnlyToNecessaryExtent := True
   ground := g
-  maintainsEssentialOrMinimumServiceStandards := False
+  maintainsEssentialNationalStandards := False
+  meetsEstablishedMinimumServiceStandards := False
   maintainsEconomicUnity := False
   maintainsNationalSecurity := False
   preventsUnreasonablePrejudiceToProvinceOrCountry := False
@@ -2137,7 +2145,8 @@ and the steps required to meet the obligation. -/
 theorem section100_issued_directive_requires_description
     (i : NationalProvincialIntervention) (h : i.procedurallyValid)
     (hIssued : i.directiveIssued) :
-    i.directiveDescribesFailureAndRequiredSteps := h.2.1 hIssued
+    i.directiveDescribesExtentOfFailure ∧
+      i.directiveStatesRequiredSteps := h.2.1 hIssued
 
 /--
 Section 100(2)(c): while an intervention continues, the NCOP has the
@@ -4905,11 +4914,13 @@ def section100_inappropriate_intervention_steps :
   obligationArisesUnderLegislation := False
   interventionStepsAreAppropriateAndEnsureFulfilment := False
   directiveIssued := False
-  directiveDescribesFailureAndRequiredSteps := False
+  directiveDescribesExtentOfFailure := False
+  directiveStatesRequiredSteps := False
   responsibilityAssumed := False
   responsibilityAssumedOnlyToNecessaryExtent := False
   ground := .essentialNationalOrMinimumServiceStandards
-  maintainsEssentialOrMinimumServiceStandards := False
+  maintainsEssentialNationalStandards := False
+  meetsEstablishedMinimumServiceStandards := False
   maintainsEconomicUnity := False
   maintainsNationalSecurity := False
   preventsUnreasonablePrejudiceToProvinceOrCountry := False
@@ -4935,11 +4946,13 @@ def section100_failure_without_constitutional_or_legislative_source :
   obligationArisesUnderLegislation := False
   interventionStepsAreAppropriateAndEnsureFulfilment := False
   directiveIssued := False
-  directiveDescribesFailureAndRequiredSteps := False
+  directiveDescribesExtentOfFailure := False
+  directiveStatesRequiredSteps := False
   responsibilityAssumed := False
   responsibilityAssumedOnlyToNecessaryExtent := False
   ground := .essentialNationalOrMinimumServiceStandards
-  maintainsEssentialOrMinimumServiceStandards := False
+  maintainsEssentialNationalStandards := False
+  meetsEstablishedMinimumServiceStandards := False
   maintainsEconomicUnity := False
   maintainsNationalSecurity := False
   preventsUnreasonablePrejudiceToProvinceOrCountry := False
@@ -5004,11 +5017,13 @@ def section100_disapproved_intervention_that_has_ended :
   obligationArisesUnderLegislation := False
   interventionStepsAreAppropriateAndEnsureFulfilment := True
   directiveIssued := False
-  directiveDescribesFailureAndRequiredSteps := False
+  directiveDescribesExtentOfFailure := False
+  directiveStatesRequiredSteps := False
   responsibilityAssumed := False
   responsibilityAssumedOnlyToNecessaryExtent := False
   ground := .essentialNationalOrMinimumServiceStandards
-  maintainsEssentialOrMinimumServiceStandards := False
+  maintainsEssentialNationalStandards := False
+  meetsEstablishedMinimumServiceStandards := False
   maintainsEconomicUnity := False
   maintainsNationalSecurity := False
   preventsUnreasonablePrejudiceToProvinceOrCountry := False
@@ -5034,11 +5049,13 @@ def section100_intervention_continuing_after_prior_disapproval :
   obligationArisesUnderLegislation := False
   interventionStepsAreAppropriateAndEnsureFulfilment := True
   directiveIssued := False
-  directiveDescribesFailureAndRequiredSteps := False
+  directiveDescribesExtentOfFailure := False
+  directiveStatesRequiredSteps := False
   responsibilityAssumed := False
   responsibilityAssumedOnlyToNecessaryExtent := False
   ground := .essentialNationalOrMinimumServiceStandards
-  maintainsEssentialOrMinimumServiceStandards := False
+  maintainsEssentialNationalStandards := False
+  meetsEstablishedMinimumServiceStandards := False
   maintainsEconomicUnity := False
   maintainsNationalSecurity := False
   preventsUnreasonablePrejudiceToProvinceOrCountry := False
@@ -5064,11 +5081,13 @@ def section100_unapproved_intervention_continuing_after_180_days :
   obligationArisesUnderLegislation := False
   interventionStepsAreAppropriateAndEnsureFulfilment := True
   directiveIssued := False
-  directiveDescribesFailureAndRequiredSteps := False
+  directiveDescribesExtentOfFailure := False
+  directiveStatesRequiredSteps := False
   responsibilityAssumed := False
   responsibilityAssumedOnlyToNecessaryExtent := False
   ground := .essentialNationalOrMinimumServiceStandards
-  maintainsEssentialOrMinimumServiceStandards := False
+  maintainsEssentialNationalStandards := False
+  meetsEstablishedMinimumServiceStandards := False
   maintainsEconomicUnity := False
   maintainsNationalSecurity := False
   preventsUnreasonablePrejudiceToProvinceOrCountry := False
