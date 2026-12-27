@@ -6187,6 +6187,117 @@ theorem section143_alternative_structure_outside_competence_is_invalid :
     section145_publication_default_commencement,
     section145_certified_but_unpublished]
 
+/-- A provincial constitution may vary provincial structures and procedures
+within the express constitutional limits. -/
+def section143_alternative_structures_within_limits :
+    ProvincialConstitutionProcedure :=
+  { section142_exact_two_thirds_adoption with
+    mayVaryProvincialStructuresAndProcedures := True
+    section1ValuesAndChapter3Respected := True
+    withinSchedules4And5Competence := True
+    withinOtherConstitutionalPowers := True }
+
+theorem section143_alternative_structures_within_limits_is_valid :
+    section143_alternative_structures_within_limits.valid := by
+  simp [ProvincialConstitutionProcedure.valid,
+    section143_alternative_structures_within_limits,
+    section142_exact_two_thirds_adoption,
+    section145_publication_default_commencement,
+    section145_certified_but_unpublished]
+
+/-- A provincial constitution may provide for a traditional monarch where
+applicable, subject to the same values and competence limits. -/
+def section143_traditional_monarch_within_limits :
+    ProvincialConstitutionProcedure :=
+  { section142_exact_two_thirds_adoption with
+    mayProvideForTraditionalMonarch := True
+    section1ValuesAndChapter3Respected := True
+    withinSchedules4And5Competence := True
+    withinOtherConstitutionalPowers := True }
+
+theorem section143_traditional_monarch_within_limits_is_valid :
+    section143_traditional_monarch_within_limits.valid := by
+  simp [ProvincialConstitutionProcedure.valid,
+    section143_traditional_monarch_within_limits,
+    section142_exact_two_thirds_adoption,
+    section145_publication_default_commencement,
+    section145_certified_but_unpublished]
+
+/-- Each permitted alternative-content branch activates the same mandatory
+values and competence constraints. -/
+theorem section143_alternative_structure_requires_values_and_competence
+    (p : ProvincialConstitutionProcedure) (h : p.valid)
+    (hStructure : p.mayVaryProvincialStructuresAndProcedures) :
+    p.section1ValuesAndChapter3Respected ∧
+      p.withinSchedules4And5Competence ∧
+      p.withinOtherConstitutionalPowers :=
+  section143_permitted_alternative_content_must_respect_values_and_competence
+    p h (Or.inl hStructure)
+
+theorem section143_traditional_monarch_requires_values_and_competence
+    (p : ProvincialConstitutionProcedure) (h : p.valid)
+    (hMonarch : p.mayProvideForTraditionalMonarch) :
+    p.section1ValuesAndChapter3Respected ∧
+      p.withinSchedules4And5Competence ∧
+      p.withinOtherConstitutionalPowers :=
+  section143_permitted_alternative_content_must_respect_values_and_competence
+    p h (Or.inr hMonarch)
+
+theorem section143_alternative_content_requires_section1_values
+    (p : ProvincialConstitutionProcedure) (h : p.valid)
+    (hAlternative : p.mayVaryProvincialStructuresAndProcedures ∨
+      p.mayProvideForTraditionalMonarch) :
+    p.section1ValuesAndChapter3Respected :=
+  (section143_permitted_alternative_content_must_respect_values_and_competence
+    p h hAlternative).1
+
+theorem section143_alternative_content_requires_schedules4_and5_competence
+    (p : ProvincialConstitutionProcedure) (h : p.valid)
+    (hAlternative : p.mayVaryProvincialStructuresAndProcedures ∨
+      p.mayProvideForTraditionalMonarch) :
+    p.withinSchedules4And5Competence :=
+  (section143_permitted_alternative_content_must_respect_values_and_competence
+    p h hAlternative).2.1
+
+theorem section143_alternative_content_requires_other_constitutional_powers
+    (p : ProvincialConstitutionProcedure) (h : p.valid)
+    (hAlternative : p.mayVaryProvincialStructuresAndProcedures ∨
+      p.mayProvideForTraditionalMonarch) :
+    p.withinOtherConstitutionalPowers :=
+  (section143_permitted_alternative_content_must_respect_values_and_competence
+    p h hAlternative).2.2
+
+/-- Alternative content cannot disregard the section 1 values and Chapter 3. -/
+def section143_alternative_content_violates_section1_values :
+    ProvincialConstitutionProcedure :=
+  { section143_alternative_structures_within_limits with
+    section1ValuesAndChapter3Respected := False }
+
+theorem section143_alternative_content_violates_section1_values_is_invalid :
+    ¬ section143_alternative_content_violates_section1_values.valid := by
+  simp [ProvincialConstitutionProcedure.valid,
+    section143_alternative_content_violates_section1_values,
+    section143_alternative_structures_within_limits,
+    section142_exact_two_thirds_adoption,
+    section145_publication_default_commencement,
+    section145_certified_but_unpublished]
+
+/-- Alternative content cannot confer powers outside the province's other
+constitutional powers, independently of the Schedules 4 and 5 limit. -/
+def section143_alternative_content_outside_other_constitutional_powers :
+    ProvincialConstitutionProcedure :=
+  { section143_alternative_structures_within_limits with
+    withinOtherConstitutionalPowers := False }
+
+theorem section143_alternative_content_outside_other_constitutional_powers_is_invalid :
+    ¬ section143_alternative_content_outside_other_constitutional_powers.valid := by
+  simp [ProvincialConstitutionProcedure.valid,
+    section143_alternative_content_outside_other_constitutional_powers,
+    section143_alternative_structures_within_limits,
+    section142_exact_two_thirds_adoption,
+    section145_publication_default_commencement,
+    section145_certified_but_unpublished]
+
 /-- Sections 142–145: direct clause-level proof anchors for the provincial
 constitution adoption, content, certification, assent and publication path. -/
 theorem section142_provincial_constitution_requires_two_thirds
