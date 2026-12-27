@@ -230,6 +230,153 @@ theorem section154_affected_draft_published_after_introduction_is_invalid :
   simp [IntergovernmentalMunicipalSupport.compliant,
     section154_affected_draft_published_too_late]
 
+/-- A fully compliant affected draft demonstrates that the two
+subsections can be satisfied together without treating actual submissions
+as mandatory: the constitutional duty is to provide an opportunity. -/
+def section154_compliant_affected_draft : IntergovernmentalMunicipalSupport where
+  nationalGovernmentUsesLegislativeMeasures := True
+  nationalGovernmentUsesOtherMeasures := True
+  provincialGovernmentUsesLegislativeMeasures := True
+  provincialGovernmentUsesOtherMeasures := True
+  capacityToManageOwnAffairsSupportedAndStrengthened := True
+  capacityToExercisePowersSupportedAndStrengthened := True
+  capacityToPerformFunctionsSupportedAndStrengthened := True
+  draftAffectsLocalGovernmentStatusInstitutionsPowersOrFunctions := True
+  draftPublishedForPublicComment := True
+  draftPublishedBeforeIntroduction := True
+  organisedLocalGovernmentHasOpportunityToMakeRepresentations := True
+  municipalitiesHaveOpportunityToMakeRepresentations := True
+  otherInterestedPersonsHaveOpportunityToMakeRepresentations := True
+
+theorem section154_compliant_affected_draft_is_valid :
+    section154_compliant_affected_draft.compliant := by
+  simp [IntergovernmentalMunicipalSupport.compliant,
+    section154_compliant_affected_draft]
+
+/-- Each independent support/capacity limb in subsection (1) is necessary
+to the modelled cumulative duty. -/
+def section154_missing_national_legislative_measure :=
+  { section154_compliant_affected_draft with
+    nationalGovernmentUsesLegislativeMeasures := False }
+
+theorem section154_missing_national_legislative_measure_is_invalid :
+    ¬ section154_missing_national_legislative_measure.compliant := by
+  simp [IntergovernmentalMunicipalSupport.compliant,
+    section154_missing_national_legislative_measure,
+    section154_compliant_affected_draft]
+
+def section154_missing_national_other_measure :=
+  { section154_compliant_affected_draft with
+    nationalGovernmentUsesOtherMeasures := False }
+
+theorem section154_missing_national_other_measure_is_invalid :
+    ¬ section154_missing_national_other_measure.compliant := by
+  simp [IntergovernmentalMunicipalSupport.compliant,
+    section154_missing_national_other_measure,
+    section154_compliant_affected_draft]
+
+def section154_missing_provincial_legislative_measure :=
+  { section154_compliant_affected_draft with
+    provincialGovernmentUsesLegislativeMeasures := False }
+
+theorem section154_missing_provincial_legislative_measure_is_invalid :
+    ¬ section154_missing_provincial_legislative_measure.compliant := by
+  simp [IntergovernmentalMunicipalSupport.compliant,
+    section154_missing_provincial_legislative_measure,
+    section154_compliant_affected_draft]
+
+def section154_missing_provincial_other_measure :=
+  { section154_compliant_affected_draft with
+    provincialGovernmentUsesOtherMeasures := False }
+
+theorem section154_missing_provincial_other_measure_is_invalid :
+    ¬ section154_missing_provincial_other_measure.compliant := by
+  simp [IntergovernmentalMunicipalSupport.compliant,
+    section154_missing_provincial_other_measure,
+    section154_compliant_affected_draft]
+
+def section154_missing_manage_own_affairs_capacity :=
+  { section154_compliant_affected_draft with
+    capacityToManageOwnAffairsSupportedAndStrengthened := False }
+
+theorem section154_missing_manage_own_affairs_capacity_is_invalid :
+    ¬ section154_missing_manage_own_affairs_capacity.compliant := by
+  simp [IntergovernmentalMunicipalSupport.compliant,
+    section154_missing_manage_own_affairs_capacity,
+    section154_compliant_affected_draft]
+
+def section154_missing_exercise_powers_capacity :=
+  { section154_compliant_affected_draft with
+    capacityToExercisePowersSupportedAndStrengthened := False }
+
+theorem section154_missing_exercise_powers_capacity_is_invalid :
+    ¬ section154_missing_exercise_powers_capacity.compliant := by
+  simp [IntergovernmentalMunicipalSupport.compliant,
+    section154_missing_exercise_powers_capacity,
+    section154_compliant_affected_draft]
+
+def section154_missing_perform_functions_capacity :=
+  { section154_compliant_affected_draft with
+    capacityToPerformFunctionsSupportedAndStrengthened := False }
+
+theorem section154_missing_perform_functions_capacity_is_invalid :
+    ¬ section154_missing_perform_functions_capacity.compliant := by
+  simp [IntergovernmentalMunicipalSupport.compliant,
+    section154_missing_perform_functions_capacity,
+    section154_compliant_affected_draft]
+
+/-- Each representation opportunity is separately required; the Constitution
+does not require that a representation actually be submitted. -/
+def section154_no_organised_local_government_opportunity :=
+  { section154_compliant_affected_draft with
+    organisedLocalGovernmentHasOpportunityToMakeRepresentations := False }
+
+theorem section154_no_organised_local_government_opportunity_is_invalid :
+    ¬ section154_no_organised_local_government_opportunity.compliant := by
+  simp [IntergovernmentalMunicipalSupport.compliant,
+    section154_no_organised_local_government_opportunity,
+    section154_compliant_affected_draft]
+
+def section154_no_municipalities_opportunity :=
+  { section154_compliant_affected_draft with
+    municipalitiesHaveOpportunityToMakeRepresentations := False }
+
+theorem section154_no_municipalities_opportunity_is_invalid :
+    ¬ section154_no_municipalities_opportunity.compliant := by
+  simp [IntergovernmentalMunicipalSupport.compliant,
+    section154_no_municipalities_opportunity,
+    section154_compliant_affected_draft]
+
+def section154_no_other_interested_persons_opportunity :=
+  { section154_compliant_affected_draft with
+    otherInterestedPersonsHaveOpportunityToMakeRepresentations := False }
+
+theorem section154_no_other_interested_persons_opportunity_is_invalid :
+    ¬ section154_no_other_interested_persons_opportunity.compliant := by
+  simp [IntergovernmentalMunicipalSupport.compliant,
+    section154_no_other_interested_persons_opportunity,
+    section154_compliant_affected_draft]
+
+def section154_affected_draft_not_published :=
+  { section154_compliant_affected_draft with
+    draftPublishedForPublicComment := False }
+
+theorem section154_affected_draft_not_published_is_invalid :
+    ¬ section154_affected_draft_not_published.compliant := by
+  simp [IntergovernmentalMunicipalSupport.compliant,
+    section154_affected_draft_not_published,
+    section154_compliant_affected_draft]
+
+def section154_affected_draft_not_published_before_introduction :=
+  { section154_compliant_affected_draft with
+    draftPublishedBeforeIntroduction := False }
+
+theorem section154_affected_draft_not_published_before_introduction_is_invalid :
+    ¬ section154_affected_draft_not_published_before_introduction.compliant := by
+  simp [IntergovernmentalMunicipalSupport.compliant,
+    section154_affected_draft_not_published_before_introduction,
+    section154_compliant_affected_draft]
+
 /-- Section 156: municipal administration of Part B Schedule 4/5 matters
 and matters assigned by national or provincial legislation. -/
 inductive MunicipalCompetenceBasis where
