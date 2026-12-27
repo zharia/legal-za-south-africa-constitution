@@ -2127,6 +2127,79 @@ theorem section83_promotion_of_republic_advancement_is_independent :
     Section83UnityAndAdvancementDuties.valid,
     section83_omits_republic_advancement_duty_countermodel]
 
+/-- EFF v Speaker (2016) held that the President's section 83(b) duty
+includes compliance with binding Public Protector remedial action issued
+under section 182(1)(c), read with the protection in section 181(3). This
+bounded model does not encode the full remedial-action jurisdiction. -/
+structure Section83PublicProtectorRemedialAction where
+  remedialActionIsBinding : Prop
+  remedialActionIssuedUnderSection182_1_c : Prop
+  presidentCompliesWithRemedialAction : Prop
+
+def Section83PublicProtectorRemedialAction.valid
+    (a : Section83PublicProtectorRemedialAction) : Prop :=
+  (a.remedialActionIsBinding ∧ a.remedialActionIssuedUnderSection182_1_c) →
+    a.presidentCompliesWithRemedialAction
+
+theorem section83_binding_public_protector_remedial_action_must_be_obeyed
+    (a : Section83PublicProtectorRemedialAction)
+    (h : a.valid)
+    (hBinding : a.remedialActionIsBinding)
+    (hIssued : a.remedialActionIssuedUnderSection182_1_c) :
+    a.presidentCompliesWithRemedialAction :=
+  h ⟨hBinding, hIssued⟩
+
+def section83_invalid_noncompliance_with_binding_public_protector_action :
+    Section83PublicProtectorRemedialAction where
+  remedialActionIsBinding := True
+  remedialActionIssuedUnderSection182_1_c := True
+  presidentCompliesWithRemedialAction := False
+
+theorem section83_noncompliance_with_binding_public_protector_action_is_invalid :
+    ¬ section83_invalid_noncompliance_with_binding_public_protector_action.valid := by
+  simp [Section83PublicProtectorRemedialAction.valid,
+    section83_invalid_noncompliance_with_binding_public_protector_action]
+
+/-- EFF v Speaker (2016), para 26, distinguishes the interpretive content
+of section 83(c) from a universal checklist. Unity concerns conduct or
+statements capable of bringing people together and healing past divisions;
+advancement concerns conduct or statements with wide-ranging implications
+for the Republic. The Court expressly left the trigger to case-specific
+determination and did not lay down a general test. These are interpretive
+guideposts, not cumulative jurisdictional elements for every presidential act. -/
+structure Section83UnityAdvancementInterpretation where
+  unityConcernsBringingPeopleTogetherAndHealingPastDivisions : Prop
+  advancementConcernsWideRangingImplicationsForRepublic : Prop
+  triggerRequiresCaseSpecificDetermination : Prop
+  noGeneralTriggerTestLaidDown : Prop
+
+def Section83UnityAdvancementInterpretation.recorded
+    (i : Section83UnityAdvancementInterpretation) : Prop :=
+  i.unityConcernsBringingPeopleTogetherAndHealingPastDivisions ∧
+  i.advancementConcernsWideRangingImplicationsForRepublic ∧
+  i.triggerRequiresCaseSpecificDetermination ∧
+  i.noGeneralTriggerTestLaidDown
+
+def section83_EFF_interpretive_guideposts :
+    Section83UnityAdvancementInterpretation where
+  unityConcernsBringingPeopleTogetherAndHealingPastDivisions := True
+  advancementConcernsWideRangingImplicationsForRepublic := True
+  triggerRequiresCaseSpecificDetermination := True
+  noGeneralTriggerTestLaidDown := True
+
+theorem section83_EFF_interpretive_guideposts_are_recorded :
+    section83_EFF_interpretive_guideposts.recorded := by
+  simp [Section83UnityAdvancementInterpretation.recorded,
+    section83_EFF_interpretive_guideposts]
+
+theorem section83_c_trigger_is_case_specific :
+    section83_EFF_interpretive_guideposts.triggerRequiresCaseSpecificDetermination :=
+  section83_EFF_interpretive_guideposts_are_recorded.2.2.1
+
+theorem section83_c_has_no_general_trigger_test :
+    section83_EFF_interpretive_guideposts.noGeneralTriggerTestLaidDown :=
+  section83_EFF_interpretive_guideposts_are_recorded.2.2.2
+
 /-- Section 84(2): all eleven listed presidential responsibility classes are
 retained as a finite enumeration. -/
 theorem section84_enumerated_functions_are_eleven :
