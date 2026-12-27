@@ -10395,3 +10395,13 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 - Chapter 6 now stands at 153 MODELLED / 135 PARTIAL of 288 numbered records. Numbered-clause inventory: 951 MODELLED / 628 PARTIAL of 1,579. Semantic register: 992 MODELLED / 628 PARTIAL / 80 UNASSESSED of 1,700.
 - Section 126 remains HISTORICAL_SOURCE_ONLY. Actual enabling Acts, agreements, proclamations and factual validity of any particular assignment remain external.
 - Next target: Section 127, provincial Premiers' powers and functions.
+
+
+## 27 December 2026 — Section 127 authority-domain correction
+
+- Review of the existing Section 127 model found a scope defect: the exercise type represented only the six subsection (2) functions, which inadvertently made that closed list constrain the broader subsection (1) universe of powers and functions entrusted by the Constitution or legislation.
+- Introduced PremierFunctionAuthority, separating an enumerated subsection (2) function from another constitutionally or legislatively entrusted function. The general source requirement applies to both; the national-legislation compliance condition remains specific to the referendum function.
+- Added a positive witness for another entrusted function and an exhaustive theorem showing that every constructor in the six-function subsection (2) catalogue is represented.
+- Commit: c7f9d41b64ff6ada79cf429650dcbb5fa9abd70c. Exact-head CI has not yet been confirmed. Section 127 remains PARTIAL pending clause-audit/queue reconciliation, clause-specific proof review and the complete repository verification gate.
+- Section 126's preceding workflow 52130567956 built all 37 Lean targets and passed the source, chapter and coverage checks, but failed the generated coverage-report freshness check at line 116. The report/generator comparison is being reconciled before treating that milestone as verified.
+- Next task remains Section 127; do not advance to Section 128 until all eight Section 127 audit records have clause-specific semantic closure and exact-head CI.
