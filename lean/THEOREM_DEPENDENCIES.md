@@ -3213,3 +3213,29 @@ The model distinguishes the three alternative JSC findings, the two-thirds
 vote of the full National Assembly membership, the President's mandatory
 removal duty after a qualifying resolution, and the separate discretionary
 suspension route requiring both a pending procedure and JSC advice.
+
+
+## Section 178 — Judicial Service Commission
+
+- `section178_valid_composition_is_valid`
+- `section178_required_officeholders_are_present`
+- `section178_membership_numbers_and_thresholds`
+- `section178_one_k_requires_each_division_officeholder_or_validly_designated_alternate`
+- `section178_valid_additional_rules_is_valid`
+- `section178_professional_excess_without_consultation_is_invalid`
+- `section178_three_NCOP_member_tenure_ends_on_joint_replacement_or_vacancy`
+- `section178_four_commission_powers_and_functions`
+- `section178_non_appointment_business_and_advisory_power`
+- `section178_majority_decision_is_valid_proof`
+- `section178_six_decision_requires_majority_of_all_members`
+- `section178_seven_deputy_chief_justice_acts_when_required`
+- `section178_seven_deputy_sca_president_acts_when_required`
+- `section178_judge_president_alternate_is_permitted`
+- `section178_judge_president_alternate_wrong_manner_is_invalid`
+- `section178_judge_president_alternate_without_temporary_inability_is_invalid`
+
+The alternate-category model contains five subsection (8) categories,
+including the Judge President designated under subsection (1)(c). The
+Second, Sixth and Seventeenth Amendment replay rows preserve the successive
+office titles and the specific-Division trigger; they are not collapsed into
+one undated rule.
