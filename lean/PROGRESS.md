@@ -10574,3 +10574,12 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 ### Section 131 CI infrastructure retry
 
 - Workflow 9300 / run 52137339896 did not reach Lean: raw.githubusercontent.com returned HTTP 503 while the runner attempted to install elan. Re-ran the failed job. This is an external toolchain-installation failure, not a formalisation failure; await the retry result before making any source changes or claiming verification.
+
+
+## 27 December 2026 — Section 131 verified and closed
+
+- Section 131 passed exact-head workflow 9297 / run 52137195123 on commit `08c1105835120685aaf1e699f8cd2ddc7d03a031`. All 37 Lean targets built; Chapter 6 audit, source baseline, amendment/schedule guards, generated clause register/report, global semantic totals and remediation-queue parity passed.
+- Closed all six Section 131 clause records. The model covers the absence/inability/vacancy trigger; strict Premier-designated, Council-designated and Speaker succession order; Speaker cessation on legislative designation; full Acting Premier powers; and Schedule 2 oath or solemn affirmation before assumption. Positive witnesses cover all three tiers and both oath forms; bypass, non-member, missing-event and wrong-office countermodels guard the rules.
+- Removed six Section 131 entries from the remediation queue and synchronised the canonical coverage register, Chapter 6 audit, validator, generated narrative and report.
+- New totals: Chapter 6 178 MODELLED / 110 PARTIAL; numbered corpus 976 MODELLED / 603 PARTIAL; semantic register 1,017 MODELLED / 603 PARTIAL / 80 UNASSESSED. All classifications remain HISTORICAL_SOURCE_ONLY.
+- Section 132 is the next active unit. Sections 132–136 already have a shared ProvincialExecutiveCouncilGovernance model; next review the MEC-count boundary, per-member appointment/assignment, accountability/reporting, continuity, oath-event and ethics obligations, then add explicit clause proof enforcement and close only after exact-head CI.
