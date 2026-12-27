@@ -5872,6 +5872,30 @@ def ProvincialLegislatureMembership.criminalDisqualificationDoesNotApply
     ¬ m.appealOrAppealPeriodConcluded ∨
     (m.sentenceCompleted ∧ m.yearsSinceSentenceCompleted ≥ 5)
 
+/-- The detailed numeric criminal-record model is not a parallel,
+disconnected predicate: this projection maps the existing membership model
+onto it exactly. A Boolean "more than 12 months" input is represented by the
+least satisfying integer (13) or the greatest non-satisfying integer (12),
+which preserves the strict constitutional boundary. -/
+def ProvincialLegislatureMembership.criminalRecord
+    (m : ProvincialLegislatureMembership) : Section106CriminalRecord where
+  convictionAfterSectionTookEffect := m.convictedAfterSectionTookEffect
+  sentenceMonths := if m.sentenceExceeds12Months then 13 else 12
+  sentenceHasOptionOfFine := ¬ m.sentenceWithoutOptionOfFine
+  conductIsDomesticOrEquivalentForeign :=
+    m.offenceCommittedInRepublicOrEquivalentForeignConduct
+  appealDeterminedOrTimeExpired := m.appealOrAppealPeriodConcluded
+  sentenceCompleted := m.sentenceCompleted
+  yearsSinceSentenceCompleted := m.yearsSinceSentenceCompleted
+
+theorem section106_numeric_criminal_model_refines_integrated_eligibility
+    (m : ProvincialLegislatureMembership) :
+    m.criminalDisqualificationDoesNotApply ↔
+      ¬ m.criminalRecord.disqualified := by
+  simp [ProvincialLegislatureMembership.criminalDisqualificationDoesNotApply,
+    ProvincialLegislatureMembership.criminalRecord,
+    Section106CriminalRecord.disqualified]
+
 def ProvincialLegislatureMembership.eligible
     (m : ProvincialLegislatureMembership) : Prop :=
   m.citizenAndQualifiedToVoteForNationalAssembly ∧
