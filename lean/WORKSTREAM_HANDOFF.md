@@ -2378,3 +2378,12 @@ This entry supersedes the prior statement that Section 127 awaited verification.
 - A source-to-model omission was found in section 128(1): the express candidate class (woman or man) was not represented. Commit `e0fcc8cbe8d2076eb0c6f0480e6f02eb001e3bc4` adds a separate candidate-category predicate, a projection theorem and a negative witness; audit row 128/1 is updated in `2a0e3ba19debc19d5772cf82f1b8fcef69555f9e`.
 - Section 128 remains PARTIAL. Review all three audit rows, confirm all express source conditions and boundary cases, add the Section 128 clause-specific proof requirements to the Chapter 6 validator, then promote the three rows only when complete. Reconcile the canonical coverage, remediation queue, generator/report, progress, milestones and handoff; require exact-head CI before proceeding to Section 129.
 - Continue directly on master. Do not create branches or pull requests. Preserve HISTORICAL_SOURCE_ONLY currency status.
+
+
+## 27 December 2026 — Section 128 close-out candidate; exact-head gate pending
+
+- Section 127 remains closed and verified by workflow 52132037862.
+- Section 128 now has a source-bounded model for every clause condition: candidate class, legislature election and membership, first-sitting/vacancy occasion, Chief Justice date determination, 30-day limit, designated judge, provincial Schedule 3 Part A forum/procedure and valid Chief Justice rules. Independent countermodels reject wrong actor, non-member candidate, out-of-occasion election, non-textual candidate class, wrong Schedule 3 forum, missing designated judge, day 31 and missing Chief Justice date.
+- The Chapter 6 validator now requires the Section 128 proof set clause by clause. All three audit records are MODELLED; queue and canonical coverage are synchronised. Totals: Chapter 6 164/124; numbered corpus 962/617; semantic register 1,003/617/80 (MODELLED/PARTIAL/UNASSESSED).
+- Exact-head workflow 9225 / run 52132689836 was queued on the Section 128 close-out commit. The subsequent progress-ledger update created a newer head, so obtain the newest exact-head run before claiming Section 128 verified. Fix every source, semantic, audit, generator or CI defect; do not weaken guards.
+- Next unit is Section 129, but do not start until Section 128's exact current head passes the full gate. Keep all legal-currency statuses HISTORICAL_SOURCE_ONLY; continue directly on master with no branches or PRs.
