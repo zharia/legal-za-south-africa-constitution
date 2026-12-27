@@ -10069,3 +10069,12 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - Section 84(1) now distinguishes express constitutional/statutory entrustment from the narrow auxiliary-power route: an assigned constitutional/statutory function plus reasonable necessity to fulfil it. Necessity alone and an assigned function without reasonable necessity are rejected by separate countermodels.
 - Chonco [2009] ZACC 25 is integrated at bounded proposition level. The pardon doctrine distinguishes no right to a pardon outcome from the right to a rational, good-faith, lawful, diligent and timely decision; final responsibility remains with the President; preparatory advice is auxiliary, non-binding and bypassable.
 - Section 84 and Section 85 functionary modes are represented as President-alone and collective-with-Cabinet respectively. Both clause audits and the case-law register now link the propositions to Lean declarations. Exact-head CI for the Chonco update remains pending.
+
+
+## 27 December 2026 — Section 85 formalisation close-out
+
+- Section 85's seven clause-audit rows are now MODELLED / HISTORICAL_SOURCE_ONLY. The existing Lean model exhaustively enumerates the five executive-function classes, proves validity equivalent to vesting, collective Cabinet exercise and satisfaction of every enumerated function, and preserves the local exception for national-legislation implementation.
+- Positive witnesses and independent countermodels cover presidential vesting, Cabinet exercise, default implementation, the four other function classes, and the residual function's constitutional/statutory source. The residual function remains conditional rather than a sixth compulsory duty.
+- Chonco [2009] ZACC 25 is linked to Sections 84 and 85: President-alone Head-of-State functions remain distinct from collective national-executive functions exercised with Cabinet. The seven remediation-queue entries have been closed, canonical clause coverage and aggregate validators synchronised.
+- Chapter 5: 24 MODELLED / 73 PARTIAL. Aggregate: 766 MODELLED / 854 PARTIAL / 80 UNASSESSED; numbered clauses: 725 MODELLED / 854 PARTIAL. All legal-currency classifications remain HISTORICAL_SOURCE_ONLY.
+- Next canonical target: Section 86. Exact-head CI for the fully synchronised code, audit, queue, coverage register, generated report and documentation head is pending.
