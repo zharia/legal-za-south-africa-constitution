@@ -10583,3 +10583,11 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 - Removed six Section 131 entries from the remediation queue and synchronised the canonical coverage register, Chapter 6 audit, validator, generated narrative and report.
 - New totals: Chapter 6 178 MODELLED / 110 PARTIAL; numbered corpus 976 MODELLED / 603 PARTIAL; semantic register 1,017 MODELLED / 603 PARTIAL / 80 UNASSESSED. All classifications remain HISTORICAL_SOURCE_ONLY.
 - Section 132 is the next active unit. Sections 132–136 already have a shared ProvincialExecutiveCouncilGovernance model; next review the MEC-count boundary, per-member appointment/assignment, accountability/reporting, continuity, oath-event and ethics obligations, then add explicit clause proof enforcement and close only after exact-head CI.
+
+
+## 27 December 2026 — Sections 132–136 audit hardening
+
+- Reviewed the shared ProvincialExecutiveCouncilGovernance model against the source spans for Sections 132–136. The model binds MEC count, identity, legislature membership, Premier appointment, individual allocation/responsibility/accountability, collective accountability, conditional provincial-constitution compliance, full/regular reporting, transition continuity, Schedule 2 oath events and the individual ethics restrictions.
+- Added a positive ten-MEC witness at the inclusive Section 132(1) upper boundary. The existing four/eleven-member, non-legislator, unappointed and duplicate-identity countermodels remain. Section 132(2) already exposes per-member Premier allocation and the dismissal authority; an individual no-assignment countermodel prevents a council-wide assertion from curing a member-level omission.
+- Added a Section 133(3)(b) countermodel showing that otherwise compliant governance is invalid where full and regular reports are absent. This keeps reporting independent from constitutional compliance and from the conditional provincial-constitution limb.
+- Added clause-specific proof-set enforcement for Sections 132, 133, 134, 135 and 136. All 14 audit declaration references across those sections were checked against the Lean source and are present; the seven affected queue traces were reconciled. These records remain PARTIAL pending exact-head CI and any proof-set corrections.
