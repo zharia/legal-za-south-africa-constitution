@@ -10688,3 +10688,8 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 ### Coverage-report narrative rendering correction
 
 - Workflow 9369 / run 52139841218 passed the Lean build and clause audit but the reproducibility check found that the Section 131 Chapter 6 narrative had been copied into `COVERAGE_REPORT.md` as the generator's JSON-quoted source literal rather than as rendered prose. Replaced it with the decoded narrative string in commit `071f9396643379878918da6f7ca66f752cd3297e`; no source model or classification changed. Exact-head report check pending.
+
+
+### Coverage-report Chapters 5–13 aggregate correction
+
+- The report reproducibility pass then identified the next stale value: Chapters 5–13 contained 556 PARTIAL clause-audit rows, not 562. Recounted the nine chapter audit files directly and corrected the aggregate in commit `01a4ba040c767e6c655214d5634c1c50747c6e39`. This is a documentation-only correction; classifications are unchanged.
