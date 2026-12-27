@@ -10814,3 +10814,9 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 
 - Workflow 9477 again built all 37 Lean targets and passed the Section 1–13 structural checks through Chapter 6. The amendment-register guard then correctly detected that its pinned Section 139 marker still expected the old collapsed `municipalityAdmitsInabilityToMeetObligations` expression after the source model had been decomposed into `Section139RecoveryPlanTrigger`.
 - Updated the amendment-baseline guard to require the new disjunctive trigger and the newly explicit written-notice, Municipal Council receipt, 14-day receipt-based clock, recovery-plan aim and subsection (6) writtenness predicates. No validation was suppressed; the guard now tracks the revised source semantics. Exact-head CI pending.
+
+
+### Section 139 queue parity correction
+
+- Workflow 9481 built all 37 Lean targets and passed the Chapter 6 clause validator, amendment-register markers and preceding repository checks. The remediation-queue parity guard then found one stale declaration trace in Section 139 clause 2 after the cumulative audit refinements.
+- Reconciled all 36 Section 139 queue rows—not merely the individually touched rows—against their canonical clause-audit assessment, proof declarations, unresolved gap and currency status. Exact-head CI pending.
