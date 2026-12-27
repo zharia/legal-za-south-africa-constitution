@@ -232,3 +232,15 @@ Next canonical target: Section 101. Factual evidence, actual NCOP action, detail
 - Exact-head CI is required before treating this commit as validated. Current-law reconciliation, applicable subordinate-legislation inventory, evidence of publication/tabling/approval, binding precedent and independent legal review remain external.
 
 Next canonical target: Section 102, including the distinct majority threshold and consequences for a motion against the Cabinet excluding the President versus a motion against the President.
+
+
+## 27 December 2026 — Section 102 no-confidence formalisation close-out
+
+- Both Section 102 numbered clauses are now MODELLED at source-bounded textual scope. The vote condition is a strict majority of the full National Assembly membership, represented as `votesFor * 2 > totalNationalAssemblyMembers`, with an independent upper bound preventing more affirmative votes than members.
+- The Cabinet-only motion branch requires presidential reconstitution of the Cabinet and does not import the subsection (2) resignation consequences. The presidential motion branch requires separate resignation predicates for the President, every other Cabinet member and Deputy Ministers.
+- Added independent countermodels for omission of the President's resignation, omission of other Cabinet members' resignations, omission of Deputy Ministers' resignations, votes exceeding Assembly membership and a motion with neither valid target. Existing witnesses preserve valid 51/100 examples; the exact-half countermodel preserves the strict-majority boundary.
+- Added a Section 102-specific audit gate, promoted both clause rows, closed both remediation entries, synchronised the generated coverage register/report and updated aggregate guards.
+- Chapter 5: 97 MODELLED / 0 PARTIAL (Sections 83–102). Aggregate semantic inventory: 839 MODELLED / 781 PARTIAL / 80 UNASSESSED (1,700 records). Numbered clauses: 798 MODELLED / 781 PARTIAL. All classifications remain HISTORICAL_SOURCE_ONLY.
+- Exact-head CI is required before treating this close-out as validated. Actual Assembly membership/vote evidence, parliamentary procedure, implementation timing, current-law reconciliation, binding precedent and independent legal review remain external.
+
+Chapter 5's numbered-clause formalisation is now closed at the stated source-bounded scope. The next workstream is Chapter 6, beginning with Section 103; its 288 numbered records remain PARTIAL.

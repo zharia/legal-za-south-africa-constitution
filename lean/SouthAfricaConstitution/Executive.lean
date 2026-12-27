@@ -5583,4 +5583,56 @@ theorem section102_motion_targets_both_categories_is_invalid :
   simp [NationalExecutiveNoConfidence.valid,
     section102_motion_targets_both_categories]
 
+/-- A successful motion against the President is invalid if the President
+does not resign, independently of the other resignation consequences. -/
+def section102_presidential_motion_without_president_resignation :
+    NationalExecutiveNoConfidence :=
+  { section102_valid_presidential_no_confidence with
+    presidentResigns := False }
+
+theorem section102_presidential_motion_without_president_resignation_is_invalid :
+    ¬ section102_presidential_motion_without_president_resignation.valid := by
+  simp [NationalExecutiveNoConfidence.valid,
+    section102_presidential_motion_without_president_resignation,
+    section102_valid_presidential_no_confidence]
+
+/-- A successful motion against the President is invalid if another
+Cabinet member fails to resign, independently of the other consequences. -/
+def section102_presidential_motion_without_other_cabinet_resignation :
+    NationalExecutiveNoConfidence :=
+  { section102_valid_presidential_no_confidence with
+    otherCabinetMembersResign := False }
+
+theorem section102_presidential_motion_without_other_cabinet_resignation_is_invalid :
+    ¬ section102_presidential_motion_without_other_cabinet_resignation.valid := by
+  simp [NationalExecutiveNoConfidence.valid,
+    section102_presidential_motion_without_other_cabinet_resignation,
+    section102_valid_presidential_no_confidence]
+
+/-- A purported majority cannot contain more affirmative votes than
+there are members of the National Assembly. -/
+def section102_votes_exceed_assembly_members :
+    NationalExecutiveNoConfidence :=
+  { section102_valid_cabinet_only_no_confidence with
+    votesFor := 101 }
+
+theorem section102_votes_exceed_assembly_members_is_invalid :
+    ¬ section102_votes_exceed_assembly_members.valid := by
+  simp [NationalExecutiveNoConfidence.valid,
+    section102_votes_exceed_assembly_members,
+    section102_valid_cabinet_only_no_confidence]
+
+/-- A record that targets neither constitutionally specified category is
+not a valid section 102 no-confidence motion. -/
+def section102_motion_without_valid_target :
+    NationalExecutiveNoConfidence :=
+  { section102_valid_cabinet_only_no_confidence with
+    motionTargetsCabinetExcludingPresident := False }
+
+theorem section102_motion_without_valid_target_is_invalid :
+    ¬ section102_motion_without_valid_target.valid := by
+  simp [NationalExecutiveNoConfidence.valid,
+    section102_motion_without_valid_target,
+    section102_valid_cabinet_only_no_confidence]
+
 end SouthAfricaConstitution.Executive

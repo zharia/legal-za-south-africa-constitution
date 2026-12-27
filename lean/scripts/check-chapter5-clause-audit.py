@@ -65,7 +65,7 @@ def main() -> None:
             fail(f"line {line}: source range outside en/05.md")
         if row["source_file"] != "en/05.md":
             fail(f"line {line}: unexpected source file")
-        expected_class = "MODELLED" if row["section"] in ("83", "84", "85", "86", "87", "88", "89", "90", "91", "92", "93", "94", "95", "96", "97", "98", "99", "100", "101") else "PARTIAL"
+        expected_class = "MODELLED" if row["section"] in ("83", "84", "85", "86", "87", "88", "89", "90", "91", "92", "93", "94", "95", "96", "97", "98", "99", "100", "101", "102") else "PARTIAL"
         if row["coverage_class"] != expected_class:
             fail(f"line {line}: expected {expected_class} for section {row['section']}, found {row['coverage_class']}")
         if row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
@@ -559,6 +559,25 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: Section 99 must preserve recipient classes, Act basis, agreement, statutory consistency, proclamation and permissive non-exercise")
+        elif row["section"] == "102":
+            required = {
+                "NationalExecutiveNoConfidence", "NationalExecutiveNoConfidence.valid",
+                "section102_no_confidence_requires_bounded_absolute_majority",
+                "section102_cabinet_no_confidence_requires_reconstitution",
+                "section102_presidential_no_confidence_requires_resignation",
+                "section102_valid_cabinet_only_no_confidence_is_valid",
+                "section102_valid_presidential_no_confidence_is_valid",
+                "section102_exactly_half_votes_is_invalid",
+                "section102_cabinet_motion_without_reconstitution_is_invalid",
+                "section102_presidential_motion_without_deputy_minister_resignation_is_invalid",
+                "section102_presidential_motion_without_president_resignation_is_invalid",
+                "section102_presidential_motion_without_other_cabinet_resignation_is_invalid",
+                "section102_motion_targets_both_categories_is_invalid",
+                "section102_votes_exceed_assembly_members_is_invalid",
+                "section102_motion_without_valid_target_is_invalid",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 102 must preserve the strict full-Assembly majority, separate motion targets and all reconstitution/resignation consequences")
         for declaration in declarations:
             if declaration not in lean_text:
                 fail(f"line {line}: referenced Lean declaration is missing: {declaration}")
@@ -566,9 +585,9 @@ def main() -> None:
     if seen != set(index_by_key):
         fail("audit does not cover the exact indexed Chapter 5 clause set")
     counts = Counter(row["coverage_class"] for row in audit)
-    if counts != Counter({"MODELLED": 95, "PARTIAL": 2}):
+    if counts != Counter({"MODELLED": 97, "PARTIAL": 0}):
         fail(f"unexpected Chapter 5 classification baseline: {counts}")
-    print("Validated all 97 Chapter 5 clauses: 95 modelled (Sections 83–101), 2 partial; historical-source-only.")
+    print("Validated all 97 Chapter 5 clauses: 97 modelled (Sections 83–102); historical-source-only.")
 
 
 if __name__ == "__main__":
