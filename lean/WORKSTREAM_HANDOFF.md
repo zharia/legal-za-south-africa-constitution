@@ -2515,3 +2515,11 @@ This entry supersedes the earlier Section 130 pending-CI notes.
 
 - Section 141's strict-majority, non-empty membership, vote bounds and exclusive target model was already present. Added a Premier-targeted minimum-majority positive witness and a countermodel rejecting mere Council reconstitution when the Premier is the target. Audit rows now distinguish the Council-only and Premier-targeted consequences; per-clause validator and queue entries are updated.
 - Section 141 remains PARTIAL pending exact-head CI. Verify the Section 140 coverage close-out run 9519, then rerun on the latest Section 141 head.
+
+
+## 27 December 2026 — Section 141 close-out candidate; Section 142 next
+
+- Section 141 now has two clause-specific MODELLED audit records and matching canonical coverage rows. The remediation queue no longer contains Section 141. The Lean model distinguishes the two constitutional no-confidence targets and their consequences; both minimum-majority branches and their negative boundaries are covered.
+- Expected exact-head totals: Chapter 6 242 MODELLED / 46 PARTIAL; numbered corpus 1,040 MODELLED / 539 PARTIAL; semantic register 1,081 MODELLED / 539 PARTIAL / 80 UNASSESSED; Chapters 5–13 492 PARTIAL.
+- Run and verify exact-head CI before treating Section 141 as closed. Next work is Section 142, followed by Sections 143–145. The current shared provincial-constitution procedure model is only a starting point: ensure each clause's proof set, conditions and countermodels are individually traced. Then continue Sections 146–150; preserve the missing Section 146 heading defect in the pinned source rather than reconstructing it silently.
+- Continue directly on `master`; no branches or PRs. Preserve `HISTORICAL_SOURCE_ONLY` and separate source-bounded formalisation from current-law and factual/legal review.
