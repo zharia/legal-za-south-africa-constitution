@@ -2853,6 +2853,245 @@ theorem section179_intervention_is_permitted_on_noncompliance :
   simp [ProsecutionDirectiveIntervention.valid,
     section179_directive_breach_with_intervention]
 
+
+/-- Positive constitutional witness for the complete NPA structure and
+mandate in section 179(1)–(4), (6) and (7). External Acts remain opaque
+constitutional dependencies rather than separately modelled instruments. -/
+def section179_valid_national_prosecuting_authority :
+    NationalProsecutingAuthority where
+  singleNationalAuthority := True
+  establishedByNationalLegislation := True
+  nationalDirectorHeadsAuthority := True
+  nationalDirectorAppointedByPresidentAsHeadOfNationalExecutive := True
+  directorsAndProsecutorsProvidedByAct := True
+  directorsAppropriatelyQualified := True
+  directorsResponsibleForSpecificJurisdictionsSubjectToSubsection5 := True
+  mayInstituteCriminalProceedingsForState := True
+  incidentalFunctionsNecessaryToProceedings := True
+  actsWithoutFearFavourOrPrejudice := True
+  justiceMinisterHasFinalResponsibility := True
+  otherMattersDeterminedByNationalLegislation := True
+
+theorem section179_valid_national_prosecuting_authority_is_compliant :
+    section179_valid_national_prosecuting_authority.compliant := by
+  simp [NationalProsecutingAuthority.compliant,
+    section179_valid_national_prosecuting_authority]
+
+def section179_multiple_prosecuting_authorities :
+    NationalProsecutingAuthority :=
+  { section179_valid_national_prosecuting_authority with
+    singleNationalAuthority := False }
+
+theorem section179_multiple_prosecuting_authorities_is_noncompliant :
+    ¬ section179_multiple_prosecuting_authorities.compliant := by
+  simp [NationalProsecutingAuthority.compliant,
+    section179_multiple_prosecuting_authorities,
+    section179_valid_national_prosecuting_authority]
+
+def section179_prosecuting_authority_without_independence :
+    NationalProsecutingAuthority :=
+  { section179_valid_national_prosecuting_authority with
+    actsWithoutFearFavourOrPrejudice := False }
+
+theorem section179_prosecuting_authority_without_independence_is_noncompliant :
+    ¬ section179_prosecuting_authority_without_independence.compliant := by
+  simp [NationalProsecutingAuthority.compliant,
+    section179_prosecuting_authority_without_independence,
+    section179_valid_national_prosecuting_authority]
+
+def section179_prosecuting_authority_without_incidental_functions :
+    NationalProsecutingAuthority :=
+  { section179_valid_national_prosecuting_authority with
+    incidentalFunctionsNecessaryToProceedings := False }
+
+theorem section179_prosecuting_authority_without_incidental_functions_is_noncompliant :
+    ¬ section179_prosecuting_authority_without_incidental_functions.compliant := by
+  simp [NationalProsecutingAuthority.compliant,
+    section179_prosecuting_authority_without_incidental_functions,
+    section179_valid_national_prosecuting_authority]
+
+def section179_unqualified_dpps :
+    NationalProsecutingAuthority :=
+  { section179_valid_national_prosecuting_authority with
+    directorsAppropriatelyQualified := False }
+
+theorem section179_unqualified_dpps_are_noncompliant :
+    ¬ section179_unqualified_dpps.compliant := by
+  simp [NationalProsecutingAuthority.compliant,
+    section179_unqualified_dpps,
+    section179_valid_national_prosecuting_authority]
+
+def section179_dpps_without_specific_jurisdictions :
+    NationalProsecutingAuthority :=
+  { section179_valid_national_prosecuting_authority with
+    directorsResponsibleForSpecificJurisdictionsSubjectToSubsection5 := False }
+
+theorem section179_dpps_without_specific_jurisdictions_are_noncompliant :
+    ¬ section179_dpps_without_specific_jurisdictions.compliant := by
+  simp [NationalProsecutingAuthority.compliant,
+    section179_dpps_without_specific_jurisdictions,
+    section179_valid_national_prosecuting_authority]
+
+def section179_authority_without_final_ministerial_responsibility :
+    NationalProsecutingAuthority :=
+  { section179_valid_national_prosecuting_authority with
+    justiceMinisterHasFinalResponsibility := False }
+
+theorem section179_authority_without_final_ministerial_responsibility_is_noncompliant :
+    ¬ section179_authority_without_final_ministerial_responsibility.compliant := by
+  simp [NationalProsecutingAuthority.compliant,
+    section179_authority_without_final_ministerial_responsibility,
+    section179_valid_national_prosecuting_authority]
+
+def section179_authority_without_residual_legislation :
+    NationalProsecutingAuthority :=
+  { section179_valid_national_prosecuting_authority with
+    otherMattersDeterminedByNationalLegislation := False }
+
+theorem section179_authority_without_residual_legislation_is_noncompliant :
+    ¬ section179_authority_without_residual_legislation.compliant := by
+  simp [NationalProsecutingAuthority.compliant,
+    section179_authority_without_residual_legislation,
+    section179_valid_national_prosecuting_authority]
+
+/-- Positive review witness with consultation and all constitutionally
+required representations taken within the NDPP-specified period. -/
+def section179_review_with_all_representations :
+    NationalDirectorProsecutionPowers where
+  policyDeterminedWithJusticeMinisterConcurrence := True
+  directorsConsultedOnPolicy := True
+  policyDirectivesIssued := True
+  mayInterveneWhenDirectivesNotCompliedWith := True
+  mayReviewDecisionToProsecuteOrNot := True
+  reviewOccurs := True
+  relevantDirectorConsultedForReview := True
+  accusedRepresentationsTaken := True
+  complainantRepresentationsTaken := True
+  otherPartyConsideredRelevant := True
+  otherRelevantPartyRepresentationsTaken := True
+  representationsTakenWithinSpecifiedPeriod := True
+
+theorem section179_review_with_all_representations_is_valid :
+    section179_review_with_all_representations.valid := by
+  simp [NationalDirectorProsecutionPowers.valid,
+    section179_review_with_all_representations]
+
+def section179_review_without_relevant_director_consultation :
+    NationalDirectorProsecutionPowers :=
+  { section179_review_with_all_representations with
+    relevantDirectorConsultedForReview := False }
+
+theorem section179_review_without_relevant_director_consultation_is_invalid :
+    ¬ section179_review_without_relevant_director_consultation.valid := by
+  simp [NationalDirectorProsecutionPowers.valid,
+    section179_review_without_relevant_director_consultation,
+    section179_review_with_all_representations]
+
+def section179_review_without_accused_representations :
+    NationalDirectorProsecutionPowers :=
+  { section179_review_with_all_representations with
+    accusedRepresentationsTaken := False }
+
+theorem section179_review_without_accused_representations_is_invalid :
+    ¬ section179_review_without_accused_representations.valid := by
+  simp [NationalDirectorProsecutionPowers.valid,
+    section179_review_without_accused_representations,
+    section179_review_with_all_representations]
+
+def section179_review_without_complainant_representations :
+    NationalDirectorProsecutionPowers :=
+  { section179_review_with_all_representations with
+    complainantRepresentationsTaken := False }
+
+theorem section179_review_without_complainant_representations_is_invalid :
+    ¬ section179_review_without_complainant_representations.valid := by
+  simp [NationalDirectorProsecutionPowers.valid,
+    section179_review_without_complainant_representations,
+    section179_review_with_all_representations]
+
+def section179_review_outside_ndpp_specified_period :
+    NationalDirectorProsecutionPowers :=
+  { section179_review_with_all_representations with
+    representationsTakenWithinSpecifiedPeriod := False }
+
+theorem section179_review_outside_ndpp_specified_period_is_invalid :
+    ¬ section179_review_outside_ndpp_specified_period.valid := by
+  simp [NationalDirectorProsecutionPowers.valid,
+    section179_review_outside_ndpp_specified_period,
+    section179_review_with_all_representations]
+
+def section179_policy_without_justice_minister_concurrence :
+    NationalDirectorProsecutionPowers :=
+  { section179_policy_functions_without_review with
+    policyDeterminedWithJusticeMinisterConcurrence := False }
+
+theorem section179_policy_without_justice_minister_concurrence_is_invalid :
+    ¬ section179_policy_without_justice_minister_concurrence.valid := by
+  simp [NationalDirectorProsecutionPowers.valid,
+    section179_policy_without_justice_minister_concurrence,
+    section179_policy_functions_without_review]
+
+def section179_policy_without_dpp_consultation :
+    NationalDirectorProsecutionPowers :=
+  { section179_policy_functions_without_review with
+    directorsConsultedOnPolicy := False }
+
+theorem section179_policy_without_dpp_consultation_is_invalid :
+    ¬ section179_policy_without_dpp_consultation.valid := by
+  simp [NationalDirectorProsecutionPowers.valid,
+    section179_policy_without_dpp_consultation,
+    section179_policy_functions_without_review]
+
+def section179_policy_without_directives :
+    NationalDirectorProsecutionPowers :=
+  { section179_policy_functions_without_review with
+    policyDirectivesIssued := False }
+
+theorem section179_policy_without_directives_is_invalid :
+    ¬ section179_policy_without_directives.valid := by
+  simp [NationalDirectorProsecutionPowers.valid,
+    section179_policy_without_directives,
+    section179_policy_functions_without_review]
+
+def section179_process_observes_policy_and_directives :
+    ProsecutionProcessCompliance where
+  prosecutionPolicyObserved := True
+  policyDirectivesObserved := True
+
+theorem section179_process_observes_policy_and_directives_is_valid :
+    section179_process_observes_policy_and_directives.valid := by
+  simp [ProsecutionProcessCompliance.valid,
+    section179_process_observes_policy_and_directives]
+
+def section179_process_ignores_policy :
+    ProsecutionProcessCompliance where
+  prosecutionPolicyObserved := False
+  policyDirectivesObserved := True
+
+theorem section179_process_ignores_policy_is_invalid :
+    ¬ section179_process_ignores_policy.valid := by
+  simp [ProsecutionProcessCompliance.valid, section179_process_ignores_policy]
+
+def section179_process_ignores_directives :
+    ProsecutionProcessCompliance where
+  prosecutionPolicyObserved := True
+  policyDirectivesObserved := False
+
+theorem section179_process_ignores_directives_is_invalid :
+    ¬ section179_process_ignores_directives.valid := by
+  simp [ProsecutionProcessCompliance.valid, section179_process_ignores_directives]
+
+def section179_intervention_without_directive_breach :
+    ProsecutionDirectiveIntervention where
+  ndppHasInterventionPower := True
+  directivesNotCompliedWith := False
+  interventionOccurs := True
+
+theorem section179_intervention_without_directive_breach_is_invalid :
+    ¬ section179_intervention_without_directive.valid := by
+  simp [ProsecutionDirectiveIntervention.valid,
+    section179_intervention_without_directive]
+
 /-- Section 180: national legislation may address judicial training,
 complaints and participation of non-judicial persons in decisions. -/
 structure OtherAdministrationOfJusticeMatters where
