@@ -9934,3 +9934,10 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - Latest exact-head workflow is checking the synchronised code, Chapter 13 audit and coverage generator. The preceding run built Lean and passed the Chapter 12/13 validators but failed at the stale aggregate guard. Do not treat that preceding run as a successful integrated verification.
 - Current aggregate target: 1,700 canonical records = 703 MODELLED, 917 PARTIAL and 80 UNASSESSED; 1,579 numbered clauses = 662 MODELLED and 917 PARTIAL. Chapter 13 remains 73 MODELLED / 39 PARTIAL. All legal-currency classifications remain HISTORICAL_SOURCE_ONLY.
 - Next sequential target: Section 222, after the current exact-head verification is resolved. Sections 222–230 and the remaining partial clauses still require semantic work; then the remaining chapters, schedules/annexures, amendment concordance, current-law and precedent integration, and independent legal review.
+
+## 27 December 2026 — Section 222 reporting obligations
+
+- Revisited the unnumbered Section 222 sentence, which requires regular reporting both to Parliament and to provincial legislatures. The existing conjunction model correctly represented both recipients but had no explicit boundary witnesses.
+- Added a valid reporting witness, a projection theorem exposing both duties, and independent negative witnesses for omission of parliamentary reporting and omission of provincial reporting.
+- Updated the Section 222 unnumbered-source reconciliation record with the full declaration inventory. It remains MODEL_SCOPE_RECONCILED and HISTORICAL_SOURCE_ONLY; the model does not determine reporting frequency in a concrete institutional context or establish actual compliance.
+- The next canonical source provision is Section 223 (Reserve Bank establishment). The current exact-head workflow remains the verification authority; previous workflow failures were documentation-generator drift (stale Chapter 13 counts and stale Chapter 5–13 partial aggregate), not Lean compilation errors. Both report discrepancies have been repaired and a new integrated run is pending.
