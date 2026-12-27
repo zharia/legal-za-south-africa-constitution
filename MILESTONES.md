@@ -5402,3 +5402,12 @@ Sections 213, 214 and 217 were advanced to MODELLED across 25 numbered clause re
 - Updated three Section 220 and nine Section 221 audit/queue records, canonical coverage, Chapter 13 generator and report. The unnumbered Section 221(1A) lead-in remains separately modelled.
 - Chapter 13: 73 MODELLED / 39 PARTIAL. Aggregate: 703 MODELLED / 917 PARTIAL / 80 UNASSESSED. Legal currency remains HISTORICAL_SOURCE_ONLY.
 - Exact-head CI pending. Next target: Section 222.
+
+## 27 December 2026 — Section 213 withdrawal-trigger refinement
+
+- Section 213 now requires a constitutional withdrawal route only when an actual withdrawal occurs; no withdrawal is compelled.
+- Added no-withdrawal, unauthorised-withdrawal, valid appropriation, valid direct-charge and unreasonable-exclusion witnesses.
+- Applied the same conditional trigger to section 226(2) and added an unauthorised-withdrawal countermodel.
+- Updated the five Section 213 audit records and repaired the stale aggregate guard in the coverage generator.
+- Aggregate: 703 MODELLED / 917 PARTIAL / 80 UNASSESSED; numbered clauses: 662 MODELLED / 917 PARTIAL. Legal currency remains HISTORICAL_SOURCE_ONLY.
+- Integrated exact-head verification is pending; the preceding build passed but its aggregate guard failed before repair. Next target: Section 222.
