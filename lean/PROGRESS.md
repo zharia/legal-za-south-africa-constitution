@@ -10092,3 +10092,14 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - The Section 86 audit mappings and validator now require both presidential election branches and the relevant Schedule 3 proof chain. The three remediation entries have been closed; the canonical coverage register, generated report and aggregate guards are synchronised.
 - Chapter 5: 27 MODELLED / 70 PARTIAL. Aggregate: 769 MODELLED / 851 PARTIAL / 80 UNASSESSED; numbered clauses: 728 MODELLED / 851 PARTIAL. All legal-currency classifications remain HISTORICAL_SOURCE_ONLY.
 - Next canonical target: Section 87. Exact-head CI for the synchronised Section 86 code/audit/queue/coverage/report/documentation head is pending.
+
+
+## 27 December 2026 — Sections 87–90 formalisation close-out
+
+- Section 87 is MODELLED: the President must cease National Assembly membership and assume office within five days; the Schedule 2 oath and solemn affirmation are separately witnessed, with the oath-only closing words conditional on oath mode.
+- Section 88 is MODELLED: term commencement and termination events, the two-term ceiling, and exclusion of a partial period after a vacancy-filling election are represented with positive witnesses and countermodels.
+- Section 89 is MODELLED: the three exhaustive removal grounds, two-thirds-of-all-members threshold, permissive removal decision, and benefits/public-office consequences for grounds (a) and (b) are separated and proved. The inability ground does not inherit those subsection (2) consequences.
+- Section 90 is MODELLED: the three activation triggers, four-tier succession order, higher-tier unavailability conditions, provisional Speaker endpoint, Acting President powers, oath/affirmation requirements and same-inter-election-period non-repetition rule are represented. Positive witnesses cover every tier and both oath modes; countermodels reject missing triggers, skipped available tiers and invalid oath reuse.
+- The 16 clause rows across Sections 87–90 are MODELLED / HISTORICAL_SOURCE_ONLY. Their remediation entries have been removed; the Chapter 5 validator, coverage register, generated report and aggregate guards are synchronised.
+- Chapter 5: 43 MODELLED / 54 PARTIAL. Aggregate: 785 MODELLED / 835 PARTIAL / 80 UNASSESSED; numbered clauses: 744 MODELLED / 835 PARTIAL.
+- Next canonical target: Section 91. Exact-head CI for the fully synchronised code/audit/queue/coverage/report/documentation head is pending.

@@ -2109,3 +2109,11 @@ Section 86 is now MODELLED at source-bounded textual scope. The model distinguis
 The three Section 86 audit rows are MODELLED and the three remediation entries have been removed. The two unnumbered amendment-note metadata rows in CLAUSE_COVERAGE remain UNASSESSED; only numbered clauses are promoted. The Chapter 5 validator, clause coverage register, aggregate totals and generated report have been synchronised. Chapter 5: 27 MODELLED / 70 PARTIAL. Aggregate: 769 MODELLED / 851 PARTIAL / 80 UNASSESSED; numbered clauses: 728 MODELLED / 851 PARTIAL. All remain HISTORICAL_SOURCE_ONLY. Exact-head CI for this synchronised documentation head is pending.
 
 Next canonical target: Section 87. Current-law, amendment/commencement, applicable Schedule 3 rule currency, factual election validity, precedent and independent legal review remain external.
+
+## 27 December 2026 — Sections 87–90 close-out and current handoff
+
+Sections 87–90 are now MODELLED at source-bounded textual scope. Section 87 captures the five-day assumption and full oath/affirmation distinction. Section 88 captures term commencement/termination, the two-term limit and vacancy-period exclusion. Section 89 captures the exhaustive grounds, two-thirds threshold, permissive decision and ground-specific consequences. Section 90 captures the four succession tiers, activation conditions, provisional Speaker endpoint, Acting President authority and oath-reuse rules. Each clause has positive/negative witnesses or a direct validity theorem for its normative boundaries.
+
+Sixteen clause-audit rows have been promoted, sixteen remediation entries removed, and the Chapter 5 validator, canonical coverage register, aggregate guard and generated report synchronised. Chapter 5: 43 MODELLED / 54 PARTIAL. Aggregate: 785 MODELLED / 835 PARTIAL / 80 UNASSESSED (1,700 records); numbered clauses: 744 MODELLED / 835 PARTIAL. All remain HISTORICAL_SOURCE_ONLY. Exact-head CI for this synchronised documentation head is pending.
+
+Next canonical target: Section 91. Current-law, amendment/commencement, statutory implementation, factual application, precedent and independent legal review remain external.
