@@ -10092,12 +10092,6 @@ theorem section146_5_provincial_law_prevails_only_when_subsections_2_and_3_do_no
       ¬ c.subsection3GroundApplies :=
   ⟨h.1, h.2.1, h.2.2⟩
 
-theorem section146_subsection2_individual_provincial_ineffectiveness_is_ground :
-    section146_act_law_ground_without_ncop_approval.subsection2GroundApplies := by
-  simp [NationalProvincialConflictTest.subsection2GroundApplies,
-    NationalProvincialConflictTest.subsection2cPurposeApplies,
-    section146_act_law_ground_without_ncop_approval]
-
 /-- An Act-based national law with an established section 146(2) ground
 but no NCOP approval and no deemed approval does not automatically confer
 provincial precedence under subsection (5). -/
@@ -10130,6 +10124,12 @@ def section146_act_law_ground_without_ncop_approval :
   necessityDisputeConcernsSubsection2cPurpose := False
   necessityDisputeComesBeforeCourt := False
   courtGivesDueRegardToNCOPApprovalOrRejection := False
+
+theorem section146_subsection2_individual_provincial_ineffectiveness_is_ground :
+    section146_act_law_ground_without_ncop_approval.subsection2GroundApplies := by
+  simp [NationalProvincialConflictTest.subsection2GroundApplies,
+    NationalProvincialConflictTest.subsection2cPurposeApplies,
+    section146_act_law_ground_without_ncop_approval]
 
 theorem section146_missing_ncop_approval_is_not_itself_provincial_precedence :
     section146_act_law_ground_without_ncop_approval.precedenceGroundApplies ∧
