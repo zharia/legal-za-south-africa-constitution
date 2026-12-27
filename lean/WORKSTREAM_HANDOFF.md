@@ -2447,3 +2447,9 @@ This entry supersedes the earlier Section 130 pending-CI notes.
 
 - Additional witnesses now cover both permitted subsection (3)(b) set-aside actors, absence of exceptional circumstances, the subsection (4) dissolution package, both subsection (5)(b)/(c) branches, and subsection (7) national substitution. Audit, validator and queue have been extended for the affected rows.
 - Latest code/audit/validator/queue changes require a new exact-head Lean run. Section 139 remains PARTIAL; do not promote it on the basis of local theorem additions alone.
+
+
+### Section 139 writtenness/purpose refinement
+
+- The model now explicitly requires written dissolution notices under subsection (3), written intervention notices under subsection (6), a recovery plan aimed at securing basic-services/financial-commitments capacity under subsection (5)(a), and continued-functioning purposes for subsection (4) and (5)(b) measures.
+- Projection theorems and negative witnesses have been added; audit, validator and queue traces have been updated. The Section 139(6) positive seven-day witness now includes writtenness and the recovery-plan aim. Await exact-head CI before any promotion.
