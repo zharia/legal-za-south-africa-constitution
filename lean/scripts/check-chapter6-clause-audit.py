@@ -73,7 +73,7 @@ def main() -> None:
             fail(f"line {line}: source range outside en/06.md")
         if row["source_file"] != "en/06.md":
             fail(f"line {line}: unexpected source file")
-        expected_class = "MODELLED" if row["section"] in ("103", "104", "105", "106", "107", "108", "109", "110", "111", "112", "113", "114", "115", "116", "117", "118", "119", "120", "121", "122", "123", "124", "125", "126", "127", "128", "129", "130", "131", "132", "133", "134", "135", "136", "137", "138", "139", "140", "141", "142", "143", "144", "145", "146", "147") else "PARTIAL"
+        expected_class = "MODELLED" if row["section"] in ("103", "104", "105", "106", "107", "108", "109", "110", "111", "112", "113", "114", "115", "116", "117", "118", "119", "120", "121", "122", "123", "124", "125", "126", "127", "128", "129", "130", "131", "132", "133", "134", "135", "136", "137", "138", "139", "140", "141", "142", "143", "144", "145", "146", "147", "148", "149", "150") else "PARTIAL"
         if row["coverage_class"] != expected_class:
             fail(f"line {line}: expected {expected_class} for section {row['section']}, found {row['coverage_class']}")
         declarations = [d.strip() for d in row["lean_declarations"].split(";") if d.strip()]
@@ -421,6 +421,33 @@ def main() -> None:
                         "section138_assignment_to_nonmember_is_invalid"}
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: Section 138 is missing temporary-assignment trigger, actor-eligibility or function-identity proof coverage")
+        if row["section"] == "148":
+            required = {"ConflictResolutionPrinciples.compliant",
+                        "section148_unresolved_conflict_gives_precedence_to_national_law",
+                        "section148_unresolved_conflict_dispute_is_compliant",
+                        "section148_unrelated_unresolvable_dispute_is_compliant",
+                        "section148_conflict_dispute_resolvable_is_compliant"}
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 148 is missing its conflict-specific unresolved-dispute proof coverage")
+        if row["section"] == "149":
+            required = {"ConflictResolutionPrinciples.compliant",
+                        "section149_precedence_does_not_invalidate_other_legislation",
+                        "section149_precedence_makes_other_legislation_inoperative_while_conflict_remains",
+                        "section149_other_legislation_inoperative_only_while_conflict_remains",
+                        "section149_precedence_with_continuing_conflict_is_compliant",
+                        "section149_precedence_invalidates_other_legislation_is_invalid",
+                        "section149_inoperability_after_conflict_ends_is_invalid",
+                        "section149_conflict_remains_but_other_not_inoperative_is_invalid"}
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 149 is missing its non-invalidation or temporary-inoperability proof coverage")
+        if row["section"] == "150":
+            required = {"ConflictResolutionPrinciples.compliant",
+                        "section150_court_prefers_reasonable_conflict_avoiding_interpretation",
+                        "section150_reasonable_conflict_avoiding_interpretation_is_compliant",
+                        "section150_no_reasonable_conflict_avoiding_interpretation_is_compliant",
+                        "section150_court_does_not_choose_reasonable_interpretation_is_invalid"}
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 150 is missing its conflict-avoiding interpretation proof coverage")
         if row["section"] == "147":
             required_by_clause = {
                 "1": {"OtherNationalProvincialConflict.valid",
@@ -1405,7 +1432,7 @@ def main() -> None:
 
     if seen != set(index_by_key):
         fail("audit does not cover the exact indexed Chapter 6 clause set")
-    print("Validated all 288 Chapter 6 clauses: 285 modelled (Sections 103–147), 3 partial; historical-source-only.")
+    print("Validated all 288 Chapter 6 clauses: 288 modelled (Sections 103–150), 0 partial; historical-source-only.")
 
 
 if __name__ == "__main__":
