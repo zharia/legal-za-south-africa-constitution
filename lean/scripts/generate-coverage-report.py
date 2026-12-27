@@ -425,6 +425,9 @@ def main() -> None:
             raise SystemExit("COVERAGE_REPORT.md is missing; run scripts/generate-coverage-report.py")
         actual = OUTPUT.read_text(encoding="utf-8")
         if actual != expected:
+            print("BEGIN_GENERATED_COVERAGE_REPORT")
+            print(expected, end="")
+            print("END_GENERATED_COVERAGE_REPORT")
             expected_lines = expected.splitlines()
             actual_lines = actual.splitlines()
             first_difference = next(
