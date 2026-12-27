@@ -5425,3 +5425,10 @@ Sections 213, 214 and 217 were advanced to MODELLED across 25 numbered clause re
 - Added a positive witness and three independent negative boundary cases.
 - Updated Chapter 13 audit, remediation, canonical coverage, generator and report. Legal currency remains HISTORICAL_SOURCE_ONLY.
 - Chapter 13: 74 MODELLED / 38 PARTIAL. Aggregate: 704 MODELLED / 916 PARTIAL / 80 UNASSESSED. Next target: Section 224; exact-head CI pending.
+
+## 27 December 2026 — Section 224 source-bounded completion
+
+- Formalised the Reserve Bank's primary object as currency-value protection in the interest of balanced and sustainable growth.
+- Bound independent performance of functions to pursuit of the primary object and separately required regular consultation with the responsible Cabinet member.
+- Added a compliant witness and five independent omission/scope countermodels. Updated audit, queue, canonical coverage, generator and report.
+- Chapter 13: 76 MODELLED / 36 PARTIAL. Aggregate: 706 MODELLED / 914 PARTIAL / 80 UNASSESSED. Legal currency remains HISTORICAL_SOURCE_ONLY. Next target: Section 225.
