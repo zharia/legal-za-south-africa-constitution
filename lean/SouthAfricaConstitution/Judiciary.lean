@@ -2020,6 +2020,184 @@ theorem section165_4_accessibility_is_a_distinct_required_end :
   simp [JudicialAuthority.compliant,
     section165_4_missing_accessibility_countermodel]
 
+/-- A fully compliant Section 165 witness keeps the six subsections'
+institutional, negative and positive duties distinct. -/
+def section165_compliant_judicial_authority : JudicialAuthority where
+  vestedInCourts := True
+  courtsIndependent := True
+  subjectOnlyToConstitutionAndLaw := True
+  appliesLawImpartiallyWithoutFearFavourOrPrejudice := True
+  noPersonMayInterfereWithCourtFunctioning := True
+  noOrganOfStateMayInterfereWithCourtFunctioning := True
+  organsOfStateUseLegislativeMeasuresToAssistAndProtectCourts := True
+  organsOfStateUseOtherMeasuresToAssistAndProtectCourts := True
+  measuresEnsureJudicialIndependence := True
+  measuresEnsureJudicialImpartiality := True
+  measuresEnsureJudicialDignity := True
+  measuresEnsureJudicialAccessibility := True
+  measuresEnsureJudicialEffectiveness := True
+  courtOrdersBindAllPersonsToWhomTheyApply := True
+  courtOrdersBindAllOrgansOfStateToWhichTheyApply := True
+  chiefJusticeIsHeadOfJudiciary := True
+  chiefJusticeResponsibleForEstablishmentOfNormsAndStandards := True
+  chiefJusticeResponsibleForMonitoringNormsAndStandards := True
+  normsAndStandardsCoverJudicialFunctionsOfAllCourts := True
+
+theorem section165_compliant_judicial_authority_is_valid :
+    section165_compliant_judicial_authority.compliant := by
+  simp [JudicialAuthority.compliant, section165_compliant_judicial_authority]
+
+def section165_judicial_authority_not_vested_in_courts :=
+  { section165_compliant_judicial_authority with vestedInCourts := False }
+
+theorem section165_judicial_authority_not_vested_in_courts_is_invalid :
+    ¬ section165_judicial_authority_not_vested_in_courts.compliant := by
+  simp [JudicialAuthority.compliant,
+    section165_judicial_authority_not_vested_in_courts,
+    section165_compliant_judicial_authority]
+
+def section165_courts_not_independent :=
+  { section165_compliant_judicial_authority with courtsIndependent := False }
+
+theorem section165_courts_not_independent_is_invalid :
+    ¬ section165_courts_not_independent.compliant := by
+  simp [JudicialAuthority.compliant, section165_courts_not_independent,
+    section165_compliant_judicial_authority]
+
+def section165_courts_not_subject_only_to_law :=
+  { section165_compliant_judicial_authority with
+    subjectOnlyToConstitutionAndLaw := False }
+
+theorem section165_courts_not_subject_only_to_law_is_invalid :
+    ¬ section165_courts_not_subject_only_to_law.compliant := by
+  simp [JudicialAuthority.compliant,
+    section165_courts_not_subject_only_to_law,
+    section165_compliant_judicial_authority]
+
+def section165_courts_apply_law_with_favour :=
+  { section165_compliant_judicial_authority with
+    appliesLawImpartiallyWithoutFearFavourOrPrejudice := False }
+
+theorem section165_courts_apply_law_with_favour_is_invalid :
+    ¬ section165_courts_apply_law_with_favour.compliant := by
+  simp [JudicialAuthority.compliant,
+    section165_courts_apply_law_with_favour,
+    section165_compliant_judicial_authority]
+
+def section165_person_interferes_with_courts :=
+  { section165_compliant_judicial_authority with
+    noPersonMayInterfereWithCourtFunctioning := False }
+
+theorem section165_person_interference_is_invalid :
+    ¬ section165_person_interferes_with_courts.compliant := by
+  simp [JudicialAuthority.compliant, section165_person_interferes_with_courts,
+    section165_compliant_judicial_authority]
+
+def section165_state_organ_interferes_with_courts :=
+  { section165_compliant_judicial_authority with
+    noOrganOfStateMayInterfereWithCourtFunctioning := False }
+
+theorem section165_state_organ_interference_is_invalid :
+    ¬ section165_state_organ_interferes_with_courts.compliant := by
+  simp [JudicialAuthority.compliant, section165_state_organ_interferes_with_courts,
+    section165_compliant_judicial_authority]
+
+def section165_state_omits_legislative_support :=
+  { section165_compliant_judicial_authority with
+    organsOfStateUseLegislativeMeasuresToAssistAndProtectCourts := False }
+
+theorem section165_state_omits_legislative_support_is_invalid :
+    ¬ section165_state_omits_legislative_support.compliant := by
+  simp [JudicialAuthority.compliant, section165_state_omits_legislative_support,
+    section165_compliant_judicial_authority]
+
+def section165_state_omits_other_support :=
+  { section165_compliant_judicial_authority with
+    organsOfStateUseOtherMeasuresToAssistAndProtectCourts := False }
+
+theorem section165_state_omits_other_support_is_invalid :
+    ¬ section165_state_omits_other_support.compliant := by
+  simp [JudicialAuthority.compliant, section165_state_omits_other_support,
+    section165_compliant_judicial_authority]
+
+def section165_state_measures_omit_independence :=
+  { section165_compliant_judicial_authority with
+    measuresEnsureJudicialIndependence := False }
+
+theorem section165_state_measures_omit_independence_is_invalid :
+    ¬ section165_state_measures_omit_independence.compliant := by
+  simp [JudicialAuthority.compliant,
+    section165_state_measures_omit_independence,
+    section165_compliant_judicial_authority]
+
+def section165_state_measures_omit_impartiality :=
+  { section165_compliant_judicial_authority with
+    measuresEnsureJudicialImpartiality := False }
+
+theorem section165_state_measures_omit_impartiality_is_invalid :
+    ¬ section165_state_measures_omit_impartiality.compliant := by
+  simp [JudicialAuthority.compliant,
+    section165_state_measures_omit_impartiality,
+    section165_compliant_judicial_authority]
+
+def section165_state_measures_omit_dignity :=
+  { section165_compliant_judicial_authority with
+    measuresEnsureJudicialDignity := False }
+
+theorem section165_state_measures_omit_dignity_is_invalid :
+    ¬ section165_state_measures_omit_dignity.compliant := by
+  simp [JudicialAuthority.compliant, section165_state_measures_omit_dignity,
+    section165_compliant_judicial_authority]
+
+def section165_state_measures_omit_effectiveness :=
+  { section165_compliant_judicial_authority with
+    measuresEnsureJudicialEffectiveness := False }
+
+theorem section165_state_measures_omit_effectiveness_is_invalid :
+    ¬ section165_state_measures_omit_effectiveness.compliant := by
+  simp [JudicialAuthority.compliant,
+    section165_state_measures_omit_effectiveness,
+    section165_compliant_judicial_authority]
+
+def section165_court_order_not_binding_on_persons :=
+  { section165_compliant_judicial_authority with
+    courtOrdersBindAllPersonsToWhomTheyApply := False }
+
+theorem section165_court_order_not_binding_on_persons_is_invalid :
+    ¬ section165_court_order_not_binding_on_persons.compliant := by
+  simp [JudicialAuthority.compliant,
+    section165_court_order_not_binding_on_persons,
+    section165_compliant_judicial_authority]
+
+def section165_court_order_not_binding_on_state_organs :=
+  { section165_compliant_judicial_authority with
+    courtOrdersBindAllOrgansOfStateToWhichTheyApply := False }
+
+theorem section165_court_order_not_binding_on_state_organs_is_invalid :
+    ¬ section165_court_order_not_binding_on_state_organs.compliant := by
+  simp [JudicialAuthority.compliant,
+    section165_court_order_not_binding_on_state_organs,
+    section165_compliant_judicial_authority]
+
+def section165_chief_justice_not_head :=
+  { section165_compliant_judicial_authority with
+    chiefJusticeIsHeadOfJudiciary := False }
+
+theorem section165_chief_justice_not_head_is_invalid :
+    ¬ section165_chief_justice_not_head.compliant := by
+  simp [JudicialAuthority.compliant, section165_chief_justice_not_head,
+    section165_compliant_judicial_authority]
+
+def section165_chief_justice_not_monitoring_norms :=
+  { section165_compliant_judicial_authority with
+    chiefJusticeResponsibleForMonitoringNormsAndStandards := False }
+
+theorem section165_chief_justice_not_monitoring_norms_is_invalid :
+    ¬ section165_chief_justice_not_monitoring_norms.compliant := by
+  simp [JudicialAuthority.compliant,
+    section165_chief_justice_not_monitoring_norms,
+    section165_compliant_judicial_authority]
+
 /-- Section 166: all five court classes are explicitly enumerated. -/
 theorem section166_five_constitutional_court_classes_are_enumerated :
     constitutionallyRecognisedCourtTypes =
