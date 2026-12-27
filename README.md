@@ -16,7 +16,7 @@
 
 ---
 
-> **Formalisation continuation:** the current state, verified baseline, ordered remaining work and explicit next task are maintained in the [workstream handoff](lean/WORKSTREAM_HANDOFF.md). The handoff is the authoritative restart point. The sequential source pass has advanced through section 126; sections 125–126 are closed at clause level. Section 127 (Powers and functions of Premiers) is the active task. Continue in constitutional order through the remaining provisions, schedules and annexures without waiting for another prompt.
+> **Formalisation continuation:** the current state, verified baseline, ordered remaining work and explicit next task are maintained in the [workstream handoff](lean/WORKSTREAM_HANDOFF.md). The handoff is the authoritative restart point. The sequential source pass has advanced through section 127; sections 125–127 have clause-level models and audit records, with Section 127 awaiting exact-head CI confirmation. Section 128 (Election of Premiers) is next, but must not begin until the Section 127 verification gate passes. Continue in constitutional order through the remaining provisions, schedules and annexures without waiting for another prompt.
 
 ## Welcome
 
