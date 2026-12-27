@@ -5695,3 +5695,10 @@ Chapter 13: 112 MODELLED / 0 PARTIAL. Aggregate: 742 MODELLED / 878 PARTIAL / 80
 - Formalised the separate national-priority routes for provincial-constitution conflicts and Schedule 5 provincial-legislation conflicts, with the Schedule 4 Section 146 cross-reference retained as a mandatory gate.
 - All five Section 147 numbered records are MODELLED, queue-cleared and proof-guarded. Exact-head CI pending.
 - Expected Chapter 6 totals: 285 MODELLED / 3 PARTIAL. Section 148 is next.
+
+
+## 27 December 2026 — Chapter 6 clause-level formalisation completed
+
+- Sections 148–150 are formalised with clause-specific proof coverage. Section 148's trigger, Section 149's non-invalidation and temporary inoperability, and Section 150's interpretive preference each have positive/negative witnesses.
+- All 288 numbered Chapter 6 records (Sections 103–150) are now MODELLED; zero remain PARTIAL. The Section 146 missing heading remains a documented source defect.
+- Exact-head CI pending. Continue at Section 151 in Chapter 7; the rest of the Constitution and schedules remain to be completed.
