@@ -5643,6 +5643,44 @@ theorem section140_unwritten_legal_consequence_decision_is_invalid :
   simp [ProvincialExecutiveDecision.valid,
     section140_unwritten_legal_consequence_decision,
     section140_unwritten_legislative_decision]
+/-- A decision taken under legislation is valid when it is in writing. -/
+def section140_written_legislative_decision : ProvincialExecutiveDecision where
+  decisionTakenInTermsOfLegislation := True
+  decisionHasLegalConsequences := False
+  decisionInWriting := True
+  concernsFunctionAssignedToOtherMEC := False
+  countersignedByAssignedMEC := False
+  subordinateInstrumentsExist := False
+  subordinateInstrumentsPubliclyAccessible := False
+  legislationSpecifiesTabling := False
+  instrumentsTabledAsRequired := False
+  legislationSpecifiesApproval := False
+  instrumentsApprovedAsRequired := False
+
+theorem section140_written_legislative_decision_is_valid :
+    section140_written_legislative_decision.valid := by
+  simp [ProvincialExecutiveDecision.valid, section140_written_legislative_decision]
+
+/-- A decision with legal consequences is valid when it is in writing,
+even where it was not taken under legislation. -/
+def section140_written_legal_consequence_decision : ProvincialExecutiveDecision where
+  decisionTakenInTermsOfLegislation := False
+  decisionHasLegalConsequences := True
+  decisionInWriting := True
+  concernsFunctionAssignedToOtherMEC := False
+  countersignedByAssignedMEC := False
+  subordinateInstrumentsExist := False
+  subordinateInstrumentsPubliclyAccessible := False
+  legislationSpecifiesTabling := False
+  instrumentsTabledAsRequired := False
+  legislationSpecifiesApproval := False
+  instrumentsApprovedAsRequired := False
+
+theorem section140_written_legal_consequence_decision_is_valid :
+    section140_written_legal_consequence_decision.valid := by
+  simp [ProvincialExecutiveDecision.valid,
+    section140_written_legal_consequence_decision]
+
 
 /-- A decision concerning a function assigned to another MEC requires
 that MEC's countersignature. -/
