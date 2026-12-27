@@ -2903,3 +2903,8 @@ Section 177 is provisionally modelled across all five audit records: the three a
 ## Active work — Sections 179–180 (Constitution-only)
 
 The remaining Chapter 8 records are Sections 179 and 180. Section 179 has been decomposed into explicit clause projections for each constitutional function and power, including the mandatory policy/directive duties and discretionary intervention/review route. Review representations are separately projected for the accused, complainant and any other person/party considered relevant. Section 180 now has a distinct threshold for matters concerning administration of justice that are not dealt with in the Constitution; its three listed subject categories are separate permissive examples, not an independent power or a duty to legislate. A negative witness excludes matters already dealt with and matters outside administration of justice. No implementing Act or other instrument is part of this work. Exact-head CI is pending.
+
+
+## 27 December 2026 — Section 179 active
+
+Section 179 is provisionally formalised across eighteen records. The model distinguishes mandatory policy/directive duties from discretionary intervention/review, requires DPP consultation and the prescribed representations when review occurs, and retains the justice Cabinet member's final responsibility. Positive and negative witnesses cover the NPA structure, DPP qualifications/jurisdictions, prosecutorial independence, NDPP appointment, review safeguards and residual legislative reservation. No enacted amendment replay effect targets section 179; external Acts remain out of scope. Exact-head CI is pending.
