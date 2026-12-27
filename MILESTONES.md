@@ -5545,3 +5545,10 @@ Chapter 13: 112 MODELLED / 0 PARTIAL. Aggregate: 742 MODELLED / 878 PARTIAL / 80
 - Section 128 passed exact-head workflow 9230 / run 52132898302: all 37 Lean targets, all Chapter 6 audit rows, generated coverage, global semantic totals and exact remediation-queue parity passed. Section 128's three numbered records are MODELLED.
 - Chapter 6 now stands at 164 MODELLED / 124 PARTIAL. The numbered corpus stands at 962 MODELLED / 617 PARTIAL. The semantic register stands at 1,003 MODELLED / 617 PARTIAL / 80 UNASSESSED.
 - Section 129 is next. Its existing model covers the five-day assumption deadline, Premier-specific Schedule 2 office category, oath/affirmation validity and oath-before-assumption order, with late, mismatched-office and pre-oath countermodels. Complete proof-set enforcement and audit/coverage reconciliation before closure.
+
+
+## 27 December 2026 — Section 129 verified; Section 130 opened
+
+- Section 129 passed exact-head workflow 9247 / run 52133716686: all 37 Lean targets and all repository guards passed. Its one numbered clause is MODELLED with both Schedule 2 oath and solemn-affirmation routes, all six executive-office commitments, correct office category/administering authority, the five-day deadline and oath-before-assumption order.
+- Chapter 6 stands at 165 MODELLED / 123 PARTIAL. The numbered corpus stands at 963 MODELLED / 616 PARTIAL. The semantic register stands at 1,004 MODELLED / 616 PARTIAL / 80 UNASSESSED.
+- Section 130 is the next active provision. Its preliminary model requires stronger linkage between actual removal under subsection (3) and the subsection (4) consequences, plus an exact two-thirds positive removal witness and an inability-ground consequences witness.
