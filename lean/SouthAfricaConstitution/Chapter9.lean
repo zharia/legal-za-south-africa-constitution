@@ -1197,6 +1197,62 @@ theorem section182_accessibility_and_public_reports
     p.reportsOpenToPublicUnlessExceptionalStatutoryConfidentiality := by
   exact ⟨h.2.2.2.2.2.1, h.2.2.2.2.2.2⟩
 
+theorem section182_investigation_power_is_regulated
+    (p : PublicProtectorFunctions) (h : p.compliant) :
+    p.powerToInvestigateImproperStateOrPublicAdministrationConduct ∧
+      p.powersRegulatedByNationalLegislation :=
+  ⟨h.1, h.2.2.2.1⟩
+
+theorem section182_reporting_power_is_regulated
+    (p : PublicProtectorFunctions) (h : p.compliant) :
+    p.powerToReportOnThatConduct ∧ p.powersRegulatedByNationalLegislation :=
+  ⟨h.2.1, h.2.2.2.1⟩
+
+theorem section182_remedial_action_power_is_regulated
+    (p : PublicProtectorFunctions) (h : p.compliant) :
+    p.powerToTakeAppropriateRemedialAction ∧
+      p.powersRegulatedByNationalLegislation :=
+  ⟨h.2.2.1, h.2.2.2.1⟩
+
+theorem section182_accessibility_is_mandatory
+    (p : PublicProtectorFunctions) (h : p.compliant) :
+    p.accessibleToAllPersonsAndCommunities := h.2.2.2.2.2.1
+
+theorem section182_reports_are_public_unless_exceptional_confidentiality
+    (p : PublicProtectorFunctions) (h : p.compliant) :
+    p.reportsOpenToPublicUnlessExceptionalStatutoryConfidentiality :=
+  h.2.2.2.2.2.2
+
+def section182_investigation_outside_constitutional_subject_matter :
+    PublicProtectorInvestigationScope where
+  conductInStateAffairs := False
+  publicAdministrationInAnySphereOfGovernment := False
+  conductAllegedOrSuspected := True
+  conductImproperOrResultsInImproprietyOrPrejudice := True
+  conductIsCourtDecision := False
+  mayInvestigateThisConduct := True
+  investigationActuallyOccurs := False
+
+theorem section182_investigation_requires_state_affairs_or_public_administration :
+    ¬ section182_investigation_outside_constitutional_subject_matter.withinPower := by
+  simp [PublicProtectorInvestigationScope.withinPower,
+    section182_investigation_outside_constitutional_subject_matter]
+
+def section182_non_improper_conduct_investigation_attempt :
+    PublicProtectorInvestigationScope where
+  conductInStateAffairs := True
+  publicAdministrationInAnySphereOfGovernment := False
+  conductAllegedOrSuspected := True
+  conductImproperOrResultsInImproprietyOrPrejudice := False
+  conductIsCourtDecision := False
+  mayInvestigateThisConduct := True
+  investigationActuallyOccurs := False
+
+theorem section182_investigation_requires_impropriety_or_prejudice :
+    ¬ section182_non_improper_conduct_investigation_attempt.withinPower := by
+  simp [PublicProtectorInvestigationScope.withinPower,
+    section182_non_improper_conduct_investigation_attempt]
+
 
 
 theorem section183_seven_year_nonrenewable
