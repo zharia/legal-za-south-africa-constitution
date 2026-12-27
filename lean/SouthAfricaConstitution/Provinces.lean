@@ -4024,7 +4024,7 @@ def section139_no_intervention : ProvincialLocalGovernmentIntervention where
   dissolutionNoticeToCabinetMemberResponsibleForLocalGovernment := False
   dissolutionNoticeToRelevantProvincialLegislature := False
   dissolutionNoticeToNCOP := False
-  daysUntilDissolutionEffective := 0
+  daysFromMunicipalCouncilReceiptUntilDissolutionEffective := 0
   dissolutionSetAsideWithin14Days := False
   budgetOrRevenueApprovalFailure := False
   mandatoryBudgetIntervention := False
@@ -4577,6 +4577,8 @@ theorem section139_dissolution_requires_immediate_notice_and_conditional_14_day_
     i.dissolutionNoticeToRelevantProvincialLegislature ∧
     i.dissolutionNoticeToNCOP ∧
     i.exceptionalCircumstancesWarrantDissolution ∧
+    (i.dissolutionSetAsideWithin14Days ↔
+      (i.setAsideByResponsibleCabinetMember ∨ i.setAsideByMunicipalCouncil)) ∧
     (i.dissolutionSetAsideWithin14Days → ¬ i.dissolutionTakesEffect) ∧
     (¬ i.dissolutionSetAsideWithin14Days →
       i.dissolutionTakesEffect ∧ i.daysFromMunicipalCouncilReceiptUntilDissolutionEffective = 14) := by
@@ -4594,6 +4596,8 @@ theorem section139_dissolution_requires_immediate_notice_and_14_day_period
     i.dissolutionNoticeToRelevantProvincialLegislature ∧
     i.dissolutionNoticeToNCOP ∧
     i.exceptionalCircumstancesWarrantDissolution ∧
+    (i.dissolutionSetAsideWithin14Days ↔
+      (i.setAsideByResponsibleCabinetMember ∨ i.setAsideByMunicipalCouncil)) ∧
     (i.dissolutionSetAsideWithin14Days → ¬ i.dissolutionTakesEffect) ∧
     (¬ i.dissolutionSetAsideWithin14Days →
       i.dissolutionTakesEffect ∧ i.daysFromMunicipalCouncilReceiptUntilDissolutionEffective = 14) :=
@@ -4608,7 +4612,7 @@ theorem section139_3_dissolution_requires_immediate_written_notice_to_all_recipi
     i.dissolutionNoticeToRelevantProvincialLegislature ∧
     i.dissolutionNoticeToNCOP := by
   rcases section139_dissolution_requires_immediate_notice_and_conditional_14_day_effect
-    i h hDissolve with ⟨hImmediate, hCabinet, hLegislature, hNCOP, _, _, _⟩
+    i h hDissolve with ⟨hImmediate, hCabinet, hLegislature, hNCOP, _, _, _, _⟩
   exact ⟨hImmediate, hCabinet, hLegislature, hNCOP⟩
 
 /-- The 14-day dissolution clock is measured from the Municipal Council's
@@ -4618,8 +4622,11 @@ theorem section139_3_dissolution_clock_runs_from_municipal_council_receipt
     (hDissolve : i.dissolvesCouncilUnderExceptionalCircumstances)
     (hNotSetAside : ¬ i.dissolutionSetAsideWithin14Days) :
     i.daysFromMunicipalCouncilReceiptUntilDissolutionEffective = 14 :=
-  (section139_3_dissolution_effective_only_after_fourteen_days_and_no_set_aside
-    i h hDissolve hNotSetAside).2
+  have hDissolution :=
+    section139_dissolution_requires_immediate_notice_and_conditional_14_day_effect
+      i h hDissolve
+  rcases hDissolution with ⟨_, _, _, _, _, _, _, hEffect⟩
+  (hEffect hNotSetAside).2
 
 /-- A set-aside is effective only when made by one of the two actors
 identified in section 139(3)(b). -/
@@ -4628,9 +4635,8 @@ theorem section139_3_set_aside_requires_authorised_actor
     (hDissolve : i.dissolvesCouncilUnderExceptionalCircumstances)
     (hSetAside : i.dissolutionSetAsideWithin14Days) :
     i.setAsideByResponsibleCabinetMember ∨ i.setAsideByMunicipalCouncil := by
-  rcases h with ⟨_, _, _, _, _, hDissolution, _, _, _, _, _, _, _⟩
-  rcases hDissolution hDissolve with
-    ⟨_, _, _, _, _, hActors, _, _⟩
+  rcases section139_dissolution_requires_immediate_notice_and_conditional_14_day_effect
+    i h hDissolve with ⟨_, _, _, _, _, hActors, _, _⟩
   exact hActors.mp hSetAside
 
 theorem section139_3_set_aside_prevents_dissolution_taking_effect
@@ -4648,7 +4654,7 @@ theorem section139_3_dissolution_effective_only_after_fourteen_days_and_no_set_a
     (hNotSetAside : ¬ i.dissolutionSetAsideWithin14Days) :
     i.dissolutionTakesEffect ∧ i.daysFromMunicipalCouncilReceiptUntilDissolutionEffective = 14 := by
   rcases section139_dissolution_requires_immediate_notice_and_conditional_14_day_effect
-    i h hDissolve with ⟨_, _, _, _, _, _, hEffectRule⟩
+    i h hDissolve with ⟨_, _, _, _, _, _, _, hEffectRule⟩
   exact hEffectRule hNotSetAside
 
 theorem section139_budget_failure_requires_mandatory_intervention
