@@ -2838,3 +2838,10 @@ This entry supersedes the earlier Section 130 pending-CI notes.
 - The model covers candidate qualification/fitness and Constitutional Court citizenship; mandatory consideration of broad racial/gender composition; separate senior appointment routes; exact JSC list arithmetic and conditional reasoned supplementation; the continuous four-prior-judge minimum; JSC advice for other-court judges; the constitutional framework for other judicial officers; and Schedule 2 oath/affirmation before functions.
 - Schedule 2 is imported explicitly into the Judiciary module because Section 174(8) names it. The new proof binds judges/acting judges to Schedule 2 item 6(1)–(2), and non-judge judicial officers to item 6(3)'s national-law route without auditing that external law.
 - Eleven Section 174 audit rows are provisionally MODELLED, queue rows removed, Chapter 8 expected 73/51, global expected 1,303/317/80. CI workflow 9958 exposed an import-boundary mismatch; the boundary and theorem-dependency documentation have been updated. The current CI run is the acceptance gate; do not advance to Section 175 until it passes.
+
+
+## 27 December 2026 — Section 174 verified; Section 175 active
+
+- Section 174's eleven numbered records passed exact-head workflow 9975 / run 52170304194. All 37 Lean targets and repository guards passed. The amendment replay, Schedule 2 dependency, canonical coverage, generated report and remediation queue are reconciled.
+- Section 174 is closed. Chapter 8 now stands at 73 MODELLED / 51 PARTIAL; global semantic totals are 1,303 MODELLED / 317 PARTIAL / 80 UNASSESSED.
+- Section 175 is active. It is substituted by section 9 of the Seventeenth Amendment. Continue against the exact amendment text and current constitutional text; preserve the distinction between acting Deputy Chief Justice eligibility and acting Constitutional Court judge eligibility, and between the President's and justice Cabinet member's appointment routes.
