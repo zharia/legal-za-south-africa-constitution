@@ -2506,10 +2506,13 @@ def section131_valid_first_tier_acting_premier : ActingPremierSuccession where
 
 theorem section131_valid_first_tier_acting_premier_is_valid :
     section131_valid_first_tier_acting_premier.valid := by
-  simp [ActingPremierSuccession.valid, ActingPremierSuccession.sourceValid,
-    section131_valid_first_tier_acting_premier,
-    section129_valid_premier_schedule2_oath_event,
-    section129_valid_premier_schedule2_oath_event_is_valid]
+  refine ⟨Or.inl True.intro, True.intro, ?_, True.intro, ?_⟩
+  · simp [ActingPremierSuccession.sourceValid,
+      section131_valid_first_tier_acting_premier]
+  · intro _
+    refine ⟨True.intro, ?_⟩
+    refine ⟨section129_valid_premier_schedule2_oath_event, rfl, rfl, ?_⟩
+    exact section129_valid_premier_schedule2_oath_event_is_valid
 
 /-- The solemn-affirmation alternative is also valid for an Acting
 Premier; section 131(3) does not force the oath form. -/
@@ -2520,12 +2523,14 @@ def section131_valid_first_tier_acting_premier_by_affirmation :
 
 theorem section131_valid_first_tier_acting_premier_by_affirmation_is_valid :
     section131_valid_first_tier_acting_premier_by_affirmation.valid := by
-  simp [ActingPremierSuccession.valid, ActingPremierSuccession.sourceValid,
-    section131_valid_first_tier_acting_premier_by_affirmation,
-    section131_valid_first_tier_acting_premier,
-    section129_valid_premier_schedule2_affirmation_event,
-    section129_valid_premier_schedule2_oath_event,
-    section129_valid_premier_schedule2_affirmation_event_is_valid]
+  refine ⟨Or.inl True.intro, True.intro, ?_, True.intro, ?_⟩
+  · simp [ActingPremierSuccession.sourceValid,
+      section131_valid_first_tier_acting_premier_by_affirmation,
+      section131_valid_first_tier_acting_premier]
+  · intro _
+    refine ⟨True.intro, ?_⟩
+    refine ⟨section129_valid_premier_schedule2_affirmation_event, rfl, rfl, ?_⟩
+    exact section129_valid_premier_schedule2_affirmation_event_is_valid
 
 /-- Assuming the Premier's functions without a Schedule 2 event is
 invalid even if the succession tier itself is otherwise valid. -/
