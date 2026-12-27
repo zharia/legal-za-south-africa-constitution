@@ -65,7 +65,7 @@ def main() -> None:
             fail(f"line {line}: source range outside en/05.md")
         if row["source_file"] != "en/05.md":
             fail(f"line {line}: unexpected source file")
-        expected_class = "MODELLED" if row["section"] in ("83", "84", "85") else "PARTIAL"
+        expected_class = "MODELLED" if row["section"] in ("83", "84", "85", "86") else "PARTIAL"
         if row["coverage_class"] != expected_class:
             fail(f"line {line}: expected {expected_class} for section {row['section']}, found {row['coverage_class']}")
         if row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
@@ -172,17 +172,6 @@ def main() -> None:
                 fail(f"line {line}: section 84 must preserve the broad source-backed power scope and all eleven listed responsibilities")
         elif row["section"] == "85":
             required = {
-                "ExecutiveFunctionaryMode",
-                "section84FunctionaryMode",
-                "section85FunctionaryMode",
-                "section84_functionary_mode_is_president_alone",
-                "section85_functionary_mode_is_collective",
-                "section84_and_section85_functionary_modes_are_distinct",
-            }
-            if not required.issubset(set(declarations)):
-                fail(f"line {line}: Section 85 must preserve its collective Cabinet mode as distinct from Section 84")
-        elif row["section"] == "85":
-            required = {
                 "ExecutiveFunction", "section85ExecutiveFunctions",
                 "section85_executive_functions_are_nodup",
                 "section85_every_executive_function_is_enumerated",
@@ -222,6 +211,30 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: Section 85 must preserve all five executive-function classes, the local implementation exception, and the Section 84/85 functionary boundary")
+        elif row["section"] == "86":
+            required = {
+                "PresidentialElection", "PresidentialElection.valid",
+                "section86_schedule3_presidential_contested_process",
+                "section86_schedule3_presidential_contested_process_is_for_president",
+                "section86_schedule3_presidential_contested_process_is_valid",
+                "section86_first_sitting_contested_election_witness",
+                "section86_first_sitting_contested_election_witness_is_valid",
+                "schedule3_process_forum_and_meeting_binding",
+                "schedule3_process_nomination_chain",
+                "schedule3_process_candidate_eligibility",
+                "schedule3_process_contested_candidate_branch",
+                "schedule3_process_candidate_branches_exclusive",
+                "schedule3_majority_winner_must_be_declared",
+                "schedule3_no_majority_requires_lowest_candidate_elimination",
+                "schedule3_elimination_strictly_decreases_candidate_count",
+                "schedule3_final_two_candidate_tie_requires_meeting_within_seven_days",
+                "section86_candidate_source_category_is_required",
+                "section86_vacancy_time_and_date_are_chief_justice_determined",
+                "section86_vacancy_election_within_deadline_is_valid",
+                "section86_first_sitting_election_is_valid",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 86 must preserve both presidential Schedule 3 election branches and all timing/eligibility boundaries")
         for declaration in declarations:
             if declaration not in lean_text:
                 fail(f"line {line}: referenced Lean declaration is missing: {declaration}")
@@ -229,9 +242,9 @@ def main() -> None:
     if seen != set(index_by_key):
         fail("audit does not cover the exact indexed Chapter 5 clause set")
     counts = Counter(row["coverage_class"] for row in audit)
-    if counts != Counter({"MODELLED": 24, "PARTIAL": 73}):
+    if counts != Counter({"MODELLED": 27, "PARTIAL": 70}):
         fail(f"unexpected Chapter 5 classification baseline: {counts}")
-    print("Validated all 97 Chapter 5 clauses: 24 modelled (Sections 83–85), 73 partial; historical-source-only.")
+    print("Validated all 97 Chapter 5 clauses: 27 modelled (Sections 83–86), 70 partial; historical-source-only.")
 
 
 if __name__ == "__main__":
