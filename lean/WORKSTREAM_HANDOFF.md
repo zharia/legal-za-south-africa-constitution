@@ -2732,3 +2732,8 @@ This entry supersedes the earlier Section 130 pending-CI notes.
 - Exact-head CI has not yet verified this increment. Keep Section 167 as the next task only after the final documentation commit passes all 37 Lean targets, all chapter validators, amendment/source guards, generated-report reproducibility, global semantic totals and remediation-queue parity.
 - All records remain HISTORICAL_SOURCE_ONLY. Current-law currency, amendment/commencement reconciliation, implementing legislation, precedent, real-world court status and independent legal review remain separate work.
 - Continue directly on master; no branches or PRs.
+
+
+### Section 166 CI correction
+
+- Workflow 9835 built all 37 Lean targets and passed the Chapter 8 validator, then failed because generate-coverage-report.py still expected the pre-Section-166 aggregate (1,230/390). Updated that independent baseline to 1,242/378 in commit 10a381f702a09c89589d79836ebff78b9f14dd7a. Run the full exact-head workflow before treating Section 166 as verified.
