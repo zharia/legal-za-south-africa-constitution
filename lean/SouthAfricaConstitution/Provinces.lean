@@ -9842,6 +9842,64 @@ theorem section146_missing_ncop_approval_is_not_itself_provincial_precedence :
     NationalProvincialConflictTest.provincialLawPrevails,
     NationalProvincialConflictTest.noPrecedenceEstablished]
 
+/-- Each of the three subsection 3(a) protected-interest categories is a
+separate typed witness for the prejudice route. -/
+def section146_subsection3_economic_prejudice :
+    NationalProvincialConflictTest :=
+  { section146_act_law_ground_without_ncop_approval with
+    aimedAtPreventingUnreasonableProvincialAction := True
+    provincialInterestPrejudiced := some .economic
+    prejudiceAffectsAnotherProvinceOrCountry := True }
+
+theorem section146_subsection3_economic_prejudice_is_ground :
+    section146_subsection3_economic_prejudice.subsection3GroundApplies := by
+  simp [NationalProvincialConflictTest.subsection3GroundApplies,
+    section146_subsection3_economic_prejudice,
+    section146_act_law_ground_without_ncop_approval]
+
+def section146_subsection3_health_prejudice :
+    NationalProvincialConflictTest :=
+  { section146_subsection3_economic_prejudice with
+    provincialInterestPrejudiced := some .health }
+
+theorem section146_subsection3_health_prejudice_is_ground :
+    section146_subsection3_health_prejudice.subsection3GroundApplies := by
+  simp [NationalProvincialConflictTest.subsection3GroundApplies,
+    section146_subsection3_health_prejudice,
+    section146_subsection3_economic_prejudice,
+    section146_act_law_ground_without_ncop_approval]
+
+def section146_subsection3_security_prejudice :
+    NationalProvincialConflictTest :=
+  { section146_subsection3_economic_prejudice with
+    provincialInterestPrejudiced := some .security }
+
+theorem section146_subsection3_security_prejudice_is_ground :
+    section146_subsection3_security_prejudice.subsection3GroundApplies := by
+  simp [NationalProvincialConflictTest.subsection3GroundApplies,
+    section146_subsection3_security_prejudice,
+    section146_subsection3_economic_prejudice,
+    section146_act_law_ground_without_ncop_approval]
+
+/-- Prejudice confined to the acting province does not satisfy subsection
+3(a), even if the affected interest is economic, health or security. -/
+def section146_subsection3_prejudice_confined_to_acting_province :
+    NationalProvincialConflictTest :=
+  { section146_subsection3_economic_prejudice with
+    prejudiceAffectsAnotherProvinceOrCountry := False }
+
+theorem section146_subsection3_prejudice_confined_to_acting_province_is_not_ground :
+    ¬ section146_subsection3_prejudice_confined_to_acting_province.subsection3GroundApplies := by
+  simp [NationalProvincialConflictTest.subsection3GroundApplies,
+    section146_subsection3_prejudice_confined_to_acting_province,
+    section146_subsection3_economic_prejudice,
+    section146_act_law_ground_without_ncop_approval]
+
+theorem section146_subsection3_prejudice_requires_unreasonable_action_purpose
+    (c : NationalProvincialConflictTest)
+    (h : c.subsection3GroundApplies) :
+    c.aimedAtPreventingUnreasonableProvincialAction := h.1
+
 
 
 /-- A 30-day period cannot create deemed NCOP approval for a law that was
