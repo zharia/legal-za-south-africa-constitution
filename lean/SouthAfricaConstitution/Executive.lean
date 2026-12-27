@@ -441,6 +441,11 @@ def section86_schedule3_presidential_contested_process :
       furtherMeetingUsesProcedureAsFirstMeeting := False
     } }
 
+@[simp] theorem section86_schedule3_presidential_contested_process_is_for_president :
+    section86_schedule3_presidential_contested_process.coveredElection =
+      .nationalAssemblyPresident := by
+  rfl
+
 theorem section86_schedule3_presidential_contested_process_is_valid :
     section86_schedule3_presidential_contested_process.valid := by
   simp [Schedule3ElectionProcess.valid,
