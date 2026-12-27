@@ -260,7 +260,12 @@ def check_chronological_replay_matrix() -> None:
         "ProvincialLocalGovernmentIntervention.valid",
         "section139_dissolution_requires_immediate_notice_and_14_day_period",
         "section139_national_executive_must_intervene_if_province_fails",
-        "i.municipalityAdmitsInabilityToMeetObligations) ∧",
+        "Section139RecoveryPlanTrigger i) ∧",
+        "i.dissolutionNoticeIsWritten ∧",
+        "i.dissolutionNoticeReceivedByMunicipalCouncil ∧",
+        "i.daysFromMunicipalCouncilReceiptUntilDissolutionEffective = 14",
+        "i.recoveryPlanAimsToSecureBasicServicesOrFinancialCommitments ∧",
+        "i.subsection4Or5WrittenNotice ∧",
     ])
 
     # Twelfth Amendment: section 103(3) commenced on publication, while
