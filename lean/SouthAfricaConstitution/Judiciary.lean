@@ -2427,6 +2427,307 @@ theorem section167_constitutional_matter_scope
       m.issueInvolvesProtection ∨ m.issueInvolvesEnforcement) :
     m.isConstitutionalMatter := h hIssue
 
+/-! ## Section 167 concrete witnesses and countermodels -/
+
+/-- A constitutional matter may be decided without invoking the separate
+leave route for other matters. -/
+def section167_valid_constitutional_matter_route : ConstitutionalCourtJurisdiction where
+  highestCourt := True
+  constitutionalMatter := True
+  nonConstitutionalMatter := False
+  leaveGrantedByConstitutionalCourt := False
+  arguablePointOfLawOfGeneralPublicImportance := False
+  oughtToBeConsideredByConstitutionalCourt := False
+  finalDecisionOnOwnJurisdiction := True
+
+theorem section167_valid_constitutional_matter_route_is_within_power :
+    section167_valid_constitutional_matter_route.withinPower := by
+  simp [ConstitutionalCourtJurisdiction.withinPower,
+    section167_valid_constitutional_matter_route]
+
+/-- A non-constitutional matter is within the other-matter route only when
+leave, arguability, general public importance and ought-to-be-considered
+conditions are all present. -/
+def section167_valid_other_matter_route : ConstitutionalCourtJurisdiction where
+  highestCourt := True
+  constitutionalMatter := False
+  nonConstitutionalMatter := True
+  leaveGrantedByConstitutionalCourt := True
+  arguablePointOfLawOfGeneralPublicImportance := True
+  oughtToBeConsideredByConstitutionalCourt := True
+  finalDecisionOnOwnJurisdiction := True
+
+theorem section167_valid_other_matter_route_is_within_power :
+    section167_valid_other_matter_route.withinPower := by
+  simp [ConstitutionalCourtJurisdiction.withinPower,
+    section167_valid_other_matter_route]
+
+def section167_other_matter_without_leave : ConstitutionalCourtJurisdiction where
+  highestCourt := True
+  constitutionalMatter := False
+  nonConstitutionalMatter := True
+  leaveGrantedByConstitutionalCourt := False
+  arguablePointOfLawOfGeneralPublicImportance := True
+  oughtToBeConsideredByConstitutionalCourt := True
+  finalDecisionOnOwnJurisdiction := True
+
+theorem section167_other_matter_without_leave_is_invalid :
+    ¬ section167_other_matter_without_leave.withinPower := by
+  simp [ConstitutionalCourtJurisdiction.withinPower,
+    section167_other_matter_without_leave]
+
+def section167_other_matter_without_arguable_point : ConstitutionalCourtJurisdiction where
+  highestCourt := True
+  constitutionalMatter := False
+  nonConstitutionalMatter := True
+  leaveGrantedByConstitutionalCourt := True
+  arguablePointOfLawOfGeneralPublicImportance := False
+  oughtToBeConsideredByConstitutionalCourt := True
+  finalDecisionOnOwnJurisdiction := True
+
+theorem section167_other_matter_without_arguable_point_is_invalid :
+    ¬ section167_other_matter_without_arguable_point.withinPower := by
+  simp [ConstitutionalCourtJurisdiction.withinPower,
+    section167_other_matter_without_arguable_point]
+
+def section167_other_matter_not_ought_to_be_considered : ConstitutionalCourtJurisdiction where
+  highestCourt := True
+  constitutionalMatter := False
+  nonConstitutionalMatter := True
+  leaveGrantedByConstitutionalCourt := True
+  arguablePointOfLawOfGeneralPublicImportance := True
+  oughtToBeConsideredByConstitutionalCourt := False
+  finalDecisionOnOwnJurisdiction := True
+
+theorem section167_other_matter_not_ought_to_be_considered_is_invalid :
+    ¬ section167_other_matter_not_ought_to_be_considered.withinPower := by
+  simp [ConstitutionalCourtJurisdiction.withinPower,
+    section167_other_matter_not_ought_to_be_considered]
+
+/-- A complete witness supplies each of the six exclusive jurisdiction
+categories, the three final constitutional-decision subjects, both mandatory
+direct routes, and their conditional leave/interests safeguards. -/
+def section167_valid_exclusive_jurisdiction : ConstitutionalCourtExclusiveJurisdiction where
+  onlyConstitutionalCourtMayExerciseListedPowers := True
+  decidesNationalOrProvincialOrganStatusPowersOrFunctionsDisputes := True
+  decidesBillsOnlyUnderSections79Or121 := True
+  decidesApplicationsUnderSections80Or122 := True
+  decidesConstitutionalAmendmentValidity := True
+  decidesParliamentOrPresidentConstitutionalFailure := True
+  certifiesProvincialConstitutionsUnderSection144 := True
+  finalDecisionOnActsOfParliamentConstitutionality := True
+  finalDecisionOnProvincialActsConstitutionality := True
+  finalDecisionOnPresidentialConductConstitutionality := True
+  nationalLegislationOrCourtRulesAllowDirectAccess := True
+  nationalLegislationOrCourtRulesAllowDirectAppeal := True
+  directAccessOccurs := False
+  directAppealOccurs := False
+  directAccessIsInInterestsOfJustice := False
+  directAppealIsInInterestsOfJustice := False
+  leaveGrantedByConstitutionalCourt := False
+
+theorem section167_valid_exclusive_jurisdiction_is_valid :
+    section167_valid_exclusive_jurisdiction.valid := by
+  simp [ConstitutionalCourtExclusiveJurisdiction.valid,
+    section167_valid_exclusive_jurisdiction]
+
+/-- When direct access is exercised, both interests of justice and leave
+are required; the same leave predicate may serve both separately exercised
+routes. -/
+def section167_valid_direct_access_route : ConstitutionalCourtExclusiveJurisdiction where
+  onlyConstitutionalCourtMayExerciseListedPowers := True
+  decidesNationalOrProvincialOrganStatusPowersOrFunctionsDisputes := True
+  decidesBillsOnlyUnderSections79Or121 := True
+  decidesApplicationsUnderSections80Or122 := True
+  decidesConstitutionalAmendmentValidity := True
+  decidesParliamentOrPresidentConstitutionalFailure := True
+  certifiesProvincialConstitutionsUnderSection144 := True
+  finalDecisionOnActsOfParliamentConstitutionality := True
+  finalDecisionOnProvincialActsConstitutionality := True
+  finalDecisionOnPresidentialConductConstitutionality := True
+  nationalLegislationOrCourtRulesAllowDirectAccess := True
+  nationalLegislationOrCourtRulesAllowDirectAppeal := True
+  directAccessOccurs := True
+  directAppealOccurs := False
+  directAccessIsInInterestsOfJustice := True
+  directAppealIsInInterestsOfJustice := False
+  leaveGrantedByConstitutionalCourt := True
+
+theorem section167_valid_direct_access_route_is_valid :
+    section167_valid_direct_access_route.valid := by
+  simp [ConstitutionalCourtExclusiveJurisdiction.valid,
+    section167_valid_direct_access_route]
+
+def section167_valid_direct_appeal_route : ConstitutionalCourtExclusiveJurisdiction where
+  onlyConstitutionalCourtMayExerciseListedPowers := True
+  decidesNationalOrProvincialOrganStatusPowersOrFunctionsDisputes := True
+  decidesBillsOnlyUnderSections79Or121 := True
+  decidesApplicationsUnderSections80Or122 := True
+  decidesConstitutionalAmendmentValidity := True
+  decidesParliamentOrPresidentConstitutionalFailure := True
+  certifiesProvincialConstitutionsUnderSection144 := True
+  finalDecisionOnActsOfParliamentConstitutionality := True
+  finalDecisionOnProvincialActsConstitutionality := True
+  finalDecisionOnPresidentialConductConstitutionality := True
+  nationalLegislationOrCourtRulesAllowDirectAccess := True
+  nationalLegislationOrCourtRulesAllowDirectAppeal := True
+  directAccessOccurs := False
+  directAppealOccurs := True
+  directAccessIsInInterestsOfJustice := False
+  directAppealIsInInterestsOfJustice := True
+  leaveGrantedByConstitutionalCourt := True
+
+theorem section167_valid_direct_appeal_route_is_valid :
+    section167_valid_direct_appeal_route.valid := by
+  simp [ConstitutionalCourtExclusiveJurisdiction.valid,
+    section167_valid_direct_appeal_route]
+
+theorem section167_direct_access_without_interests_of_justice_is_invalid :
+    ¬ { section167_valid_direct_access_route with
+        directAccessIsInInterestsOfJustice := False }.valid := by
+  simp [ConstitutionalCourtExclusiveJurisdiction.valid,
+    section167_valid_direct_access_route]
+
+theorem section167_direct_access_without_leave_is_invalid :
+    ¬ { section167_valid_direct_access_route with
+        leaveGrantedByConstitutionalCourt := False }.valid := by
+  simp [ConstitutionalCourtExclusiveJurisdiction.valid,
+    section167_valid_direct_access_route]
+
+theorem section167_direct_appeal_without_interests_of_justice_is_invalid :
+    ¬ { section167_valid_direct_appeal_route with
+        directAppealIsInInterestsOfJustice := False }.valid := by
+  simp [ConstitutionalCourtExclusiveJurisdiction.valid,
+    section167_valid_direct_appeal_route]
+
+theorem section167_direct_appeal_without_leave_is_invalid :
+    ¬ { section167_valid_direct_appeal_route with
+        leaveGrantedByConstitutionalCourt := False }.valid := by
+  simp [ConstitutionalCourtExclusiveJurisdiction.valid,
+    section167_valid_direct_appeal_route]
+
+theorem section167_direct_access_rules_are_mandatory :
+    ¬ { section167_valid_exclusive_jurisdiction with
+        nationalLegislationOrCourtRulesAllowDirectAccess := False }.valid := by
+  simp [ConstitutionalCourtExclusiveJurisdiction.valid,
+    section167_valid_exclusive_jurisdiction]
+
+theorem section167_direct_appeal_rules_are_mandatory :
+    ¬ { section167_valid_exclusive_jurisdiction with
+        nationalLegislationOrCourtRulesAllowDirectAppeal := False }.valid := by
+  simp [ConstitutionalCourtExclusiveJurisdiction.valid,
+    section167_valid_exclusive_jurisdiction]
+
+/-- The exclusive-jurisdiction list cannot be exercised by another court:
+the exclusivity condition is an explicit conjunct, not an annotation. -/
+theorem section167_listed_powers_are_exclusive :
+    ¬ { section167_valid_exclusive_jurisdiction with
+        onlyConstitutionalCourtMayExerciseListedPowers := False }.valid := by
+  simp [ConstitutionalCourtExclusiveJurisdiction.valid,
+    section167_valid_exclusive_jurisdiction]
+
+def section167_valid_invalidity_confirmation : ConstitutionalInvalidityConfirmation where
+  orderBySupremeCourtOfAppeal := True
+  orderByHighCourtOfSouthAfrica := True
+  orderByCourtOfSimilarStatus := True
+  confirmedByConstitutionalCourt := True
+
+theorem section167_confirmed_invalidity_orders_have_force :
+    section167_valid_invalidity_confirmation.hasForce := by
+  simp [ConstitutionalInvalidityConfirmation.hasForce,
+    section167_valid_invalidity_confirmation]
+
+theorem section167_sca_invalidity_order_without_confirmation_has_no_force :
+    ¬ { section167_valid_invalidity_confirmation with
+        confirmedByConstitutionalCourt := False,
+        orderByHighCourtOfSouthAfrica := False,
+        orderByCourtOfSimilarStatus := False }.hasForce := by
+  simp [ConstitutionalInvalidityConfirmation.hasForce,
+    section167_valid_invalidity_confirmation]
+
+theorem section167_high_court_invalidity_order_without_confirmation_has_no_force :
+    ¬ { section167_valid_invalidity_confirmation with
+        confirmedByConstitutionalCourt := False,
+        orderBySupremeCourtOfAppeal := False,
+        orderByCourtOfSimilarStatus := False }.hasForce := by
+  simp [ConstitutionalInvalidityConfirmation.hasForce,
+    section167_valid_invalidity_confirmation]
+
+theorem section167_similar_status_invalidity_order_without_confirmation_has_no_force :
+    ¬ { section167_valid_invalidity_confirmation with
+        confirmedByConstitutionalCourt := False,
+        orderBySupremeCourtOfAppeal := False,
+        orderByHighCourtOfSouthAfrica := False }.hasForce := by
+  simp [ConstitutionalInvalidityConfirmation.hasForce,
+    section167_valid_invalidity_confirmation]
+
+def section167_interpretation_issue_is_constitutional :
+    ConstitutionalMatterDefinition where
+  issueInvolvesInterpretation := True
+  issueInvolvesProtection := False
+  issueInvolvesEnforcement := False
+  isConstitutionalMatter := True
+
+def section167_protection_issue_is_constitutional :
+    ConstitutionalMatterDefinition where
+  issueInvolvesInterpretation := False
+  issueInvolvesProtection := True
+  issueInvolvesEnforcement := False
+  isConstitutionalMatter := True
+
+def section167_enforcement_issue_is_constitutional :
+    ConstitutionalMatterDefinition where
+  issueInvolvesInterpretation := False
+  issueInvolvesProtection := False
+  issueInvolvesEnforcement := True
+  isConstitutionalMatter := True
+
+theorem section167_interpretation_issue_is_included :
+    section167_interpretation_issue_is_constitutional.includes := by
+  simp [ConstitutionalMatterDefinition.includes,
+    section167_interpretation_issue_is_constitutional]
+
+theorem section167_protection_issue_is_included :
+    section167_protection_issue_is_constitutional.includes := by
+  simp [ConstitutionalMatterDefinition.includes,
+    section167_protection_issue_is_constitutional]
+
+theorem section167_enforcement_issue_is_included :
+    section167_enforcement_issue_is_constitutional.includes := by
+  simp [ConstitutionalMatterDefinition.includes,
+    section167_enforcement_issue_is_constitutional]
+
+def section167_listed_issue_not_classified_constitutional :
+    ConstitutionalMatterDefinition where
+  issueInvolvesInterpretation := True
+  issueInvolvesProtection := False
+  issueInvolvesEnforcement := False
+  isConstitutionalMatter := False
+
+theorem section167_listed_issue_without_constitutional_classification_is_invalid :
+    ¬ section167_listed_issue_not_classified_constitutional.includes := by
+  simp [ConstitutionalMatterDefinition.includes,
+    section167_listed_issue_not_classified_constitutional]
+
+/-- The statutory word "includes" does not make the three examples an
+exhaustive definition: another matter may be constitutional. -/
+def section167_unlisted_constitutional_matter :
+    ConstitutionalMatterDefinition where
+  issueInvolvesInterpretation := False
+  issueInvolvesProtection := False
+  issueInvolvesEnforcement := False
+  isConstitutionalMatter := True
+
+theorem section167_constitutional_matter_definition_is_inclusive_not_exhaustive :
+    section167_unlisted_constitutional_matter.includes ∧
+      section167_unlisted_constitutional_matter.isConstitutionalMatter ∧
+      ¬ (section167_unlisted_constitutional_matter.issueInvolvesInterpretation ∨
+        section167_unlisted_constitutional_matter.issueInvolvesProtection ∨
+        section167_unlisted_constitutional_matter.issueInvolvesEnforcement) := by
+  simp [ConstitutionalMatterDefinition.includes,
+    section167_unlisted_constitutional_matter]
+
+
 /-- Section 168(1)–(2): SCA composition and bench size are statutory. -/
 theorem section168_sca_composition_is_statutorily_determined
     (c : SupremeCourtOfAppealComposition) (h : c.valid) :
