@@ -5505,3 +5505,12 @@ Chapter 13: 112 MODELLED / 0 PARTIAL. Aggregate: 742 MODELLED / 878 PARTIAL / 80
 - Promoted all 13 Section 84 audit and canonical coverage records to MODELLED / HISTORICAL_SOURCE_ONLY and removed them from the PARTIAL remediation queue. Chapter 5 now has 17 MODELLED / 80 PARTIAL.
 - Aggregate coverage: 759 MODELLED / 861 PARTIAL / 80 UNASSESSED across 1,700 records; numbered clauses: 718 MODELLED / 861 PARTIAL. Exact-head CI for the Section 84 commit is pending; no success is claimed before the workflow completes.
 - Next target: Section 85.
+
+
+## 27 December 2026 — Sections 125–126 and Section 127 scope refinement
+
+- Section 125: all fifteen numbered audit records are closed at clause level. The seven subsection (2) function classes have constructor-level membership proofs and an exhaustive catalogue proof; the Schedule 4/5 capacity-qualified route remains distinct from the out-of-schedule Act-assignment route. Capacity-development measures, assignment, exceptions, NCOP referral and the 30-day dispute limit retain separate positive/negative witnesses. Section 125 remains HISTORICAL_SOURCE_ONLY.
+- Section 126: all four numbered records are MODELLED. The model distinguishes the Executive Council member, Municipal Council recipient, enabling Act, agreement, consistency requirement and Premier's proclamation effectiveness trigger. Commits 81d4d0648dee3a5d47c175bd3d17845f449dd4f4 and 8a54d54fdf099a051a174cc22378d12913839ef9.
+- Section 126 exact-head workflow 52130567956 built all 37 Lean targets but failed the generated coverage-report freshness check at line 116. This remains a blocking verification defect; no green-CI claim is made.
+- Section 127 review identified that the preliminary exercise type improperly restricted subsection (1)'s broader constitutional/statutory authority universe to the six subsection (2) functions. Commit c7f9d41b64ff6ada79cf429650dcbb5fa9abd70c introduces a separate authority type, retains referendum-specific compliance, and adds an exhaustive proof for the six-item subsection (2) catalogue plus a positive witness for another source-backed function.
+- Section 127 remains PARTIAL pending clause-level audit/queue/coverage reconciliation and exact-head CI. It is the next sequential source unit; Section 128 must not begin before its eight records are closed.
