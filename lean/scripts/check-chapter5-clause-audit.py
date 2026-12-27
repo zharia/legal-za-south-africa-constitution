@@ -65,7 +65,7 @@ def main() -> None:
             fail(f"line {line}: source range outside en/05.md")
         if row["source_file"] != "en/05.md":
             fail(f"line {line}: unexpected source file")
-        expected_class = "MODELLED" if row["section"] in ("83", "84", "85", "86", "87", "88", "89", "90", "91", "92", "93") else "PARTIAL"
+        expected_class = "MODELLED" if row["section"] in ("83", "84", "85", "86", "87", "88", "89", "90", "91", "92", "93", "94") else "PARTIAL"
         if row["coverage_class"] != expected_class:
             fail(f"line {line}: expected {expected_class} for section {row['section']}, found {row['coverage_class']}")
         if row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
@@ -381,6 +381,20 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: Section 93 must preserve appointment, purpose, dismissal, count limits and conditional accountability")
+        elif row["section"] == "94":
+            required = {
+                "ExecutiveContinuityAfterElection",
+                "ExecutiveContinuityAfterElection.valid",
+                "section94_executive_continues_until_new_president_assumes",
+                "section94_all_outgoing_executive_remains_competent",
+                "section94_all_outgoing_executive_remains_competent_is_valid",
+                "section94_new_president_assumes_and_continuation_ends",
+                "section94_continuation_duty_ends_on_new_president_assumption",
+                "section94_no_assembly_election_does_not_trigger_continuation",
+                "section94_outgoing_deputy_ministers_cease_early_is_invalid",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 94 must preserve all four officeholder classes and the assumption-of-office endpoint")
         for declaration in declarations:
             if declaration not in lean_text:
                 fail(f"line {line}: referenced Lean declaration is missing: {declaration}")
@@ -388,9 +402,9 @@ def main() -> None:
     if seen != set(index_by_key):
         fail("audit does not cover the exact indexed Chapter 5 clause set")
     counts = Counter(row["coverage_class"] for row in audit)
-    if counts != Counter({"MODELLED": 60, "PARTIAL": 37}):
+    if counts != Counter({"MODELLED": 61, "PARTIAL": 36}):
         fail(f"unexpected Chapter 5 classification baseline: {counts}")
-    print("Validated all 97 Chapter 5 clauses: 60 modelled (Sections 83–93), 37 partial; historical-source-only.")
+    print("Validated all 97 Chapter 5 clauses: 61 modelled (Sections 83–94), 36 partial; historical-source-only.")
 
 
 if __name__ == "__main__":
