@@ -10870,3 +10870,12 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 - Promoted both audit rows and canonical coverage rows to MODELLED, removed both from the remediation queue, updated the Chapter 6 validator's expected totals and extended the reproducible coverage narrative.
 - New expected totals after this two-clause promotion: Chapter 6 242 MODELLED / 46 PARTIAL; numbered corpus 1,040 MODELLED / 539 PARTIAL; semantic register 1,081 MODELLED / 539 PARTIAL / 80 UNASSESSED; Chapters 5–13 retain 492 PARTIAL numbered records.
 - Section 141 is ready for exact-head CI. Do not claim verified closure until all 37 Lean targets, Chapter 6 audit, source/register checks, generated report reproducibility and exact queue parity pass on the same head. Section 142 is next; the existing shared `ProvincialConstitutionProcedure` model contains initial adoption, permissible-content, certification, assent, publication and commencement predicates, but its clause-level audit and proof coverage must be reviewed before promotion.
+
+
+## 27 December 2026 — Section 142 adoption formalisation
+
+- Reviewed Section 142(1) against the pinned source: the provincial legislature may pass either a new provincial constitution or, where applicable, an amendment, only if at least two-thirds of all its members vote in favour.
+- Made the instrument kind explicit in `ProvincialConstitutionProcedure` (`originalConstitution` or `constitutionalAmendment`). Added a positive exact-two-thirds amendment witness alongside the existing new-constitution witness; retained the below-threshold and empty-legislature countermodels and direct theorem projections for the threshold and bounded/non-empty membership.
+- Promoted Section 142(1) to MODELLED, removed its remediation entry, added a dedicated validator proof set and synchronised the canonical coverage register, semantic baselines and generated coverage narrative.
+- Expected totals: Chapter 6 243 MODELLED / 45 PARTIAL; numbered corpus 1,041 MODELLED / 538 PARTIAL; semantic register 1,082 MODELLED / 538 PARTIAL / 80 UNASSESSED; Chapters 5–13 retain 491 PARTIAL numbered records.
+- Section 142 is a close-out candidate pending exact-head CI. Section 143 is next; audit the separate inconsistency prohibition, alternative-content permissions, section 1/Chapter 3 values constraints, and both independent provincial-competence limits before promoting its eight records.
