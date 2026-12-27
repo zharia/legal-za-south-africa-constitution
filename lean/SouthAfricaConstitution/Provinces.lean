@@ -6804,7 +6804,7 @@ theorem section146_rejection_reasons_due_within_thirty_days
     (hRejected : c.ncopDecisionRejected)
     (h : c.rejectionReasonsTimely) :
     c.daysToForwardReasonsAfterRejection ≤ 30 :=
-  (h ⟨hReferred, hRejected⟩).2
+  (h ⟨hReferred, hRejected⟩).2.2
 
 theorem section146_court_gives_due_regard_to_ncop_on_subsection2c_dispute
     (c : NationalProvincialConflictTest)
@@ -9855,6 +9855,6 @@ theorem section146_legislative_conflict_rejection_reasons_must_be_forwarded_with
     (hReferred : c.lawReferredToNCOP)
     (hRejected : c.ncopDecisionRejected) :
     c.ncopReasonsIfRejectedForwardedWithinDays ≤ 30 :=
-  (h ⟨hReferred, hRejected⟩).2
+  (h ⟨hReferred, hRejected⟩).2.2
 
 end SouthAfricaConstitution.Provinces
