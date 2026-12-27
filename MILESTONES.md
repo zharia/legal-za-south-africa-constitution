@@ -5821,3 +5821,8 @@ Chapter 13: 112 MODELLED / 0 PARTIAL. Aggregate: 742 MODELLED / 878 PARTIAL / 80
 - Added exact five-category membership and completeness proofs, separate statutory high-court-of-appeal requirements and countermodels, and complete residual-court establishment/recognition and similar-status branch witnesses.
 - All six Section 166 clause records are provisionally MODELLED; Chapter 8 now 12 MODELLED / 112 PARTIAL. Global semantic totals 1,242 MODELLED / 378 PARTIAL / 80 UNASSESSED.
 - Chapter 8 validator, canonical coverage, remediation queue and generated-report source updated. Exact-head CI remains the closure gate; Section 167 follows only after it passes.
+
+
+### Section 166 CI correction
+
+- The initial integrated run compiled all 37 targets and passed the Chapter 8 audit but exposed a stale aggregate expectation in the report generator. Its baseline is now 1,242 MODELLED / 378 PARTIAL / 80 UNASSESSED; fresh exact-head CI remains the gate.
