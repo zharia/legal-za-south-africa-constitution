@@ -2014,3 +2014,16 @@ Current aggregate: 726 MODELLED, 894 PARTIAL and 80 UNASSESSED across 1,700 clau
 Section 229 has been formalised at source-bounded textual scope. The Finance model distinguishes property rates, municipal service-fee surcharges and the nationally authorised/locally appropriate residual-tax route; excludes all four prohibited tax categories; conditions the prejudice restriction on actual exercise; preserves the permissive national regulatory power; models overlap-triggered division with all five criteria; makes FFC recommendation consideration conditional on recommendations existing; and preserves revenue sharing as permitted but not compulsory. All fourteen numbered audit records are MODELLED / HISTORICAL_SOURCE_ONLY. Section 230 remains the next partial target (two clauses).
 
 Chapter 13: 110 MODELLED, two PARTIAL. Aggregate canonical inventory: 740 MODELLED, 880 PARTIAL, 80 UNASSESSED. The queue has been reconciled to the 880 remaining PARTIAL records. The generated report and validator/generator guards were updated. The Revenue Fund repair to Sections 213 and 226 also remains in the Finance model. Exact-head integrated CI for the synchronised code, audit, queue, register, generator and report is pending. Current-law, statutory, factual, precedent and independent review remain open.
+
+
+## 27 December 2026 — Section 230 close-out and current handoff
+
+Current branch: `master`. No branch or pull request has been created.
+
+Section 230(1)–(2) is MODELLED at source-bounded textual scope. The provincial-loan predicate separates actual borrowing from the permission to borrow, capital from current-expenditure borrowing, and the two cumulative current-loan bridging conditions. Enactment of enabling national legislation triggers FFC recommendation consideration only where recommendations have been made. Positive/negative witnesses and both Chapter 13 audit rows are synchronised. Section 230A remains a distinct municipal-loan provision; its audit now also explicitly identifies the conditional FFC recommendation gate.
+
+The Chapter 13 audit records 112 MODELLED / 0 PARTIAL. The canonical coverage baseline is 742 MODELLED / 878 PARTIAL / 80 UNASSESSED (1,700 records); numbered clauses are 701 MODELLED / 878 PARTIAL. The remediation queue contains 878 rows and no Section 230 entries.
+
+The exact-head workflow for `3ef4d6a4bace6dd85311b168f25cc0cb4ba1df9d` compiled all 37 Lean targets and passed the source, ontology, chapter-audit, amendment, theorem-dependency and schedule guards. It failed at the coverage-report generator's stale Chapter 13 and aggregate expected counts (110/2 and 740/880/80). The generator and generated report have now been synchronised; the subsequent audit refinements and documentation updates require their own exact-head verification. Check the current `master` workflow before making any further claim of integrated success.
+
+All remaining PARTIAL constitutional clauses still require semantic work, beginning with the earliest outstanding item in canonical source order. Schedule/annexure semantics, amendment provision concordance, current-law and commencement verification, external authority integration and independent review remain outstanding. Do not describe the Constitution as complete until every Golden Path gate is evidenced.
