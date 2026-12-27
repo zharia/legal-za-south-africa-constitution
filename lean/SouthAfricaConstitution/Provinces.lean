@@ -7651,7 +7651,9 @@ theorem section120_compliant_money_bill_scope_is_valid :
   · constructor
     · intro matter hIncluded
       exact hIncluded
-    · constructor <;> trivial
+    · constructor
+      · simp [section120_compliant_money_bill_scope]
+      · trivial
 
 /-- A money Bill containing a non-ancillary other matter is invalid. -/
 def section120_scope_with_other_matter : ProvincialMoneyBillScopeAndProcedure where
