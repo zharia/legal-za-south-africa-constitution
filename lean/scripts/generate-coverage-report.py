@@ -340,7 +340,7 @@ def render() -> str:
         "|---|---:|",
         f"| Partially modelled | {chapter8_classes['PARTIAL']} |",
         "",
-        "Chapter 8 sections 165–180 are linked to the Judiciary model, including judicial authority and independence, court structure and jurisdiction, constitutional remedies, appointments, tenure, removal, the Judicial Service Commission and the prosecuting authority. Sections 165–169 are MODELLED at clause level: Section 165 covers judicial authority and independence; Section 166 proves the five court categories and statutory routes; Section 167 proves Constitutional Court composition, jurisdiction, exclusive categories, invalidity confirmation and direct-route safeguards; Section 168 proves SCA composition, appellate-source qualifications, Act-defined labour/competition limits and separate statutory referral; Section 169 proves High Court jurisdiction, both constitutional-matter exceptions, the statutory allocation rule for other matters, Division establishment/seats/jurisdiction, the mandatory Judge President, permissive Deputy Judges President and statutory judicial complement. The enacted Seventeenth Amendment wording is retained for the Division-seat and jurisdiction-allocation clauses; the differing pinned consolidated transcription remains an explicit source discrepancy. The remaining 72 records in Sections 170–180 remain PARTIAL and HISTORICAL_SOURCE_ONLY; the audit does not establish exhaustive doctrine, statutory implementation, precedent or current-law currency.",
+        "Chapter 8 sections 165–180 are linked to the Judiciary model, including judicial authority and independence, court structure and jurisdiction, constitutional remedies, appointments, tenure, removal, the Judicial Service Commission and the prosecuting authority. Sections 165–169 are MODELLED at clause level: Section 165 covers judicial authority and independence; Section 166 proves the five court categories and statutory routes; Section 167 proves Constitutional Court composition, jurisdiction, exclusive categories, invalidity confirmation and direct-route safeguards; Section 168 proves SCA composition, appellate-source qualifications, Act-defined labour/competition limits and separate statutory referral; Section 169 proves High Court jurisdiction, both constitutional-matter exceptions, the statutory allocation rule for other matters, Division establishment/seats/jurisdiction, the mandatory Judge President, permissive Deputy Judges President and statutory judicial complement. The enacted Seventeenth Amendment wording is retained for the Division-seat and jurisdiction-allocation clauses; the differing pinned consolidated transcription remains an explicit source discrepancy. The remaining 72 numbered records in Sections 171–180 remain PARTIAL and HISTORICAL_SOURCE_ONLY; Section 170's unnumbered operative text is separately MODELLED with an Act-determined jurisdiction gate and lower-court constitutional-prohibition witnesses; the audit does not establish exhaustive doctrine, statutory implementation, precedent or current-law currency.",
         "",
         "## Chapter 9 clause audit",
         "",
@@ -425,6 +425,9 @@ def main() -> None:
             raise SystemExit("COVERAGE_REPORT.md is missing; run scripts/generate-coverage-report.py")
         actual = OUTPUT.read_text(encoding="utf-8")
         if actual != expected:
+            print("BEGIN_GENERATED_COVERAGE_REPORT")
+            print(expected, end="")
+            print("END_GENERATED_COVERAGE_REPORT")
             expected_lines = expected.splitlines()
             actual_lines = actual.splitlines()
             first_difference = next(
