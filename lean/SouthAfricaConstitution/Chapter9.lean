@@ -1508,6 +1508,116 @@ theorem section187_each_listed_power_is_separately_required :
   simp [GenderEqualityCommissionFunctions.compliant,
     section187_missing_monitoring_power]
 
+/-- Complete positive witness for the two mandatory objects and all
+seven powers in section 187(1)–(2). -/
+def section187_complete_witness : GenderEqualityCommissionFunctions where
+  promotesRespectForGenderEquality := True
+  promotesProtectionDevelopmentAndAttainmentOfGenderEquality := True
+  powersRegulatedByNationalLegislation := True
+  powersNecessaryToAchievePrimaryObjects := True
+  mayMonitor := True
+  mayInvestigate := True
+  mayResearch := True
+  mayEducate := True
+  mayLobby := True
+  mayAdvise := True
+  mayReportOnGenderEqualityIssues := True
+  thosePowersActuallyExercised := False
+  nationalLegislationPrescribesAdditionalPowers := False
+  hasAdditionalPowersPrescribedByNationalLegislation := False
+
+theorem section187_complete_witness_is_compliant :
+    section187_complete_witness.compliant := by
+  simp [GenderEqualityCommissionFunctions.compliant, section187_complete_witness]
+
+def section187_missing_respect_mandate : GenderEqualityCommissionFunctions :=
+  { section187_complete_witness with promotesRespectForGenderEquality := False }
+
+theorem section187_respect_mandate_is_mandatory :
+    ¬ section187_missing_respect_mandate.compliant := by
+  simp [GenderEqualityCommissionFunctions.compliant,
+    section187_missing_respect_mandate, section187_complete_witness]
+
+def section187_missing_protection_development_attainment :
+    GenderEqualityCommissionFunctions :=
+  { section187_complete_witness with
+    promotesProtectionDevelopmentAndAttainmentOfGenderEquality := False }
+
+theorem section187_protection_development_attainment_is_mandatory :
+    ¬ section187_missing_protection_development_attainment.compliant := by
+  simp [GenderEqualityCommissionFunctions.compliant,
+    section187_missing_protection_development_attainment,
+    section187_complete_witness]
+
+def section187_missing_investigation_power : GenderEqualityCommissionFunctions :=
+  { section187_complete_witness with mayInvestigate := False }
+
+theorem section187_investigation_power_is_distinct_and_required :
+    ¬ section187_missing_investigation_power.compliant := by
+  simp [GenderEqualityCommissionFunctions.compliant,
+    section187_missing_investigation_power, section187_complete_witness]
+
+def section187_missing_research_power : GenderEqualityCommissionFunctions :=
+  { section187_complete_witness with mayResearch := False }
+
+theorem section187_research_power_is_distinct_and_required :
+    ¬ section187_missing_research_power.compliant := by
+  simp [GenderEqualityCommissionFunctions.compliant,
+    section187_missing_research_power, section187_complete_witness]
+
+def section187_missing_education_power : GenderEqualityCommissionFunctions :=
+  { section187_complete_witness with mayEducate := False }
+
+theorem section187_education_power_is_distinct_and_required :
+    ¬ section187_missing_education_power.compliant := by
+  simp [GenderEqualityCommissionFunctions.compliant,
+    section187_missing_education_power, section187_complete_witness]
+
+def section187_missing_lobbying_power : GenderEqualityCommissionFunctions :=
+  { section187_complete_witness with mayLobby := False }
+
+theorem section187_lobbying_power_is_distinct_and_required :
+    ¬ section187_missing_lobbying_power.compliant := by
+  simp [GenderEqualityCommissionFunctions.compliant,
+    section187_missing_lobbying_power, section187_complete_witness]
+
+def section187_missing_advisory_power : GenderEqualityCommissionFunctions :=
+  { section187_complete_witness with mayAdvise := False }
+
+theorem section187_advisory_power_is_distinct_and_required :
+    ¬ section187_missing_advisory_power.compliant := by
+  simp [GenderEqualityCommissionFunctions.compliant,
+    section187_missing_advisory_power, section187_complete_witness]
+
+def section187_missing_reporting_power : GenderEqualityCommissionFunctions :=
+  { section187_complete_witness with mayReportOnGenderEqualityIssues := False }
+
+theorem section187_reporting_power_is_distinct_and_required :
+    ¬ section187_missing_reporting_power.compliant := by
+  simp [GenderEqualityCommissionFunctions.compliant,
+    section187_missing_reporting_power, section187_complete_witness]
+
+def section187_additional_power_prescribed : GenderEqualityCommissionFunctions :=
+  { section187_complete_witness with
+    nationalLegislationPrescribesAdditionalPowers := True
+    hasAdditionalPowersPrescribedByNationalLegislation := True }
+
+theorem section187_prescribed_additional_powers_are_recognised :
+    section187_additional_power_prescribed.additionalPowersRule := by
+  intro hPrescribed
+  exact True.intro
+
+def section187_prescribed_additional_power_omitted : GenderEqualityCommissionFunctions :=
+  { section187_additional_power_prescribed with
+    hasAdditionalPowersPrescribedByNationalLegislation := False }
+
+theorem section187_prescribed_additional_power_must_be_given_effect :
+    ¬ section187_prescribed_additional_power_omitted.additionalPowersRule := by
+  intro h
+  have hPrescribed : section187_prescribed_additional_power_omitted.nationalLegislationPrescribesAdditionalPowers := True.intro
+  have hResult := h hPrescribed
+  exact hResult
+
 
 
 
