@@ -2809,3 +2809,10 @@ This entry supersedes the earlier Section 130 pending-CI notes.
 - Canonical coverage and remediation queue are reconciled. Provisional totals: Chapter 8 62 MODELLED / 62 PARTIAL; numbered corpus 1,251 MODELLED / 328 PARTIAL; semantic register 1,292 MODELLED / 328 PARTIAL / 80 UNASSESSED.
 - All 37 Lean targets and the Chapter 8 validator passed on the first integrated attempt; only the generated report was stale. COVERAGE_REPORT.md has now been regenerated from the generator output. Fresh exact-head CI is the closure gate; Section 173 follows only after all repository guards pass.
 - Sections 170 and 171 remain verified unnumbered MODELLED text records U074/U075; no artificial numbered rows.
+
+
+## 27 December 2026 — Section 172 verified; Section 173 unnumbered text active
+
+- Section 172 passed exact-head workflow 9924 / run 52168021992: all 37 Lean targets, all chapter validators, generated register/report, source/amendment guards, global totals and queue parity. Chapter 8 62 MODELLED / 62 PARTIAL; semantic register 1,292 MODELLED / 328 PARTIAL / 80 UNASSESSED.
+- Section 172 is closed. Section 173 is unnumbered operative text, already MODELLED in canonical coverage. Strengthen its trace for the Constitutional Court, SCA and High Court; each court's inherent powers to protect/regulate its process and develop the common law; and the interests-of-justice constraint. Do not create numbered audit rows.
+- Section 174 follows after the Section 173 text record and proof references are reconciled.
