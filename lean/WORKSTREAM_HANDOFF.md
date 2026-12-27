@@ -2756,3 +2756,11 @@ This entry supersedes the earlier Section 130 pending-CI notes.
 - Canonical coverage and remediation queue are reconciled. Provisional totals: Chapter 8 32 MODELLED / 92 PARTIAL; numbered corpus 1,221 MODELLED / 358 PARTIAL; semantic register 1,262 MODELLED / 358 PARTIAL / 80 UNASSESSED.
 - The first integrated run built all 37 Lean targets and passed the Chapter 8 validator but found the generated coverage report stale. The exact report output has now been installed; fresh exact-head CI must pass before Section 167 is verified and Section 168 begins.
 - Continue on master, no branches or PRs. Preserve HISTORICAL_SOURCE_ONLY.
+
+
+## 27 December 2026 — Section 167 verified; Section 168 active
+
+- Section 167 passed exact-head workflow 9862 / run 52165157126: all 37 Lean targets, all chapter validators, generated register/report, amendment/source guards, global semantic totals and remediation-queue parity passed. Section 167 is closed at clause level (20 records).
+- Section 168 is active. The existing SCA model has been strengthened with a valid statutory-composition witness and independent countermodels for the President, Deputy President, statutory determination of the total appeal-judge complement and statutory determination of the panel for each matter. Jurisdiction witnesses cover ordinary qualifying appeals, labour/competition not excluded absent an Act determination, exclusion to the Act-defined extent, connected issues from qualifying appeals, rejection of non-qualifying sources, and a separate Act-defined referral route that need not originate in the High Court.
+- All eight Section 168 audit rows are provisionally MODELLED; clause-specific validator requirements, canonical coverage and remediation queue are synchronised. Provisional totals: Chapter 8 40 MODELLED / 84 PARTIAL; numbered corpus 1,229 MODELLED / 350 PARTIAL; semantic register 1,270 MODELLED / 350 PARTIAL / 80 UNASSESSED.
+- Exact-head CI remains the gate. Section 169 follows only after all 37 targets and all repository guards pass. Preserve HISTORICAL_SOURCE_ONLY.
