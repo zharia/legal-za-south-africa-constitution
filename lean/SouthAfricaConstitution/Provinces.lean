@@ -5897,7 +5897,8 @@ structure ProvincialConstitutionProcedure where
   consistentWithNationalConstitution : Prop
   mayVaryProvincialStructuresAndProcedures : Prop
   mayProvideForTraditionalMonarch : Prop
-  section1ValuesAndChapter3Respected : Prop
+  section1ValuesRespected : Prop
+  chapter3Respected : Prop
   withinSchedules4And5Competence : Prop
   withinOtherConstitutionalPowers : Prop
   courtCertifiesPassedInAccordanceWithSection142 : Prop
@@ -5920,7 +5921,8 @@ def ProvincialConstitutionProcedure.valid
   p.consistentWithNationalConstitution ∧
   ((p.mayVaryProvincialStructuresAndProcedures ∨
     p.mayProvideForTraditionalMonarch) →
-    p.section1ValuesAndChapter3Respected ∧
+    p.section1ValuesRespected ∧
+    p.chapter3Respected ∧
     p.withinSchedules4And5Competence ∧
     p.withinOtherConstitutionalPowers) ∧
   p.courtCertifiesPassedInAccordanceWithSection142 ∧
@@ -6000,7 +6002,8 @@ def section144_only_section142_certified :
   consistentWithNationalConstitution := True
   mayVaryProvincialStructuresAndProcedures := False
   mayProvideForTraditionalMonarch := False
-  section1ValuesAndChapter3Respected := True
+  section1ValuesRespected := True
+  chapter3Respected := True
   withinSchedules4And5Competence := True
   withinOtherConstitutionalPowers := True
   courtCertifiesPassedInAccordanceWithSection142 := True
@@ -6030,7 +6033,7 @@ def section145_certified_but_unpublished :
   consistentWithNationalConstitution := True
   mayVaryProvincialStructuresAndProcedures := False
   mayProvideForTraditionalMonarch := False
-  section1ValuesAndChapter3Respected := True
+  section1ValuesRespected := True
   withinSchedules4And5Competence := True
   withinOtherConstitutionalPowers := True
   courtCertifiesPassedInAccordanceWithSection142 := True
@@ -6193,7 +6196,8 @@ def section143_alternative_structures_within_limits :
     ProvincialConstitutionProcedure :=
   { section142_exact_two_thirds_adoption with
     mayVaryProvincialStructuresAndProcedures := True
-    section1ValuesAndChapter3Respected := True
+    section1ValuesRespected := True
+    chapter3Respected := True
     withinSchedules4And5Competence := True
     withinOtherConstitutionalPowers := True }
 
@@ -6211,7 +6215,7 @@ def section143_traditional_monarch_within_limits :
     ProvincialConstitutionProcedure :=
   { section142_exact_two_thirds_adoption with
     mayProvideForTraditionalMonarch := True
-    section1ValuesAndChapter3Respected := True
+    section1ValuesRespected := True
     withinSchedules4And5Competence := True
     withinOtherConstitutionalPowers := True }
 
@@ -6228,7 +6232,8 @@ values and competence constraints. -/
 theorem section143_alternative_structure_requires_values_and_competence
     (p : ProvincialConstitutionProcedure) (h : p.valid)
     (hStructure : p.mayVaryProvincialStructuresAndProcedures) :
-    p.section1ValuesAndChapter3Respected ∧
+    p.section1ValuesRespected ∧
+      p.chapter3Respected ∧
       p.withinSchedules4And5Competence ∧
       p.withinOtherConstitutionalPowers := by
   rcases h with ⟨_, _, _, hContent, _, _, _, _, _, _, _, _, _⟩
@@ -6237,7 +6242,7 @@ theorem section143_alternative_structure_requires_values_and_competence
 theorem section143_traditional_monarch_requires_values_and_competence
     (p : ProvincialConstitutionProcedure) (h : p.valid)
     (hMonarch : p.mayProvideForTraditionalMonarch) :
-    p.section1ValuesAndChapter3Respected ∧
+    p.section1ValuesRespected ∧
       p.withinSchedules4And5Competence ∧
       p.withinOtherConstitutionalPowers := by
   rcases h with ⟨_, _, _, hContent, _, _, _, _, _, _, _, _, _⟩
@@ -6247,7 +6252,7 @@ theorem section143_alternative_content_requires_section1_values
     (p : ProvincialConstitutionProcedure) (h : p.valid)
     (hAlternative : p.mayVaryProvincialStructuresAndProcedures ∨
       p.mayProvideForTraditionalMonarch) :
-    p.section1ValuesAndChapter3Respected := by
+    p.section1ValuesRespected := by
   rcases h with ⟨_, _, _, hContent, _, _, _, _, _, _, _, _, _⟩
   exact (hContent hAlternative).1
 
@@ -6271,12 +6276,30 @@ theorem section143_alternative_content_requires_other_constitutional_powers
 def section143_alternative_content_violates_section1_values :
     ProvincialConstitutionProcedure :=
   { section143_alternative_structures_within_limits with
-    section1ValuesAndChapter3Respected := False }
+    section1ValuesRespected := False
+    chapter3Respected := True }
 
 theorem section143_alternative_content_violates_section1_values_is_invalid :
     ¬ section143_alternative_content_violates_section1_values.valid := by
   simp [ProvincialConstitutionProcedure.valid,
     section143_alternative_content_violates_section1_values,
+    section143_alternative_structures_within_limits,
+    section142_exact_two_thirds_adoption,
+    section145_publication_default_commencement,
+    section145_certified_but_unpublished]
+
+/-- Alternative content cannot disregard Chapter 3 independently of the
+section 1 values requirement. -/
+def section143_alternative_content_violates_chapter3 :
+    ProvincialConstitutionProcedure :=
+  { section143_alternative_structures_within_limits with
+    section1ValuesRespected := True
+    chapter3Respected := False }
+
+theorem section143_alternative_content_violates_chapter3_is_invalid :
+    ¬ section143_alternative_content_violates_chapter3.valid := by
+  simp [ProvincialConstitutionProcedure.valid,
+    section143_alternative_content_violates_chapter3,
     section143_alternative_structures_within_limits,
     section142_exact_two_thirds_adoption,
     section145_publication_default_commencement,
@@ -6323,7 +6346,7 @@ def section142_empty_legislature_procedure :
   consistentWithNationalConstitution := False
   mayVaryProvincialStructuresAndProcedures := False
   mayProvideForTraditionalMonarch := False
-  section1ValuesAndChapter3Respected := False
+  section1ValuesRespected := False
   withinSchedules4And5Competence := False
   withinOtherConstitutionalPowers := False
   courtCertifiesPassedInAccordanceWithSection142 := False
@@ -6353,7 +6376,7 @@ theorem section143_permitted_alternative_content_must_respect_values_and_compete
     (p : ProvincialConstitutionProcedure) (h : p.valid)
     (hIncluded : p.mayVaryProvincialStructuresAndProcedures ∨
       p.mayProvideForTraditionalMonarch) :
-    p.section1ValuesAndChapter3Respected ∧
+    p.section1ValuesRespected ∧
       p.withinSchedules4And5Competence ∧
       p.withinOtherConstitutionalPowers := by
   rcases h with ⟨_, _, _, hContent, _, _, _, _, _, _, _⟩
