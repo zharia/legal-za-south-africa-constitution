@@ -14,14 +14,14 @@ Out of scope: every other Act, regulation, proclamation, notice, erratum, subord
 
 ## Latest verified baseline
 
-Exact-head Lean proof workflow [10210](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52185945359) passed all 37 targets and repository guards on commit 37b4d16636477a362db57e8314d025b1dfba182d. Chapter 8 (Sections 165–180) and Chapter 9 (Sections 181–194) are closed at numbered-clause level. Section 196's new commissioner-eligibility and removal-ground refinements compile; its clause-audit/coverage/queue integration is pending exact-head verification.
+Lean workflow [10237](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52187197311) completed all 37 targets and all Chapter 8–10 clause validators. It found one stale generated-report summary after the Chapter 10 completion; that summary has been corrected and the corrected exact-head run is pending. Chapters 8, 9 and 10 are provisionally closed at numbered-clause level.
 
 - Canonical semantic inventory: **1,700 records — 1,456 MODELLED, 164 PARTIAL, 80 UNASSESSED**.
 - Numbered clause inventory: **1,579 records — 1,415 MODELLED, 164 PARTIAL**.
 - Unnumbered source register: 124 source spans, comprising 44 source-to-model reconciled spans (three overlap numbered audit spans), 78 amendment/commencement notes, one structural caption and one superseded placeholder.
 - Chapter 6: **288/288 numbered clauses MODELLED**.
 - Chapter 7: **103/103 source-audit records MODELLED**.
-- Chapter 8: **124 MODELLED / 0 PARTIAL**. Sections 165–180 are closed at numbered-clause level. Section 173 remains separately reconciled as unnumbered operative-text record U077. Section 197 is next.
+- Chapter 8: **124 MODELLED / 0 PARTIAL**. Sections 165–180 are closed at numbered-clause level. Section 173 remains separately reconciled as unnumbered operative-text record U077. Section 198 is next.
 - Amendment replay: **101 recorded effects across eighteen enacted constitutional amendment Acts**. Only constitutional amendment text is in scope; separate commencement instruments and other external materials are excluded. Exhaustive provision-by-provision final-text concordance remains outstanding.
 - Six known source-heading defects remain explicit in the pinned corpus. They are not silently corrected from the Lean model or a later transcription.
 
@@ -84,7 +84,7 @@ A provision is not complete merely because a Lean declaration exists or a build 
 
 
 
-**Verification note:** Section 179 and Section 180 passed exact-head workflow 10202 together with all 37 Lean targets and repository guards. Section 196 is the next unfinished numbered section.
+**Verification note:** Sections 179–180 and all 63 Chapter 10 records are provisionally MODELLED. Workflow 10237 compiled all 37 targets and passed all clause validators; the corrected report is awaiting exact-head verification. Section 198 is next.
 
 
 ### Section 187–188 close-out (provisional pending CI)
@@ -125,3 +125,13 @@ A provision is not complete merely because a Lean declaration exists or a build 
 - Promoted all 41 Section 196 audit rows to MODELLED with clause-specific declaration sets; removed 41 remediation rows; promoted the corresponding 41 canonical coverage records; extended the Chapter 10 validator and theorem-dependency guard.
 - Updated the report generator, independent semantic coverage checker and generated report for Chapter 10: 59 MODELLED / 4 PARTIAL. Provisional global totals are 1,497 MODELLED / 123 PARTIAL / 80 UNASSESSED; numbered clauses are 1,456 MODELLED / 123 PARTIAL.
 - The Lean proof code passed workflow 10210 (37 targets and repository guards) on commit 37b4d16636477a362db57e8314d025b1dfba182d. The complete audit/coverage/report integration is pending exact-head CI. Section 197 is next.
+
+
+### Section 197 close-out — 28 December 2026
+
+- Replaced the coarse Section 197 model with source-exact propositions: the public service's existence within public administration for the Republic; statutory functioning and structure; loyal execution of lawful government policies; regulated employment conditions; fair-pension entitlement and regulation.
+- Removed fields that imported Section 195 standards into Section 197 without textual basis (ability/objectivity/fairness and a general non-discrimination condition).
+- Split Section 197(3)'s no-favour and no-prejudice prohibitions. Split Section 197(4)'s five provincial personnel responsibilities (recruitment, appointment, promotion, transfer and dismissal), and separately represented the provincial-administration scope and uniform-norms condition.
+- Added a positive witness and independent omission countermodels for the Section 197(1)–(4) limbs. Promoted all four Section 197 audit records and canonical coverage entries to MODELLED; removed four remediation records; extended the Chapter 10 validator and theorem-dependency guard.
+- Chapter 10 now has 63 MODELLED / 0 PARTIAL. Provisional global totals: 1,501 MODELLED / 119 PARTIAL / 80 UNASSESSED; numbered records: 1,460 MODELLED / 119 PARTIAL.
+- Workflow 10237 completed all 37 Lean targets and the Chapter 8–10 clause validators. A stale generated-report summary was corrected; exact-head verification of the corrected report is pending. Section 198 is next.
