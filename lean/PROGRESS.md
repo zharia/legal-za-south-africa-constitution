@@ -10535,3 +10535,9 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 ### Section 131 oath-witness proof correction
 
 - The first-tier positive witness now explicitly consumes the verified Schedule 2 oath-event theorem rather than relying on simplification of the event's internal fields. This makes the source-to-event proof dependency explicit. Commit 57d7b9336562e68dac309c97bb7e426c2394923f. The exact-head build will validate the correction.
+
+
+### Section 131 Schedule 2 condition tightened
+
+- Added countermodels proving that an Acting Premier cannot assume functions without a Schedule 2 event, and cannot rely on an otherwise valid Schedule 2 event for the Minister office category. Updated the clause 3 audit proof set and reconciled its remediation-queue trace. Both oath and solemn-affirmation positive routes remain represented.
+- Current Section 131 model/audit/validator/queue head is pending exact-head CI; all six audit records remain PARTIAL until verified and promoted.
