@@ -3174,3 +3174,22 @@ route has vacancy/absence, recommendation and concurrence conditions; the
 justice Cabinet member's other-court route uses mandatory language and
 requires consultation with the senior judge. The section 174(4) prior-
 appointment condition applies only to an acting Deputy Chief Justice.
+
+
+## Section 176 — judicial tenure and remuneration
+
+- `section176_twelve_year_limit_can_occur_first`
+- `section176_age_limit_can_occur_first`
+- `section176_ordinary_term_cannot_end_before_either_limit`
+- `section176_statutory_extension_is_exception`
+- `section176_constitutional_court_term_is_nonrenewable`
+- `section176_term_beyond_ordinary_limit_requires_act_extension`
+- `section176_other_judges_hold_office_until_statutory_discharge`
+- `section176_judicial_remuneration_protection_is_compliant`
+- `section176_reduction_of_judicial_remuneration_is_noncompliant`
+
+The Constitutional Court term model is kept separate from the general
+judicial-remuneration protection. Section 176(2)'s statutory discharge
+reference is represented as a bounded dependency; the external Act is not
+researched in this workstream. The Sixth Amendment substitution is the
+current constitutional wording for section 176(1).
