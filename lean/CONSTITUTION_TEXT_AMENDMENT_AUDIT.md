@@ -307,3 +307,8 @@ Sections 181, 182 and 184 have been provisionally reconciled to clause-specific 
 ## 28 December 2026 — Sections 179–180 verified
 
 Sections 179 and 180 are closed at clause level. Exact-head workflow 10202 passed all 37 Lean targets and repository guards on commit `2644484d3eba6d2774cbfe4638e26eae23ddf96b`. Section 179's eighteen records model the NPA, NDPP and DPP constitutional structure, powers, conditions and safeguards. Section 180's four records model the residual legislative competence and all three permissive examples without converting permission into a duty. Chapter 8 is 124/124 MODELLED; Chapter 9 is 84/84 MODELLED. No ordinary implementing legislation or external instrument has been audited. The amendment replay validates 101 effects across all eighteen enacted constitutional amendment Acts; complete provision-by-provision concordance remains outstanding.
+
+
+## 28 December 2026 — Section 196 commissioner formalisation
+
+The Section 196 model now separately represents the constitutional "a woman or a man" eligibility description, citizenship, fitness/propriety and relevant knowledge/experience. The three removal grounds are explicit alternatives; independent witnesses and countermodels test incapacity, incompetence, absence of any listed ground, absence of a relevant committee finding, a below-majority resolution, and the separate national/provincial presidential-removal triggers. The Section 196 clause audit has been promoted across all 41 numbered records, with matching proof-enforcing validation, canonical coverage and remediation-queue updates. Lean proof workflow 10210 passed on commit 37b4d16636477a362db57e8314d025b1dfba182d; integrated audit/coverage CI remains pending. No external Act is audited.
