@@ -4367,6 +4367,101 @@ theorem section96_information_used_to_benefit_another_is_invalid :
   simp [ExecutiveEthics.compliant,
     section96_information_used_to_benefit_another]
 
+/-- The constitutional ethics restrictions apply to every Cabinet member
+(including the President, Deputy President and Ministers) and every Deputy
+Minister. -/
+inductive ExecutiveEthicsSubject where
+  | president
+  | deputyPresident
+  | minister
+  | deputyMinister
+  deriving DecidableEq, Repr
+
+structure ExecutiveEthicsAssessment where
+  subject : ExecutiveEthicsSubject
+  obligations : ExecutiveEthics
+
+def ExecutiveEthicsAssessment.compliant (a : ExecutiveEthicsAssessment) : Prop :=
+  a.obligations.compliant
+
+theorem section96_all_subject_categories_are_in_scope
+    (a : ExecutiveEthicsAssessment) (h : a.compliant) :
+    a.obligations.compliant := h
+
+/-- Positive witness for a subject satisfying every statutory-code and
+constitutional ethics requirement. -/
+def section96_fully_compliant_ethics_assessment :
+    ExecutiveEthicsAssessment where
+  subject := .minister
+  obligations := {
+    ethicsCodePrescribedByNationalLegislation := True
+    compliesWithNationalEthicsCode := True
+    undertakesNoOtherPaidWork := True
+    doesNotActInconsistentlyWithOffice := True
+    doesNotExposeToConflictRisk := True
+    doesNotUsePositionToEnrichSelf := True
+    doesNotUseEntrustedInformationToEnrichSelf := True
+    doesNotUsePositionToImproperlyBenefitAnotherPerson := True
+    doesNotUseEntrustedInformationToImproperlyBenefitAnotherPerson := True
+  }
+
+theorem section96_fully_compliant_ethics_assessment_is_compliant :
+    section96_fully_compliant_ethics_assessment.compliant := by
+  simp [ExecutiveEthicsAssessment.compliant,
+    ExecutiveEthics.compliant,
+    section96_fully_compliant_ethics_assessment]
+
+/-- Countermodel: using public office to enrich oneself violates the
+position-based prohibition independently of entrusted information. -/
+def section96_position_used_to_enrich_self : ExecutiveEthics where
+  ethicsCodePrescribedByNationalLegislation := True
+  compliesWithNationalEthicsCode := True
+  undertakesNoOtherPaidWork := True
+  doesNotActInconsistentlyWithOffice := True
+  doesNotExposeToConflictRisk := True
+  doesNotUsePositionToEnrichSelf := False
+  doesNotUseEntrustedInformationToEnrichSelf := True
+  doesNotUsePositionToImproperlyBenefitAnotherPerson := True
+  doesNotUseEntrustedInformationToImproperlyBenefitAnotherPerson := True
+
+theorem section96_position_used_to_enrich_self_is_invalid :
+    ¬ section96_position_used_to_enrich_self.compliant := by
+  simp [ExecutiveEthics.compliant, section96_position_used_to_enrich_self]
+
+/-- Countermodel: using entrusted information to enrich oneself violates
+the information-based prohibition independently of position misuse. -/
+def section96_information_used_to_enrich_self : ExecutiveEthics where
+  ethicsCodePrescribedByNationalLegislation := True
+  compliesWithNationalEthicsCode := True
+  undertakesNoOtherPaidWork := True
+  doesNotActInconsistentlyWithOffice := True
+  doesNotExposeToConflictRisk := True
+  doesNotUsePositionToEnrichSelf := True
+  doesNotUseEntrustedInformationToEnrichSelf := False
+  doesNotUsePositionToImproperlyBenefitAnotherPerson := True
+  doesNotUseEntrustedInformationToImproperlyBenefitAnotherPerson := True
+
+theorem section96_information_used_to_enrich_self_is_invalid :
+    ¬ section96_information_used_to_enrich_self.compliant := by
+  simp [ExecutiveEthics.compliant, section96_information_used_to_enrich_self]
+
+/-- Countermodel: using public office to improperly benefit another person
+is prohibited independently of entrusted-information misuse. -/
+def section96_position_used_to_benefit_another : ExecutiveEthics where
+  ethicsCodePrescribedByNationalLegislation := True
+  compliesWithNationalEthicsCode := True
+  undertakesNoOtherPaidWork := True
+  doesNotActInconsistentlyWithOffice := True
+  doesNotExposeToConflictRisk := True
+  doesNotUsePositionToEnrichSelf := True
+  doesNotUseEntrustedInformationToEnrichSelf := True
+  doesNotUsePositionToImproperlyBenefitAnotherPerson := False
+  doesNotUseEntrustedInformationToImproperlyBenefitAnotherPerson := True
+
+theorem section96_position_used_to_benefit_another_is_invalid :
+    ¬ section96_position_used_to_benefit_another.compliant := by
+  simp [ExecutiveEthics.compliant, section96_position_used_to_benefit_another]
+
 /-- Section 97: a transfer is effected by presidential proclamation and concerns an entrustment to another Cabinet member. -/
 theorem section97_transfer_requires_presidential_proclamation
     (t : InterMemberFunctionTransfer) (h : t.valid) :

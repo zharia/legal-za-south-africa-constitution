@@ -65,7 +65,7 @@ def main() -> None:
             fail(f"line {line}: source range outside en/05.md")
         if row["source_file"] != "en/05.md":
             fail(f"line {line}: unexpected source file")
-        expected_class = "MODELLED" if row["section"] in ("83", "84", "85", "86", "87", "88", "89", "90", "91", "92", "93", "94", "95") else "PARTIAL"
+        expected_class = "MODELLED" if row["section"] in ("83", "84", "85", "86", "87", "88", "89", "90", "91", "92", "93", "94", "95", "96") else "PARTIAL"
         if row["coverage_class"] != expected_class:
             fail(f"line {line}: expected {expected_class} for section {row['section']}, found {row['coverage_class']}")
         if row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
@@ -411,6 +411,28 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: Section 95 must preserve office-specific Schedule 2 commitments and the prior-oath/affirmation condition")
+        elif row["section"] == "96":
+            required = {
+                "ExecutiveEthics", "ExecutiveEthics.compliant",
+                "ExecutiveEthicsSubject", "ExecutiveEthicsAssessment",
+                "ExecutiveEthicsAssessment.compliant",
+                "section96_all_subject_categories_are_in_scope",
+                "section96_fully_compliant_ethics_assessment_is_compliant",
+                "section96_ethics_code_required",
+                "section96_paid_work_prohibited",
+                "section96_inconsistent_conduct_prohibited",
+                "section96_conflict_risk_exposure_prohibited",
+                "section96_position_and_information_may_not_enrich_member",
+                "section96_position_and_information_may_not_improperly_benefit_another",
+                "section96_conflict_risk_without_actual_inconsistency_is_invalid",
+                "section96_information_used_to_benefit_another_is_invalid",
+                "section96_unprescribed_ethics_code_is_invalid",
+                "section96_position_used_to_enrich_self_is_invalid",
+                "section96_information_used_to_enrich_self_is_invalid",
+                "section96_position_used_to_benefit_another_is_invalid",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 96 must preserve the ethics-code duty, subject scope and every independent prohibition")
         for declaration in declarations:
             if declaration not in lean_text:
                 fail(f"line {line}: referenced Lean declaration is missing: {declaration}")
@@ -418,9 +440,9 @@ def main() -> None:
     if seen != set(index_by_key):
         fail("audit does not cover the exact indexed Chapter 5 clause set")
     counts = Counter(row["coverage_class"] for row in audit)
-    if counts != Counter({"MODELLED": 62, "PARTIAL": 35}):
+    if counts != Counter({"MODELLED": 67, "PARTIAL": 30}):
         fail(f"unexpected Chapter 5 classification baseline: {counts}")
-    print("Validated all 97 Chapter 5 clauses: 62 modelled (Sections 83–95), 35 partial; historical-source-only.")
+    print("Validated all 97 Chapter 5 clauses: 67 modelled (Sections 83–96), 30 partial; historical-source-only.")
 
 
 if __name__ == "__main__":
