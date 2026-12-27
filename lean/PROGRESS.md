@@ -10564,3 +10564,8 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 ### Section 131 witness proof made constructive
 
 - The first repair exposed that simplification still did not close the office-category projection: workflow 9295 / run 52137046145 failed at the same two witnesses. Replaced broad simplification with explicit construction of the succession validity conjunction, choosing the exact Section 129 oath/affirmation event, proving its office equality by reflexivity and discharging event validity with the previously checked theorem. Commit `08c1105835120685aaf1e699f8cd2ddc7d03a031`. Await exact-head CI; no Section 131 promotion until the build and guards pass.
+
+
+### Section 131 office-category witness correction
+
+- Workflow 9294 / run 52136876683 compiled the succession structure but left two proof goals: the oath and affirmation event office-category equalities. Replaced the shorthand reflexivity steps with explicit simplification of the corresponding Schedule 2 event definitions, retaining the independently proved event-validity theorems. Commit 9e1afd6b1fadf0840c4bce4d80f0c95cdbde7335. A fresh exact-head run is required.
