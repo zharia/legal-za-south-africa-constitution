@@ -2660,8 +2660,8 @@ theorem section178_ncop_membership_ends_on_vacancy :
   simp [JudicialServiceCommissionMemberTenure.valid,
     section178_ncop_members_still_serving_after_vacancy]
 
-/-- Section 178(5)–(8): professional nominations, membership tenure,
-optional alternate appointments and Commission advisory work. -/
+/-- Section 178(2), (3), (7) and (8): professional nominations,
+membership tenure, automatic deputy alternates and optional alternates. -/
 structure JudicialServiceCommissionAdditionalRules where
   advocateNominees : Nat
   advocateVacancies : Nat
@@ -4366,8 +4366,8 @@ theorem section178_underfilled_professional_vacancies_are_invalid :
     section178_advocate_vacancies_underfilled,
     JudicialServiceCommissionDeputyAlternates.compliant]
 
-/-- Section 178(5)–(8): membership continuity, profession-sensitive
-appointments and valid optional alternates are governed by the model. -/
+/-- Section 178(2), (3), (7) and (8): membership continuity,
+profession-sensitive appointments and valid optional alternates are governed by the model. -/
 theorem section178_additional_membership_and_alternate_rules
     (j : JudicialServiceCommissionAdditionalRules) (h : j.valid) :
     j.memberTenure.valid ∧
