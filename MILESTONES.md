@@ -5866,3 +5866,9 @@ Chapter 13: 112 MODELLED / 0 PARTIAL. Aggregate: 742 MODELLED / 878 PARTIAL / 80
 ### Section 170 unnumbered text proof trace
 
 - Strengthened the already-MODELLED unnumbered Section 170 text with Act-determined jurisdiction and lower-court constitutional-prohibition witnesses, including no-Act, already-covered-court and non-universal-prohibition boundaries. Canonical coverage notes now carry the proof trace. Numbered coverage totals unchanged; Section 171 next.
+
+
+### Sections 170–171 verified; Section 172 opened
+
+- Workflow 9908 / run 52167375147 passed all 37 targets and repository guards. Sections 170 and 171 are verified as unnumbered MODELLED operative text records U074/U075; Chapter 8 numbered totals remain 52 MODELLED / 72 PARTIAL.
+- Section 172 is active for witness strengthening across mandatory invalidity, just-and-equitable relief, retrospective limitation, suspension, confirmation/referral and direct appeal/application routes.
