@@ -37,8 +37,8 @@ This report distinguishes source indexing from semantic legal review.
 
 | Status | Clause/text records |
 |---|---:|
-| MODELLED | 1,501 |
-| PARTIAL | 119 |
+| MODELLED | 1,516 |
+| PARTIAL | 104 |
 | UNASSESSED | 80 |
 
 ## Source mapping status
@@ -152,9 +152,10 @@ Chapter 10 sections 195–197 are linked to the PublicAdministration model. Sect
 
 | Coverage class | Clauses |
 |---|---:|
-| Partially modelled | 72 |
+| Modelled | 15 |
+| Partially modelled | 57 |
 
-Chapter 11 sections 198–210 are linked to the SecurityServices model, covering national-security principles, the defence force, police service, civilian secretariats, provincial policing responsibilities, intelligence services and oversight. All 72 numbered records remain PARTIAL and HISTORICAL_SOURCE_ONLY; the audit does not establish exhaustive security-law doctrine, statutory implementation, operational facts, precedent or current-law currency. Section 204 remains unnumbered source text and is not treated as a numbered clause.
+Chapter 11 sections 198–210 are linked to the SecurityServices model, covering national-security principles, the defence force, police service, civilian secretariats, provincial policing responsibilities, intelligence services and oversight. Sections 198–199 have 15 clause-specific source proofs and are MODELLED; the remaining 57 numbered records are PARTIAL pending their own clause-specific proof sets. All records remain HISTORICAL_SOURCE_ONLY; no factual application or external implementing instrument is inferred. Section 204 remains unnumbered source text and is not treated as a numbered clause.
 
 ## Chapter 12 clause audit
 
@@ -190,7 +191,7 @@ The generated source register incorporates all fourteen clause audits. Chapters 
 - Generated clause paths are inferred from Markdown list indentation and have not been editorially validated.
 - A Lean module mapping is not proof that the clause's complete legal meaning is formalised.
 - The Chapter 1–14 audits classify 1,579 numbered clauses: 119 PARTIAL and 1460 MODELLED; 121 standalone unnumbered text records are 41 MODELLED, 0 PARTIAL and 80 UNASSESSED metadata/structural/superseded records. Three additional unnumbered Chapter 4 source markers overlap audited spans and are counted only once.
-- By chapter, numbered clauses classified PARTIAL: 8 Chapter 1, 13 Chapter 2, 26 Chapter 4, 72 Chapter 11; MODELLED: 16 Chapter 1, 226 Chapter 2, 22 Chapter 3, 294 Chapter 4, 97 Chapter 5, 288 Chapter 6, 103 Chapter 7, 124 Chapter 8, 84 Chapter 9, 63 Chapter 10, 7 Chapter 12, 112 Chapter 13, 24 Chapter 14. All are historical-source-only; legal-currency status is not implied.
+- By chapter, numbered clauses classified PARTIAL: 8 Chapter 1, 13 Chapter 2, 26 Chapter 4, 57 Chapter 11; MODELLED: 16 Chapter 1, 226 Chapter 2, 22 Chapter 3, 294 Chapter 4, 97 Chapter 5, 288 Chapter 6, 103 Chapter 7, 124 Chapter 8, 84 Chapter 9, 63 Chapter 10, 15 Chapter 11, 7 Chapter 12, 112 Chapter 13, 24 Chapter 14. All are historical-source-only; legal-currency status is not implied.
 - The 46 targeted review-log entries record selected section-level model refinements only; they do not certify exhaustive review of every subsection or paragraph within those sections.
 - The 33 Bill of Rights entries, 13 Chapter 14 entries, and all fourteen clause audit files are explicitly HISTORICAL_SOURCE_ONLY; none establishes current-law currency or factual compliance.
 - Current-law verification, amendment/commencement analysis, binding precedent integration and independent legal review remain separate tasks.
