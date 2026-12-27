@@ -865,3 +865,13 @@ Next canonical target: Section 106, provincial legislature membership and eligib
 - Next canonical target: Section 107, provincial legislator oath or affirmation.
 
 - Added and proved an equivalence connecting the detailed numeric Section 106 criminal-record predicate to the criminal-disqualification condition inside ProvincialLegislatureMembership. The 12/13-month numeric refinement is now the proved interpretation of the integrated eligibility model, not a disconnected supplementary example. The clause validator and audit mapping require this bridge theorem.
+
+
+## 27 December 2026 — Sections 107–109 close-out
+
+- Section 107 is MODELLED as a precondition on beginning legislative functions, and its Schedule 2 event is linked to the correct legislative-member office category, compliant oath/affirmation invocation, administering authority and office-specific commitments.
+- Section 108 is MODELLED across all four numbered records: five-year term; Premier proclamation and 90-day election deadline; distinct presidential repeat-election triggers with separate deadline anchors; and caretaker competence until the day before polling. Added exact day-90/day-91 boundary witnesses and a court-set-aside-only witness proving its clock does not depend on the Section 190 result-period trigger.
+- Section 109 is MODELLED across all six numbered records: the Premier's resolution/strict-majority/three-years dissolution duty and the Acting Premier's vacancy/30-day/no-new-Premier duty. Exact-half, day-29 and day-30 counterexamples guard the thresholds.
+- Chapter 6 now stands at 57 MODELLED / 231 PARTIAL of 288 numbered records. Aggregate numbered-clause inventory: 855 MODELLED / 724 PARTIAL (1,579 clauses). The semantic register has 896 MODELLED / 724 PARTIAL / 80 UNASSESSED records (1,700 total).
+- All three sections remain HISTORICAL_SOURCE_ONLY. The models do not determine current-law currency, calendar-counting rules, actual election or vacancy facts, the validity of individual oaths, or the evidential validity of a particular proclamation.
+- Next target: Section 110 (provincial legislature sittings), followed by Sections 111–112.

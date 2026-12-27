@@ -115,6 +115,39 @@ def main() -> None:
             required = required_by_clause.get(row["clause_path"], set())
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: Section 104 clause {row['clause_path']} is missing its clause-specific semantic declarations")
+        if row["section"] == "107":
+            required = {"ProvincialLegislatorOath.valid",
+                        "section107_functions_require_prior_constitutional_oath",
+                        "section107_schedule2_commitment_must_match_legislative_office",
+                        "section107_schedule2_event_requires_both_constitutional_commitments"}
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 107 oath timing or Schedule 2 linkage proof is missing")
+        if row["section"] == "108":
+            required_by_clause = {
+                "1": {"ProvincialLegislatureElectionCycle.valid",
+                      "section108_provincial_legislature_term_is_five_years"},
+                "2": {"section108_premier_must_call_election_within_90_days",
+                      "section108_premier_proclamation_may_precede_or_follow_term_expiry",
+                      "section108_ninetieth_day_is_within_premier_deadline",
+                      "section108_ninety_first_day_exceeds_premier_deadline"},
+                "3": {"section108_presidential_repeat_election_preserves_both_trigger_deadlines",
+                      "section108_court_set_aside_uses_its_own_ninety_day_clock"},
+                "4": {"section108_caretaker_competence_runs_until_day_before_polling"},
+            }
+            required = required_by_clause.get(row["clause_path"], set())
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 108 election cycle clause-specific proof coverage is missing")
+        if row["section"] == "109":
+            required = {"ProvincialLegislatureDissolution.valid",
+                        "section109_premier_must_dissolve_after_majority_and_three_years",
+                        "section109_premier_must_dissolve_when_all_conditions_are_met",
+                        "section109_acting_premier_must_dissolve_after_vacancy_and_30_day_failure",
+                        "section109_acting_premier_must_dissolve_when_30_day_period_expires",
+                        "section109_exact_half_vote_does_not_trigger_dissolution",
+                        "section109_day_29_does_not_trigger_acting_premier_dissolution",
+                        "section109_day_30_failure_triggers_acting_premier_dissolution"}
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 109 dissolution thresholds or boundary proof coverage is missing")
         if row["section"] == "106":
             required_by_clause = {
                 "1": {"section106_eligibility_requires_national_assembly_voter_qualification",
@@ -197,7 +230,7 @@ def main() -> None:
 
     if seen != set(index_by_key):
         fail("audit does not cover the exact indexed Chapter 6 clause set")
-    print("Validated all 288 Chapter 6 clauses: 46 modelled (Sections 103–106), 242 partial; historical-source-only.")
+    print("Validated all 288 Chapter 6 clauses: 57 modelled (Sections 103–109), 231 partial; historical-source-only.")
 
 
 if __name__ == "__main__":

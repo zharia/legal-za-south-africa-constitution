@@ -135,7 +135,7 @@ def render() -> str:
     if len(chapter6_audit) != 288:
         raise SystemExit(f"Expected 288 Chapter 6 clause audit rows, found {len(chapter6_audit)}")
     chapter6_classes = Counter(r["coverage_class"] for r in chapter6_audit)
-    if chapter6_classes != Counter({"MODELLED": 46, "PARTIAL": 242}):
+    if chapter6_classes != Counter({"MODELLED": 57, "PARTIAL": 231}):
         raise SystemExit(f"Unexpected Chapter 6 clause audit classification: {chapter6_classes}")
     if len(chapter7_audit) != 103:
         raise SystemExit(f"Expected 103 Chapter 7 clause audit rows, found {len(chapter7_audit)}")
@@ -191,7 +191,7 @@ def render() -> str:
         raise SystemExit("Section index contains duplicate or missing section numbers")
     if any(r["semantic_assessment"] != "UNASSESSED" for r in sections):
         raise SystemExit("Section heading records must remain UNASSESSED")
-    if Counter(r["semantic_assessment"] for r in clauses) != Counter({"MODELLED": 885, "PARTIAL": 735, "UNASSESSED": 80}):
+    if Counter(r["semantic_assessment"] for r in clauses) != Counter({"MODELLED": 896, "PARTIAL": 724, "UNASSESSED": 80}):
         raise SystemExit("Clause assessment counts differ from the Chapter 14 audit baseline")
 
     by_source = Counter(r["source_file"] for r in clauses)
@@ -324,7 +324,7 @@ def render() -> str:
         f"| Modelled | {chapter6_classes['MODELLED']} |",
         f"| Partially modelled | {chapter6_classes['PARTIAL']} |",
         "",
-        "Chapter 6 source records in sections 103–150 are linked to the Provinces model, covering provincial legislative institutions, elections, executive powers, provincial constitutions and national/provincial conflicts. Sections 103–106 account for 46 numbered records MODELLED at source-bounded textual scope. Section 103 preserves the nine provinces in exact order without duplicates; map-based geographical areas; Parliament's permissive consequence-measures power; all four consequence-measures limits; and the distinction between advance enactment/implementation and post-amendment transfer. Section 104 represents four distinct provincial legislative subject-matter routes, provincial-constitution authority and its conditional constraints, municipal delegation, the two-thirds name-change threshold, Schedule 4 incidental powers, and both national-legislation recommendation grounds. Section 105 models the election relationship and all express electoral-system characteristics, including national prescription, provincial common-roll basis, minimum voting age of 18, general proportionality, the 30–80 membership interval, differing provincial membership numbers, and a nationally prescribed membership formula. Exact-boundary witnesses and out-of-range countermodels guard the membership interval. Section 106 models voter qualification and every express exclusion; the paid-State-service exceptions; the narrow candidacy exception; the three exhaustive membership-loss grounds, including the rule-dependent absence condition; and the national-legislation vacancy requirement. Its criminal disqualification has a numeric sentence-length model and explicit appeal-finality and five-year-after-completion boundaries. The remaining 242 numbered records remain PARTIAL and HISTORICAL_SOURCE_ONLY. Section 146 remains a missing heading in the pinned corpus and is not silently reconstructed from the Lean model.",
+        "Chapter 6 source records in sections 103–150 are linked to the Provinces model. Sections 103–109 account for 57 numbered records MODELLED at source-bounded textual scope. Sections 103–106 preserve provincial identity and legislative powers, electoral-system requirements, and provincial-legislature eligibility, including the integrated numeric criminal-disqualification rule. Section 107 links the prior oath/affirmation duty to the office-specific Schedule 2 commitment, form and administering-authority model. Section 108 models the five-year term, Premier's 90-day election duty, distinct presidential repeat-election triggers and independent deadline clocks, and caretaker competence through the day before polling; exact day-90/day-91 and court-set-aside-only witnesses guard the boundary. Section 109 models the Premier's majority-plus-three-years dissolution duty and the Acting Premier's vacancy-plus-30-day failure duty, with exact-half and day-29/day-30 counterexamples. The remaining 231 numbered records remain PARTIAL and HISTORICAL_SOURCE_ONLY. Section 146 remains a missing heading in the pinned corpus and is not silently reconstructed from the Lean model.";
         "",
         "## Chapter 7 clause audit",
         "",
