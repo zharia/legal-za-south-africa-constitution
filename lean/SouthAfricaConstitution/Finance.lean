@@ -2048,23 +2048,128 @@ theorem section227_no_municipal_undercollection_compensation_duty :
     section227_invalid_compensation_duty_for_undercollecting_municipality,
     section227_valid_funding_framework]
 
-/-- Section 228: provincial own taxes and flat-rate national-tax surcharges
-are distinct powers, with express exclusions and national-law regulation. -/
+/-- Section 228(1)(a): categories excluded from provincial own taxation. -/
+inductive ProvincialOwnTaxCategory where
+  | incomeTax
+  | valueAddedTax
+  | generalSalesTax
+  | ratesOnProperty
+  | customsDuty
+  | other
+  deriving DecidableEq, Repr
+
+/-- Section 228(1)(b): categories excluded from a provincial flat-rate
+surcharge on a tax, levy or duty imposed by national legislation. -/
+inductive ProvincialSurchargeBase where
+  | corporateIncomeTax
+  | valueAddedTax
+  | ratesOnProperty
+  | customsDuty
+  | other
+  deriving DecidableEq, Repr
+
+/-- Section 228: an optional exercise of either tax power is distinct from
+the mandatory statutory framework. Own-tax and surcharge exclusions differ:
+own taxes exclude income tax, VAT, general sales tax, property rates and
+customs duties; surcharges exclude corporate income tax, VAT, property rates
+and customs duties. The prejudice restriction applies when either power is
+exercised. Any FFC recommendations must be considered before the regulating
+Act is enacted. -/
 structure ProvincialTaxAndSurchargePower where
-  provincialTaxIsNotIncomeVATGeneralSalesPropertyRatesOrCustoms : Prop
-  flatRateSurchargeOnNationalTax : Prop
-  surchargeExcludesCorporateIncomeVATPropertyRatesAndCustoms : Prop
-  doesNotMateriallyAndUnreasonablyPrejudiceNationalEconomicPolicyOrCrossBoundaryMobility : Prop
-  regulatedByNationalAct : Prop
+  ownTaxActuallyImposed : Option ProvincialOwnTaxCategory
+  flatRateSurchargeActuallyImposed : Option ProvincialSurchargeBase
+  exerciseDoesNotMateriallyAndUnreasonablyPrejudiceNationalEconomicPolicyOrCrossBoundaryMobility : Prop
+  nationalActEnacted : Prop
+  nationalActRegulatesProvincialTaxPowers : Prop
+  FFCRecommendationsMade : Prop
   FFCRecommendationsConsideredBeforeNationalAct : Prop
 
 def ProvincialTaxAndSurchargePower.valid
     (p : ProvincialTaxAndSurchargePower) : Prop :=
-  p.provincialTaxIsNotIncomeVATGeneralSalesPropertyRatesOrCustoms ∧
-  (p.flatRateSurchargeOnNationalTax →
-    p.surchargeExcludesCorporateIncomeVATPropertyRatesAndCustoms) ∧
-  p.doesNotMateriallyAndUnreasonablyPrejudiceNationalEconomicPolicyOrCrossBoundaryMobility ∧
-  p.regulatedByNationalAct ∧ p.FFCRecommendationsConsideredBeforeNationalAct
+  (p.ownTaxActuallyImposed = none ∨
+    p.ownTaxActuallyImposed = some ProvincialOwnTaxCategory.other) ∧
+  (p.flatRateSurchargeActuallyImposed = none ∨
+    p.flatRateSurchargeActuallyImposed = some ProvincialSurchargeBase.other) ∧
+  ((p.ownTaxActuallyImposed.isSome ∨
+    p.flatRateSurchargeActuallyImposed.isSome) →
+    p.exerciseDoesNotMateriallyAndUnreasonablyPrejudiceNationalEconomicPolicyOrCrossBoundaryMobility) ∧
+  p.nationalActEnacted ∧
+  p.nationalActRegulatesProvincialTaxPowers ∧
+  (p.FFCRecommendationsMade →
+    p.FFCRecommendationsConsideredBeforeNationalAct)
+
+def section228_valid_power : ProvincialTaxAndSurchargePower where
+  ownTaxActuallyImposed := some ProvincialOwnTaxCategory.other
+  flatRateSurchargeActuallyImposed := some ProvincialSurchargeBase.other
+  exerciseDoesNotMateriallyAndUnreasonablyPrejudiceNationalEconomicPolicyOrCrossBoundaryMobility := True
+  nationalActEnacted := True
+  nationalActRegulatesProvincialTaxPowers := True
+  FFCRecommendationsMade := True
+  FFCRecommendationsConsideredBeforeNationalAct := True
+
+theorem section228_permitted_tax_and_surcharge_categories_are_valid :
+    section228_valid_power.valid := by
+  simp [ProvincialTaxAndSurchargePower.valid, section228_valid_power]
+
+def section228_no_tax_power_exercised : ProvincialTaxAndSurchargePower where
+  ownTaxActuallyImposed := none
+  flatRateSurchargeActuallyImposed := none
+  exerciseDoesNotMateriallyAndUnreasonablyPrejudiceNationalEconomicPolicyOrCrossBoundaryMobility := False
+  nationalActEnacted := True
+  nationalActRegulatesProvincialTaxPowers := True
+  FFCRecommendationsMade := False
+  FFCRecommendationsConsideredBeforeNationalAct := False
+
+theorem section228_non_prejudice_condition_is_triggered_by_exercise :
+    section228_no_tax_power_exercised.valid ∧
+    ¬ section228_no_tax_power_exercised.exerciseDoesNotMateriallyAndUnreasonablyPrejudiceNationalEconomicPolicyOrCrossBoundaryMobility := by
+  simp [ProvincialTaxAndSurchargePower.valid, section228_no_tax_power_exercised]
+
+def section228_invalid_prohibited_own_tax : ProvincialTaxAndSurchargePower :=
+  { section228_valid_power with
+    ownTaxActuallyImposed := some ProvincialOwnTaxCategory.incomeTax }
+
+theorem section228_prohibited_own_tax_is_rejected :
+    ¬ section228_invalid_prohibited_own_tax.valid := by
+  simp [ProvincialTaxAndSurchargePower.valid,
+    section228_invalid_prohibited_own_tax, section228_valid_power]
+
+def section228_invalid_prohibited_surcharge : ProvincialTaxAndSurchargePower :=
+  { section228_valid_power with
+    flatRateSurchargeActuallyImposed := some ProvincialSurchargeBase.corporateIncomeTax }
+
+theorem section228_prohibited_surcharge_base_is_rejected :
+    ¬ section228_invalid_prohibited_surcharge.valid := by
+  simp [ProvincialTaxAndSurchargePower.valid,
+    section228_invalid_prohibited_surcharge, section228_valid_power]
+
+def section228_invalid_prejudicial_exercise : ProvincialTaxAndSurchargePower :=
+  { section228_valid_power with
+    exerciseDoesNotMateriallyAndUnreasonablyPrejudiceNationalEconomicPolicyOrCrossBoundaryMobility := False }
+
+theorem section228_actual_exercise_must_observe_non_prejudice_limit :
+    ¬ section228_invalid_prejudicial_exercise.valid := by
+  simp [ProvincialTaxAndSurchargePower.valid,
+    section228_invalid_prejudicial_exercise, section228_valid_power]
+
+def section228_invalid_omitted_FFC_consideration : ProvincialTaxAndSurchargePower :=
+  { section228_valid_power with
+    FFCRecommendationsConsideredBeforeNationalAct := False }
+
+theorem section228_FFC_recommendations_must_precede_regulating_Act :
+    ¬ section228_invalid_omitted_FFC_consideration.valid := by
+  simp [ProvincialTaxAndSurchargePower.valid,
+    section228_invalid_omitted_FFC_consideration, section228_valid_power]
+
+def section228_invalid_missing_national_Act : ProvincialTaxAndSurchargePower :=
+  { section228_valid_power with
+    nationalActEnacted := False
+    nationalActRegulatesProvincialTaxPowers := False }
+
+theorem section228_tax_powers_require_national_Act_regulation :
+    ¬ section228_invalid_missing_national_Act.valid := by
+  simp [ProvincialTaxAndSurchargePower.valid,
+    section228_invalid_missing_national_Act, section228_valid_power]
 
 /-- Section 229(3)–(5): overlapping municipal fiscal powers require an
 equitable statutory division based on five constitutional criteria; revenue
