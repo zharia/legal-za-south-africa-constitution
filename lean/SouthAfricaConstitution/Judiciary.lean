@@ -1,4 +1,5 @@
 import Lean
+import SouthAfricaConstitution.Schedules
 
 /-!
 # Chapter 8: Courts and Administration of Justice
@@ -4226,6 +4227,354 @@ theorem section174_four_judge_minimum_is_continuous_not_snapshot_only :
     ¬ section174_four_judges_snapshot_without_continuity.valid := by
   simp [ConstitutionalCourtPriorJudicialService.valid,
     section174_four_judges_snapshot_without_continuity]
+
+
+/-! ## Section 174 — complete source-bounded appointment conditions -/
+
+/-- Sections 174(1) and (2) apply across the appointment routes: qualification
+and fitness are required, and broad racial/gender composition must be
+considered. The latter is a duty of consideration, not a quota. -/
+theorem section174_every_appointment_requires_qualification_and_fitness
+    (a : DetailedJudicialAppointment) (h : a.valid) :
+    a.appropriatelyQualifiedAndFitAndProper := h.1
+
+theorem section174_every_appointment_requires_composition_consideration
+    (a : DetailedJudicialAppointment) (h : a.valid) :
+    a.broadRacialAndGenderCompositionConsidered := h.2.2.1
+
+/-- Citizenship applies to every Constitutional Court appointment, including
+the separate route for judges other than the Chief Justice and Deputy Chief
+Justice. -/
+theorem section174_other_constitutional_court_judge_requires_citizenship
+    (a : DetailedJudicialAppointment) (h : a.valid)
+    (hRoute : a.route = .otherConstitutionalCourtJudge) :
+    a.constitutionalCourtAppointeeIsSouthAfricanCitizen :=
+  h.2.1 (Or.inr hRoute)
+
+theorem section174_non_citizen_other_constitutional_court_appointment_is_invalid
+    (a : DetailedJudicialAppointment)
+    (hRoute : a.route = .otherConstitutionalCourtJudge)
+    (hNotCitizen : ¬ a.constitutionalCourtAppointeeIsSouthAfricanCitizen) :
+    ¬ a.valid := by
+  intro hValid
+  exact hNotCitizen
+    (section174_other_constitutional_court_judge_requires_citizenship
+      a hValid hRoute)
+
+/-- A Chief Justice appointment with both constitutionally required
+consultations is a positive witness for section 174(3). -/
+def section174_chief_justice_route_with_required_consultations :
+    SeniorJudicialAppointmentConsultation where
+  presidentActsAsHeadOfNationalExecutive := True
+  appointmentIsChiefJusticeOrDeputyChiefJustice := True
+  appointmentIsSCAPresidentOrDeputyPresident := False
+  presidentAppoints := True
+  JudicialServiceCommissionConsulted := True
+  NationalAssemblyPartyLeadersConsulted := True
+
+theorem section174_chief_justice_route_with_required_consultations_is_valid :
+    section174_chief_justice_route_with_required_consultations.compliant := by
+  simp [SeniorJudicialAppointmentConsultation.compliant,
+    section174_chief_justice_route_with_required_consultations]
+
+/-- The SCA leadership route fails if the Judicial Service Commission is
+not consulted, even though party-leader consultation is not an additional
+condition for that route. -/
+def section174_sca_route_without_jsc_consultation :
+    SeniorJudicialAppointmentConsultation where
+  presidentActsAsHeadOfNationalExecutive := True
+  appointmentIsChiefJusticeOrDeputyChiefJustice := False
+  appointmentIsSCAPresidentOrDeputyPresident := True
+  presidentAppoints := True
+  JudicialServiceCommissionConsulted := False
+  NationalAssemblyPartyLeadersConsulted := False
+
+theorem section174_sca_route_without_jsc_consultation_is_invalid :
+    ¬ section174_sca_route_without_jsc_consultation.compliant := by
+  simp [SeniorJudicialAppointmentConsultation.compliant,
+    section174_sca_route_without_jsc_consultation]
+
+/-- Parametric witness for the conditional subsection (4)(b)–(c) sequence.
+When an unacceptable nominee remains to be replaced, reasons, JSC
+supplementation and appointment from the supplemented list are all required. -/
+def section174_cc_other_judge_rejection_case
+    (givesReasons : Prop) (jscSupplements : Prop)
+    (remainingFromSupplementedList : Prop) :
+    DetailedJudicialAppointment where
+  route := .otherConstitutionalCourtJudge
+  appropriatelyQualifiedAndFitAndProper := True
+  constitutionalCourtAppointeeIsSouthAfricanCitizen := True
+  broadRacialAndGenderCompositionConsidered := True
+  presidentAppoints := True
+  consultsJSC := False
+  consultsNationalAssemblyPartyLeaders := True
+  consultsChiefJustice := True
+  JSCPreparesListWithThreeMoreNamesThanAppointmentsToBeMade := True
+  presidentMayAppointFromInitialList := True
+  anyNomineeUnacceptableAndAppointmentRemains := True
+  presidentGivesReasonsForUnacceptableNominees := givesReasons
+  JSCProvidesSupplementaryNominees := jscSupplements
+  remainingAppointmentsFromSupplementedList := remainingFromSupplementedList
+  appointmentOnJSCAdvice := False
+  otherOfficerPersonnelActionsGovernedByNationalAct := False
+  otherOfficerAppointmentsWithoutFavourOrPrejudice := False
+  otherOfficerPromotionsWithoutFavourOrPrejudice := False
+  otherOfficerTransfersWithoutFavourOrPrejudice := False
+  otherOfficerDismissalsWithoutFavourOrPrejudice := False
+  otherOfficerDisciplinaryStepsWithoutFavourOrPrejudice := False
+  oathTakenUnderSchedule2BeforeFunctions := True
+
+def section174_cc_other_judge_rejection_with_supplement :
+    DetailedJudicialAppointment :=
+  section174_cc_other_judge_rejection_case True True True
+
+theorem section174_cc_other_judge_rejection_with_supplement_is_valid :
+    section174_cc_other_judge_rejection_with_supplement.valid := by
+  simp [section174_cc_other_judge_rejection_with_supplement,
+    section174_cc_other_judge_rejection_case,
+    DetailedJudicialAppointment.valid]
+
+theorem section174_cc_rejection_without_reasons_is_invalid :
+    ¬ (section174_cc_other_judge_rejection_case False True True).valid := by
+  simp [section174_cc_other_judge_rejection_case,
+    DetailedJudicialAppointment.valid]
+
+theorem section174_cc_rejection_without_jsc_supplement_is_invalid :
+    ¬ (section174_cc_other_judge_rejection_case True False True).valid := by
+  simp [section174_cc_other_judge_rejection_case,
+    DetailedJudicialAppointment.valid]
+
+theorem section174_cc_remaining_appointment_not_from_supplement_is_invalid :
+    ¬ (section174_cc_other_judge_rejection_case True True False).valid := by
+  simp [section174_cc_other_judge_rejection_case,
+    DetailedJudicialAppointment.valid]
+
+/-- The continuous four-member requirement has a positive exact-boundary
+witness, distinct from a mere snapshot count. -/
+def section174_four_prior_judges_at_all_times :
+    ConstitutionalCourtPriorJudicialService where
+  minimumOfFourMaintainedAtAllTimes := True
+  membersWhoWereJudgesAtAppointment := 4
+
+theorem section174_four_prior_judges_at_all_times_is_valid :
+    section174_four_prior_judges_at_all_times.valid := by
+  simp [ConstitutionalCourtPriorJudicialService.valid,
+    section174_four_prior_judges_at_all_times]
+
+def section174_only_three_prior_judges_is_invalid :
+    ConstitutionalCourtPriorJudicialService where
+  minimumOfFourMaintainedAtAllTimes := True
+  membersWhoWereJudgesAtAppointment := 3
+
+theorem section174_only_three_prior_judges_is_invalid_proof :
+    ¬ section174_only_three_prior_judges_is_invalid.valid := by
+  simp [ConstitutionalCourtPriorJudicialService.valid,
+    section174_only_three_prior_judges_is_invalid]
+
+/-- A judge of another court is appointed by the President on JSC advice;
+the advice is an express constitutional condition. -/
+def section174_other_court_judge_case (hasJSCAdvice : Prop) :
+    DetailedJudicialAppointment where
+  route := .judgeOfAnotherCourt
+  appropriatelyQualifiedAndFitAndProper := True
+  constitutionalCourtAppointeeIsSouthAfricanCitizen := False
+  broadRacialAndGenderCompositionConsidered := True
+  presidentAppoints := True
+  consultsJSC := False
+  consultsNationalAssemblyPartyLeaders := False
+  consultsChiefJustice := False
+  JSCPreparesListWithThreeMoreNamesThanAppointmentsToBeMade := False
+  presidentMayAppointFromInitialList := False
+  anyNomineeUnacceptableAndAppointmentRemains := False
+  presidentGivesReasonsForUnacceptableNominees := False
+  JSCProvidesSupplementaryNominees := False
+  remainingAppointmentsFromSupplementedList := False
+  appointmentOnJSCAdvice := hasJSCAdvice
+  otherOfficerPersonnelActionsGovernedByNationalAct := False
+  otherOfficerAppointmentsWithoutFavourOrPrejudice := False
+  otherOfficerPromotionsWithoutFavourOrPrejudice := False
+  otherOfficerTransfersWithoutFavourOrPrejudice := False
+  otherOfficerDismissalsWithoutFavourOrPrejudice := False
+  otherOfficerDisciplinaryStepsWithoutFavourOrPrejudice := False
+  oathTakenUnderSchedule2BeforeFunctions := True
+
+theorem section174_other_court_judge_with_jsc_advice_is_valid :
+    (section174_other_court_judge_case True).valid := by
+  simp [section174_other_court_judge_case, DetailedJudicialAppointment.valid]
+
+theorem section174_other_court_judge_without_jsc_advice_is_invalid :
+    ¬ (section174_other_court_judge_case False).valid := by
+  simp [section174_other_court_judge_case, DetailedJudicialAppointment.valid]
+
+/-- Other judicial officers' personnel regime: the Constitution requires an
+Act to govern the listed actions and to ensure each occurs without favour or
+prejudice. The contents of that Act are deliberately not researched here. -/
+def section174_other_judicial_officer_case
+    (actProvidesFramework appointmentsFair promotionsFair transfersFair
+      dismissalsFair disciplineFair : Prop) :
+    DetailedJudicialAppointment where
+  route := .otherJudicialOfficer
+  appropriatelyQualifiedAndFitAndProper := True
+  constitutionalCourtAppointeeIsSouthAfricanCitizen := False
+  broadRacialAndGenderCompositionConsidered := True
+  presidentAppoints := False
+  consultsJSC := False
+  consultsNationalAssemblyPartyLeaders := False
+  consultsChiefJustice := False
+  JSCPreparesListWithThreeMoreNamesThanAppointmentsToBeMade := False
+  presidentMayAppointFromInitialList := False
+  anyNomineeUnacceptableAndAppointmentRemains := False
+  presidentGivesReasonsForUnacceptableNominees := False
+  JSCProvidesSupplementaryNominees := False
+  remainingAppointmentsFromSupplementedList := False
+  appointmentOnJSCAdvice := False
+  otherOfficerPersonnelActionsGovernedByNationalAct := actProvidesFramework
+  otherOfficerAppointmentsWithoutFavourOrPrejudice := appointmentsFair
+  otherOfficerPromotionsWithoutFavourOrPrejudice := promotionsFair
+  otherOfficerTransfersWithoutFavourOrPrejudice := transfersFair
+  otherOfficerDismissalsWithoutFavourOrPrejudice := dismissalsFair
+  otherOfficerDisciplinaryStepsWithoutFavourOrPrejudice := disciplineFair
+  oathTakenUnderSchedule2BeforeFunctions := True
+
+def section174_other_judicial_officer_fair_process :
+    DetailedJudicialAppointment :=
+  section174_other_judicial_officer_case True True True True True True
+
+theorem section174_other_judicial_officer_fair_process_is_valid :
+    section174_other_judicial_officer_fair_process.valid := by
+  simp [section174_other_judicial_officer_fair_process,
+    section174_other_judicial_officer_case, DetailedJudicialAppointment.valid]
+
+theorem section174_other_judicial_officer_without_act_is_invalid :
+    ¬ (section174_other_judicial_officer_case False True True True True True).valid := by
+  simp [section174_other_judicial_officer_case, DetailedJudicialAppointment.valid]
+
+theorem section174_other_judicial_officer_unfair_appointment_is_invalid :
+    ¬ (section174_other_judicial_officer_case True False True True True True).valid := by
+  simp [section174_other_judicial_officer_case, DetailedJudicialAppointment.valid]
+
+theorem section174_other_judicial_officer_unfair_promotion_is_invalid :
+    ¬ (section174_other_judicial_officer_case True True False True True True).valid := by
+  simp [section174_other_judicial_officer_case, DetailedJudicialAppointment.valid]
+
+theorem section174_other_judicial_officer_unfair_transfer_is_invalid :
+    ¬ (section174_other_judicial_officer_case True True True False True True).valid := by
+  simp [section174_other_judicial_officer_case, DetailedJudicialAppointment.valid]
+
+theorem section174_other_judicial_officer_unfair_dismissal_is_invalid :
+    ¬ (section174_other_judicial_officer_case True True True True False True).valid := by
+  simp [section174_other_judicial_officer_case, DetailedJudicialAppointment.valid]
+
+theorem section174_other_judicial_officer_unfair_disciplinary_step_is_invalid :
+    ¬ (section174_other_judicial_officer_case True True True True True False).valid := by
+  simp [section174_other_judicial_officer_case, DetailedJudicialAppointment.valid]
+
+/-- Section 174(8) is linked directly to the Constitution's Schedule 2
+office-specific oath event. Judges use item 6(1)–(2); other judicial officers
+use item 6(3)'s nationally prescribed form. -/
+structure Section174JudicialOathSequence where
+  event : SouthAfricaConstitution.Schedules.Schedule2OathEvent
+  oathOrAffirmationCompleted : Prop
+  judicialFunctionsBegin : Prop
+
+def Section174JudicialOathSequence.valid
+    (s : Section174JudicialOathSequence) : Prop :=
+  (s.event.office = .judgeOrActingJudge ∨
+    s.event.office = .otherJudicialOfficer) ∧
+  s.event.valid ∧
+  (s.judicialFunctionsBegin → s.oathOrAffirmationCompleted)
+
+theorem section174_schedule2_oath_event_is_required
+    (s : Section174JudicialOathSequence) (h : s.valid) :
+    s.event.valid := h.2.1
+
+theorem section174_oath_or_affirmation_must_precede_functions
+    (s : Section174JudicialOathSequence) (h : s.valid)
+    (hFunctions : s.judicialFunctionsBegin) :
+    s.oathOrAffirmationCompleted := h.2.2 hFunctions
+
+def section174_judge_schedule2_oath_event :
+    SouthAfricaConstitution.Schedules.Schedule2OathEvent where
+  office := .judgeOrActingJudge
+  judicialCourt := some .highCourt
+  commitment := .judge {
+    faithfulToRepublic := True
+    upholdAndProtectConstitutionAndHumanRights := True
+    administerJusticeToAllPersonsAlike := True
+    administerJusticeWithoutFear := True
+    administerJusticeWithoutFavour := True
+    administerJusticeWithoutPrejudice := True
+    administerJusticeInAccordanceWithConstitutionAndLaw := True
+  }
+  invocation := { form := .solemnAffirmation, saysSoHelpMeGod := false }
+  administeringAuthority := .chiefJusticeOrDesignatedJudge
+  legislativeVacancy := False
+  newChiefJusticeNotAlreadyJudge := False
+  deputyChiefJusticeAvailable := False
+  oathTakenInPresenceOfAssembly := False
+
+def section174_other_officer_schedule2_oath_event :
+    SouthAfricaConstitution.Schedules.Schedule2OathEvent where
+  office := .otherJudicialOfficer
+  judicialCourt := none
+  commitment := .otherJudicialOfficerUnderNationalLaw True
+  invocation := { form := .solemnAffirmation, saysSoHelpMeGod := false }
+  administeringAuthority := .nationalLegislation
+  legislativeVacancy := False
+  newChiefJusticeNotAlreadyJudge := False
+  deputyChiefJusticeAvailable := False
+  oathTakenInPresenceOfAssembly := False
+
+def section174_judge_oath_before_functions :
+    Section174JudicialOathSequence where
+  event := section174_judge_schedule2_oath_event
+  oathOrAffirmationCompleted := True
+  judicialFunctionsBegin := True
+
+def section174_other_officer_oath_before_functions :
+    Section174JudicialOathSequence where
+  event := section174_other_officer_schedule2_oath_event
+  oathOrAffirmationCompleted := True
+  judicialFunctionsBegin := True
+
+theorem section174_judge_oath_before_functions_is_valid :
+    section174_judge_oath_before_functions.valid := by
+  simp [Section174JudicialOathSequence.valid,
+    section174_judge_oath_before_functions,
+    section174_judge_schedule2_oath_event,
+    SouthAfricaConstitution.Schedules.Schedule2OathEvent.valid,
+    SouthAfricaConstitution.Schedules.Schedule2OathCommitment.matchesOffice,
+    SouthAfricaConstitution.Schedules.Schedule2OathCommitment.compliant,
+    SouthAfricaConstitution.Schedules.JudicialOathCommitment.compliant,
+    SouthAfricaConstitution.Schedules.Schedule2Invocation.valid]
+
+theorem section174_other_officer_oath_before_functions_is_valid :
+    section174_other_officer_oath_before_functions.valid := by
+  simp [Section174JudicialOathSequence.valid,
+    section174_other_officer_oath_before_functions,
+    section174_other_officer_schedule2_oath_event,
+    SouthAfricaConstitution.Schedules.Schedule2OathEvent.valid,
+    SouthAfricaConstitution.Schedules.Schedule2OathCommitment.matchesOffice,
+    SouthAfricaConstitution.Schedules.Schedule2OathCommitment.compliant,
+    SouthAfricaConstitution.Schedules.Schedule2Invocation.valid]
+
+def section174_judicial_functions_begin_before_oath :
+    Section174JudicialOathSequence where
+  event := section174_judge_schedule2_oath_event
+  oathOrAffirmationCompleted := False
+  judicialFunctionsBegin := True
+
+theorem section174_judicial_functions_before_oath_is_invalid :
+    ¬ section174_judicial_functions_begin_before_oath.valid := by
+  simp [Section174JudicialOathSequence.valid,
+    section174_judicial_functions_begin_before_oath,
+    section174_judge_schedule2_oath_event,
+    SouthAfricaConstitution.Schedules.Schedule2OathEvent.valid,
+    SouthAfricaConstitution.Schedules.Schedule2OathCommitment.matchesOffice,
+    SouthAfricaConstitution.Schedules.Schedule2OathCommitment.compliant,
+    SouthAfricaConstitution.Schedules.JudicialOathCommitment.compliant,
+    SouthAfricaConstitution.Schedules.Schedule2Invocation.valid]
+
 
 /-- Section 180: the residual legislative authority concerns matters not
 dealt with in the Constitution; the listed subjects remain permissive. -/
