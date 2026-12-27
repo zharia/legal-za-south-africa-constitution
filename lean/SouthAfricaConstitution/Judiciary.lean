@@ -1427,16 +1427,20 @@ theorem section172_direct_application_without_sufficient_interest_is_invalid :
 inherent process-regulation and common-law development powers, guided by
 the interests of justice. -/
 structure InherentJudicialPower where
-  courtIsConstitutionalCourtSCAOrHighCourt : Prop
+  courtIsConstitutionalCourt : Prop
+  courtIsSupremeCourtOfAppeal : Prop
+  courtIsHighCourtOfSouthAfrica : Prop
   protectsAndRegulatesOwnProcess : Prop
   developsCommonLaw : Prop
   takesInterestsOfJusticeIntoAccount : Prop
 
-/-- Section 173 vests the inherent power in the three identified superior
-courts. The vesting of the power is not a command that each court must
-continuously exercise both aspects of it. -/
+/-- Section 173 vests inherent power in exactly the three court classes
+named by the provision; the model does not collapse them into one
+undifferentiated 'superior court' flag. -/
 def InherentJudicialPower.valid (p : InherentJudicialPower) : Prop :=
-  p.courtIsConstitutionalCourtSCAOrHighCourt
+  p.courtIsConstitutionalCourt ∨
+  p.courtIsSupremeCourtOfAppeal ∨
+  p.courtIsHighCourtOfSouthAfrica
 
 /-- When a listed court exercises either inherent power, it must take the
 interests of justice into account. -/
@@ -1447,18 +1451,95 @@ def InherentJudicialPower.exerciseCompliant
 
 theorem section173_inherent_power_vested_in_listed_superior_courts
     (p : InherentJudicialPower) (h : p.valid) :
-    p.courtIsConstitutionalCourtSCAOrHighCourt := h
+    p.courtIsConstitutionalCourt ∨
+      p.courtIsSupremeCourtOfAppeal ∨
+      p.courtIsHighCourtOfSouthAfrica := h
 
 theorem section173_exercise_must_take_interests_of_justice_into_account
     (p : InherentJudicialPower) (h : p.exerciseCompliant)
     (hExercise : p.protectsAndRegulatesOwnProcess ∨ p.developsCommonLaw) :
     p.takesInterestsOfJusticeIntoAccount := h hExercise
 
-/-- A listed court possesses the inherent power even where neither aspect
-is being exercised in the represented situation. Section 173 is a vesting
-provision, not a duty to exercise both powers in every case. -/
+/-- Each of the three named court classes is independently represented. -/
+def section173_constitutional_court_inherent_power : InherentJudicialPower where
+  courtIsConstitutionalCourt := True
+  courtIsSupremeCourtOfAppeal := False
+  courtIsHighCourtOfSouthAfrica := False
+  protectsAndRegulatesOwnProcess := True
+  developsCommonLaw := True
+  takesInterestsOfJusticeIntoAccount := True
+
+def section173_supreme_court_of_appeal_inherent_power : InherentJudicialPower where
+  courtIsConstitutionalCourt := False
+  courtIsSupremeCourtOfAppeal := True
+  courtIsHighCourtOfSouthAfrica := False
+  protectsAndRegulatesOwnProcess := True
+  developsCommonLaw := True
+  takesInterestsOfJusticeIntoAccount := True
+
+def section173_high_court_of_south_africa_inherent_power : InherentJudicialPower where
+  courtIsConstitutionalCourt := False
+  courtIsSupremeCourtOfAppeal := False
+  courtIsHighCourtOfSouthAfrica := True
+  protectsAndRegulatesOwnProcess := True
+  developsCommonLaw := True
+  takesInterestsOfJusticeIntoAccount := True
+
+theorem section173_constitutional_court_has_both_inherent_powers :
+    section173_constitutional_court_inherent_power.valid ∧
+      section173_constitutional_court_inherent_power.exerciseCompliant := by
+  simp [InherentJudicialPower.valid, InherentJudicialPower.exerciseCompliant,
+    section173_constitutional_court_inherent_power]
+
+theorem section173_supreme_court_of_appeal_has_both_inherent_powers :
+    section173_supreme_court_of_appeal_inherent_power.valid ∧
+      section173_supreme_court_of_appeal_inherent_power.exerciseCompliant := by
+  simp [InherentJudicialPower.valid, InherentJudicialPower.exerciseCompliant,
+    section173_supreme_court_of_appeal_inherent_power]
+
+theorem section173_high_court_has_both_inherent_powers :
+    section173_high_court_of_south_africa_inherent_power.valid ∧
+      section173_high_court_of_south_africa_inherent_power.exerciseCompliant := by
+  simp [InherentJudicialPower.valid, InherentJudicialPower.exerciseCompliant,
+    section173_high_court_of_south_africa_inherent_power]
+
+/-- A court outside the three named categories is not vested with this
+section 173 inherent-power grant. -/
+def section173_unlisted_court_has_no_section173_inherent_power : InherentJudicialPower where
+  courtIsConstitutionalCourt := False
+  courtIsSupremeCourtOfAppeal := False
+  courtIsHighCourtOfSouthAfrica := False
+  protectsAndRegulatesOwnProcess := False
+  developsCommonLaw := False
+  takesInterestsOfJusticeIntoAccount := False
+
+theorem section173_unlisted_court_is_not_a_holder_of_this_inherent_power :
+    ¬ section173_unlisted_court_has_no_section173_inherent_power.valid := by
+  simp [InherentJudicialPower.valid,
+    section173_unlisted_court_has_no_section173_inherent_power]
+
+/-- The interests-of-justice qualification applies independently to
+process regulation and common-law development. -/
+theorem section173_process_regulation_without_interests_of_justice_is_invalid :
+    ¬ { section173_constitutional_court_inherent_power with
+        developsCommonLaw := False,
+        takesInterestsOfJusticeIntoAccount := False }.exerciseCompliant := by
+  simp [InherentJudicialPower.exerciseCompliant,
+    section173_constitutional_court_inherent_power]
+
+theorem section173_common_law_development_without_interests_of_justice_is_invalid :
+    ¬ { section173_constitutional_court_inherent_power with
+        protectsAndRegulatesOwnProcess := False,
+        takesInterestsOfJusticeIntoAccount := False }.exerciseCompliant := by
+  simp [InherentJudicialPower.exerciseCompliant,
+    section173_constitutional_court_inherent_power]
+
+/-- Possession of the inherent power does not oblige a court to exercise
+either aspect in every represented matter. -/
 def section173_power_without_current_exercise : InherentJudicialPower where
-  courtIsConstitutionalCourtSCAOrHighCourt := True
+  courtIsConstitutionalCourt := True
+  courtIsSupremeCourtOfAppeal := False
+  courtIsHighCourtOfSouthAfrica := False
   protectsAndRegulatesOwnProcess := False
   developsCommonLaw := False
   takesInterestsOfJusticeIntoAccount := False
