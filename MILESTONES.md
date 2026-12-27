@@ -5450,3 +5450,9 @@ Sections 213, 214 and 217 were advanced to MODELLED across 25 numbered clause re
 ## 27 December 2026 — Revenue Fund model correction
 
 The National and Provincial Revenue Fund models now make withdrawal-route compliance conditional on an actual withdrawal. This prevents the model from imposing a mandatory spending event while preserving the constitutional requirement that any actual withdrawal be authorised. Added boundary witnesses for s 213 and s 226 and corrected an orphaned Section 228 doc-comment delimiter found by CI. Exact-head Lean verification at `72dce51e1a2684d42c941cbed27a310e8005cf1a` is pending; no green status is claimed.
+
+## 27 December 2026 — Section 227 formalisation milestone
+
+Completed the source-bounded model/audit close-out for all six numbered Section 227 clauses. The audit now links the equitable-share entitlements, purpose, conditional/unconditional allocation permissions, own-revenue non-deduction, no-compensation rules, Section 216 transfer exception and conditional provincial self-funding rule to explicit Finance declarations and witnesses. The six audit and canonical coverage rows are MODELLED; all remain HISTORICAL_SOURCE_ONLY and their remediation entries remain OPEN for current-law, fiscal, statutory and independent review.
+
+Coverage now stands at 720 MODELLED, 900 PARTIAL and 80 UNASSESSED. Chapter 13 stands at 90 MODELLED and 22 PARTIAL. Next sequential target: Section 228. Exact-head integrated verification of the updated coverage generator and documentation is pending.
