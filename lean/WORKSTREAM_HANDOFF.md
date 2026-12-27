@@ -2786,3 +2786,10 @@ This entry supersedes the earlier Section 130 pending-CI notes.
 - Section 169 passed exact-head workflow 9891 / run 52166244297: all 37 Lean targets, Chapter 8 audit, source/amendment guards, generated register/report, semantic totals and remediation-queue parity passed. Chapter 8 is 52 MODELLED / 72 PARTIAL; semantic register 1,282 MODELLED / 338 PARTIAL / 80 UNASSESSED.
 - Section 169 is closed. Section 170 is unnumbered operative text and has no numbered audit row; its existing canonical text record is already MODELLED. Strengthen the proof witnesses for Act-determined subject-matter authority and the lower-than-High-Court prohibition on enquiring into legislation's constitutionality or ruling on the President's conduct. Preserve its unnumbered source status and do not fabricate clause numbering.
 - Continue to Section 171 after the Section 170 text record and proof trace are reconciled. All records remain HISTORICAL_SOURCE_ONLY.
+
+
+### Section 170 unnumbered text review completed
+
+- Section 170 is unnumbered operative text and is already MODELLED in canonical coverage. Added proof references to its source-register notes.
+- The model proves the Act-determined jurisdiction gate and the exclusion of courts within sections 167–169 from this residual route. It accepts a lower-status court deciding an Act-determined ordinary matter; rejects no-Act and already-covered-court cases; independently rejects lower-status-court enquiries into legislation constitutionality and rulings on presidential conduct; rejects both together; and confirms the constitutional prohibition is specifically lower-status, not universal.
+- No numbered audit counts change. Section 171 is next. Preserve source order and HISTORICAL_SOURCE_ONLY.
