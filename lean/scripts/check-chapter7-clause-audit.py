@@ -75,7 +75,7 @@ def main() -> None:
         if not declarations:
             fail(f"line {line}: mapped clause needs at least one Lean declaration")
         if row["coverage_class"] == "MODELLED":
-            if row["section"] not in {"151", "152", "153", "154", "155", "156", "157", "158", "159", "160", "162"}:
+            if row["section"] not in {"151", "152", "153", "154", "155", "156", "157", "158", "159", "160", "162", "163"}:
                 fail(f"line {line}: no completed Chapter 7 proof-set policy for this section")
             required_by_section_and_clause = {
                 ("151", "1"): {"MunicipalityStatus.compliant",
@@ -466,6 +466,28 @@ def main() -> None:
                 ("162", "3"): {"MunicipalBylawPublication.accessibilityDutySatisfied",
                       "section162_publication_without_accessibility_satisfies_publication_rule",
                       "section162_accessible_bylaw_satisfies_accessibility_duty"},
+                ("163", "1"): {"OrganisedLocalGovernment.valid",
+                      "section163_requires_section76_national_legislation",
+                      "section163_compliant_organised_local_government_is_valid",
+                      "section163_no_national_act_is_invalid",
+                      "section163_act_not_enacted_under_section76_is_invalid"},
+                ("163", "1.1"): {"section163_requires_recognition_of_municipal_organisations",
+                      "section163_compliant_organised_local_government_is_valid",
+                      "section163_organisations_not_recognised_is_invalid"},
+                ("163", "1.2"): {"section163_requires_all_three_participation_procedures",
+                      "section163_compliant_organised_local_government_is_valid",
+                      "section163_consultation_procedure_omitted_is_invalid",
+                      "section163_ncop_designation_procedure_omitted_is_invalid",
+                      "section163_section221_procedure_omitted_is_invalid"},
+                ("163", "1.2.1"): {"section163_requires_intergovernmental_consultation_procedure",
+                      "section163_compliant_organised_local_government_is_valid",
+                      "section163_consultation_procedure_omitted_is_invalid"},
+                ("163", "1.2.2"): {"section163_requires_ncop_representative_procedure",
+                      "section163_compliant_organised_local_government_is_valid",
+                      "section163_ncop_designation_procedure_omitted_is_invalid"},
+                ("163", "1.2.3"): {"section163_requires_section221_process_procedure",
+                      "section163_compliant_organised_local_government_is_valid",
+                      "section163_section221_procedure_omitted_is_invalid"},
             }
             required = required_by_section_and_clause.get(
                 (row["section"], row["clause_path"]), set())
