@@ -187,7 +187,7 @@ def render() -> str:
     if len(chapter10_audit) != 63:
         raise SystemExit(f"Expected 63 Chapter 10 clause audit rows, found {len(chapter10_audit)}")
     chapter10_classes = Counter(r["coverage_class"] for r in chapter10_audit)
-    if chapter10_classes != Counter({"PARTIAL": 63}):
+    if chapter10_classes != Counter({"MODELLED": 18, "PARTIAL": 45}):
         raise SystemExit(f"Unexpected Chapter 10 clause audit classification: {chapter10_classes}")
     if len(chapter11_audit) != 72:
         raise SystemExit(f"Expected 72 Chapter 11 clause audit rows, found {len(chapter11_audit)}")
@@ -388,7 +388,7 @@ def render() -> str:
         "|---|---:|",
         f"| Partially modelled | {chapter10_classes['PARTIAL']} |",
         "",
-        "Chapter 10 sections 195–197 are linked to the PublicAdministration model, covering public-administration values and standards, the independent Public Service Commission and public-service organisation and employment. All 63 numbered records remain PARTIAL and HISTORICAL_SOURCE_ONLY; the audit does not establish exhaustive administrative-law doctrine, statutory implementation, precedent or current-law currency.",
+        "Chapter 10 sections 195–197 are linked to the PublicAdministration model, covering public-administration values and standards, the independent Public Service Commission and public-service organisation and employment. Section 195 is MODELLED across all 18 numbered records: nine constitutional principles are represented through twelve separate service-standard limbs with individual omission countermodels; the principles apply to every sphere, organs of state and public enterprises; national legislation must ensure their promotion; policy appointments remain permissible but require regulation when made in the public service; differentiation remains permissive; and the nature and functions of different sectors/institutions are relevant legislative factors. The remaining 45 numbered records in Sections 196–197 remain PARTIAL and HISTORICAL_SOURCE_ONLY; no implementing Act or other instrument is formalised.",
         "",
         "## Chapter 11 clause audit",
         "",
