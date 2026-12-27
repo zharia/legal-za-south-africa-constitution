@@ -2606,3 +2606,12 @@ This entry supersedes the earlier Section 130 pending-CI notes.
 - Chapter 7 now stands at 14 MODELLED / 89 PARTIAL. Chapter 6 remains 288/0. Global semantic totals: 1,141 MODELLED / 479 PARTIAL / 80 UNASSESSED; numbered corpus: 1,100/479.
 - Exact-head CI is required before verified closure. Section 154 is next: separate national and provincial government support duties (legislative and other measures, three capacity dimensions) from the conditional draft-legislation publication/representation procedure.
 - Continue on `master`; no branches or PRs. Preserve `HISTORICAL_SOURCE_ONLY` and the Section 146 missing-heading defect.
+
+
+## 27 December 2026 — Section 154 close-out candidate; Section 155 next
+
+- Section 154's two numbered clauses are MODELLED. Subsection (1) has a positive witness and separate countermodels for both government spheres' legislative/other measures and each of the three municipal capacity dimensions. Subsection (2) has an affected-draft positive witness, an unaffected-draft/no-publication boundary, and countermodels for absent/late publication and each omitted representation opportunity.
+- The Chapter 7 validator's clause-path-only dictionary collision has been corrected: requirements are now keyed by (section, clause_path), so repeated clause labels in Sections 151–154 cannot overwrite one another. Section 154 proof-set enforcement is explicit.
+- Canonical audit, remediation queue, source register and generator/checker baselines are synchronised. Current totals: Chapter 7 16 MODELLED / 87 PARTIAL; Chapter 6 288/0; numbered corpus 1,042 MODELLED / 537 PARTIAL; semantic register 1,143 MODELLED / 477 PARTIAL / 80 UNASSESSED; Chapters 5–13 retain 430 PARTIAL numbered clauses.
+- Exact-head CI is required before verified closure. Section 155 is next: formalise national establishment legislation, category thresholds, the independent municipal-boundary authority, B/C powers division, equitable/sustainable service provision, provincial establishment and provincial monitoring/capacity development as distinct duties.
+- Continue directly on `master`; no branches or PRs. Preserve `HISTORICAL_SOURCE_ONLY` and the Section 146 missing-heading defect.
