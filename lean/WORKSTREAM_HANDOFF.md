@@ -2712,3 +2712,13 @@ This entry supersedes the earlier Section 130 pending-CI notes.
 - Chapter 7: 103 MODELLED / 0 PARTIAL. Chapter 6 remains 288/0. Global semantic totals: 1,230 MODELLED / 390 PARTIAL / 80 UNASSESSED; numbered corpus: 1,189 MODELLED / 390 PARTIAL. Chapters 5–13 retain 343 PARTIAL numbered clauses.
 - Next: Chapter 8, Section 165. Reconcile the exact source text and amendments first; formalise in constitutional order, clause by clause, with positive/negative witnesses and exact-head CI.
 - Continue directly on master; no branches or PRs. Preserve HISTORICAL_SOURCE_ONLY and all unresolved source defects.
+
+
+## 27 December 2026 — Section 165 close-out candidate; Section 166 next
+
+- Chapter 7 has 103/103 source-audit records MODELLED. Section 157(4)(b) is explicitly deleted historical text, not an operative rule. Sections 161 (U062) and 164 (U064) are unnumbered and have separate proof-presence checks.
+- Sections 162–163 have positive/negative proofs. Their first integrated workflow built all 37 Lean targets and passed Chapter 1–6 checks but exposed a stale Chapter 7 expected-row count (112 instead of 103). The validator/generator cardinality is corrected; fresh exact-head CI is pending.
+- Section 165's six records are MODELLED with positive and negative proofs for judicial authority, independence/impartiality, non-interference, State support/protection means and ends, binding court orders, and Chief Justice leadership/norms.
+- Chapter 8 stands at 6 MODELLED / 118 PARTIAL. Global semantic totals: 1,236 MODELLED / 384 PARTIAL / 80 UNASSESSED; numbered corpus: 1,195 MODELLED / 384 PARTIAL. Chapters 5–13 retain 337 PARTIAL numbered clauses.
+- Exact-head CI is mandatory before verified closure. Section 166 is next: enumerate all five court classes and preserve the high-court-of-appeal statutory/qualifying-appeal conditions.
+- Continue directly on master; no branches or PRs. Preserve HISTORICAL_SOURCE_ONLY and unresolved current-law/source defects.
