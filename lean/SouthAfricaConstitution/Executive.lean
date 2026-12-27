@@ -2037,6 +2037,79 @@ theorem section94_outgoing_deputy_ministers_cease_early_is_invalid :
   simp [ExecutiveContinuityAfterElection.valid,
     section94_outgoing_deputy_ministers_cease_early]
 
+/-- Positive witness: every outgoing executive category remains competent
+after the Assembly election and before the newly elected President assumes
+office. -/
+def section94_all_outgoing_officeholders_remain_competent :
+    ExecutiveContinuityAfterElection where
+  nationalAssemblyElectionHeld := True
+  cabinetRemainsCompetent := True
+  deputyPresidentRemainsCompetent := True
+  ministersRemainCompetent := True
+  deputyMinistersRemainCompetent := True
+  newlyElectedPresidentHasAssumedOffice := False
+
+theorem section94_all_outgoing_officeholders_remain_competent_is_valid :
+    section94_all_outgoing_officeholders_remain_competent.valid := by
+  simp [ExecutiveContinuityAfterElection.valid,
+    section94_all_outgoing_officeholders_remain_competent]
+
+/-- Validity extracts all four continuation guarantees together. -/
+theorem section94_all_four_categories_remain_competent
+    (c : ExecutiveContinuityAfterElection) (h : c.valid)
+    (hElection : c.nationalAssemblyElectionHeld)
+    (hNotAssumed : ¬ c.newlyElectedPresidentHasAssumedOffice) :
+    c.cabinetRemainsCompetent ∧
+    c.deputyPresidentRemainsCompetent ∧
+    c.ministersRemainCompetent ∧
+    c.deputyMinistersRemainCompetent :=
+  h hElection hNotAssumed
+
+/-- Countermodel: the Cabinet cannot cease before the incoming President
+assumes office. -/
+def section94_cabinet_ceases_early : ExecutiveContinuityAfterElection where
+  nationalAssemblyElectionHeld := True
+  cabinetRemainsCompetent := False
+  deputyPresidentRemainsCompetent := True
+  ministersRemainCompetent := True
+  deputyMinistersRemainCompetent := True
+  newlyElectedPresidentHasAssumedOffice := False
+
+theorem section94_cabinet_ceases_early_is_invalid :
+    ¬ section94_cabinet_ceases_early.valid := by
+  simp [ExecutiveContinuityAfterElection.valid, section94_cabinet_ceases_early]
+
+/-- Countermodel: the Deputy President cannot cease before the incoming
+President assumes office. -/
+def section94_deputy_president_ceases_early :
+    ExecutiveContinuityAfterElection where
+  nationalAssemblyElectionHeld := True
+  cabinetRemainsCompetent := True
+  deputyPresidentRemainsCompetent := False
+  ministersRemainCompetent := True
+  deputyMinistersRemainCompetent := True
+  newlyElectedPresidentHasAssumedOffice := False
+
+theorem section94_deputy_president_ceases_early_is_invalid :
+    ¬ section94_deputy_president_ceases_early.valid := by
+  simp [ExecutiveContinuityAfterElection.valid,
+    section94_deputy_president_ceases_early]
+
+/-- Countermodel: Ministers cannot cease before the incoming President
+assumes office. -/
+def section94_ministers_cease_early : ExecutiveContinuityAfterElection where
+  nationalAssemblyElectionHeld := True
+  cabinetRemainsCompetent := True
+  deputyPresidentRemainsCompetent := True
+  ministersRemainCompetent := False
+  deputyMinistersRemainCompetent := True
+  newlyElectedPresidentHasAssumedOffice := False
+
+theorem section94_ministers_cease_early_is_invalid :
+    ¬ section94_ministers_cease_early.valid := by
+  simp [ExecutiveContinuityAfterElection.valid,
+    section94_ministers_cease_early]
+
 /-- Section 95: bind the officeholder to the correct Schedule 2 oath event
 and office-specific commitments; beginning functions requires the oath or
 affirmation to have been taken beforehand. -/
