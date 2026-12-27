@@ -2178,6 +2178,125 @@ theorem section193_proportional_nomination_and_presidential_appointment
     a.nominatedByProportionallyComposedCommittee ∧
     a.presidentAppointsOnAssemblyRecommendation := h.2 category
 
+def section193_missing_citizenship : Chapter9AppointmentQualifications :=
+  { section193_no_additional_statutory_qualification_required with
+    southAfricanCitizen := False }
+
+theorem section193_citizenship_is_mandatory :
+    ¬ section193_missing_citizenship.valid := by
+  simp [Chapter9AppointmentQualifications.valid, section193_missing_citizenship,
+    section193_no_additional_statutory_qualification_required]
+
+def section193_missing_fit_and_proper_status : Chapter9AppointmentQualifications :=
+  { section193_no_additional_statutory_qualification_required with
+    fitAndProperForOffice := False }
+
+theorem section193_fit_and_proper_status_is_mandatory :
+    ¬ section193_missing_fit_and_proper_status.valid := by
+  simp [Chapter9AppointmentQualifications.valid,
+    section193_missing_fit_and_proper_status,
+    section193_no_additional_statutory_qualification_required]
+
+def section193_commission_appointment_consideration : CommissionAppointmentRepresentation where
+  commissionMemberAppointment := True
+  broadRaceCompositionConsidered := True
+  broadGenderCompositionConsidered := True
+
+theorem section193_both_representation_factors_must_be_considered :
+    section193_commission_appointment_consideration.valid := by
+  simp [CommissionAppointmentRepresentation.valid,
+    section193_commission_appointment_consideration]
+
+def section193_commission_appointment_omits_race_consideration :
+    CommissionAppointmentRepresentation :=
+  { section193_commission_appointment_consideration with
+    broadRaceCompositionConsidered := False }
+
+theorem section193_race_composition_must_be_considered :
+    ¬ section193_commission_appointment_omits_race_consideration.valid := by
+  simp [CommissionAppointmentRepresentation.valid,
+    section193_commission_appointment_omits_race_consideration]
+
+def section193_commission_appointment_omits_gender_consideration :
+    CommissionAppointmentRepresentation :=
+  { section193_commission_appointment_consideration with
+    broadGenderCompositionConsidered := False }
+
+theorem section193_gender_composition_must_be_considered :
+    ¬ section193_commission_appointment_omits_gender_consideration.valid := by
+  simp [CommissionAppointmentRepresentation.valid,
+    section193_commission_appointment_omits_gender_consideration]
+
+def section193_valid_ag_specialist_appointment : AuditorGeneralAppointmentQualifications where
+  southAfricanCitizen := True
+  fitAndProper := True
+  dueRegardToSpecialisedKnowledgeOrExperienceInAuditingStateFinanceAndPublicAdministration := True
+
+theorem section193_ag_specialist_appointment_is_valid :
+    section193_valid_ag_specialist_appointment.valid := by
+  simp [AuditorGeneralAppointmentQualifications.valid,
+    section193_valid_ag_specialist_appointment]
+
+def section193_ag_appointment_omits_specialist_due_regard :
+    AuditorGeneralAppointmentQualifications :=
+  { section193_valid_ag_specialist_appointment with
+    dueRegardToSpecialisedKnowledgeOrExperienceInAuditingStateFinanceAndPublicAdministration := False }
+
+theorem section193_ag_specialist_due_regard_is_required :
+    ¬ section193_ag_appointment_omits_specialist_due_regard.valid := by
+  simp [AuditorGeneralAppointmentQualifications.valid,
+    section193_ag_appointment_omits_specialist_due_regard]
+
+def section193_commission_member_majority_witness :
+    NationalAssemblyAppointmentRecommendation where
+  category := .humanRightsGenderOrElectoralCommissionMember
+  votesFor := 201
+  totalAssemblyMembers := 400
+  nominatedByProportionallyComposedCommittee := True
+  presidentAppointsOnAssemblyRecommendation := True
+  otherCommissionAppointmentProcedureUnderNationalLaw := False
+  civilSocietyInvolvementMayBeProvided := False
+
+theorem section193_commission_member_majority_threshold_is_sufficient :
+    section193_commission_member_majority_witness.valid := by
+  norm_num [NationalAssemblyAppointmentRecommendation.valid,
+    NationalAssemblyAppointmentRecommendation.thresholdMet,
+    section193_commission_member_majority_witness]
+
+def section193_commission_member_exact_half :
+    NationalAssemblyAppointmentRecommendation :=
+  { section193_commission_member_majority_witness with votesFor := 200 }
+
+theorem section193_commission_member_exact_half_is_insufficient :
+    ¬ section193_commission_member_exact_half.thresholdMet := by
+  norm_num [NationalAssemblyAppointmentRecommendation.thresholdMet,
+    section193_commission_member_exact_half,
+    section193_commission_member_majority_witness]
+
+def section193_missing_proportional_committee_nomination :
+    NationalAssemblyAppointmentRecommendation :=
+  { section193_recommendation_without_civil_society_requirement with
+    nominatedByProportionallyComposedCommittee := False }
+
+theorem section193_proportional_committee_nomination_is_required :
+    ¬ section193_missing_proportional_committee_nomination.valid := by
+  simp [NationalAssemblyAppointmentRecommendation.valid,
+    NationalAssemblyAppointmentRecommendation.thresholdMet,
+    section193_missing_proportional_committee_nomination,
+    section193_recommendation_without_civil_society_requirement]
+
+def section193_missing_presidential_appointment :
+    NationalAssemblyAppointmentRecommendation :=
+  { section193_recommendation_without_civil_society_requirement with
+    presidentAppointsOnAssemblyRecommendation := False }
+
+theorem section193_presidential_appointment_on_recommendation_is_required :
+    ¬ section193_missing_presidential_appointment.valid := by
+  simp [NationalAssemblyAppointmentRecommendation.valid,
+    NationalAssemblyAppointmentRecommendation.thresholdMet,
+    section193_missing_presidential_appointment,
+    section193_recommendation_without_civil_society_requirement]
+
 /-- Section 194(1): removal requires a specified ground, a committee finding
 on that ground, and an Assembly resolution calling for removal. -/
 theorem section194_removal_grounds_and_finding
