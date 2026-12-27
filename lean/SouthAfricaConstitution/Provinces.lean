@@ -3858,8 +3858,12 @@ structure ProvincialLocalGovernmentIntervention where
   dissolutionNoticeToCabinetMemberResponsibleForLocalGovernment : Prop
   dissolutionNoticeToRelevantProvincialLegislature : Prop
   dissolutionNoticeToNCOP : Prop
-  daysUntilDissolutionEffective : Nat
+  /-- Elapsed days measured from the Municipal Council's receipt of the
+  dissolution notice, the express statutory clock in section 139(3)(b). -/
+  daysFromMunicipalCouncilReceiptUntilDissolutionEffective : Nat := 14
   dissolutionSetAsideWithin14Days : Prop
+  setAsideByResponsibleCabinetMember : Prop := False
+  setAsideByMunicipalCouncil : Prop := False
   budgetOrRevenueApprovalFailure : Prop
   mandatoryBudgetIntervention : Prop
   /-- Appropriate steps must be taken to secure approval; actual approval is a separate outcome. -/
@@ -3926,9 +3930,12 @@ def ProvincialLocalGovernmentIntervention.valid
     i.dissolutionNoticeToRelevantProvincialLegislature ∧
     i.dissolutionNoticeToNCOP ∧
     i.exceptionalCircumstancesWarrantDissolution ∧
+    (i.dissolutionSetAsideWithin14Days ↔
+      (i.setAsideByResponsibleCabinetMember ∨ i.setAsideByMunicipalCouncil)) ∧
     (i.dissolutionSetAsideWithin14Days → ¬ i.dissolutionTakesEffect) ∧
     (¬ i.dissolutionSetAsideWithin14Days →
-      i.dissolutionTakesEffect ∧ i.daysUntilDissolutionEffective = 14)) ∧
+      i.dissolutionTakesEffect ∧
+      i.daysFromMunicipalCouncilReceiptUntilDissolutionEffective = 14)) ∧
   (i.budgetOrRevenueApprovalFailure →
     i.mandatoryBudgetIntervention ∧ i.appropriateBudgetInterventionStepsTaken ∧
     (i.budgetInterventionDissolvesCouncil →
@@ -4088,8 +4095,9 @@ def section139_dissolution_set_aside_within_14_days :
     dissolutionNoticeToCabinetMemberResponsibleForLocalGovernment := True
     dissolutionNoticeToRelevantProvincialLegislature := True
     dissolutionNoticeToNCOP := True
-    daysUntilDissolutionEffective := 14
+    daysFromMunicipalCouncilReceiptUntilDissolutionEffective := 14
     dissolutionSetAsideWithin14Days := True
+    setAsideByResponsibleCabinetMember := True
     exceptionalCircumstancesWarrantDissolution := True
     interventionStepsAreAppropriate := True
     dissolutionTakesEffect := False }
@@ -4111,7 +4119,7 @@ def section139_dissolution_not_set_aside :
     dissolutionNoticeToCabinetMemberResponsibleForLocalGovernment := True
     dissolutionNoticeToRelevantProvincialLegislature := True
     dissolutionNoticeToNCOP := True
-    daysUntilDissolutionEffective := 14
+    daysFromMunicipalCouncilReceiptUntilDissolutionEffective := 14
     dissolutionSetAsideWithin14Days := False
     exceptionalCircumstancesWarrantDissolution := True
     interventionStepsAreAppropriate := True
@@ -4555,7 +4563,7 @@ theorem section139_dissolution_requires_immediate_notice_and_conditional_14_day_
     i.exceptionalCircumstancesWarrantDissolution ∧
     (i.dissolutionSetAsideWithin14Days → ¬ i.dissolutionTakesEffect) ∧
     (¬ i.dissolutionSetAsideWithin14Days →
-      i.dissolutionTakesEffect ∧ i.daysUntilDissolutionEffective = 14) := by
+      i.dissolutionTakesEffect ∧ i.daysFromMunicipalCouncilReceiptUntilDissolutionEffective = 14) := by
   rcases h with ⟨_, _, _, _, _, hNotice, _, _, _, _, _, _, _⟩
   exact hNotice hDissolve
 
@@ -4572,7 +4580,7 @@ theorem section139_dissolution_requires_immediate_notice_and_14_day_period
     i.exceptionalCircumstancesWarrantDissolution ∧
     (i.dissolutionSetAsideWithin14Days → ¬ i.dissolutionTakesEffect) ∧
     (¬ i.dissolutionSetAsideWithin14Days →
-      i.dissolutionTakesEffect ∧ i.daysUntilDissolutionEffective = 14) :=
+      i.dissolutionTakesEffect ∧ i.daysFromMunicipalCouncilReceiptUntilDissolutionEffective = 14) :=
   section139_dissolution_requires_immediate_notice_and_conditional_14_day_effect
     i h hDissolve
 
@@ -4587,6 +4595,28 @@ theorem section139_3_dissolution_requires_immediate_written_notice_to_all_recipi
     i h hDissolve with ⟨hImmediate, hCabinet, hLegislature, hNCOP, _, _, _⟩
   exact ⟨hImmediate, hCabinet, hLegislature, hNCOP⟩
 
+/-- The 14-day dissolution clock is measured from the Municipal Council's
+receipt of the notice, not from the provincial executive's submission. -/
+theorem section139_3_dissolution_clock_runs_from_municipal_council_receipt
+    (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
+    (hDissolve : i.dissolvesCouncilUnderExceptionalCircumstances)
+    (hNotSetAside : ¬ i.dissolutionSetAsideWithin14Days) :
+    i.daysFromMunicipalCouncilReceiptUntilDissolutionEffective = 14 :=
+  (section139_3_dissolution_effective_only_after_fourteen_days_and_no_set_aside
+    i h hDissolve hNotSetAside).2
+
+/-- A set-aside is effective only when made by one of the two actors
+identified in section 139(3)(b). -/
+theorem section139_3_set_aside_requires_authorised_actor
+    (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
+    (hDissolve : i.dissolvesCouncilUnderExceptionalCircumstances)
+    (hSetAside : i.dissolutionSetAsideWithin14Days) :
+    i.setAsideByResponsibleCabinetMember ∨ i.setAsideByMunicipalCouncil := by
+  rcases h with ⟨_, _, _, _, _, hDissolution, _, _, _, _, _, _, _⟩
+  rcases hDissolution hDissolve with
+    ⟨_, _, _, _, _, hActors, _, _⟩
+  exact hActors.mp hSetAside
+
 theorem section139_3_set_aside_prevents_dissolution_taking_effect
     (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
     (hDissolve : i.dissolvesCouncilUnderExceptionalCircumstances)
@@ -4600,7 +4630,7 @@ theorem section139_3_dissolution_effective_only_after_fourteen_days_and_no_set_a
     (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
     (hDissolve : i.dissolvesCouncilUnderExceptionalCircumstances)
     (hNotSetAside : ¬ i.dissolutionSetAsideWithin14Days) :
-    i.dissolutionTakesEffect ∧ i.daysUntilDissolutionEffective = 14 := by
+    i.dissolutionTakesEffect ∧ i.daysFromMunicipalCouncilReceiptUntilDissolutionEffective = 14 := by
   rcases section139_dissolution_requires_immediate_notice_and_conditional_14_day_effect
     i h hDissolve with ⟨_, _, _, _, _, _, hEffectRule⟩
   exact hEffectRule hNotSetAside
