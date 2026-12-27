@@ -5791,3 +5791,10 @@ Chapter 13: 112 MODELLED / 0 PARTIAL. Aggregate: 742 MODELLED / 878 PARTIAL / 80
 - Section 160's 29 numbered records and unnumbered Section 161 U062 passed exact-head workflow 9767 / run 52160311771. All 37 Lean targets, Chapter 7 audit, coverage report, global totals and queue parity passed.
 - Section 162 now has positive/negative witnesses for the Gazette enforcement precondition, publication on municipal request and public accessibility as a separate duty. All three numbered records are MODELLED and queue-cleared.
 - Chapter 7: 95 MODELLED / 8 PARTIAL. Global semantic totals: 1,222 MODELLED / 398 PARTIAL / 80 UNASSESSED. Exact-head CI pending; Section 163 is next.
+
+
+## 27 December 2026 — Sections 162–163 formalised
+
+- Section 162's three numbered records are MODELLED with separate positive/negative witnesses for Gazette publication before enforcement, publication upon municipal request and public accessibility.
+- Section 163's six numbered records are MODELLED with a section 76 national Act witness, national/provincial organisation recognition and three distinct local-government participation procedures; separate countermodels reject omission of each required procedure/recognition.
+- Chapter 7: 101 MODELLED / 2 PARTIAL. Global semantic totals: 1,228 MODELLED / 392 PARTIAL / 80 UNASSESSED. Exact-head CI pending; Section 164 is next.
