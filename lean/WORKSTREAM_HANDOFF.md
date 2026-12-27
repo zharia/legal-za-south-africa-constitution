@@ -1966,3 +1966,7 @@ Section 222 is a single unnumbered operative sentence. Its model now explicitly 
 ## Section 223 handoff — Reserve Bank establishment
 
 Section 223 is now MODELLED at source-bounded textual scope. Its model separates the identity of the South African Reserve Bank, its status as the Republic's central bank and regulation by an Act of Parliament. Added a positive witness and three independent negative witnesses for omission/substitution of each element. Updated the Chapter 13 audit, remediation queue, canonical coverage register, generator and report. The legal-currency status remains HISTORICAL_SOURCE_ONLY; statutory content, amendment currency and factual compliance remain external. Chapter 13: 74 MODELLED / 38 PARTIAL. Aggregate: 704 MODELLED / 916 PARTIAL / 80 UNASSESSED. Next target: Section 224. Exact-head integrated CI pending.
+
+## Section 224 handoff — Reserve Bank primary object
+
+Section 224's two numbered clauses are now MODELLED at source-bounded textual scope. The primary object retains both currency-value protection and balanced/sustainable growth. The independence requirement is expressly tied to pursuit of that object, and regular consultation with the responsible Cabinet member is a separate conjunct. Added a compliant witness and five independent countermodels. Audit, queue, canonical register, generator and report are synchronised. All legal-currency statuses remain HISTORICAL_SOURCE_ONLY. Chapter 13: 76 MODELLED / 36 PARTIAL; aggregate: 706 MODELLED / 914 PARTIAL / 80 UNASSESSED. Next target: Section 225.
