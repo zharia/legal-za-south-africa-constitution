@@ -2181,3 +2181,11 @@ Section 98 is MODELLED at source-bounded textual scope. A temporary assignment r
 The Section 98 audit row is MODELLED and its remediation entry has been removed. The Chapter 5 validator, canonical coverage register, report generator, generated report and aggregate guards are synchronised. Chapter 5: 71 MODELLED / 26 PARTIAL. Aggregate: 813 MODELLED / 807 PARTIAL / 80 UNASSESSED (1,700 records); numbered clauses: 772 MODELLED / 807 PARTIAL. All remain HISTORICAL_SOURCE_ONLY. Exact-head CI is pending.
 
 Next canonical target: Section 99. Evidence of absence/inability, source/recipient identities, and case-specific assignment validity remain external.
+
+## 27 December 2026 — Section 99 close-out and current handoff
+
+Section 99 is MODELLED at source-bounded textual scope. Its recipient domain is exactly the provincial Executive Council member or Municipal Council routes. An actual assignment requires an Act of Parliament basis, an agreement between the relevant Cabinet member and recipient, consistency with the enabling Act and effectiveness upon presidential proclamation. Positive witnesses cover both recipient types; countermodels reject each missing condition. A separate authority wrapper preserves valid non-exercise.
+
+All four Section 99 audit rows are MODELLED and the four remediation entries have been removed. The Chapter 5 validator, canonical coverage register, report generator, generated report and aggregate guards are synchronised. Chapter 5: 75 MODELLED / 22 PARTIAL. Aggregate: 817 MODELLED / 803 PARTIAL / 80 UNASSESSED (1,700 records); numbered clauses: 776 MODELLED / 803 PARTIAL. All remain HISTORICAL_SOURCE_ONLY. Exact-head CI is pending.
+
+Next canonical target: Section 100. The model does not identify the enabling Act or validate a concrete agreement, party capacity or proclamation.

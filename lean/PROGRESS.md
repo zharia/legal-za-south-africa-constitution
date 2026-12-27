@@ -10182,3 +10182,13 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - The Section 98 remediation entry has been closed. Chapter 5 validator, canonical coverage register, report generator, generated report and aggregate guards are synchronised.
 - Chapter 5: 71 MODELLED / 26 PARTIAL. Aggregate: 813 MODELLED / 807 PARTIAL / 80 UNASSESSED (1,700 records); numbered clauses: 772 MODELLED / 807 PARTIAL. Legal-currency classifications remain HISTORICAL_SOURCE_ONLY.
 - Next canonical target: Section 99. Exact-head CI for the synchronised Section 98 head is pending.
+
+
+## 27 December 2026 — Section 99 inter-sphere assignment formalisation close-out
+
+- Section 99's four source-audit records are now MODELLED / HISTORICAL_SOURCE_ONLY. The model preserves both recipient classes: a member of a provincial Executive Council and a Municipal Council.
+- Every actual assignment requires an Act of Parliament basis, an agreement between the relevant Cabinet member and recipient, consistency with the enabling Act, and effectiveness upon presidential proclamation.
+- Positive witnesses cover both recipient classes. Independent countermodels reject absence of the Act basis, agreement, statutory consistency and proclamation. A separate authority wrapper preserves the permissive modality: non-exercise is valid and conditions apply only when an assignment is made.
+- Four remediation entries have been closed. Chapter 5 validator, canonical coverage register, report generator, generated report and aggregate guards are synchronised.
+- Chapter 5: 75 MODELLED / 22 PARTIAL. Aggregate: 817 MODELLED / 803 PARTIAL / 80 UNASSESSED (1,700 records); numbered clauses: 776 MODELLED / 803 PARTIAL. Legal-currency classifications remain HISTORICAL_SOURCE_ONLY.
+- Next canonical target: Section 100. Exact-head CI for the synchronised Section 99 head is pending.

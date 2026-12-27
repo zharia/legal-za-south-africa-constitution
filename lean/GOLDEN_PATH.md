@@ -202,3 +202,7 @@ Sections 83–97 are now MODELLED at source-bounded textual scope. Section 97 fo
 ## 27 December 2026 — Chapter 5 sequential formalisation position
 
 Sections 83–98 are now MODELLED at source-bounded textual scope. Section 98 explicitly requires source/recipient distinction, the source member's absence or inability, and a Cabinet-member recipient; it also preserves the permissive nature of the power by allowing non-exercise. Chapter 5 stands at 71 MODELLED / 26 PARTIAL. The next canonical target is Section 99. Factual absence/inability, actual identity and assignment validity, current-law analysis, precedent and independent legal review remain open.
+
+## 27 December 2026 — Chapter 5 sequential formalisation position
+
+Sections 83–99 are now MODELLED at source-bounded textual scope. Section 99 preserves both inter-sphere recipient classes and all conditions on an actual assignment: Act basis, agreement, statutory consistency and presidential proclamation. The permissive nature of the power is preserved by a valid non-exercise route. Chapter 5 stands at 75 MODELLED / 22 PARTIAL. The next canonical target is Section 100. Enabling legislation, party capacity, proclamation facts, current-law analysis, precedent and independent legal review remain open.
