@@ -2830,3 +2830,11 @@ This entry supersedes the earlier Section 130 pending-CI notes.
 
 - Section 173 (U077) passed exact-head workflow 9940 / run 52168714923. All 37 Lean targets and repository guards passed. The U077 source record and validator now trace the three named courts, both inherent powers, the interests-of-justice condition, positive/negative exercise witnesses and the distinction between possession and exercise.
 - Section 173 is closed at source-bounded scope. Section 174 is the next unit. Continue with the Constitution and enacted constitutional amendments only; no ordinary legislation, case law or unrelated instruments.
+
+
+## 27 December 2026 — Section 174 active; amendment and Schedule 2 linkage
+
+- Section 174's eleven numbered records are being closed at clause level. The Sixth Amendment Act 34 of 2001, section 13, substituted subsections (3) and (4); section 18 substituted Schedule 2. The amendment replay now records those exact relationships and does not attribute a later Section 174 amendment to the Seventeenth Amendment.
+- The model covers candidate qualification/fitness and Constitutional Court citizenship; mandatory consideration of broad racial/gender composition; separate senior appointment routes; exact JSC list arithmetic and conditional reasoned supplementation; the continuous four-prior-judge minimum; JSC advice for other-court judges; the constitutional framework for other judicial officers; and Schedule 2 oath/affirmation before functions.
+- Schedule 2 is imported explicitly into the Judiciary module because Section 174(8) names it. The new proof binds judges/acting judges to Schedule 2 item 6(1)–(2), and non-judge judicial officers to item 6(3)'s national-law route without auditing that external law.
+- Eleven Section 174 audit rows are provisionally MODELLED, queue rows removed, Chapter 8 expected 73/51, global expected 1,303/317/80. CI workflow 9958 exposed an import-boundary mismatch; the boundary and theorem-dependency documentation have been updated. The current CI run is the acceptance gate; do not advance to Section 175 until it passes.
