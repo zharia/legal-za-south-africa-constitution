@@ -2079,7 +2079,9 @@ structure ProvincialTaxAndSurchargePower where
   ownTaxActuallyImposed : Option ProvincialOwnTaxCategory
   flatRateSurchargeActuallyImposed : Option ProvincialSurchargeBase
   surchargeBaseImposedByNationalLegislation : Prop
-  exerciseDoesNotMateriallyAndUnreasonablyPrejudiceNationalEconomicPolicyOrCrossBoundaryMobility : Prop
+  exerciseDoesNotMateriallyAndUnreasonablyPrejudiceNationalEconomicPolicy : Prop
+  exerciseDoesNotMateriallyAndUnreasonablyPrejudiceEconomicActivitiesAcrossProvincialBoundaries : Prop
+  exerciseDoesNotMateriallyAndUnreasonablyPrejudiceNationalMobilityOfGoodsServicesCapitalOrLabour : Prop
   nationalActEnacted : Prop
   nationalActRegulatesProvincialTaxPowers : Prop
   FFCRecommendationsMade : Prop
@@ -2095,7 +2097,9 @@ def ProvincialTaxAndSurchargePower.valid
     p.surchargeBaseImposedByNationalLegislation) ∧
   ((p.ownTaxActuallyImposed.isSome ∨
     p.flatRateSurchargeActuallyImposed.isSome) →
-    p.exerciseDoesNotMateriallyAndUnreasonablyPrejudiceNationalEconomicPolicyOrCrossBoundaryMobility) ∧
+    p.exerciseDoesNotMateriallyAndUnreasonablyPrejudiceNationalEconomicPolicy ∧
+    p.exerciseDoesNotMateriallyAndUnreasonablyPrejudiceEconomicActivitiesAcrossProvincialBoundaries ∧
+    p.exerciseDoesNotMateriallyAndUnreasonablyPrejudiceNationalMobilityOfGoodsServicesCapitalOrLabour) ∧
   p.nationalActEnacted ∧
   p.nationalActRegulatesProvincialTaxPowers ∧
   (p.FFCRecommendationsMade →
@@ -2105,7 +2109,9 @@ def section228_valid_power : ProvincialTaxAndSurchargePower where
   ownTaxActuallyImposed := some ProvincialOwnTaxCategory.other
   flatRateSurchargeActuallyImposed := some ProvincialSurchargeBase.other
   surchargeBaseImposedByNationalLegislation := True
-  exerciseDoesNotMateriallyAndUnreasonablyPrejudiceNationalEconomicPolicyOrCrossBoundaryMobility := True
+  exerciseDoesNotMateriallyAndUnreasonablyPrejudiceNationalEconomicPolicy := True
+  exerciseDoesNotMateriallyAndUnreasonablyPrejudiceEconomicActivitiesAcrossProvincialBoundaries := True
+  exerciseDoesNotMateriallyAndUnreasonablyPrejudiceNationalMobilityOfGoodsServicesCapitalOrLabour := True
   nationalActEnacted := True
   nationalActRegulatesProvincialTaxPowers := True
   FFCRecommendationsMade := True
@@ -2119,7 +2125,9 @@ def section228_no_tax_power_exercised : ProvincialTaxAndSurchargePower where
   ownTaxActuallyImposed := none
   flatRateSurchargeActuallyImposed := none
   surchargeBaseImposedByNationalLegislation := False
-  exerciseDoesNotMateriallyAndUnreasonablyPrejudiceNationalEconomicPolicyOrCrossBoundaryMobility := False
+  exerciseDoesNotMateriallyAndUnreasonablyPrejudiceNationalEconomicPolicy := False
+  exerciseDoesNotMateriallyAndUnreasonablyPrejudiceEconomicActivitiesAcrossProvincialBoundaries := False
+  exerciseDoesNotMateriallyAndUnreasonablyPrejudiceNationalMobilityOfGoodsServicesCapitalOrLabour := False
   nationalActEnacted := True
   nationalActRegulatesProvincialTaxPowers := True
   FFCRecommendationsMade := False
@@ -2161,12 +2169,42 @@ theorem section228_surcharge_base_must_be_nationally_imposed :
 
 def section228_invalid_prejudicial_exercise : ProvincialTaxAndSurchargePower :=
   { section228_valid_power with
-    exerciseDoesNotMateriallyAndUnreasonablyPrejudiceNationalEconomicPolicyOrCrossBoundaryMobility := False }
+    exerciseDoesNotMateriallyAndUnreasonablyPrejudiceNationalEconomicPolicy := False }
 
 theorem section228_actual_exercise_must_observe_non_prejudice_limit :
     ¬ section228_invalid_prejudicial_exercise.valid := by
   simp [ProvincialTaxAndSurchargePower.valid,
     section228_invalid_prejudicial_exercise, section228_valid_power]
+
+def section228_invalid_cross_boundary_activity_prejudice : ProvincialTaxAndSurchargePower :=
+  { section228_valid_power with
+    exerciseDoesNotMateriallyAndUnreasonablyPrejudiceEconomicActivitiesAcrossProvincialBoundaries := False }
+
+theorem section228_actual_exercise_must_preserve_cross_boundary_economic_activity :
+    ¬ section228_invalid_cross_boundary_activity_prejudice.valid := by
+  simp [ProvincialTaxAndSurchargePower.valid,
+    section228_invalid_cross_boundary_activity_prejudice, section228_valid_power]
+
+def section228_invalid_national_mobility_prejudice : ProvincialTaxAndSurchargePower :=
+  { section228_valid_power with
+    exerciseDoesNotMateriallyAndUnreasonablyPrejudiceNationalMobilityOfGoodsServicesCapitalOrLabour := False }
+
+theorem section228_actual_exercise_must_preserve_national_mobility :
+    ¬ section228_invalid_national_mobility_prejudice.valid := by
+  simp [ProvincialTaxAndSurchargePower.valid,
+    section228_invalid_national_mobility_prejudice, section228_valid_power]
+
+theorem section228_prohibited_own_tax_categories_are_rejected
+    (category : ProvincialOwnTaxCategory) (h : category ≠ .other) :
+    ¬ ({ section228_valid_power with
+      ownTaxActuallyImposed := some category } : ProvincialTaxAndSurchargePower).valid := by
+  simp [ProvincialTaxAndSurchargePower.valid, section228_valid_power, h]
+
+theorem section228_prohibited_surcharge_bases_are_rejected
+    (category : ProvincialSurchargeBase) (h : category ≠ .other) :
+    ¬ ({ section228_valid_power with
+      flatRateSurchargeActuallyImposed := some category } : ProvincialTaxAndSurchargePower).valid := by
+  simp [ProvincialTaxAndSurchargePower.valid, section228_valid_power, h]
 
 def section228_invalid_omitted_FFC_consideration : ProvincialTaxAndSurchargePower :=
   { section228_valid_power with
