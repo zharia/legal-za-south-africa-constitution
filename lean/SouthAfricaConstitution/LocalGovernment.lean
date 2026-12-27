@@ -2569,6 +2569,186 @@ theorem section156_absent_capacity_does_not_entail_agreement :
     ¬ section156_assignment_without_capacity_countermodel.agreementAndConditionsProvided := by
   simp [section156_assignment_without_capacity_countermodel]
 
+/-- Section 156(1): positive witnesses for each distinct competence
+basis, without conflating Schedule matters with legislative assignments. -/
+def section156_schedule4_part_b_competence : MunicipalCompetence where
+  basis := .schedule4PartB
+  withinSchedule4PartB := True
+  withinSchedule5PartB := False
+  assignedByNationalLegislation := False
+  assignedByProvincialLegislation := False
+  matterWithinMunicipalAdministrationCompetence := True
+  powerReasonablyNecessaryOrIncidentalToEffectivePerformance := True
+
+theorem section156_schedule4_part_b_competence_is_valid :
+    section156_schedule4_part_b_competence.valid := by
+  simp [MunicipalCompetence.valid, section156_schedule4_part_b_competence]
+
+def section156_schedule5_part_b_competence : MunicipalCompetence where
+  basis := .schedule5PartB
+  withinSchedule4PartB := False
+  withinSchedule5PartB := True
+  assignedByNationalLegislation := False
+  assignedByProvincialLegislation := False
+  matterWithinMunicipalAdministrationCompetence := True
+  powerReasonablyNecessaryOrIncidentalToEffectivePerformance := True
+
+theorem section156_schedule5_part_b_competence_is_valid :
+    section156_schedule5_part_b_competence.valid := by
+  simp [MunicipalCompetence.valid, section156_schedule5_part_b_competence]
+
+def section156_nationally_assigned_competence : MunicipalCompetence where
+  basis := .assignedByNationalLegislation
+  withinSchedule4PartB := False
+  withinSchedule5PartB := False
+  assignedByNationalLegislation := True
+  assignedByProvincialLegislation := False
+  matterWithinMunicipalAdministrationCompetence := True
+  powerReasonablyNecessaryOrIncidentalToEffectivePerformance := True
+
+theorem section156_nationally_assigned_competence_is_valid :
+    section156_nationally_assigned_competence.valid := by
+  simp [MunicipalCompetence.valid, section156_nationally_assigned_competence]
+
+def section156_provincially_assigned_competence : MunicipalCompetence where
+  basis := .assignedByProvincialLegislation
+  withinSchedule4PartB := False
+  withinSchedule5PartB := False
+  assignedByNationalLegislation := False
+  assignedByProvincialLegislation := True
+  matterWithinMunicipalAdministrationCompetence := True
+  powerReasonablyNecessaryOrIncidentalToEffectivePerformance := True
+
+theorem section156_provincially_assigned_competence_is_valid :
+    section156_provincially_assigned_competence.valid := by
+  simp [MunicipalCompetence.valid, section156_provincially_assigned_competence]
+
+def section156_schedule4_matter_outside_part_b :=
+  { section156_schedule4_part_b_competence with withinSchedule4PartB := False }
+
+theorem section156_schedule4_matter_outside_part_b_is_invalid :
+    ¬ section156_schedule4_matter_outside_part_b.valid := by
+  simp [MunicipalCompetence.valid, section156_schedule4_matter_outside_part_b,
+    section156_schedule4_part_b_competence]
+
+def section156_schedule5_matter_outside_part_b :=
+  { section156_schedule5_part_b_competence with withinSchedule5PartB := False }
+
+theorem section156_schedule5_matter_outside_part_b_is_invalid :
+    ¬ section156_schedule5_matter_outside_part_b.valid := by
+  simp [MunicipalCompetence.valid, section156_schedule5_matter_outside_part_b,
+    section156_schedule5_part_b_competence]
+
+def section156_national_assignment_without_legislation :=
+  { section156_nationally_assigned_competence with
+    assignedByNationalLegislation := False }
+
+theorem section156_national_assignment_without_legislation_is_invalid :
+    ¬ section156_national_assignment_without_legislation.valid := by
+  simp [MunicipalCompetence.valid, section156_national_assignment_without_legislation,
+    section156_nationally_assigned_competence]
+
+def section156_provincial_assignment_without_legislation :=
+  { section156_provincially_assigned_competence with
+    assignedByProvincialLegislation := False }
+
+theorem section156_provincial_assignment_without_legislation_is_invalid :
+    ¬ section156_provincial_assignment_without_legislation.valid := by
+  simp [MunicipalCompetence.valid, section156_provincial_assignment_without_legislation,
+    section156_provincially_assigned_competence]
+
+/-- Section 156(2) permission follows from a valid competence basis; it
+does not impose a duty to enact or administer a by-law. -/
+theorem section156_valid_competence_permits_bylaw_administration :
+    section156_schedule4_part_b_competence.mayMakeAndAdministerBylaws :=
+  section156_by_law_authority_is_permissive
+    section156_schedule4_part_b_competence
+    section156_schedule4_part_b_competence_is_valid
+
+/-- Section 156(3): a by-law conflicting with operative higher-sphere
+legislation is invalid. -/
+theorem section156_3_conflicting_bylaw_is_invalid_while_higher_law_operates
+    (c : MunicipalBylawConflict) (h : c.validityRule)
+    (hConflict : c.conflictsWithHigherSphereLegislation)
+    (hOperative : ¬ c.higherSphereLegislationInoperativeUnderSection149) :
+    c.bylawInvalidWhileHigherLawOperative :=
+  h.1 ⟨hConflict, hOperative⟩
+
+def section156_3_conflicting_bylaw_against_operative_higher_law :
+    MunicipalBylawConflict where
+  conflictsWithHigherSphereLegislation := True
+  higherSphereLegislationInoperativeUnderSection149 := False
+  bylawInvalidWhileHigherLawOperative := True
+  bylawTreatedAsValidWhileHigherLawInoperative := False
+
+theorem section156_3_conflicting_bylaw_against_operative_higher_law_is_valid :
+    section156_3_conflicting_bylaw_against_operative_higher_law.validityRule := by
+  simp [MunicipalBylawConflict.validityRule,
+    section156_3_conflicting_bylaw_against_operative_higher_law]
+
+def section156_3_conflicting_bylaw_wrongly_treated_as_valid :
+    MunicipalBylawConflict where
+  conflictsWithHigherSphereLegislation := True
+  higherSphereLegislationInoperativeUnderSection149 := False
+  bylawInvalidWhileHigherLawOperative := False
+  bylawTreatedAsValidWhileHigherLawInoperative := True
+
+theorem section156_3_conflicting_bylaw_wrongly_treated_as_valid_is_invalid :
+    ¬ section156_3_conflicting_bylaw_wrongly_treated_as_valid.validityRule := by
+  simp [MunicipalBylawConflict.validityRule,
+    section156_3_conflicting_bylaw_wrongly_treated_as_valid]
+
+/-- The assignment duty under section 156(4) is triggered only when all
+three substantive conditions are present; absence of either necessity or
+effective local administration does not activate the mandatory implication. -/
+def section156_assignment_without_local_necessity : MunicipalFunctionAssignment :=
+  { section156_valid_function_assignment with
+    relatesNecessarilyToLocalGovernment := False
+    nationalGovernmentAgrees := False
+    provincialGovernmentAgrees := False
+    agreementAndConditionsProvided := False
+    assignmentMadeByNationalAndProvincialGovernments := False }
+
+theorem section156_assignment_without_local_necessity_is_valid_boundary :
+    section156_assignment_without_local_necessity.valid := by
+  simp [MunicipalFunctionAssignment.valid,
+    section156_assignment_without_local_necessity,
+    section156_valid_function_assignment]
+
+theorem section156_absent_local_necessity_does_not_entail_assignment :
+    ¬ section156_assignment_without_local_necessity.assignmentMadeByNationalAndProvincialGovernments := by
+  simp [section156_assignment_without_local_necessity]
+
+def section156_assignment_without_effective_local_administration : MunicipalFunctionAssignment :=
+  { section156_valid_function_assignment with
+    mostEffectivelyAdministeredLocally := False
+    nationalGovernmentAgrees := False
+    provincialGovernmentAgrees := False
+    agreementAndConditionsProvided := False
+    assignmentMadeByNationalAndProvincialGovernments := False }
+
+theorem section156_assignment_without_effective_local_administration_is_valid_boundary :
+    section156_assignment_without_effective_local_administration.valid := by
+  simp [MunicipalFunctionAssignment.valid,
+    section156_assignment_without_effective_local_administration,
+    section156_valid_function_assignment]
+
+theorem section156_absent_effective_local_administration_does_not_entail_assignment :
+    ¬ section156_assignment_without_effective_local_administration.assignmentMadeByNationalAndProvincialGovernments := by
+  simp [section156_assignment_without_effective_local_administration]
+
+/-- Section 156(5) grants only a conditioned incidental-power permission;
+it does not make a non-incidental power available. -/
+def section156_non_incidental_power_competence :=
+  { section156_schedule4_part_b_competence with
+    powerReasonablyNecessaryOrIncidentalToEffectivePerformance := False }
+
+theorem section156_non_incidental_power_is_not_available :
+    ¬ section156_non_incidental_power_competence.mayExerciseIncidentalPower := by
+  simp [MunicipalCompetence.mayExerciseIncidentalPower,
+    MunicipalCompetence.valid, section156_non_incidental_power_competence,
+    section156_schedule4_part_b_competence]
+
 /-- Section 157(1): a Municipal Council has at least one member and
 uses only the elected route, the nationally authorised appointed route, or
 both; each route is subject to its own constitutional conditions. -/
