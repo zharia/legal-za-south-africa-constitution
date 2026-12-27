@@ -10056,6 +10056,7 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 
 ## 27 December 2026 — Section 230A scope refinement
 
+- The first exact-head run compiled the expanded Finance module far enough to isolate one stale theorem projection: the existing future-Council extraction theorem still returned the former three-part conjunction. Its conclusion now includes the newly explicit legislative/executive-authority condition; the proof continues to project directly from the validity predicate.
 - A second semantic pass over the pinned Section 230A text identified two source-level qualifications that the earlier model did not expose as first-class predicates: the loan must be for the municipality, and a future-Council commitment is made in the exercise of the Council's legislative and executive authority.
 - Refined `MunicipalLoan` to represent both predicates independently and to apply them only when the corresponding action actually occurs. This preserves the distinction between constitutional permission and actual borrowing/commitment.
 - Added extraction theorems and isolated countermodels for borrowing on behalf of another entity and for a future-Council commitment that lacks the specified combined authority capacity. The existing FFC condition remains separately conditional on both enactment of enabling national legislation and recommendations having been made.

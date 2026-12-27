@@ -1246,6 +1246,7 @@ theorem municipal_future_council_commitment_is_limited_to_loan_security
     (l : MunicipalLoan) (h : l.valid)
     (hBinds : l.futureCouncilActuallyBound) :
     l.mayBindItselfAndFutureCouncilToSecureLoansOrInvestments ∧
+      l.futureCouncilCommitmentInExerciseOfLegislativeAndExecutiveAuthority ∧
       l.futureCouncilCommitmentLimitedToSecuringMunicipalLoansOrInvestments ∧
       l.futureCouncilCommitmentCompliesWithNationalLegislation := by
   rcases h with ⟨_, _, hBinding, _⟩
