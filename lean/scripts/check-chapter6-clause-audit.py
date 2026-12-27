@@ -421,6 +421,21 @@ def main() -> None:
                         "section138_assignment_to_nonmember_is_invalid"}
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: Section 138 is missing temporary-assignment trigger, actor-eligibility or function-identity proof coverage")
+        if row["section"] == "139":
+            required_by_clause = {
+                "1": {"ProvincialLocalGovernmentIntervention.valid",
+                      "section139_intervention_requires_municipal_executive_failure",
+                      "section139_municipal_obligation_source_is_constitution_or_legislation",
+                      "section139_intervention_steps_must_be_appropriate"},
+                "4": {"section139_budget_failure_requires_mandatory_intervention",
+                      "section139_4_budget_intervention_without_dissolution",
+                      "section139_4_budget_failure_does_not_itself_require_dissolution",
+                      "section139_budget_failure_without_appropriate_steps_is_invalid",
+                      "section139_4_dissolution_requires_administrator_and_temporary_measures"},
+            }
+            required = required_by_clause.get(row["clause_path"], set())
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 139 clause {row['clause_path']} is missing its intervention jurisdiction or budget-intervention proof coverage")
         if row["section"] == "121":
             required_by_clause = {
                 "1": {"ProvincialBillReconsideration.valid",
