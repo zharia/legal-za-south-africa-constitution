@@ -11191,3 +11191,10 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 - Added positive witnesses for each power and negative witnesses for exercising either power without the interests-of-justice consideration. Preserved the distinction between possession of inherent power and a duty to exercise it in every case.
 - Updated U077 in `UNNUMBERED_TEXT_REGISTER.tsv` with the complete declaration trace and strengthened `check-unnumbered-text-register.py` to require the new Section 173 proof set. Exact-head CI is pending; Section 173 is not yet closed.
 - Updated README, AGENTS and Golden Path to make the Constitution-and-enacted-amendments-only boundary controlling and to remove stale unrelated statutory-audit material from the public project status. Next: run full CI, resolve any Lean/guard failures, close U077 only after exact-head verification, then proceed to Section 174.
+
+
+### Section 173 verified; Section 174 opened
+
+- Exact-head workflow 9940 / run 52168714923 passed on commit `08492cb62c98ed5e88198e06364c86354cf10e45`. All 37 Lean targets and repository guards passed, including the unnumbered source register and the new Section 173 proof-set checks.
+- Section 173 is closed as unnumbered operative-text record U077. The model identifies exactly the Constitutional Court, Supreme Court of Appeal and High Court; separates process regulation from common-law development; requires interests-of-justice consideration for either exercise; and proves non-exercise is not itself non-compliant. Positive and negative witnesses cover both powers.
+- The next constitutional source unit is Section 174. Preserve the Constitution-and-enacted-amendments-only scope. Global semantic totals remain 1,292 MODELLED / 328 PARTIAL / 80 UNASSESSED; Chapter 8 numbered totals remain 62 MODELLED / 62 PARTIAL.
