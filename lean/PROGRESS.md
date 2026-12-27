@@ -10752,3 +10752,10 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 - Added a day-14 positive and day-15 recipient-specific countermodel for subsection (2) notices. Added the inclusive day-180 NCOP-approval continuation witness alongside the existing no-approval termination countermodel.
 - Subsection (3) now requires an explicit Municipal Council notice-receipt event before the 14-day clock can run. Both set-aside and non-set-aside witnesses include receipt; the two authorised set-aside actors remain explicit.
 - The clause audit and validator now enforce these boundary/event proofs at the corresponding numbered spans. Queue records have been reconciled. Section 139 remains PARTIAL pending exact-head CI and the remaining source-to-model review.
+
+
+### Section 139(3) receipt and dissolution boundary proofs
+
+- Added the Municipal Council receipt event as an explicit precondition for the subsection (3)(b) clock. The 14-day period is now measured from that event; the model rejects effect after 13 days and after 15 days, and rejects a set-aside flag unsupported by either authorised actor.
+- Added an inclusive day-14 subsection (2) notice witness and day-15 NCOP countermodel; added the inclusive day-180 NCOP approval witness. The corresponding clause audit and validator proof sets now require these cases.
+- The first CI attempt exposed simplifier omissions after introducing the Section 139(5) trigger type, plus a tactic-mode syntax error in the new clock projection. Added the trigger definition to the affected validity proofs, made the two trigger countermodels explicit, repaired the tactic proof, and reconciled audit/queue/validator coverage. The latest exact-head workflow is required before these changes can be treated as verified.
