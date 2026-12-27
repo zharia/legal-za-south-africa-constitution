@@ -2140,6 +2140,82 @@ theorem section175_other_court_appointment_power_is_not_a_duty :
   simp [ActingJudicialAppointment.valid,
     section175_other_court_authority_without_appointment]
 
+
+/-- The Seventeenth Amendment's section 175(1) route is conditional on
+all three predicates: vacancy/absence, justice-Cabinet-member recommendation
+and Chief Justice concurrence. -/
+def section175_senior_appointment_without_recommendation :
+    ActingJudicialAppointment where
+  appointmentToActingDeputyChiefJustice := False
+  appointmentToActingConstitutionalCourtJudge := True
+  presidentHasAuthorityToAppointActingJudicialOfficer := True
+  vacancyOrAbsenceInOffice := True
+  recommendedByJusticeCabinetMember := False
+  chiefJusticeConcurs := True
+  actingDeputyChiefJusticeAppointeeWasAppointedUnderSection174_4 := False
+  appointmentToOtherCourt := False
+  ministerHasAuthorityToAppointActingJudge := False
+  seniorJudgeConsulted := False
+
+theorem section175_senior_appointment_without_recommendation_is_invalid :
+    ¬ section175_senior_appointment_without_recommendation.valid := by
+  simp [ActingJudicialAppointment.valid,
+    section175_senior_appointment_without_recommendation]
+
+def section175_senior_appointment_without_chief_justice_concurrence :
+    ActingJudicialAppointment where
+  appointmentToActingDeputyChiefJustice := False
+  appointmentToActingConstitutionalCourtJudge := True
+  presidentHasAuthorityToAppointActingJudicialOfficer := True
+  vacancyOrAbsenceInOffice := True
+  recommendedByJusticeCabinetMember := True
+  chiefJusticeConcurs := False
+  actingDeputyChiefJusticeAppointeeWasAppointedUnderSection174_4 := False
+  appointmentToOtherCourt := False
+  ministerHasAuthorityToAppointActingJudge := False
+  seniorJudgeConsulted := False
+
+theorem section175_senior_appointment_without_chief_justice_concurrence_is_invalid :
+    ¬ section175_senior_appointment_without_chief_justice_concurrence.valid := by
+  simp [ActingJudicialAppointment.valid,
+    section175_senior_appointment_without_chief_justice_concurrence]
+
+def section175_other_court_appointment_without_senior_judge_consultation :
+    ActingJudicialAppointment where
+  appointmentToActingDeputyChiefJustice := False
+  appointmentToActingConstitutionalCourtJudge := False
+  presidentHasAuthorityToAppointActingJudicialOfficer := False
+  vacancyOrAbsenceInOffice := False
+  recommendedByJusticeCabinetMember := False
+  chiefJusticeConcurs := False
+  actingDeputyChiefJusticeAppointeeWasAppointedUnderSection174_4 := False
+  appointmentToOtherCourt := True
+  ministerHasAuthorityToAppointActingJudge := True
+  seniorJudgeConsulted := False
+
+theorem section175_other_court_appointment_without_senior_judge_consultation_is_invalid :
+    ¬ section175_other_court_appointment_without_senior_judge_consultation.valid := by
+  simp [ActingJudicialAppointment.valid,
+    section175_other_court_appointment_without_senior_judge_consultation]
+
+def section175_other_court_appointment_without_ministerial_authority :
+    ActingJudicialAppointment where
+  appointmentToActingDeputyChiefJustice := False
+  appointmentToActingConstitutionalCourtJudge := False
+  presidentHasAuthorityToAppointActingJudicialOfficer := False
+  vacancyOrAbsenceInOffice := False
+  recommendedByJusticeCabinetMember := False
+  chiefJusticeConcurs := False
+  actingDeputyChiefJusticeAppointeeWasAppointedUnderSection174_4 := False
+  appointmentToOtherCourt := True
+  ministerHasAuthorityToAppointActingJudge := False
+  seniorJudgeConsulted := True
+
+theorem section175_other_court_appointment_without_ministerial_authority_is_invalid :
+    ¬ section175_other_court_appointment_without_ministerial_authority.valid := by
+  simp [ActingJudicialAppointment.valid,
+    section175_other_court_appointment_without_ministerial_authority]
+
 /-- Section 176: other judges remain in office until statutory discharge
 from active service; judicial remuneration is constitutionally protected. -/
 structure JudicialTenureAndRemuneration where
