@@ -11042,3 +11042,12 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 - Added exhaustive criteria/by-law subject catalogues, open/closed proceedings witnesses, and participation witnesses covering Council and committee entitlements, fair representation, democratic consistency and national regulatory scope.
 - Updated totals: Chapter 7 92 MODELLED / 11 PARTIAL; numbered corpus 1,178 MODELLED / 401 PARTIAL; semantic register 1,219 MODELLED / 401 PARTIAL / 80 UNASSESSED; Chapters 5–13 retain 354 PARTIAL numbered clauses.
 - Section 160 is pending exact-head CI. Section 161 is next: preserve provincial privileges/immunities as a permissive power within national legislation, not a compulsory grant.
+
+
+## 27 December 2026 — Section 160 proof completion candidate; Section 161 unnumbered text formalised
+
+- Section 160 now has 29 MODELLED numbered audit records. Added positive and negative witnesses for Council governance, committee/personnel permissions, each of the four non-delegable functions, quorum, ordinary/subsection (2)/by-law voting thresholds, by-law notice/publication, criteria/by-law subject catalogues, open proceedings and participation.
+- Non-delegability is represented as an explicit prohibition for each of the four constructors; it is not conflated with the separate by-law voting threshold. The valid non-delegable budget-vote witness still uses the ordinary majority-of-votes-cast rule. A valid by-law vote and separate notice/publication countermodels guard subsection (4).
+- Section 161 is an unnumbered constitutional paragraph and remains in the unnumbered-source register rather than inflating the Chapter 7 numbered-clause count. Added a valid provincial-privileges witness within the national framework, a no-privileges/no-duty witness (preserving permissive rather than mandatory language), and countermodels for privileges without a national framework or outside that framework.
+- Updated U062's model-reference declarations and added explicit Section 161 proof-presence checks to the canonical coverage validator. Semantic totals remain 1,219 MODELLED / 401 PARTIAL / 80 UNASSESSED; Chapter 7 numbered audit remains 92 MODELLED / 11 PARTIAL.
+- Exact-head workflow 9767 / run 52160311771 is pending for the integrated Section 156–161 increment. Section 162 is next: separate enforceability after Gazette publication, Gazette publication on municipal request, and public accessibility.
