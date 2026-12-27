@@ -2418,14 +2418,16 @@ theorem section84_necessity_assessments_separate_both_capacities :
     section84_unlisted_head_of_state_necessary_power_witness.necessaryForHeadOfNationalExecutiveFunctions = some false ∧
     section84_unlisted_head_of_national_executive_necessary_power_witness.necessaryForHeadOfStateFunctions = some false ∧
     section84_unlisted_head_of_national_executive_necessary_power_witness.necessaryForHeadOfNationalExecutiveFunctions = some true := by
-  rfl
+  simp [section84_unlisted_head_of_state_necessary_power_witness,
+    section84_unlisted_head_of_national_executive_necessary_power_witness]
 
 /-- Subsection (2)'s eleven responsibilities do not exhaust subsection (1)'s
 broader source-backed power universe. -/
 theorem section84_subsection2_is_not_exhaustive_of_subsection1_powers :
     ∃ p : Section84GeneralPower, p.valid ∧ p.enumeratedResponsibility = none :=
   ⟨section84_unlisted_head_of_state_necessary_power_witness,
-    by rfl, rfl⟩
+    by simp [Section84GeneralPower.valid,
+      section84_unlisted_head_of_state_necessary_power_witness], rfl⟩
 
 /-- Necessity for either presidential capacity does not create an
 unentrusted power independently of the constitutional/statutory source. -/
