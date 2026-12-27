@@ -10909,3 +10909,14 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 - Promoted all three Section 145 audit records to MODELLED, removed their queue entries, added per-clause validator requirements and reconciled canonical coverage and generated-report baselines.
 - Expected totals: Chapter 6 258 MODELLED / 30 PARTIAL; numbered corpus 1,056 MODELLED / 523 PARTIAL; semantic register 1,097 MODELLED / 523 PARTIAL / 80 UNASSESSED; Chapters 5–13 retain 476 PARTIAL numbered records.
 - Section 145 remains pending exact-head CI. Section 146 is next; its heading is absent from the pinned English source. Continue with the numbered operative text and retain the heading defect explicitly—do not invent or reconstruct a heading.
+
+
+## 27 December 2026 — Section 146 conflict-of-laws formalisation
+
+- Reconciled the missing Section 146 heading as an explicit source-structure defect; the 22 numbered operative records were formalised without inventing a heading.
+- Refined subsection (2)(b) to a closed `NationalUniformityInstrument` type with distinct norms-and-standards, frameworks and national-policies constructors, positive witnesses for each, and rejection when national uniformity is required but no enumerated instrument is supplied.
+- Refined subsection (3)(a) to a closed `ProvincialInterestType` for economic, health and security interests, with separate positive witnesses and a countermodel for prejudice confined to the acting province. Preserved the independent subsection (3)(b) national-economic-policy impairment route and the unreasonable-action purpose condition.
+- Made subsection (8)'s recipient explicit: reasons must be forwarded, and must be forwarded to the authority that referred the law. Added exact day-30/day-31 witnesses, wrong-recipient and timely-number-without-forwarding countermodels. Added day-29/day-30 deemed-approval witnesses, no-referral countermodel, actual-approval route, due-regard positive/negative witnesses, Schedule 4 scope and uniformity countermodels, and a positive provincial-precedence witness where neither subsection (2) nor (3) applies.
+- Promoted all 22 Section 146 audit records to MODELLED, removed their queue entries, added per-clause proof-set enforcement and synchronised canonical coverage and generated report.
+- Expected totals: Chapter 6 280 MODELLED / 8 PARTIAL; numbered corpus 1,078 MODELLED / 501 PARTIAL; semantic register 1,119 MODELLED / 501 PARTIAL / 80 UNASSESSED; Chapters 5–13 retain 454 PARTIAL numbered records.
+- Section 146 remains pending exact-head CI. Section 147 is next; inspect the existing cross-reference model and distinguish Schedule 4 provincial constitutions from the Section 146 legislative-conflict precedence rules.
