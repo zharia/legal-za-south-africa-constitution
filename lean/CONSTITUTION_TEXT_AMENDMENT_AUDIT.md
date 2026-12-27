@@ -297,3 +297,8 @@ The eighteen Section 179 records are provisionally MODELLED. The model covers th
 ## 27 December 2026 — Sections 179–180 provisionally reconciled
 
 Section 179's eighteen numbered clauses and Section 180's four numbered clauses are now represented by clause-specific Lean proofs and audit records. Section 180's residual power is restricted to matters concerning administration of justice that are not dealt with in the Constitution; its three examples remain permissive and do not compel enactment. Chapter 8 stands provisionally at 124/124 MODELLED. The global report and exact-head CI remain pending. Scope is confined to constitutional text and enacted constitutional amendments.
+
+
+## 27 December 2026 — Chapter 9 provisions 181–184
+
+Sections 181, 182 and 184 have been provisionally reconciled to clause-specific Lean proofs, with Section 183 retained as unnumbered operative text U086. Chapter 9 now stands provisionally at 30 MODELLED / 54 PARTIAL. The next numbered constitutional unit is Section 185. All formalisation remains confined to constitutional text and enacted constitutional amendments.
