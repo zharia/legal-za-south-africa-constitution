@@ -157,7 +157,7 @@ matters within Schedule 5. -/
 theorem section104_may_legislate_on_schedule5_matters
     (p : ProvincialLegislatureGeneralPowers) (h : p.valid) :
     p.mayPassProvincialLegislationOnSchedule5Matters := by
-  rcases h with ⟨_, _, hSchedule5, _, _, _, _, _, _, _, _, _, _, _, _⟩
+  rcases h with ⟨_, _, hSchedule5, _, _, _, _, _, _, _, _, _, _, _⟩
   exact hSchedule5
 
 /-- Section 104(1)(b)(iii): an outside-schedule matter is included only
@@ -165,7 +165,7 @@ where national legislation expressly assigns it to the province. -/
 theorem section104_outside_schedule_matter_requires_express_national_assignment
     (p : ProvincialLegislatureGeneralPowers) (h : p.valid) :
     p.mayPassProvincialLegislationOnMattersExpresslyAssignedByNationalLegislation := by
-  rcases h with ⟨_, _, _, hAssigned, _, _, _, _, _, _, _, _, _, _, _, _⟩
+  rcases h with ⟨_, _, _, hAssigned, _, _, _, _, _, _, _, _, _, _⟩
   exact hAssigned
 
 /-- Section 104(1)(b)(iv): provincial legislative authority includes a
@@ -173,7 +173,7 @@ matter for which the Constitution envisages provincial legislation. -/
 theorem section104_may_legislate_where_constitution_envisages_provincial_law
     (p : ProvincialLegislatureGeneralPowers) (h : p.valid) :
     p.mayPassProvincialLegislationOnMattersForWhichConstitutionEnvisagesProvincialLegislation := by
-  rcases h with ⟨_, _, _, _, hEnvisaged, _, _, _, _, _, _, _, _, _, _, _⟩
+  rcases h with ⟨_, _, _, _, hEnvisaged, _, _, _, _, _, _, _, _, _⟩
   exact hEnvisaged
 
 /-- Each of the four Section 104(1)(b) jurisdictional routes is separately
@@ -221,7 +221,7 @@ its legislative powers to a Municipal Council in that province. -/
 theorem section104_municipal_assignment_power_is_explicit
     (p : ProvincialLegislatureGeneralPowers) (h : p.valid) :
     p.mayAssignAnyLegislativePowerToMunicipalCouncilInProvince := by
-  rcases h with ⟨_, _, _, _, _, _, _, hAssign, _, _, _, _, _, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, hAssign, _, _, _, _⟩
   exact hAssign
 
 /-- Section 104(5) preserves both grounds on which a provincial legislature
@@ -230,7 +230,7 @@ theorem section104_recommendation_powers_are_distinct
     (p : ProvincialLegislatureGeneralPowers) (h : p.valid) :
     p.mayRecommendNationalLegislationOutsideCompetence ∧
     p.mayRecommendLegislationWhereActOfParliamentPrevails := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, hOutside, hPrevails, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, hOutside, _, hPrevails, _⟩
   exact ⟨hOutside, hPrevails⟩
 
 theorem section104_schedule4_incidental_legislation_classification
