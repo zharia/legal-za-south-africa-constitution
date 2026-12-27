@@ -276,3 +276,6 @@ The active task is confined to constitutional text and enacted constitutional am
 
 
 **Current formalisation note:** Section 179 has provisional clause-level models and proof declarations; its final verified status awaits exact-head CI. A stale Section 185 witness identifier was corrected in commit `5a3d7bb08d0da347245e9578a78034109e26af72`.
+
+
+**Formalisation progress:** Sections 187–188 have been promoted provisionally to clause-level MODELLED status, with dedicated positive and negative proof sets. Chapter 9 now stands at 53 MODELLED / 31 PARTIAL; exact-head CI is pending. The formalisation scope remains the Constitution and enacted constitutional amendments only.
