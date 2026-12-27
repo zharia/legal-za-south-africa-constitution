@@ -634,13 +634,98 @@ structure ReserveBankMandate where
   protectsCurrencyValue : Prop
   interestOfBalancedAndSustainableEconomicGrowth : Prop
   performsFunctionsIndependentlyWithoutFearFavourOrPrejudice : Prop
+  independenceIsInPursuitOfPrimaryObject : Prop
   regularConsultationWithResponsibleCabinetMember : Prop
 
 def ReserveBankMandate.compliant (r : ReserveBankMandate) : Prop :=
   r.centralBankEstablishedByAct ∧ r.protectsCurrencyValue ∧
   r.interestOfBalancedAndSustainableEconomicGrowth ∧
   r.performsFunctionsIndependentlyWithoutFearFavourOrPrejudice ∧
+  r.independenceIsInPursuitOfPrimaryObject ∧
   r.regularConsultationWithResponsibleCabinetMember
+
+def section224_valid_mandate : ReserveBankMandate where
+  centralBankEstablishedByAct := True
+  protectsCurrencyValue := True
+  interestOfBalancedAndSustainableEconomicGrowth := True
+  performsFunctionsIndependentlyWithoutFearFavourOrPrejudice := True
+  independenceIsInPursuitOfPrimaryObject := True
+  regularConsultationWithResponsibleCabinetMember := True
+
+theorem section224_mandate_preserves_object_independence_and_consultation :
+    section224_valid_mandate.compliant →
+      section224_valid_mandate.protectsCurrencyValue ∧
+      section224_valid_mandate.interestOfBalancedAndSustainableEconomicGrowth ∧
+      section224_valid_mandate.performsFunctionsIndependentlyWithoutFearFavourOrPrejudice ∧
+      section224_valid_mandate.independenceIsInPursuitOfPrimaryObject ∧
+      section224_valid_mandate.regularConsultationWithResponsibleCabinetMember := by
+  intro h
+  exact ⟨h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2⟩
+
+def section224_invalid_currency_protection_omitted : ReserveBankMandate where
+  centralBankEstablishedByAct := True
+  protectsCurrencyValue := False
+  interestOfBalancedAndSustainableEconomicGrowth := True
+  performsFunctionsIndependentlyWithoutFearFavourOrPrejudice := True
+  independenceIsInPursuitOfPrimaryObject := True
+  regularConsultationWithResponsibleCabinetMember := True
+
+theorem section224_currency_protection_is_primary_object :
+    ¬ section224_invalid_currency_protection_omitted.compliant := by
+  simp [ReserveBankMandate.compliant,
+    section224_invalid_currency_protection_omitted]
+
+def section224_invalid_growth_interest_omitted : ReserveBankMandate where
+  centralBankEstablishedByAct := True
+  protectsCurrencyValue := True
+  interestOfBalancedAndSustainableEconomicGrowth := False
+  performsFunctionsIndependentlyWithoutFearFavourOrPrejudice := True
+  independenceIsInPursuitOfPrimaryObject := True
+  regularConsultationWithResponsibleCabinetMember := True
+
+theorem section224_growth_interest_is_part_of_primary_object :
+    ¬ section224_invalid_growth_interest_omitted.compliant := by
+  simp [ReserveBankMandate.compliant,
+    section224_invalid_growth_interest_omitted]
+
+def section224_invalid_independence_omitted : ReserveBankMandate where
+  centralBankEstablishedByAct := True
+  protectsCurrencyValue := True
+  interestOfBalancedAndSustainableEconomicGrowth := True
+  performsFunctionsIndependentlyWithoutFearFavourOrPrejudice := False
+  independenceIsInPursuitOfPrimaryObject := True
+  regularConsultationWithResponsibleCabinetMember := True
+
+theorem section224_independence_is_required :
+    ¬ section224_invalid_independence_omitted.compliant := by
+  simp [ReserveBankMandate.compliant,
+    section224_invalid_independence_omitted]
+
+def section224_invalid_independence_detached_from_object : ReserveBankMandate where
+  centralBankEstablishedByAct := True
+  protectsCurrencyValue := True
+  interestOfBalancedAndSustainableEconomicGrowth := True
+  performsFunctionsIndependentlyWithoutFearFavourOrPrejudice := True
+  independenceIsInPursuitOfPrimaryObject := False
+  regularConsultationWithResponsibleCabinetMember := True
+
+theorem section224_independence_is_object_directed :
+    ¬ section224_invalid_independence_detached_from_object.compliant := by
+  simp [ReserveBankMandate.compliant,
+    section224_invalid_independence_detached_from_object]
+
+def section224_invalid_regular_consultation_omitted : ReserveBankMandate where
+  centralBankEstablishedByAct := True
+  protectsCurrencyValue := True
+  interestOfBalancedAndSustainableEconomicGrowth := True
+  performsFunctionsIndependentlyWithoutFearFavourOrPrejudice := True
+  independenceIsInPursuitOfPrimaryObject := True
+  regularConsultationWithResponsibleCabinetMember := False
+
+theorem section224_regular_consultation_is_required :
+    ¬ section224_invalid_regular_consultation_omitted.compliant := by
+  simp [ReserveBankMandate.compliant,
+    section224_invalid_regular_consultation_omitted]
 
 /-- Section 225: the Reserve Bank's customary central-bank powers and
 functions are determined by an Act and exercised subject to its conditions. -/
