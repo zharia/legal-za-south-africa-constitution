@@ -16,7 +16,7 @@
 
 ---
 
-> **Formalisation continuation:** the current state, verified baseline, ordered remaining work and explicit next task are maintained in the [workstream handoff](lean/WORKSTREAM_HANDOFF.md). The handoff is the authoritative restart point. Chapter 6 (Sections 103–150) is complete at clause level: 288 MODELLED / 0 PARTIAL. Chapter 7's 103 source-audit records are MODELLED. Chapter 8 now has 124 MODELLED / 0 PARTIAL numbered records; Sections 165–180 are provisionally closed, with Section 173 separately reconciled as unnumbered operative-text record U077. Provisional global semantic totals are 1,354 MODELLED / 266 PARTIAL / 80 UNASSESSED. Section 181 is next. The formalisation remains limited to the Constitution and its enacted constitutional amendments; all other Acts and instruments are excluded. The rest of the Constitution and schedules remains outstanding.
+> **Formalisation continuation:** the current state, verified baseline, ordered remaining work and explicit next task are maintained in the [workstream handoff](lean/WORKSTREAM_HANDOFF.md). The handoff is the authoritative restart point. Chapter 6 (Sections 103–150) is complete at clause level: 288 MODELLED / 0 PARTIAL. Chapter 7's 103 source-audit records are MODELLED. Chapter 8 has 124 MODELLED / 0 PARTIAL numbered records. Chapter 9 now has 84 MODELLED / 0 PARTIAL numbered records; Sections 183, 189, 191 and 192 are separately reconciled unnumbered operative-text records. Provisional global semantic totals are 1,438 MODELLED / 182 PARTIAL / 80 UNASSESSED. Section 195 is next. The formalisation remains limited to the Constitution and its enacted constitutional amendments; all other Acts and instruments are excluded. The rest of the Constitution and schedules remains outstanding.
 
 ## Welcome
 
@@ -278,4 +278,4 @@ The active task is confined to constitutional text and enacted constitutional am
 **Current formalisation note:** Section 179 has provisional clause-level models and proof declarations; its final verified status awaits exact-head CI. A stale Section 185 witness identifier was corrected in commit `5a3d7bb08d0da347245e9578a78034109e26af72`.
 
 
-**Formalisation progress:** Sections 187–188 have been promoted provisionally to clause-level MODELLED status, with dedicated positive and negative proof sets. Chapter 9 now stands at 53 MODELLED / 31 PARTIAL; exact-head CI is pending. The formalisation scope remains the Constitution and enacted constitutional amendments only.
+**Formalisation progress:** Chapter 9 Sections 181–194 now have 84/84 numbered records provisionally MODELLED, with clause-specific positive and negative proof sets. Exact-head CI is pending. The formalisation scope remains the Constitution and enacted constitutional amendments only.
