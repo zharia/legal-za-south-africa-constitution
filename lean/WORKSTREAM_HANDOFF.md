@@ -2793,3 +2793,11 @@ This entry supersedes the earlier Section 130 pending-CI notes.
 - Section 170 is unnumbered operative text and is already MODELLED in canonical coverage. Added proof references to its source-register notes.
 - The model proves the Act-determined jurisdiction gate and the exclusion of courts within sections 167–169 from this residual route. It accepts a lower-status court deciding an Act-determined ordinary matter; rejects no-Act and already-covered-court cases; independently rejects lower-status-court enquiries into legislation constitutionality and rulings on presidential conduct; rejects both together; and confirms the constitutional prohibition is specifically lower-status, not universal.
 - No numbered audit counts change. Section 171 is next. Preserve source order and HISTORICAL_SOURCE_ONLY.
+
+
+## 27 December 2026 — Sections 170–171 verified; Section 172 active
+
+- Exact-head workflow 9908 / run 52167375147 passed: all 37 Lean targets, Chapter 8 validator, generated coverage, 243 section records, 1,700 clause/text records, amendment/source guards, global totals and remediation queue parity. Chapter 8 remains 52 MODELLED / 72 PARTIAL; semantic register 1,282 MODELLED / 338 PARTIAL / 80 UNASSESSED.
+- Sections 170 and 171 are unnumbered operative text. Their canonical source records U074/U075 are MODEL_SCOPE_RECONCILED and MODELLED with explicit proof references; no artificial clause numbers were introduced.
+- Section 172 is active. Existing model represents mandatory invalidity to extent of inconsistency, discretionary just-and-equitable relief, retrospective limitation, suspension conditions, specified superior-court authority, confirmation, mandatory referral, optional interim relief/adjournment and sufficient-interest appeal/application routes. Add positive/negative witnesses for each branch and enforce clause-specific proof coverage across its ten audit records before promotion.
+- Continue directly on master, no branches or PRs. Preserve HISTORICAL_SOURCE_ONLY.
