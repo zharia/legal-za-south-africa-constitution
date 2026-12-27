@@ -2824,3 +2824,9 @@ This entry supersedes the earlier Section 130 pending-CI notes.
 - Section 173 remains an unnumbered operative-text record U077. Its model now uses a closed three-court type and separates the power to protect/regulate each court's own process from the power to develop the common law. Each named court has a positive authority witness; each power has an independent positive and negative interests-of-justice test. No duty to exercise either power is inferred.
 - The source-to-model trace and validator now require the new Section 173 declarations. The exact-head CI gate is pending; do not mark U077 complete or advance to Section 174 until it passes.
 - Latest verified baseline before this increment: workflow 9924 / run 52168021992, all 37 Lean targets and repository guards passed; global semantic inventory 1,292 MODELLED / 328 PARTIAL / 80 UNASSESSED; Chapter 8 62 MODELLED / 62 PARTIAL.
+
+
+## 27 December 2026 — Section 173 verified; Section 174 active
+
+- Section 173 (U077) passed exact-head workflow 9940 / run 52168714923. All 37 Lean targets and repository guards passed. The U077 source record and validator now trace the three named courts, both inherent powers, the interests-of-justice condition, positive/negative exercise witnesses and the distinction between possession and exercise.
+- Section 173 is closed at source-bounded scope. Section 174 is the next unit. Continue with the Constitution and enacted constitutional amendments only; no ordinary legislation, case law or unrelated instruments.
