@@ -2922,3 +2922,8 @@ Section 179 is provisionally formalised across eighteen records. The model disti
 ## 27 December 2026 — Chapter 9 work advanced through Section 184
 
 Sections 181, 182 and 184 are provisionally closed at clause level (30 records). Section 183 is already reconciled as unnumbered operative text U086. Section 181 covers the six constitutional institutions and universal guarantees; Section 182 covers the Public Protector's three powers and their scope limits; Section 184 covers the Human Rights Commission's mandatory functions, regulated/necessary powers and annual seven-category information request. Chapter 9 stands provisionally at 30 MODELLED / 54 PARTIAL. Section 185 is next. Exact-head CI remains pending.
+
+
+### Immediate CI repair — Section 185 witness identifier
+
+The Section 179 integration build advanced into Chapter 9 and found a stale identifier in the Section 185 report countermodel. Corrected the theorem to reference the defined `section185_report_outside_commission_powers` witness (commit `5a3d7bb08d0da347245e9578a78034109e26af72`). Re-run the exact-head workflow before promoting the Section 179 coverage state to verified.
