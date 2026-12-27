@@ -2582,3 +2582,11 @@ This entry supersedes the earlier Section 130 pending-CI notes.
 - Chapter 6 now stands at 288 MODELLED / 0 PARTIAL numbered records. Global semantic totals: 1,127 MODELLED / 493 PARTIAL / 80 UNASSESSED; numbered corpus: 1,086 MODELLED / 493 PARTIAL.
 - Exact-head CI is mandatory before declaring Chapter 6 verified. Section 151 is the next active provision in Chapter 7. Continue sequentially through all remaining chapters, schedules and annexures; whole-constitution formalisation is not complete merely because Chapter 6 is closed.
 - Keep the Section 146 missing heading as a pinned-source defect. Continue on `master`, no branches or PRs; preserve `HISTORICAL_SOURCE_ONLY`.
+
+
+## 27 December 2026 — Section 151 close-out candidate; Section 152 next
+
+- Section 151's four clause records are MODELLED. The model now has positive/negative witnesses for municipal establishment, Council authority, self-government/own initiative/higher-law constraints, and a positive witness for all sixteen higher-sphere non-interference combinations with a counterexample.
+- Chapter 7 now stands at 4 MODELLED / 99 PARTIAL. Chapter 6 remains 288/0. Global semantic totals: 1,131 MODELLED / 489 PARTIAL / 80 UNASSESSED; numbered corpus: 1,090/489.
+- Exact-head CI is required before treating Section 151 as verified. Section 152 is next: audit the municipal developmental duty, community involvement, and the three developmental-governance objects; distinguish duty and participatory process from guaranteed outcomes.
+- Continue on `master`; no branches or PRs. Preserve `HISTORICAL_SOURCE_ONLY` and the Section 146 missing-heading defect.
