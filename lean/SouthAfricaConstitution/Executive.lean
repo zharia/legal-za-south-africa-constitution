@@ -3899,6 +3899,21 @@ theorem section92_collective_and_individual_accountability
       a.individuallyAccountableToParliament :=
   ⟨h.2.2.1, h.2.2.2.1⟩
 
+/-- Parent-level projection: compliance entails both conditional
+assignment-responsibility duties, both forms of parliamentary accountability,
+constitutional conduct, and every element of full and regular reporting. -/
+theorem section92_all_obligations_follow_from_compliance
+    (a : CabinetAccountability) (h : a.compliant) :
+    (a.deputyPresidentAssignmentMadeByPresident →
+      a.deputyPresidentResponsibleForAssignedFunctions) ∧
+    (a.ministersAssignmentMadeByPresident →
+      a.ministersResponsibleForAssignedFunctions) ∧
+    a.collectivelyAccountableToParliament ∧
+    a.individuallyAccountableToParliament ∧
+    a.actsInAccordanceWithConstitution ∧
+    a.reportsToParliament ∧ a.reportsAreFull ∧
+    a.reportsAreRegular ∧ a.reportsConcernMattersUnderControl := h
+
 theorem section92_constitutional_conduct_and_regular_reporting
     (a : CabinetAccountability) (h : a.compliant) :
     a.actsInAccordanceWithConstitution ∧

@@ -65,7 +65,7 @@ def main() -> None:
             fail(f"line {line}: source range outside en/05.md")
         if row["source_file"] != "en/05.md":
             fail(f"line {line}: unexpected source file")
-        expected_class = "MODELLED" if row["section"] in ("83", "84", "85", "86", "87", "88", "89", "90", "91") else "PARTIAL"
+        expected_class = "MODELLED" if row["section"] in ("83", "84", "85", "86", "87", "88", "89", "90", "91", "92") else "PARTIAL"
         if row["coverage_class"] != expected_class:
             fail(f"line {line}: expected {expected_class} for section {row['section']}, found {row['coverage_class']}")
         if row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
@@ -335,6 +335,32 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: Section 91 must preserve Cabinet membership, presidential authority, eligibility, selection limits and assistance")
+        elif row["section"] == "92":
+            required = {
+                "CabinetAccountability", "CabinetAccountability.compliant",
+                "section92_all_obligations_follow_from_compliance",
+                "section92_deputy_president_responsible_for_presidential_assignments",
+                "section92_ministers_responsible_for_presidential_assignments",
+                "section92_cabinet_collectively_accountable_to_parliament",
+                "section92_cabinet_individually_accountable_to_parliament",
+                "section92_cabinet_must_act_in_accordance_with_constitution",
+                "section92_cabinet_must_report_to_parliament",
+                "section92_cabinet_reports_must_be_full",
+                "section92_cabinet_reports_must_be_regular",
+                "section92_cabinet_reports_must_cover_matters_under_control",
+                "section92_individual_without_collective_accountability_is_invalid",
+                "section92_collective_without_individual_accountability_is_invalid",
+                "section92_ministers_ignore_assigned_functions_is_invalid",
+                "section92_deputy_president_ignores_assigned_functions_is_invalid",
+                "section92_unconstitutional_cabinet_conduct_is_invalid",
+                "section92_incomplete_reports_is_invalid",
+                "section92_irregular_reports_is_invalid",
+                "section92_reports_outside_parliamentary_control_is_invalid",
+                "section92_no_assignments_no_assignment_responsibility_duty_is_compliant",
+                "section92_fully_compliant_cabinet_is_compliant",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 92 must preserve conditional assignment responsibility, both accountability forms, constitutional conduct and full/regular reporting")
         for declaration in declarations:
             if declaration not in lean_text:
                 fail(f"line {line}: referenced Lean declaration is missing: {declaration}")
@@ -342,9 +368,9 @@ def main() -> None:
     if seen != set(index_by_key):
         fail("audit does not cover the exact indexed Chapter 5 clause set")
     counts = Counter(row["coverage_class"] for row in audit)
-    if counts != Counter({"MODELLED": 51, "PARTIAL": 46}):
+    if counts != Counter({"MODELLED": 56, "PARTIAL": 41}):
         fail(f"unexpected Chapter 5 classification baseline: {counts}")
-    print("Validated all 97 Chapter 5 clauses: 51 modelled (Sections 83–91), 46 partial; historical-source-only.")
+    print("Validated all 97 Chapter 5 clauses: 56 modelled (Sections 83–92), 41 partial; historical-source-only.")
 
 
 if __name__ == "__main__":
