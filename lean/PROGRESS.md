@@ -11317,3 +11317,13 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 - Sections 179–180 are provisionally MODELLED across all 22 numbered records. Chapter 8 is provisionally 124/124 MODELLED. Global semantic totals provisionally 1,354/266/80.
 - Exact-head CI compiled the Lean model and validated the Chapter 8 audit, but a coverage-report reproducibility mismatch remains under investigation; acceptance is pending.
 - The scope mandate has been narrowed explicitly: Constitution plus enacted constitutional amendment Acts only. Separate proclamations, errata, ordinary legislation and every other external instrument are excluded.
+
+
+## 27 December 2026 — Sections 181, 182 and 184 formalised provisionally
+
+- Section 181's eleven numbered records now have explicit proofs for the six named institutions, distinctness, and the universal guarantees of independence, impartiality, assistance/protection, non-interference, accountability and annual reporting.
+- Section 182's eight numbered records now have clause-specific proofs for the three Public Protector powers, investigation scope (including state-affairs/public-administration, alleged/suspected, impropriety/prejudice and court-decision boundaries), statutory regulation, additional powers, accessibility and public reporting with the exceptional-confidentiality qualification.
+- Section 183 remains the separately modelled unnumbered operative text (U086): seven-year, non-renewable Public Protector tenure.
+- Section 184's eleven numbered records now have explicit projections for all three mandatory Human Rights Commission functions; its three distinct subsection (2) powers; the national-legislation regulation and functional-necessity limits; the annual request to relevant organs covering all seven enumerated rights categories; and the conditional additional-powers rule.
+- Chapter 9 is provisionally 30 MODELLED / 54 PARTIAL; global semantic totals provisionally 1,384 MODELLED / 236 PARTIAL / 80 UNASSESSED. Chapter 8 remains 124/124 MODELLED. Exact-head CI and generated-report reproducibility remain acceptance gates.
+- Next numbered source unit: Section 185. Continue using only the Constitution and its enacted constitutional amendments; do not inspect external implementing Acts or instruments.
