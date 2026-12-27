@@ -6720,6 +6720,15 @@ theorem section146_subsection2b_requires_uniformity_and_national_instrument
   exact ⟨hSchedule4,
     Or.inl ⟨h.1, Or.inr (Or.inl ⟨hGround, hInstrument⟩)⟩⟩
 
+/-- A subsection 2(b) ground in the parallel finite-ground model requires
+one of the three enumerated uniformity instruments. -/
+theorem section146_legislative_conflict_subsection2b_requires_enumerated_instrument
+    (c : LegislativeConflict) (h : c.subsection2GroundApplies)
+    (hGround : c.ground = .nationalUniformityAndNormsFrameworksOrPoliciesRequired) :
+    c.uniformityInstrument.isSome := by
+  have hInstrument := h.2.2.1
+  simpa [LegislativeConflict.groundApplies, hGround] using hInstrument
+
 theorem section146_subsection2c_lists_six_national_purposes
     (c : NationalProvincialConflictTest) :
     c.subsection2cPurposeApplies =
@@ -10123,6 +10132,50 @@ theorem section146_no_national_precedence_ground_gives_provincial_precedence :
     NationalProvincialConflictTest.subsection2cPurposeApplies,
     NationalProvincialConflictTest.subsection3GroundApplies,
     section146_no_national_precedence_ground,
+    section146_act_law_ground_without_ncop_approval]
+
+/-- A subsection (2) ground cannot create national precedence outside a
+Schedule 4 functional area. -/
+def section146_national_ground_outside_schedule4 :
+    NationalProvincialConflictTest :=
+  { section146_act_law_ground_without_ncop_approval with
+    schedule4FunctionalArea := False }
+
+theorem section146_national_ground_outside_schedule4_is_not_precedence :
+    ¬ section146_national_ground_outside_schedule4.precedenceGroundApplies := by
+  simp [NationalProvincialConflictTest.precedenceGroundApplies,
+    NationalProvincialConflictTest.subsection2GroundApplies,
+    NationalProvincialConflictTest.subsection2cPurposeApplies,
+    NationalProvincialConflictTest.subsection3GroundApplies,
+    section146_national_ground_outside_schedule4,
+    section146_act_law_ground_without_ncop_approval]
+
+/-- A listed subsection (2) ground does not suffice when the national law
+does not apply uniformly throughout the country. -/
+def section146_subsection2_ground_without_national_uniformity :
+    NationalProvincialConflictTest :=
+  { section146_act_law_ground_without_ncop_approval with
+    nationalLawAppliesUniformlyCountrywide := False }
+
+theorem section146_subsection2_ground_without_national_uniformity_is_invalid :
+    ¬ section146_subsection2_ground_without_national_uniformity.subsection2GroundApplies := by
+  simp [NationalProvincialConflictTest.subsection2GroundApplies,
+    NationalProvincialConflictTest.subsection2cPurposeApplies,
+    section146_subsection2_ground_without_national_uniformity,
+    section146_act_law_ground_without_ncop_approval]
+
+/-- Listed prejudice cannot support subsection (3) unless the national law
+is aimed at preventing unreasonable provincial action. -/
+def section146_subsection3_harm_without_unreasonable_action :
+    NationalProvincialConflictTest :=
+  { section146_subsection3_economic_prejudice with
+    aimedAtPreventingUnreasonableProvincialAction := False }
+
+theorem section146_subsection3_harm_without_unreasonable_action_is_invalid :
+    ¬ section146_subsection3_harm_without_unreasonable_action.subsection3GroundApplies := by
+  simp [NationalProvincialConflictTest.subsection3GroundApplies,
+    section146_subsection3_harm_without_unreasonable_action,
+    section146_subsection3_economic_prejudice,
     section146_act_law_ground_without_ncop_approval]
 
 /-- A court resolving a subsection (2)(c) necessity dispute must give due
