@@ -2522,10 +2522,7 @@ theorem section131_valid_first_tier_acting_premier_by_affirmation_is_valid :
   simp [ActingPremierSuccession.valid, ActingPremierSuccession.sourceValid,
     section131_valid_first_tier_acting_premier_by_affirmation,
     section131_valid_first_tier_acting_premier,
-    section129_valid_premier_schedule2_affirmation_event,
-    Schedule2OathEvent.valid, Schedule2OathCommitment.matchesOffice,
-    Schedule2OathCommitment.compliant, ExecutiveOfficeOathCommitment.compliant,
-    Schedule2Invocation.valid]
+    section129_valid_premier_schedule2_affirmation_event_is_valid]
 
 /-- Assuming the Premier's functions without a Schedule 2 event is
 invalid even if the succession tier itself is otherwise valid. -/
