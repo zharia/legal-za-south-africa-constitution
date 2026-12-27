@@ -1426,6 +1426,100 @@ theorem section159_section139_dissolution_does_not_require_ordinary_continuation
     ¬ section159_section139_dissolution_countermodel.councilContinuesUntilNewCouncilDeclared := by
   simp [section159_section139_dissolution_countermodel]
 
+/-- Section 159(1): the five-year maximum is inclusive; a shorter
+term is also permitted. -/
+def section159_five_year_term_at_limit : MunicipalCouncilElectionCycle where
+  termYears := 5
+  dissolutionOrTermExpiry := False
+  electionWithinDays := 0
+  dissolvedFollowingSection139Intervention := False
+  successorCouncilDeclaredElected := False
+  councilContinuesUntilNewCouncilDeclared := False
+
+theorem section159_five_year_term_at_limit_is_valid :
+    section159_five_year_term_at_limit.valid := by
+  simp [MunicipalCouncilElectionCycle.valid,
+    section159_five_year_term_at_limit]
+
+def section159_six_year_term_is_invalid : MunicipalCouncilElectionCycle where
+  termYears := 6
+  dissolutionOrTermExpiry := False
+  electionWithinDays := 0
+  dissolvedFollowingSection139Intervention := False
+  successorCouncilDeclaredElected := False
+  councilContinuesUntilNewCouncilDeclared := False
+
+theorem section159_six_year_term_is_invalid_proof :
+    ¬ section159_six_year_term_is_invalid.valid := by
+  simp [MunicipalCouncilElectionCycle.valid,
+    section159_six_year_term_is_invalid]
+
+/-- Section 159(2): day 90 is included in the election deadline. -/
+def section159_election_on_day_90 : MunicipalCouncilElectionCycle where
+  termYears := 5
+  dissolutionOrTermExpiry := True
+  electionWithinDays := 90
+  dissolvedFollowingSection139Intervention := False
+  successorCouncilDeclaredElected := False
+  councilContinuesUntilNewCouncilDeclared := True
+
+theorem section159_election_on_day_90_is_valid :
+    section159_election_on_day_90.valid := by
+  simp [MunicipalCouncilElectionCycle.valid,
+    section159_election_on_day_90]
+
+def section159_election_on_day_91 : MunicipalCouncilElectionCycle where
+  termYears := 5
+  dissolutionOrTermExpiry := True
+  electionWithinDays := 91
+  dissolvedFollowingSection139Intervention := False
+  successorCouncilDeclaredElected := False
+  councilContinuesUntilNewCouncilDeclared := True
+
+theorem section159_election_on_day_91_is_invalid :
+    ¬ section159_election_on_day_91.valid := by
+  simp [MunicipalCouncilElectionCycle.valid,
+    section159_election_on_day_91]
+
+/-- Section 159(3): ordinary continuity is mandatory after the Council's
+term ends or it is dissolved, until the successor is declared elected,
+unless dissolution followed a section 139 intervention. -/
+def section159_ordinary_post_expiry_continuity : MunicipalCouncilElectionCycle where
+  termYears := 5
+  dissolutionOrTermExpiry := True
+  electionWithinDays := 90
+  dissolvedFollowingSection139Intervention := False
+  successorCouncilDeclaredElected := False
+  councilContinuesUntilNewCouncilDeclared := True
+
+theorem section159_ordinary_post_expiry_continuity_is_valid :
+    section159_ordinary_post_expiry_continuity.valid := by
+  simp [MunicipalCouncilElectionCycle.valid,
+    section159_ordinary_post_expiry_continuity]
+
+def section159_ordinary_post_expiry_without_continuity :=
+  { section159_ordinary_post_expiry_continuity with
+    councilContinuesUntilNewCouncilDeclared := False }
+
+theorem section159_ordinary_post_expiry_without_continuity_is_invalid :
+    ¬ section159_ordinary_post_expiry_without_continuity.valid := by
+  simp [MunicipalCouncilElectionCycle.valid,
+    section159_ordinary_post_expiry_without_continuity,
+    section159_ordinary_post_expiry_continuity]
+
+/-- Once the successor Council has been declared elected, subsection (3)'s
+caretaker-continuity requirement no longer applies. -/
+def section159_successor_declared_no_caretaker_requirement :=
+  { section159_ordinary_post_expiry_continuity with
+    successorCouncilDeclaredElected := True
+    councilContinuesUntilNewCouncilDeclared := False }
+
+theorem section159_successor_declared_no_caretaker_requirement_is_valid :
+    section159_successor_declared_no_caretaker_requirement.valid := by
+  simp [MunicipalCouncilElectionCycle.valid,
+    section159_successor_declared_no_caretaker_requirement,
+    section159_ordinary_post_expiry_continuity]
+
 /-- Section 160(1): Council decision-making and election of a
 chairperson are mandatory. Committee election and personnel employment are
 permissions, bounded respectively by national legislation and necessity for
