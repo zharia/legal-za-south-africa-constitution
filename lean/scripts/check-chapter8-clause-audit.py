@@ -118,6 +118,34 @@ def main() -> None:
             required = required_by_clause.get(row["clause_path"], set())
             if not required.issubset(set(declarations)):
                 fail("Section 166 clause is missing category, statutory-route or countermodel proof coverage")
+        elif row["section"] == "167":
+            if row["coverage_class"] != "MODELLED":
+                fail("Section 167 must carry clause-specific Constitutional Court proofs")
+            required_by_clause = {
+                "1": {"ConstitutionalCourtComposition.valid", "section167_valid_eight_judge_panel", "section167_eight_judge_panel_is_valid", "section167_seven_judge_panel_is_invalid", "section167_composition_and_minimum_panel"},
+                "2": {"section167_valid_eight_judge_panel", "section167_eight_judge_panel_is_valid", "section167_seven_judge_panel_is_invalid"},
+                "3": {"ConstitutionalCourtJurisdiction.withinPower", "section167_constitutional_court_jurisdiction", "section167_valid_constitutional_matter_route_is_within_power", "section167_valid_other_matter_route_is_within_power", "section167_other_matter_without_leave_is_invalid", "section167_other_matter_without_arguable_point_is_invalid", "section167_other_matter_not_ought_to_be_considered_is_invalid"},
+                "3.1": {"section167_constitutional_court_jurisdiction", "section167_valid_constitutional_matter_route_is_within_power"},
+                "3.2": {"section167_valid_constitutional_matter_route_is_within_power", "section167_valid_other_matter_route_is_within_power", "section167_other_matter_without_leave_is_invalid", "section167_other_matter_without_arguable_point_is_invalid", "section167_other_matter_not_ought_to_be_considered_is_invalid"},
+                "3.2.1": {"section167_valid_constitutional_matter_route_is_within_power"},
+                "3.2.2": {"section167_valid_other_matter_route_is_within_power", "section167_other_matter_without_leave_is_invalid", "section167_other_matter_without_arguable_point_is_invalid", "section167_other_matter_not_ought_to_be_considered_is_invalid"},
+                "3.3": {"section167_constitutional_court_jurisdiction"},
+                "4": {"ConstitutionalCourtExclusiveJurisdiction.valid", "section167_valid_exclusive_jurisdiction_is_valid", "section167_exclusive_jurisdiction_categories", "section167_listed_powers_are_exclusive", "section167_exclusive_status_powers_dispute_is_required", "section167_exclusive_bill_review_is_required", "section167_exclusive_sections80_122_applications_are_required", "section167_exclusive_amendment_validity_is_required", "section167_exclusive_constitutional_failure_is_required", "section167_exclusive_provincial_constitution_certification_is_required"},
+                "4.1": {"section167_exclusive_jurisdiction_categories", "section167_exclusive_status_powers_dispute_is_required"},
+                "4.2": {"section167_exclusive_jurisdiction_categories", "section167_exclusive_bill_review_is_required"},
+                "4.3": {"section167_exclusive_jurisdiction_categories", "section167_exclusive_sections80_122_applications_are_required"},
+                "4.4": {"section167_exclusive_jurisdiction_categories", "section167_exclusive_amendment_validity_is_required"},
+                "4.5": {"section167_exclusive_jurisdiction_categories", "section167_exclusive_constitutional_failure_is_required"},
+                "4.6": {"section167_exclusive_jurisdiction_categories", "section167_exclusive_provincial_constitution_certification_is_required"},
+                "5": {"section167_final_constitutionality_decisions_cover_three_subjects", "section167_invalidity_order_requires_confirmation", "section167_confirmed_invalidity_orders_have_force", "section167_sca_invalidity_order_without_confirmation_has_no_force", "section167_high_court_invalidity_order_without_confirmation_has_no_force", "section167_similar_status_invalidity_order_without_confirmation_has_no_force"},
+                "6": {"section167_rules_must_allow_direct_access_and_direct_appeal", "section167_valid_direct_access_route_is_valid", "section167_valid_direct_appeal_route_is_valid", "section167_direct_access_rules_are_mandatory", "section167_direct_appeal_rules_are_mandatory"},
+                "6.1": {"section167_direct_access_requires_leave", "section167_valid_direct_access_route_is_valid", "section167_direct_access_without_interests_of_justice_is_invalid", "section167_direct_access_without_leave_is_invalid"},
+                "6.2": {"section167_direct_appeal_requires_leave", "section167_valid_direct_appeal_route_is_valid", "section167_direct_appeal_without_interests_of_justice_is_invalid", "section167_direct_appeal_without_leave_is_invalid"},
+                "7": {"ConstitutionalMatterDefinition.includes", "section167_constitutional_matter_scope", "section167_interpretation_issue_is_included", "section167_protection_issue_is_included", "section167_enforcement_issue_is_included", "section167_listed_issue_without_constitutional_classification_is_invalid", "section167_constitutional_matter_definition_is_inclusive_not_exhaustive"},
+            }
+            required = required_by_clause.get(row["clause_path"], set())
+            if not required.issubset(set(declarations)):
+                fail("Section 167 clause is missing its jurisdiction, exclusive-power, confirmation or direct-route proof set")
         elif row["coverage_class"] != "PARTIAL":
             fail("Later Chapter 8 records must remain PARTIAL until doctrinal review")
         if row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
