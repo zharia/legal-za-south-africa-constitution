@@ -242,3 +242,8 @@ The active audit remains confined to the Constitution and enacted constitutional
 ## 27 December 2026 — Section 174 source-to-model work in progress
 
 The eleven Section 174 numbered records are being reconciled to the current constitutional text and the Sixth Amendment's exact substitutions: section 13 substitutes subsections (3) and (4), and section 18 substitutes Schedule 2. The current model has been strengthened with clause-specific positive/negative proofs and a direct Section 174(8) link to Schedule 2 item 6. The first CI attempt found an unrecorded internal module dependency; the import-boundary validator and dependency documentation have been updated. Keep Section 174 provisional until the exact-head Lean workflow passes. This work remains confined to constitutional text and enacted constitutional amendments.
+
+
+## 27 December 2026 — Section 174 verified; Section 175 next
+
+The eleven Section 174 clause records are source-to-model reconciled and exact-head CI verified by workflow 9975 / run 52170304194 (37 Lean targets and all repository guards). The Sixth Amendment's section 13 and section 18 effects are reconciled; Schedule 2 is linked to section 174(8). Section 175, substituted by section 9 of the Seventeenth Amendment, is next. This work remains limited to the Constitution and enacted constitutional amendments.
