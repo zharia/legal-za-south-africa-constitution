@@ -1037,6 +1037,76 @@ theorem section190_election_duty_alone_does_not_validate_unreasonable_period :
     section190_election_deadline_compliant_functions,
     section190_election_deadline_not_reasonably_short]
 
+def section190_elections_not_managed :
+    ElectoralCommissionFunctions :=
+  { section190_election_deadline_compliant_functions with
+    managesNationalProvincialAndMunicipalElections := False }
+
+theorem section190_election_management_is_mandatory :
+    ¬ section190_elections_not_managed.compliant := by
+  simp [ElectoralCommissionFunctions.compliant,
+    section190_elections_not_managed,
+    section190_election_deadline_compliant_functions]
+
+def section190_elections_not_free_and_fair :
+    ElectoralCommissionFunctions :=
+  { section190_election_deadline_compliant_functions with
+    ensuresFreeAndFairElections := False }
+
+theorem section190_free_and_fair_quality_is_mandatory :
+    ¬ section190_elections_not_free_and_fair.compliant := by
+  simp [ElectoralCommissionFunctions.compliant,
+    section190_elections_not_free_and_fair,
+    section190_election_deadline_compliant_functions]
+
+def section190_results_not_declared :
+    ElectoralCommissionFunctions :=
+  { section190_election_deadline_compliant_functions with
+    declaresResultsWithinStatutoryPeriod := False }
+
+theorem section190_results_must_be_declared_within_period :
+    ¬ section190_results_not_declared.compliant := by
+  simp [ElectoralCommissionFunctions.compliant,
+    section190_results_not_declared,
+    section190_election_deadline_compliant_functions]
+
+def section190_period_not_prescribed : ElectoralCommissionResultDeadline :=
+  { section190_election_deadline_compliant_period with
+    periodPrescribedByNationalLegislation := False }
+
+theorem section190_result_period_must_be_prescribed :
+    ¬ section190_election_deadline_compliant_functions.fullCompliance
+      section190_period_not_prescribed := by
+  simp [ElectoralCommissionFunctions.fullCompliance,
+    ElectoralCommissionFunctions.compliant,
+    ElectoralCommissionResultDeadline.valid,
+    section190_election_deadline_compliant_functions,
+    section190_period_not_prescribed]
+
+def section190_results_outside_prescribed_period : ElectoralCommissionResultDeadline :=
+  { section190_election_deadline_compliant_period with
+    declaresResultsWithinPrescribedPeriod := False }
+
+theorem section190_results_must_meet_prescribed_period :
+    ¬ section190_election_deadline_compliant_functions.fullCompliance
+      section190_results_outside_prescribed_period := by
+  simp [ElectoralCommissionFunctions.fullCompliance,
+    ElectoralCommissionFunctions.compliant,
+    ElectoralCommissionResultDeadline.valid,
+    section190_election_deadline_compliant_functions,
+    section190_results_outside_prescribed_period]
+
+def section190_prescribed_additional_power_omitted : ElectoralCommissionFunctions :=
+  { section190_election_deadline_compliant_functions with
+    nationalLegislationPrescribesAdditionalPowers := True
+    hasAdditionalPowersPrescribedByNationalLegislation := False }
+
+theorem section190_prescribed_additional_powers_must_be_given_effect :
+    ¬ section190_prescribed_additional_power_omitted.additionalPowersRule := by
+  intro h
+  have hPrescribed : section190_prescribed_additional_power_omitted.nationalLegislationPrescribesAdditionalPowers := True.intro
+  exact h hPrescribed
+
 /-- Section 191: Electoral Commission has at least three members, with
 number and terms prescribed by national legislation. -/
 structure ElectoralCommissionComposition where
