@@ -5552,3 +5552,11 @@ Chapter 13: 112 MODELLED / 0 PARTIAL. Aggregate: 742 MODELLED / 878 PARTIAL / 80
 - Section 129 passed exact-head workflow 9247 / run 52133716686: all 37 Lean targets and all repository guards passed. Its one numbered clause is MODELLED with both Schedule 2 oath and solemn-affirmation routes, all six executive-office commitments, correct office category/administering authority, the five-day deadline and oath-before-assumption order.
 - Chapter 6 stands at 165 MODELLED / 123 PARTIAL. The numbered corpus stands at 963 MODELLED / 616 PARTIAL. The semantic register stands at 1,004 MODELLED / 616 PARTIAL / 80 UNASSESSED.
 - Section 130 is the next active provision. Its preliminary model requires stronger linkage between actual removal under subsection (3) and the subsection (4) consequences, plus an exact two-thirds positive removal witness and an inability-ground consequences witness.
+
+
+## 27 December 2026 — Section 130 verified; Section 131 opened
+
+- Section 130 passed exact-head workflow 9273 / run 52135556673. All 37 Lean targets, all Chapter 6 source/audit guards, generated report, global semantic totals and exact remediation-queue parity passed.
+- Section 130 is closed at clause level: two-term limit and vacancy-period exclusion; adopted resolution and two-thirds threshold; exhaustive three-ground catalogue; subsection (4) consequences directly linked to the same resolution and differentiated by ground.
+- Chapter 6: 172 MODELLED / 116 PARTIAL. Numbered corpus: 970 MODELLED / 609 PARTIAL. Semantic register: 1,011 MODELLED / 609 PARTIAL / 80 UNASSESSED.
+- Section 131 is the next active provision. Review succession ordering, Speaker fallback, Acting Premier's full powers and both Schedule 2 oath/affirmation forms before closure.
