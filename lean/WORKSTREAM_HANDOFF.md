@@ -2523,3 +2523,11 @@ This entry supersedes the earlier Section 130 pending-CI notes.
 - Expected exact-head totals: Chapter 6 242 MODELLED / 46 PARTIAL; numbered corpus 1,040 MODELLED / 539 PARTIAL; semantic register 1,081 MODELLED / 539 PARTIAL / 80 UNASSESSED; Chapters 5–13 492 PARTIAL.
 - Run and verify exact-head CI before treating Section 141 as closed. Next work is Section 142, followed by Sections 143–145. The current shared provincial-constitution procedure model is only a starting point: ensure each clause's proof set, conditions and countermodels are individually traced. Then continue Sections 146–150; preserve the missing Section 146 heading defect in the pinned source rather than reconstructing it silently.
 - Continue directly on `master`; no branches or PRs. Preserve `HISTORICAL_SOURCE_ONLY` and separate source-bounded formalisation from current-law and factual/legal review.
+
+
+## 27 December 2026 — Section 142 close-out candidate; Section 143 next
+
+- Section 142(1) now explicitly distinguishes a new provincial constitution from an amendment while applying the same two-thirds-of-all-members adoption threshold to both. Exact-threshold positive witnesses cover both instrument types; below-threshold and empty-membership countermodels guard the boundary.
+- Section 142 is promoted to MODELLED in the Chapter 6 audit and canonical coverage register, removed from the queue, and guarded by a dedicated per-section proof-set validator. Expected totals: Chapter 6 243/45; numbered clauses 1,041/538; semantic register 1,082/538/80.
+- Exact-head CI is required before claiming Section 142 verified. Next, Section 143: separate the unconditional consistency prohibition from the conditional permission for alternative provincial structures/procedures or a traditional monarch; independently enforce section 1 values, Chapter 3, Schedules 4 and 5 competence, and other constitutional powers. Do not let one competence predicate stand in for the other.
+- Continue on `master`, no branches or PRs. Keep `HISTORICAL_SOURCE_ONLY`; Section 146's missing source heading remains an explicit defect.
