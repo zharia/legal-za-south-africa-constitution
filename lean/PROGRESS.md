@@ -10661,3 +10661,8 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 ### Section 140(2) countermodel trace
 
 - Added the existing uncountersigned assigned-function decision countermodel to the Section 140(2) audit row and reconciled its queue copy in commits `4071bed6e5ffcc51436e55bda15cd3896f9e91e3` and `824c3333238dae7e9a66d85232bfe72944ccd808`. The theorem and countermodel were already in Lean; this closes the missing source-to-proof trace. Exact-head CI pending.
+
+
+### Section 140(1)(a) theorem trace
+
+- Workflow 9359 / run 52139486998 reached the Section 140 proof guard and found that the 140(1)(a) row named the shared writing theorem and countermodel but omitted the specific projection theorem for decisions taken under legislation. Added `section140_decisions_taken_under_legislation_must_be_written` and reconciled the queue entry in commits `b7ca63655fd2341027b83938cf9a1fcde0d43d95` and `88b862cc9e41b5f9cc27f8ee1937e6b9c67b7921`. Exact-head CI required.
