@@ -2548,3 +2548,11 @@ This entry supersedes the earlier Section 130 pending-CI notes.
 - Expected totals: Chapter 6 255/33; numbered corpus 1,053/526; semantic register 1,094/526/80. Exact-head CI is required before closure is treated as verified.
 - Section 145 is next. Audit Premier assent and signature, Gazette publication, commencement on publication or a later date specified by the provincial constitution/amendment, signed text as conclusive evidence, and custody with the Constitutional Court after publication. Keep those stages distinct from the Section 144 certification gate.
 - Continue on `master`; no branches or PRs. Preserve `HISTORICAL_SOURCE_ONLY` and the missing Section 146 heading defect.
+
+
+## 27 December 2026 — Section 145 close-out candidate; Section 146 next
+
+- Section 145's three clause records are MODELLED and removed from the queue. The model separates Premier assent/signature, Gazette publication, publication-day or later specified commencement, conclusive evidentiary status, and conditional post-publication custody. It rejects missing assent, nonpublication, missing commencement, incorrect/pre-publication effective dates, non-conclusive text and failure to entrust the published instrument.
+- Expected totals: Chapter 6 258/30; numbered corpus 1,056/523; semantic register 1,097/523/80. Exact-head CI remains mandatory.
+- Section 146 is next, but its heading is missing from the pinned English source. Continue clause-by-clause from the source records and existing audit, preserving the missing-heading defect as a provenance issue. Do not reconstruct the absent heading from model names or assumptions.
+- Continue on `master`; no branches or PRs. Keep `HISTORICAL_SOURCE_ONLY` and distinguish source-bounded formalisation from current-law and factual/legal review.
