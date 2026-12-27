@@ -5896,10 +5896,9 @@ theorem section106_numeric_criminal_model_refines_integrated_eligibility
       ¬ m.criminalRecord.disqualified := by
   classical
   by_cases hMonths : m.sentenceExceeds12Months <;>
-    simp [ProvincialLegislatureMembership.criminalDisqualificationDoesNotApply,
+    simp_all [ProvincialLegislatureMembership.criminalDisqualificationDoesNotApply,
       ProvincialLegislatureMembership.criminalRecord,
-      Section106CriminalRecord.disqualified, hMonths] <;>
-    tauto
+      Section106CriminalRecord.disqualified]
 
 def ProvincialLegislatureMembership.eligible
     (m : ProvincialLegislatureMembership) : Prop :=
