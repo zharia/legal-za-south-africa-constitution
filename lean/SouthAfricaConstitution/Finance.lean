@@ -2133,9 +2133,11 @@ def section228_no_tax_power_exercised : ProvincialTaxAndSurchargePower where
   FFCRecommendationsMade := False
   FFCRecommendationsConsideredBeforeNationalAct := False
 
-theorem section228_non_prejudice_condition_is_triggered_by_exercise :
+theorem section228_non_prejudice_conditions_are_triggered_by_exercise :
     section228_no_tax_power_exercised.valid ∧
-    ¬ section228_no_tax_power_exercised.exerciseDoesNotMateriallyAndUnreasonablyPrejudiceNationalEconomicPolicyOrCrossBoundaryMobility := by
+    ¬ section228_no_tax_power_exercised.exerciseDoesNotMateriallyAndUnreasonablyPrejudiceNationalEconomicPolicy ∧
+    ¬ section228_no_tax_power_exercised.exerciseDoesNotMateriallyAndUnreasonablyPrejudiceEconomicActivitiesAcrossProvincialBoundaries ∧
+    ¬ section228_no_tax_power_exercised.exerciseDoesNotMateriallyAndUnreasonablyPrejudiceNationalMobilityOfGoodsServicesCapitalOrLabour := by
   simp [ProvincialTaxAndSurchargePower.valid, section228_no_tax_power_exercised]
 
 def section228_invalid_prohibited_own_tax : ProvincialTaxAndSurchargePower :=
