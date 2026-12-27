@@ -25,11 +25,13 @@ Out of scope: every other Act, regulation, proclamation, notice, erratum, subord
 Exact-head Lean workflow [10245](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52187840929) passed all 37 targets and repository guards on commit `ad6f7e106ec7db06c8b96cf225fd189acdbc767d`. The next exact-head integration after the Section 198–199 clause proofs is pending.
 
 - Canonical semantic inventory: **1,700 records — 1,516 MODELLED, 104 PARTIAL, 80 UNASSESSED**.
-- Numbered clause inventory: **1,579 records — 1,415 MODELLED, 164 PARTIAL**.
+- Numbered clause inventory: **1,579 records — 1,475 MODELLED, 104 PARTIAL**.
 - Unnumbered source register: 124 source spans, comprising 44 source-to-model reconciled spans (three overlap numbered audit spans), 78 amendment/commencement notes, one structural caption and one superseded placeholder.
 - Chapter 6: **288/288 numbered clauses MODELLED**.
 - Chapter 7: **103/103 source-audit records MODELLED**.
-- Chapter 8: **124 MODELLED / 0 PARTIAL**. Sections 165–180 are closed at numbered-clause level. Section 173 remains separately reconciled as unnumbered operative-text record U077. Sections 198–199 are now closed at clause level; Section 200 is next.
+- Chapter 8: **124 MODELLED / 0 PARTIAL**. Sections 165–180 are closed at numbered-clause level. Section 173 remains separately reconciled as unnumbered operative-text record U077.
+
+- Chapter 11: **15 MODELLED / 57 PARTIAL**. Sections 198–199 are closed at clause level; Section 200 is next. Exact-head integration CI for the fifteen new proofs and guards is pending.
 - Amendment replay: **101 recorded effects across eighteen enacted constitutional amendment Acts**. Only constitutional amendment text is in scope; separate commencement instruments and other external materials are excluded. Exhaustive provision-by-provision final-text concordance remains outstanding.
 - Six known source-heading defects remain explicit in the pinned corpus. They are not silently corrected from the Lean model or a later transcription.
 
