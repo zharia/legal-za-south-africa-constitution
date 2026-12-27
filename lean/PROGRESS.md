@@ -10438,3 +10438,10 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 
 - First Section 128 CI attempt (workflow 9225 / run 52132689836) caught four PremierElection witness literals that had not been updated with the new candidate-category field; the Lean target failed before repository guards. The four witness records (wrong Schedule 3 forum, day 30, day 31 and missing Chief Justice date) now explicitly set the candidate-category predicate in commit a5994535006d503179632d439c48db4a19ab1c57.
 - Fresh exact-head workflow 9229 / run 52132857424 is queued. Section 128 remains a close-out candidate, not yet verified.
+
+
+## 27 December 2026 — Section 128 verified; Section 129 next
+
+- Section 128 passed exact-head workflow 9230 / run 52132898302 on commit 8bbaf0e054acb7fa81ea8bd1c8e6ec33bf5ed23d. All 37 Lean targets built; all 288 Chapter 6 audit records validated (164 MODELLED / 124 PARTIAL); the generated coverage report reproduced; semantic totals validated at 1,003 MODELLED / 617 PARTIAL / 80 UNASSESSED; and the remediation queue passed exact parity with 617 PARTIAL records.
+- Section 128 is closed at clause level. Its model now separately captures the express candidate category, legislature election and membership, first-sitting/vacancy occasions, Chief Justice date determination and 30-day deadline, designated judge and Schedule 3 Part A procedure. All three source records are MODELLED; factual candidate classification, real-world designation, nomination and election events remain external.
+- Section 129 is next. The existing PremierAssumptionOfOffice model already represents assumption within five days, the Premier-specific Schedule 2 office category, compliant oath/affirmation and its precedence over assumption, with late-assumption, mismatched-office and pre-oath countermodels. Review the source and audit row, add explicit clause-specific proof requirements, and close only after confirming every Schedule 2 commitment and the five-day boundary.
