@@ -16,7 +16,7 @@
 
 ---
 
-> **Formalisation continuation:** the current state, verified baseline, ordered remaining work and explicit next task for the next work session are maintained in the [workstream handoff](lean/WORKSTREAM_HANDOFF.md). The handoff is the authoritative restart point; sections 73–82 are complete at source-bounded semantic scope. The current sequential task is section 83 (the President), continuing in constitutional order through the remaining provisions. Continue through the remaining provisions in constitutional order without waiting for another prompt.
+> **Formalisation continuation:** the current state, verified baseline, ordered remaining work and explicit next task are maintained in the [workstream handoff](lean/WORKSTREAM_HANDOFF.md). The handoff is the authoritative restart point. The sequential source pass has advanced through section 126; sections 125–126 are closed at clause level. Section 127 (Powers and functions of Premiers) is the active task. Continue in constitutional order through the remaining provisions, schedules and annexures without waiting for another prompt.
 
 ## Welcome
 
