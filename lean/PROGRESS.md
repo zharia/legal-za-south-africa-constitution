@@ -10745,3 +10745,10 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 - Replaced the collapsed financial-crisis/material-breach flag with distinct predicates for a crisis in municipal financial affairs, a serious or persistent material breach, and the subject of that breach (basic services or financial commitments). The admission-of-inability route is now separate and carries its own subject-matter condition.
 - Added an explicit disjunction for the two constitutional routes, a positive admission-route witness, and countermodels showing that a financial crisis without the requisite breach and an admission outside the specified subject matter do not trigger subsection (5).
 - Updated the audit proof traces for clauses 5, 5.1, 5.1.1, 5.1.2, 6 and 7; strengthened the Chapter 6 validator and synchronised the corresponding remediation-queue entries. Section 139 remains PARTIAL pending successful exact-head CI and the remaining boundary/route review.
+
+
+### Section 139(2) and (3) event-boundary completion
+
+- Added a day-14 positive and day-15 recipient-specific countermodel for subsection (2) notices. Added the inclusive day-180 NCOP-approval continuation witness alongside the existing no-approval termination countermodel.
+- Subsection (3) now requires an explicit Municipal Council notice-receipt event before the 14-day clock can run. Both set-aside and non-set-aside witnesses include receipt; the two authorised set-aside actors remain explicit.
+- The clause audit and validator now enforce these boundary/event proofs at the corresponding numbered spans. Queue records have been reconciled. Section 139 remains PARTIAL pending exact-head CI and the remaining source-to-model review.
