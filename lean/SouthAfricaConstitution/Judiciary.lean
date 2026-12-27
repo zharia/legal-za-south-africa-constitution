@@ -896,20 +896,18 @@ structure ConstitutionalJudgeTerm where
   ageAtEnd : Nat
   nonRenewableTerm : Prop
   termExtensionAuthorisedByAct : Prop
-  judicialRemunerationNotReduced : Prop
 
 def ConstitutionalJudgeTerm.valid (t : ConstitutionalJudgeTerm) : Prop :=
   (((t.yearsInOffice = 12 ∧ t.ageAtEnd ≤ 70) ∨
       (t.ageAtEnd = 70 ∧ t.yearsInOffice ≤ 12)) ∨
     t.termExtensionAuthorisedByAct) ∧
-  t.nonRenewableTerm ∧ t.judicialRemunerationNotReduced
+  t.nonRenewableTerm
 
 def section176_twelve_year_term_before_age_seventy : ConstitutionalJudgeTerm where
   yearsInOffice := 12
   ageAtEnd := 65
   nonRenewableTerm := True
   termExtensionAuthorisedByAct := False
-  judicialRemunerationNotReduced := True
 
 theorem section176_twelve_year_limit_can_occur_first :
     section176_twelve_year_term_before_age_seventy.valid := by
@@ -921,7 +919,6 @@ def section176_age_seventy_before_twelve_years : ConstitutionalJudgeTerm where
   ageAtEnd := 70
   nonRenewableTerm := True
   termExtensionAuthorisedByAct := False
-  judicialRemunerationNotReduced := True
 
 theorem section176_age_limit_can_occur_first :
     section176_age_seventy_before_twelve_years.valid := by
@@ -933,7 +930,6 @@ def section176_early_end_without_act_extension : ConstitutionalJudgeTerm where
   ageAtEnd := 69
   nonRenewableTerm := True
   termExtensionAuthorisedByAct := False
-  judicialRemunerationNotReduced := True
 
 theorem section176_ordinary_term_cannot_end_before_either_limit :
     ¬ section176_early_end_without_act_extension.valid := by
@@ -945,12 +941,40 @@ def section176_term_extended_by_act : ConstitutionalJudgeTerm where
   ageAtEnd := 71
   nonRenewableTerm := True
   termExtensionAuthorisedByAct := True
-  judicialRemunerationNotReduced := True
 
 theorem section176_statutory_extension_is_exception :
     section176_term_extended_by_act.valid := by
   simp [ConstitutionalJudgeTerm.valid,
     section176_term_extended_by_act]
+
+/-- The Constitutional Court term is expressly non-renewable, independently
+of the earlier-of-12-years-or-age-70 end condition. -/
+theorem section176_constitutional_court_term_is_nonrenewable
+    (t : ConstitutionalJudgeTerm) (h : t.valid) :
+    t.nonRenewableTerm := h.2
+
+/-- A term extending beyond both ordinary constitutional limits requires
+the express statutory-extension exception. -/
+theorem section176_term_beyond_ordinary_limit_requires_act_extension
+    (t : ConstitutionalJudgeTerm) (h : t.valid)
+    (hYears : 12 < t.yearsInOffice) (hAge : 70 < t.ageAtEnd) :
+    t.termExtensionAuthorisedByAct := by
+  rcases h.1 with (⟨hTwelve, hAgeLimit⟩ | ⟨hAgeLimit, hYearsLimit⟩) | hExtended
+  · omega
+  · omega
+  · exact hExtended
+
+def section176_term_beyond_both_limits_without_act :
+    ConstitutionalJudgeTerm where
+  yearsInOffice := 13
+  ageAtEnd := 71
+  nonRenewableTerm := True
+  termExtensionAuthorisedByAct := False
+
+theorem section176_term_beyond_both_limits_without_act_is_invalid :
+    ¬ section176_term_beyond_both_limits_without_act.valid := by
+  simp [ConstitutionalJudgeTerm.valid,
+    section176_term_beyond_both_limits_without_act]
 
 /-- Section 179: a single national prosecuting authority, with statutory
 structure and constitutionally required prosecutorial independence. -/
@@ -2277,6 +2301,21 @@ theorem section176_other_judge_not_yet_discharged_is_valid :
     section176_other_judge_not_yet_discharged.valid := by
   simp [JudicialTenureAndRemuneration.valid,
     section176_other_judge_not_yet_discharged]
+
+def section176_other_judge_discharged_under_act :
+    JudicialTenureAndRemuneration where
+  constitutionalCourtYearsInOffice := 12
+  constitutionalCourtAgeAtEnd := 70
+  constitutionalCourtTermNonRenewable := True
+  termExtendedByAct := False
+  otherJudgeStillInOffice := False
+  otherJudgeDischargedUnderNationalAct := True
+  judicialSalariesAllowancesBenefitsNotReduced := True
+
+theorem section176_other_judge_discharged_under_act_is_valid :
+    section176_other_judge_discharged_under_act.valid := by
+  simp [JudicialTenureAndRemuneration.valid,
+    section176_other_judge_discharged_under_act]
 
 /-- Section 177: removal requires both a JSC finding on a specified ground
 and a two-thirds National Assembly resolution; suspension is separate. -/
