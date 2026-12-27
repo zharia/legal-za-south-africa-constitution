@@ -10711,3 +10711,9 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 ### Section 132–138 status-validator baseline correction
 
 - Workflow 9390 / run 52140938622 found that the Chapter 6 validator's expected MODELLED section set still ended at Section 131 after the 18 Section 132–138 audit rows had been promoted. Extended the expected set through Section 138 in commit `ddaee2102e0a64f4ead106664b136b511da74efc`. No proof or classification changed; exact-head CI required.
+
+
+### Section 139(6) seven-day notice boundary formalisation
+
+- Strengthened the Section 139(6) model: the Cabinet member, relevant provincial legislature and NCOP now each have a separate numeric notice-day field, and validity requires each to be no greater than seven days. This replaces the prior Boolean-only timing representation.
+- Added an inclusive day-seven positive witness and an isolated eight-day NCOP countermodel; the generic recipient theorem now returns the numeric deadline bounds. Updated the three clause audit rows, queue copies and validator proof sets. Exact-head CI pending.
