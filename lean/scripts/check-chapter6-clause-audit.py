@@ -394,6 +394,33 @@ def main() -> None:
             required = required_by_clause.get(row["clause_path"], set())
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: Section 136 clause {row['clause_path']} is missing its statutory ethics-code or individual prohibition proof coverage")
+        if row["section"] == "137":
+            required = {"ProvincialExecutiveFunctionTransfer.valid",
+                        "section137_transfer_requires_premier_proclamation",
+                        "section137_transfer_covers_administration_or_legislative_function",
+                        "section137_transfer_both_actors_are_executive_council_members",
+                        "section137_transfer_must_be_to_another_mec",
+                        "section137_valid_administration_transfer_is_valid",
+                        "section137_valid_power_transfer_is_valid",
+                        "section137_transfer_to_same_mec_is_invalid",
+                        "section137_transfer_without_proclamation_is_invalid",
+                        "section137_transfer_to_nonmember_is_invalid"}
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 137 is missing proclamation, actor-eligibility or transferred-function proof coverage")
+        if row["section"] == "138":
+            required = {"ProvincialTemporaryFunctionAssignment.valid",
+                        "section138_temporary_assignment_requires_absence_or_inability",
+                        "section138_temporary_assignment_is_of_another_mecs_function",
+                        "section138_temporary_assignment_is_to_an_mec",
+                        "section138_temporary_assignment_both_actors_are_executive_council_members",
+                        "section138_temporary_assignment_is_to_a_different_mec",
+                        "section138_valid_absence_assignment_is_valid",
+                        "section138_valid_inability_assignment_is_valid",
+                        "section138_assignment_to_same_mec_is_invalid",
+                        "section138_assignment_of_unrelated_function_is_invalid",
+                        "section138_assignment_to_nonmember_is_invalid"}
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 138 is missing temporary-assignment trigger, actor-eligibility or function-identity proof coverage")
         if row["section"] == "121":
             required_by_clause = {
                 "1": {"ProvincialBillReconsideration.valid",
