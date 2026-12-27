@@ -3884,6 +3884,9 @@ structure ProvincialLocalGovernmentIntervention where
   subsection4Or5NoticeToCabinetMemberWithinSevenDays : Prop
   subsection4Or5NoticeToRelevantProvincialLegislatureWithinSevenDays : Prop
   subsection4Or5NoticeToNCOPWithinSevenDays : Prop
+  subsection4Or5NoticeToCabinetMemberDays : Nat := 0
+  subsection4Or5NoticeToProvincialLegislatureDays : Nat := 0
+  subsection4Or5NoticeToNCOPDays : Nat := 0
   provincialExecutiveCannotOrDoesNotOrInadequatelyExercisesPowers : Prop
   nationalExecutiveMustInterveneIfProvinceFails : Prop
   nationalExecutiveUsesSubsection4Or5Route : Prop
@@ -3949,7 +3952,10 @@ def ProvincialLocalGovernmentIntervention.valid
     i.subsection4Or5NoticeWithinSevenDays ∧
     i.subsection4Or5NoticeToCabinetMemberWithinSevenDays ∧
     i.subsection4Or5NoticeToRelevantProvincialLegislatureWithinSevenDays ∧
-    i.subsection4Or5NoticeToNCOPWithinSevenDays) ∧
+    i.subsection4Or5NoticeToNCOPWithinSevenDays ∧
+    i.subsection4Or5NoticeToCabinetMemberDays ≤ 7 ∧
+    i.subsection4Or5NoticeToProvincialLegislatureDays ≤ 7 ∧
+    i.subsection4Or5NoticeToNCOPDays ≤ 7) ∧
   ((i.budgetOrRevenueApprovalFailure ∨
     i.financialCrisisOrSeriousPersistentMaterialBreach ∨
     i.municipalityAdmitsInabilityToMeetObligations) ∧
@@ -4694,9 +4700,23 @@ theorem section139_recovery_plan_requires_notice_within_seven_days
     i.subsection4Or5NoticeWithinSevenDays ∧
     i.subsection4Or5NoticeToCabinetMemberWithinSevenDays ∧
     i.subsection4Or5NoticeToRelevantProvincialLegislatureWithinSevenDays ∧
-    i.subsection4Or5NoticeToNCOPWithinSevenDays := by
+    i.subsection4Or5NoticeToNCOPWithinSevenDays ∧
+    i.subsection4Or5NoticeToCabinetMemberDays ≤ 7 ∧
+    i.subsection4Or5NoticeToProvincialLegislatureDays ≤ 7 ∧
+    i.subsection4Or5NoticeToNCOPDays ≤ 7 := by
   rcases h with ⟨_, _, _, _, _, _, _, _, _, hNotice, _, _, _⟩
   exact hNotice hTrigger
+
+theorem section139_6_notice_deadlines_are_at_most_seven_days
+    (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
+    (hTrigger : i.budgetOrRevenueApprovalFailure ∨
+      i.financialCrisisOrSeriousPersistentMaterialBreach ∨
+      i.municipalityAdmitsInabilityToMeetObligations) :
+    i.subsection4Or5NoticeToCabinetMemberDays ≤ 7 ∧
+    i.subsection4Or5NoticeToProvincialLegislatureDays ≤ 7 ∧
+    i.subsection4Or5NoticeToNCOPDays ≤ 7 :=
+  (section139_recovery_plan_requires_notice_within_seven_days
+    i h hTrigger).2.2.2.2
 
 theorem section139_6_financial_intervention_notice_requires_all_recipients
     (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
@@ -4706,9 +4726,9 @@ theorem section139_6_financial_intervention_notice_requires_all_recipients
     i.subsection4Or5NoticeToCabinetMemberWithinSevenDays ∧
     i.subsection4Or5NoticeToRelevantProvincialLegislatureWithinSevenDays ∧
     i.subsection4Or5NoticeToNCOPWithinSevenDays := by
-  rcases section139_recovery_plan_requires_notice_within_seven_days
-    i h hTrigger with ⟨_, hCabinet, hLegislature, hNCOP⟩
-  exact ⟨hCabinet, hLegislature, hNCOP⟩
+  have hNotice := section139_recovery_plan_requires_notice_within_seven_days
+    i h hTrigger
+  exact ⟨hNotice.2.1, hNotice.2.2.1, hNotice.2.2.2.1⟩
 
 theorem section139_national_executive_must_intervene_if_province_fails
     (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
