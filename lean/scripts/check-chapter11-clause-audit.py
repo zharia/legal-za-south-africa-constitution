@@ -81,7 +81,7 @@ def main() -> None:
             ("199", "7.2"): "section11_clause_199_7_2_source_proof",
             ("199", "8"): "section11_clause_199_8_source_proof",
         }
-        required_proof = required_by_clause.get(key)
+        required_proof = required_by_clause.get((row["section"], row["clause_path"]))
         expected_class = "MODELLED" if required_proof else "PARTIAL"
         if row["coverage_class"] != expected_class:
             fail(f"line {line}: clause {key} must be {expected_class} under its clause-specific source-proof gate")
