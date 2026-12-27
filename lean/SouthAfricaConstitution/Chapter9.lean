@@ -2261,7 +2261,9 @@ def section193_commission_member_majority_witness :
 
 theorem section193_commission_member_majority_threshold_is_sufficient :
     section193_commission_member_majority_witness.valid := by
-  decide
+  simp [NationalAssemblyAppointmentRecommendation.valid,
+    NationalAssemblyAppointmentRecommendation.thresholdMet,
+    section193_commission_member_majority_witness]
 
 def section193_commission_member_exact_half :
     NationalAssemblyAppointmentRecommendation :=
@@ -2269,7 +2271,9 @@ def section193_commission_member_exact_half :
 
 theorem section193_commission_member_exact_half_is_insufficient :
     ¬ section193_commission_member_exact_half.thresholdMet := by
-  decide
+  simp [NationalAssemblyAppointmentRecommendation.thresholdMet,
+    section193_commission_member_exact_half,
+    section193_commission_member_majority_witness]
 
 def section193_missing_proportional_committee_nomination :
     NationalAssemblyAppointmentRecommendation :=
