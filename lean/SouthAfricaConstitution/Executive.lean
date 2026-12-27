@@ -1137,7 +1137,7 @@ theorem section91_leader_of_government_business_is_presidentially_appointed_cabi
 theorem section91_president_appoints_leader_of_government_business
     (c : Section91Cabinet) (h : c.valid) :
     c.presidentAppointsLeaderOfGovernmentBusiness := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, hAppointment, ..⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, hAppointment, _, _, _, _⟩
   exact hAppointment
 
 /-- Appointment of the leader of government business is constrained to a
