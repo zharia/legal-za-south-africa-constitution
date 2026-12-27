@@ -3156,3 +3156,21 @@ before judicial functions begin. The proof chain binds judges/acting judges
 to Schedule 2 item 6(1)–(2), and other judicial officers to item 6(3)'s
 nationally prescribed route. This is a constitutional internal dependency;
 the contents of the referenced national legislation are not audited here.
+
+
+## Section 175 — acting judicial appointments (Seventeenth Amendment)
+
+- `section175_acting_constitutional_court_appointment_conditions`
+- `section175_acting_deputy_chief_justice_eligibility`
+- `section175_acting_constitutional_court_judge_has_no_s1744_rank_condition`
+- `section175_senior_appointment_without_recommendation_is_invalid`
+- `section175_senior_appointment_without_chief_justice_concurrence_is_invalid`
+- `section175_other_court_must_appoint_after_consultation`
+- `section175_other_court_appointment_without_senior_judge_consultation_is_invalid`
+
+Section 175 is the Seventeenth Amendment's full substitution. The two
+appointment routes remain distinct: the President's permissive senior-court
+route has vacancy/absence, recommendation and concurrence conditions; the
+justice Cabinet member's other-court route uses mandatory language and
+requires consultation with the senior judge. The section 174(4) prior-
+appointment condition applies only to an acting Deputy Chief Justice.
