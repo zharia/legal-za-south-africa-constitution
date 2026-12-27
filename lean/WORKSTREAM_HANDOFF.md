@@ -2845,3 +2845,11 @@ This entry supersedes the earlier Section 130 pending-CI notes.
 - Section 174's eleven numbered records passed exact-head workflow 9975 / run 52170304194. All 37 Lean targets and repository guards passed. The amendment replay, Schedule 2 dependency, canonical coverage, generated report and remediation queue are reconciled.
 - Section 174 is closed. Chapter 8 now stands at 73 MODELLED / 51 PARTIAL; global semantic totals are 1,303 MODELLED / 317 PARTIAL / 80 UNASSESSED.
 - Section 175 is active. It is substituted by section 9 of the Seventeenth Amendment. Continue against the exact amendment text and current constitutional text; preserve the distinction between acting Deputy Chief Justice eligibility and acting Constitutional Court judge eligibility, and between the President's and justice Cabinet member's appointment routes.
+
+
+## 27 December 2026 — Section 175 active; mandatory subsection (2) correction
+
+- Section 175 is the Seventeenth Amendment's complete section 9 substitution. The exact current text is compared against the official 2013 amendment PDF.
+- The model now distinguishes subsection (1)'s permissive presidential power from subsection (2)'s mandatory duty: when an acting appointment to another court is needed, the justice Cabinet member must appoint after consulting the court's senior judge. This was corrected from an erroneous permissive model. The need for an acting appointment remains a factual input, not a new constitutional condition.
+- Positive/negative proof witnesses now cover vacancy/absence, recommendation, Chief Justice concurrence, the section 174(4) eligibility restriction applying only to acting Deputy Chief Justice, and the other-court mandatory appointment/consultation route.
+- Both Section 175 audit rows are provisionally MODELLED; queue entries removed; Chapter 8 expected 75/49 and global totals 1,305/315/80. Workflow 9993 is pending. Do not advance to Section 176 until exact-head CI passes.
