@@ -2507,7 +2507,8 @@ def section131_valid_first_tier_acting_premier : ActingPremierSuccession where
 theorem section131_valid_first_tier_acting_premier_is_valid :
     section131_valid_first_tier_acting_premier.valid := by
   simp [ActingPremierSuccession.valid, ActingPremierSuccession.sourceValid,
-    section131_valid_first_tier_acting_premier]
+    section131_valid_first_tier_acting_premier,
+    section129_valid_premier_schedule2_oath_event_is_valid]
 
 /-- The solemn-affirmation alternative is also valid for an Acting
 Premier; section 131(3) does not force the oath form. -/
