@@ -145,7 +145,7 @@ def render() -> str:
     if len(chapter8_audit) != 124:
         raise SystemExit(f"Expected 124 Chapter 8 clause audit rows, found {len(chapter8_audit)}")
     chapter8_classes = Counter(r["coverage_class"] for r in chapter8_audit)
-    if chapter8_classes != Counter({"PARTIAL": 124}):
+    if chapter8_classes != Counter({"MODELLED": 6, "PARTIAL": 118}):
         raise SystemExit(f"Unexpected Chapter 8 clause audit classification: {chapter8_classes}")
     if len(chapter9_audit) != 84:
         raise SystemExit(f"Expected 84 Chapter 9 clause audit rows, found {len(chapter9_audit)}")
@@ -340,7 +340,7 @@ def render() -> str:
         "|---|---:|",
         f"| Partially modelled | {chapter8_classes['PARTIAL']} |",
         "",
-        "Chapter 8 sections 165–180 are linked to the Judiciary model, including judicial authority and independence, court structure and jurisdiction, constitutional remedies, appointments, tenure, removal, the Judicial Service Commission and the prosecuting authority. All 124 numbered records remain PARTIAL and HISTORICAL_SOURCE_ONLY; the audit does not establish exhaustive doctrine, statutory implementation, precedent or current-law currency.",
+        "Chapter 8 sections 165–180 are linked to the Judiciary model, including judicial authority and independence, court structure and jurisdiction, constitutional remedies, appointments, tenure, removal, the Judicial Service Commission and the prosecuting authority. The six Section 165 records are MODELLED with positive/negative proof witnesses. The remaining 118 records in Sections 166–180 remain PARTIAL and HISTORICAL_SOURCE_ONLY; the audit does not establish exhaustive doctrine, statutory implementation, precedent or current-law currency.",
         "",
         "## Chapter 9 clause audit",
         "",
