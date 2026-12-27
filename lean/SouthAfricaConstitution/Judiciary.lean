@@ -69,6 +69,39 @@ def constitutionallyRecognisedCourtTypes : List Court :=
 theorem section166_has_five_court_classes :
     constitutionallyRecognisedCourtTypes.length = 5 := by rfl
 
+/-- Each separately named court in section 166(1)(a)–(e) is represented
+as a member of the constitutional court-category list. -/
+theorem section166_constitutional_court_is_enumerated :
+    Court.constitutionalCourt ∈ constitutionallyRecognisedCourtTypes := by
+  simp [constitutionallyRecognisedCourtTypes]
+
+theorem section166_supreme_court_of_appeal_is_enumerated :
+    Court.supremeCourtOfAppeal ∈ constitutionallyRecognisedCourtTypes := by
+  simp [constitutionallyRecognisedCourtTypes]
+
+theorem section166_high_court_of_south_africa_is_enumerated :
+    Court.highCourtOfSouthAfrica ∈ constitutionallyRecognisedCourtTypes := by
+  simp [constitutionallyRecognisedCourtTypes]
+
+theorem section166_magistrates_courts_are_enumerated :
+    Court.magistratesCourt ∈ constitutionallyRecognisedCourtTypes := by
+  simp [constitutionallyRecognisedCourtTypes]
+
+theorem section166_other_statutory_or_recognised_courts_are_enumerated :
+    Court.otherStatutoryOrRecognisedCourt ∈ constitutionallyRecognisedCourtTypes := by
+  simp [constitutionallyRecognisedCourtTypes]
+
+/-- The list contains no court category beyond the five named in
+section 166(1)(a)–(e). -/
+theorem section166_court_category_list_is_exact (c : Court) :
+    c ∈ constitutionallyRecognisedCourtTypes ↔
+      c = .constitutionalCourt ∨
+      c = .supremeCourtOfAppeal ∨
+      c = .highCourtOfSouthAfrica ∨
+      c = .magistratesCourt ∨
+      c = .otherStatutoryOrRecognisedCourt := by
+  cases c <;> simp [constitutionallyRecognisedCourtTypes]
+
 /-- Section 166(1)(c): a high court of appeal is a distinct statutory
 possibility within the third enumerated court category. It must be
 established by an Act of Parliament and hear appeals from a court of status
@@ -107,6 +140,18 @@ theorem section166_high_court_of_appeal_without_qualifying_source_is_invalid :
   simp [Section166HighCourtOfAppeal.withinConstitutionalCategory,
     section166_high_court_of_appeal_without_qualifying_source]
 
+/-- A high court of appeal without establishment by an Act of Parliament
+is outside section 166(1)(c), even if its appellate subject is otherwise
+qualifying. -/
+def section166_high_court_of_appeal_without_act : Section166HighCourtOfAppeal where
+  establishedByActOfParliament := False
+  hearsAppealsFromCourtOfSimilarStatusToHighCourt := True
+
+theorem section166_high_court_of_appeal_without_act_is_invalid :
+    ¬ section166_high_court_of_appeal_without_act.withinConstitutionalCategory := by
+  simp [Section166HighCourtOfAppeal.withinConstitutionalCategory,
+    section166_high_court_of_appeal_without_act]
+
 /-- Section 166(1)(e): any other court must be established or recognised
 under an Act of Parliament. Similar-status courts are expressly included,
 but similarity to a High Court or Magistrates' Court is not imposed as a
@@ -114,7 +159,8 @@ condition on every other statutory court. -/
 structure Section166OtherCourt where
   establishedByActOfParliament : Prop
   recognisedByActOfParliament : Prop
-  hasStatusSimilarToHighCourtOrMagistratesCourt : Prop
+  hasStatusSimilarToHighCourt : Prop
+  hasStatusSimilarToMagistratesCourt : Prop
 
 def Section166OtherCourt.withinConstitutionalCategory
     (c : Section166OtherCourt) : Prop :=
@@ -125,28 +171,103 @@ theorem section166_other_court_requires_act_establishment_or_recognition
     (h : c.withinConstitutionalCategory) :
     c.establishedByActOfParliament ∨ c.recognisedByActOfParliament := h
 
+/-- Establishment under an Act is independently sufficient for the
+residual category; similar status is not an additional condition. -/
 def section166_other_similar_status_court_is_included :
     Section166OtherCourt where
   establishedByActOfParliament := False
   recognisedByActOfParliament := True
-  hasStatusSimilarToHighCourtOrMagistratesCourt := True
+  hasStatusSimilarToHighCourt := True
+  hasStatusSimilarToMagistratesCourt := False
 
 theorem section166_similar_status_other_court_is_permitted :
     section166_other_similar_status_court_is_included.withinConstitutionalCategory := by
   simp [Section166OtherCourt.withinConstitutionalCategory,
     section166_other_similar_status_court_is_included]
 
+/-- A statutory residual court need not have similar status to either
+named court category. -/
 def section166_other_statutory_court_need_not_have_similar_status :
     Section166OtherCourt where
   establishedByActOfParliament := True
   recognisedByActOfParliament := False
-  hasStatusSimilarToHighCourtOrMagistratesCourt := False
+  hasStatusSimilarToHighCourt := False
+  hasStatusSimilarToMagistratesCourt := False
 
 theorem section166_other_court_similarity_is_not_a_universal_condition :
     section166_other_statutory_court_need_not_have_similar_status.withinConstitutionalCategory ∧
-      ¬ section166_other_statutory_court_need_not_have_similar_status.hasStatusSimilarToHighCourtOrMagistratesCourt := by
+      ¬ section166_other_statutory_court_need_not_have_similar_status.hasStatusSimilarToHighCourt ∧
+      ¬ section166_other_statutory_court_need_not_have_similar_status.hasStatusSimilarToMagistratesCourt := by
   simp [Section166OtherCourt.withinConstitutionalCategory,
     section166_other_statutory_court_need_not_have_similar_status]
+
+/-- Establishment by Act is a sufficient route even without recognition. -/
+def section166_other_court_established_by_act_only : Section166OtherCourt where
+  establishedByActOfParliament := True
+  recognisedByActOfParliament := False
+  hasStatusSimilarToHighCourt := False
+  hasStatusSimilarToMagistratesCourt := False
+
+theorem section166_other_court_establishment_route_is_sufficient :
+    section166_other_court_established_by_act_only.withinConstitutionalCategory := by
+  simp [Section166OtherCourt.withinConstitutionalCategory,
+    section166_other_court_established_by_act_only]
+
+/-- Recognition under Act is independently sufficient without a separate
+establishment predicate. -/
+def section166_other_court_recognised_by_act_only : Section166OtherCourt where
+  establishedByActOfParliament := False
+  recognisedByActOfParliament := True
+  hasStatusSimilarToHighCourt := False
+  hasStatusSimilarToMagistratesCourt := False
+
+theorem section166_other_court_recognition_route_is_sufficient :
+    section166_other_court_recognised_by_act_only.withinConstitutionalCategory := by
+  simp [Section166OtherCourt.withinConstitutionalCategory,
+    section166_other_court_recognised_by_act_only]
+
+/-- The residual category excludes a body that is neither established nor
+recognised under an Act of Parliament. -/
+def section166_other_court_without_act_basis : Section166OtherCourt where
+  establishedByActOfParliament := False
+  recognisedByActOfParliament := False
+  hasStatusSimilarToHighCourt := True
+  hasStatusSimilarToMagistratesCourt := True
+
+theorem section166_other_court_without_act_basis_is_invalid :
+    ¬ section166_other_court_without_act_basis.withinConstitutionalCategory := by
+  simp [Section166OtherCourt.withinConstitutionalCategory,
+    section166_other_court_without_act_basis]
+
+/-- The express similar-status inclusion covers a court similar to the
+Magistrates' Courts as well as one similar to the High Court. -/
+def section166_other_magistrates_similar_court_is_included :
+    Section166OtherCourt where
+  establishedByActOfParliament := False
+  recognisedByActOfParliament := True
+  hasStatusSimilarToHighCourt := False
+  hasStatusSimilarToMagistratesCourt := True
+
+theorem section166_similar_to_magistrates_court_is_included :
+    section166_other_magistrates_similar_court_is_included.withinConstitutionalCategory ∧
+      section166_other_magistrates_similar_court_is_included.hasStatusSimilarToMagistratesCourt := by
+  simp [Section166OtherCourt.withinConstitutionalCategory,
+    section166_other_magistrates_similar_court_is_included]
+
+/-- The express similar-status inclusion separately covers a court
+similar to the High Court of South Africa. -/
+def section166_other_high_court_similar_court_is_included :
+    Section166OtherCourt where
+  establishedByActOfParliament := False
+  recognisedByActOfParliament := True
+  hasStatusSimilarToHighCourt := True
+  hasStatusSimilarToMagistratesCourt := False
+
+theorem section166_similar_to_high_court_is_included :
+    section166_other_high_court_similar_court_is_included.withinConstitutionalCategory ∧
+      section166_other_high_court_similar_court_is_included.hasStatusSimilarToHighCourt := by
+  simp [Section166OtherCourt.withinConstitutionalCategory,
+    section166_other_high_court_similar_court_is_included]
 
 /-- Ontology: `ZA-CONST:Institution`. Section 167: the Constitutional Court has eleven judges and a minimum
 hearing panel of eight. -/
