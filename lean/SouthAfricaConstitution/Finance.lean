@@ -1894,6 +1894,181 @@ theorem section226_actual_withdrawal_requires_a_constitutional_route :
   simp [ProvincialRevenueFundControl.valid,
     section226_invalid_unauthorised_withdrawal]
 
+def section226_valid_fund_receipt_and_no_withdrawal :
+    ProvincialRevenueFundControl where
+  allProvincialGovernmentMoneyPaidIntoFund := True
+  moneyExcludedByActOfParliament := False
+  exclusionIsReasonable := False
+  actualWithdrawalOccurs := False
+  withdrawalsByProvincialAppropriation := False
+  withdrawalsByConstitutionalOrProvincialActDirectCharge := False
+  localGovernmentAllocationIsDirectCharge := True
+  nationalLegislationMayDetermineFramework := True
+  frameworkActuallyEnacted := False
+  frameworkProvidesForProvincialDirectChargeAuthorisation := False
+  frameworkRequiresPaymentOfAllocatedRevenueToMunicipalities := False
+
+theorem section226_receipt_and_optional_framework_boundary :
+    section226_valid_fund_receipt_and_no_withdrawal.valid ∧
+    ¬ section226_valid_fund_receipt_and_no_withdrawal.frameworkActuallyEnacted ∧
+    ¬ section226_valid_fund_receipt_and_no_withdrawal.actualWithdrawalOccurs := by
+  simp [ProvincialRevenueFundControl.valid,
+    section226_valid_fund_receipt_and_no_withdrawal]
+
+def section226_valid_appropriation_withdrawal :
+    ProvincialRevenueFundControl where
+  allProvincialGovernmentMoneyPaidIntoFund := True
+  moneyExcludedByActOfParliament := False
+  exclusionIsReasonable := False
+  actualWithdrawalOccurs := True
+  withdrawalsByProvincialAppropriation := True
+  withdrawalsByConstitutionalOrProvincialActDirectCharge := False
+  localGovernmentAllocationIsDirectCharge := True
+  nationalLegislationMayDetermineFramework := True
+  frameworkActuallyEnacted := False
+  frameworkProvidesForProvincialDirectChargeAuthorisation := False
+  frameworkRequiresPaymentOfAllocatedRevenueToMunicipalities := False
+
+theorem section226_appropriation_is_a_valid_withdrawal_route :
+    section226_valid_appropriation_withdrawal.valid := by
+  simp [ProvincialRevenueFundControl.valid,
+    section226_valid_appropriation_withdrawal]
+
+def section226_valid_direct_charge_withdrawal :
+    ProvincialRevenueFundControl where
+  allProvincialGovernmentMoneyPaidIntoFund := True
+  moneyExcludedByActOfParliament := False
+  exclusionIsReasonable := False
+  actualWithdrawalOccurs := True
+  withdrawalsByProvincialAppropriation := False
+  withdrawalsByConstitutionalOrProvincialActDirectCharge := True
+  localGovernmentAllocationIsDirectCharge := True
+  nationalLegislationMayDetermineFramework := True
+  frameworkActuallyEnacted := False
+  frameworkProvidesForProvincialDirectChargeAuthorisation := False
+  frameworkRequiresPaymentOfAllocatedRevenueToMunicipalities := False
+
+theorem section226_direct_charge_is_a_valid_withdrawal_route :
+    section226_valid_direct_charge_withdrawal.valid := by
+  simp [ProvincialRevenueFundControl.valid,
+    section226_valid_direct_charge_withdrawal]
+
+def section226_invalid_receipt_omitted :
+    ProvincialRevenueFundControl where
+  allProvincialGovernmentMoneyPaidIntoFund := False
+  moneyExcludedByActOfParliament := False
+  exclusionIsReasonable := False
+  actualWithdrawalOccurs := False
+  withdrawalsByProvincialAppropriation := False
+  withdrawalsByConstitutionalOrProvincialActDirectCharge := False
+  localGovernmentAllocationIsDirectCharge := True
+  nationalLegislationMayDetermineFramework := True
+  frameworkActuallyEnacted := False
+  frameworkProvidesForProvincialDirectChargeAuthorisation := False
+  frameworkRequiresPaymentOfAllocatedRevenueToMunicipalities := False
+
+theorem section226_provincial_receipts_must_enter_fund :
+    ¬ section226_invalid_receipt_omitted.valid := by
+  simp [ProvincialRevenueFundControl.valid,
+    section226_invalid_receipt_omitted]
+
+def section226_invalid_unreasonable_statutory_exclusion :
+    ProvincialRevenueFundControl where
+  allProvincialGovernmentMoneyPaidIntoFund := True
+  moneyExcludedByActOfParliament := True
+  exclusionIsReasonable := False
+  actualWithdrawalOccurs := False
+  withdrawalsByProvincialAppropriation := False
+  withdrawalsByConstitutionalOrProvincialActDirectCharge := False
+  localGovernmentAllocationIsDirectCharge := True
+  nationalLegislationMayDetermineFramework := True
+  frameworkActuallyEnacted := False
+  frameworkProvidesForProvincialDirectChargeAuthorisation := False
+  frameworkRequiresPaymentOfAllocatedRevenueToMunicipalities := False
+
+theorem section226_excluded_money_requires_reasonable_exclusion :
+    ¬ section226_invalid_unreasonable_statutory_exclusion.valid := by
+  simp [ProvincialRevenueFundControl.valid,
+    section226_invalid_unreasonable_statutory_exclusion]
+
+def section226_invalid_local_government_allocation_not_direct_charge :
+    ProvincialRevenueFundControl where
+  allProvincialGovernmentMoneyPaidIntoFund := True
+  moneyExcludedByActOfParliament := False
+  exclusionIsReasonable := False
+  actualWithdrawalOccurs := False
+  withdrawalsByProvincialAppropriation := False
+  withdrawalsByConstitutionalOrProvincialActDirectCharge := False
+  localGovernmentAllocationIsDirectCharge := False
+  nationalLegislationMayDetermineFramework := True
+  frameworkActuallyEnacted := False
+  frameworkProvidesForProvincialDirectChargeAuthorisation := False
+  frameworkRequiresPaymentOfAllocatedRevenueToMunicipalities := False
+
+theorem section226_allocated_local_revenue_is_direct_charge :
+    ¬ section226_invalid_local_government_allocation_not_direct_charge.valid := by
+  simp [ProvincialRevenueFundControl.valid,
+    section226_invalid_local_government_allocation_not_direct_charge]
+
+def section226_valid_enacted_framework :
+    ProvincialRevenueFundControl where
+  allProvincialGovernmentMoneyPaidIntoFund := True
+  moneyExcludedByActOfParliament := False
+  exclusionIsReasonable := False
+  actualWithdrawalOccurs := False
+  withdrawalsByProvincialAppropriation := False
+  withdrawalsByConstitutionalOrProvincialActDirectCharge := False
+  localGovernmentAllocationIsDirectCharge := True
+  nationalLegislationMayDetermineFramework := True
+  frameworkActuallyEnacted := True
+  frameworkProvidesForProvincialDirectChargeAuthorisation := True
+  frameworkRequiresPaymentOfAllocatedRevenueToMunicipalities := True
+
+theorem section226_enacted_framework_satisfies_both_components :
+    section226_valid_enacted_framework.valid ∧
+    section226_valid_enacted_framework.frameworkProvidesForProvincialDirectChargeAuthorisation ∧
+    section226_valid_enacted_framework.frameworkRequiresPaymentOfAllocatedRevenueToMunicipalities := by
+  simp [ProvincialRevenueFundControl.valid,
+    section226_valid_enacted_framework]
+
+def section226_invalid_framework_omits_provincial_authorisation :
+    ProvincialRevenueFundControl where
+  allProvincialGovernmentMoneyPaidIntoFund := True
+  moneyExcludedByActOfParliament := False
+  exclusionIsReasonable := False
+  actualWithdrawalOccurs := False
+  withdrawalsByProvincialAppropriation := False
+  withdrawalsByConstitutionalOrProvincialActDirectCharge := False
+  localGovernmentAllocationIsDirectCharge := True
+  nationalLegislationMayDetermineFramework := True
+  frameworkActuallyEnacted := True
+  frameworkProvidesForProvincialDirectChargeAuthorisation := False
+  frameworkRequiresPaymentOfAllocatedRevenueToMunicipalities := True
+
+theorem section226_enacted_framework_must_preserve_provincial_authorisation_route :
+    ¬ section226_invalid_framework_omits_provincial_authorisation.valid := by
+  simp [ProvincialRevenueFundControl.valid,
+    section226_invalid_framework_omits_provincial_authorisation]
+
+def section226_invalid_framework_omits_municipal_payment :
+    ProvincialRevenueFundControl where
+  allProvincialGovernmentMoneyPaidIntoFund := True
+  moneyExcludedByActOfParliament := False
+  exclusionIsReasonable := False
+  actualWithdrawalOccurs := False
+  withdrawalsByProvincialAppropriation := False
+  withdrawalsByConstitutionalOrProvincialActDirectCharge := False
+  localGovernmentAllocationIsDirectCharge := True
+  nationalLegislationMayDetermineFramework := True
+  frameworkActuallyEnacted := True
+  frameworkProvidesForProvincialDirectChargeAuthorisation := True
+  frameworkRequiresPaymentOfAllocatedRevenueToMunicipalities := False
+
+theorem section226_enacted_framework_must_require_municipal_payment :
+    ¬ section226_invalid_framework_omits_municipal_payment.valid := by
+  simp [ProvincialRevenueFundControl.valid,
+    section226_invalid_framework_omits_municipal_payment]
+
 /-- Section 229(3): where two municipalities have the same fiscal powers
 and functions in the same area, national legislation must divide them after
 considering each of the five specified criteria. -/
