@@ -2927,3 +2927,14 @@ Sections 181, 182 and 184 are provisionally closed at clause level (30 records).
 ### Immediate CI repair — Section 185 witness identifier
 
 The Section 179 integration build advanced into Chapter 9 and found a stale identifier in the Section 185 report countermodel. Corrected the theorem to reference the defined `section185_report_outside_commission_powers` witness (commit `5a3d7bb08d0da347245e9578a78034109e26af72`). Re-run the exact-head workflow before promoting the Section 179 coverage state to verified.
+
+
+### Chapter 9 close-out — 28 December 2026
+
+- Sections 187–188 were expanded from section-level linkage into clause-specific formalisation. Section 187 now has a complete positive witness, separate countermodels for both mandatory objects and all seven enumerated powers, proofs for statutory regulation and functional necessity, and a conditional additional-powers rule. Section 188 now has a complete mandatory audit/report witness, class-specific omissions, both alternative discretionary-audit gateways, the legislative qualification, reporting/publication and conditional additional-authority submission.
+- Section 190 now separately proves election management, free/fair quality, the prescribed result period, its reasonably-short condition and observance, all integrated with the Electoral Commission's declaration duty. Additional powers remain conditional on national legislation.
+- Section 193 now represents the baseline citizenship/fitness requirements, conditional additional qualifications, broad race/gender considerations without inventing quotas, Auditor-General specialist due regard, the five named presidential appointment targets, proportional committee nomination, the 60% and majority thresholds, and optional civil-society involvement.
+- Section 194 now has positive witnesses for all three removal grounds and office-specific vote thresholds, with countermodels for missing/mismatched committee findings, threshold failures, invalid presidential removal and suspension before proceedings begin.
+- The Chapter 9 audit, proof-enforcing validator, canonical coverage register, remediation queue, coverage checker, report generator and generated report have been advanced together. Chapter 9: 84 MODELLED / 0 PARTIAL. Global semantic inventory: 1,438 MODELLED / 182 PARTIAL / 80 UNASSESSED; numbered records: 1,352 MODELLED / 227 PARTIAL.
+- Sections 183, 189, 191 and 192 remain separately reconciled unnumbered provisions; the pinned source's misnumbered Broadcasting Authority heading is preserved as a source defect, not silently corrected.
+- Latest exact-head CI is pending. Do not treat the new Section 187–194 proof sets as verified until Lean and all repository guards pass. Next in constitutional order: Chapter 10, Section 195.
