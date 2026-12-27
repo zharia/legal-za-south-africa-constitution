@@ -5723,3 +5723,11 @@ Chapter 13: 112 MODELLED / 0 PARTIAL. Aggregate: 742 MODELLED / 878 PARTIAL / 80
 - Formalised the cumulative developmental duties: planning/administration, priority to basic needs, social/economic development, and participation in both national and provincial programmes. Added a positive witness and a countermodel for omission of each component.
 - All three Section 153 numbered records are MODELLED and queue-cleared; Chapter 7 validator now requires the clause-specific proof sets.
 - Section 154 is next. Exact-head CI pending.
+
+
+## 27 December 2026 — Section 154 formalised; Section 155 opened
+
+- Section 154(1) now has a complete cumulative model for national/provincial legislative and other measures supporting all three municipal capacity dimensions, with a positive witness and independent omission countermodels.
+- Section 154(2) now has an affected-draft positive witness requiring public-comment publication before introduction and three distinct representation opportunities; an unaffected-draft boundary witness; and countermodels for no/late publication and omission of each opportunity. The model requires the opportunity, not actual submissions.
+- Both Section 154 clause records are MODELLED and queue-cleared. Chapter 7 validator requirements now use (section, clause_path) keys, correcting a dictionary-key collision that previously overwrote requirements for repeated clause labels.
+- Current Chapter 7 totals: 16 MODELLED / 87 PARTIAL. Aggregate semantic totals: 1,143 MODELLED / 477 PARTIAL / 80 UNASSESSED. Exact-head CI pending; Section 155 is next.
