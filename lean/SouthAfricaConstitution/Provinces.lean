@@ -1350,6 +1350,111 @@ theorem section125_3_assistance_covers_all_subsection2_functions
 theorem section125_subsection2_has_seven_function_classes :
     provincialExecutiveFunctions.length = 7 := by rfl
 
+/-- Each of the seven Section 125(2) executive-function limbs has an
+explicit constructor-level membership proof in the closed catalogue. -/
+theorem section125_implement_provincial_legislation_is_enumerated :
+    ProvincialExecutiveFunction.implementProvincialLegislation ∈
+      provincialExecutiveFunctions := by
+  simp [provincialExecutiveFunctions]
+
+theorem section125_implement_national_schedule_legislation_is_enumerated :
+    ProvincialExecutiveFunction.implementNationalLegislationInSchedule4Or5 ∈
+      provincialExecutiveFunctions := by
+  simp [provincialExecutiveFunctions]
+
+theorem section125_administer_assigned_national_legislation_is_enumerated :
+    ProvincialExecutiveFunction.administerNationalLegislationAssignedByAct ∈
+      provincialExecutiveFunctions := by
+  simp [provincialExecutiveFunctions]
+
+theorem section125_develop_and_implement_policy_is_enumerated :
+    ProvincialExecutiveFunction.developAndImplementProvincialPolicy ∈
+      provincialExecutiveFunctions := by
+  simp [provincialExecutiveFunctions]
+
+theorem section125_coordinate_administration_is_enumerated :
+    ProvincialExecutiveFunction.coordinateProvincialAdministration ∈
+      provincialExecutiveFunctions := by
+  simp [provincialExecutiveFunctions]
+
+theorem section125_prepare_and_initiate_legislation_is_enumerated :
+    ProvincialExecutiveFunction.prepareAndInitiateProvincialLegislation ∈
+      provincialExecutiveFunctions := by
+  simp [provincialExecutiveFunctions]
+
+theorem section125_other_assigned_function_is_enumerated :
+    ProvincialExecutiveFunction.otherConstitutionalOrStatutoryFunction ∈
+      provincialExecutiveFunctions := by
+  simp [provincialExecutiveFunctions]
+
+/-- Positive witness that the Section 125 executive-authority obligations
+are jointly satisfiable, including both constitutional-compliance limbs. -/
+def section125_compliant_executive_authority : ProvincialExecutiveAuthority where
+  authorityVestedInPremier := True
+  exercisedWithExecutiveCouncil := True
+  provincialLegislationImplemented := True
+  implementationOfProvincialLegislationExclusive := True
+  subjectToSection100 := True
+  actsInAccordanceWithNationalConstitution := True
+  provincialConstitutionExists := True
+  actsInAccordanceWithProvincialConstitution := True
+
+theorem section125_compliant_executive_authority_is_valid :
+    section125_compliant_executive_authority.valid := by
+  simp [ProvincialExecutiveAuthority.valid,
+    section125_compliant_executive_authority]
+
+theorem section125_executive_must_follow_national_constitution
+    (a : ProvincialExecutiveAuthority) (h : a.valid) :
+    a.actsInAccordanceWithNationalConstitution := by
+  rcases h with ⟨_, _, _, _, _, hNational, _⟩
+  exact hNational
+
+theorem section125_exclusive_implementation_remains_subject_to_section100
+    (a : ProvincialExecutiveAuthority) (h : a.valid) :
+    a.implementationOfProvincialLegislationExclusive ∧ a.subjectToSection100 := by
+  rcases h with ⟨_, _, _, hExclusive, hSection100, _, _⟩
+  exact ⟨hExclusive, hSection100⟩
+
+/-- Positive witness for the national government's two distinct capacity-
+development measure duties and their full subsection (2) scope. -/
+def section125_compliant_capacity_development_assistance :
+    ProvincialCapacityDevelopmentAssistance where
+  nationalGovernmentTakesLegislativeMeasures := True
+  nationalGovernmentTakesOtherMeasures := True
+  measuresDevelopCapacityForAllSubsection2PowersAndFunctions := True
+
+theorem section125_compliant_capacity_development_assistance_is_valid :
+    section125_compliant_capacity_development_assistance.valid := by
+  simp [ProvincialCapacityDevelopmentAssistance.valid,
+    section125_compliant_capacity_development_assistance]
+
+/-- Omitting legislative capacity-development measures violates
+Section 125(3), even where other measures are taken. -/
+def section125_capacity_assistance_without_legislation :
+    ProvincialCapacityDevelopmentAssistance where
+  nationalGovernmentTakesLegislativeMeasures := False
+  nationalGovernmentTakesOtherMeasures := True
+  measuresDevelopCapacityForAllSubsection2PowersAndFunctions := True
+
+theorem section125_capacity_assistance_without_legislation_is_invalid :
+    ¬ section125_capacity_assistance_without_legislation.valid := by
+  simp [ProvincialCapacityDevelopmentAssistance.valid,
+    section125_capacity_assistance_without_legislation]
+
+/-- Omitting other capacity-development measures independently violates
+Section 125(3). -/
+def section125_capacity_assistance_without_other_measures :
+    ProvincialCapacityDevelopmentAssistance where
+  nationalGovernmentTakesLegislativeMeasures := True
+  nationalGovernmentTakesOtherMeasures := False
+  measuresDevelopCapacityForAllSubsection2PowersAndFunctions := True
+
+theorem section125_capacity_assistance_without_other_measures_is_invalid :
+    ¬ section125_capacity_assistance_without_other_measures.valid := by
+  simp [ProvincialCapacityDevelopmentAssistance.valid,
+    section125_capacity_assistance_without_other_measures]
+
 /-- Section 126: all express assignment safeguards are separately
 recoverable from the validity predicate. -/
 theorem section126_assignment_must_be_made_by_executive_council_member
