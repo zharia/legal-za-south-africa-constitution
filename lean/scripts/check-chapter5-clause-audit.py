@@ -65,7 +65,7 @@ def main() -> None:
             fail(f"line {line}: source range outside en/05.md")
         if row["source_file"] != "en/05.md":
             fail(f"line {line}: unexpected source file")
-        expected_class = "MODELLED" if row["section"] in ("83", "84", "85", "86", "87", "88", "89", "90", "91", "92", "93", "94", "95", "96") else "PARTIAL"
+        expected_class = "MODELLED" if row["section"] in ("83", "84", "85", "86", "87", "88", "89", "90", "91", "92", "93", "94", "95", "96", "97") else "PARTIAL"
         if row["coverage_class"] != expected_class:
             fail(f"line {line}: expected {expected_class} for section {row['section']}, found {row['coverage_class']}")
         if row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
@@ -433,6 +433,23 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: Section 96 must preserve the ethics-code duty, subject scope and every independent prohibition")
+        elif row["section"] == "97":
+            required = {
+                "InterMemberFunctionTransfer", "InterMemberFunctionTransfer.valid",
+                "section97_transfer_requires_presidential_proclamation",
+                "section97_transfer_must_match_one_of_two_constitutional_routes",
+                "section97_valid_administration_transfer_is_valid",
+                "section97_valid_statutory_power_transfer_is_valid",
+                "section97_unentrusted_administration_transfer_is_invalid",
+                "section97_unentrusted_statutory_power_transfer_is_invalid",
+                "PresidentialFunctionTransferAuthority",
+                "PresidentialFunctionTransferAuthority.valid",
+                "section97_exercised_transfer_must_be_valid",
+                "section97_no_transfer_is_permitted_is_valid",
+                "section97_transfer_without_proclamation_is_invalid",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 97 must preserve both transfer routes, proclamation/source limits and permissive non-exercise")
         for declaration in declarations:
             if declaration not in lean_text:
                 fail(f"line {line}: referenced Lean declaration is missing: {declaration}")
@@ -440,9 +457,9 @@ def main() -> None:
     if seen != set(index_by_key):
         fail("audit does not cover the exact indexed Chapter 5 clause set")
     counts = Counter(row["coverage_class"] for row in audit)
-    if counts != Counter({"MODELLED": 67, "PARTIAL": 30}):
+    if counts != Counter({"MODELLED": 70, "PARTIAL": 27}):
         fail(f"unexpected Chapter 5 classification baseline: {counts}")
-    print("Validated all 97 Chapter 5 clauses: 67 modelled (Sections 83–96), 30 partial; historical-source-only.")
+    print("Validated all 97 Chapter 5 clauses: 70 modelled (Sections 83–97), 27 partial; historical-source-only.")
 
 
 if __name__ == "__main__":

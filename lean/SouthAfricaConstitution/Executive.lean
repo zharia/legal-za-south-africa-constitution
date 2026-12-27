@@ -1542,6 +1542,46 @@ def InterMemberFunctionTransfer.valid
       t.statutoryPowerOrFunctionEntrustedByLegislationToAnotherMember ∧
       t.statutoryPowerOrFunctionTransferredToCabinetMember)
 
+/-- Section 97 is a permission, not a duty to transfer. Conditions on
+proclamation and source/recipient validity attach only when the President
+actually exercises the transfer power. -/
+structure PresidentialFunctionTransferAuthority where
+  transferExercised : Prop
+  proposedTransfer : InterMemberFunctionTransfer
+
+def PresidentialFunctionTransferAuthority.valid
+    (a : PresidentialFunctionTransferAuthority) : Prop :=
+  a.transferExercised → a.proposedTransfer.valid
+
+theorem section97_exercised_transfer_must_be_valid
+    (a : PresidentialFunctionTransferAuthority)
+    (h : a.valid) (hExercise : a.transferExercised) :
+    a.proposedTransfer.valid := h hExercise
+
+/-- Non-exercise is constitutionally permitted; the conditional transfer
+requirements do not turn the permissive power into a mandatory duty. -/
+def section97_no_transfer_is_permitted :
+    PresidentialFunctionTransferAuthority where
+  transferExercised := False
+  proposedTransfer := section97_unentrusted_administration_transfer
+
+theorem section97_no_transfer_is_permitted_is_valid :
+    section97_no_transfer_is_permitted.valid := by
+  intro hExercise
+  exact False.elim hExercise
+
+/-- A transfer without the required presidential proclamation is invalid
+even where its administration-of-legislation route is otherwise complete. -/
+def section97_transfer_without_proclamation :
+    InterMemberFunctionTransfer :=
+  { section97_valid_administration_transfer with
+    transferByPresidentialProclamation := False }
+
+theorem section97_transfer_without_proclamation_is_invalid :
+    ¬ section97_transfer_without_proclamation.valid := by
+  simp [InterMemberFunctionTransfer.valid,
+    section97_transfer_without_proclamation]
+
 /-- Section 98 permits temporary assignment only where the source member
 is absent from office or unable to exercise the relevant power/function.
 The assigned function must belong to that same absent or unable member. -/
