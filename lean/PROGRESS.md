@@ -10073,6 +10073,7 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 
 ## 27 December 2026 — Section 85 formalisation close-out
 
+- The first Section 85 aggregate run passed the Lean build and every chapter audit, including the revised Chapter 5 24/73 split. It then exposed a second stale aggregate constant in the coverage-report generator (distinct from the clause-coverage guard); the generator baseline is now synchronised to 766/854/80.
 - Section 85's seven clause-audit rows are now MODELLED / HISTORICAL_SOURCE_ONLY. The existing Lean model exhaustively enumerates the five executive-function classes, proves validity equivalent to vesting, collective Cabinet exercise and satisfaction of every enumerated function, and preserves the local exception for national-legislation implementation.
 - Positive witnesses and independent countermodels cover presidential vesting, Cabinet exercise, default implementation, the four other function classes, and the residual function's constitutional/statutory source. The residual function remains conditional rather than a sixth compulsory duty.
 - Chonco [2009] ZACC 25 is linked to Sections 84 and 85: President-alone Head-of-State functions remain distinct from collective national-executive functions exercised with Cabinet. The seven remediation-queue entries have been closed, canonical clause coverage and aggregate validators synchronised.
