@@ -5611,3 +5611,8 @@ Chapter 13: 112 MODELLED / 0 PARTIAL. Aggregate: 742 MODELLED / 878 PARTIAL / 80
 ### Section 139 validator reconstruction
 
 - Workflow 9473 compiled all 37 Lean targets but the Python clause-audit validator failed on malformed Section 139 proof-set syntax. Rebuilt the guard from the 36 clause-audit rows, pinning 237 declaration references. Exact-head CI pending.
+
+
+### Section 139 amendment-baseline marker correction
+
+- Workflow 9477 built all 37 Lean targets and passed the clause audit, then correctly caught a stale amendment-register source marker for the decomposed recovery-plan trigger. Updated the guard to track the new trigger and explicit notice/receipt/purpose predicates. Exact-head CI pending.
