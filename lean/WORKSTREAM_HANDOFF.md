@@ -2633,3 +2633,13 @@ This entry supersedes the earlier Section 130 pending-CI notes.
 - Chapter 7 now stands at 40 MODELLED / 63 PARTIAL. Chapter 6 remains 288/0. Global semantic totals: 1,167 MODELLED / 453 PARTIAL / 80 UNASSESSED; numbered corpus: 1,126 MODELLED / 453 PARTIAL. Chapters 5–13 retain 406 PARTIAL numbered clauses.
 - Exact-head CI is mandatory before verified closure. Section 157 is next: preserve elected and appointed member routes, generally proportional representation, voter-roll and party-list rules, the conditional ward-system/independent-boundary-authority rule, and fair representation of appointing Council parties and interests.
 - Continue directly on `master`; no branches or PRs. Preserve `HISTORICAL_SOURCE_ONLY` and the Section 146 missing-heading defect.
+
+
+## 27 December 2026 — Section 157 close-out candidate; Section 158 next
+
+- Section 155 is verified by exact-head workflow 9702 / run 52158454437; all 37 Lean targets and repository guards passed.
+- Section 156's nine numbered records and twelve of Section 157's fourteen audit records have been promoted to MODELLED. Section 156 preserves four competence bases, permissive by-law authority, the section 149 conflict exception, the three conjunctive assignment triggers and both spheres' agreement, and the conditional incidental-power permission.
+- Section 157 now separates person-specific voter registration from electoral-system rules. Elected-only, appointed-only and mixed Council routes are witnessed; electoral-system rules and conditional ward delimitation have positive/negative witnesses; appointed-member national-authority, representation and fair-representation conditions remain distinct. The blank subsection (4) parent and deleted paragraph (b) placeholder remain PARTIAL rather than being treated as operative text.
+- Chapter 7 stands at 52 MODELLED / 51 PARTIAL. Chapter 6 remains 288/0. Global semantic totals: 1,179 MODELLED / 441 PARTIAL / 80 UNASSESSED; numbered corpus: 1,138 MODELLED / 441 PARTIAL. Chapters 5–13 retain 394 PARTIAL numbered clauses.
+- Exact-head CI is mandatory before verified closure. Section 158 is next: formalise the membership eligibility baseline, remunerated municipal employment exemption, other-sphere employment disqualification, national-election/section 47 disqualifications, incompatible office exceptions, candidate exceptions and vacancy filling under national legislation.
+- Continue directly on `master`; no branches or PRs. Preserve `HISTORICAL_SOURCE_ONLY` and the Section 146 missing-heading defect.
