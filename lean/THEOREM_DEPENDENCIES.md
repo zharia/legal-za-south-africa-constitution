@@ -3293,3 +3293,33 @@ removal grounds, the relevant committee finding, majority resolution,
 the two mandatory presidential-removal triggers, and the conditional
 provincial exercise authority. References to other Acts remain bounded
 constitutional dependencies; their contents are outside this workstream.
+
+
+## Section 197 — Public Service
+
+- `section197_public_service_must_exist_for_republic`
+- `section197_public_service_function_must_follow_national_legislation`
+- `section197_public_service_structure_must_follow_national_legislation`
+- `section197_public_service_must_execute_lawful_policy`
+- `section197_employment_conditions_require_national_legislation`
+- `section197_employees_are_entitled_to_fair_pension`
+- `section197_fair_pension_must_be_legislatively_regulated`
+- `section197_no_employee_favoured_for_political_support`
+- `section197_no_employee_prejudiced_for_political_support`
+- `section197_provincial_government_responsible_for_recruitment`
+- `section197_provincial_government_responsible_for_appointment`
+- `section197_provincial_government_responsible_for_promotion`
+- `section197_provincial_government_responsible_for_transfer`
+- `section197_provincial_government_responsible_for_dismissal`
+- `section197_provincial_responsibility_is_confined_to_its_administration`
+- `section197_provincial_responsibility_requires_uniform_norms`
+
+The Section 197 model is now limited to the Constitution's own propositions:
+the public service's existence, statutory functioning and structure, loyal
+execution of lawful government policy, regulated employment conditions,
+fair-pension entitlement and regulation, the two political-neutrality
+prohibitions, and the five provincial personnel responsibilities subject to
+their own-administration and uniform-norms conditions. Earlier broad fields
+that imported ability/objectivity/fairness or a general non-discrimination
+standard have been removed from this Section 197 model because those words
+are not stated in section 197 itself.
