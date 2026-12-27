@@ -5666,3 +5666,10 @@ Chapter 13: 112 MODELLED / 0 PARTIAL. Aggregate: 742 MODELLED / 878 PARTIAL / 80
 - Formalised the unconditional consistency requirement and both permitted alternative-content categories. Section 1 values, Chapter 3, Schedules 4/5 competence and other constitutional powers are now four distinct constraints, each independently projected; negative witnesses isolate each failure.
 - All eight Section 143 numbered records are MODELLED in the audit and canonical coverage register, removed from the remediation queue, and guarded by per-clause proof requirements. Exact-head CI pending.
 - Expected Chapter 6 totals: 251 MODELLED / 37 PARTIAL. Section 144 is next.
+
+
+## 27 December 2026 — Section 144 model completed
+
+- Formalised Speaker submission and the two independent, cumulative Constitutional Court certifications. Negative witnesses separately reject missing Speaker submission, missing section 142 certification and missing section 143 certification.
+- All four Section 144 numbered records are MODELLED in the audit and canonical coverage register, removed from the remediation queue, and guarded by clause-specific proof requirements. Exact-head CI pending.
+- Expected Chapter 6 totals: 255 MODELLED / 33 PARTIAL. Section 145 is next.
