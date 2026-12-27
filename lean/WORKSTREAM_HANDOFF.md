@@ -2501,3 +2501,11 @@ This entry supersedes the earlier Section 130 pending-CI notes.
 
 - Source check of `en/06.md` confirmed subsection (2) countersignature attaches to a *written* Premier decision concerning another MEC's assigned function. Corrected the model's predicate from `assigned → countersigned` to `(written ∧ assigned) → countersigned`.
 - Added positive witnesses for both subsection (1) writing triggers, a countersigned assigned-function decision, and an unwritten/untriggered assigned-function boundary. The Section 140 audit, validator and all eight queue records are aligned. Exact-head CI is pending; if it passes, promote the eight clauses and advance to Section 141.
+
+
+## 27 December 2026 — Section 140 closed; Section 141 active
+
+- Section 140 passed exact-head Lean workflow 9509 (successful retry) / run 52150791080. The initial attempt failed only because the external elan installer returned HTTP 503; the retry installed the toolchain and passed all 37 Lean targets and repository guards.
+- All eight Section 140 numbered records are now MODELLED. The model distinguishes the two writing triggers, requires countersignature only for written decisions concerning another MEC's assigned function, preserves the unwritten/untriggered boundary, and models subordinate-instrument public access and conditional tabling/approval duties.
+- Updated counts: Chapter 6 240 MODELLED / 48 PARTIAL; numbered corpus 1,038 MODELLED / 541 PARTIAL; semantic register 1,079 MODELLED / 541 PARTIAL / 80 UNASSESSED. Chapters 5–13 retain 494 PARTIAL numbered records.
+- Section 141 is the next active unit. Continue on master; preserve HISTORICAL_SOURCE_ONLY and all source defects.
