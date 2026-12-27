@@ -39,7 +39,7 @@ The latest verified baseline is Section 172. Exact-head Lean workflow [9924](htt
 - **Chapter 6:** 288/288 numbered clauses MODELLED.
 - **Chapter 7:** all 103 source-audit records MODELLED.
 - **Chapter 8:** 62 MODELLED / 62 PARTIAL. Sections 165–172 are verified and closed; Section 173 is the current unnumbered operative-text task.
-- **Global semantic inventory:** 1,303 MODELLED / 317 PARTIAL / 80 UNASSESSED across 1,700 clause/text records.
+- **Global semantic inventory:** 1,305 MODELLED / 315 PARTIAL / 80 UNASSESSED across 1,700 clause/text records.
 - **Amendment history:** 101 recorded effects across the eighteen enacted constitutional amendment Acts. This is an instrument-level replay, not yet exhaustive provision-by-provision lineage.
 - **Remaining work:** the sequential constitutional text, unnumbered operative provisions, schedules, annexures, amendment-to-provision reconciliation and known source discrepancies remain open.
 
@@ -166,7 +166,7 @@ The current inventory records:
 
 The amendment replay is a chronological instrument-level ledger. It does not yet prove that every affected constitutional provision has been reconstructed from every successive amendment. The pinned English corpus remains an immutable historical snapshot; the source-to-current-text reconciliation must preserve each amendment's exact wording, commencement and express transitional effect. The Eighteenth Amendment commencement-date discrepancy remains explicitly unresolved rather than silently selected.
 
-Chapter 6's 288 numbered records and Chapter 7's 103 source-audit records are closed at their stated source-bounded scope. Chapter 8 has 73 MODELLED and 51 PARTIAL numbered records; Sections 173 and 174 are verified (Section 173 as unnumbered record U077). Schedules, annexures, remaining provisions and complete amendment-to-provision lineage remain part of the outstanding constitutional work.
+Chapter 6's 288 numbered records and Chapter 7's 103 source-audit records are closed at their stated source-bounded scope. Chapter 8 has 75 MODELLED and 49 PARTIAL numbered records; Sections 173–175 are verified (Section 173 as unnumbered record U077). Schedules, annexures, remaining provisions and complete amendment-to-provision lineage remain part of the outstanding constitutional work.
 
 ### What Lean verification means
 
