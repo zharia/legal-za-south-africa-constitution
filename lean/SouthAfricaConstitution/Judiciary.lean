@@ -586,6 +586,141 @@ theorem section169_deputy_judges_president_is_permissive_not_mandatory :
   simp [HighCourtDivisionStructure.valid,
     section169_division_without_deputy_judge_president]
 
+/-! ## Section 169 concrete jurisdiction and Division witnesses -/
+
+/-- A constitutional matter remains within the High Court's jurisdiction
+where neither express constitutional exception applies. -/
+def section169_constitutional_matter_within_high_court_power :
+    HighCourtJurisdiction where
+  constitutionalMatter := True
+  constitutionalCourtHasAgreedToHearDirectly := False
+  assignedToSimilarStatusCourtByAct := False
+  otherMatterNotAssignedElsewhere := False
+
+theorem section169_constitutional_matter_within_high_court_power_is_valid :
+    section169_constitutional_matter_within_high_court_power.withinPower := by
+  simp [HighCourtJurisdiction.withinPower,
+    section169_constitutional_matter_within_high_court_power]
+
+def section169_constitutional_matter_agreed_for_direct_access :
+    HighCourtJurisdiction where
+  constitutionalMatter := True
+  constitutionalCourtHasAgreedToHearDirectly := True
+  assignedToSimilarStatusCourtByAct := False
+  otherMatterNotAssignedElsewhere := False
+
+theorem section169_constitutional_matter_agreed_for_direct_access_is_excluded :
+    ¬ section169_constitutional_matter_agreed_for_direct_access.withinPower := by
+  simp [HighCourtJurisdiction.withinPower,
+    section169_constitutional_matter_agreed_for_direct_access]
+
+def section169_constitutional_matter_assigned_to_similar_status_court :
+    HighCourtJurisdiction where
+  constitutionalMatter := True
+  constitutionalCourtHasAgreedToHearDirectly := False
+  assignedToSimilarStatusCourtByAct := True
+  otherMatterNotAssignedElsewhere := False
+
+theorem section169_constitutional_matter_assigned_to_similar_status_court_is_excluded :
+    ¬ section169_constitutional_matter_assigned_to_similar_status_court.withinPower := by
+  simp [HighCourtJurisdiction.withinPower,
+    section169_constitutional_matter_assigned_to_similar_status_court]
+
+/-- A non-constitutional matter is within High Court jurisdiction only
+when an Act of Parliament has not assigned it to another court. -/
+def section169_other_matter_not_assigned_elsewhere :
+    HighCourtJurisdiction where
+  constitutionalMatter := False
+  constitutionalCourtHasAgreedToHearDirectly := False
+  assignedToSimilarStatusCourtByAct := False
+  otherMatterNotAssignedElsewhere := True
+
+theorem section169_other_matter_not_assigned_elsewhere_is_valid :
+    section169_other_matter_not_assigned_elsewhere.withinPower := by
+  simp [HighCourtJurisdiction.withinPower,
+    section169_other_matter_not_assigned_elsewhere]
+
+def section169_other_matter_assigned_elsewhere :
+    HighCourtJurisdiction where
+  constitutionalMatter := False
+  constitutionalCourtHasAgreedToHearDirectly := False
+  assignedToSimilarStatusCourtByAct := False
+  otherMatterNotAssignedElsewhere := False
+
+theorem section169_other_matter_assigned_elsewhere_is_excluded :
+    ¬ section169_other_matter_assigned_elsewhere.withinPower := by
+  simp [HighCourtJurisdiction.withinPower,
+    section169_other_matter_assigned_elsewhere]
+
+/-- Complete Division witness: statutory Division and seat structure,
+statutory jurisdiction allocation, Judge President, permissive deputy
+appointment and a statutorily determined complement of other judges. -/
+def section169_valid_high_court_division : HighCourtDivisionStructure where
+  divisionsDeterminedByNationalAct := True
+  eachDivisionHasOneOrMoreSeats := True
+  jurisdictionAssignedToDivisionOrSeatWithinDivisionByAct := True
+  eachDivisionHasJudgePresident := True
+  mayHaveOneOrMoreDeputyJudgesPresident := True
+  deputyJudgesPresidentActuallyAppointed := False
+  numberOfOtherJudgesDeterminedByNationalLaw := True
+
+theorem section169_valid_high_court_division_is_valid :
+    section169_valid_high_court_division.valid := by
+  simp [HighCourtDivisionStructure.valid,
+    section169_valid_high_court_division]
+
+def section169_high_court_division_with_deputy_judge_president :
+    HighCourtDivisionStructure where
+  divisionsDeterminedByNationalAct := True
+  eachDivisionHasOneOrMoreSeats := True
+  jurisdictionAssignedToDivisionOrSeatWithinDivisionByAct := True
+  eachDivisionHasJudgePresident := True
+  mayHaveOneOrMoreDeputyJudgesPresident := True
+  deputyJudgesPresidentActuallyAppointed := True
+  numberOfOtherJudgesDeterminedByNationalLaw := True
+
+theorem section169_deputy_judge_president_appointment_is_permitted :
+    section169_high_court_division_with_deputy_judge_president.valid ∧
+      section169_high_court_division_with_deputy_judge_president.deputyJudgesPresidentActuallyAppointed := by
+  simp [HighCourtDivisionStructure.valid,
+    section169_high_court_division_with_deputy_judge_president]
+
+theorem section169_division_requires_statutory_establishment :
+    ¬ { section169_valid_high_court_division with
+        divisionsDeterminedByNationalAct := False }.valid := by
+  simp [HighCourtDivisionStructure.valid,
+    section169_valid_high_court_division]
+
+theorem section169_division_requires_at_least_one_seat :
+    ¬ { section169_valid_high_court_division with
+        eachDivisionHasOneOrMoreSeats := False }.valid := by
+  simp [HighCourtDivisionStructure.valid,
+    section169_valid_high_court_division]
+
+theorem section169_division_jurisdiction_allocation_requires_act :
+    ¬ { section169_valid_high_court_division with
+        jurisdictionAssignedToDivisionOrSeatWithinDivisionByAct := False }.valid := by
+  simp [HighCourtDivisionStructure.valid,
+    section169_valid_high_court_division]
+
+theorem section169_division_requires_judge_president :
+    ¬ { section169_valid_high_court_division with
+        eachDivisionHasJudgePresident := False }.valid := by
+  simp [HighCourtDivisionStructure.valid,
+    section169_valid_high_court_division]
+
+theorem section169_division_must_preserve_deputy_appointment_permission :
+    ¬ { section169_valid_high_court_division with
+        mayHaveOneOrMoreDeputyJudgesPresident := False }.valid := by
+  simp [HighCourtDivisionStructure.valid,
+    section169_valid_high_court_division]
+
+theorem section169_other_judges_complement_requires_national_law :
+    ¬ { section169_valid_high_court_division with
+        numberOfOtherJudgesDeterminedByNationalLaw := False }.valid := by
+  simp [HighCourtDivisionStructure.valid,
+    section169_valid_high_court_division]
+
 /-- Section 170: courts outside sections 167–169 may decide matters
 determined by an Act of Parliament. A court below High Court status is
 prohibited from enquiring into or ruling on the constitutionality of
