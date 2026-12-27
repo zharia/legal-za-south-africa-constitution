@@ -10134,3 +10134,12 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - Four remediation entries have been closed. Chapter 5 validator, canonical coverage register, report generator, generated report and aggregate guards are synchronised.
 - Chapter 5: 60 MODELLED / 37 PARTIAL. Aggregate: 802 MODELLED / 818 PARTIAL / 80 UNASSESSED (1,700 records); numbered clauses: 761 MODELLED / 818 PARTIAL. Legal-currency classifications remain HISTORICAL_SOURCE_ONLY.
 - Next canonical target: Section 94. Exact-head CI for the synchronised Section 93 head is pending.
+
+
+## 27 December 2026 — Section 94 post-election continuity close-out
+
+- Section 94's single source-audit record is now MODELLED / HISTORICAL_SOURCE_ONLY. The generic projection requires all four named categories—Cabinet, Deputy President, Ministers and Deputy Ministers—to remain competent after an Assembly election until the person elected President by the next Assembly assumes office.
+- Added a positive witness in which all four categories remain competent, alongside the existing no-election boundary, assumption-of-office endpoint and countermodel rejecting premature cessation of any listed category.
+- The Section 94 remediation entry has been closed. Chapter 5 validator, canonical coverage register, aggregate guards, report generator and generated report are synchronised.
+- Chapter 5: 61 MODELLED / 36 PARTIAL. Aggregate: 803 MODELLED / 817 PARTIAL / 80 UNASSESSED (1,700 records); numbered clauses: 762 MODELLED / 817 PARTIAL. Legal-currency classifications remain HISTORICAL_SOURCE_ONLY.
+- Next canonical target: Section 95. Exact-head CI for the synchronised Section 94 head is pending.

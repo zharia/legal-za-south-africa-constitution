@@ -2141,3 +2141,11 @@ Section 93 is MODELLED at source-bounded textual scope. Its model preserves pres
 All four Section 93 audit rows are MODELLED and the four remediation entries have been removed. The Chapter 5 validator, canonical coverage register, report generator, generated report and aggregate guards are synchronised. Chapter 5: 60 MODELLED / 37 PARTIAL. Aggregate: 802 MODELLED / 818 PARTIAL / 80 UNASSESSED (1,700 records); numbered clauses: 761 MODELLED / 818 PARTIAL. All remain HISTORICAL_SOURCE_ONLY. Exact-head CI is pending.
 
 Next canonical target: Section 94. Actual appointment facts, the practical adequacy of assistance, the lawfulness of presidential discretion and the adequacy of accountability in a particular case remain external.
+
+## 27 December 2026 — Section 94 close-out and current handoff
+
+Section 94 is MODELLED at source-bounded textual scope. A generic theorem projects all four listed officeholder classes as competent when an Assembly election has occurred and the newly elected President has not yet assumed office. A positive witness covers all four categories; a no-election boundary and assumption endpoint preserve the temporal trigger; a countermodel rejects early cessation of any listed category.
+
+The Section 94 audit row is MODELLED and its remediation entry has been removed. The Chapter 5 validator, canonical coverage register, report generator, generated report and aggregate guards are synchronised. Chapter 5: 61 MODELLED / 36 PARTIAL. Aggregate: 803 MODELLED / 817 PARTIAL / 80 UNASSESSED (1,700 records); numbered clauses: 762 MODELLED / 817 PARTIAL. All remain HISTORICAL_SOURCE_ONLY. Exact-head CI is pending.
+
+Next canonical target: Section 95. Event timing, factual competence and transition-specific application remain external.

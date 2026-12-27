@@ -182,3 +182,7 @@ Sections 83–92 are now MODELLED at source-bounded textual scope. Section 91 fo
 ## 27 December 2026 — Chapter 5 sequential formalisation position
 
 Sections 83–93 are now MODELLED at source-bounded textual scope. Section 92 captures conditional responsibility for assigned functions, collective and individual parliamentary accountability, constitutional conduct and full/regular reporting. Section 93 captures Deputy Minister appointment/dismissal, the assistance purpose, separate numerical treatment of Assembly and outside-Assembly appointees, and conditional accountability for outside appointees. Chapter 5 stands at 60 MODELLED / 37 PARTIAL. The next canonical target is Section 94. Amendment/commencement reconciliation, implementing legislation, current-law analysis, binding precedent and independent legal review remain open.
+
+## 27 December 2026 — Chapter 5 sequential formalisation position
+
+Sections 83–94 are now MODELLED at source-bounded textual scope. Section 94 completes the post-election continuity rule for the Cabinet, Deputy President, Ministers and Deputy Ministers, ending when the next elected President assumes office. Chapter 5 stands at 61 MODELLED / 36 PARTIAL. The next canonical target is Section 95. Amendment/commencement reconciliation, implementing legislation, current-law analysis, binding precedent and independent legal review remain open.
