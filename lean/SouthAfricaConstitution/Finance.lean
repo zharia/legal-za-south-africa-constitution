@@ -1692,7 +1692,7 @@ structure ProvincialAndLocalGovernmentFunding where
   noNationalDutyToCompensateUndercollectingMunicipalityAgainstFiscalCapacityAndTaxBase : Prop
   provincialEquitableShareTransferredPromptly : Prop
   provincialEquitableShareTransferredWithoutDeduction : Prop
-  anyTransferDeductionOnlyWhenStoppedUnderSection216 : Prop
+  transferStoppedInTermsOfSection216 : Prop
   additionalResourcesRequiredUnderProvincialConstitution : Prop
   provinceProvidesForItselfThoseAdditionalResources : Prop
 
@@ -1710,9 +1710,9 @@ def ProvincialAndLocalGovernmentFunding.valid
   f.municipalOwnRevenueNotDeductedFromNationalShareOrOtherAllocations ∧
   f.noNationalDutyToCompensateUndercollectingProvinceAgainstFiscalCapacityAndTaxBase ∧
   f.noNationalDutyToCompensateUndercollectingMunicipalityAgainstFiscalCapacityAndTaxBase ∧
-  f.provincialEquitableShareTransferredPromptly ∧
-  f.provincialEquitableShareTransferredWithoutDeduction ∧
-  f.anyTransferDeductionOnlyWhenStoppedUnderSection216 ∧
+  (¬ f.transferStoppedInTermsOfSection216 →
+    f.provincialEquitableShareTransferredPromptly ∧
+    f.provincialEquitableShareTransferredWithoutDeduction) ∧
   (f.additionalResourcesRequiredUnderProvincialConstitution →
     f.provinceProvidesForItselfThoseAdditionalResources)
 
@@ -1732,7 +1732,7 @@ def section227_valid_funding_framework :
   noNationalDutyToCompensateUndercollectingMunicipalityAgainstFiscalCapacityAndTaxBase := True
   provincialEquitableShareTransferredPromptly := True
   provincialEquitableShareTransferredWithoutDeduction := True
-  anyTransferDeductionOnlyWhenStoppedUnderSection216 := True
+  transferStoppedInTermsOfSection216 := True
   additionalResourcesRequiredUnderProvincialConstitution := True
   provinceProvidesForItselfThoseAdditionalResources := True
 
@@ -1750,9 +1750,9 @@ theorem section227_all_funding_rules_are_preserved :
       section227_valid_funding_framework.municipalOwnRevenueNotDeductedFromNationalShareOrOtherAllocations ∧
       section227_valid_funding_framework.noNationalDutyToCompensateUndercollectingProvinceAgainstFiscalCapacityAndTaxBase ∧
       section227_valid_funding_framework.noNationalDutyToCompensateUndercollectingMunicipalityAgainstFiscalCapacityAndTaxBase ∧
-      section227_valid_funding_framework.provincialEquitableShareTransferredPromptly ∧
-      section227_valid_funding_framework.provincialEquitableShareTransferredWithoutDeduction ∧
-      section227_valid_funding_framework.anyTransferDeductionOnlyWhenStoppedUnderSection216 ∧
+      (¬ section227_valid_funding_framework.transferStoppedInTermsOfSection216 →
+        section227_valid_funding_framework.provincialEquitableShareTransferredPromptly ∧
+        section227_valid_funding_framework.provincialEquitableShareTransferredWithoutDeduction) ∧
       (section227_valid_funding_framework.additionalResourcesRequiredUnderProvincialConstitution →
         section227_valid_funding_framework.provinceProvidesForItselfThoseAdditionalResources) := by
   intro h
@@ -1774,7 +1774,7 @@ def section227_invalid_omitted_provincial_entitlement :
   noNationalDutyToCompensateUndercollectingMunicipalityAgainstFiscalCapacityAndTaxBase := True
   provincialEquitableShareTransferredPromptly := True
   provincialEquitableShareTransferredWithoutDeduction := True
-  anyTransferDeductionOnlyWhenStoppedUnderSection216 := True
+  transferStoppedInTermsOfSection216 := True
   additionalResourcesRequiredUnderProvincialConstitution := False
   provinceProvidesForItselfThoseAdditionalResources := False
 
@@ -1799,7 +1799,7 @@ def section227_invalid_omitted_local_government_entitlement :
   noNationalDutyToCompensateUndercollectingMunicipalityAgainstFiscalCapacityAndTaxBase := True
   provincialEquitableShareTransferredPromptly := True
   provincialEquitableShareTransferredWithoutDeduction := True
-  anyTransferDeductionOnlyWhenStoppedUnderSection216 := True
+  transferStoppedInTermsOfSection216 := True
   additionalResourcesRequiredUnderProvincialConstitution := False
   provinceProvidesForItselfThoseAdditionalResources := False
 
@@ -1824,7 +1824,7 @@ def section227_invalid_provincial_own_revenue_deduction :
   noNationalDutyToCompensateUndercollectingMunicipalityAgainstFiscalCapacityAndTaxBase := True
   provincialEquitableShareTransferredPromptly := True
   provincialEquitableShareTransferredWithoutDeduction := True
-  anyTransferDeductionOnlyWhenStoppedUnderSection216 := True
+  transferStoppedInTermsOfSection216 := True
   additionalResourcesRequiredUnderProvincialConstitution := False
   provinceProvidesForItselfThoseAdditionalResources := False
 
@@ -1849,7 +1849,7 @@ def section227_invalid_municipal_own_revenue_deduction :
   noNationalDutyToCompensateUndercollectingMunicipalityAgainstFiscalCapacityAndTaxBase := True
   provincialEquitableShareTransferredPromptly := True
   provincialEquitableShareTransferredWithoutDeduction := True
-  anyTransferDeductionOnlyWhenStoppedUnderSection216 := True
+  transferStoppedInTermsOfSection216 := True
   additionalResourcesRequiredUnderProvincialConstitution := False
   provinceProvidesForItselfThoseAdditionalResources := False
 
@@ -1874,7 +1874,7 @@ def section227_invalid_late_provincial_transfer :
   noNationalDutyToCompensateUndercollectingMunicipalityAgainstFiscalCapacityAndTaxBase := True
   provincialEquitableShareTransferredPromptly := False
   provincialEquitableShareTransferredWithoutDeduction := True
-  anyTransferDeductionOnlyWhenStoppedUnderSection216 := True
+  transferStoppedInTermsOfSection216 := True
   additionalResourcesRequiredUnderProvincialConstitution := False
   provinceProvidesForItselfThoseAdditionalResources := False
 
@@ -1899,7 +1899,7 @@ def section227_invalid_unjustified_transfer_deduction :
   noNationalDutyToCompensateUndercollectingMunicipalityAgainstFiscalCapacityAndTaxBase := True
   provincialEquitableShareTransferredPromptly := True
   provincialEquitableShareTransferredWithoutDeduction := False
-  anyTransferDeductionOnlyWhenStoppedUnderSection216 := False
+  transferStoppedInTermsOfSection216 := False
   additionalResourcesRequiredUnderProvincialConstitution := False
   provinceProvidesForItselfThoseAdditionalResources := False
 
@@ -1907,6 +1907,20 @@ theorem section227_provincial_transfer_has_no_unjustified_deduction :
     ¬ section227_invalid_unjustified_transfer_deduction.valid := by
   simp [ProvincialAndLocalGovernmentFunding.valid,
     section227_invalid_unjustified_transfer_deduction]
+
+def section227_valid_transfer_stopped_under_section216 :
+    ProvincialAndLocalGovernmentFunding :=
+  { section227_valid_funding_framework with
+    transferStoppedInTermsOfSection216 := True
+    provincialEquitableShareTransferredPromptly := False
+    provincialEquitableShareTransferredWithoutDeduction := False }
+
+theorem section227_section216_stop_preserves_transfer_exception :
+    section227_valid_transfer_stopped_under_section216.valid ∧
+    section227_valid_transfer_stopped_under_section216.transferStoppedInTermsOfSection216 := by
+  simp [ProvincialAndLocalGovernmentFunding.valid,
+    section227_valid_transfer_stopped_under_section216,
+    section227_valid_funding_framework]
 
 def section227_invalid_failure_to_self_fund_additional_resources :
     ProvincialAndLocalGovernmentFunding where
@@ -1924,7 +1938,7 @@ def section227_invalid_failure_to_self_fund_additional_resources :
   noNationalDutyToCompensateUndercollectingMunicipalityAgainstFiscalCapacityAndTaxBase := True
   provincialEquitableShareTransferredPromptly := True
   provincialEquitableShareTransferredWithoutDeduction := True
-  anyTransferDeductionOnlyWhenStoppedUnderSection216 := True
+  transferStoppedInTermsOfSection216 := True
   additionalResourcesRequiredUnderProvincialConstitution := True
   provinceProvidesForItselfThoseAdditionalResources := False
 
