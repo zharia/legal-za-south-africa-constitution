@@ -2722,3 +2722,13 @@ This entry supersedes the earlier Section 130 pending-CI notes.
 - Chapter 8 stands at 6 MODELLED / 118 PARTIAL. Global semantic totals: 1,236 MODELLED / 384 PARTIAL / 80 UNASSESSED; numbered corpus: 1,195 MODELLED / 384 PARTIAL. Chapters 5–13 retain 337 PARTIAL numbered clauses.
 - Exact-head CI is mandatory before verified closure. Section 166 is next: enumerate all five court classes and preserve the high-court-of-appeal statutory/qualifying-appeal conditions.
 - Continue directly on master; no branches or PRs. Preserve HISTORICAL_SOURCE_ONLY and unresolved current-law/source defects.
+
+
+## 27 December 2026 — Section 166 formalised; exact-head verification pending
+
+- Section 166 is the current formalisation increment. The Judiciary model now proves the exact five court categories and each category's membership; statutory high court of appeal requirements (Act + qualifying appellate subject); residual court establishment/recognition as independent sufficient routes; exclusion when neither route exists; both similar-status inclusions; and that similarity is not a universal condition.
+- All six Section 166 numbered records are provisionally MODELLED. Chapter 8: 12 MODELLED / 112 PARTIAL. Numbered corpus: 1,201 MODELLED / 378 PARTIAL. Semantic register: 1,242 MODELLED / 378 PARTIAL / 80 UNASSESSED.
+- The Chapter 8 validator now requires clause-specific Section 166 proofs and checks declaration names before proof-set validation. The six Section 166 queue rows have been removed; canonical coverage and generated report source are synchronised.
+- Exact-head CI has not yet verified this increment. Keep Section 167 as the next task only after the final documentation commit passes all 37 Lean targets, all chapter validators, amendment/source guards, generated-report reproducibility, global semantic totals and remediation-queue parity.
+- All records remain HISTORICAL_SOURCE_ONLY. Current-law currency, amendment/commencement reconciliation, implementing legislation, precedent, real-world court status and independent legal review remain separate work.
+- Continue directly on master; no branches or PRs.
