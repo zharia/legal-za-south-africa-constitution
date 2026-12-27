@@ -11154,3 +11154,10 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 - Section 170 has no numbered subclauses. Its existing canonical unnumbered text record remains MODELLED; the source-to-model notes now carry an explicit proof trace.
 - Added a negative witness where no Act determines the matter; a negative witness where the court is already within sections 167–169; a positive non-lower-status court witness showing the lower-court prohibition is not universal; and a combined negative witness where a lower-status court attempts both prohibited constitutional subjects. Existing witnesses continue to prove Act-determined ordinary matters and independently prohibit lower-status courts from enquiring into legislation's constitutionality or ruling on the President's conduct.
 - No numbered clause counts change. Section 171 is the next numbered provision after this unnumbered text review.
+
+
+### Section 170/171 source-register and CI corrections
+
+- Workflow 9903 compiled all 37 Lean targets, including the strengthened Section 170 and Section 171 witnesses. The Chapter 8 numbered audit remains 52 MODELLED / 72 PARTIAL. The subsequent source-register guard correctly rejected manually appended proof prose in generated CLAUSE_COVERAGE.tsv; proof references belong in UNNUMBERED_TEXT_REGISTER.tsv, while generated coverage must preserve source-derived text. Restored exact source-derived coverage text for Sections 170 and 171 and retained the proof references in U074/U075 of the unnumbered register.
+- Fixed the Section 170 witness identifier case mismatch found in the earlier build. A fresh integrated run is required to confirm the register, coverage report and all guards after these corrections.
+- Section 171 now has a valid framework witness and separate countermodels for each statutory-national-legislation requirement; its unnumbered source-register record carries those proof references.
