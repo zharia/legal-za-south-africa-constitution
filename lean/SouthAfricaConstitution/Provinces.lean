@@ -1999,165 +1999,165 @@ theorem section130_inability_ground_is_enumerated :
       permittedPremierRemovalGrounds := by
   simp [permittedPremierRemovalGrounds]
 
-/-- Section 130(4) consequences are available only for an actual removal
-under an adopted subsection (3) resolution. The two-thirds condition remains
-conditional on removal, and the benefit/public-office bars depend on ground. -/
+/-- Section 130(4) consequences are attached directly to the
+subsection (3) removal resolution, rather than duplicating its vote count,
+adoption status or ground. -/
 structure PremierRemovalConsequences where
-  votesFor : Nat
-  totalLegislatureMembers : Nat
-  resolutionAdopted : Prop
-  ground : PremierRemovalGround
-  removed : Prop
+  resolution : PremierRemovalResolution
   receivesBenefitsOfOffice : Prop
   servesInPublicOffice : Prop
 
 def PremierRemovalConsequences.valid
     (r : PremierRemovalConsequences) : Prop :=
-  0 < r.totalLegislatureMembers ∧
-  r.votesFor ≤ r.totalLegislatureMembers ∧
-  (r.removed →
-    r.resolutionAdopted ∧
-    r.votesFor * 3 ≥ r.totalLegislatureMembers * 2 ∧
-    (match r.ground with
+  r.resolution.valid ∧
+  (r.resolution.removalOccurs →
+    (match r.resolution.ground with
     | .seriousViolationOfConstitutionOrLaw | .seriousMisconduct =>
         ¬ r.receivesBenefitsOfOffice ∧ ¬ r.servesInPublicOffice
     | .inabilityToPerformFunctions => True))
 
 theorem section130_consequence_requires_adopted_resolution
     (r : PremierRemovalConsequences) (h : r.valid)
-    (hRemoved : r.removed) :
-    r.resolutionAdopted := (h.2.2 hRemoved).1
+    (hRemoved : r.resolution.removalOccurs) :
+    r.resolution.resolutionAdopted :=
+  section130_removal_requires_legislature_resolution r.resolution h.1 hRemoved
 
 /-- Section 130(4): the benefit and public-office bars attach to removals
 on serious-violation or serious-misconduct grounds, not the inability ground. -/
 theorem section130_serious_violation_or_misconduct_removal_bars_benefits_and_public_office
     (r : PremierRemovalConsequences) (h : r.valid)
-    (hRemoved : r.removed)
-    (hGround : r.ground = .seriousViolationOfConstitutionOrLaw ∨
-      r.ground = .seriousMisconduct) :
+    (hRemoved : r.resolution.removalOccurs)
+    (hGround : r.resolution.ground = .seriousViolationOfConstitutionOrLaw ∨
+      r.resolution.ground = .seriousMisconduct) :
     ¬ r.receivesBenefitsOfOffice ∧ ¬ r.servesInPublicOffice := by
-  have hConsequences := (h.2.2 hRemoved).2.2
-  cases hGroundValue : r.ground <;> simp_all [PremierRemovalConsequences.valid]
+  have hBars := h.2 hRemoved
+  cases hGroundValue : r.resolution.ground <;> simp_all [PremierRemovalConsequences.valid]
 
 theorem section130_consequence_model_requires_two_thirds_only_when_removed
     (r : PremierRemovalConsequences) (h : r.valid)
-    (hRemoved : r.removed) :
-    r.votesFor * 3 ≥ r.totalLegislatureMembers * 2 :=
-  (h.2.2 hRemoved).2.1
-
-/-- Exactly two-thirds support, an adopted resolution and an authorised
-ground satisfy the subsection (3) removal threshold. -/
-def section130_removal_at_exactly_two_thirds : PremierRemovalResolution where
-  totalLegislatureMembers := 30
-  votesForRemoval := 20
-  resolutionAdopted := True
-  removalOccurs := True
-  ground := .seriousViolationOfConstitutionOrLaw
-
-theorem section130_removal_at_exactly_two_thirds_is_valid :
-    section130_removal_at_exactly_two_thirds.valid := by
-  simp [PremierRemovalResolution.valid, section130_removal_at_exactly_two_thirds]
+    (hRemoved : r.resolution.removalOccurs) :
+    r.resolution.votesForRemoval * 3 ≥
+      r.resolution.totalLegislatureMembers * 2 :=
+  section130_removal_requires_two_thirds_support r.resolution h.1 hRemoved
 
 /-- A failed or abandoned removal vote does not itself trigger the
 section 130(4) benefit and public-office bars. -/
 def section130_no_removal_below_two_thirds_is_valid :
     PremierRemovalConsequences where
-  votesFor := 1
-  totalLegislatureMembers := 10
-  resolutionAdopted := False
-  ground := .inabilityToPerformFunctions
-  removed := False
+  resolution := {
+    totalLegislatureMembers := 10
+    votesForRemoval := 1
+    resolutionAdopted := False
+    removalOccurs := False
+    ground := .inabilityToPerformFunctions
+  }
   receivesBenefitsOfOffice := True
   servesInPublicOffice := True
 
 theorem section130_no_removal_below_two_thirds_is_valid_proof :
     section130_no_removal_below_two_thirds_is_valid.valid := by
   simp [PremierRemovalConsequences.valid,
-    section130_no_removal_below_two_thirds_is_valid]
+    section130_no_removal_below_two_thirds_is_valid,
+    PremierRemovalResolution.valid]
 
 /-- An actual serious-misconduct removal at exactly two-thirds support
 requires an adopted resolution and triggers both subsection (4) bars. -/
 def section130_valid_serious_misconduct_removal_consequences :
     PremierRemovalConsequences where
-  votesFor := 20
-  totalLegislatureMembers := 30
-  resolutionAdopted := True
-  ground := .seriousMisconduct
-  removed := True
+  resolution := {
+    totalLegislatureMembers := 30
+    votesForRemoval := 20
+    resolutionAdopted := True
+    removalOccurs := True
+    ground := .seriousMisconduct
+  }
   receivesBenefitsOfOffice := False
   servesInPublicOffice := False
 
 theorem section130_valid_serious_misconduct_removal_consequences_is_valid :
     section130_valid_serious_misconduct_removal_consequences.valid := by
   simp [PremierRemovalConsequences.valid,
-    section130_valid_serious_misconduct_removal_consequences]
+    section130_valid_serious_misconduct_removal_consequences,
+    PremierRemovalResolution.valid]
 
 /-- Inability is a distinct subsection (3)(c) ground and does not trigger
 the subsection (4) bars applicable to paragraphs (a) and (b). -/
 def section130_inability_removal_retains_benefits_and_public_office :
     PremierRemovalConsequences where
-  votesFor := 20
-  totalLegislatureMembers := 30
-  resolutionAdopted := True
-  ground := .inabilityToPerformFunctions
-  removed := True
+  resolution := {
+    totalLegislatureMembers := 30
+    votesForRemoval := 20
+    resolutionAdopted := True
+    removalOccurs := True
+    ground := .inabilityToPerformFunctions
+  }
   receivesBenefitsOfOffice := True
   servesInPublicOffice := True
 
 theorem section130_inability_removal_retains_benefits_and_public_office_is_valid :
     section130_inability_removal_retains_benefits_and_public_office.valid := by
   simp [PremierRemovalConsequences.valid,
-    section130_inability_removal_retains_benefits_and_public_office]
+    section130_inability_removal_retains_benefits_and_public_office,
+    PremierRemovalResolution.valid]
 
 /-- The consequence model rejects an asserted removal without an adopted
 subsection (3) resolution. -/
 def section130_removal_without_adopted_resolution : PremierRemovalConsequences where
-  votesFor := 20
-  totalLegislatureMembers := 30
-  resolutionAdopted := False
-  ground := .seriousMisconduct
-  removed := True
+  resolution := {
+    totalLegislatureMembers := 30
+    votesForRemoval := 20
+    resolutionAdopted := False
+    removalOccurs := True
+    ground := .seriousMisconduct
+  }
   receivesBenefitsOfOffice := False
   servesInPublicOffice := False
 
 theorem section130_removal_without_adopted_resolution_is_invalid :
     ¬ section130_removal_without_adopted_resolution.valid := by
   simp [PremierRemovalConsequences.valid,
-    section130_removal_without_adopted_resolution]
+    section130_removal_without_adopted_resolution,
+    PremierRemovalResolution.valid]
 
 /-- An actual serious-misconduct removal cannot retain either prohibited
 benefit or public-office eligibility. -/
 def section130_serious_misconduct_removal_with_benefits : PremierRemovalConsequences where
-  votesFor := 20
-  totalLegislatureMembers := 30
-  resolutionAdopted := True
-  ground := .seriousMisconduct
-  removed := True
+  resolution := {
+    totalLegislatureMembers := 30
+    votesForRemoval := 20
+    resolutionAdopted := True
+    removalOccurs := True
+    ground := .seriousMisconduct
+  }
   receivesBenefitsOfOffice := True
   servesInPublicOffice := True
 
 theorem section130_serious_misconduct_removal_with_benefits_is_invalid :
     ¬ section130_serious_misconduct_removal_with_benefits.valid := by
   simp [PremierRemovalConsequences.valid,
-    section130_serious_misconduct_removal_with_benefits]
+    section130_serious_misconduct_removal_with_benefits,
+    PremierRemovalResolution.valid]
 
 /-- An actual removal cannot occur on a vote below the constitutional
 two-thirds threshold, even if the section 130(4) consequences are otherwise
 satisfied. -/
 def section130_removal_below_two_thirds_is_invalid :
     PremierRemovalConsequences where
-  votesFor := 1
-  totalLegislatureMembers := 10
-  resolutionAdopted := True
-  ground := .seriousMisconduct
-  removed := True
+  resolution := {
+    totalLegislatureMembers := 10
+    votesForRemoval := 1
+    resolutionAdopted := True
+    removalOccurs := True
+    ground := .seriousMisconduct
+  }
   receivesBenefitsOfOffice := False
   servesInPublicOffice := False
 
 theorem section130_removal_below_two_thirds_is_invalid_proof :
     ¬ section130_removal_below_two_thirds_is_invalid.valid := by
   simp [PremierRemovalConsequences.valid,
-    section130_removal_below_two_thirds_is_invalid]
+    section130_removal_below_two_thirds_is_invalid,
+    PremierRemovalResolution.valid]
 
 /-- Section 131: Acting Premier succession and oath conditions. -/
 inductive ActingPremierSource where
