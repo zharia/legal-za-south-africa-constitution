@@ -632,6 +632,7 @@ theorem section128_wrong_national_assembly_schedule3_process_is_valid :
 
 def section128_premier_election_uses_wrong_schedule3_forum : PremierElection where
   electedByProvincialLegislature := True
+  candidateIsWomanOrMan := True
   electedFromAmongItsMembers := True
   electionAtFirstSittingAfterProvincialElection := True
   fillsPremierVacancy := False
@@ -653,6 +654,7 @@ theorem section128_premier_election_uses_wrong_schedule3_forum_is_invalid :
 outer limit when its date is determined by the Chief Justice. -/
 def section128_vacancy_election_on_day_30 : PremierElection where
   electedByProvincialLegislature := True
+  candidateIsWomanOrMan := True
   electedFromAmongItsMembers := True
   electionAtFirstSittingAfterProvincialElection := False
   fillsPremierVacancy := True
@@ -678,6 +680,7 @@ theorem section128_vacancy_election_on_day_30_is_valid :
 /-- A vacancy election on day 31 exceeds the constitutional deadline. -/
 def section128_vacancy_election_on_day_31 : PremierElection where
   electedByProvincialLegislature := True
+  candidateIsWomanOrMan := True
   electedFromAmongItsMembers := True
   electionAtFirstSittingAfterProvincialElection := False
   fillsPremierVacancy := True
@@ -696,6 +699,7 @@ theorem section128_vacancy_election_on_day_31_is_invalid :
 /-- A vacancy election must use the date determined by the Chief Justice. -/
 def section128_vacancy_election_without_chief_justice_date : PremierElection where
   electedByProvincialLegislature := True
+  candidateIsWomanOrMan := True
   electedFromAmongItsMembers := True
   electionAtFirstSittingAfterProvincialElection := False
   fillsPremierVacancy := True
