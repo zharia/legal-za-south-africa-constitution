@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import csv
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -64,8 +65,9 @@ def main() -> None:
             fail(f"line {line}: source range outside en/05.md")
         if row["source_file"] != "en/05.md":
             fail(f"line {line}: unexpected source file")
-        if row["coverage_class"] != "PARTIAL":
-            fail(f"line {line}: Chapter 5 records must remain PARTIAL until doctrinal review")
+        expected_class = "MODELLED" if row["section"] == "83" else "PARTIAL"
+        if row["coverage_class"] != expected_class:
+            fail(f"line {line}: expected {expected_class} for section {row['section']}, found {row['coverage_class']}")
         if row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
             fail(f"line {line}: audit must not claim current-law currency")
         if not row["operative_rule_assessment"].strip() or not row["unresolved_gap"].strip():
@@ -93,6 +95,17 @@ def main() -> None:
                 "section83_promotion_of_unity_is_independent",
                 "section83_omits_republic_advancement_duty_countermodel",
                 "section83_promotion_of_republic_advancement_is_independent",
+                "Section83PublicProtectorRemedialAction",
+                "Section83PublicProtectorRemedialAction.valid",
+                "section83_binding_public_protector_remedial_action_must_be_obeyed",
+                "section83_invalid_noncompliance_with_binding_public_protector_action",
+                "section83_noncompliance_with_binding_public_protector_action_is_invalid",
+                "Section83UnityAdvancementInterpretation",
+                "Section83UnityAdvancementInterpretation.recorded",
+                "section83_EFF_interpretive_guideposts",
+                "section83_EFF_interpretive_guideposts_are_recorded",
+                "section83_c_trigger_is_case_specific",
+                "section83_c_has_no_general_trigger_test",
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 83 must preserve all five separate affirmative duties")
@@ -102,7 +115,10 @@ def main() -> None:
 
     if seen != set(index_by_key):
         fail("audit does not cover the exact indexed Chapter 5 clause set")
-    print("Validated all 97 Chapter 5 clauses: 97 partial; historical-source-only.")
+    counts = Counter(row["coverage_class"] for row in audit)
+    if counts != Counter({"MODELLED": 4, "PARTIAL": 93}):
+        fail(f"unexpected Chapter 5 classification baseline: {counts}")
+    print("Validated all 97 Chapter 5 clauses: 4 modelled (Section 83), 93 partial; historical-source-only.")
 
 
 if __name__ == "__main__":
