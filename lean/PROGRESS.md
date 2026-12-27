@@ -10957,3 +10957,12 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 - Promoted all seven Section 152 audit records to MODELLED, removed their queue entries, added per-clause proof enforcement in the Chapter 7 validator and updated canonical coverage/report baselines.
 - Current totals: Chapter 6 288 MODELLED / 0 PARTIAL; Chapter 7 11 MODELLED / 92 PARTIAL; numbered corpus 1,097 MODELLED / 482 PARTIAL; semantic register 1,138 MODELLED / 482 PARTIAL / 80 UNASSESSED; Chapters 5–13 retain 435 PARTIAL numbered records.
 - Section 152 remains pending exact-head CI. Section 153 is next; keep the two administrative/planning duties and their purposes separate from participation in national and provincial development programmes.
+
+
+## 27 December 2026 — Section 153 developmental duties
+
+- Added a positive witness for the full Section 153(1) duty and separate negative countermodels for omission of the administration/budgeting/planning process, failure to prioritise basic needs, failure to promote social/economic development, and failure to participate in either national or provincial development programmes.
+- Added direct projections for the two planning purposes and both programme-participation duties. The model treats the requirements as cumulative rather than allowing one to substitute for another.
+- Promoted all three Section 153 audit records to MODELLED, removed their queue entries, added proof-set enforcement in the Chapter 7 validator and updated canonical coverage/report baselines.
+- Current totals: Chapter 6 288 MODELLED / 0 PARTIAL; Chapter 7 14 MODELLED / 89 PARTIAL; numbered corpus 1,100 MODELLED / 479 PARTIAL; semantic register 1,141 MODELLED / 479 PARTIAL / 80 UNASSESSED; Chapters 5–13 retain 432 PARTIAL numbered records.
+- Section 153 remains pending exact-head CI. Section 154 is next; keep the general capacity-support duty distinct from the conditional public-comment process for draft legislation affecting local government.
