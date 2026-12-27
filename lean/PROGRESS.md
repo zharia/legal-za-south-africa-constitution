@@ -11282,3 +11282,11 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 ### Section 178 proof correction
 
 - Workflow 10057 compiled the expanded JSC model until the positive additional-rules witness, where Lean left the embedded member-tenure record opaque. Added the explicit `section178_members_before_tenure_ending_event` unfolding to both the positive and negative additional-rules proofs in commit `f46332a6c25be5e1d9d1125bc098a6655cc40ca5`. A fresh exact-head build is required.
+
+
+### Section 178 verified; Section 179 opened
+
+- Exact-head workflow 10059 / run 52173441173 passed on commit `b8a7607c2e44343dc37de1d20bb2a7f8b0e4ad5d`. All 37 Lean targets and repository guards passed, including all nineteen Section 178 proof sets, the amendment replay, generated coverage report and remediation-queue parity.
+- Section 178 is closed: 19 MODELLED / zero PARTIAL. Chapter 8 is 102 MODELLED / 22 PARTIAL; global semantic totals are 1,332 MODELLED / 288 PARTIAL / 80 UNASSESSED.
+- The amendment replay now distinguishes the Second, Sixth and Seventeenth Amendment effects. The subsection (8) alternate set is correctly five categories, including the Judge President designated under subsection (1)(c); the earlier audit omission is corrected.
+- Section 179 is next. It is a large constitutional unit covering the National Prosecuting Authority, the NDPP's policy/directive duties, discretionary intervention/review, representation conditions, ministerial final responsibility and residual national-legislation reservation. Keep references to ordinary legislation as bounded dependencies only.
