@@ -2441,3 +2441,9 @@ This entry supersedes the earlier Section 130 pending-CI notes.
 - Latest exact-head candidate at the time of this handoff: progress commit `0e1ef89f2fe9d910e6a7bc076f40ec5bd2065c9f`; Lean workflow 9423 / run 52146193761 is queued. Inspect its result, fix all compile/guard failures, then rerun on the latest documentation head.
 - Next: finish Section 139's clause review (including independent notice and timing witnesses, conditional budget/recovery routes, and national substitution); promote only after every numbered row has a complete proof set and queue/report parity. Then proceed to Sections 140–145, review 147–150, and treat Section 146's absent heading in the pinned English source as an explicit source defect—not as licence to reconstruct text. Continue all remaining chapters and schedules thereafter.
 - Continue directly on master, no branches or PRs. Preserve HISTORICAL_SOURCE_ONLY; formal proof is not legal-currency certification.
+
+
+### Section 139 latest continuation note
+
+- Additional witnesses now cover both permitted subsection (3)(b) set-aside actors, absence of exceptional circumstances, the subsection (4) dissolution package, both subsection (5)(b)/(c) branches, and subsection (7) national substitution. Audit, validator and queue have been extended for the affected rows.
+- Latest code/audit/validator/queue changes require a new exact-head Lean run. Section 139 remains PARTIAL; do not promote it on the basis of local theorem additions alone.
