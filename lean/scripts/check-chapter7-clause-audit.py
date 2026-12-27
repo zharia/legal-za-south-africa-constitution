@@ -75,8 +75,8 @@ def main() -> None:
         if not declarations:
             fail(f"line {line}: mapped clause needs at least one Lean declaration")
         if row["coverage_class"] == "MODELLED":
-            if row["section"] != "151":
-                fail(f"line {line}: only Section 151 has a completed Chapter 7 proof set")
+            if row["section"] not in {"151", "152"}:
+                fail(f"line {line}: only Sections 151 and 152 have completed Chapter 7 proof sets")
             required_by_clause = {
                 "1": {"MunicipalityStatus.compliant",
                       "section151_requires_municipal_establishment_for_whole_republic",
@@ -89,6 +89,26 @@ def main() -> None:
                       "section151_compliant_municipality_status_is_compliant",
                       "section151_self_government_without_own_initiative_is_invalid",
                       "section151_self_government_without_higher_law_constraint_is_invalid"},
+                "1": {"LocalGovernmentObject",
+                      "section152Objects",
+                      "section152_enumerates_five_objects",
+                      "section152_object_catalogue_is_duplicate_free",
+                      "section152_includes_democratic_accountable_local_government",
+                      "section152_includes_sustainable_community_services",
+                      "section152_includes_social_and_economic_development",
+                      "section152_includes_safe_and_healthy_environment",
+                      "section152_includes_community_involvement"},
+                "1.1": {"section152_includes_democratic_accountable_local_government"},
+                "1.2": {"section152_includes_sustainable_community_services"},
+                "1.3": {"section152_includes_social_and_economic_development"},
+                "1.4": {"section152_includes_safe_and_healthy_environment"},
+                "1.5": {"section152_includes_community_involvement"},
+                "2": {"MunicipalObjectsDuty.compliant",
+                      "section152_striving_duty_is_capacity_qualified",
+                      "section152_compliant_municipal_objects_duty_is_valid",
+                      "section152_municipality_does_not_strive_is_invalid",
+                      "section152_striving_exceeds_financial_capacity_is_invalid",
+                      "section152_striving_exceeds_administrative_capacity_is_invalid"},
                 "4": {"MunicipalHigherSphereNonInterference.compliant",
                       "section151_binds_both_higher_spheres_to_non_interference",
                       "section151_both_higher_spheres_respect_municipal_powers_is_compliant",
@@ -119,7 +139,7 @@ def main() -> None:
 
     if seen != set(index_by_key):
         fail("audit does not cover the exact indexed Chapter 7 clause set")
-    print("Validated all 103 Chapter 7 clauses: 4 modelled, 99 partial; historical-source-only.")
+    print("Validated all 103 Chapter 7 clauses: 11 modelled, 92 partial; historical-source-only.")
 
 
 if __name__ == "__main__":
