@@ -4151,6 +4151,50 @@ theorem section139_dissolution_not_set_aside_is_valid :
     section139_dissolution_not_set_aside,
     section139_no_intervention, ProvincialInterventionContinuation.valid]
 
+/-- Dissolution cannot take effect before the full 14 days have elapsed
+from Municipal Council receipt. -/
+def section139_dissolution_effective_after_thirteen_days :
+    ProvincialLocalGovernmentIntervention :=
+  { section139_dissolution_not_set_aside with
+    daysFromMunicipalCouncilReceiptUntilDissolutionEffective := 13 }
+
+theorem section139_dissolution_effective_after_thirteen_days_is_invalid :
+    ¬ section139_dissolution_effective_after_thirteen_days.valid := by
+  simp [ProvincialLocalGovernmentIntervention.valid,
+    section139_dissolution_effective_after_thirteen_days,
+    section139_dissolution_not_set_aside,
+    section139_no_intervention, ProvincialInterventionContinuation.valid]
+
+/-- The model's dissolution-effect boundary is exactly 14 days, not a
+later discretionary interval. -/
+def section139_dissolution_effective_after_fifteen_days :
+    ProvincialLocalGovernmentIntervention :=
+  { section139_dissolution_not_set_aside with
+    daysFromMunicipalCouncilReceiptUntilDissolutionEffective := 15 }
+
+theorem section139_dissolution_effective_after_fifteen_days_is_invalid :
+    ¬ section139_dissolution_effective_after_fifteen_days.valid := by
+  simp [ProvincialLocalGovernmentIntervention.valid,
+    section139_dissolution_effective_after_fifteen_days,
+    section139_dissolution_not_set_aside,
+    section139_no_intervention, ProvincialInterventionContinuation.valid]
+
+/-- A set-aside flag without either constitutionally authorised actor
+cannot prevent dissolution from taking effect. -/
+def section139_dissolution_set_aside_by_unauthorised_actor :
+    ProvincialLocalGovernmentIntervention :=
+  { section139_dissolution_set_aside_within_14_days with
+    setAsideByResponsibleCabinetMember := False
+    setAsideByMunicipalCouncil := False }
+
+theorem section139_dissolution_set_aside_by_unauthorised_actor_is_invalid :
+    ¬ section139_dissolution_set_aside_by_unauthorised_actor.valid := by
+  simp [ProvincialLocalGovernmentIntervention.valid,
+    section139_dissolution_set_aside_by_unauthorised_actor,
+    section139_dissolution_set_aside_within_14_days,
+    section139_no_intervention, ProvincialInterventionContinuation.valid]
+
+
 
 
 /- A timely Ministerial disapproval terminates a continuing
