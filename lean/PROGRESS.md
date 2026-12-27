@@ -10285,3 +10285,14 @@ Next canonical target: Section 106, provincial legislature membership and eligib
 - Added machine-checked witnesses at the 12/13-month boundary, pending-appeal condition, fine-option exclusion and five-year expiry boundary.
 - Section 106 remains PARTIAL / HISTORICAL_SOURCE_ONLY pending clause-level proof/validator integration and authoritative reconciliation of the cross-referenced electoral qualification, compatibility declarations, applicable national legislation and fact-dependent statuses. No current-law certification is claimed.
 - Chapter 6 remains 32 MODELLED / 256 PARTIAL until the Section 106 audit is closed. Next canonical target: finish Section 106, then proceed to Section 107.
+
+
+## 27 December 2026 — Section 106 provincial legislature membership close-out
+
+- Completed the source-bounded formal model for all fourteen numbered Section 106 records: citizenship and National Assembly voter qualification; all five eligibility exclusions; the paid-State-service exceptions; incompatible offices; insolvency and court declaration; the criminal-sentence rule; the subsection (2) candidate exception; the three membership-loss grounds; and the national-legislation vacancy requirement.
+- Added a numeric criminal-disqualification refinement. The model now proves the strict greater-than-12-month threshold, the no-fine-option condition, domestic/equivalent-foreign conduct, post-commencement conviction, appeal finality, and the five-year period measured after sentence completion. Positive and negative proof witnesses cover 12 versus 13 months, pending appeal, a fine option, and expiry at five years.
+- Added independent countermodels showing that unsound-mind and active criminal disqualifications cannot be bypassed through the limited candidacy exception.
+- Promoted all 14 Section 106 audit records to MODELLED; added clause-specific declarations to the Chapter 6 validator; removed the 14 entries from the remediation queue; and updated the generated clause register, coverage-report generator and aggregate semantic-count guard.
+- Chapter 6 now stands at 46 MODELLED / 242 PARTIAL of 288 numbered records. Aggregate semantic inventory: 885 MODELLED / 735 PARTIAL / 80 UNASSESSED (1,700 records). Numbered-clause inventory: 844 MODELLED / 735 PARTIAL (1,579 clauses). All remain HISTORICAL_SOURCE_ONLY; current-law status and factual application are not certified.
+- Outstanding dependencies for Section 106 include the precise current electoral qualification cross-reference, compatibility declarations and applicable national legislation, and evidence-dependent office, insolvency, court-order, sentence, appeal and party-membership facts.
+- Next canonical target: Section 107, provincial legislator oath or affirmation.
