@@ -1217,7 +1217,7 @@ def section230A_invalid_legislation_without_FFC_consideration : MunicipalLoan wh
   futureCouncilActuallyBound := False
   futureCouncilCommitmentLimitedToSecuringMunicipalLoansOrInvestments := False
   nationalLegislationEnacted := True
-  FFCRecommendationsMade := False
+  FFCRecommendationsMade := True
   FFCRecommendationsConsideredBeforeEnablingLegislation := False
 
 theorem section230A_enabling_legislation_requires_prior_FFC_consideration :
