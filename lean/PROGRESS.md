@@ -11333,3 +11333,13 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 
 - The first Section 179 build exposed one incorrect witness reference in the new intervention countermodel; the theorem now refers to the actual `section179_intervention_without_directive_breach` witness. The same build exposed a pre-existing stale identifier in the Section 185 reporting countermodel; corrected it to `section185_report_outside_commission_powers` in commit `5a3d7bb08d0da347245e9578a78034109e26af72`.
 - Section 180's permissive-subject proofs now use proposition proofs (`trivial`) rather than equality proofs (`rfl`), matching the source fields' `Prop` types. The next exact-head build determines whether the integrated model and guards pass.
+
+
+### Section 187–188 close-out (provisional pending CI)
+
+- Added a complete positive Section 187 witness for both mandatory gender-equality objects and all seven enumerated powers. Added separate countermodels for omission of either object and each power; preserved the non-compulsory exercise rule, statutory-regulation and functional-necessity conditions, and conditional additional powers.
+- Added a complete Section 188 mandatory audit/report witness and countermodels for omission of the national/provincial, municipal and other statutorily required classes. Formalised both alternative discretionary-audit gateways, their statutory qualification, the audit-and-report requirement, public reporting and conditional submission to prescribed authorities.
+- Promoted all 12 numbered records in Sections 187–188 to MODELLED in the Chapter 9 audit and canonical clause coverage; removed their 12 remediation rows. The Chapter 9 validator now requires the clause-specific proof declarations.
+- Chapter 9 is provisionally 53 MODELLED / 31 PARTIAL. The global semantic inventory is 1,407 MODELLED / 213 PARTIAL / 80 UNASSESSED; numbered clause records are 1,321 MODELLED / 258 PARTIAL. These totals are source-classification counts, not a claim of legal currency.
+- Reconciled a generator defect: standalone unnumbered records must derive semantic status from the unnumbered source register, while overlapping numbered spans retain their clause-audit status. The report generator now computes the same effective totals as the independent coverage checker.
+- Exact-head Lean and repository-guard validation is pending. Next source unit: Section 189, then the remaining Chapter 9 provisions in constitutional order.
