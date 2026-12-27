@@ -5797,16 +5797,14 @@ def section106_criminal_record_base : Section106CriminalRecord where
 
 theorem section106_thirteen_month_sentence_is_within_disqualification :
     section106_criminal_record_base.disqualified := by
-  decide [Section106CriminalRecord.disqualified,
-    section106_criminal_record_base]
+  decide
 
 def section106_exactly_twelve_months : Section106CriminalRecord :=
   { section106_criminal_record_base with sentenceMonths := 12 }
 
 theorem section106_twelve_month_sentence_is_not_more_than_twelve :
     ¬ section106_exactly_twelve_months.disqualified := by
-  decide [Section106CriminalRecord.disqualified,
-    section106_exactly_twelve_months, section106_criminal_record_base]
+  decide
 
 def section106_appeal_pending : Section106CriminalRecord :=
   { section106_criminal_record_base with
@@ -5814,16 +5812,14 @@ def section106_appeal_pending : Section106CriminalRecord :=
 
 theorem section106_pending_appeal_precludes_sentence_disqualification :
     ¬ section106_appeal_pending.disqualified := by
-  decide [Section106CriminalRecord.disqualified,
-    section106_appeal_pending, section106_criminal_record_base]
+  decide
 
 def section106_fine_option_available : Section106CriminalRecord :=
   { section106_criminal_record_base with sentenceHasOptionOfFine := True }
 
 theorem section106_fine_option_precludes_sentence_disqualification :
     ¬ section106_fine_option_available.disqualified := by
-  decide [Section106CriminalRecord.disqualified,
-    section106_fine_option_available, section106_criminal_record_base]
+  decide
 
 def section106_disqualification_ends_at_five_years :
     Section106CriminalRecord :=
@@ -5831,9 +5827,7 @@ def section106_disqualification_ends_at_five_years :
 
 theorem section106_five_year_boundary_ends_disqualification :
     ¬ section106_disqualification_ends_at_five_years.disqualified := by
-  decide [Section106CriminalRecord.disqualified,
-    section106_disqualification_ends_at_five_years,
-    section106_criminal_record_base]
+  decide
 
 /-- Section 106(1): eligibility begins with citizenship and qualification
 to vote for the National Assembly (not qualification to be an Assembly
