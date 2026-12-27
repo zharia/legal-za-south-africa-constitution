@@ -2048,8 +2048,6 @@ theorem section227_no_municipal_undercollection_compensation_duty :
     section227_invalid_compensation_duty_for_undercollecting_municipality,
     section227_valid_funding_framework]
 
-/-- Section 228:
-
 /-- Section 228: provincial own taxes and flat-rate national-tax surcharges
 are distinct powers, with express exclusions and national-law regulation. -/
 structure ProvincialTaxAndSurchargePower where
