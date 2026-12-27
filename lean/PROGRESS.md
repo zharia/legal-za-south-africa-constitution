@@ -10424,3 +10424,11 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 - Reconnaissance of Section 128 found that the existing election model omitted the express candidate category in subsection (1) (a woman or a man). Added a distinct candidate-category predicate, a theorem projecting it from election validity, and a negative witness showing that legislature membership alone does not entail satisfaction of this separate textual condition. Updated the Section 128 clause 1 audit trace and explanation.
 - Code commit: e0fcc8cbe8d2076eb0c6f0480e6f02eb001e3bc4. Audit commit: 2a0e3ba19debc19d5772cf82f1b8fcef69555f9e. Section 128 remains PARTIAL pending review of all three audit records, remaining source-to-model conditions, proof-set enforcement, and exact-head CI.
 - Next work: complete Section 128, preserving the distinct first-sitting and vacancy-election routes, the Chief Justice's role and 30-day outer limit, the designated-judge requirement and the complete provincial Schedule 3 Part A procedure. Do not promote until all three records have explicit clause-specific proofs and the full verification gate passes.
+
+
+## 27 December 2026 — Section 128 clause-level close-out candidate
+
+- Strengthened Section 128 with independent countermodels for election by the wrong actor, a Premier not drawn from the legislature, an election outside both permitted occasions, and absence of a Chief Justice-designated presiding judge. The candidate-category countermodel, first-sitting positive witness, wrong-Schedule-3-forum countermodel, and day-30/day-31/missing-date witnesses remain explicit.
+- Added clause-specific Section 128 proof requirements to the Chapter 6 validator. All three Section 128 audit records are now MODELLED; three remediation-queue entries were removed; canonical coverage and the generated report were synchronised.
+- Updated totals: Chapter 6 164 MODELLED / 124 PARTIAL; numbered clauses 962 MODELLED / 617 PARTIAL; semantic register 1,003 MODELLED / 617 PARTIAL / 80 UNASSESSED.
+- Section 128 exact-head workflow 9225 (run 52132689836) is queued. The code, audit, queue, coverage, validator and report have not yet been verified together by that run. Do not close Section 128 or advance to Section 129 until all checks pass.
