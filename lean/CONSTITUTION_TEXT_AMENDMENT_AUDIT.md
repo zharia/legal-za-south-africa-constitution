@@ -226,3 +226,8 @@ The official-source hash workflow run 51377314203 retrieved 24 PDFs and verified
 Commit `423a51fe39d97499349fe77f4f8b7a7303d66e9e` passed exact-head Lean CI (workflow 51378343625): all 37 build targets and all repository guards succeeded. The guard verified all 18 Act hashes and all six commencement/erratum hashes. Dedicated hash workflow 51378343706 reported 24 verified PDFs and zero retrieval failures. The A14/A15/A16 16-entry source-payload theorem compiled and is required by CI.
 
 This closes the registered source-binary provenance tranche and the selected exact-payload increments A13–A18. It does not close the full constitutional formalisation audit: the repository still reports 1,555 PARTIAL clause records and the amendment ledger still explicitly says full provision-by-provision text concordance and declaration-level lineage remain open.
+
+
+## 27 December 2026 — Section 173 scope and proof checkpoint
+
+The active audit remains confined to the Constitution and enacted constitutional amendments. Ordinary legislation, subordinate legislation, case law and unrelated instruments are excluded. Section 173 (an unnumbered operative span in `en/08.md:141`, amended by the Seventeenth Amendment) is the current source unit. Its three named courts, two distinct inherent powers and interests-of-justice condition are now represented by an enumerated court type, a source-bounded authority structure, explicit positive/negative proofs and a strengthened U077 register record. The unnumbered-text validator now enforces those proof anchors. Exact-head CI remains the acceptance gate; Section 174 follows only after it passes.
