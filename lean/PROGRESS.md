@@ -10459,3 +10459,11 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 ### Section 129 audit-guard correction
 
 - Workflow 9245 / run 52133504942 compiled the Lean targets successfully but the Chapter 6 audit guard found one missing reference: Schedule2Invocation.valid was used by the model but absent from the Section 129 audit declaration list. Added the missing source-to-proof trace in commit b493dd074376f8959a5bf7729c57b1c92a753206. The Section 129 audit remains MODELLED pending a fresh exact-head pass.
+
+
+## 27 December 2026 — Section 129 verified; Section 130 opened
+
+- Section 129 passed exact-head workflow 9247 / run 52133716686 on commit af94b1eaaeff4a15442ecff702e836f0daa0accd. All 37 Lean targets built; Chapter 6 audit, source baseline, amendment and schedule guards, generated clause register/report, global semantic totals and remediation-queue parity passed.
+- Section 129 is closed at clause level. The model proves the five-day deadline, correct Premier Schedule 2 office category, six executive-office commitments, Chief Justice/designated-judge administering authority, oath-before-assumption order, and both the oath and solemn-affirmation routes. Day five is valid; day six, a ministerial office category and assumption before oath/affirmation are rejected.
+- Chapter 6 remains 165 MODELLED / 123 PARTIAL; numbered clauses 963 MODELLED / 616 PARTIAL; semantic register 1,004 MODELLED / 616 PARTIAL / 80 UNASSESSED.
+- Section 130 is the next active unit. Its preliminary model covers term commencement/termination, two-term limit and excluded vacancy period, two-thirds removal threshold and three grounds, and benefit/public-office consequences for serious violation or misconduct. Review the link between valid removal and subsection (4) consequences; add exact-threshold positive witnesses and clause-specific proof enforcement before promotion.
