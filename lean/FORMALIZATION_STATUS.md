@@ -14,14 +14,14 @@ Out of scope: every other Act, regulation, proclamation, notice, erratum, subord
 
 ## Latest verified baseline
 
-Sections 165–180 are closed at Chapter 8 numbered-clause level. Chapter 9 Sections 181–194 now have 84/84 numbered records provisionally MODELLED, with the four unnumbered operative provisions (Sections 183, 189, 191 and 192) reconciled separately. Exact-head CI for the latest Section 193 proof repairs and complete Chapter 9 guard set is pending.
+Exact-head workflow [10202](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52185038608) passed all 37 Lean targets and repository guards on commit `2644484d3eba6d2774cbfe4638e26eae23ddf96b`. Chapter 8 (Sections 165–180) and Chapter 9 (Sections 181–194) are closed at numbered-clause level. Sections 183, 189, 191 and 192 remain separately reconciled unnumbered operative provisions.
 
-- Canonical semantic inventory: **1,700 records — 1,438 MODELLED, 182 PARTIAL, 80 UNASSESSED**.
-- Numbered clause inventory: **1,579 records — 1,352 MODELLED, 227 PARTIAL**.
+- Canonical semantic inventory: **1,700 records — 1,456 MODELLED, 164 PARTIAL, 80 UNASSESSED**.
+- Numbered clause inventory: **1,579 records — 1,415 MODELLED, 164 PARTIAL**.
 - Unnumbered source register: 124 source spans, comprising 44 source-to-model reconciled spans (three overlap numbered audit spans), 78 amendment/commencement notes, one structural caption and one superseded placeholder.
 - Chapter 6: **288/288 numbered clauses MODELLED**.
 - Chapter 7: **103/103 source-audit records MODELLED**.
-- Chapter 8: **124 MODELLED / 0 PARTIAL**. Sections 165–180 are provisionally closed at numbered-clause level. Section 173 remains separately reconciled as unnumbered operative-text record U077. Section 195 is next.
+- Chapter 8: **124 MODELLED / 0 PARTIAL**. Sections 165–180 are closed at numbered-clause level. Section 173 remains separately reconciled as unnumbered operative-text record U077. Section 196 is next.
 - Amendment replay: **101 recorded effects across eighteen enacted constitutional amendment Acts**. Only constitutional amendment text is in scope; separate commencement instruments and other external materials are excluded. Exhaustive provision-by-provision final-text concordance remains outstanding.
 - Six known source-heading defects remain explicit in the pinned corpus. They are not silently corrected from the Lean model or a later transcription.
 
@@ -84,7 +84,7 @@ A provision is not complete merely because a Lean declaration exists or a build 
 
 
 
-**Verification note:** Section 179 clause coverage and proofs are implemented but remain provisional pending an exact-head Lean and repository-guard pass. The latest integration repair also corrected a Section 185 countermodel identifier. Do not treat these as verified until CI passes.
+**Verification note:** Section 179 and Section 180 passed exact-head workflow 10202 together with all 37 Lean targets and repository guards. Section 196 is the next unfinished numbered section.
 
 
 ### Section 187–188 close-out (provisional pending CI)
@@ -106,3 +106,12 @@ A provision is not complete merely because a Lean declaration exists or a build 
 - The Chapter 9 audit, proof-enforcing validator, canonical coverage register, remediation queue, coverage checker, report generator and generated report have been advanced together. Chapter 9: 84 MODELLED / 0 PARTIAL. Global semantic inventory: 1,438 MODELLED / 182 PARTIAL / 80 UNASSESSED; numbered records: 1,352 MODELLED / 227 PARTIAL.
 - Sections 183, 189, 191 and 192 remain separately reconciled unnumbered provisions; the pinned source's misnumbered Broadcasting Authority heading is preserved as a source defect, not silently corrected.
 - Latest exact-head CI is pending. Do not treat the new Section 187–194 proof sets as verified until Lean and all repository guards pass. Next in constitutional order: Chapter 10, Section 195.
+
+
+### Section 179–180 close-out — 28 December 2026
+
+- Section 179: all eighteen numbered records MODELLED. The proof set distinguishes mandatory NDPP policy/directive duties from discretionary intervention and review, preserves all review consultation/representation conditions, and tests the NPA structure and statutory reservation boundaries.
+- Section 180: all four numbered records MODELLED. The residual competence is available only for a matter concerning administration of justice that is not dealt with in the Constitution. The three listed subjects remain permissive examples; no enactment duty is inferred.
+- Chapter 8 is 124 MODELLED / 0 PARTIAL. Chapter 9 is 84 MODELLED / 0 PARTIAL.
+- Exact-head workflow 10202 passed all 37 Lean targets and repository guards on commit `2644484d3eba6d2774cbfe4638e26eae23ddf96b`. The amendment replay validated 101 effects across all eighteen enacted constitutional amendment Acts.
+- Canonical inventory: 1,456 MODELLED / 164 PARTIAL / 80 UNASSESSED; numbered inventory: 1,415 MODELLED / 164 PARTIAL. These are source-bounded classifications, not legal-currency findings.
