@@ -10559,3 +10559,8 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 - Corrected both witnesses by unfolding the exact Section 129 oath/affirmation event definitions alongside their already-proved validity theorems. Commit `ad9f4d80947584903d071d4e867fef6a90a8a16a`. Exact-head CI is required before promoting Section 131.
 - Section 130's consequence model has now been refactored to carry the `PremierRemovalResolution` itself, rather than duplicating its vote count, adoption status and removal ground. Thus subsection (4) bars and adopted-resolution/two-thirds requirements are structurally inherited from the same subsection (3) resolution. The exact two-thirds boundary, serious-misconduct consequence, inability exception, no-removal case and invalid removal countermodels remain in place. This refactor is awaiting exact-head verification.
 - Section 131 remains PARTIAL pending proof/guard verification. Sections 132–138 are the next source-order work queue; Sections 132–136 already share a governance model but still need clause-by-clause audit closure and CI. Preserve explicit evidence-dependent gaps and HISTORICAL_SOURCE_ONLY status.
+
+
+### Section 131 witness proof made constructive
+
+- The first repair exposed that simplification still did not close the office-category projection: workflow 9295 / run 52137046145 failed at the same two witnesses. Replaced broad simplification with explicit construction of the succession validity conjunction, choosing the exact Section 129 oath/affirmation event, proving its office equality by reflexivity and discharging event validity with the previously checked theorem. Commit `08c1105835120685aaf1e699f8cd2ddc7d03a031`. Await exact-head CI; no Section 131 promotion until the build and guards pass.
