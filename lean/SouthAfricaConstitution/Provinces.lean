@@ -6230,18 +6230,18 @@ theorem section143_alternative_structure_requires_values_and_competence
     (hStructure : p.mayVaryProvincialStructuresAndProcedures) :
     p.section1ValuesAndChapter3Respected ∧
       p.withinSchedules4And5Competence ∧
-      p.withinOtherConstitutionalPowers :=
-  section143_permitted_alternative_content_must_respect_values_and_competence
-    p h (Or.inl hStructure)
+      p.withinOtherConstitutionalPowers := by
+  rcases h with ⟨_, _, _, hContent, _, _, _, _, _, _, _, _, _⟩
+  exact hContent (Or.inl hStructure)
 
 theorem section143_traditional_monarch_requires_values_and_competence
     (p : ProvincialConstitutionProcedure) (h : p.valid)
     (hMonarch : p.mayProvideForTraditionalMonarch) :
     p.section1ValuesAndChapter3Respected ∧
       p.withinSchedules4And5Competence ∧
-      p.withinOtherConstitutionalPowers :=
-  section143_permitted_alternative_content_must_respect_values_and_competence
-    p h (Or.inr hMonarch)
+      p.withinOtherConstitutionalPowers := by
+  rcases h with ⟨_, _, _, hContent, _, _, _, _, _, _, _, _, _⟩
+  exact hContent (Or.inr hMonarch)
 
 theorem section143_alternative_content_requires_section1_values
     (p : ProvincialConstitutionProcedure) (h : p.valid)
