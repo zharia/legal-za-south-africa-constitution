@@ -73,7 +73,7 @@ def main() -> None:
             fail(f"line {line}: source range outside en/06.md")
         if row["source_file"] != "en/06.md":
             fail(f"line {line}: unexpected source file")
-        expected_class = "MODELLED" if row["section"] in ("103", "104", "105", "106", "107", "108", "109", "110", "111", "112") else "PARTIAL"
+        expected_class = "MODELLED" if row["section"] in ("103", "104", "105", "106", "107", "108", "109", "110", "111", "112", "113", "114", "115") else "PARTIAL"
         if row["coverage_class"] != expected_class:
             fail(f"line {line}: expected {expected_class} for section {row['section']}, found {row['coverage_class']}")
         declarations = [d.strip() for d in row["lean_declarations"].split(";") if d.strip()]
@@ -137,6 +137,46 @@ def main() -> None:
             required = required_by_clause.get(row["clause_path"], set())
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: Section 108 election cycle clause-specific proof coverage is missing")
+        if row["section"] == "113":
+            required = {"PermanentDelegateParticipation.valid",
+                        "section113_permanent_delegates_may_attend_and_speak_but_not_vote",
+                        "section113_legislature_may_require_delegate_attendance"}
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 113 forum-specific participation proof coverage is missing")
+        if row["section"] == "114":
+            required_by_clause = {
+                "1": {"section114_legislature_may_consider_pass_amend_or_reject_bills",
+                      "section114_legislature_may_initiate_or_prepare_non_money_legislation"},
+                "1.1": {"section114_legislature_may_consider_pass_amend_or_reject_bills"},
+                "1.2": {"section114_legislature_may_initiate_or_prepare_non_money_legislation"},
+                "2": {"section114_must_provide_executive_accountability_mechanisms",
+                      "section114_oversight_covers_executive_authority_and_implementation",
+                      "section114_oversight_covers_provincial_organs_of_state"},
+                "2.1": {"section114_must_provide_executive_accountability_mechanisms"},
+                "2.2": {"section114_oversight_covers_executive_authority_and_implementation",
+                        "section114_oversight_covers_provincial_organs_of_state"},
+                "2.2.1": {"section114_oversight_covers_executive_authority_and_implementation"},
+                "2.2.2": {"section114_oversight_covers_provincial_organs_of_state"},
+            }
+            required = required_by_clause.get(row["clause_path"], set())
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 114 legislative-power or oversight proof coverage is missing")
+        if row["section"] == "115":
+            required_by_clause = {
+                "1": {"section115_legislature_and_committees_may_summon_for_evidence_or_documents",
+                      "section115_may_require_reports_from_persons_or_provincial_institutions",
+                      "section115_actual_compulsion_requires_provincial_authority_and_permitted_target",
+                      "section115_may_compel_compliance_under_limited_authority",
+                      "section115_may_receive_interested_persons_submissions"},
+                "1.1": {"section115_legislature_and_committees_may_summon_for_evidence_or_documents"},
+                "1.2": {"section115_may_require_reports_from_persons_or_provincial_institutions"},
+                "1.3": {"section115_actual_compulsion_requires_provincial_authority_and_permitted_target",
+                        "section115_may_compel_compliance_under_limited_authority"},
+                "1.4": {"section115_may_receive_interested_persons_submissions"},
+            }
+            required = required_by_clause.get(row["clause_path"], set())
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 115 summons, reports, compulsion or public-input proof coverage is missing")
         if row["section"] == "111":
             required_by_clause = {
                 "1": {"section111_speaker_and_deputy_must_be_elected_when_required"},
@@ -285,7 +325,7 @@ def main() -> None:
 
     if seen != set(index_by_key):
         fail("audit does not cover the exact indexed Chapter 6 clause set")
-    print("Validated all 288 Chapter 6 clauses: 72 modelled (Sections 103–112), 216 partial; historical-source-only.")
+    print("Validated all 288 Chapter 6 clauses: 87 modelled (Sections 103–115), 201 partial; historical-source-only.")
 
 
 if __name__ == "__main__":

@@ -2293,3 +2293,13 @@ Next canonical target: Section 104, provincial legislative authority.
 - Chapter 6 now stands at 72 MODELLED / 216 PARTIAL of 288 numbered records. Aggregate numbered-clause inventory: 870 MODELLED / 709 PARTIAL (1,579 clauses). The semantic register has 911 MODELLED / 709 PARTIAL / 80 UNASSESSED records (1,700 total).
 - Sections 111–112 remain HISTORICAL_SOURCE_ONLY. Schedule 3 procedural compliance, actual presiding authority, membership/attendance, votes cast, constitutional exceptions and the facts of any particular sitting remain external evidence or fact inputs; this is a formal model of the pinned source, not a current-law opinion.
 - Next target: Section 113 (permanent NCOP delegates' participation rights), then Sections 114–115 (provincial legislature powers and privilege).
+
+
+## 27 December 2026 — Sections 113–115 close-out
+
+- Section 113 is MODELLED: permanent NCOP delegates' attendance and speaking permissions are distinct for the legislature and committees; voting is prohibited in both forums; the legislature's power to require attendance is represented separately for each forum.
+- Section 114 is MODELLED across nine numbered records: permissive Bill consideration/pass/amend/reject power, initiation/preparation of non-money legislation, mandatory executive accountability mechanisms, and oversight of provincial executive authority/implementation and provincial organs of state.
+- Section 115 is MODELLED across five numbered records: summons for evidence on oath/affirmation or documents, report requirements, compulsion constrained to authority in provincial legislation or rules/orders and to the summons/report purposes, and receipt of petitions, representations and submissions.
+- Chapter 6 now stands at 87 MODELLED / 201 PARTIAL of 288 numbered records. Aggregate numbered-clause inventory: 885 MODELLED / 694 PARTIAL (1,579 clauses). The semantic register has 926 MODELLED / 694 PARTIAL / 80 UNASSESSED records (1,700 total).
+- Sections 113–115 remain HISTORICAL_SOURCE_ONLY. The models do not decide a particular delegate's status, the design or adequacy of accountability/oversight mechanisms, the validity or relevance of a particular summons/report, the exercise of coercive powers, or whether a particular person is interested for public-input purposes.
+- Next target: Section 116 (internal arrangements, business rules, committee structure, minority participation and proportional assistance), then Sections 117–118.
