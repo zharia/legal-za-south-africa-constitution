@@ -6015,6 +6015,57 @@ theorem section106_paid_state_service_without_exception_is_invalid :
     section106_paid_state_service_without_exception,
     section106_ordinary_eligible_witness]
 
+/-- The Premier/Executive Council exception applies even where the
+officeholder is remunerated for State appointment or service. -/
+def section106_premier_paid_state_service_exception :
+    ProvincialLegislatureMembership :=
+  { section106_ordinary_eligible_witness with
+    appointedByState := True
+    remuneratedForStateAppointmentOrService := True
+    premierOrExecutiveCouncilMember := True }
+
+theorem section106_premier_paid_state_service_exception_is_eligible :
+    section106_premier_paid_state_service_exception.eligible := by
+  simp [ProvincialLegislatureMembership.eligible,
+    ProvincialLegislatureMembership.criminalDisqualificationDoesNotApply,
+    section106_premier_paid_state_service_exception,
+    section106_ordinary_eligible_witness]
+
+/-- The second paid-State-service exception requires both compatible
+functions and a declaration of compatibility by national legislation. -/
+def section106_compatible_office_bearer_exception :
+    ProvincialLegislatureMembership :=
+  { section106_ordinary_eligible_witness with
+    inServiceOfState := True
+    remuneratedForStateAppointmentOrService := True
+    compatibleOfficeFunctions := True
+    compatibleOfficeDeclaredByNationalLegislation := True }
+
+theorem section106_compatible_office_bearer_exception_is_eligible :
+    section106_compatible_office_bearer_exception.eligible := by
+  simp [ProvincialLegislatureMembership.eligible,
+    ProvincialLegislatureMembership.criminalDisqualificationDoesNotApply,
+    section106_compatible_office_bearer_exception,
+    section106_ordinary_eligible_witness]
+
+theorem section106_national_assembly_membership_is_incompatible
+    (m : ProvincialLegislatureMembership) (h : m.eligible) :
+    ¬ m.nationalAssemblyMember := by
+  intro hMember
+  exact h.2.2.1 (Or.inl hMember)
+
+theorem section106_permanent_ncop_delegation_is_incompatible
+    (m : ProvincialLegislatureMembership) (h : m.eligible) :
+    ¬ m.permanentNCOPDelegate := by
+  intro hDelegate
+  exact h.2.2.1 (Or.inr (Or.inl hDelegate))
+
+theorem section106_municipal_council_membership_is_incompatible
+    (m : ProvincialLegislatureMembership) (h : m.eligible) :
+    ¬ m.municipalCouncillor := by
+  intro hCouncillor
+  exact h.2.2.1 (Or.inr (Or.inr hCouncillor))
+
 /-- The candidacy exception permits a person disqualified only by the
 paid-State-service limb to stand, subject to national-law conditions. -/
 theorem section106_paid_state_service_candidate_exception_is_permitted :
