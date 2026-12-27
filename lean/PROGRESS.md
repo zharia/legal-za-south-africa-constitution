@@ -10738,3 +10738,10 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 - The existing model measured the 14-day dissolution effect from an unspecified event and represented set-aside as an unqualified Boolean. The enacted text measures the period from receipt of the notice by the Municipal Council and identifies the responsible Cabinet member or the Council as the actors able to set aside the dissolution.
 - Replaced the ambiguous elapsed-time field with `daysFromMunicipalCouncilReceiptUntilDissolutionEffective`; the validity predicate now ties the set-aside flag to one of the two named actors. Added projection theorems for the receipt-based clock and authorised actor.
 - Updated the three affected clause-audit proof traces, their validator requirements and the matching remediation-queue entries. The clauses remain PARTIAL pending exact-head CI and broader Section 139 closure review.
+
+
+### Section 139(5) recovery-plan trigger decomposition
+
+- Replaced the collapsed financial-crisis/material-breach flag with distinct predicates for a crisis in municipal financial affairs, a serious or persistent material breach, and the subject of that breach (basic services or financial commitments). The admission-of-inability route is now separate and carries its own subject-matter condition.
+- Added an explicit disjunction for the two constitutional routes, a positive admission-route witness, and countermodels showing that a financial crisis without the requisite breach and an admission outside the specified subject matter do not trigger subsection (5).
+- Updated the audit proof traces for clauses 5, 5.1, 5.1.1, 5.1.2, 6 and 7; strengthened the Chapter 6 validator and synchronised the corresponding remediation-queue entries. Section 139 remains PARTIAL pending successful exact-head CI and the remaining boundary/route review.
