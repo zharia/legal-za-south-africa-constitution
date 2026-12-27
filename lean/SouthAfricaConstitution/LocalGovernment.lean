@@ -2298,6 +2298,223 @@ theorem section155_provincial_law_determines_municipality_types
   rcases h with ⟨_, _, _, _, _, _, hProvincialLaw, _, _, _⟩
   exact hProvincialLaw
 
+/-- Section 155(1): concrete witnesses preserve the distinct authority
+arrangements for categories A, B and C. -/
+def section155_category_a_definition : MunicipalityCategoryDefinition where
+  category := .categoryA
+  hasExclusiveAuthority := True
+  sharesAuthorityWithCategoryC := False
+  categoryCAuthorityCoversMultipleMunicipalities := False
+
+theorem section155_category_a_definition_is_valid :
+    section155_category_a_definition.valid := by
+  simp [MunicipalityCategoryDefinition.valid, section155_category_a_definition]
+
+def section155_category_b_definition : MunicipalityCategoryDefinition where
+  category := .categoryB
+  hasExclusiveAuthority := False
+  sharesAuthorityWithCategoryC := True
+  categoryCAuthorityCoversMultipleMunicipalities := False
+
+theorem section155_category_b_definition_is_valid :
+    section155_category_b_definition.valid := by
+  simp [MunicipalityCategoryDefinition.valid, section155_category_b_definition]
+
+def section155_category_c_definition : MunicipalityCategoryDefinition where
+  category := .categoryC
+  hasExclusiveAuthority := False
+  sharesAuthorityWithCategoryC := False
+  categoryCAuthorityCoversMultipleMunicipalities := True
+
+theorem section155_category_c_definition_is_valid :
+    section155_category_c_definition.valid := by
+  simp [MunicipalityCategoryDefinition.valid, section155_category_c_definition]
+
+def section155_category_a_without_exclusive_authority : MunicipalityCategoryDefinition :=
+  { section155_category_a_definition with hasExclusiveAuthority := False }
+
+theorem section155_category_a_without_exclusive_authority_is_invalid :
+    ¬ section155_category_a_without_exclusive_authority.valid := by
+  simp [MunicipalityCategoryDefinition.valid,
+    section155_category_a_without_exclusive_authority,
+    section155_category_a_definition]
+
+def section155_category_b_without_shared_authority : MunicipalityCategoryDefinition :=
+  { section155_category_b_definition with sharesAuthorityWithCategoryC := False }
+
+theorem section155_category_b_without_shared_authority_is_invalid :
+    ¬ section155_category_b_without_shared_authority.valid := by
+  simp [MunicipalityCategoryDefinition.valid,
+    section155_category_b_without_shared_authority,
+    section155_category_b_definition]
+
+def section155_category_c_without_multi_municipality_area : MunicipalityCategoryDefinition :=
+  { section155_category_c_definition with
+    categoryCAuthorityCoversMultipleMunicipalities := False }
+
+theorem section155_category_c_without_multi_municipality_area_is_invalid :
+    ¬ section155_category_c_without_multi_municipality_area.valid := by
+  simp [MunicipalityCategoryDefinition.valid,
+    section155_category_c_without_multi_municipality_area,
+    section155_category_c_definition]
+
+/-- A positive model of the full Section 155(2)–(6) establishment
+framework. Each component is kept distinct so the audit can trace the
+national and provincial allocations separately. -/
+def section155_compliant_establishment_framework : MunicipalEstablishmentFramework where
+  nationalLawDefinesMunicipalityTypesByCategory := True
+  nationalLawSetsCategoryAOrBAndCThresholds := True
+  independentBoundaryAuthorityEstablishedByNationalLaw := True
+  nationalLawProvidesBAndCPowerDivision := True
+  bAndCPowerDivisionSubjectToSection229 := True
+  subsection3LegislationTakesIntoAccountEquitableAndSustainableServices := True
+  provincialLawDeterminesMunicipalityTypes := True
+  provinceEstablishesMunicipalitiesUnderNationalFramework := True
+  provincialMonitoringAndSupportProvided := True
+  provincialCapacityDevelopmentPromoted := True
+
+theorem section155_compliant_establishment_framework_is_valid :
+    section155_compliant_establishment_framework.valid := by
+  simp [MunicipalEstablishmentFramework.valid,
+    section155_compliant_establishment_framework]
+
+def section155_national_types_not_defined :=
+  { section155_compliant_establishment_framework with
+    nationalLawDefinesMunicipalityTypesByCategory := False }
+
+theorem section155_national_types_not_defined_is_invalid :
+    ¬ section155_national_types_not_defined.valid := by
+  simp [MunicipalEstablishmentFramework.valid,
+    section155_national_types_not_defined,
+    section155_compliant_establishment_framework]
+
+def section155_category_thresholds_not_established :=
+  { section155_compliant_establishment_framework with
+    nationalLawSetsCategoryAOrBAndCThresholds := False }
+
+theorem section155_category_thresholds_not_established_is_invalid :
+    ¬ section155_category_thresholds_not_established.valid := by
+  simp [MunicipalEstablishmentFramework.valid,
+    section155_category_thresholds_not_established,
+    section155_compliant_establishment_framework]
+
+def section155_independent_boundary_authority_not_established :=
+  { section155_compliant_establishment_framework with
+    independentBoundaryAuthorityEstablishedByNationalLaw := False }
+
+theorem section155_independent_boundary_authority_not_established_is_invalid :
+    ¬ section155_independent_boundary_authority_not_established.valid := by
+  simp [MunicipalEstablishmentFramework.valid,
+    section155_independent_boundary_authority_not_established,
+    section155_compliant_establishment_framework]
+
+def section155_b_c_power_division_not_provided :=
+  { section155_compliant_establishment_framework with
+    nationalLawProvidesBAndCPowerDivision := False }
+
+theorem section155_b_c_power_division_not_provided_is_invalid :
+    ¬ section155_b_c_power_division_not_provided.valid := by
+  simp [MunicipalEstablishmentFramework.valid,
+    section155_b_c_power_division_not_provided,
+    section155_compliant_establishment_framework]
+
+def section155_b_c_power_division_not_subject_to_section229 :=
+  { section155_compliant_establishment_framework with
+    bAndCPowerDivisionSubjectToSection229 := False }
+
+theorem section155_b_c_power_division_not_subject_to_section229_is_invalid :
+    ¬ section155_b_c_power_division_not_subject_to_section229.valid := by
+  simp [MunicipalEstablishmentFramework.valid,
+    section155_b_c_power_division_not_subject_to_section229,
+    section155_compliant_establishment_framework]
+
+def section155_subsection3_omits_service_equity :=
+  { section155_compliant_establishment_framework with
+    subsection3LegislationTakesIntoAccountEquitableAndSustainableServices := False }
+
+theorem section155_subsection3_omits_service_equity_is_invalid :
+    ¬ section155_subsection3_omits_service_equity.valid := by
+  simp [MunicipalEstablishmentFramework.valid,
+    section155_subsection3_omits_service_equity,
+    section155_compliant_establishment_framework]
+
+def section155_provincial_types_not_determined :=
+  { section155_compliant_establishment_framework with
+    provincialLawDeterminesMunicipalityTypes := False }
+
+theorem section155_provincial_types_not_determined_is_invalid :
+    ¬ section155_provincial_types_not_determined.valid := by
+  simp [MunicipalEstablishmentFramework.valid,
+    section155_provincial_types_not_determined,
+    section155_compliant_establishment_framework]
+
+def section155_province_does_not_establish_municipalities :=
+  { section155_compliant_establishment_framework with
+    provinceEstablishesMunicipalitiesUnderNationalFramework := False }
+
+theorem section155_province_does_not_establish_municipalities_is_invalid :
+    ¬ section155_province_does_not_establish_municipalities.valid := by
+  simp [MunicipalEstablishmentFramework.valid,
+    section155_province_does_not_establish_municipalities,
+    section155_compliant_establishment_framework]
+
+def section155_provincial_monitoring_not_provided :=
+  { section155_compliant_establishment_framework with
+    provincialMonitoringAndSupportProvided := False }
+
+theorem section155_provincial_monitoring_not_provided_is_invalid :
+    ¬ section155_provincial_monitoring_not_provided.valid := by
+  simp [MunicipalEstablishmentFramework.valid,
+    section155_provincial_monitoring_not_provided,
+    section155_compliant_establishment_framework]
+
+def section155_provincial_capacity_development_not_promoted :=
+  { section155_compliant_establishment_framework with
+    provincialCapacityDevelopmentPromoted := False }
+
+theorem section155_provincial_capacity_development_not_promoted_is_invalid :
+    ¬ section155_provincial_capacity_development_not_promoted.valid := by
+  simp [MunicipalEstablishmentFramework.valid,
+    section155_provincial_capacity_development_not_promoted,
+    section155_compliant_establishment_framework]
+
+/-- Section 155(7) is a permission with bounded subject matter, purpose,
+and regulatory object; national exercise additionally observes section 44. -/
+def section155_valid_national_executive_authority_regulation :
+    MunicipalExecutiveAuthorityRegulation where
+  sphere := .nationalGovernment
+  matterListedInSchedules4And5 := True
+  aimsToEnsureEffectiveMunicipalFunctionPerformance := True
+  regulatesExerciseOfMunicipalExecutiveAuthorityUnderSection156_1 := True
+  legislativeRegulatoryAuthorityExists := True
+  executiveRegulatoryAuthorityExists := True
+  nationalRegulationWithinSection44 := True
+
+theorem section155_valid_national_executive_authority_regulation_is_permitted :
+    section155_valid_national_executive_authority_regulation.permitted := by
+  simp [MunicipalExecutiveAuthorityRegulation.permitted,
+    section155_valid_national_executive_authority_regulation]
+
+def section155_regulation_outside_schedules4_and5 :=
+  { section155_valid_national_executive_authority_regulation with
+    matterListedInSchedules4And5 := False }
+
+theorem section155_regulation_outside_schedules4_and5_is_not_permitted :
+    ¬ section155_regulation_outside_schedules4_and5.permitted := by
+  simp [MunicipalExecutiveAuthorityRegulation.permitted,
+    section155_regulation_outside_schedules4_and5,
+    section155_valid_national_executive_authority_regulation]
+
+def section155_national_regulation_not_subject_to_section44 :=
+  { section155_valid_national_executive_authority_regulation with
+    nationalRegulationWithinSection44 := False }
+
+theorem section155_national_regulation_not_subject_to_section44_is_not_permitted :
+    ¬ section155_national_regulation_not_subject_to_section44.permitted := by
+  simp [MunicipalExecutiveAuthorityRegulation.permitted,
+    section155_national_regulation_not_subject_to_section44,
+    section155_valid_national_executive_authority_regulation]
+
 /-- Section 156: a municipality must satisfy the competence condition
 associated with the selected Schedule or legislative-assignment basis. -/
 theorem section156_requires_selected_competence_basis
