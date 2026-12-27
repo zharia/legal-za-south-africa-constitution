@@ -1551,6 +1551,141 @@ theorem section173_power_without_current_exercise_is_valid :
     InherentJudicialPower.exerciseCompliant,
     section173_power_without_current_exercise]
 
+
+/-- The amended section 173 names exactly these three courts. The finite
+type prevents the inherent power from being attributed to an unlisted court. -/
+inductive Section173Court where
+  | constitutionalCourt
+  | supremeCourtOfAppeal
+  | highCourt
+  deriving DecidableEq, Repr
+
+/-- One court's section 173 authority and its two distinct powers. The
+interests-of-justice condition applies when either power is exercised. -/
+structure Section173Authority where
+  court : Section173Court
+  protectsAndRegulatesOwnProcess : Prop
+  developsCommonLaw : Prop
+  interestsOfJusticeConsidered : Prop
+
+def Section173Authority.valid (a : Section173Authority) : Prop :=
+  a.court = .constitutionalCourt ∨
+  a.court = .supremeCourtOfAppeal ∨
+  a.court = .highCourt
+
+def Section173Authority.exerciseCompliant (a : Section173Authority) : Prop :=
+  (a.protectsAndRegulatesOwnProcess ∨ a.developsCommonLaw) →
+    a.interestsOfJusticeConsidered
+
+theorem section173_authority_is_limited_to_three_named_courts
+    (a : Section173Authority) (h : a.valid) :
+    a.court = .constitutionalCourt ∨
+    a.court = .supremeCourtOfAppeal ∨
+    a.court = .highCourt := h
+
+theorem section173_process_regulation_requires_interests_of_justice
+    (a : Section173Authority) (h : a.exerciseCompliant)
+    (hExercises : a.protectsAndRegulatesOwnProcess) :
+    a.interestsOfJusticeConsidered :=
+  h (Or.inl hExercises)
+
+theorem section173_common_law_development_requires_interests_of_justice
+    (a : Section173Authority) (h : a.exerciseCompliant)
+    (hDevelops : a.developsCommonLaw) :
+    a.interestsOfJusticeConsidered :=
+  h (Or.inr hDevelops)
+
+theorem section173_either_inherent_power_requires_interests_of_justice
+    (a : Section173Authority) (h : a.exerciseCompliant)
+    (hExercises : a.protectsAndRegulatesOwnProcess ∨ a.developsCommonLaw) :
+    a.interestsOfJusticeConsidered := h hExercises
+
+/-- The Constitutional Court, SCA and High Court each receive a separate
+positive authority witness. Possession does not require current exercise. -/
+def section173_constitutional_court_authority : Section173Authority where
+  court := .constitutionalCourt
+  protectsAndRegulatesOwnProcess := False
+  developsCommonLaw := False
+  interestsOfJusticeConsidered := False
+
+def section173_supreme_court_of_appeal_authority : Section173Authority where
+  court := .supremeCourtOfAppeal
+  protectsAndRegulatesOwnProcess := False
+  developsCommonLaw := False
+  interestsOfJusticeConsidered := False
+
+def section173_high_court_authority : Section173Authority where
+  court := .highCourt
+  protectsAndRegulatesOwnProcess := False
+  developsCommonLaw := False
+  interestsOfJusticeConsidered := False
+
+theorem section173_constitutional_court_has_inherent_authority :
+    section173_constitutional_court_authority.valid := by
+  simp [Section173Authority.valid, section173_constitutional_court_authority]
+
+theorem section173_supreme_court_of_appeal_has_inherent_authority :
+    section173_supreme_court_of_appeal_authority.valid := by
+  simp [Section173Authority.valid, section173_supreme_court_of_appeal_authority]
+
+theorem section173_high_court_has_inherent_authority :
+    section173_high_court_authority.valid := by
+  simp [Section173Authority.valid, section173_high_court_authority]
+
+/-- A court may exercise the process-regulation power when the interests
+of justice are considered. -/
+def section173_process_regulation_with_justice : Section173Authority where
+  court := .constitutionalCourt
+  protectsAndRegulatesOwnProcess := True
+  developsCommonLaw := False
+  interestsOfJusticeConsidered := True
+
+theorem section173_process_regulation_with_justice_is_compliant :
+    section173_process_regulation_with_justice.valid ∧
+      section173_process_regulation_with_justice.exerciseCompliant := by
+  simp [Section173Authority.valid, Section173Authority.exerciseCompliant,
+    section173_process_regulation_with_justice]
+
+/-- A court may exercise the common-law-development power when the
+interests of justice are considered. -/
+def section173_common_law_development_with_justice : Section173Authority where
+  court := .supremeCourtOfAppeal
+  protectsAndRegulatesOwnProcess := False
+  developsCommonLaw := True
+  interestsOfJusticeConsidered := True
+
+theorem section173_common_law_development_with_justice_is_compliant :
+    section173_common_law_development_with_justice.valid ∧
+      section173_common_law_development_with_justice.exerciseCompliant := by
+  simp [Section173Authority.valid, Section173Authority.exerciseCompliant,
+    section173_common_law_development_with_justice]
+
+/-- The interests-of-justice condition is not optional when a listed court
+exercises the process-regulation power. -/
+def section173_process_regulation_without_justice : Section173Authority where
+  court := .highCourt
+  protectsAndRegulatesOwnProcess := True
+  developsCommonLaw := False
+  interestsOfJusticeConsidered := False
+
+theorem section173_process_regulation_without_justice_is_invalid :
+    ¬ section173_process_regulation_without_justice.exerciseCompliant := by
+  simp [Section173Authority.exerciseCompliant,
+    section173_process_regulation_without_justice]
+
+/-- The interests-of-justice condition is not optional when a listed court
+exercises the common-law-development power. -/
+def section173_common_law_development_without_justice : Section173Authority where
+  court := .highCourt
+  protectsAndRegulatesOwnProcess := False
+  developsCommonLaw := True
+  interestsOfJusticeConsidered := False
+
+theorem section173_common_law_development_without_justice_is_invalid :
+    ¬ section173_common_law_development_without_justice.exerciseCompliant := by
+  simp [Section173Authority.exerciseCompliant,
+    section173_common_law_development_without_justice]
+
 /-- Section 174(4)(a): the Judicial Service Commission's initial list
 contains exactly three more names than the number of Constitutional Court
 appointments to be made. This is an arithmetic constraint, not merely the
