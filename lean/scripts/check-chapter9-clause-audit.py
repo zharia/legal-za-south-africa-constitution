@@ -174,8 +174,63 @@ def main() -> None:
             required = required_by_clause.get(row["clause_path"], set())
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: Section 188 clause {row['clause_path']} is missing its audit remit, discretionary gateway or reporting proof set")
+        elif row["section"] == "190":
+            if row["coverage_class"] != "MODELLED":
+                fail(f"line {line}: Section 190 must be MODELLED with election-management, fairness and deadline proofs")
+            required_by_clause = {
+                "1": {"ElectoralCommissionFunctions.fullCompliance", "section190_complete_election_deadline_witness", "section190_election_management_and_fairness", "section190_result_deadline_is_integrated_with_election_duty", "section190_election_management_is_mandatory", "section190_free_and_fair_quality_is_mandatory", "section190_results_must_be_declared_within_period", "section190_result_period_must_be_prescribed", "section190_results_must_meet_prescribed_period", "section190_election_duty_alone_does_not_validate_unreasonable_period"},
+                "1.1": {"ElectoralCommissionFunctions.compliant", "section190_election_management_and_fairness", "section190_election_management_is_mandatory"},
+                "1.2": {"ElectoralCommissionFunctions.compliant", "section190_election_management_and_fairness", "section190_free_and_fair_quality_is_mandatory"},
+                "1.3": {"ElectoralCommissionFunctions.fullCompliance", "ElectoralCommissionResultDeadline.valid", "section190_result_deadline", "section190_result_deadline_is_integrated_with_election_duty", "section190_complete_election_deadline_witness", "section190_election_duty_alone_does_not_validate_unreasonable_period", "section190_result_period_must_be_prescribed", "section190_results_must_meet_prescribed_period"},
+                "2": {"ElectoralCommissionFunctions.additionalPowersRule", "section190_additional_statutory_powers", "section190_prescribed_additional_powers_must_be_given_effect"},
+            }
+            required = required_by_clause.get(row["clause_path"], set())
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 190 clause {row['clause_path']} is missing its election or result-deadline proof set")
+        elif row["section"] == "193":
+            if row["coverage_class"] != "MODELLED":
+                fail(f"line {line}: Section 193 must be MODELLED with appointment, qualification and Assembly-threshold proofs")
+            required_by_clause = {
+                "1": {"Chapter9AppointmentQualifications.valid", "section193_baseline_qualifications", "section193_additional_qualification_is_conditional", "section193_citizenship_is_mandatory", "section193_fit_and_proper_status_is_mandatory"},
+                "1.1": {"Chapter9AppointmentQualifications.valid", "section193_baseline_qualifications", "section193_citizenship_is_mandatory"},
+                "1.2": {"Chapter9AppointmentQualifications.valid", "section193_baseline_qualifications", "section193_fit_and_proper_status_is_mandatory"},
+                "1.3": {"Chapter9AppointmentQualifications.valid", "section193_additional_qualification_is_conditional", "section193_prescribed_qualification_must_be_met"},
+                "2": {"CommissionAppointmentRepresentation.valid", "section193_commission_representation_consideration", "section193_both_representation_factors_must_be_considered", "section193_race_composition_must_be_considered", "section193_gender_composition_must_be_considered"},
+                "3": {"AuditorGeneralAppointmentQualifications.valid", "section193_ag_specialist_due_regard", "section193_ag_specialist_appointment_is_valid", "section193_ag_specialist_due_regard_is_required"},
+                "4": {"Section193PresidentialAppointments.valid", "section193_five_presidential_appointment_targets_are_distinct", "section193_all_five_named_appointments_follow_assembly_recommendation", "NationalAssemblyAppointmentRecommendation.valid", "section193_proportional_nomination_and_presidential_appointment"},
+                "4.1": {"Section193PresidentialAppointments.valid", "section193_human_rights_commission_is_presidential_appointment_target", "section193_all_five_named_appointments_follow_assembly_recommendation"},
+                "4.2": {"Section193PresidentialAppointments.valid", "section193_gender_equality_commission_is_presidential_appointment_target", "section193_all_five_named_appointments_follow_assembly_recommendation"},
+                "4.3": {"Section193PresidentialAppointments.valid", "section193_electoral_commission_is_presidential_appointment_target", "section193_all_five_named_appointments_follow_assembly_recommendation"},
+                "5": {"NationalAssemblyAppointmentRecommendation.valid", "section193_appointment_thresholds", "section193_proportional_nomination_and_presidential_appointment", "section193_civil_society_involvement_is_permissive"},
+                "5.1": {"NationalAssemblyAppointmentRecommendation.valid", "section193_proportional_nomination_and_presidential_appointment", "section193_proportional_committee_nomination_is_required"},
+                "5.2": {"NationalAssemblyAppointmentRecommendation.thresholdMet", "section193_appointment_thresholds", "section193_recommendation_without_civil_society_requirement.valid", "section193_commission_member_majority_threshold_is_sufficient", "section193_overcount_does_not_meet_threshold", "section193_zero_member_assembly_does_not_meet_threshold"},
+                "5.2.1": {"NationalAssemblyAppointmentRecommendation.thresholdMet", "section193_appointment_thresholds", "section193_recommendation_without_civil_society_requirement.valid", "section193_overcount_does_not_meet_threshold", "section193_zero_member_assembly_does_not_meet_threshold"},
+                "5.2.2": {"NationalAssemblyAppointmentRecommendation.thresholdMet", "section193_appointment_thresholds", "section193_commission_member_majority_threshold_is_sufficient", "section193_commission_member_exact_half_is_insufficient"},
+                "6": {"NationalAssemblyAppointmentRecommendation.valid", "section193_civil_society_involvement_is_permissive"},
+            }
+            required = required_by_clause.get(row["clause_path"], set())
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 193 clause {row['clause_path']} is missing its appointment or threshold proof set")
+        elif row["section"] == "194":
+            if row["coverage_class"] != "MODELLED":
+                fail(f"line {line}: Section 194 must be MODELLED with removal-ground, Assembly-threshold and presidential-action proofs")
+            required_by_clause = {
+                "1": {"Chapter9Removal.valid", "section194_removal_grounds_and_finding", "section194_all_three_textual_grounds_are_representable", "section194_resolution_requires_committee_finding", "section194_committee_finding_must_match_ground", "section194_committee_finding_must_be_on_specified_ground"},
+                "1.1": {"Chapter9Removal.valid", "section194_all_three_textual_grounds_are_representable"},
+                "1.2": {"Chapter9Removal.valid", "section194_removal_grounds_and_finding", "section194_resolution_requires_committee_finding", "section194_committee_finding_must_match_ground", "section194_committee_finding_must_be_on_specified_ground"},
+                "1.3": {"Chapter9Removal.valid", "section194_removal_grounds_and_finding", "section194_presidential_removal_is_mandatory_after_resolution", "section194_president_cannot_remove_without_resolution"},
+                "2": {"Chapter9Removal.valid", "section194_removal_vote_thresholds", "section194_office_specific_vote_boundaries", "section194_overcount_removal_is_invalid", "section194_zero_member_removal_is_invalid"},
+                "2.1": {"Chapter9Removal.valid", "section194_removal_vote_thresholds", "section194_public_protector_two_thirds_witness", "section194_public_protector_below_two_thirds"},
+                "2.2": {"Chapter9Removal.valid", "section194_removal_vote_thresholds", "section194_commission_member_majority_witness", "section194_commission_member_not_majority"},
+                "3": {"Chapter9Removal.valid", "section194_presidential_suspension_and_removal", "section194_suspension_can_precede_assembly_resolution", "section194_suspension_is_not_compulsory", "section194_presidential_removal_is_mandatory_after_resolution", "section194_president_cannot_remove_without_resolution"},
+                "3.1": {"Chapter9Removal.valid", "section194_suspension_can_precede_assembly_resolution", "section194_suspension_is_not_compulsory", "section194_suspension_requires_started_proceedings"},
+                "3.2": {"Chapter9Removal.valid", "section194_presidential_suspension_and_removal", "section194_presidential_removal_is_mandatory_after_resolution", "section194_president_cannot_remove_without_resolution"},
+            }
+            required = required_by_clause.get(row["clause_path"], set())
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 194 clause {row['clause_path']} is missing its removal or presidential-action proof set")
         elif row["coverage_class"] != "PARTIAL":
-            fail(f"line {line}: Chapter 9 records after Section 188 must remain PARTIAL until their own clause review")
+            fail(f"line {line}: Chapter 9 records after Section 194 must remain PARTIAL until their own clause review")
         if row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
             fail(f"line {line}: audit must not claim current-law currency")
         if not row["operative_rule_assessment"].strip() or not row["unresolved_gap"].strip():
