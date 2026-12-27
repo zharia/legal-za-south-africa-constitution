@@ -1970,3 +1970,7 @@ Section 223 is now MODELLED at source-bounded textual scope. Its model separates
 ## Section 224 handoff — Reserve Bank primary object
 
 Section 224's two numbered clauses are now MODELLED at source-bounded textual scope. The primary object retains both currency-value protection and balanced/sustainable growth. The independence requirement is expressly tied to pursuit of that object, and regular consultation with the responsible Cabinet member is a separate conjunct. Added a compliant witness and five independent countermodels. Audit, queue, canonical register, generator and report are synchronised. All legal-currency statuses remain HISTORICAL_SOURCE_ONLY. Chapter 13: 76 MODELLED / 36 PARTIAL; aggregate: 706 MODELLED / 914 PARTIAL / 80 UNASSESSED. Next target: Section 225.
+
+## Section 225 handoff — Reserve Bank powers and functions
+
+The unnumbered Section 225 provision now explicitly models the Bank's powers and functions, the customary central-bank scope, determination by Act of Parliament, and exercise/performance subject to statutory conditions. Added a compliant witness, projection theorem and three independent countermodels. Updated unnumbered-source reconciliation U103. Legal currency and statutory/current practice remain HISTORICAL_SOURCE_ONLY. Next target: Section 226, whose numbered clause records remain PARTIAL.
