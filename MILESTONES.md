@@ -5418,3 +5418,10 @@ Sections 213, 214 and 217 were advanced to MODELLED across 25 numbered clause re
 - Added a compliant witness, a joint projection theorem and independent omission countermodels for each required recipient.
 - Updated unnumbered-source reconciliation U102; it remains HISTORICAL_SOURCE_ONLY.
 - Next target: Section 223. Exact-head integrated CI pending.
+
+## 27 December 2026 — Section 223 source-bounded completion
+
+- Formalised the South African Reserve Bank's identity, status as the Republic's central bank and regulation by Act of Parliament.
+- Added a positive witness and three independent negative boundary cases.
+- Updated Chapter 13 audit, remediation, canonical coverage, generator and report. Legal currency remains HISTORICAL_SOURCE_ONLY.
+- Chapter 13: 74 MODELLED / 38 PARTIAL. Aggregate: 704 MODELLED / 916 PARTIAL / 80 UNASSESSED. Next target: Section 224; exact-head CI pending.
