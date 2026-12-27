@@ -37,7 +37,7 @@ This report distinguishes source indexing from semantic legal review.
 
 | Status | Clause/text records |
 |---|---:|
-| MODELLED | 885 |
+| MODELLED | 896 |
 | PARTIAL | 724 |
 | UNASSESSED | 80 |
 
