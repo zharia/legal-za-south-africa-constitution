@@ -1974,6 +1974,7 @@ structure ActingJudicialAppointment where
   appointmentToOtherCourt : Prop
   ministerHasAuthorityToAppointActingJudge : Prop
   seniorJudgeConsulted : Prop
+  otherCourtAppointmentNeedExists : Prop
 
 def ActingJudicialAppointment.valid
     (a : ActingJudicialAppointment) : Prop :=
@@ -1986,7 +1987,10 @@ def ActingJudicialAppointment.valid
   (a.appointmentToActingDeputyChiefJustice →
     a.actingDeputyChiefJusticeAppointeeWasAppointedUnderSection174_4) ∧
   (a.appointmentToOtherCourt →
-    a.ministerHasAuthorityToAppointActingJudge ∧ a.seniorJudgeConsulted)
+    a.ministerHasAuthorityToAppointActingJudge ∧ a.seniorJudgeConsulted) ∧
+  (a.otherCourtAppointmentNeedExists →
+    a.appointmentToOtherCourt ∧ a.ministerHasAuthorityToAppointActingJudge ∧
+      a.seniorJudgeConsulted)
 
 def section175_acting_constitutional_court_judge_without_s1744_status :
     ActingJudicialAppointment where
@@ -2000,6 +2004,7 @@ def section175_acting_constitutional_court_judge_without_s1744_status :
   appointmentToOtherCourt := False
   ministerHasAuthorityToAppointActingJudge := False
   seniorJudgeConsulted := False
+  otherCourtAppointmentNeedExists := False
 
 theorem section175_acting_constitutional_court_judge_has_no_s1744_rank_condition :
     section175_acting_constitutional_court_judge_without_s1744_status.valid ∧
@@ -2019,6 +2024,7 @@ def section175_acting_deputy_without_s1744_status :
   appointmentToOtherCourt := False
   ministerHasAuthorityToAppointActingJudge := False
   seniorJudgeConsulted := False
+  otherCourtAppointmentNeedExists := False
 
 theorem section175_acting_deputy_without_s1744_status_is_invalid :
     ¬ section175_acting_deputy_without_s1744_status.valid := by
@@ -2037,6 +2043,7 @@ def section175_acting_deputy_with_s1744_status :
   appointmentToOtherCourt := False
   ministerHasAuthorityToAppointActingJudge := False
   seniorJudgeConsulted := False
+  otherCourtAppointmentNeedExists := False
 
 theorem section175_acting_deputy_with_s1744_status_is_valid :
     section175_acting_deputy_with_s1744_status.valid := by
@@ -2055,6 +2062,7 @@ def section175_presidential_authority_without_appointment :
   appointmentToOtherCourt := False
   ministerHasAuthorityToAppointActingJudge := False
   seniorJudgeConsulted := False
+  otherCourtAppointmentNeedExists := False
 
 theorem section175_presidential_appointment_power_is_not_a_duty :
     section175_presidential_authority_without_appointment.valid ∧
@@ -2079,6 +2087,7 @@ def section175_president_does_not_exercise_discretion :
   appointmentToOtherCourt := False
   ministerHasAuthorityToAppointActingJudge := False
   seniorJudgeConsulted := False
+  otherCourtAppointmentNeedExists := False
 
 theorem section175_presidential_power_is_not_a_duty :
     section175_president_does_not_exercise_discretion.valid := by
@@ -2097,6 +2106,7 @@ def section175_acting_senior_appointment_without_vacancy :
   appointmentToOtherCourt := False
   ministerHasAuthorityToAppointActingJudge := False
   seniorJudgeConsulted := False
+  otherCourtAppointmentNeedExists := False
 
 theorem section175_senior_appointment_without_vacancy_or_absence_is_invalid :
     ¬ section175_acting_senior_appointment_without_vacancy.valid := by
@@ -2115,6 +2125,7 @@ def section175_other_court_acting_judge :
   appointmentToOtherCourt := True
   ministerHasAuthorityToAppointActingJudge := True
   seniorJudgeConsulted := True
+  otherCourtAppointmentNeedExists := True
 
 theorem section175_other_court_acting_judge_is_valid :
     section175_other_court_acting_judge.valid := by
@@ -2132,8 +2143,9 @@ def section175_other_court_authority_without_appointment :
   appointmentToOtherCourt := False
   ministerHasAuthorityToAppointActingJudge := True
   seniorJudgeConsulted := False
+  otherCourtAppointmentNeedExists := False
 
-theorem section175_other_court_appointment_power_is_not_a_duty :
+theorem section175_no_other_court_appointment_need_is_valid :
     section175_other_court_authority_without_appointment.valid ∧
       section175_other_court_authority_without_appointment.ministerHasAuthorityToAppointActingJudge ∧
       ¬ section175_other_court_authority_without_appointment.appointmentToOtherCourt := by
@@ -2156,6 +2168,7 @@ def section175_senior_appointment_without_recommendation :
   appointmentToOtherCourt := False
   ministerHasAuthorityToAppointActingJudge := False
   seniorJudgeConsulted := False
+  otherCourtAppointmentNeedExists := False
 
 theorem section175_senior_appointment_without_recommendation_is_invalid :
     ¬ section175_senior_appointment_without_recommendation.valid := by
@@ -2174,6 +2187,7 @@ def section175_senior_appointment_without_chief_justice_concurrence :
   appointmentToOtherCourt := False
   ministerHasAuthorityToAppointActingJudge := False
   seniorJudgeConsulted := False
+  otherCourtAppointmentNeedExists := False
 
 theorem section175_senior_appointment_without_chief_justice_concurrence_is_invalid :
     ¬ section175_senior_appointment_without_chief_justice_concurrence.valid := by
@@ -2192,6 +2206,7 @@ def section175_other_court_appointment_without_senior_judge_consultation :
   appointmentToOtherCourt := True
   ministerHasAuthorityToAppointActingJudge := True
   seniorJudgeConsulted := False
+  otherCourtAppointmentNeedExists := True
 
 theorem section175_other_court_appointment_without_senior_judge_consultation_is_invalid :
     ¬ section175_other_court_appointment_without_senior_judge_consultation.valid := by
@@ -2210,6 +2225,7 @@ def section175_other_court_appointment_without_ministerial_authority :
   appointmentToOtherCourt := True
   ministerHasAuthorityToAppointActingJudge := False
   seniorJudgeConsulted := True
+  otherCourtAppointmentNeedExists := True
 
 theorem section175_other_court_appointment_without_ministerial_authority_is_invalid :
     ¬ section175_other_court_appointment_without_ministerial_authority.valid := by
@@ -3912,6 +3928,16 @@ theorem section175_other_court_acting_appointment_conditions
     (hOther : a.appointmentToOtherCourt) :
     a.ministerHasAuthorityToAppointActingJudge ∧ a.seniorJudgeConsulted := by
   exact h.2.2.2 hOther
+
+/-- Section 175(2) uses mandatory language. When the factual need for an
+acting appointment to another court exists, the justice Cabinet member must
+make the appointment after consulting that court's senior judge. The model
+keeps the factual need separate from the constitutional duty. -/
+theorem section175_other_court_must_appoint_after_consultation
+    (a : ActingJudicialAppointment) (h : a.valid)
+    (hNeed : a.otherCourtAppointmentNeedExists) :
+    a.appointmentToOtherCourt ∧ a.ministerHasAuthorityToAppointActingJudge ∧
+      a.seniorJudgeConsulted := h.2.2.2.2 hNeed
 
 /-- Section 176: Constitutional Court tenure, statutory discharge of other
 judges and non-reduction of judicial remuneration. -/
