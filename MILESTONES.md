@@ -5901,3 +5901,8 @@ Exact-head workflow 9940 / run 52168714923 passed all 37 Lean targets and reposi
 ## 27 December 2026 — Section 174 formalisation underway
 
 Section 174's eleven numbered source records are provisionally MODELLED with direct proof traces. The model now covers the two Sixth Amendment substitution routes in subsections (3)–(4), exact nominee-list arithmetic, conditional supplementation, the continuous four-judge minimum, JSC advice, each of the five fair-process categories for other judicial officers, and a direct Schedule 2 item 6 oath/affirmation event before functions. The Sixth Amendment's section 13 and section 18 amendment effects have been reconciled in the replay. The first CI run compiled the model but exposed the need to update the documented in-repository import boundary for the Schedule 2 dependency; that boundary and theorem-dependency map are updated. Await exact-head verification before close-out.
+
+
+## 27 December 2026 — Section 174 close-out; Section 175 opened
+
+Section 174 passed exact-head workflow 9975 / run 52170304194 on commit `35b36d6b6880490d5f7f3c61717d835e154a4072`. All eleven numbered records are MODELLED; the full Lean build, clause-specific validator, amendment replay, canonical coverage, generated report and queue parity passed. Chapter 8 is 73 MODELLED / 51 PARTIAL. Section 175 is now the next constitutional source unit; its current text is the Seventeenth Amendment substitution in section 9.
