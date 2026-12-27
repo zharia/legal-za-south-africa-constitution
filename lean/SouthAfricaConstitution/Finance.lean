@@ -871,6 +871,38 @@ theorem section229_property_rates_are_a_permitted_category :
     section229_valid_property_rate.valid := by
   simp [MunicipalFiscalPower.valid, section229_valid_property_rate]
 
+def section229_valid_service_fee_surcharge : MunicipalFiscalPower where
+  taxActuallyImposed := True
+  propertyRatesImposed := False
+  surchargeOnMunicipalServiceFeeImposed := True
+  otherTaxImposed := False
+  otherTaxAuthorisedByNationalLegislation := False
+  otherTaxAppropriateToLocalGovernmentOrMunicipalCategory := False
+  prohibitedTax := none
+  doesNotMateriallyAndUnreasonablyPrejudiceNationalEconomicPolicyOrCrossBoundaryMobility := True
+  nationalLegislationMayRegulateMunicipalFiscalPower := False
+
+theorem section229_service_fee_surcharge_is_a_permitted_category :
+    section229_valid_service_fee_surcharge.valid := by
+  simp [MunicipalFiscalPower.valid, section229_valid_service_fee_surcharge]
+
+def section229_valid_authorised_appropriate_other_tax :
+    MunicipalFiscalPower where
+  taxActuallyImposed := True
+  propertyRatesImposed := False
+  surchargeOnMunicipalServiceFeeImposed := False
+  otherTaxImposed := True
+  otherTaxAuthorisedByNationalLegislation := True
+  otherTaxAppropriateToLocalGovernmentOrMunicipalCategory := True
+  prohibitedTax := none
+  doesNotMateriallyAndUnreasonablyPrejudiceNationalEconomicPolicyOrCrossBoundaryMobility := True
+  nationalLegislationMayRegulateMunicipalFiscalPower := False
+
+theorem section229_authorised_appropriate_other_tax_is_permitted :
+    section229_valid_authorised_appropriate_other_tax.valid := by
+  simp [MunicipalFiscalPower.valid,
+    section229_valid_authorised_appropriate_other_tax]
+
 /-- The residual-tax route requires both national legislative
 authorisation and appropriateness to local government or the municipality's
 category. -/
@@ -2825,6 +2857,31 @@ theorem section229_national_legislation_consultation
     d.organisedLocalGovernmentConsulted ∧
     d.FFCConsulted ∧
     (d.FFCRecommendationsMade → d.FFCRecommendationsConsidered) := h.2.1 hEnacted
+
+theorem section229_overlap_division_requires_sound_taxation_principles
+    (d : MunicipalFiscalPowerDivision) (h : d.valid)
+    (hOverlap : d.twoMunicipalitiesHaveSameFiscalPowerInSameArea) :
+    d.soundTaxationPrinciplesConsidered := (h.1 hOverlap).2.1
+
+theorem section229_overlap_division_requires_each_municipality_functions
+    (d : MunicipalFiscalPowerDivision) (h : d.valid)
+    (hOverlap : d.twoMunicipalitiesHaveSameFiscalPowerInSameArea) :
+    d.powersAndFunctionsOfEachMunicipalityConsidered := (h.1 hOverlap).2.2.1
+
+theorem section229_overlap_division_requires_fiscal_capacity
+    (d : MunicipalFiscalPowerDivision) (h : d.valid)
+    (hOverlap : d.twoMunicipalitiesHaveSameFiscalPowerInSameArea) :
+    d.fiscalCapacityOfEachMunicipalityConsidered := (h.1 hOverlap).2.2.2.1
+
+theorem section229_overlap_division_requires_effective_efficient_collection
+    (d : MunicipalFiscalPowerDivision) (h : d.valid)
+    (hOverlap : d.twoMunicipalitiesHaveSameFiscalPowerInSameArea) :
+    d.effectivenessAndEfficiencyOfRevenueRaisingConsidered := (h.1 hOverlap).2.2.2.2.1
+
+theorem section229_overlap_division_requires_equity
+    (d : MunicipalFiscalPowerDivision) (h : d.valid)
+    (hOverlap : d.twoMunicipalitiesHaveSameFiscalPowerInSameArea) :
+    d.equityConsidered := (h.1 hOverlap).2.2.2.2.2
 
 /-- Section 229(4): the constitutional scheme does not preclude sharing
 revenue raised by municipalities with fiscal powers in the same area. -/
