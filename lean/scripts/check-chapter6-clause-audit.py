@@ -73,7 +73,7 @@ def main() -> None:
             fail(f"line {line}: source range outside en/06.md")
         if row["source_file"] != "en/06.md":
             fail(f"line {line}: unexpected source file")
-        expected_class = "MODELLED" if row["section"] in ("103", "104", "105", "106", "107", "108", "109", "110", "111", "112", "113", "114", "115", "116", "117", "118", "119", "120", "121", "122", "123", "124", "125", "126", "127") else "PARTIAL"
+        expected_class = "MODELLED" if row["section"] in ("103", "104", "105", "106", "107", "108", "109", "110", "111", "112", "113", "114", "115", "116", "117", "118", "119", "120", "121", "122", "123", "124", "125", "126", "127", "128") else "PARTIAL"
         if row["coverage_class"] != expected_class:
             fail(f"line {line}: expected {expected_class} for section {row['section']}, found {row['coverage_class']}")
         declarations = [d.strip() for d in row["lean_declarations"].split(";") if d.strip()]
@@ -194,6 +194,33 @@ def main() -> None:
             required = required_by_clause.get(row["clause_path"], set())
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: Section 127 clause {row['clause_path']} is missing its source-domain, catalogue or function-specific proof coverage")
+        if row["section"] == "128":
+            required_by_clause = {
+                "1": {"PremierElection.valid",
+                      "section128_election_is_by_provincial_legislature",
+                      "section128_candidate_is_woman_or_man",
+                      "section128_candidate_outside_textual_class_is_invalid",
+                      "section128_premier_is_elected_from_legislature_members",
+                      "section128_election_occurs_at_first_sitting_or_to_fill_vacancy",
+                      "section128_election_not_by_provincial_legislature_is_invalid",
+                      "section128_premier_not_from_legislature_is_invalid",
+                      "section128_election_without_required_occasion_is_invalid"},
+                "2": {"section128_judge_designated_by_chief_justice_presides",
+                      "section128_schedule3_part_a_procedure_applies",
+                      "section128_valid_premier_election_is_valid",
+                      "section128_valid_premier_schedule3_process_is_valid",
+                      "section128_valid_premier_schedule3_rules_are_valid",
+                      "section128_premier_election_uses_wrong_schedule3_forum_is_invalid",
+                      "section128_election_without_designated_judge_is_invalid"},
+                "3": {"section128_vacancy_election_date_is_determined_by_chief_justice",
+                      "section128_vacancy_election_within_thirty_days",
+                      "section128_vacancy_election_on_day_30_is_valid",
+                      "section128_vacancy_election_on_day_31_is_invalid",
+                      "section128_vacancy_election_without_chief_justice_date_is_invalid"},
+            }
+            required = required_by_clause.get(row["clause_path"], set())
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 128 clause {row['clause_path']} is missing its election, candidate, judicial or Schedule 3 proof coverage")
         if row["section"] == "121":
             required_by_clause = {
                 "1": {"ProvincialBillReconsideration.valid",
@@ -507,7 +534,7 @@ def main() -> None:
 
     if seen != set(index_by_key):
         fail("audit does not cover the exact indexed Chapter 6 clause set")
-    print("Validated all 288 Chapter 6 clauses: 161 modelled (Sections 103–127), 127 partial; historical-source-only.")
+    print("Validated all 288 Chapter 6 clauses: 164 modelled (Sections 103–128), 124 partial; historical-source-only.")
 
 
 if __name__ == "__main__":
