@@ -2033,3 +2033,16 @@ All remaining PARTIAL constitutional clauses still require semantic work, beginn
 Section 230 provincial borrowing is MODELLED across both numbered clauses. Borrowing remains permissive; actual loans must be for capital or current expenditure and comply with national legislation; current-expenditure loans additionally require necessity for bridging and a bridging purpose within a fiscal year. Enactment of enabling legislation requires consideration of FFC recommendations only where recommendations have been made. Section 230A uses the same conditional recommendation gate, with a theorem projecting the trigger. The Chapter 13 audit, canonical register, queue, report generator and generated report are synchronised.
 
 Chapter 13: 112 MODELLED / 0 PARTIAL. Aggregate: 742 MODELLED / 878 PARTIAL / 80 UNASSESSED. All legal-currency statuses remain HISTORICAL_SOURCE_ONLY. Exact-head verification of the synchronised documentation head is the acceptance gate. Next canonical target: Chapter 5, Section 83.
+
+
+## 27 December 2026 — Section 83 close-out and current handoff
+
+Current branch: master. No branch or pull request has been created.
+
+Section 83(1)(a)–(c) is MODELLED at source-bounded textual scope. Its two constitutional titles and five duties are separately represented, with a positive witness and independent omission countermodels. EFF v Speaker is integrated as a bounded interpretation: binding Public Protector remedial action must be obeyed where binding and issued under section 182(1)(c), read with section 181(3); the section 83(c) guideposts remain non-exhaustive and case-specific, with no general trigger test.
+
+The four Section 83 audit rows and canonical register entries are MODELLED / HISTORICAL_SOURCE_ONLY. The four PARTIAL queue rows have been removed. Chapter 5 now has 4 MODELLED / 93 PARTIAL; aggregate coverage is 746 MODELLED / 874 PARTIAL / 80 UNASSESSED (1,700 records), with 705 MODELLED / 874 PARTIAL numbered clauses.
+
+The Chapter 5 audit and queue were advanced before the matching validator/report baseline. The exact-head Lean workflow must be rerun after synchronising the Chapter 5 validator, aggregate coverage guard and report generator; do not claim integrated success until that run is green.
+
+Next target: Section 84. All legal-currency statuses remain HISTORICAL_SOURCE_ONLY. Open-textured duties, actual conduct, current-law reconciliation, binding precedent beyond the targeted EFF propositions, schedules and annexures, and independent legal review remain open.

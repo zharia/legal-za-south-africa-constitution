@@ -2200,6 +2200,98 @@ theorem section83_c_has_no_general_trigger_test :
     section83_EFF_interpretive_guideposts.noGeneralTriggerTestLaidDown :=
   section83_EFF_interpretive_guideposts_are_recorded.2.2.2
 
+
+
+/-- The detailed Section 83 role projects exactly to the earlier office
+abstraction. This prevents the aggregate duties in PresidentialOffice from
+drifting away from the five independently modelled duties. -/
+def Section83PresidentialRole.asPresidentialOffice
+    (p : Section83PresidentialRole) : PresidentialOffice where
+  headOfState := p.isHeadOfState
+  headOfNationalExecutive := p.isHeadOfNationalExecutive
+  upholdsDefendsAndRespectsConstitution := p.constitutionalDuties.valid
+  promotesNationalUnityAndRepublic := p.unityAndAdvancementDuties.valid
+
+theorem section83_integrated_role_matches_office_compliance
+    (p : Section83PresidentialRole) :
+    p.asPresidentialOffice.compliant ↔ p.valid := by
+  rfl
+
+theorem section83_office_projection_exposes_all_seven_components
+    (p : Section83PresidentialRole) (h : p.asPresidentialOffice.compliant) :
+    p.isHeadOfState ∧
+    p.isHeadOfNationalExecutive ∧
+    p.constitutionalDuties.upholdsConstitution ∧
+    p.constitutionalDuties.defendsConstitution ∧
+    p.constitutionalDuties.respectsConstitutionAsSupremeLaw ∧
+    p.unityAndAdvancementDuties.promotesUnityOfNation ∧
+    p.unityAndAdvancementDuties.promotesThatWhichAdvancesRepublic := by
+  have hValid : p.valid :=
+    (section83_integrated_role_matches_office_compliance p).mp h
+  rcases hValid with ⟨hState, hExecutive, hConstitution, hUnity⟩
+  exact ⟨hState, hExecutive, hConstitution.1, hConstitution.2.1,
+    hConstitution.2.2, hUnity.1, hUnity.2⟩
+
+theorem section83_complete_role_is_valid_in_office_projection :
+    section83_complete_presidential_role_witness.asPresidentialOffice.compliant :=
+  (section83_integrated_role_matches_office_compliance
+    section83_complete_presidential_role_witness).2
+    section83_complete_presidential_role_is_valid
+
+def section83_omits_head_of_state_countermodel :
+    Section83PresidentialRole where
+  isHeadOfState := False
+  isHeadOfNationalExecutive := True
+  constitutionalDuties :=
+    { upholdsConstitution := True
+      defendsConstitution := True
+      respectsConstitutionAsSupremeLaw := True }
+  unityAndAdvancementDuties :=
+    { promotesUnityOfNation := True
+      promotesThatWhichAdvancesRepublic := True }
+
+theorem section83_head_of_state_is_independent :
+    ¬ section83_omits_head_of_state_countermodel.valid := by
+  simp [Section83PresidentialRole.valid,
+    Section83ConstitutionalDuties.valid,
+    Section83UnityAndAdvancementDuties.valid,
+    section83_omits_head_of_state_countermodel]
+
+def section83_omits_head_of_national_executive_countermodel :
+    Section83PresidentialRole where
+  isHeadOfState := True
+  isHeadOfNationalExecutive := False
+  constitutionalDuties :=
+    { upholdsConstitution := True
+      defendsConstitution := True
+      respectsConstitutionAsSupremeLaw := True }
+  unityAndAdvancementDuties :=
+    { promotesUnityOfNation := True
+      promotesThatWhichAdvancesRepublic := True }
+
+theorem section83_head_of_national_executive_is_independent :
+    ¬ section83_omits_head_of_national_executive_countermodel.valid := by
+  simp [Section83PresidentialRole.valid,
+    Section83ConstitutionalDuties.valid,
+    Section83UnityAndAdvancementDuties.valid,
+    section83_omits_head_of_national_executive_countermodel]
+
+theorem section83_all_seven_component_countermodels_reject_role :
+    ¬ section83_omits_head_of_state_countermodel.valid ∧
+    ¬ section83_omits_head_of_national_executive_countermodel.valid ∧
+    ¬ section83_omits_uphold_duty_countermodel.valid ∧
+    ¬ section83_omits_defend_duty_countermodel.valid ∧
+    ¬ section83_omits_respect_duty_countermodel.valid ∧
+    ¬ section83_omits_unity_duty_countermodel.valid ∧
+    ¬ section83_omits_republic_advancement_duty_countermodel.valid :=
+  ⟨section83_head_of_state_is_independent,
+    section83_head_of_national_executive_is_independent,
+    section83_uphold_duty_is_independent,
+    section83_defend_duty_is_independent,
+    section83_respect_as_supreme_law_is_independent,
+    section83_promotion_of_unity_is_independent,
+    section83_promotion_of_republic_advancement_is_independent⟩
+
 /-- Section 84(2): all eleven listed presidential responsibility classes are
 retained as a finite enumeration. -/
 theorem section84_enumerated_functions_are_eleven :

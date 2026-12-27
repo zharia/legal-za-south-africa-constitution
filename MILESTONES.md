@@ -5485,3 +5485,13 @@ Chapter 13 now stands at 110 MODELLED and two PARTIAL numbered clauses (Section 
 Section 230 now formalises provincial borrowing permission, the capital/current distinction, both current-expenditure bridging conditions and the conditional FFC recommendation gate. Section 230A uses an explicit conditional FFC recommendation model and projection theorem. No borrowing or legislative-enactment duty is inferred. The Chapter 13 audit, canonical register, remediation queue, coverage generator/report and workstream records are aligned.
 
 Chapter 13: 112 MODELLED / 0 PARTIAL. Aggregate: 742 MODELLED / 878 PARTIAL / 80 UNASSESSED. Next canonical target: Chapter 5, Section 83. All classifications remain HISTORICAL_SOURCE_ONLY.
+
+
+## 27 December 2026 — Section 83 presidential role formalised
+
+- Section 83(1)(a)–(c) is now MODELLED at source-bounded textual scope. Its two constitutional titles and five affirmative duties are separately represented, with a positive witness and independent omission countermodels.
+- The targeted EFF v Speaker (2016) propositions are represented separately from constitutional text: the President must comply with binding Public Protector remedial action issued under section 182(1)(c), read with section 181(3); the section 83(c) guideposts are non-exhaustive, require case-specific trigger determination and do not constitute a general test.
+- All four Section 83 audit and canonical coverage records are MODELLED / HISTORICAL_SOURCE_ONLY and have been removed from the PARTIAL remediation queue. The remaining 93 Chapter 5 records are PARTIAL.
+- Chapter 5: 4 MODELLED / 93 PARTIAL. Aggregate: 746 MODELLED / 874 PARTIAL / 80 UNASSESSED across 1,700 records; numbered clauses: 705 MODELLED / 874 PARTIAL.
+- The Chapter 5 audit and queue were advanced before the corresponding guard/report update. Exact-head CI therefore still requires validator and report synchronization; no successful integration claim is made until the latest workflow is green.
+- Next target: Section 84. All classifications remain HISTORICAL_SOURCE_ONLY.

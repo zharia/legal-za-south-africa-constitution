@@ -13,7 +13,16 @@ EXPECTED = {
     "SouthAfricaConstitution/Rights.lean": ["import Lean"],
     "SouthAfricaConstitution/Rights/Detailed.lean": ["import SouthAfricaConstitution.Rights"],
     "SouthAfricaConstitution/Government.lean": ["import Lean"],
-    "SouthAfricaConstitution/Executive.lean": ["import Lean", "import SouthAfricaConstitution.Schedules"],
+    "SouthAfricaConstitution/Executive.lean": [
+        "import Lean",
+        "import SouthAfricaConstitution.Schedules",
+        "section83_integrated_role_matches_office_compliance",
+        "section83_office_projection_exposes_all_seven_components",
+        "section83_all_seven_component_countermodels_reject_role",
+        "section83_binding_public_protector_remedial_action_must_be_obeyed",
+        "section83_EFF_interpretive_guideposts_are_recorded",
+        "section83_c_has_no_general_trigger_test",
+    ],
     "SouthAfricaConstitution/Parliament.lean": ["import Lean"],
     "SouthAfricaConstitution/Provinces.lean": [
         "import Lean",

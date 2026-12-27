@@ -10033,3 +10033,12 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - The exact-head workflow for `3ef4d6a4bace6dd85311b168f25cc0cb4ba1df9d` compiled all 37 Lean targets and passed source, provision-index, ontology, chapter-audit, amendment, unnumbered-register, theorem-dependency and schedule checks. It failed only because the coverage-report generator still expected Chapter 13 at 110 MODELLED / 2 PARTIAL and aggregate coverage at 740 / 880 / 80. The generator has since been updated to the measured audit state; no proof or audit guard was weakened.
 - The generated report and latest audit/documentation head require exact-head CI. All legal-currency, current statutory implementation, factual application and independent-review work remains open.
 - Next Gate 2 task: resume canonical-order semantic work on the remaining PARTIAL constitutional clauses; this Chapter 13 milestone is not a Constitution-wide completion claim.
+
+
+## 27 December 2026 — Section 83 doctrinal close-out
+
+- The Section 83 model represents the two presidential titles and five distinct duties, with positive and negative witnesses. EFF v Speaker (2016) is integrated as bounded interpretation, not silently folded into constitutional text.
+- The binding Public Protector remedial-action rule is conditional on the action being binding and issued under section 182(1)(c), read with section 181(3). The section 83(c) interpretive record preserves the Court's guideposts, case-specific trigger and absence of a general test.
+- The four Section 83 audit rows and canonical coverage records are MODELLED / HISTORICAL_SOURCE_ONLY; the four queue entries have been removed. Chapter 5 now has 4 MODELLED / 93 PARTIAL.
+- Aggregate coverage is 746 MODELLED / 874 PARTIAL / 80 UNASSESSED (1,700 records); numbered clauses are 705 MODELLED / 874 PARTIAL. The Chapter 5 validator and coverage report still require exact synchronization; exact-head CI remains pending.
+- Next target: Section 84.

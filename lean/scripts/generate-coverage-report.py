@@ -130,7 +130,7 @@ def render() -> str:
     if len(chapter5_audit) != 97:
         raise SystemExit(f"Expected 97 Chapter 5 clause audit rows, found {len(chapter5_audit)}")
     chapter5_classes = Counter(r["coverage_class"] for r in chapter5_audit)
-    if chapter5_classes != Counter({"PARTIAL": 97}):
+    if chapter5_classes != Counter({"MODELLED": 4, "PARTIAL": 93}):
         raise SystemExit(f"Unexpected Chapter 5 clause audit classification: {chapter5_classes}")
     if len(chapter6_audit) != 288:
         raise SystemExit(f"Expected 288 Chapter 6 clause audit rows, found {len(chapter6_audit)}")
@@ -312,9 +312,10 @@ def render() -> str:
         "",
         "| Coverage class | Clauses |",
         "|---|---:|",
+        f"| Modelled | {chapter5_classes['MODELLED']} |",
         f"| Partially modelled | {chapter5_classes['PARTIAL']} |",
         "",
-        "Chapter 5 source records in sections 83–102 are linked to the Executive model, including presidential powers, election and succession, Cabinet, executive accountability, assignments, provincial intervention and no-confidence procedures. All 97 numbered records remain PARTIAL and HISTORICAL_SOURCE_ONLY. Section 95 remains a missing source heading in the pinned corpus and is not silently reconstructed from the Lean model.",
+        "Chapter 5 source records in sections 83–102 are linked to the Executive model, including presidential powers, election and succession, Cabinet, executive accountability, assignments, provincial intervention and no-confidence procedures. Section 83 is MODELLED at source-bounded textual scope: its two presidential titles and five affirmative duties are separately represented, with a positive witness and independent omission countermodels. EFF v Speaker is integrated as bounded interpretation: binding Public Protector remedial action must be obeyed where binding and issued under section 182(1)(c), while section 83(c) guideposts remain case-specific and non-exhaustive with no general trigger test. The remaining 93 numbered records are PARTIAL and HISTORICAL_SOURCE_ONLY. Section 95 remains a missing source heading in the pinned corpus and is not silently reconstructed from the Lean model.",
         "",
         "## Chapter 6 clause audit",
         "",
