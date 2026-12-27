@@ -2410,7 +2410,7 @@ This entry supersedes the earlier Section 128 pending-CI notes.
 - Continue directly on master; no branches or PRs. Preserve HISTORICAL_SOURCE_ONLY status.
 
 
-## 27 December 2026 — Section 131 verified; Section 132 active
+## 27 December 2026 — Section 132–138 verified; Section 139 active
 
 This entry supersedes the earlier Section 130 pending-CI notes.
 
@@ -2425,3 +2425,9 @@ This entry supersedes the earlier Section 130 pending-CI notes.
 - Section 131 passed exact-head workflow 9297 / run 52137195123 on commit `08c1105835120685aaf1e699f8cd2ddc7d03a031`; all 37 Lean targets and repository guards passed. Six clauses are closed and removed from the queue.
 - Chapter 6 totals: 178 MODELLED / 110 PARTIAL; numbered corpus: 976 MODELLED / 603 PARTIAL; semantic register: 1,017 MODELLED / 603 PARTIAL / 80 UNASSESSED. All classifications remain HISTORICAL_SOURCE_ONLY.
 - Section 132 is active. Shared model currently enforces five-to-ten MECs excluding the Premier, distinct identities, appointment from the legislature by the Premier, and per-member assignment of powers/functions. Review exact clause coverage, add the ten-MEC upper-bound witness, and strengthen Section 133's full-and-regular-report proof/countermodel. Then enforce proof sets for Sections 132–136 and reconcile audit/queue/report before promotion.
+
+
+- Section 132–138 passed exact-head workflow 9392 / run 52141081153 on commit `ddaee2102e0a64f4ead106664b136b511da74efc`. All 37 Lean targets and repository guards passed. Eighteen clauses are closed, with queue and coverage parity.
+- Current totals: Chapter 6 196 MODELLED / 92 PARTIAL; numbered corpus 994 MODELLED / 585 PARTIAL; semantic register 1,035 MODELLED / 585 PARTIAL / 80 UNASSESSED. All remain HISTORICAL_SOURCE_ONLY.
+- Section 139 is active. Current refinement: distinguish obligation source (Constitution/legislation), appropriate budget-intervention steps from actual approval, and numeric seven-day notice limits for each Section 139(6) recipient. Add exact boundary witnesses, keep all 36 clauses PARTIAL until exact-head proof guards pass, then reconcile audit/queue/report.
+- After Section 139, continue Sections 140–150 in order. Section 146's heading is missing from the pinned English corpus; do not reconstruct it from surrounding text or model names.
