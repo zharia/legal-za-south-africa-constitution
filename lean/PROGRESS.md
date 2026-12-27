@@ -10096,6 +10096,7 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 
 ## 27 December 2026 — Sections 87–90 formalisation close-out
 
+- The generated-report check identified that the Chapter 5 narrative in the report had been extended through Sections 87–90 while the generator template still described only Sections 83–86. The template is now brought into exact textual alignment with the report.
 - Section 87 is MODELLED: the President must cease National Assembly membership and assume office within five days; the Schedule 2 oath and solemn affirmation are separately witnessed, with the oath-only closing words conditional on oath mode.
 - Section 88 is MODELLED: term commencement and termination events, the two-term ceiling, and exclusion of a partial period after a vacancy-filling election are represented with positive witnesses and countermodels.
 - Section 89 is MODELLED: the three exhaustive removal grounds, two-thirds-of-all-members threshold, permissive removal decision, and benefits/public-office consequences for grounds (a) and (b) are separated and proved. The inability ground does not inherit those subsection (2) consequences.
