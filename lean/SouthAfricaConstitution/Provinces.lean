@@ -7154,6 +7154,137 @@ theorem section150_court_prefers_reasonable_conflict_avoiding_interpretation
     (hReasonable : p.reasonableConflictAvoidingInterpretationAvailable) :
     p.courtChoosesConflictAvoidingInterpretation := h.2.2.2 hReasonable
 
+/-- A qualifying unresolved conflict dispute activates Section 148 national
+law precedence. -/
+def section148_unresolved_conflict_dispute :
+    ConflictResolutionPrinciples where
+  disputeConcerningConflict := True
+  disputeCannotBeResolvedByCourt := True
+  nationalLawPrevailsWhenUnresolved := True
+  courtHasDeterminedWhichLawPrevails := False
+  otherLegislationInvalidated := False
+  conflictRemains := False
+  otherLegislationInoperative := False
+  reasonableConflictAvoidingInterpretationAvailable := False
+  courtChoosesConflictAvoidingInterpretation := False
+
+theorem section148_unresolved_conflict_dispute_is_compliant :
+    section148_unresolved_conflict_dispute.compliant := by
+  simp [ConflictResolutionPrinciples.compliant,
+    section148_unresolved_conflict_dispute]
+
+/-- A conflict dispute that the court can resolve does not activate the
+Section 148 unresolved-dispute precedence rule. -/
+def section148_conflict_dispute_resolvable :
+    ConflictResolutionPrinciples where
+  disputeConcerningConflict := True
+  disputeCannotBeResolvedByCourt := False
+  nationalLawPrevailsWhenUnresolved := False
+  courtHasDeterminedWhichLawPrevails := False
+  otherLegislationInvalidated := False
+  conflictRemains := False
+  otherLegislationInoperative := False
+  reasonableConflictAvoidingInterpretationAvailable := False
+  courtChoosesConflictAvoidingInterpretation := False
+
+theorem section148_conflict_dispute_resolvable_is_compliant :
+    section148_conflict_dispute_resolvable.compliant := by
+  simp [ConflictResolutionPrinciples.compliant,
+    section148_conflict_dispute_resolvable]
+
+/-- A judicial precedence determination leaves the displaced legislation
+valid but inoperative for as long as the conflict remains. -/
+def section149_precedence_with_continuing_conflict :
+    ConflictResolutionPrinciples where
+  disputeConcerningConflict := False
+  disputeCannotBeResolvedByCourt := False
+  nationalLawPrevailsWhenUnresolved := False
+  courtHasDeterminedWhichLawPrevails := True
+  otherLegislationInvalidated := False
+  conflictRemains := True
+  otherLegislationInoperative := True
+  reasonableConflictAvoidingInterpretationAvailable := False
+  courtChoosesConflictAvoidingInterpretation := False
+
+theorem section149_precedence_with_continuing_conflict_is_compliant :
+    section149_precedence_with_continuing_conflict.compliant := by
+  simp [ConflictResolutionPrinciples.compliant,
+    section149_precedence_with_continuing_conflict]
+
+/-- A precedence decision cannot invalidate the other legislation. -/
+def section149_precedence_invalidates_other_legislation :
+    ConflictResolutionPrinciples where
+  disputeConcerningConflict := False
+  disputeCannotBeResolvedByCourt := False
+  nationalLawPrevailsWhenUnresolved := False
+  courtHasDeterminedWhichLawPrevails := True
+  otherLegislationInvalidated := True
+  conflictRemains := False
+  otherLegislationInoperative := False
+  reasonableConflictAvoidingInterpretationAvailable := False
+  courtChoosesConflictAvoidingInterpretation := False
+
+theorem section149_precedence_invalidates_other_legislation_is_invalid :
+    ¬ section149_precedence_invalidates_other_legislation.compliant := by
+  simp [ConflictResolutionPrinciples.compliant,
+    section149_precedence_invalidates_other_legislation]
+
+/-- Inoperability cannot continue after the conflict has ceased. -/
+def section149_inoperability_after_conflict_ends :
+    ConflictResolutionPrinciples where
+  disputeConcerningConflict := False
+  disputeCannotBeResolvedByCourt := False
+  nationalLawPrevailsWhenUnresolved := False
+  courtHasDeterminedWhichLawPrevails := True
+  otherLegislationInvalidated := False
+  conflictRemains := False
+  otherLegislationInoperative := True
+  reasonableConflictAvoidingInterpretationAvailable := False
+  courtChoosesConflictAvoidingInterpretation := False
+
+theorem section149_inoperability_after_conflict_ends_is_invalid :
+    ¬ section149_inoperability_after_conflict_ends.compliant := by
+  simp [ConflictResolutionPrinciples.compliant,
+    section149_inoperability_after_conflict_ends]
+
+/-- If a reasonable conflict-avoiding interpretation is available, the
+court must choose it. -/
+def section150_reasonable_conflict_avoiding_interpretation :
+    ConflictResolutionPrinciples where
+  disputeConcerningConflict := False
+  disputeCannotBeResolvedByCourt := False
+  nationalLawPrevailsWhenUnresolved := False
+  courtHasDeterminedWhichLawPrevails := False
+  otherLegislationInvalidated := False
+  conflictRemains := False
+  otherLegislationInoperative := False
+  reasonableConflictAvoidingInterpretationAvailable := True
+  courtChoosesConflictAvoidingInterpretation := True
+
+theorem section150_reasonable_conflict_avoiding_interpretation_is_compliant :
+    section150_reasonable_conflict_avoiding_interpretation.compliant := by
+  simp [ConflictResolutionPrinciples.compliant,
+    section150_reasonable_conflict_avoiding_interpretation]
+
+/-- Section 150 does not require the court to choose a conflict-avoiding
+interpretation when no reasonable such interpretation is available. -/
+def section150_no_reasonable_conflict_avoiding_interpretation :
+    ConflictResolutionPrinciples where
+  disputeConcerningConflict := False
+  disputeCannotBeResolvedByCourt := False
+  nationalLawPrevailsWhenUnresolved := False
+  courtHasDeterminedWhichLawPrevails := False
+  otherLegislationInvalidated := False
+  conflictRemains := False
+  otherLegislationInoperative := False
+  reasonableConflictAvoidingInterpretationAvailable := False
+  courtChoosesConflictAvoidingInterpretation := False
+
+theorem section150_no_reasonable_conflict_avoiding_interpretation_is_compliant :
+    section150_no_reasonable_conflict_avoiding_interpretation.compliant := by
+  simp [ConflictResolutionPrinciples.compliant,
+    section150_no_reasonable_conflict_avoiding_interpretation]
+
 
 
 /-- Section 147: separate priority rules for conflicts with provincial
