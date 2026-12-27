@@ -4261,6 +4261,24 @@ theorem section139_minister_approved_before_ncop_deadline_is_valid :
   simp [ProvincialInterventionContinuation.valid,
     section139_minister_approved_before_ncop_deadline]
 
+/-- At the inclusive 180-day boundary, NCOP approval permits the
+subsection (1)(b) intervention to continue. -/
+def section139_ncop_approved_at_180_days : ProvincialInterventionContinuation where
+  daysSinceInterventionStarted := 180
+  interventionContinues := True
+  ministerDisapprovedWithin28Days := False
+  ministerApprovalObtained := True
+  ncopDisapprovedWithin180Days := False
+  ncopApprovalObtained := True
+  councilReviewsInterventionRegularly := True
+  councilHasPowerToRecommendMeasures := True
+
+theorem section139_ncop_approved_at_180_days_is_valid :
+    section139_ncop_approved_at_180_days.valid := by
+  simp [ProvincialInterventionContinuation.valid,
+    section139_ncop_approved_at_180_days]
+
+
 theorem section139_intervention_must_end_after_minister_disapproval
     (c : ProvincialInterventionContinuation) (h : c.valid)
     (hDisapproval : c.ministerDisapprovedWithin28Days) :
