@@ -5623,3 +5623,8 @@ Chapter 13: 112 MODELLED / 0 PARTIAL. Aggregate: 742 MODELLED / 878 PARTIAL / 80
 - Section 139 passed exact-head workflow 9483 / run 52149475051; all 37 Lean targets and all repository guards passed. Its 36 numbered clause records are MODELLED.
 - Chapter 6 now stands at 232 MODELLED / 56 PARTIAL; the numbered corpus at 1,030 MODELLED / 549 PARTIAL; the semantic register at 1,071 MODELLED / 549 PARTIAL / 80 UNASSESSED. Chapters 5–13 retain 502 PARTIAL numbered records.
 - Section 140 is the next active formalisation target. All records remain HISTORICAL_SOURCE_ONLY; source defects, including the missing Section 146 heading, remain explicit.
+
+
+### Section 139 final exact-head verification
+
+- Workflow 9495 / run 52150223035 passed after report reconciliation: all 37 Lean targets, Chapter 6 audit, source register, 243 section records, 1,700 clause/text records, semantic totals, queue parity and report reproducibility passed. Section 139 is closed at 36/36 MODELLED; Section 140 is active.
