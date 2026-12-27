@@ -11215,3 +11215,12 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 - Section 174 is closed: 11 MODELLED / 0 PARTIAL. Chapter 8 is now 73 MODELLED / 51 PARTIAL; global semantic totals are 1,303 MODELLED / 317 PARTIAL / 80 UNASSESSED.
 - The report generator initially exposed a stale aggregate count ('Chapters 5–13 retain 281 PARTIAL'); corrected the derived value to 270 and reran the full workflow. The reproducibility check now passes.
 - Section 175 is the next active source unit. It was substituted by section 9 of the Seventeenth Amendment; the exact current wording is in the official amendment text. Review the vacancy/absence trigger, recommendation/concurrence, section 174(4) eligibility applying only to an acting Deputy Chief Justice, and the distinct other-court appointment/consultation route.
+
+
+## 27 December 2026 — Section 175 model refinement; verification pending
+
+- Section 175 is the complete substitution made by section 9 of the Seventeenth Amendment. The official amendment text (pp. 5–6) matches the current two-route structure: presidential acting senior-court appointments, and justice Cabinet-member appointments to other courts after consultation with the senior judge.
+- Source review exposed a material modality distinction in subsection (2): the Constitution says the Cabinet member **must appoint**, not may appoint. Corrected the prior model's discretionary reading. `ActingJudicialAppointment` now separates the factual need for an other-court acting appointment from the constitutional duty; when that need exists, appointment by the authorised Cabinet member and senior-judge consultation are mandatory.
+- Added isolated countermodels for missing presidential recommendation, missing Chief Justice concurrence, missing ministerial authority and missing senior-judge consultation. Preserved the section 174(4) eligibility restriction solely for an acting Deputy Chief Justice, and retained the President's permissive power under subsection (1).
+- Both Section 175 audit records and canonical coverage entries are provisionally MODELLED; two remediation-queue entries were removed. Expected Chapter 8 totals: 75 MODELLED / 49 PARTIAL; global semantic totals: 1,305 MODELLED / 315 PARTIAL / 80 UNASSESSED.
+- Added Section 175 proof requirements to the Chapter 8 validator, theorem dependency map and Seventeenth Amendment replay anchor. Exact-head workflow 9993 is the acceptance gate; do not close Section 175 until it passes all 37 targets and repository guards.
