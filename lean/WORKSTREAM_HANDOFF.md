@@ -2387,3 +2387,14 @@ This entry supersedes the prior statement that Section 127 awaited verification.
 - The Chapter 6 validator now requires the Section 128 proof set clause by clause. All three audit records are MODELLED; queue and canonical coverage are synchronised. Totals: Chapter 6 164/124; numbered corpus 962/617; semantic register 1,003/617/80 (MODELLED/PARTIAL/UNASSESSED).
 - Exact-head workflow 9225 / run 52132689836 was queued on the Section 128 close-out commit. The subsequent progress-ledger update created a newer head, so obtain the newest exact-head run before claiming Section 128 verified. Fix every source, semantic, audit, generator or CI defect; do not weaken guards.
 - Next unit is Section 129, but do not start until Section 128's exact current head passes the full gate. Keep all legal-currency statuses HISTORICAL_SOURCE_ONLY; continue directly on master with no branches or PRs.
+
+
+## 27 December 2026 — Section 128 verified; Section 129 active
+
+This entry supersedes the earlier Section 128 pending-CI notes.
+
+- Section 128 passed exact-head Lean workflow 9230 / run 52132898302 on commit `8bbaf0e054acb7fa81ea8bd1c8e6ec33bf5ed23d`. All 37 Lean targets built; all Chapter 6, generated coverage, global semantic totals and remediation-queue guards passed. Chapter 6 is 164 MODELLED / 124 PARTIAL; global semantic coverage is 1,003 MODELLED / 617 PARTIAL / 80 UNASSESSED.
+- Section 128 is closed at clause level. Candidate category, legislature election/membership, election occasions, Chief Justice vacancy date and 30-day limit, designated judge and provincial Schedule 3 Part A procedure are represented with positive and negative witnesses. Keep legal currency HISTORICAL_SOURCE_ONLY.
+- Section 129 is the active provision. Existing model: PremierAssumptionOfOffice.valid; five-day deadline; Premier-specific Schedule 2 office category and oath/affirmation; oath must precede assumption. Existing witnesses cover valid assumption, late assumption, mismatched ministerial oath event and assumption before oath.
+- Section 129 is still PARTIAL. Verify the exact source and Schedule 2 commitment composition, add per-clause proof requirements to the Chapter 6 validator, ensure the five-day exact boundary and day-six countermodel are explicit, then promote the audit row and synchronise queue, canonical coverage, generator/report and docs. Require exact-head CI before Section 130.
+- Continue directly on master, without branches or PRs. Do not equate formal proof with current-law or factual certification.
