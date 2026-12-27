@@ -75,7 +75,7 @@ def main() -> None:
         if not declarations:
             fail(f"line {line}: mapped clause needs at least one Lean declaration")
         if row["coverage_class"] == "MODELLED":
-            if row["section"] not in {"151", "152", "153", "154", "155", "156"}:
+            if row["section"] not in {"151", "152", "153", "154", "155", "156", "157"}:
                 fail(f"line {line}: no completed Chapter 7 proof-set policy for this section")
             required_by_section_and_clause = {
                 ("151", "1"): {"MunicipalityStatus.compliant",
@@ -266,6 +266,48 @@ def main() -> None:
                       "section156_incidental_power_is_conditioned_and_permissive",
                       "section156_schedule4_competence_permits_incidental_power",
                       "section156_non_incidental_power_is_not_available"},
+                ("157", "1"): {"MunicipalCouncilComposition.valid",
+                      "MunicipalCouncilComposition.validWithElectoralSystem",
+                      "section157_municipal_council_has_a_constitutionally_permitted_composition",
+                      "section157_council_composition_is_nonempty",
+                      "section157_appointed_members_only_is_valid",
+                      "section157_appointed_members_without_national_authority_is_invalid",
+                      "section157_elected_only_council_is_valid",
+                      "section157_mixed_elected_and_appointed_council_is_valid",
+                      "section157_appointed_members_not_representing_other_councils_is_invalid",
+                      "section157_appointed_members_without_fair_representation_is_invalid"},
+                ("157", "1.1"): {"section157_elected_members_follow_subsections_two_and_three",
+                      "section157_requires_proportional_electoral_framework",
+                      "section157_valid_ward_electoral_system_is_valid"},
+                ("157", "1.2"): {"section157_appointed_members_only_is_valid",
+                      "section157_appointed_members_without_national_authority_is_invalid"},
+                ("157", "1.2.1"): {"section157_appointed_members_require_national_law_other_council_representation_and_fair_representation",
+                      "section157_appointed_members_only_is_valid",
+                      "section157_appointed_members_not_representing_other_councils_is_invalid"},
+                ("157", "1.2.2"): {"section157_mixed_elected_and_appointed_council_is_valid"},
+                ("157", "2"): {"MunicipalCouncilElectoralSystem.valid",
+                      "section157_requires_proportional_electoral_framework",
+                      "section157_valid_ward_electoral_system_is_valid",
+                      "section157_electoral_system_without_national_law_is_invalid"},
+                ("157", "2.1"): {"section157_requires_proportional_electoral_framework",
+                      "section157_electoral_system_without_proportional_representation_is_invalid",
+                      "section157_electoral_system_without_party_list_order_is_invalid"},
+                ("157", "2.2"): {"section157_valid_ward_electoral_system_is_valid",
+                      "section157_non_ward_system_needs_no_ward_delimitation_is_valid",
+                      "section157_ward_system_without_independent_boundary_authority_is_invalid"},
+                ("157", "3"): {"section157_requires_proportional_electoral_framework",
+                      "section157_valid_ward_electoral_system_is_valid",
+                      "section157_electoral_system_without_general_proportionality_is_invalid"},
+                ("157", "4.1"): {"section157_ward_delimitation_requires_independent_authority",
+                      "section157_valid_ward_electoral_system_is_valid",
+                      "section157_ward_system_without_independent_boundary_authority_is_invalid"},
+                ("157", "5"): {"MunicipalVoterEligibility.eligible",
+                      "section157_voting_requires_registration_on_municipal_roll_segment",
+                      "section157_registered_voter_is_eligible",
+                      "section157_voter_not_registered_is_ineligible"},
+                ("157", "6"): {"section157_appointments_require_fair_representation",
+                      "section157_appointed_members_only_is_valid",
+                      "section157_appointed_members_without_fair_representation_is_invalid"},
             }
             required = required_by_section_and_clause.get(
                 (row["section"], row["clause_path"]), set())
