@@ -11072,3 +11072,13 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 - Promoted all nine Section 162–163 records to MODELLED, removed their remediation queue entries, synchronised canonical coverage and report generation, and added clause-specific proof enforcement. Chapter 7 audit size is now 112 records.
 - Updated totals: Chapter 7 101 MODELLED / 2 PARTIAL; numbered corpus 1,187 MODELLED / 392 PARTIAL; semantic register 1,228 MODELLED / 392 PARTIAL / 80 UNASSESSED; Chapters 5–13 retain 345 PARTIAL numbered clauses.
 - Sections 162–163 are pending exact-head CI. Section 164 is next: model the provincial Constitution's override of inconsistent provincial legislation only where it is constitutionally permitted, and preserve national constitutional supremacy.
+
+
+## 27 December 2026 — Chapter 7 source closure; Section 164 formalised
+
+- Formalised Section 157(4)'s source structure. Paragraph (a) is the sole current operative child; paragraph (b) is retained as a historical deletion marker following the Twelfth Amendment and is proved absent from the current operative set. This closes the formerly partial parent and deleted-placeholder audit rows without inventing an operative rule.
+- Chapter 7 now has all 103 source-audit records MODELLED and zero PARTIAL. The 112-row audit validator continues to count each numbered and subclause record, including the explicit Section 157(4)(b) lifecycle classification.
+- Section 164 is an unnumbered constitutional provision (U064). Added positive national-legislation and provincial-within-framework witnesses, and countermodels for provincial legislation outside the national framework and for a matter already dealt with in the Constitution. Updated the unnumbered register and added explicit proof-presence validation.
+- Section 162–163 formalisation is pending integrated exact-head CI. Section 160/161 previously passed workflow 9767 / run 52160311771.
+- Updated totals: Chapter 7 103 MODELLED / 0 PARTIAL; numbered corpus 1,189 MODELLED / 390 PARTIAL; semantic register 1,230 MODELLED / 390 PARTIAL / 80 UNASSESSED; Chapters 5–13 retain 343 PARTIAL numbered clauses.
+- Chapter 8 Section 165 is now the next sequential target. Begin with source-to-model reconnaissance and retain HISTORICAL_SOURCE_ONLY until current-law and amendment reconciliation is complete.
