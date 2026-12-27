@@ -10081,3 +10081,12 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - Chonco [2009] ZACC 25 is linked to Sections 84 and 85: President-alone Head-of-State functions remain distinct from collective national-executive functions exercised with Cabinet. The seven remediation-queue entries have been closed, canonical clause coverage and aggregate validators synchronised.
 - Chapter 5: 24 MODELLED / 73 PARTIAL. Aggregate: 766 MODELLED / 854 PARTIAL / 80 UNASSESSED; numbered clauses: 725 MODELLED / 854 PARTIAL. All legal-currency classifications remain HISTORICAL_SOURCE_ONLY.
 - Next canonical target: Section 86. Exact-head CI for the fully synchronised code, audit, queue, coverage register, generated report and documentation head is pending.
+
+
+## 27 December 2026 — Section 86 formalisation close-out
+
+- Section 86's three clause-audit rows are now MODELLED / HISTORICAL_SOURCE_ONLY. The presidential election model preserves National Assembly election from among its members, the first-sitting/vacancy alternatives, the source-stated candidate category, the Chief Justice's presiding or judge-designation role, the 30-day vacancy-election limit, and the Chief Justice's control of vacancy-election time and date.
+- The incorporated Schedule 3 Part A model now has both a concrete single-candidate presidential process and a concrete contested presidential process. The contested witness exercises secret ballot, one vote per member, majority calculation and declaration; the general process retains nomination, candidate eligibility, elimination, tied-lowest and final two-candidate tie rules.
+- The Section 86 audit mappings and validator now require both presidential election branches and the relevant Schedule 3 proof chain. The three remediation entries have been closed; the canonical coverage register, generated report and aggregate guards are synchronised.
+- Chapter 5: 27 MODELLED / 70 PARTIAL. Aggregate: 769 MODELLED / 851 PARTIAL / 80 UNASSESSED; numbered clauses: 728 MODELLED / 851 PARTIAL. All legal-currency classifications remain HISTORICAL_SOURCE_ONLY.
+- Next canonical target: Section 87. Exact-head CI for the synchronised Section 86 code/audit/queue/coverage/report/documentation head is pending.

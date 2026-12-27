@@ -2101,3 +2101,11 @@ Next canonical target: Section 86. The Chapter 5 doctrinal-review gate remains o
 - Chonco [2009] ZACC 25 is linked to Sections 84 and 85: President-alone Head-of-State functions remain distinct from collective national-executive functions exercised with Cabinet. The seven remediation-queue entries have been closed, canonical clause coverage and aggregate validators synchronised.
 - Chapter 5: 24 MODELLED / 73 PARTIAL. Aggregate: 766 MODELLED / 854 PARTIAL / 80 UNASSESSED; numbered clauses: 725 MODELLED / 854 PARTIAL. All legal-currency classifications remain HISTORICAL_SOURCE_ONLY.
 - Next canonical target: Section 86. Exact-head CI for the fully synchronised code, audit, queue, coverage register, generated report and documentation head is pending.
+
+## 27 December 2026 — Section 86 close-out and current handoff
+
+Section 86 is now MODELLED at source-bounded textual scope. The model distinguishes the first-sitting election from a vacancy election; preserves National Assembly membership and the candidate category stated in the source; requires the Chief Justice or a judge designated by the Chief Justice to preside; and binds a vacancy election to the Chief Justice's determined time/date and the 30-day limit. The incorporated Schedule 3 Part A process has both single-candidate and contested presidential witnesses. The contested witness exercises the secret-ballot, one-vote and majority-declaration branch; the generic process retains nomination, candidate-eligibility, elimination, tied-lowest and final-tie constraints.
+
+The three Section 86 audit rows are MODELLED and the three remediation entries have been removed. The Chapter 5 validator, clause coverage register, aggregate totals and generated report have been synchronised. Chapter 5: 27 MODELLED / 70 PARTIAL. Aggregate: 769 MODELLED / 851 PARTIAL / 80 UNASSESSED; numbered clauses: 728 MODELLED / 851 PARTIAL. All remain HISTORICAL_SOURCE_ONLY. Exact-head CI for this synchronised documentation head is pending.
+
+Next canonical target: Section 87. Current-law, amendment/commencement, applicable Schedule 3 rule currency, factual election validity, precedent and independent legal review remain external.
