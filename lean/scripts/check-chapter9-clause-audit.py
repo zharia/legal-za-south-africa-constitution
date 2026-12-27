@@ -100,8 +100,27 @@ def main() -> None:
             required = required_by_clause.get(row["clause_path"], set())
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: Section 182 clause {row['clause_path']} is missing its investigation, power or disclosure proof set")
+        elif row["section"] == "184":
+            if row["coverage_class"] != "MODELLED":
+                fail(f"line {line}: Section 184 must be MODELLED with human-rights duties, powers and annual information request proofs")
+            required_by_clause = {
+                "1": {"SouthAfricanHumanRightsCommissionFunctions.compliant", "section184_mandatory_functions"},
+                "1.1": {"section184_respect_and_culture_promotion_is_mandatory"},
+                "1.2": {"section184_protection_development_and_attainment_is_mandatory"},
+                "1.3": {"section184_monitoring_and_assessment_is_mandatory"},
+                "2": {"SouthAfricanHumanRightsCommissionFunctions.compliant", "section184_power_does_not_compel_exercise", "section184_powers_require_regulation_and_functional_necessity", "section184_powers_require_national_legislative_regulation", "section184_powers_must_be_necessary_to_perform_functions"},
+                "2.1": {"section184_investigation_and_reporting_power", "section184_each_subsection_two_power_is_legislatively_regulated", "section184_each_subsection_two_power_is_functionally_necessary"},
+                "2.2": {"section184_appropriate_redress_power", "section184_each_subsection_two_power_is_legislatively_regulated", "section184_each_subsection_two_power_is_functionally_necessary"},
+                "2.3": {"section184_research_and_education_power", "section184_each_subsection_two_power_is_legislatively_regulated", "section184_each_subsection_two_power_is_functionally_necessary"},
+                "2.4": {"section184_power_does_not_compel_exercise", "section184_powers_require_regulation_and_functional_necessity", "section184_powers_require_national_legislative_regulation", "section184_powers_must_be_necessary_to_perform_functions"},
+                "3": {"Section184AnnualInformationRequest.valid", "section184_annual_state_information_request_is_mandatory", "section184_commission_must_request_all_seven_rights_categories", "section184_annual_request_covers_all_seven_rights", "section184_has_seven_annual_information_categories", "section184_annual_request_must_include_environment", "section184_complete_annual_information_request"},
+                "4": {"SouthAfricanHumanRightsCommissionFunctions.additionalPowersRule", "section184_additional_statutory_powers"},
+            }
+            required = required_by_clause.get(row["clause_path"], set())
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 184 clause {row['clause_path']} is missing its duties, power limits or annual information proof set")
         elif row["coverage_class"] != "PARTIAL":
-            fail(f"line {line}: Chapter 9 records after Section 182 must remain PARTIAL until their own clause review")
+            fail(f"line {line}: Chapter 9 records after Section 184 must remain PARTIAL until their own clause review")
         if row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
             fail(f"line {line}: audit must not claim current-law currency")
         if not row["operative_rule_assessment"].strip() or not row["unresolved_gap"].strip():
@@ -115,7 +134,7 @@ def main() -> None:
 
     if seen != set(index_by_key):
         fail("audit does not cover the exact indexed Chapter 9 clause set")
-    print("Validated all 84 Chapter 9 clauses: 19 modelled, 65 partial; historical-source-only.")
+    print("Validated all 84 Chapter 9 clauses: 30 modelled, 54 partial; historical-source-only.")
 
 
 if __name__ == "__main__":
