@@ -11261,3 +11261,10 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 - The National Assembly threshold remains two-thirds of all members; existing 267/400 and 266/400 boundary witnesses are retained. Added an explicit theorem that the President must remove after a qualifying resolution and a countermodel rejecting presidential non-removal after such a resolution.
 - Section 177(3) remains distinct: suspension is discretionary, requires a pending subsection (1) procedure and JSC advice, and is not compelled by advice. Added separate countermodels for suspension without JSC advice and without a pending procedure.
 - All five Section 177 audit rows and canonical coverage entries are provisionally MODELLED; queue rows removed. Expected Chapter 8 totals: 83 MODELLED / 41 PARTIAL; global semantic totals: 1,313 MODELLED / 307 PARTIAL / 80 UNASSESSED. Exact-head CI is pending.
+
+
+### Section 177 verified; Section 178 opened
+
+- Exact-head workflow 10037 / run 52172386233 passed on commit `a85191cf65789683f8f10b825a0e379d686d8d42`. All 37 Lean targets and repository guards passed, including the five Section 177 proof sets, coverage report, amendment replay and queue parity.
+- Section 177 is closed: five MODELLED / zero PARTIAL. Chapter 8 is 83 MODELLED / 41 PARTIAL; global semantic totals are 1,313 MODELLED / 307 PARTIAL / 80 UNASSESSED.
+- Section 178 is next. It has a multi-instrument constitutional amendment history (Second, Sixth and Seventeenth Amendments). The current source/model review must preserve each dated membership/alternate route and avoid collapsing the historical office titles.
