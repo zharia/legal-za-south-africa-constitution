@@ -1765,7 +1765,7 @@ theorem section98_assignment_to_same_member_is_invalid :
 
 theorem section98_source_and_recipient_are_distinct
     (a : TemporaryExecutiveAssignment) (h : a.valid) :
-    a.sourceMemberId ≠ a.recipientMemberId := h.2.2.2.2.2
+    a.sourceMemberId ≠ a.recipientMemberId := h.2.2.2.2
 
 /-- Section 98's authority is permissive. If no temporary assignment is
 made, the conditional requirements for an actual assignment do not apply. -/
