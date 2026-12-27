@@ -760,6 +760,22 @@ theorem section129_valid_premier_schedule2_oath_event_is_valid :
     Schedule2Invocation.valid,
     section129_valid_premier_schedule2_oath_event]
 
+/-- The solemn-affirmation alternative is also valid for the Premier's
+Schedule 2 commitment; the model does not force an oath invocation. -/
+def section129_valid_premier_schedule2_affirmation_event : Schedule2OathEvent :=
+  { section129_valid_premier_schedule2_oath_event with
+    invocation := { form := .solemnAffirmation, saysSoHelpMeGod := false } }
+
+theorem section129_valid_premier_schedule2_affirmation_event_is_valid :
+    section129_valid_premier_schedule2_affirmation_event.valid := by
+  simp [Schedule2OathEvent.valid,
+    Schedule2OathCommitment.matchesOffice,
+    Schedule2OathCommitment.compliant,
+    ExecutiveOfficeOathCommitment.compliant,
+    Schedule2Invocation.valid,
+    section129_valid_premier_schedule2_affirmation_event,
+    section129_valid_premier_schedule2_oath_event]
+
 /-- A Premier who assumes office within five days after taking the correct
 Schedule 2 oath satisfies section 129. -/
 def section129_valid_premier_assumption : PremierAssumptionOfOffice where
@@ -771,6 +787,18 @@ theorem section129_valid_premier_assumption_is_valid :
     section129_valid_premier_assumption.valid := by
   refine ⟨by decide, rfl,
     section129_valid_premier_schedule2_oath_event_is_valid, True.intro⟩
+
+/-- The solemn-affirmation route also satisfies section 129 at the
+inclusive five-day boundary. -/
+def section129_valid_premier_affirmation_assumption : PremierAssumptionOfOffice where
+  daysAfterElection := 5
+  schedule2OathEvent := section129_valid_premier_schedule2_affirmation_event
+  oathTakenBeforeAssumption := True
+
+theorem section129_valid_premier_affirmation_assumption_is_valid :
+    section129_valid_premier_affirmation_assumption.valid := by
+  refine ⟨by decide, rfl,
+    section129_valid_premier_schedule2_affirmation_event_is_valid, True.intro⟩
 
 /-- Assumption on the sixth day exceeds the section 129 deadline. -/
 def section129_late_premier_assumption : PremierAssumptionOfOffice where
