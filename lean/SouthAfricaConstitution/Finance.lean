@@ -988,7 +988,8 @@ theorem section229_any_prohibited_tax_is_excluded
     (m : MunicipalFiscalPower) (h : m.valid)
     (hImposed : m.taxActuallyImposed) (tax : MunicipalProhibitedTax)
     (hTax : m.prohibitedTax = some tax) : False := by
-  rcases h with ⟨_, hProhibited, _⟩
+  have hValid := h hImposed
+  rcases hValid with ⟨_, hProhibited, _⟩
   rw [hTax] at hProhibited
   cases hProhibited
 
