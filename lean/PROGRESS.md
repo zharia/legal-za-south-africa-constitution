@@ -10644,3 +10644,10 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 ### Section 139 dissolution witness trace
 
 - Workflow 9346 / run 52138991151 compiled the 37-target Lean build and reached the expanded Section 139 clause guard. It found that the set-aside and no-set-aside positive witnesses were named in the clause narrative but their theorem declarations were not both listed in the 139(1)(c) and 139(3)(b) audit rows. Added both theorem references and reconciled both queue copies in commits `1f0fe350ad1e8e4e60e873798ddb2eb69512577c` and `62723a2030f9d499e5d11bf34f282386916af332`. Fresh exact-head CI required.
+
+
+## 27 December 2026 — Section 140 decision-form and subordinate-instrument coverage
+
+- Added an independent negative witness for section 140(1)(b): an unwritten Premier decision with legal consequences is invalid even when it was not taken under legislation. This complements the existing 140(1)(a) witness, proving that the two writing triggers stand independently.
+- Added a valid public subordinate-instrument witness where specified tabling and approval requirements are met, plus isolated countermodels for failure to table and failure to obtain required approval. Existing inaccessible-instrument and uncountersigned assigned-function countermodels remain.
+- Updated all eight Section 140 audit/queue rows with clause-specific declarations and assessments, and added proof-set enforcement for the decision-writing, countersignature, public-access, tabling and approval provisions. Exact-head CI pending.
