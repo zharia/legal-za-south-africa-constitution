@@ -16,7 +16,7 @@
 
 ---
 
-> **Formalisation continuation:** the current state, verified baseline, ordered remaining work and explicit next task are maintained in the [workstream handoff](lean/WORKSTREAM_HANDOFF.md). The handoff is the authoritative restart point. The sequential source pass has advanced through section 144; Sections 125–143 are closed at clause level, and all four Section 144 records are promoted to MODELLED pending exact-head CI. Expected Chapter 6 coverage is 255 MODELLED / 33 PARTIAL; expected semantic totals are 1,094 MODELLED / 526 PARTIAL / 80 UNASSESSED. Section 145 is the active formalisation target. Continue in constitutional order through the remaining provisions, schedules and annexures without waiting for another prompt.
+> **Formalisation continuation:** the current state, verified baseline, ordered remaining work and explicit next task are maintained in the [workstream handoff](lean/WORKSTREAM_HANDOFF.md). The handoff is the authoritative restart point. The sequential source pass has advanced through section 145; Sections 125–144 are closed at clause level, and all three Section 145 records are promoted to MODELLED pending exact-head CI. Expected Chapter 6 coverage is 258 MODELLED / 30 PARTIAL; expected semantic totals are 1,097 MODELLED / 523 PARTIAL / 80 UNASSESSED. Section 146 is the active formalisation target; its heading is missing from the pinned source and will not be reconstructed. Continue in constitutional order through the remaining provisions, schedules and annexures without waiting for another prompt.
 
 ## Welcome
 
