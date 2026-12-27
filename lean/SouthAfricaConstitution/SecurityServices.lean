@@ -835,6 +835,127 @@ theorem section199_three_service_classes :
     section199ServiceClasses.length = 3 := by
   exact section199_has_three_security_service_classes
 
+
+/-! ## Clause-level source proofs: Sections 198–199
+
+These projections are deliberately conditional: they establish exactly what
+follows from a compliant constitutional model, without asserting that any
+real-world institution or person has in fact complied.
+-/
+
+/-- Section 198(1): the listed principles govern national security in the Republic. -/
+theorem section11_clause_198_1_source_proof
+    (p : NationalSecurityPrinciples) (h : p.compliant) :
+    p.principlesGovernNationalSecurityInRepublic := h.1
+
+/-- Section 198(1)(a): both individual and national resolve, equality, peace
+and harmony, freedom from fear and want, and the pursuit of a better life. -/
+theorem section11_clause_198_1_1_source_proof
+    (p : NationalSecurityPrinciples) (h : p.compliant) :
+    p.resolveOfSouthAfricansAsIndividuals ∧
+    p.resolveOfSouthAfricansAsNation ∧
+    p.resolveToLiveAsEquals ∧
+    p.resolveToLiveInPeaceAndHarmony ∧
+    p.resolveToBeFreeFromFearAndWant ∧
+    p.resolveToSeekBetterLife := by
+  exact ⟨h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2.1,
+    h.2.2.2.2.2.1, h.2.2.2.2.2.2.1⟩
+
+/-- Section 198(1)(b): citizen participation in either national or
+international armed conflict requires a constitutional or national-law route. -/
+theorem section11_clause_198_1_2_source_proof
+    (p : NationalSecurityPrinciples) (h : p.compliant) :
+    p.citizenArmedConflictParticipation.valid := h.2.2.2.2.2.2.2
+
+/-- Section 198(1)(c): national security remains subject to law, including
+international law. -/
+theorem section11_clause_198_1_3_source_proof
+    (p : NationalSecurityPrinciples) (h : p.compliant) :
+    p.compliesWithLawIncludingInternationalLaw := h.2.2.2.2.2.2.2.2
+
+/-- Section 198(1)(d): national security is subject to Parliament and the
+national executive. -/
+theorem section11_clause_198_1_4_source_proof
+    (p : NationalSecurityPrinciples) (h : p.compliant) :
+    p.subjectToAuthorityOfParliament ∧ p.subjectToAuthorityOfNationalExecutive :=
+  ⟨h.2.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2⟩
+
+/-- Section 199(1): one defence force, one police service and intelligence
+services established in terms of the Constitution. -/
+theorem section11_clause_199_1_source_proof
+    (s : SecurityServiceConduct) (h : s.compliant) :
+    s.defenceForceCount = 1 ∧ s.policeServiceCount = 1 ∧
+    s.intelligenceServicesEstablishedInTermsOfConstitution := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, hDefence, hPolice, hIntelligence, _, _, _⟩
+  exact ⟨hDefence, hPolice, hIntelligence⟩
+
+/-- Section 199(2): the defence force is the only lawful military force. -/
+theorem section11_clause_199_2_source_proof
+    (s : SecurityServiceConduct) (h : s.compliant) :
+    s.singleLawfulDefenceForce := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, hSingle, _, _, _, _, _, _⟩
+  exact hSingle
+
+/-- Section 199(3): other armed organisations or services may be established
+only in terms of national legislation. -/
+theorem section11_clause_199_3_source_proof
+    (s : SecurityServiceConduct) (h : s.compliant) :
+    s.otherArmedOrganisationsEstablishedOnlyByNationalLegislation := by
+  rcases h with ⟨_, _, _, _, hOther, _, _, _, _, _, _, _, _, _, _⟩
+  exact hOther
+
+/-- Section 199(4): the security services must be structured and regulated
+by national legislation. -/
+theorem section11_clause_199_4_source_proof
+    (s : SecurityServiceConduct) (h : s.compliant) :
+    s.structuredAndRegulatedByNationalLegislation := h.1
+
+/-- Section 199(5): security services must act, teach and require lawful
+conduct, including compliance with customary international law and binding
+international agreements. -/
+theorem section11_clause_199_5_source_proof
+    (s : SecurityServiceConduct) (h : s.compliant) :
+    s.actsInAccordanceWithConstitutionAndLawIncludingInternationalLaw ∧
+    s.compliesWithCustomaryInternationalLawAndBindingAgreements ∧
+    s.teachesAndRequiresMembersToActInAccordanceWithConstitutionAndLaw := by
+  rcases h with ⟨_, hAct, hCustomary, hTeach, _, _, _, _, _, _, _, _, _, _, _⟩
+  exact ⟨hAct, hCustomary, hTeach⟩
+
+/-- Section 199(6): no member of a security service may obey a manifestly
+illegal order. -/
+theorem section11_clause_199_6_source_proof
+    (s : SecurityServiceConduct) (h : s.compliant) :
+    s.membersDoNotObeyManifestlyIllegalOrders := by
+  rcases h with ⟨_, _, _, _, _, hIllegal, _, _, _, _, _, _, _, _, _⟩
+  exact hIllegal
+
+/-- Section 199(7)(a): security services and their members may not prejudice
+a constitutionally legitimate political-party interest. -/
+theorem section11_clause_199_7_1_source_proof
+    (s : SecurityServiceConduct) (h : s.compliant) :
+    s.doesNotPrejudiceLegitimatePartyInterests := by
+  rcases h with ⟨_, _, _, _, _, _, hPrejudice, _, _, _, _, _, _, _, _⟩
+  exact hPrejudice
+
+/-- Section 199(7)(b): security services and their members may not further
+a political-party interest in a partisan manner. -/
+theorem section11_clause_199_7_2_source_proof
+    (s : SecurityServiceConduct) (h : s.compliant) :
+    s.doesNotPartisanlyFurtherPartyInterests := by
+  rcases h with ⟨_, _, _, _, _, _, _, hPartisan, _, _, _, _, _, _, _⟩
+  exact hPartisan
+
+/-- Section 199(8): multi-party parliamentary committees oversee all security
+services, with the manner fixed by legislation or Parliament's rules/orders. -/
+theorem section11_clause_199_8_source_proof
+    (s : SecurityServiceConduct) (h : s.compliant) :
+    s.multiPartyParliamentaryOversight ∧
+    s.oversightByMultiPartyParliamentaryCommittees ∧
+    s.oversightMannerDeterminedByNationalLegislationOrParliamentaryRules := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, hOversight, hCommittees, hManner⟩
+  exact ⟨hOversight, hCommittees, hManner⟩
+
+
 /-- Section 199(2)–(8): lawful structure, constitutional conduct, the
 prohibition on manifestly illegal orders, political neutrality and oversight. -/
 theorem section199_security_service_conduct
