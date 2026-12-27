@@ -150,7 +150,7 @@ def render() -> str:
     if len(chapter9_audit) != 84:
         raise SystemExit(f"Expected 84 Chapter 9 clause audit rows, found {len(chapter9_audit)}")
     chapter9_classes = Counter(r["coverage_class"] for r in chapter9_audit)
-    if chapter9_classes != Counter({"MODELLED": 11, "PARTIAL": 73}):
+    if chapter9_classes != Counter({"MODELLED": 19, "PARTIAL": 65}):
         raise SystemExit(f"Unexpected Chapter 9 clause audit classification: {chapter9_classes}")
     if len(chapter10_audit) != 63:
         raise SystemExit(f"Expected 63 Chapter 10 clause audit rows, found {len(chapter10_audit)}")
@@ -348,7 +348,7 @@ def render() -> str:
         "|---|---:|",
         f"| Partially modelled | {chapter9_classes['PARTIAL']} |",
         "",
-        "Chapter 9 numbered clauses in sections 181–194 are linked to the Chapter9 model, covering the Chapter 9 institutions, their functions and independence, Public Protector and Auditor-General tenure, human-rights and community commissions, Electoral Commission, broadcasting regulation, appointments and removal. Section 181's eleven records are MODELLED: the six distinct institutions and all common independence, assistance/protection, non-interference, accountability and annual-report guarantees are represented universally. The remaining 73 numbered records in Sections 182–194 remain PARTIAL and HISTORICAL_SOURCE_ONLY. Sections 183, 189 and 191 remain unnumbered source text; the Broadcasting Authority provision is indexed as unnumbered text under canonical section 192 because the source labels its heading 193.",
+        "Chapter 9 numbered clauses in sections 181–194 are linked to the Chapter9 model, covering the Chapter 9 institutions, their functions and independence, Public Protector and Auditor-General tenure, human-rights and community commissions, Electoral Commission, broadcasting regulation, appointments and removal. Sections 181–182 are MODELLED across 19 records. Section 181 formalises the six distinct institutions and universally applies the common independence, assistance/protection, non-interference, accountability and annual-report guarantees. Section 182 formalises the Public Protector's three primary powers, investigation-scope conditions and court-decision exclusion, the conditional additional-powers route, accessibility and public-report default with its exceptional-confidentiality qualification. The remaining 65 numbered records in Sections 184–194 remain PARTIAL and HISTORICAL_SOURCE_ONLY. Sections 183, 189 and 191 remain unnumbered source text; the Broadcasting Authority provision is indexed as unnumbered text under canonical section 192 because the source labels its heading 193.",
         "",
         "## Chapter 10 clause audit",
         "",
