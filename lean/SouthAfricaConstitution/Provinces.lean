@@ -6891,7 +6891,7 @@ structure LegislativeConflict where
   necessaryToPromoteEqualOpportunityOrServiceAccess : Prop
   necessaryToProtectEnvironment : Prop
   aimedAtPreventingUnreasonableProvincialAction : Prop
-  provincialInterestPrejudiced : Prop
+  provincialInterestPrejudiced : Option ProvincialInterestType
   prejudiceAffectsAnotherProvinceOrCountry : Prop
   provincialActionImpairsNationalEconomicPolicy : Prop
   ncopDecisionReached : Prop
@@ -10083,8 +10083,10 @@ theorem section146_rejection_reasons_timely_number_without_forwarding_is_invalid
     section146_act_law_ground_without_ncop_approval]
 
 theorem section146_rejection_reasons_forwarding_is_not_satisfied_by_a_timely_number_alone :
-    ¬ section146_act_law_ground_without_ncop_approval.rejectionReasonsTimely := by
+    ¬ section146_rejection_reasons_timely_number_without_forwarding.rejectionReasonsTimely := by
   simp [NationalProvincialConflictTest.rejectionReasonsTimely,
+    section146_rejection_reasons_timely_number_without_forwarding,
+    section146_rejection_reasons_to_referrer_on_day_30,
     section146_act_law_ground_without_ncop_approval]
 
 theorem section146_legislative_conflict_rejection_reasons_must_be_forwarded
