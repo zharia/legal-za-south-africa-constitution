@@ -10846,3 +10846,11 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 - Source review of section 140(2) confirmed that countersignature is required for a *written* Premier decision concerning a function assigned to another MEC. The earlier predicate applied to any such decision, including an unwritten, untriggered decision; corrected it to require both writtenness and the assigned-function relation.
 - Added a valid countersigned written decision and a valid unwritten/untriggered boundary witness. Added separate positive witnesses for each section 140(1) writing trigger (taken under legislation; legal consequences) alongside the existing unwritten countermodels.
 - Updated all eight Section 140 audit rows, rebuilt the per-clause validator map and reconciled all eight queue entries. Section 140 remains PARTIAL pending exact-head CI and any further source review.
+
+
+## 27 December 2026 — Section 140 verified and closed
+
+- Workflow 9509 retry / run 52150791080 passed exact-head CI. The first attempt encountered an external elan installer HTTP 503; the retry passed toolchain installation, all 37 Lean targets and every repository guard.
+- Promoted all eight Section 140 numbered records to MODELLED in the Chapter 6 audit and canonical coverage register; removed all eight from the remediation queue. Updated the validator, semantic baselines and generated coverage report.
+- Current counts: Chapter 6 240 MODELLED / 48 PARTIAL; numbered corpus 1,038 MODELLED / 541 PARTIAL; semantic register 1,079 MODELLED / 541 PARTIAL / 80 UNASSESSED; Chapters 5–13 retain 494 PARTIAL numbered records.
+- Section 141 is now active. Continue sequentially; preserve HISTORICAL_SOURCE_ONLY and do not infer current-law currency from formal proof.
