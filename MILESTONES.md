@@ -5814,3 +5814,10 @@ Chapter 13: 112 MODELLED / 0 PARTIAL. Aggregate: 742 MODELLED / 878 PARTIAL / 80
 - Chapter 8 validator now enforces the Section 165 proof set while leaving Sections 166–180 PARTIAL pending their own review. Chapter 8: 6 MODELLED / 118 PARTIAL.
 - The first integrated Sections 162–164 CI attempt built all 37 Lean targets but failed on a stale Chapter 7 row count. The correct audit set has 103 records; Section 161 and 164 are unnumbered and separately guarded. Validator and generator constants corrected.
 - Global semantic totals: 1,236 MODELLED / 384 PARTIAL / 80 UNASSESSED. Fresh exact-head CI pending; Section 166 next.
+
+
+## 27 December 2026 — Section 166 formalised
+
+- Added exact five-category membership and completeness proofs, separate statutory high-court-of-appeal requirements and countermodels, and complete residual-court establishment/recognition and similar-status branch witnesses.
+- All six Section 166 clause records are provisionally MODELLED; Chapter 8 now 12 MODELLED / 112 PARTIAL. Global semantic totals 1,242 MODELLED / 378 PARTIAL / 80 UNASSESSED.
+- Chapter 8 validator, canonical coverage, remediation queue and generated-report source updated. Exact-head CI remains the closure gate; Section 167 follows only after it passes.
