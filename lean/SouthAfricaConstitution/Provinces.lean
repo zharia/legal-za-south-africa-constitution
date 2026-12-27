@@ -4699,6 +4699,69 @@ theorem section139_4_dissolution_requires_administrator_and_temporary_measures
   (section139_budget_failure_requires_mandatory_intervention
     i h hBudget).2.2 hDissolves
 
+/-- The financial-crisis branch is conjunctive and the admitted-inability
+branch is independently subject to the basic-services/financial-commitments
+scope. -/
+theorem section139_recovery_plan_trigger_preserves_both_constitutional_routes
+    (i : ProvincialLocalGovernmentIntervention)
+    (h : Section139RecoveryPlanTrigger i) :
+    (i.financialAffairsCrisis ∧ i.seriousOrPersistentMaterialBreach ∧
+      i.breachConcernsBasicServicesOrFinancialCommitments) ∨
+    (i.municipalityAdmitsInabilityToMeetObligations ∧
+      i.admittedInabilityConcernsBasicServicesOrFinancialCommitments) := h
+
+/-- A financial crisis alone is insufficient without the serious or
+persistent material breach required by section 139(5)(a). -/
+def section139_financial_crisis_without_material_breach :
+    ProvincialLocalGovernmentIntervention :=
+  { section139_no_intervention with financialAffairsCrisis := True }
+
+theorem section139_financial_crisis_without_material_breach_is_not_trigger :
+    ¬ Section139RecoveryPlanTrigger
+      section139_financial_crisis_without_material_breach := by
+  simp [Section139RecoveryPlanTrigger,
+    section139_financial_crisis_without_material_breach,
+    section139_no_intervention]
+
+/-- An admission of inability unrelated to basic services or financial
+commitments does not satisfy the second section 139(5)(a) route. -/
+def section139_admitted_inability_outside_constitutional_subject :
+    ProvincialLocalGovernmentIntervention :=
+  { section139_no_intervention with
+    municipalityAdmitsInabilityToMeetObligations := True }
+
+theorem section139_admitted_inability_outside_constitutional_subject_is_not_trigger :
+    ¬ Section139RecoveryPlanTrigger
+      section139_admitted_inability_outside_constitutional_subject := by
+  simp [Section139RecoveryPlanTrigger,
+    section139_admitted_inability_outside_constitutional_subject,
+    section139_no_intervention]
+
+/-- The admission route is a separate positive trigger and carries the same
+recovery-plan and seven-day notice consequences. -/
+def section139_admitted_inability_recovery_plan :
+    ProvincialLocalGovernmentIntervention :=
+  { section139_no_intervention with
+    municipalityAdmitsInabilityToMeetObligations := True
+    admittedInabilityConcernsBasicServicesOrFinancialCommitments := True
+    recoveryPlanImposed := True
+    recoveryPlanPreparedUnderNationalLaw := True
+    recoveryPlanBindsOnlyToExtentNecessary := True
+    subsection4Or5NoticeWithinSevenDays := True
+    subsection4Or5NoticeToCabinetMemberWithinSevenDays := True
+    subsection4Or5NoticeToRelevantProvincialLegislatureWithinSevenDays := True
+    subsection4Or5NoticeToNCOPWithinSevenDays := True
+    subsection4Or5NoticeToCabinetMemberDays := 7
+    subsection4Or5NoticeToProvincialLegislatureDays := 7
+    subsection4Or5NoticeToNCOPDays := 7 }
+
+theorem section139_admitted_inability_recovery_plan_is_valid :
+    section139_admitted_inability_recovery_plan.valid := by
+  simp [ProvincialLocalGovernmentIntervention.valid,
+    Section139RecoveryPlanTrigger,
+    section139_admitted_inability_recovery_plan,
+    section139_no_intervention, ProvincialInterventionContinuation.valid]
+
 theorem section139_financial_crisis_or_admitted_inability_requires_recovery_plan
     (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
     (hCrisis : Section139RecoveryPlanTrigger i) :
