@@ -23,8 +23,8 @@ def main() -> None:
             raise SystemExit("Invalid case-law register header")
         rows = list(reader)
 
-    if len(rows) != 34:
-        raise SystemExit(f"Expected thirty-four authority records, found {len(rows)}")
+    if len(rows) != 35:
+        raise SystemExit(f"Expected thirty-five authority records, found {len(rows)}")
     citations = set()
     for line, row in enumerate(rows, start=2):
         if any(not row[field].strip() for field in EXPECTED):
@@ -130,6 +130,17 @@ def main() -> None:
         raise SystemExit("King must preserve the majority common-law route, section 36 caution and separate concurrence subsidiarity model")
     if "hypothetical and expressed as doubt" not in king["limitations"] or "separate concurrence" not in king["limitations"]:
         raise SystemExit("King's section 36 caution and separate Victor AJ concurrence must retain their opinion-level limits")
+    chonco = by_citation.get("[2009] ZACC 25")
+    if chonco is None or chonco["integration_status"] != "TARGETED_PROPOSITION_MODELLED":
+        raise SystemExit("Chonco must retain targeted, bounded integration status")
+    if "paras 27–41" not in chonco["pinpoint_paragraphs"] or "reasonably necessary" not in chonco["proposition_recorded"]:
+        raise SystemExit("Chonco must preserve the narrow auxiliary-power and assigned-function pinpoints")
+    if "Section84PardonDecisionDoctrine" not in chonco["model_link"] or "section84_and_section85_functionary_modes_are_distinct" not in chonco["model_link"]:
+        raise SystemExit("Chonco's pardon and Section 84/85 functionary-boundary propositions must link to the model")
+    if "no right to a pardon outcome" not in chonco["proposition_recorded"] or "President" not in chonco["proposition_recorded"]:
+        raise SystemExit("Chonco's no-entitlement/right-to-decision and presidential responsibility holdings must remain explicit")
+    if "not the full judgment" not in chonco["limitations"]:
+        raise SystemExit("Chonco must retain a bounded-integration limitation")
     targeted = sum(row["integration_status"] == "TARGETED_PROPOSITION_MODELLED" for row in rows)
     lineage = sum(row["integration_status"] == "INTERPRETIVE_LINEAGE_MODELLED" for row in rows)
     initial = sum(row["integration_status"] == "INITIAL_REFERENCE_ONLY" for row in rows)
@@ -165,7 +176,7 @@ def main() -> None:
         authority = by_citation.get(citation)
         if authority is None or authority["integration_status"] != "TARGETED_PROPOSITION_MODELLED" or required_link not in authority["model_link"]:
             raise SystemExit(f"Section 22 authority {citation} must retain its bounded model/current-law link")
-    if (targeted, lineage, initial) != (26, 1, 7):
+    if (targeted, lineage, initial) != (27, 1, 7):
         raise SystemExit(f"Unexpected bounded case-law integration counts: {(targeted, lineage, initial)}")
     print(f"Validated {len(rows)} Constitutional Court authority records: {targeted} targeted propositions modelled, {lineage} interpretive-lineage model, {initial} initial references; none is represented as fully integrated.")
 

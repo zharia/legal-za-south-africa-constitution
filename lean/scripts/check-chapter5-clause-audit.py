@@ -148,10 +148,39 @@ def main() -> None:
                 "section84_subsection2_is_not_exhaustive_of_subsection1_powers",
                 "section84_necessity_without_source_countermodel",
                 "section84_necessity_alone_does_not_create_presidential_power",
-                "section84_general_power_requires_constitutional_or_legislative_entrustment",
+                "section84_general_power_requires_explicit_or_reasonable_auxiliary_source",
+                "section84_assigned_but_not_reasonably_necessary_countermodel",
+                "section84_assigned_but_not_reasonably_necessary_is_invalid",
+                "section84_auxiliary_power_requires_reasonable_necessity",
+                "ExecutiveFunctionaryMode",
+                "section84FunctionaryMode",
+                "section85FunctionaryMode",
+                "section84_functionary_mode_is_president_alone",
+                "section85_functionary_mode_is_collective",
+                "section84_and_section85_functionary_modes_are_distinct",
+                "Section84PardonDecisionDoctrine",
+                "Section84PardonDecisionDoctrine.valid",
+                "section84_chonco_pardon_doctrine_witness",
+                "section84_chonco_pardon_doctrine_is_valid",
+                "section84_pardon_application_right_to_decision_not_outcome",
+                "section84_pardon_decision_is_presidential_and_responsibility_retained",
+                "section84_pardon_decision_requires_rationality_good_faith_legality_diligence_and_no_delay",
+                "section84_pardon_preparatory_steps_are_auxiliary_not_collective",
+                "section84_pardon_recommendation_is_nonbinding_and_bypassable",
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 84 must preserve the broad source-backed power scope and all eleven listed responsibilities")
+        elif row["section"] == "85":
+            required = {
+                "ExecutiveFunctionaryMode",
+                "section84FunctionaryMode",
+                "section85FunctionaryMode",
+                "section84_functionary_mode_is_president_alone",
+                "section85_functionary_mode_is_collective",
+                "section84_and_section85_functionary_modes_are_distinct",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 85 must preserve its collective Cabinet mode as distinct from Section 84")
         for declaration in declarations:
             if declaration not in lean_text:
                 fail(f"line {line}: referenced Lean declaration is missing: {declaration}")
