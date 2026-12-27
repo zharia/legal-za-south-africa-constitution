@@ -2771,6 +2771,114 @@ theorem section168_sca_composition_is_statutorily_determined
       c.numberOfAppealJudgesDeterminedByNationalAct ∧
       c.numberOfJudgesForEachMatterDeterminedByNationalAct := h
 
+/-! ## Section 168 concrete composition and jurisdiction witnesses -/
+
+/-- Section 168(1)–(2): both office-holders exist and both the total
+appeal-judge complement and the bench for each matter are determined by
+national legislation. No statutory number is invented here. -/
+def section168_valid_sca_composition : SupremeCourtOfAppealComposition where
+  hasPresident := True
+  hasDeputyPresident := True
+  numberOfAppealJudgesDeterminedByNationalAct := True
+  numberOfJudgesForEachMatterDeterminedByNationalAct := True
+
+theorem section168_valid_sca_composition_is_valid :
+    section168_valid_sca_composition.valid := by
+  simp [SupremeCourtOfAppealComposition.valid,
+    section168_valid_sca_composition]
+
+theorem section168_sca_requires_president :
+    ¬ { section168_valid_sca_composition with hasPresident := False }.valid := by
+  simp [SupremeCourtOfAppealComposition.valid,
+    section168_valid_sca_composition]
+
+theorem section168_sca_requires_deputy_president :
+    ¬ { section168_valid_sca_composition with hasDeputyPresident := False }.valid := by
+  simp [SupremeCourtOfAppealComposition.valid,
+    section168_valid_sca_composition]
+
+theorem section168_sca_total_judges_must_be_statutorily_determined :
+    ¬ { section168_valid_sca_composition with
+        numberOfAppealJudgesDeterminedByNationalAct := False }.valid := by
+  simp [SupremeCourtOfAppealComposition.valid,
+    section168_valid_sca_composition]
+
+theorem section168_sca_panel_size_must_be_statutorily_determined :
+    ¬ { section168_valid_sca_composition with
+        numberOfJudgesForEachMatterDeterminedByNationalAct := False }.valid := by
+  simp [SupremeCourtOfAppealComposition.valid,
+    section168_valid_sca_composition]
+
+/-- A connected issue is a separate jurisdictional class, but its appeal
+must still arise from the High Court or a court of similar status. -/
+def section168_connected_issue_from_qualifying_appeal :
+    SupremeCourtOfAppealJurisdiction where
+  matterIsAppeal := False
+  appealArisesFromHighCourtOrSimilarStatusCourt := False
+  matterIsLabourOrCompetition := False
+  ActExcludesLabourOrCompetitionMatter := False
+  matterIsIssueConnectedWithAppeal := True
+  connectedAppealArisesFromHighCourtOrSimilarStatusCourt := True
+  connectedAppealExcludedByAct := False
+  matterIsOtherMatterReferredByAct := False
+  referralCircumstancesDefinedByAct := False
+
+theorem section168_connected_issue_from_qualifying_appeal_is_within_power :
+    section168_connected_issue_from_qualifying_appeal.withinPower := by
+  simp [SupremeCourtOfAppealJurisdiction.withinPower,
+    section168_connected_issue_from_qualifying_appeal]
+
+def section168_appeal_from_non_qualifying_court :
+    SupremeCourtOfAppealJurisdiction where
+  matterIsAppeal := True
+  appealArisesFromHighCourtOrSimilarStatusCourt := False
+  matterIsLabourOrCompetition := False
+  ActExcludesLabourOrCompetitionMatter := False
+  matterIsIssueConnectedWithAppeal := False
+  connectedAppealArisesFromHighCourtOrSimilarStatusCourt := False
+  connectedAppealExcludedByAct := False
+  matterIsOtherMatterReferredByAct := False
+  referralCircumstancesDefinedByAct := False
+
+theorem section168_appeal_from_non_qualifying_court_is_invalid :
+    ¬ section168_appeal_from_non_qualifying_court.withinPower := by
+  simp [SupremeCourtOfAppealJurisdiction.withinPower,
+    section168_appeal_from_non_qualifying_court]
+
+def section168_connected_issue_from_non_qualifying_court :
+    SupremeCourtOfAppealJurisdiction where
+  matterIsAppeal := False
+  appealArisesFromHighCourtOrSimilarStatusCourt := False
+  matterIsLabourOrCompetition := False
+  ActExcludesLabourOrCompetitionMatter := False
+  matterIsIssueConnectedWithAppeal := True
+  connectedAppealArisesFromHighCourtOrSimilarStatusCourt := False
+  connectedAppealExcludedByAct := False
+  matterIsOtherMatterReferredByAct := False
+  referralCircumstancesDefinedByAct := False
+
+theorem section168_connected_issue_from_non_qualifying_court_is_invalid :
+    ¬ section168_connected_issue_from_non_qualifying_court.withinPower := by
+  simp [SupremeCourtOfAppealJurisdiction.withinPower,
+    section168_connected_issue_from_non_qualifying_court]
+
+def section168_connected_labour_issue_excluded_by_act :
+    SupremeCourtOfAppealJurisdiction where
+  matterIsAppeal := False
+  appealArisesFromHighCourtOrSimilarStatusCourt := False
+  matterIsLabourOrCompetition := True
+  ActExcludesLabourOrCompetitionMatter := False
+  matterIsIssueConnectedWithAppeal := True
+  connectedAppealArisesFromHighCourtOrSimilarStatusCourt := True
+  connectedAppealExcludedByAct := True
+  matterIsOtherMatterReferredByAct := False
+  referralCircumstancesDefinedByAct := False
+
+theorem section168_connected_labour_issue_excluded_by_act_is_invalid :
+    ¬ section168_connected_labour_issue_excluded_by_act.withinPower := by
+  simp [SupremeCourtOfAppealJurisdiction.withinPower,
+    section168_connected_labour_issue_excluded_by_act]
+
 /-- Section 168(3): appeal/connected-issue routes, the limited labour and
 competition exclusion, and the separate statutory-referral route. -/
 theorem section168_sca_appellate_jurisdiction
