@@ -5762,3 +5762,10 @@ Chapter 13: 112 MODELLED / 0 PARTIAL. Aggregate: 742 MODELLED / 878 PARTIAL / 80
 - Formalised the subsection (2) candidacy exception for the specified incompatibilities, distinct from membership eligibility; a national-law permission cannot cure section 47 disqualification.
 - Formalised subsection (3) vacancy filling under national legislation, with a positive witness, missing-procedure countermodel and no-vacancy boundary.
 - All eight Section 158 numbered records are MODELLED and queue-cleared. Chapter 7: 60 MODELLED / 43 PARTIAL. Global semantic totals: 1,187 MODELLED / 433 PARTIAL / 80 UNASSESSED. Exact-head CI pending; Section 159 is next.
+
+
+## 27 December 2026 — Sections 156–158 verified; Section 159 formalised
+
+- Sections 156–158 passed exact-head workflow 9739 / run 52159418502: all 37 Lean targets and repository guards passed.
+- Section 159 now has positive/negative witnesses for the five-year term cap, 90-day election deadline, and caretaker continuity trigger/exception/endpoint. All three numbered records are MODELLED and queue-cleared.
+- Chapter 7: 63 MODELLED / 40 PARTIAL. Global semantic totals: 1,190 MODELLED / 430 PARTIAL / 80 UNASSESSED. Exact-head CI pending; Section 160 is next.
