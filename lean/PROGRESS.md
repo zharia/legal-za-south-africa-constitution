@@ -10939,3 +10939,12 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 - Promoted Sections 148, 149 and 150 to MODELLED; added clause-specific validator requirements; removed all three queue entries; synchronised canonical coverage and generated report.
 - Chapter 6 now has 288/288 numbered records MODELLED and zero PARTIAL. Global semantic register: 1,127 MODELLED / 493 PARTIAL / 80 UNASSESSED. Numbered corpus: 1,086 MODELLED / 493 PARTIAL. Chapters 5–13 retain 446 PARTIAL numbered records.
 - Chapter 6 is complete at clause level, but exact-head CI must pass before verified closure. Section 151 (Chapter 7) is next. Continue through all remaining chapters and schedules; do not confuse Chapter 6 completion with completion of the whole Constitution.
+
+
+## 27 December 2026 — Section 151 municipal status and non-interference
+
+- Added positive and negative Section 151 status witnesses: whole-Republic municipal establishment, authority vested in the Municipal Council, local self-government on the municipality's own initiative, and subjection to the Constitution and national/provincial law.
+- Added a positive witness for all sixteen Section 151(4) non-interference combinations across national and provincial government, plus a negative countermodel demonstrating that provincial government may not impede a municipality's right to perform its functions. The existing theorem projects all sixteen independent predicates.
+- Promoted all four Section 151 records to MODELLED, removed their queue entries, added proof-set enforcement to the Chapter 7 validator and updated the generated coverage report.
+- Current totals: Chapter 6 288 MODELLED / 0 PARTIAL; Chapter 7 4 MODELLED / 99 PARTIAL; numbered corpus 1,090 MODELLED / 489 PARTIAL; semantic register 1,131 MODELLED / 489 PARTIAL / 80 UNASSESSED; Chapters 5–13 retain 442 PARTIAL numbered records.
+- Section 151 remains pending exact-head CI. Section 152 is next; formalise municipal developmental duties and community participation without treating the duty as an unbounded guarantee of outcomes.
