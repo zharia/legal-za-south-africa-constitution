@@ -5628,3 +5628,8 @@ Chapter 13: 112 MODELLED / 0 PARTIAL. Aggregate: 742 MODELLED / 878 PARTIAL / 80
 ### Section 139 final exact-head verification
 
 - Workflow 9495 / run 52150223035 passed after report reconciliation: all 37 Lean targets, Chapter 6 audit, source register, 243 section records, 1,700 clause/text records, semantic totals, queue parity and report reproducibility passed. Section 139 is closed at 36/36 MODELLED; Section 140 is active.
+
+
+### Section 140 active refinement
+
+- Corrected the countersignature predicate to require a written decision concerning another MEC's assigned function, matching subsection (2). Added positive witnesses for both writing triggers, the countersigned route and the unwritten/untriggered boundary. Eight audit/validator/queue rows updated; exact-head CI pending.
