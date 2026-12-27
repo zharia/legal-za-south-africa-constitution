@@ -2626,6 +2626,42 @@ theorem section167_listed_powers_are_exclusive :
   simp [ConstitutionalCourtExclusiveJurisdiction.valid,
     section167_valid_exclusive_jurisdiction]
 
+theorem section167_exclusive_status_powers_dispute_is_required :
+    ¬ { section167_valid_exclusive_jurisdiction with
+        decidesNationalOrProvincialOrganStatusPowersOrFunctionsDisputes := False }.valid := by
+  simp [ConstitutionalCourtExclusiveJurisdiction.valid,
+    section167_valid_exclusive_jurisdiction]
+
+theorem section167_exclusive_bill_review_is_required :
+    ¬ { section167_valid_exclusive_jurisdiction with
+        decidesBillsOnlyUnderSections79Or121 := False }.valid := by
+  simp [ConstitutionalCourtExclusiveJurisdiction.valid,
+    section167_valid_exclusive_jurisdiction]
+
+theorem section167_exclusive_sections80_122_applications_are_required :
+    ¬ { section167_valid_exclusive_jurisdiction with
+        decidesApplicationsUnderSections80Or122 := False }.valid := by
+  simp [ConstitutionalCourtExclusiveJurisdiction.valid,
+    section167_valid_exclusive_jurisdiction]
+
+theorem section167_exclusive_amendment_validity_is_required :
+    ¬ { section167_valid_exclusive_jurisdiction with
+        decidesConstitutionalAmendmentValidity := False }.valid := by
+  simp [ConstitutionalCourtExclusiveJurisdiction.valid,
+    section167_valid_exclusive_jurisdiction]
+
+theorem section167_exclusive_constitutional_failure_is_required :
+    ¬ { section167_valid_exclusive_jurisdiction with
+        decidesParliamentOrPresidentConstitutionalFailure := False }.valid := by
+  simp [ConstitutionalCourtExclusiveJurisdiction.valid,
+    section167_valid_exclusive_jurisdiction]
+
+theorem section167_exclusive_provincial_constitution_certification_is_required :
+    ¬ { section167_valid_exclusive_jurisdiction with
+        certifiesProvincialConstitutionsUnderSection144 := False }.valid := by
+  simp [ConstitutionalCourtExclusiveJurisdiction.valid,
+    section167_valid_exclusive_jurisdiction]
+
 def section167_valid_invalidity_confirmation : ConstitutionalInvalidityConfirmation where
   orderBySupremeCourtOfAppeal := True
   orderByHighCourtOfSouthAfrica := True
