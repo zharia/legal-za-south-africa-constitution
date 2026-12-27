@@ -231,3 +231,9 @@ This closes the registered source-binary provenance tranche and the selected exa
 ## 27 December 2026 — Section 173 scope and proof checkpoint
 
 The active audit remains confined to the Constitution and enacted constitutional amendments. Ordinary legislation, subordinate legislation, case law and unrelated instruments are excluded. Section 173 (an unnumbered operative span in `en/08.md:141`, amended by the Seventeenth Amendment) is the current source unit. Its three named courts, two distinct inherent powers and interests-of-justice condition are now represented by an enumerated court type, a source-bounded authority structure, explicit positive/negative proofs and a strengthened U077 register record. The unnumbered-text validator now enforces those proof anchors. Exact-head CI remains the acceptance gate; Section 174 follows only after it passes.
+
+
+## 27 December 2026 — Section 173 verified; Section 174 next
+
+- Section 173's unnumbered operative text was reconciled to the three named courts, their two distinct inherent powers and the interests-of-justice condition. Its source register, Lean proof anchors and validator passed exact-head workflow 9940 / run 52168714923 (37 Lean targets and repository guards).
+- Section 173 is closed at source-bounded scope. Section 174 is next in constitutional order. The audit remains limited to the Constitution and enacted constitutional amendments.
