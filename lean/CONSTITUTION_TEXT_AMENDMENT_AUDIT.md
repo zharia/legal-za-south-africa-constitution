@@ -272,3 +272,8 @@ Section 176's three clauses passed exact-head workflow 10016 / run 52171769009. 
 ## 27 December 2026 — Section 177 source-to-model checkpoint
 
 Section 177's five records are provisionally MODELLED. The model separates the three alternative JSC findings, the full-membership two-thirds threshold, the President's mandatory removal duty and the separate discretionary suspension power. The constitutional text is the source; no case-law definitions of the grounds are imported. Exact-head CI remains pending.
+
+
+## 27 December 2026 — Section 177 verified; Section 178 next
+
+Section 177's five clause records passed exact-head workflow 10037 / run 52172386233. The model preserves the three alternative JSC grounds, full-membership two-thirds threshold, mandatory presidential removal and discretionary suspension safeguards. Section 178 is next.
