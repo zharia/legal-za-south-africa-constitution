@@ -3872,8 +3872,11 @@ structure ProvincialLocalGovernmentIntervention where
   budgetInterventionDissolvesCouncil : Prop
   budgetInterventionAdministratorUntilNewCouncil : Prop
   temporaryBudgetOrRevenueMeasuresApproved : Prop
-  financialCrisisOrSeriousPersistentMaterialBreach : Prop
+  financialAffairsCrisis : Prop := False
+  seriousOrPersistentMaterialBreach : Prop := False
+  breachConcernsBasicServicesOrFinancialCommitments : Prop := False
   municipalityAdmitsInabilityToMeetObligations : Prop
+  admittedInabilityConcernsBasicServicesOrFinancialCommitments : Prop := False
   recoveryPlanImposed : Prop
   recoveryPlanPreparedUnderNationalLaw : Prop
   recoveryPlanBindsOnlyToExtentNecessary : Prop
@@ -3898,6 +3901,19 @@ structure ProvincialLocalGovernmentIntervention where
   assumedResponsibilityLimitedToExtentNecessary : Prop
   exceptionalCircumstancesWarrantDissolution : Prop
   dissolutionTakesEffect : Prop
+
+/-- Section 139(5) has two distinct recovery-plan triggers. The financial
+crisis route is conjunctive: a crisis in municipal financial affairs must
+result in a serious or persistent material breach concerning basic services
+or financial commitments. The admission route has its own subject-matter
+limitation. -/
+def Section139RecoveryPlanTrigger
+    (i : ProvincialLocalGovernmentIntervention) : Prop :=
+  (i.financialAffairsCrisis ∧
+    i.seriousOrPersistentMaterialBreach ∧
+    i.breachConcernsBasicServicesOrFinancialCommitments) ∨
+  (i.municipalityAdmitsInabilityToMeetObligations ∧
+    i.admittedInabilityConcernsBasicServicesOrFinancialCommitments)
 
 def ProvincialLocalGovernmentIntervention.valid
     (i : ProvincialLocalGovernmentIntervention) : Prop :=
@@ -3941,8 +3957,7 @@ def ProvincialLocalGovernmentIntervention.valid
     (i.budgetInterventionDissolvesCouncil →
       i.budgetInterventionAdministratorUntilNewCouncil ∧
       i.temporaryBudgetOrRevenueMeasuresApproved)) ∧
-  ((i.financialCrisisOrSeriousPersistentMaterialBreach ∨
-    i.municipalityAdmitsInabilityToMeetObligations) →
+  ((Section139RecoveryPlanTrigger i) →
     i.recoveryPlanImposed ∧ i.recoveryPlanPreparedUnderNationalLaw ∧
     i.recoveryPlanBindsOnlyToExtentNecessary) ∧
   ((i.councilCannotOrDoesNotApproveNecessaryRecoveryLegislativeMeasures →
@@ -3954,8 +3969,7 @@ def ProvincialLocalGovernmentIntervention.valid
       i.provincialExecutiveAssumesRecoveryImplementation ∧
       i.recoveryImplementationLimitedToMunicipalInabilityOrNonImplementation)) ∧
   ((i.budgetOrRevenueApprovalFailure ∨
-    i.financialCrisisOrSeriousPersistentMaterialBreach ∨
-    i.municipalityAdmitsInabilityToMeetObligations) →
+    Section139RecoveryPlanTrigger i) →
     i.subsection4Or5NoticeWithinSevenDays ∧
     i.subsection4Or5NoticeToCabinetMemberWithinSevenDays ∧
     i.subsection4Or5NoticeToRelevantProvincialLegislatureWithinSevenDays ∧
@@ -3964,8 +3978,7 @@ def ProvincialLocalGovernmentIntervention.valid
     i.subsection4Or5NoticeToProvincialLegislatureDays ≤ 7 ∧
     i.subsection4Or5NoticeToNCOPDays ≤ 7) ∧
   ((i.budgetOrRevenueApprovalFailure ∨
-    i.financialCrisisOrSeriousPersistentMaterialBreach ∨
-    i.municipalityAdmitsInabilityToMeetObligations) ∧
+    Section139RecoveryPlanTrigger i) ∧
     i.provincialExecutiveCannotOrDoesNotOrInadequatelyExercisesPowers →
     (i.nationalExecutiveMustInterveneIfProvinceFails ∧
       i.nationalExecutiveUsesSubsection4Or5Route)) ∧
@@ -4019,7 +4032,10 @@ def section139_no_intervention : ProvincialLocalGovernmentIntervention where
   budgetInterventionDissolvesCouncil := False
   budgetInterventionAdministratorUntilNewCouncil := False
   temporaryBudgetOrRevenueMeasuresApproved := False
-  financialCrisisOrSeriousPersistentMaterialBreach := False
+  financialAffairsCrisis := False
+  seriousOrPersistentMaterialBreach := False
+  breachConcernsBasicServicesOrFinancialCommitments := False
+  admittedInabilityConcernsBasicServicesOrFinancialCommitments := False
   municipalityAdmitsInabilityToMeetObligations := False
   recoveryPlanImposed := False
   recoveryPlanPreparedUnderNationalLaw := False
@@ -4679,8 +4695,7 @@ theorem section139_4_dissolution_requires_administrator_and_temporary_measures
 
 theorem section139_financial_crisis_or_admitted_inability_requires_recovery_plan
     (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
-    (hCrisis : i.financialCrisisOrSeriousPersistentMaterialBreach ∨
-      i.municipalityAdmitsInabilityToMeetObligations) :
+    (hCrisis : Section139RecoveryPlanTrigger i) :
     i.recoveryPlanImposed ∧ i.recoveryPlanPreparedUnderNationalLaw ∧
       i.recoveryPlanBindsOnlyToExtentNecessary := by
   rcases h with ⟨_, _, _, _, _, _, _, hCrisisRule, _, _, _, _, _⟩
@@ -4725,8 +4740,7 @@ theorem section139_recovery_implementation_preserves_extent_limit
 theorem section139_recovery_plan_requires_notice_within_seven_days
     (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
     (hTrigger : i.budgetOrRevenueApprovalFailure ∨
-      i.financialCrisisOrSeriousPersistentMaterialBreach ∨
-      i.municipalityAdmitsInabilityToMeetObligations) :
+      Section139RecoveryPlanTrigger i) :
     i.subsection4Or5NoticeWithinSevenDays ∧
     i.subsection4Or5NoticeToCabinetMemberWithinSevenDays ∧
     i.subsection4Or5NoticeToRelevantProvincialLegislatureWithinSevenDays ∧
@@ -4740,8 +4754,7 @@ theorem section139_recovery_plan_requires_notice_within_seven_days
 theorem section139_6_notice_deadlines_are_at_most_seven_days
     (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
     (hTrigger : i.budgetOrRevenueApprovalFailure ∨
-      i.financialCrisisOrSeriousPersistentMaterialBreach ∨
-      i.municipalityAdmitsInabilityToMeetObligations) :
+      Section139RecoveryPlanTrigger i) :
     i.subsection4Or5NoticeToCabinetMemberDays ≤ 7 ∧
     i.subsection4Or5NoticeToProvincialLegislatureDays ≤ 7 ∧
     i.subsection4Or5NoticeToNCOPDays ≤ 7 :=
@@ -4751,8 +4764,7 @@ theorem section139_6_notice_deadlines_are_at_most_seven_days
 theorem section139_6_financial_intervention_notice_requires_all_recipients
     (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
     (hTrigger : i.budgetOrRevenueApprovalFailure ∨
-      i.financialCrisisOrSeriousPersistentMaterialBreach ∨
-      i.municipalityAdmitsInabilityToMeetObligations) :
+      Section139RecoveryPlanTrigger i) :
     i.subsection4Or5NoticeToCabinetMemberWithinSevenDays ∧
     i.subsection4Or5NoticeToRelevantProvincialLegislatureWithinSevenDays ∧
     i.subsection4Or5NoticeToNCOPWithinSevenDays := by
@@ -4765,7 +4777,9 @@ seventh-day boundary. -/
 def section139_subsection4or5_notice_exactly_seven_days :
     ProvincialLocalGovernmentIntervention :=
   { section139_no_intervention with
-    financialCrisisOrSeriousPersistentMaterialBreach := True
+    financialAffairsCrisis := True
+    seriousOrPersistentMaterialBreach := True
+    breachConcernsBasicServicesOrFinancialCommitments := True
     recoveryPlanImposed := True
     recoveryPlanPreparedUnderNationalLaw := True
     recoveryPlanBindsOnlyToExtentNecessary := True
@@ -4801,8 +4815,7 @@ theorem section139_national_executive_must_intervene_if_province_fails
     (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
     (hProvincialFailure :
       (i.budgetOrRevenueApprovalFailure ∨
-        i.financialCrisisOrSeriousPersistentMaterialBreach ∨
-        i.municipalityAdmitsInabilityToMeetObligations) ∧
+        Section139RecoveryPlanTrigger i) ∧
       i.provincialExecutiveCannotOrDoesNotOrInadequatelyExercisesPowers) :
     i.nationalExecutiveMustInterveneIfProvinceFails := by
   rcases h with ⟨_, _, _, _, _, _, _, _, _, _, hNational, _, _⟩
@@ -4812,8 +4825,7 @@ theorem section139_7_provincial_failure_requires_national_substitution
     (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
     (hProvincialFailure :
       (i.budgetOrRevenueApprovalFailure ∨
-        i.financialCrisisOrSeriousPersistentMaterialBreach ∨
-        i.municipalityAdmitsInabilityToMeetObligations) ∧
+        Section139RecoveryPlanTrigger i) ∧
       i.provincialExecutiveCannotOrDoesNotOrInadequatelyExercisesPowers) :
     i.nationalExecutiveMustInterveneIfProvinceFails :=
   section139_national_executive_must_intervene_if_province_fails
@@ -4823,8 +4835,7 @@ theorem section139_7_national_substitution_uses_subsection4or5
     (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
     (hProvincialFailure :
       (i.budgetOrRevenueApprovalFailure ∨
-        i.financialCrisisOrSeriousPersistentMaterialBreach ∨
-        i.municipalityAdmitsInabilityToMeetObligations) ∧
+        Section139RecoveryPlanTrigger i) ∧
       i.provincialExecutiveCannotOrDoesNotOrInadequatelyExercisesPowers) :
     i.nationalExecutiveUsesSubsection4Or5Route := by
   rcases h with ⟨_, _, _, _, _, _, _, _, _, _, hNational, _, _⟩
