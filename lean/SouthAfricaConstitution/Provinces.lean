@@ -2056,7 +2056,7 @@ def section130_removal_at_exactly_two_thirds : PremierRemovalResolution where
 
 theorem section130_removal_at_exactly_two_thirds_is_valid :
     section130_removal_at_exactly_two_thirds.valid := by
-  decide
+  simp [PremierRemovalResolution.valid, section130_removal_at_exactly_two_thirds]
 
 /-- A failed or abandoned removal vote does not itself trigger the
 section 130(4) benefit and public-office bars. -/
