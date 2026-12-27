@@ -219,6 +219,16 @@ def main() -> None:
             required = required_by_clause.get(row["clause_path"], set())
             if not required.issubset(set(declarations)):
                 fail(f"Section 174 clause {row['clause_path']} is missing its appointment, amendment or Schedule 2 proof set")
+        elif row["section"] == "175":
+            if row["coverage_class"] != "MODELLED":
+                fail("Section 175 must carry Seventeenth Amendment acting-appointment proof coverage")
+            required_by_clause = {
+                "1": {"ActingJudicialAppointment.valid", "section175_acting_constitutional_court_appointment_conditions", "section175_acting_deputy_chief_justice_eligibility", "section175_acting_constitutional_court_judge_has_no_s1744_rank_condition", "section175_acting_deputy_without_s1744_status_is_invalid", "section175_acting_deputy_with_s1744_status_is_valid", "section175_presidential_power_is_not_a_duty", "section175_senior_appointment_without_vacancy_or_absence_is_invalid", "section175_senior_appointment_without_recommendation_is_invalid", "section175_senior_appointment_without_chief_justice_concurrence_is_invalid"},
+                "2": {"ActingJudicialAppointment.valid", "section175_other_court_acting_appointment_conditions", "section175_other_court_acting_judge_is_valid", "section175_no_other_court_appointment_need_is_valid", "section175_other_court_must_appoint_after_consultation", "section175_other_court_appointment_without_senior_judge_consultation_is_invalid", "section175_other_court_appointment_without_ministerial_authority_is_invalid"},
+            }
+            required = required_by_clause.get(row["clause_path"], set())
+            if not required.issubset(set(declarations)):
+                fail(f"Section 175 clause {row['clause_path']} is missing its acting-appointment duty, eligibility or consultation proof set")
         elif row["coverage_class"] != "PARTIAL":
             fail("Later Chapter 8 records must remain PARTIAL until doctrinal review")
         if row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
