@@ -269,3 +269,5 @@ Next canonical target: Section 104, provincial legislative authority.
 - Outstanding dependencies include the authoritative Schedule 4/5 classification, provincial constitutions and national assignment instruments, municipal delegation instruments, implementing legislation, binding precedent, factual application and independent legal review. The generated coverage report and aggregate guards still require regeneration/synchronisation after this close-out.
 
 Next canonical target: Section 105, composition and election of provincial legislatures.
+
+- The first Section 104 validator run correctly rejected a too-global declaration requirement applied to every clause row. The validator now checks the declarations appropriate to each exact clause path, and subsection (1)(a)'s provincial-constitution power has its own extraction theorem.

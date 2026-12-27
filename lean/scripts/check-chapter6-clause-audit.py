@@ -96,20 +96,25 @@ def main() -> None:
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: Section 103 must preserve the nine-province catalogue, map-based areas, permissive measures power and transfer timing/Act gates")
         if row["section"] == "104":
-            required = {
-                "section104_may_legislate_on_schedule4_matters",
-                "section104_may_legislate_on_schedule5_matters",
-                "section104_outside_schedule_matter_requires_express_national_assignment",
-                "section104_may_legislate_where_constitution_envisages_provincial_law",
-                "section104_all_four_provincial_legislative_subject_routes",
-                "section104_municipal_assignment_power_is_explicit",
-                "section104_name_change_request_requires_two_thirds",
-                "section104_provincial_constitution_constraints_are_conditional",
-                "section104_schedule4_incidental_legislation_classification",
-                "section104_recommendation_powers_are_distinct",
+            required_by_clause = {
+                "1": {"section104_all_four_provincial_legislative_subject_routes"},
+                "1.1": {"section104_may_pass_or_amend_provincial_constitution",
+                        "section104_provincial_constitution_constraints_are_conditional"},
+                "1.2": {"section104_all_four_provincial_legislative_subject_routes"},
+                "1.2.1": {"section104_may_legislate_on_schedule4_matters"},
+                "1.2.2": {"section104_may_legislate_on_schedule5_matters"},
+                "1.2.3": {"section104_outside_schedule_matter_requires_express_national_assignment"},
+                "1.2.4": {"section104_may_legislate_where_constitution_envisages_provincial_law"},
+                "1.3": {"section104_municipal_assignment_power_is_explicit"},
+                "2": {"section104_name_change_request_requires_two_thirds",
+                      "section104_name_change_votes_cannot_exceed_members"},
+                "3": {"section104_provincial_constitution_constraints_are_conditional"},
+                "4": {"section104_schedule4_incidental_legislation_classification"},
+                "5": {"section104_recommendation_powers_are_distinct"},
             }
+            required = required_by_clause.get(row["clause_path"], set())
             if not required.issubset(set(declarations)):
-                fail(f"line {line}: Section 104 must preserve the four distinct legislative subject routes, municipal assignment, name-change threshold, conditional provincial constitution, incidental-power classification and both recommendation grounds")
+                fail(f"line {line}: Section 104 clause {row['clause_path']} is missing its clause-specific semantic declarations")
         if row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
             fail(f"line {line}: audit must not claim current-law currency")
         if not row["operative_rule_assessment"].strip() or not row["unresolved_gap"].strip():
