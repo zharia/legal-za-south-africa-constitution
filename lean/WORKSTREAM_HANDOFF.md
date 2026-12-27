@@ -2917,3 +2917,8 @@ Section 179 is provisionally formalised across eighteen records. The model disti
 - Provisional global semantic totals: 1,354 MODELLED / 266 PARTIAL / 80 UNASSESSED. The exact-head run is reconciling the generated coverage report; do not call the repository baseline fully accepted until the current master workflow passes all 37 targets and repository guards.
 - Scope is now expressly locked to the Constitution and the eighteen enacted constitutional amendment Acts, and only the provisions of those Acts that alter the Constitution. Separate commencement proclamations, errata, ordinary Acts, regulations, notices and all other instruments are out of scope. Where an amendment Act delegates commencement to a separate instrument, preserve that dependency as unresolved; do not retrieve or analyse the instrument.
 - Section 181 is the next constitutional source unit. Continue with the text of Sections 181–210, preserving the same Constitution-only boundary.
+
+
+## 27 December 2026 — Chapter 9 work advanced through Section 184
+
+Sections 181, 182 and 184 are provisionally closed at clause level (30 records). Section 183 is already reconciled as unnumbered operative text U086. Section 181 covers the six constitutional institutions and universal guarantees; Section 182 covers the Public Protector's three powers and their scope limits; Section 184 covers the Human Rights Commission's mandatory functions, regulated/necessary powers and annual seven-category information request. Chapter 9 stands provisionally at 30 MODELLED / 54 PARTIAL. Section 185 is next. Exact-head CI remains pending.
