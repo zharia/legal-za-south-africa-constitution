@@ -2853,3 +2853,10 @@ This entry supersedes the earlier Section 130 pending-CI notes.
 - The model now distinguishes subsection (1)'s permissive presidential power from subsection (2)'s mandatory duty: when an acting appointment to another court is needed, the justice Cabinet member must appoint after consulting the court's senior judge. This was corrected from an erroneous permissive model. The need for an acting appointment remains a factual input, not a new constitutional condition.
 - Positive/negative proof witnesses now cover vacancy/absence, recommendation, Chief Justice concurrence, the section 174(4) eligibility restriction applying only to acting Deputy Chief Justice, and the other-court mandatory appointment/consultation route.
 - Both Section 175 audit rows are provisionally MODELLED; queue entries removed; Chapter 8 expected 75/49 and global totals 1,305/315/80. Workflow 9993 is pending. Do not advance to Section 176 until exact-head CI passes.
+
+
+## 27 December 2026 — Section 175 verified; Section 176 active
+
+- Section 175 passed exact-head workflow 9999 / run 52171231188. All 37 Lean targets and repository guards passed; both clauses are MODELLED.
+- The model now preserves subsection (2)'s mandatory 'must appoint' wording, conditional on the factual need for an acting appointment, and requires consultation with the senior judge. Subsection (1)'s presidential power remains permissive and subject to vacancy/absence, recommendation and Chief Justice concurrence.
+- Chapter 8 is 75 MODELLED / 49 PARTIAL; global semantic totals are 1,305 MODELLED / 315 PARTIAL / 80 UNASSESSED. Section 176 is next.
