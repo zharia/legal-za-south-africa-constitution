@@ -1953,6 +1953,52 @@ theorem section161_provincial_privileges_require_national_framework
       p.provincialLegislationWithinNationalFramework := h
 
 
+/-- Section 161 is permissive: provincial legislation may provide
+privileges/immunities only within the national legislative framework; the
+Constitution does not require a province to provide them. -/
+def section161_valid_privilege_framework : MunicipalCouncilPrivilegeFramework where
+  nationalLegislationFrameworkExists := True
+  provincialLegislationWithinNationalFramework := True
+  privilegesOrImmunitiesProvided := True
+
+theorem section161_valid_privilege_framework_is_authorised :
+    section161_valid_privilege_framework.authorised := by
+  simp [MunicipalCouncilPrivilegeFramework.authorised,
+    section161_valid_privilege_framework]
+
+/-- No privilege legislation is not itself a constitutional breach of
+section 161: the provincial competence is permissive, not mandatory. -/
+def section161_no_privileges_provided_is_permitted :
+    MunicipalCouncilPrivilegeFramework where
+  nationalLegislationFrameworkExists := False
+  provincialLegislationWithinNationalFramework := False
+  privilegesOrImmunitiesProvided := False
+
+theorem section161_no_privileges_provided_is_authorised :
+    section161_no_privileges_provided_is_permitted.authorised := by
+  simp [MunicipalCouncilPrivilegeFramework.authorised,
+    section161_no_privileges_provided_is_permitted]
+
+def section161_privileges_without_national_framework :=
+  { section161_valid_privilege_framework with
+    nationalLegislationFrameworkExists := False }
+
+theorem section161_privileges_without_national_framework_are_unauthorised :
+    ¬ section161_privileges_without_national_framework.authorised := by
+  simp [MunicipalCouncilPrivilegeFramework.authorised,
+    section161_privileges_without_national_framework,
+    section161_valid_privilege_framework]
+
+def section161_privileges_outside_national_framework :=
+  { section161_valid_privilege_framework with
+    provincialLegislationWithinNationalFramework := False }
+
+theorem section161_privileges_outside_national_framework_are_unauthorised :
+    ¬ section161_privileges_outside_national_framework.authorised := by
+  simp [MunicipalCouncilPrivilegeFramework.authorised,
+    section161_privileges_outside_national_framework,
+    section161_valid_privilege_framework]
+
 /-- Section 161 read with section 28 of the Local Government: Municipal
 Structures Act 117 of 1998. The national framework requires provincial
 legislation, when enacted, to provide the stated minimum protections. Until
