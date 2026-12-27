@@ -4138,6 +4138,7 @@ def section139_dissolution_not_set_aside :
     dissolutionNoticeToCabinetMemberResponsibleForLocalGovernment := True
     dissolutionNoticeToRelevantProvincialLegislature := True
     dissolutionNoticeToNCOP := True
+    dissolutionNoticeReceivedByMunicipalCouncil := True
     daysFromMunicipalCouncilReceiptUntilDissolutionEffective := 14
     dissolutionSetAsideWithin14Days := False
     exceptionalCircumstancesWarrantDissolution := True
@@ -4627,6 +4628,7 @@ theorem section139_dissolution_requires_immediate_notice_and_conditional_14_day_
     i.dissolutionNoticeToCabinetMemberResponsibleForLocalGovernment ∧
     i.dissolutionNoticeToRelevantProvincialLegislature ∧
     i.dissolutionNoticeToNCOP ∧
+    i.dissolutionNoticeReceivedByMunicipalCouncil ∧
     i.exceptionalCircumstancesWarrantDissolution ∧
     (i.dissolutionSetAsideWithin14Days ↔
       (i.setAsideByResponsibleCabinetMember ∨ i.setAsideByMunicipalCouncil)) ∧
@@ -4646,6 +4648,7 @@ theorem section139_dissolution_requires_immediate_notice_and_14_day_period
     i.dissolutionNoticeToCabinetMemberResponsibleForLocalGovernment ∧
     i.dissolutionNoticeToRelevantProvincialLegislature ∧
     i.dissolutionNoticeToNCOP ∧
+    i.dissolutionNoticeReceivedByMunicipalCouncil ∧
     i.exceptionalCircumstancesWarrantDissolution ∧
     (i.dissolutionSetAsideWithin14Days ↔
       (i.setAsideByResponsibleCabinetMember ∨ i.setAsideByMunicipalCouncil)) ∧
@@ -4662,7 +4665,7 @@ theorem section139_3_effectiveness_clock_requires_municipal_council_receipt
     (hDissolve : i.dissolvesCouncilUnderExceptionalCircumstances) :
     i.dissolutionNoticeReceivedByMunicipalCouncil := by
   rcases section139_dissolution_requires_immediate_notice_and_conditional_14_day_effect
-    i h hDissolve with ⟨_, _, _, _, hReceipt, _, _, _⟩
+    i h hDissolve with ⟨_, _, _, _, hReceipt, _, _, _, _⟩
   exact hReceipt
 
 theorem section139_3_dissolution_requires_immediate_written_notice_to_all_recipients
@@ -4673,7 +4676,7 @@ theorem section139_3_dissolution_requires_immediate_written_notice_to_all_recipi
     i.dissolutionNoticeToRelevantProvincialLegislature ∧
     i.dissolutionNoticeToNCOP := by
   rcases section139_dissolution_requires_immediate_notice_and_conditional_14_day_effect
-    i h hDissolve with ⟨hImmediate, hCabinet, hLegislature, hNCOP, _, _, _, _⟩
+    i h hDissolve with ⟨hImmediate, hCabinet, hLegislature, hNCOP, _, _, _, _, _⟩
   exact ⟨hImmediate, hCabinet, hLegislature, hNCOP⟩
 
 /-- The 14-day dissolution clock is measured from the Municipal Council's
@@ -4686,7 +4689,7 @@ theorem section139_3_dissolution_clock_runs_from_municipal_council_receipt
   have hDissolution :=
     section139_dissolution_requires_immediate_notice_and_conditional_14_day_effect
       i h hDissolve
-  rcases hDissolution with ⟨_, _, _, _, _, _, _, hEffect⟩
+  rcases hDissolution with ⟨_, _, _, _, _, _, _, _, hEffect⟩
   (hEffect hNotSetAside).2
 
 /-- A set-aside is effective only when made by one of the two actors
@@ -4697,7 +4700,7 @@ theorem section139_3_set_aside_requires_authorised_actor
     (hSetAside : i.dissolutionSetAsideWithin14Days) :
     i.setAsideByResponsibleCabinetMember ∨ i.setAsideByMunicipalCouncil := by
   rcases section139_dissolution_requires_immediate_notice_and_conditional_14_day_effect
-    i h hDissolve with ⟨_, _, _, _, _, hActors, _, _⟩
+    i h hDissolve with ⟨_, _, _, _, _, _, hActors, _, _⟩
   exact hActors.mp hSetAside
 
 theorem section139_3_set_aside_prevents_dissolution_taking_effect
@@ -4706,7 +4709,7 @@ theorem section139_3_set_aside_prevents_dissolution_taking_effect
     (hSetAside : i.dissolutionSetAsideWithin14Days) :
     ¬ i.dissolutionTakesEffect := by
   rcases section139_dissolution_requires_immediate_notice_and_conditional_14_day_effect
-    i h hDissolve with ⟨_, _, _, _, _, hSetAsideRule, _⟩
+    i h hDissolve with ⟨_, _, _, _, _, _, _, hSetAsideRule, _⟩
   exact hSetAsideRule hSetAside
 
 theorem section139_3_dissolution_effective_only_after_fourteen_days_and_no_set_aside
