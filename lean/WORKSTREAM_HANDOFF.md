@@ -2673,3 +2673,12 @@ This entry supersedes the earlier Section 130 pending-CI notes.
 - Chapter 7 stands at 92 MODELLED / 11 PARTIAL. Chapter 6 remains 288/0. Global semantic totals: 1,219 MODELLED / 401 PARTIAL / 80 UNASSESSED; numbered corpus: 1,178 MODELLED / 401 PARTIAL. Chapters 5–13 retain 354 PARTIAL numbered clauses.
 - Exact-head CI is mandatory before verified closure. Section 161 is next: provincial privileges and immunities are a permission conditioned on the national legislative framework, not a duty that privileges must be provided.
 - Continue directly on `master`; no branches or PRs. Preserve `HISTORICAL_SOURCE_ONLY` and the Section 146 missing-heading defect.
+
+
+## 27 December 2026 — Section 160/161 close-out candidate; Section 162 next
+
+- Section 160's 29 numbered records are MODELLED with positive/negative witnesses for mandatory governance duties, conditional committee/personnel powers, all four non-delegable functions, quorum and voting thresholds, by-law notice/publication, criteria/by-law powers, open proceedings and participation.
+- Section 161 is unnumbered text U062. It now has a positive privileges-within-framework witness, a no-provision/no-duty witness, and countermodels for provision without a national framework or outside that framework. The unnumbered register points to these proofs and the canonical coverage checker requires them; the numbered audit count is not inflated.
+- Chapter 7 remains 92 MODELLED / 11 PARTIAL. Chapter 6 remains 288/0. Global semantic totals: 1,219 MODELLED / 401 PARTIAL / 80 UNASSESSED; numbered corpus: 1,178 MODELLED / 401 PARTIAL.
+- Exact-head workflow 9767 / run 52160311771 is pending. Section 162 is next: Gazette publication as a condition of enforcement; publication by the provincial official gazette when requested by a municipality; and public accessibility. Keep these as three distinct obligations.
+- Continue directly on `master`; no branches or PRs. Preserve `HISTORICAL_SOURCE_ONLY` and the Section 146 missing-heading defect.
