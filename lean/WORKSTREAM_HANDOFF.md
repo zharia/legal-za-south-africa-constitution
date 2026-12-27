@@ -2410,7 +2410,7 @@ This entry supersedes the earlier Section 128 pending-CI notes.
 - Continue directly on master; no branches or PRs. Preserve HISTORICAL_SOURCE_ONLY status.
 
 
-## 27 December 2026 — Section 130 verified; Section 131 active
+## 27 December 2026 — Section 131 verified; Section 132 active
 
 This entry supersedes the earlier Section 130 pending-CI notes.
 
@@ -2420,3 +2420,8 @@ This entry supersedes the earlier Section 130 pending-CI notes.
 - Section 131 is the active provision. Existing model: ActingPremierSuccession with absence/inability/vacancy triggers; strict first-tier Premier designee, second-tier Executive Council designee only when the first is unavailable, and Speaker only when both tiers are unavailable; the Speaker ceases when the legislature designates a successor; Acting Premier has full Premier powers; Schedule 2 oath/affirmation precedes assumption.
 - Review Section 131's exact wording and provincial-law delegation, add positive and negative witnesses for both Schedule 2 oath and solemn affirmation, enforce clause-specific proof sets for 131(1), (1.1)–(1.3), (2) and (3), then close audit/queue/coverage/report and require exact-head CI before Section 132.
 - Continue directly on master; no branches or PRs. Preserve HISTORICAL_SOURCE_ONLY.
+
+
+- Section 131 passed exact-head workflow 9297 / run 52137195123 on commit `08c1105835120685aaf1e699f8cd2ddc7d03a031`; all 37 Lean targets and repository guards passed. Six clauses are closed and removed from the queue.
+- Chapter 6 totals: 178 MODELLED / 110 PARTIAL; numbered corpus: 976 MODELLED / 603 PARTIAL; semantic register: 1,017 MODELLED / 603 PARTIAL / 80 UNASSESSED. All classifications remain HISTORICAL_SOURCE_ONLY.
+- Section 132 is active. Shared model currently enforces five-to-ten MECs excluding the Premier, distinct identities, appointment from the legislature by the Premier, and per-member assignment of powers/functions. Review exact clause coverage, add the ten-MEC upper-bound witness, and strengthen Section 133's full-and-regular-report proof/countermodel. Then enforce proof sets for Sections 132–136 and reconcile audit/queue/report before promotion.
