@@ -554,6 +554,48 @@ def main() -> None:
                         "section141_empty_legislature_no_confidence_is_invalid"}
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: Section 141 is missing strict-majority, exclusive-target or no-confidence consequence proof coverage")
+        if row["section"] == "142":
+            required = {"ProvincialConstitutionProcedure.valid",
+                        "section142_provincial_constitution_requires_two_thirds",
+                        "section142_provincial_constitution_requires_nonempty_legislature_and_bounded_votes",
+                        "section142_exact_two_thirds_adoption_is_valid",
+                        "section142_below_two_thirds_adoption_is_invalid",
+                        "section142_empty_legislature_procedure_is_invalid"}
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 142 is missing the two-thirds adoption boundary proof coverage")
+        if row["section"] == "143":
+            required = {"ProvincialConstitutionProcedure.valid",
+                        "section143_provincial_constitution_must_be_consistent_with_national_constitution",
+                        "section143_permitted_alternative_content_must_respect_values_and_competence",
+                        "section143_inconsistent_with_national_constitution_is_invalid",
+                        "section143_alternative_structure_outside_competence_is_invalid"}
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 143 is missing national-consistency or permitted-alternative scope proof coverage")
+        if row["section"] == "144":
+            required = {"ProvincialConstitutionProcedure.valid",
+                        "section144_speaker_must_submit_text_for_certification",
+                        "section144_certification_requires_section142_procedure",
+                        "section144_certification_requires_section143_compliance",
+                        "section144_145_effect_requires_both_constitutional_court_certifications",
+                        "section144_missing_second_certification_prevents_effect"}
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 144 is missing Speaker submission or cumulative certification proof coverage")
+        if row["section"] == "145":
+            required = {"ProvincialConstitutionProcedure.valid",
+                        "section145_certified_text_requires_premier_assent_and_signature",
+                        "section145_signed_text_must_be_published_in_national_gazette",
+                        "section145_commencement_is_publication_or_later_constitutional_date",
+                        "section145_signed_text_is_conclusive_evidence",
+                        "section145_published_signed_text_must_be_entrusted_for_safekeeping",
+                        "section145_effect_requires_premier_assent_publication_and_commencement",
+                        "section145_effective_date_matches_publication_or_later_specified_date",
+                        "section145_later_commencement_date_cannot_precede_publication",
+                        "section145_publication_default_commencement_is_valid_and_effective",
+                        "section145_later_specified_commencement_is_valid_and_effective",
+                        "section145_wrong_effective_date_is_invalid",
+                        "section145_nonpublication_prevents_effect"}
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 145 is missing assent, publication, commencement or evidentiary-custody proof coverage")
         if row["section"] == "121":
             required_by_clause = {
                 "1": {"ProvincialBillReconsideration.valid",
