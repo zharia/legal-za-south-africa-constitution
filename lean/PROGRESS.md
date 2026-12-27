@@ -10879,3 +10879,15 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 - Promoted Section 142(1) to MODELLED, removed its remediation entry, added a dedicated validator proof set and synchronised the canonical coverage register, semantic baselines and generated coverage narrative.
 - Expected totals: Chapter 6 243 MODELLED / 45 PARTIAL; numbered corpus 1,041 MODELLED / 538 PARTIAL; semantic register 1,082 MODELLED / 538 PARTIAL / 80 UNASSESSED; Chapters 5–13 retain 491 PARTIAL numbered records.
 - Section 142 is a close-out candidate pending exact-head CI. Section 143 is next; audit the separate inconsistency prohibition, alternative-content permissions, section 1/Chapter 3 values constraints, and both independent provincial-competence limits before promoting its eight records.
+
+
+### Section 141 CI diagnostics and correction
+
+- The first Section 141 exact-head attempt exposed a Lean parser error: two consecutive doc comments preceded `ProvincialNoConfidenceMotion`. Merged them into one declaration comment. The next attempt then reached the repository guard and exposed the expected-class allowlist still treating Section 141 as PARTIAL; added Sections 141 and 142 to the MODELLED allowlist. Both were infrastructure/source-of-truth corrections, not reasons to weaken the proof checks. A final integrated exact-head run remains required.
+
+## 27 December 2026 — Section 143 alternative-content formalisation
+
+- Split the previously conflated `section1ValuesAndChapter3Respected` predicate into independent `section1ValuesRespected` and `chapter3Respected` predicates. Kept Schedules 4 and 5 competence and powers/functions conferred by other constitutional provisions as separate independent limits.
+- Added valid witnesses for both permitted alternatives: differing provincial legislative/executive structures and procedures, and (where applicable) a traditional monarch. Added direct projections for each of the four conditions and separate countermodels for section 1 values failure, Chapter 3 failure, Schedules 4/5 overreach, and overreach beyond other constitutional powers; the unconditional national-Constitution consistency rule retains its own negative witness.
+- Promoted all eight Section 143 audit records to MODELLED; added per-clause proof enforcement and removed the eight remediation entries. Updated canonical coverage and the expected totals: Chapter 6 251 MODELLED / 37 PARTIAL; numbered corpus 1,049 MODELLED / 530 PARTIAL; semantic register 1,090 MODELLED / 530 PARTIAL / 80 UNASSESSED; Chapters 5–13 retain 483 PARTIAL numbered records.
+- Section 143 remains a close-out candidate until exact-head CI passes. Section 144 is next: verify Speaker submission and the two separate Constitutional Court certification conditions, including that neither certification alone is sufficient for the text to become law.
