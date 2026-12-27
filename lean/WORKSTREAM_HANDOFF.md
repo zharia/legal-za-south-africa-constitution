@@ -2590,3 +2590,11 @@ This entry supersedes the earlier Section 130 pending-CI notes.
 - Chapter 7 now stands at 4 MODELLED / 99 PARTIAL. Chapter 6 remains 288/0. Global semantic totals: 1,131 MODELLED / 489 PARTIAL / 80 UNASSESSED; numbered corpus: 1,090/489.
 - Exact-head CI is required before treating Section 151 as verified. Section 152 is next: audit the municipal developmental duty, community involvement, and the three developmental-governance objects; distinguish duty and participatory process from guaranteed outcomes.
 - Continue on `master`; no branches or PRs. Preserve `HISTORICAL_SOURCE_ONLY` and the Section 146 missing-heading defect.
+
+
+## 27 December 2026 — Section 152 close-out candidate; Section 153 next
+
+- Section 152's seven clause records are MODELLED. The five objects are a distinct, source-ordered, duplicate-free catalogue with individual membership proofs. The striving duty is qualified independently by financial and administrative capacity; positive and negative witnesses do not turn the duty into a guaranteed outcome.
+- Chapter 7 now stands at 11 MODELLED / 92 PARTIAL. Chapter 6 remains 288/0. Global semantic totals: 1,138 MODELLED / 482 PARTIAL / 80 UNASSESSED; numbered corpus: 1,097/482.
+- Exact-head CI is mandatory before verified closure. Section 153 is next: model the administration/budgeting/planning duty, priority to basic needs, promotion of social/economic development, and participation in both national and provincial development programmes as cumulative but distinct duties.
+- Continue on `master`; no branches or PRs. Preserve `HISTORICAL_SOURCE_ONLY` and the Section 146 missing-heading defect.
