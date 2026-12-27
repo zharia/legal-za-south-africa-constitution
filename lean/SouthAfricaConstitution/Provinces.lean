@@ -378,6 +378,7 @@ theorem provincial_legislature_term_is_five_years :
 members; a vacancy election is held within 30 days. -/
 structure PremierElection where
   electedByProvincialLegislature : Prop
+  candidateIsWomanOrMan : Prop
   electedFromAmongItsMembers : Prop
   electionAtFirstSittingAfterProvincialElection : Prop
   fillsPremierVacancy : Prop
@@ -388,7 +389,8 @@ structure PremierElection where
   schedule3Rules : Schedule3Rulemaking
 
 def PremierElection.valid (e : PremierElection) : Prop :=
-  e.electedByProvincialLegislature ∧ e.electedFromAmongItsMembers ∧
+  e.electedByProvincialLegislature ∧
+  (e.candidateIsWomanOrMan ∧ e.electedFromAmongItsMembers) ∧
   (e.electionAtFirstSittingAfterProvincialElection ∨
     e.fillsPremierVacancy) ∧
   (e.fillsPremierVacancy →
@@ -419,9 +421,13 @@ theorem section128_election_is_by_provincial_legislature
     (e : PremierElection) (h : e.valid) :
     e.electedByProvincialLegislature := h.1
 
+theorem section128_candidate_is_woman_or_man
+    (e : PremierElection) (h : e.valid) :
+    e.candidateIsWomanOrMan := h.2.1.1
+
 theorem section128_premier_is_elected_from_legislature_members
     (e : PremierElection) (h : e.valid) :
-    e.electedFromAmongItsMembers := h.2.1
+    e.electedFromAmongItsMembers := h.2.1.2
 
 theorem section128_election_occurs_at_first_sitting_or_to_fill_vacancy
     (e : PremierElection) (h : e.valid) :
@@ -509,6 +515,7 @@ theorem section128_valid_premier_schedule3_rules_are_valid :
 Schedule 3 Part A process. -/
 def section128_valid_premier_election : PremierElection where
   electedByProvincialLegislature := True
+  candidateIsWomanOrMan := True
   electedFromAmongItsMembers := True
   electionAtFirstSittingAfterProvincialElection := True
   fillsPremierVacancy := False
@@ -520,12 +527,22 @@ def section128_valid_premier_election : PremierElection where
 
 theorem section128_valid_premier_election_is_valid :
     section128_valid_premier_election.valid := by
-  refine ⟨True.intro, True.intro, Or.inl True.intro, ?_,
+  refine ⟨True.intro, ⟨True.intro, True.intro⟩, Or.inl True.intro, ?_,
     True.intro, rfl,
     section128_valid_premier_schedule3_process_is_valid,
     section128_valid_premier_schedule3_rules_are_valid⟩
   intro hVacancy
   exact False.elim hVacancy
+
+/-- The textually specified candidate class in section 128(1) is a
+separate eligibility condition, not inferred merely from Assembly membership. -/
+def section128_candidate_outside_textual_class : PremierElection :=
+  { section128_valid_premier_election with candidateIsWomanOrMan := False }
+
+theorem section128_candidate_outside_textual_class_is_invalid :
+    ¬ section128_candidate_outside_textual_class.valid := by
+  simp [PremierElection.valid, section128_candidate_outside_textual_class,
+    section128_valid_premier_election]
 
 /-- A Schedule 3 process for electing the National Assembly President may
 itself be valid, but it cannot be substituted for the provincial Premier
