@@ -4155,6 +4155,38 @@ theorem section139_dissolution_not_set_aside_is_valid :
     section139_no_intervention, ProvincialInterventionContinuation.valid,
     Section139RecoveryPlanTrigger]
 
+/-- The Municipal Council is independently authorised to set aside a
+subsection (1)(c) dissolution within the 14-day period. -/
+def section139_dissolution_set_aside_by_municipal_council :
+    ProvincialLocalGovernmentIntervention :=
+  { section139_dissolution_set_aside_within_14_days with
+    setAsideByResponsibleCabinetMember := False
+    setAsideByMunicipalCouncil := True }
+
+theorem section139_dissolution_set_aside_by_municipal_council_is_valid :
+    section139_dissolution_set_aside_by_municipal_council.valid := by
+  simp [ProvincialLocalGovernmentIntervention.valid,
+    section139_dissolution_set_aside_by_municipal_council,
+    section139_dissolution_set_aside_within_14_days,
+    section139_no_intervention, ProvincialInterventionContinuation.valid,
+    Section139RecoveryPlanTrigger]
+
+/-- Exceptional circumstances are a necessary condition for the
+subsection (1)(c) dissolution route. -/
+def section139_dissolution_without_exceptional_circumstances :
+    ProvincialLocalGovernmentIntervention :=
+  { section139_dissolution_not_set_aside with
+    exceptionalCircumstancesWarrantDissolution := False }
+
+theorem section139_dissolution_without_exceptional_circumstances_is_invalid :
+    ¬ section139_dissolution_without_exceptional_circumstances.valid := by
+  simp [ProvincialLocalGovernmentIntervention.valid,
+    section139_dissolution_without_exceptional_circumstances,
+    section139_dissolution_not_set_aside,
+    section139_no_intervention, ProvincialInterventionContinuation.valid,
+    Section139RecoveryPlanTrigger]
+
+
 /-- Dissolution cannot take effect before the full 14 days have elapsed
 from Municipal Council receipt. -/
 def section139_dissolution_effective_after_thirteen_days :
@@ -4824,6 +4856,23 @@ theorem section139_budget_failure_without_appropriate_steps_is_invalid :
   change False at hSteps
   exact hSteps
 
+/-- The subsection (4) dissolution branch is valid when it includes
+the administrator and temporary budget/revenue measures. -/
+def section139_4_budget_intervention_with_dissolution :
+    ProvincialLocalGovernmentIntervention :=
+  { section139_budget_failure_without_dissolution with
+    budgetInterventionDissolvesCouncil := True
+    budgetInterventionAdministratorUntilNewCouncil := True
+    temporaryBudgetOrRevenueMeasuresApproved := True }
+
+theorem section139_4_budget_intervention_with_dissolution_is_valid :
+    section139_4_budget_intervention_with_dissolution.valid := by
+  simp [ProvincialLocalGovernmentIntervention.valid,
+    section139_4_budget_intervention_with_dissolution,
+    section139_budget_failure_without_dissolution,
+    section139_no_intervention, ProvincialInterventionContinuation.valid,
+    Section139RecoveryPlanTrigger]
+
 theorem section139_4_dissolution_requires_administrator_and_temporary_measures
     (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
     (hBudget : i.budgetOrRevenueApprovalFailure)
@@ -4928,6 +4977,61 @@ theorem section139_subsection5c_cannot_replace_mandatory_dissolution
 /-- Section 139(5)(c): the non-dissolution implementation route requires
 provincial assumption of implementation and preserves the constitutional
 limit to the municipality's inability or failure to implement the plan. -/
+/-- When necessary recovery legislation is not approved, the Council
+is dissolved and the complete administrator/temporary-measures package
+is present. -/
+def section139_recovery_plan_dissolution_package :
+    ProvincialLocalGovernmentIntervention :=
+  { section139_subsection4or5_notice_exactly_seven_days with
+    councilCannotOrDoesNotApproveNecessaryRecoveryLegislativeMeasures := True
+    councilDissolvedForRecoveryPlan := True
+    recoveryPlanAdministratorUntilNewCouncil := True
+    recoveryPlanTemporaryBudgetOrRevenueOrOtherMeasuresApproved := True }
+
+theorem section139_recovery_plan_dissolution_package_is_valid :
+    section139_recovery_plan_dissolution_package.valid := by
+  simp [ProvincialLocalGovernmentIntervention.valid,
+    Section139RecoveryPlanTrigger,
+    section139_recovery_plan_dissolution_package,
+    section139_subsection4or5_notice_exactly_seven_days,
+    section139_no_intervention, ProvincialInterventionContinuation.valid]
+
+/-- Where the Council is not dissolved but the municipality cannot or
+does not implement the recovery plan, the provincial executive assumes
+implementation only to the stated extent. -/
+def section139_recovery_plan_implementation_assumption :
+    ProvincialLocalGovernmentIntervention :=
+  { section139_subsection4or5_notice_exactly_seven_days with
+    municipalityCannotOrDoesNotOtherwiseImplementRecoveryPlan := True
+    councilDissolvedForRecoveryPlan := False
+    provincialExecutiveAssumesRecoveryImplementation := True
+    recoveryImplementationLimitedToMunicipalInabilityOrNonImplementation := True }
+
+theorem section139_recovery_plan_implementation_assumption_is_valid :
+    section139_recovery_plan_implementation_assumption.valid := by
+  simp [ProvincialLocalGovernmentIntervention.valid,
+    Section139RecoveryPlanTrigger,
+    section139_recovery_plan_implementation_assumption,
+    section139_subsection4or5_notice_exactly_seven_days,
+    section139_no_intervention, ProvincialInterventionContinuation.valid]
+
+/-- A failure by the provincial executive on a subsection (4)/(5) route
+requires national substitution using the same route. -/
+def section139_national_substitution_after_provincial_failure :
+    ProvincialLocalGovernmentIntervention :=
+  { section139_subsection4or5_notice_exactly_seven_days with
+    provincialExecutiveCannotOrDoesNotOrInadequatelyExercisesPowers := True
+    nationalExecutiveMustInterveneIfProvinceFails := True
+    nationalExecutiveUsesSubsection4Or5Route := True }
+
+theorem section139_national_substitution_after_provincial_failure_is_valid :
+    section139_national_substitution_after_provincial_failure.valid := by
+  simp [ProvincialLocalGovernmentIntervention.valid,
+    Section139RecoveryPlanTrigger,
+    section139_national_substitution_after_provincial_failure,
+    section139_subsection4or5_notice_exactly_seven_days,
+    section139_no_intervention, ProvincialInterventionContinuation.valid]
+
 theorem section139_recovery_implementation_preserves_extent_limit
     (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
     (hNotDissolved : ¬ i.councilDissolvedForRecoveryPlan)
