@@ -2624,3 +2624,12 @@ This entry supersedes the earlier Section 130 pending-CI notes.
 - Chapter 7 now stands at 31 MODELLED / 72 PARTIAL. Chapter 6 remains 288/0. Global semantic totals: 1,158 MODELLED / 462 PARTIAL / 80 UNASSESSED; numbered corpus: 1,117 MODELLED / 462 PARTIAL. Chapters 5–13 retain 415 PARTIAL numbered clauses.
 - Exact-head CI is mandatory before verified closure. Section 156 is next: distinguish municipal competence bases, municipal by-law authority, conflict consequences, and the three cumulative conditions that trigger the national/provincial assignment duty and agreement.
 - Continue directly on `master`; no branches or PRs. Preserve `HISTORICAL_SOURCE_ONLY` and the Section 146 missing-heading defect.
+
+
+## 27 December 2026 — Section 156 close-out candidate; Section 157 next
+
+- Section 155 is verified by exact-head workflow 9702 / run 52158454437. All 37 Lean targets and all repository guards passed, including the 103-row Chapter 7 audit, reproducible coverage report, global semantic baseline and remediation-queue parity.
+- Section 156's nine numbered records are MODELLED. The four competence bases are separate and individually witnessed; by-law authority is permissive; conflict validity distinguishes operative higher law from section 149 inoperability; assignment requires all three trigger conditions plus agreement of both spheres; incidental power is separately conditioned and permissive.
+- Chapter 7 now stands at 40 MODELLED / 63 PARTIAL. Chapter 6 remains 288/0. Global semantic totals: 1,167 MODELLED / 453 PARTIAL / 80 UNASSESSED; numbered corpus: 1,126 MODELLED / 453 PARTIAL. Chapters 5–13 retain 406 PARTIAL numbered clauses.
+- Exact-head CI is mandatory before verified closure. Section 157 is next: preserve elected and appointed member routes, generally proportional representation, voter-roll and party-list rules, the conditional ward-system/independent-boundary-authority rule, and fair representation of appointing Council parties and interests.
+- Continue directly on `master`; no branches or PRs. Preserve `HISTORICAL_SOURCE_ONLY` and the Section 146 missing-heading defect.
