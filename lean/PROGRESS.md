@@ -10385,3 +10385,13 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 - Chapter 6 now stands at 149 MODELLED / 139 PARTIAL of 288 numbered records. Numbered-clause inventory: 947 MODELLED / 632 PARTIAL of 1,579. Semantic register: 988 MODELLED / 632 PARTIAL / 80 UNASSESSED of 1,700.
 - Section 125 remains HISTORICAL_SOURCE_ONLY. The model does not classify real Schedule functions, identify a concrete assignment Act, assess actual capacity-development adequacy, or decide whether section 100 intervention is justified.
 - Next target: Section 126, provincial function assignments to municipalities, followed by Sections 127–133.
+
+
+## 27 December 2026 — Section 126 clause-level close-out
+
+- All four numbered Section 126 audit records are now MODELLED. The audit distinguishes the parent assignment rule from the agreement, consistency and proclamation subclauses.
+- The model requires the specified Executive Council member and Municipal Council, an enabling Act of Parliament or provincial Act, an agreement, consistency with that Act and effectiveness only upon the Premier's proclamation.
+- Positive and isolated negative witnesses cover the actor, recipient, enabling-Act basis, agreement, consistency and proclamation conditions. The clause validator now enforces these exact proof sets.
+- Chapter 6 now stands at 153 MODELLED / 135 PARTIAL of 288 numbered records. Numbered-clause inventory: 951 MODELLED / 628 PARTIAL of 1,579. Semantic register: 992 MODELLED / 628 PARTIAL / 80 UNASSESSED of 1,700.
+- Section 126 remains HISTORICAL_SOURCE_ONLY. Actual enabling Acts, agreements, proclamations and factual validity of any particular assignment remain external.
+- Next target: Section 127, provincial Premiers' powers and functions.
