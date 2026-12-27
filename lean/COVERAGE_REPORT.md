@@ -143,7 +143,6 @@ Chapter 9 numbered clauses in sections 181–194 are linked to the Chapter9 mode
 
 | Coverage class | Clauses |
 |---|---:|
-| Modelled | 18 |
 | Partially modelled | 45 |
 
 Chapter 10 sections 195–197 are linked to the PublicAdministration model, covering public-administration values and standards, the independent Public Service Commission and public-service organisation and employment. Section 195 is MODELLED across all 18 numbered records: nine constitutional principles are represented through twelve separate service-standard limbs with individual omission countermodels; the principles apply to every sphere, organs of state and public enterprises; national legislation must ensure their promotion; policy appointments remain permissible but require regulation when made in the public service; differentiation remains permissive; and the nature and functions of different sectors/institutions are relevant legislative factors. The remaining 45 numbered records in Sections 196–197 remain PARTIAL and HISTORICAL_SOURCE_ONLY; no implementing Act or other instrument is formalised.
