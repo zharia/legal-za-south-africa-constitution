@@ -1151,6 +1151,278 @@ theorem section172_direct_application_must_seek_confirmation_or_variation :
   simp [ConstitutionalInvalidityReferral.valid,
     section172_direct_application_without_confirm_or_vary]
 
+/-! ## Section 172 concrete remedial and referral witnesses -/
+
+/-- No declaration of invalidity or just-and-equitable order is required
+where the supplied matter contains no constitutional inconsistency. -/
+def section172_no_inconsistency_no_remedy_required : ConstitutionalMatterRemedy where
+  lawOrConductInconsistentWithConstitution := False
+  declaredInvalidToExtentOfInconsistency := False
+  justAndEquitableOrderMade := False
+  retrospectiveEffectLimited := False
+  declarationSuspended := False
+  suspensionPeriodSpecified := False
+  suspensionConditionsSpecified := False
+
+theorem section172_no_inconsistency_no_remedy_required_is_compliant :
+    section172_no_inconsistency_no_remedy_required.compliant := by
+  simp [ConstitutionalMatterRemedy.compliant,
+    section172_no_inconsistency_no_remedy_required]
+
+/-- An inconsistent law or conduct requires an invalidity declaration
+limited to the extent of the inconsistency. -/
+def section172_valid_mandatory_invalidity_declaration : ConstitutionalMatterRemedy where
+  lawOrConductInconsistentWithConstitution := True
+  declaredInvalidToExtentOfInconsistency := True
+  justAndEquitableOrderMade := False
+  retrospectiveEffectLimited := False
+  declarationSuspended := False
+  suspensionPeriodSpecified := False
+  suspensionConditionsSpecified := False
+
+theorem section172_mandatory_invalidity_declaration_is_compliant :
+    section172_valid_mandatory_invalidity_declaration.compliant := by
+  simp [ConstitutionalMatterRemedy.compliant,
+    section172_valid_mandatory_invalidity_declaration]
+
+theorem section172_inconsistency_without_invalidity_declaration_is_invalid :
+    ¬ { section172_valid_mandatory_invalidity_declaration with
+        declaredInvalidToExtentOfInconsistency := False }.compliant := by
+  simp [ConstitutionalMatterRemedy.compliant,
+    section172_valid_mandatory_invalidity_declaration]
+
+/-- A court may make a just-and-equitable order; the model does not
+require such an order where the court does not exercise that discretion. -/
+def section172_just_and_equitable_discretion_exercised : ConstitutionalMatterRemedy where
+  lawOrConductInconsistentWithConstitution := False
+  declaredInvalidToExtentOfInconsistency := False
+  justAndEquitableOrderMade := True
+  retrospectiveEffectLimited := False
+  declarationSuspended := False
+  suspensionPeriodSpecified := False
+  suspensionConditionsSpecified := False
+
+theorem section172_just_and_equitable_order_is_permitted :
+    section172_just_and_equitable_discretion_exercised.compliant := by
+  simp [ConstitutionalMatterRemedy.compliant,
+    section172_just_and_equitable_discretion_exercised]
+
+/-- Retrospective limitation is permitted only as part of a just-and-
+equitable order. -/
+def section172_valid_retrospective_limitation : ConstitutionalMatterRemedy where
+  lawOrConductInconsistentWithConstitution := True
+  declaredInvalidToExtentOfInconsistency := True
+  justAndEquitableOrderMade := True
+  retrospectiveEffectLimited := True
+  declarationSuspended := False
+  suspensionPeriodSpecified := False
+  suspensionConditionsSpecified := False
+
+theorem section172_retrospective_limitation_is_compliant :
+    section172_valid_retrospective_limitation.compliant := by
+  simp [ConstitutionalMatterRemedy.compliant,
+    section172_valid_retrospective_limitation]
+
+theorem section172_retrospective_limitation_requires_just_and_equitable_order :
+    ¬ { section172_valid_retrospective_limitation with
+        justAndEquitableOrderMade := False }.compliant := by
+  simp [ConstitutionalMatterRemedy.compliant,
+    section172_valid_retrospective_limitation]
+
+/-- Suspension is permitted with a just-and-equitable order, a specified
+period and specified conditions; the model does not invent their values. -/
+def section172_valid_suspension_order : ConstitutionalMatterRemedy where
+  lawOrConductInconsistentWithConstitution := True
+  declaredInvalidToExtentOfInconsistency := True
+  justAndEquitableOrderMade := True
+  retrospectiveEffectLimited := False
+  declarationSuspended := True
+  suspensionPeriodSpecified := True
+  suspensionConditionsSpecified := True
+
+theorem section172_suspension_order_is_compliant :
+    section172_valid_suspension_order.compliant := by
+  simp [ConstitutionalMatterRemedy.compliant,
+    section172_valid_suspension_order]
+
+theorem section172_suspension_requires_specified_period :
+    ¬ { section172_valid_suspension_order with
+        suspensionPeriodSpecified := False }.compliant := by
+  simp [ConstitutionalMatterRemedy.compliant,
+    section172_valid_suspension_order]
+
+theorem section172_suspension_requires_specified_conditions :
+    ¬ { section172_valid_suspension_order with
+        suspensionConditionsSpecified := False }.compliant := by
+  simp [ConstitutionalMatterRemedy.compliant,
+    section172_valid_suspension_order]
+
+theorem section172_suspension_requires_just_and_equitable_order :
+    ¬ { section172_valid_suspension_order with
+        justAndEquitableOrderMade := False }.compliant := by
+  simp [ConstitutionalMatterRemedy.compliant,
+    section172_valid_suspension_order]
+
+/-- A listed superior court may make a constitutional-validity order on
+each of the three objects identified in section 172(2)(a). -/
+def section172_valid_superior_court_validity_order : ConstitutionalValidityOrderAuthority where
+  issuingCourtIsSupremeCourtOfAppealHighCourtOrSimilarStatus := True
+  orderConcernsActOfParliament := True
+  orderConcernsProvincialAct := True
+  orderConcernsPresidentialConduct := True
+  mayMakeOrderConcerningConstitutionalValidity := True
+
+theorem section172_superior_court_validity_order_is_permitted :
+    section172_valid_superior_court_validity_order.permitted := by
+  simp [ConstitutionalValidityOrderAuthority.permitted,
+    section172_valid_superior_court_validity_order]
+
+theorem section172_act_of_parliament_validity_is_a_permitted_subject :
+    { section172_valid_superior_court_validity_order with
+        orderConcernsProvincialAct := False,
+        orderConcernsPresidentialConduct := False }.permitted := by
+  simp [ConstitutionalValidityOrderAuthority.permitted,
+    section172_valid_superior_court_validity_order]
+
+theorem section172_provincial_act_validity_is_a_permitted_subject :
+    { section172_valid_superior_court_validity_order with
+        orderConcernsActOfParliament := False,
+        orderConcernsPresidentialConduct := False }.permitted := by
+  simp [ConstitutionalValidityOrderAuthority.permitted,
+    section172_valid_superior_court_validity_order]
+
+theorem section172_presidential_conduct_validity_is_a_permitted_subject :
+    { section172_valid_superior_court_validity_order with
+        orderConcernsActOfParliament := False,
+        orderConcernsProvincialAct := False }.permitted := by
+  simp [ConstitutionalValidityOrderAuthority.permitted,
+    section172_valid_superior_court_validity_order]
+
+/-- An order of constitutional invalidity by a specified superior court
+has no force before Constitutional Court confirmation. -/
+def section172_unconfirmed_invalidity_order : ConstitutionalInvalidityConfirmation where
+  orderBySupremeCourtOfAppeal := True
+  orderByHighCourtOfSouthAfrica := False
+  orderByCourtOfSimilarStatus := False
+  confirmedByConstitutionalCourt := False
+
+theorem section172_unconfirmed_invalidity_order_has_no_force :
+    ¬ section172_unconfirmed_invalidity_order.hasForce := by
+  simp [ConstitutionalInvalidityConfirmation.hasForce,
+    section172_unconfirmed_invalidity_order]
+
+def section172_confirmed_invalidity_order : ConstitutionalInvalidityConfirmation where
+  orderBySupremeCourtOfAppeal := True
+  orderByHighCourtOfSouthAfrica := True
+  orderByCourtOfSimilarStatus := True
+  confirmedByConstitutionalCourt := True
+
+theorem section172_confirmed_invalidity_order_has_force :
+    section172_confirmed_invalidity_order.hasForce := by
+  simp [ConstitutionalInvalidityConfirmation.hasForce,
+    section172_confirmed_invalidity_order]
+
+/-- Temporary relief and adjournment are optional powers, but if either is
+exercised under the model, there must be an invalidity order. -/
+def section172_valid_temporary_relief_case : ConstitutionalInvalidityReferral where
+  orderMadeBySpecifiedSuperiorCourt := True
+  orderIsConstitutionallyInvalid := True
+  nationalLawProvidesReferralToConstitutionalCourt := True
+  orderReferredToConstitutionalCourt := True
+  temporaryInterdictOrOtherReliefGrantedToParty := True
+  proceedingsAdjournedPendingConstitutionalCourtDecision := False
+  directAppealOccurs := False
+  directApplicationOccurs := False
+  applicantHasSufficientInterest := False
+  directAppealSeeksConfirmationOrVariation := False
+  directApplicationSeeksConfirmationOrVariation := False
+
+theorem section172_temporary_relief_is_permitted_pending_confirmation :
+    section172_valid_temporary_relief_case.valid := by
+  simp [ConstitutionalInvalidityReferral.valid,
+    section172_valid_temporary_relief_case]
+
+def section172_valid_adjournment_case : ConstitutionalInvalidityReferral where
+  orderMadeBySpecifiedSuperiorCourt := True
+  orderIsConstitutionallyInvalid := True
+  nationalLawProvidesReferralToConstitutionalCourt := True
+  orderReferredToConstitutionalCourt := True
+  temporaryInterdictOrOtherReliefGrantedToParty := False
+  proceedingsAdjournedPendingConstitutionalCourtDecision := True
+  directAppealOccurs := False
+  directApplicationOccurs := False
+  applicantHasSufficientInterest := False
+  directAppealSeeksConfirmationOrVariation := False
+  directApplicationSeeksConfirmationOrVariation := False
+
+theorem section172_adjournment_is_permitted_pending_confirmation :
+    section172_valid_adjournment_case.valid := by
+  simp [ConstitutionalInvalidityReferral.valid,
+    section172_valid_adjournment_case]
+
+theorem section172_temporary_relief_without_invalidity_order_is_invalid :
+    ¬ { section172_valid_temporary_relief_case with
+        orderIsConstitutionallyInvalid := False }.valid := by
+  simp [ConstitutionalInvalidityReferral.valid,
+    section172_valid_temporary_relief_case]
+
+theorem section172_adjournment_without_invalidity_order_is_invalid :
+    ¬ { section172_valid_adjournment_case with
+        orderIsConstitutionallyInvalid := False }.valid := by
+  simp [ConstitutionalInvalidityReferral.valid,
+    section172_valid_adjournment_case]
+
+/-- Positive direct appeal and direct application witnesses keep the two
+routes separate while satisfying the common sufficient-interest and
+confirmation/variation requirements. -/
+def section172_valid_direct_appeal : ConstitutionalInvalidityReferral where
+  orderMadeBySpecifiedSuperiorCourt := True
+  orderIsConstitutionallyInvalid := True
+  nationalLawProvidesReferralToConstitutionalCourt := True
+  orderReferredToConstitutionalCourt := True
+  temporaryInterdictOrOtherReliefGrantedToParty := False
+  proceedingsAdjournedPendingConstitutionalCourtDecision := False
+  directAppealOccurs := True
+  directApplicationOccurs := False
+  applicantHasSufficientInterest := True
+  directAppealSeeksConfirmationOrVariation := True
+  directApplicationSeeksConfirmationOrVariation := False
+
+theorem section172_valid_direct_appeal_is_permitted :
+    section172_valid_direct_appeal.valid := by
+  simp [ConstitutionalInvalidityReferral.valid,
+    section172_valid_direct_appeal]
+
+def section172_valid_direct_application : ConstitutionalInvalidityReferral where
+  orderMadeBySpecifiedSuperiorCourt := True
+  orderIsConstitutionallyInvalid := True
+  nationalLawProvidesReferralToConstitutionalCourt := True
+  orderReferredToConstitutionalCourt := True
+  temporaryInterdictOrOtherReliefGrantedToParty := False
+  proceedingsAdjournedPendingConstitutionalCourtDecision := False
+  directAppealOccurs := False
+  directApplicationOccurs := True
+  applicantHasSufficientInterest := True
+  directAppealSeeksConfirmationOrVariation := False
+  directApplicationSeeksConfirmationOrVariation := True
+
+theorem section172_valid_direct_application_is_permitted :
+    section172_valid_direct_application.valid := by
+  simp [ConstitutionalInvalidityReferral.valid,
+    section172_valid_direct_application]
+
+theorem section172_direct_appeal_without_confirmation_or_variation_is_invalid :
+    ¬ { section172_valid_direct_appeal with
+        directAppealSeeksConfirmationOrVariation := False }.valid := by
+  simp [ConstitutionalInvalidityReferral.valid,
+    section172_valid_direct_appeal]
+
+theorem section172_direct_application_without_sufficient_interest_is_invalid :
+    ¬ { section172_valid_direct_application with
+        applicantHasSufficientInterest := False }.valid := by
+  simp [ConstitutionalInvalidityReferral.valid,
+    section172_valid_direct_application]
+
 /-- Section 173: the Constitutional Court, SCA and High Court retain
 inherent process-regulation and common-law development powers, guided by
 the interests of justice. -/
