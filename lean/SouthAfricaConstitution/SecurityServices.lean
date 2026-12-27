@@ -9,23 +9,59 @@ for defence, policing and intelligence services.
 
 namespace SouthAfricaConstitution.SecurityServices
 
-/-- Ontology: `ZA-CONST:LegalNorm`, `ZA-CONST:Duty` and `ZA-CONST:Competence`. -/
+/-- Section 198(1)(b): a South African citizen may participate in
+national or international armed conflict only where the Constitution or
+national legislation provides for that participation. The two conflict
+classes and the two alternative authorisation sources remain distinct. -/
+structure CitizenArmedConflictParticipation where
+  isSouthAfricanCitizen : Prop
+  participatesInNationalArmedConflict : Prop
+  participatesInInternationalArmedConflict : Prop
+  constitutionProvidesForNationalParticipation : Prop
+  nationalLegislationProvidesForNationalParticipation : Prop
+  constitutionProvidesForInternationalParticipation : Prop
+  nationalLegislationProvidesForInternationalParticipation : Prop
+
+def CitizenArmedConflictParticipation.valid
+    (r : CitizenArmedConflictParticipation) : Prop :=
+  r.isSouthAfricanCitizen →
+    ((¬ r.participatesInNationalArmedConflict ∨
+        r.constitutionProvidesForNationalParticipation ∨
+        r.nationalLegislationProvidesForNationalParticipation) ∧
+      (¬ r.participatesInInternationalArmedConflict ∨
+        r.constitutionProvidesForInternationalParticipation ∨
+        r.nationalLegislationProvidesForInternationalParticipation))
+
+/-- Ontology: `ZA-CONST:LegalNorm`, `ZA-CONST:Duty` and `ZA-CONST:Competence`.
+Each purpose in paragraph (a), the citizen/conflict rule in paragraph (b),
+compliance with law in paragraph (c), and the two oversight authorities in
+paragraph (d) are represented independently. -/
 structure NationalSecurityPrinciples where
-  resolveOfSouthAfricansAsIndividualsAndNation : Prop
-  equalityPeaceHarmonyFreedomFromFearAndWant : Prop
-  seeksBetterLife : Prop
-  armedConflictParticipationOnlyAsConstitutionOrLawPermits : Prop
+  principlesGovernNationalSecurityInRepublic : Prop
+  resolveOfSouthAfricansAsIndividuals : Prop
+  resolveOfSouthAfricansAsNation : Prop
+  resolveToLiveAsEquals : Prop
+  resolveToLiveInPeaceAndHarmony : Prop
+  resolveToBeFreeFromFearAndWant : Prop
+  resolveToSeekBetterLife : Prop
+  citizenArmedConflictParticipation : CitizenArmedConflictParticipation
   compliesWithLawIncludingInternationalLaw : Prop
-  subjectToParliamentAndNationalExecutive : Prop
+  subjectToAuthorityOfParliament : Prop
+  subjectToAuthorityOfNationalExecutive : Prop
 
 def NationalSecurityPrinciples.compliant
     (p : NationalSecurityPrinciples) : Prop :=
-  p.resolveOfSouthAfricansAsIndividualsAndNation ∧
-  p.equalityPeaceHarmonyFreedomFromFearAndWant ∧
-  p.seeksBetterLife ∧
-  p.armedConflictParticipationOnlyAsConstitutionOrLawPermits ∧
+  p.principlesGovernNationalSecurityInRepublic ∧
+  p.resolveOfSouthAfricansAsIndividuals ∧
+  p.resolveOfSouthAfricansAsNation ∧
+  p.resolveToLiveAsEquals ∧
+  p.resolveToLiveInPeaceAndHarmony ∧
+  p.resolveToBeFreeFromFearAndWant ∧
+  p.resolveToSeekBetterLife ∧
+  p.citizenArmedConflictParticipation.valid ∧
   p.compliesWithLawIncludingInternationalLaw ∧
-  p.subjectToParliamentAndNationalExecutive
+  p.subjectToAuthorityOfParliament ∧
+  p.subjectToAuthorityOfNationalExecutive
 
 /-- Ontology: `ZA-CONST:Institution`. Section 199: one defence force, one police service and constitutionally
 established intelligence services. -/
@@ -522,16 +558,273 @@ def IntelligenceOversight.compliant
 
 /-! ## Clause-level proof anchors: Sections 198–210 -/
 
-/-- Section 198: the four governing national-security principles remain
-cumulative and distinct. -/
+/-- Section 198(1): all four governing principles and the paragraph
+(a) purposes are cumulative; paragraph (b)'s citizen participation rule,
+paragraph (c)'s legal-compliance rule and paragraph (d)'s two authorities
+are projected separately. -/
 theorem section198_governing_principles
     (p : NationalSecurityPrinciples) (h : p.compliant) :
-    p.resolveOfSouthAfricansAsIndividualsAndNation ∧
-    p.equalityPeaceHarmonyFreedomFromFearAndWant ∧
-    p.seeksBetterLife ∧
-    p.armedConflictParticipationOnlyAsConstitutionOrLawPermits ∧
+    p.principlesGovernNationalSecurityInRepublic ∧
+    p.resolveOfSouthAfricansAsIndividuals ∧
+    p.resolveOfSouthAfricansAsNation ∧
+    p.resolveToLiveAsEquals ∧
+    p.resolveToLiveInPeaceAndHarmony ∧
+    p.resolveToBeFreeFromFearAndWant ∧
+    p.resolveToSeekBetterLife ∧
+    p.citizenArmedConflictParticipation.valid ∧
     p.compliesWithLawIncludingInternationalLaw ∧
-    p.subjectToParliamentAndNationalExecutive := h
+    p.subjectToAuthorityOfParliament ∧
+    p.subjectToAuthorityOfNationalExecutive := h
+
+/-- Positive witness for the full Section 198 principle set. The citizen
+does not participate in either conflict class; no exception is invented. -/
+def section198_complete_national_security_principles :
+    NationalSecurityPrinciples where
+  principlesGovernNationalSecurityInRepublic := True
+  resolveOfSouthAfricansAsIndividuals := True
+  resolveOfSouthAfricansAsNation := True
+  resolveToLiveAsEquals := True
+  resolveToLiveInPeaceAndHarmony := True
+  resolveToBeFreeFromFearAndWant := True
+  resolveToSeekBetterLife := True
+  citizenArmedConflictParticipation :=
+    { isSouthAfricanCitizen := True
+      participatesInNationalArmedConflict := False
+      participatesInInternationalArmedConflict := False
+      constitutionProvidesForNationalParticipation := False
+      nationalLegislationProvidesForNationalParticipation := False
+      constitutionProvidesForInternationalParticipation := False
+      nationalLegislationProvidesForInternationalParticipation := False }
+  compliesWithLawIncludingInternationalLaw := True
+  subjectToAuthorityOfParliament := True
+  subjectToAuthorityOfNationalExecutive := True
+
+theorem section198_complete_national_security_principles_is_compliant :
+    section198_complete_national_security_principles.compliant := by
+  simp [NationalSecurityPrinciples.compliant,
+    CitizenArmedConflictParticipation.valid,
+    section198_complete_national_security_principles]
+
+/-- Section 198(1)(b): an unauthorised national armed-conflict participation
+by a South African citizen violates the constitutional rule. -/
+def section198_citizen_unauthorised_national_conflict :
+    CitizenArmedConflictParticipation where
+  isSouthAfricanCitizen := True
+  participatesInNationalArmedConflict := True
+  participatesInInternationalArmedConflict := False
+  constitutionProvidesForNationalParticipation := False
+  nationalLegislationProvidesForNationalParticipation := False
+  constitutionProvidesForInternationalParticipation := False
+  nationalLegislationProvidesForInternationalParticipation := False
+
+theorem section198_citizen_national_conflict_requires_constitutional_or_legislative_provision :
+    ¬ section198_citizen_unauthorised_national_conflict.valid := by
+  simp [CitizenArmedConflictParticipation.valid,
+    section198_citizen_unauthorised_national_conflict]
+
+def section198_citizen_unauthorised_international_conflict :
+    CitizenArmedConflictParticipation where
+  isSouthAfricanCitizen := True
+  participatesInNationalArmedConflict := False
+  participatesInInternationalArmedConflict := True
+  constitutionProvidesForNationalParticipation := False
+  nationalLegislationProvidesForNationalParticipation := False
+  constitutionProvidesForInternationalParticipation := False
+  nationalLegislationProvidesForInternationalParticipation := False
+
+theorem section198_citizen_international_conflict_requires_constitutional_or_legislative_provision :
+    ¬ section198_citizen_unauthorised_international_conflict.valid := by
+  simp [CitizenArmedConflictParticipation.valid,
+    section198_citizen_unauthorised_international_conflict]
+
+def section198_citizen_national_conflict_with_constitutional_provision :
+    CitizenArmedConflictParticipation where
+  isSouthAfricanCitizen := True
+  participatesInNationalArmedConflict := True
+  participatesInInternationalArmedConflict := False
+  constitutionProvidesForNationalParticipation := True
+  nationalLegislationProvidesForNationalParticipation := False
+  constitutionProvidesForInternationalParticipation := False
+  nationalLegislationProvidesForInternationalParticipation := False
+
+theorem section198_constitutional_provision_is_a_permitted_national_route :
+    section198_citizen_national_conflict_with_constitutional_provision.valid := by
+  simp [CitizenArmedConflictParticipation.valid,
+    section198_citizen_national_conflict_with_constitutional_provision]
+
+def section198_citizen_international_conflict_with_national_law :
+    CitizenArmedConflictParticipation where
+  isSouthAfricanCitizen := True
+  participatesInNationalArmedConflict := False
+  participatesInInternationalArmedConflict := True
+  constitutionProvidesForNationalParticipation := False
+  nationalLegislationProvidesForNationalParticipation := False
+  constitutionProvidesForInternationalParticipation := False
+  nationalLegislationProvidesForInternationalParticipation := True
+
+theorem section198_national_legislation_is_a_permitted_international_route :
+    section198_citizen_international_conflict_with_national_law.valid := by
+  simp [CitizenArmedConflictParticipation.valid,
+    section198_citizen_international_conflict_with_national_law]
+
+def section198_non_citizen_armed_conflict_boundary :
+    CitizenArmedConflictParticipation where
+  isSouthAfricanCitizen := False
+  participatesInNationalArmedConflict := True
+  participatesInInternationalArmedConflict := True
+  constitutionProvidesForNationalParticipation := False
+  nationalLegislationProvidesForNationalParticipation := False
+  constitutionProvidesForInternationalParticipation := False
+  nationalLegislationProvidesForInternationalParticipation := False
+
+theorem section198_citizen_specific_preclusion_does_not_apply_to_non_citizen :
+    section198_non_citizen_armed_conflict_boundary.valid := by
+  simp [CitizenArmedConflictParticipation.valid,
+    section198_non_citizen_armed_conflict_boundary]
+
+def section198_omits_individual_resolve :
+    NationalSecurityPrinciples :=
+  { section198_complete_national_security_principles with
+    resolveOfSouthAfricansAsIndividuals := False }
+
+theorem section198_requires_individual_resolve :
+    ¬ section198_omits_individual_resolve.compliant := by
+  simp [NationalSecurityPrinciples.compliant,
+    section198_omits_individual_resolve,
+    section198_complete_national_security_principles,
+    CitizenArmedConflictParticipation.valid]
+
+def section198_omits_national_resolve :
+    NationalSecurityPrinciples :=
+  { section198_complete_national_security_principles with
+    resolveOfSouthAfricansAsNation := False }
+
+theorem section198_requires_national_resolve :
+    ¬ section198_omits_national_resolve.compliant := by
+  simp [NationalSecurityPrinciples.compliant,
+    section198_omits_national_resolve,
+    section198_complete_national_security_principles,
+    CitizenArmedConflictParticipation.valid]
+
+def section198_omits_equality :
+    NationalSecurityPrinciples :=
+  { section198_complete_national_security_principles with
+    resolveToLiveAsEquals := False }
+
+theorem section198_requires_equality :
+    ¬ section198_omits_equality.compliant := by
+  simp [NationalSecurityPrinciples.compliant,
+    section198_omits_equality,
+    section198_complete_national_security_principles,
+    CitizenArmedConflictParticipation.valid]
+
+def section198_omits_peace_and_harmony :
+    NationalSecurityPrinciples :=
+  { section198_complete_national_security_principles with
+    resolveToLiveInPeaceAndHarmony := False }
+
+theorem section198_requires_peace_and_harmony :
+    ¬ section198_omits_peace_and_harmony.compliant := by
+  simp [NationalSecurityPrinciples.compliant,
+    section198_omits_peace_and_harmony,
+    section198_complete_national_security_principles,
+    CitizenArmedConflictParticipation.valid]
+
+def section198_omits_freedom_from_fear_and_want :
+    NationalSecurityPrinciples :=
+  { section198_complete_national_security_principles with
+    resolveToBeFreeFromFearAndWant := False }
+
+theorem section198_requires_freedom_from_fear_and_want :
+    ¬ section198_omits_freedom_from_fear_and_want.compliant := by
+  simp [NationalSecurityPrinciples.compliant,
+    section198_omits_freedom_from_fear_and_want,
+    section198_complete_national_security_principles,
+    CitizenArmedConflictParticipation.valid]
+
+def section198_omits_better_life :
+    NationalSecurityPrinciples :=
+  { section198_complete_national_security_principles with
+    resolveToSeekBetterLife := False }
+
+theorem section198_requires_better_life :
+    ¬ section198_omits_better_life.compliant := by
+  simp [NationalSecurityPrinciples.compliant,
+    section198_omits_better_life,
+    section198_complete_national_security_principles,
+    CitizenArmedConflictParticipation.valid]
+
+def section198_omits_international_law :
+    NationalSecurityPrinciples :=
+  { section198_complete_national_security_principles with
+    compliesWithLawIncludingInternationalLaw := False }
+
+theorem section198_requires_compliance_with_international_law :
+    ¬ section198_omits_international_law.compliant := by
+  simp [NationalSecurityPrinciples.compliant,
+    section198_omits_international_law,
+    section198_complete_national_security_principles,
+    CitizenArmedConflictParticipation.valid]
+
+def section198_omits_parliamentary_authority :
+    NationalSecurityPrinciples :=
+  { section198_complete_national_security_principles with
+    subjectToAuthorityOfParliament := False }
+
+theorem section198_requires_parliamentary_authority :
+    ¬ section198_omits_parliamentary_authority.compliant := by
+  simp [NationalSecurityPrinciples.compliant,
+    section198_omits_parliamentary_authority,
+    section198_complete_national_security_principles,
+    CitizenArmedConflictParticipation.valid]
+
+def section198_omits_national_executive_authority :
+    NationalSecurityPrinciples :=
+  { section198_complete_national_security_principles with
+    subjectToAuthorityOfNationalExecutive := False }
+
+theorem section198_requires_national_executive_authority :
+    ¬ section198_omits_national_executive_authority.compliant := by
+  simp [NationalSecurityPrinciples.compliant,
+    section198_omits_national_executive_authority,
+    section198_complete_national_security_principles,
+    CitizenArmedConflictParticipation.valid]
+
+def section198_omits_national_security_scope :
+    NationalSecurityPrinciples :=
+  { section198_complete_national_security_principles with
+    principlesGovernNationalSecurityInRepublic := False }
+
+theorem section198_principles_govern_national_security_in_republic :
+    ¬ section198_omits_national_security_scope.compliant := by
+  simp [NationalSecurityPrinciples.compliant,
+    section198_omits_national_security_scope,
+    section198_complete_national_security_principles,
+    CitizenArmedConflictParticipation.valid]
+
+/-- Paragraphs (a)–(d) remain separate from external instruments. The
+exception in paragraph (b) is represented only as the Constitution or
+national-legislation route printed in the constitutional text. -/
+theorem section198_b_citizen_armed_conflict_rule
+    (r : CitizenArmedConflictParticipation) (h : r.valid) :
+    r.isSouthAfricanCitizen →
+      ((¬ r.participatesInNationalArmedConflict ∨
+          r.constitutionProvidesForNationalParticipation ∨
+          r.nationalLegislationProvidesForNationalParticipation) ∧
+        (¬ r.participatesInInternationalArmedConflict ∨
+          r.constitutionProvidesForInternationalParticipation ∨
+          r.nationalLegislationProvidesForInternationalParticipation)) := h
+
+theorem section198_c_international_law_compliance
+    (p : NationalSecurityPrinciples) (h : p.compliant) :
+    p.compliesWithLawIncludingInternationalLaw := h.2.2.2.2.2.2.2.2.1
+
+theorem section198_d_authority_of_parliament_and_national_executive
+    (p : NationalSecurityPrinciples) (h : p.compliant) :
+    p.subjectToAuthorityOfParliament ∧
+      p.subjectToAuthorityOfNationalExecutive := by
+  exact ⟨h.2.2.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.2⟩
+
 
 /-- Section 199(1): the security services comprise the three constitutional
 service classes represented by the model. -/
