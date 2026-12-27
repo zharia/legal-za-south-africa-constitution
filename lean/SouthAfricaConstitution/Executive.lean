@@ -1542,9 +1542,7 @@ def InterMemberFunctionTransfer.valid
       t.statutoryPowerOrFunctionEntrustedByLegislationToAnotherMember ∧
       t.statutoryPowerOrFunctionTransferredToCabinetMember)
 
-/-- A valid administration transfer: the administration of legislation
-was entrusted to another Cabinet member and is transferred by proclamation
-to a Cabinet member. -/
+/-- Valid section 97(a) transfer of administration of legislation. -/
 def section97_valid_administration_transfer : InterMemberFunctionTransfer where
   transferByPresidentialProclamation := True
   kind := .administrationOfLegislation
@@ -1558,8 +1556,7 @@ theorem section97_valid_administration_transfer_is_valid :
   simp [InterMemberFunctionTransfer.valid,
     section97_valid_administration_transfer]
 
-/-- A valid statutory power/function transfer follows the second,
-independent route in section 97. -/
+/-- Valid section 97(b) transfer of a statutory power or function. -/
 def section97_valid_statutory_power_transfer : InterMemberFunctionTransfer where
   transferByPresidentialProclamation := True
   kind := .statutoryPowerOrFunction
@@ -1573,30 +1570,28 @@ theorem section97_valid_statutory_power_transfer_is_valid :
   simp [InterMemberFunctionTransfer.valid,
     section97_valid_statutory_power_transfer]
 
-/-- Countermodel: an administration transfer cannot be made where the
-administration was not entrusted to another Cabinet member. -/
-def section97_unentrusted_administration_transfer :
-    InterMemberFunctionTransfer where
+/-- A proclamation cannot use the administration-of-legislation route
+without an actual legislative administration entrustment and transfer. -/
+def section97_unentrusted_administration_transfer : InterMemberFunctionTransfer where
   transferByPresidentialProclamation := True
   kind := .administrationOfLegislation
   administrationOfLegislationEntrustedToAnotherMember := False
   administrationTransferredToCabinetMember := True
-  statutoryPowerOrFunctionEntrustedByLegislationToAnotherMember := False
-  statutoryPowerOrFunctionTransferredToCabinetMember := False
+  statutoryPowerOrFunctionEntrustedByLegislationToAnotherMember := True
+  statutoryPowerOrFunctionTransferredToCabinetMember := True
 
 theorem section97_unentrusted_administration_transfer_is_invalid :
     ¬ section97_unentrusted_administration_transfer.valid := by
   simp [InterMemberFunctionTransfer.valid,
     section97_unentrusted_administration_transfer]
 
-/-- Countermodel: the statutory-power route independently requires that
-the source power/function was entrusted by legislation to another member. -/
-def section97_unentrusted_statutory_power_transfer :
-    InterMemberFunctionTransfer where
+/-- A statutory power/function cannot be transferred under section 97(b)
+unless legislation entrusted it to another Cabinet member. -/
+def section97_unentrusted_statutory_power_transfer : InterMemberFunctionTransfer where
   transferByPresidentialProclamation := True
   kind := .statutoryPowerOrFunction
-  administrationOfLegislationEntrustedToAnotherMember := False
-  administrationTransferredToCabinetMember := False
+  administrationOfLegislationEntrustedToAnotherMember := True
+  administrationTransferredToCabinetMember := True
   statutoryPowerOrFunctionEntrustedByLegislationToAnotherMember := False
   statutoryPowerOrFunctionTransferredToCabinetMember := True
 
@@ -1605,30 +1600,6 @@ theorem section97_unentrusted_statutory_power_transfer_is_invalid :
   simp [InterMemberFunctionTransfer.valid,
     section97_unentrusted_statutory_power_transfer]
 
-/-- Every actual section 97 transfer must be made by presidential
-proclamation. -/
-theorem section97_transfer_requires_presidential_proclamation
-    (t : InterMemberFunctionTransfer) (h : t.valid) :
-    t.transferByPresidentialProclamation := h.1
-
-/-- The typed transfer route selects its own source-entrustment and
-Cabinet-recipient conditions; conditions from the other route cannot
-substitute. -/
-theorem section97_transfer_must_match_one_of_two_constitutional_routes
-    (t : InterMemberFunctionTransfer) (h : t.valid) :
-    (t.kind = .administrationOfLegislation ∧
-      t.administrationOfLegislationEntrustedToAnotherMember ∧
-      t.administrationTransferredToCabinetMember) ∨
-    (t.kind = .statutoryPowerOrFunction ∧
-      t.statutoryPowerOrFunctionEntrustedByLegislationToAnotherMember ∧
-      t.statutoryPowerOrFunctionTransferredToCabinetMember) := by
-  cases hk : t.kind with
-  | administrationOfLegislation =>
-      rcases h with ⟨hp, hs, ht⟩
-      exact Or.inl ⟨hk, hs, ht⟩
-  | statutoryPowerOrFunction =>
-      rcases h with ⟨hp, hs, ht⟩
-      exact Or.inr ⟨hk, hs, ht⟩
 
 /-- Section 97 is a permission, not a duty to transfer. Conditions on
 proclamation and source/recipient validity attach only when the President
@@ -1708,64 +1679,6 @@ def InterSphereFunctionAssignment.valid
   a.powerOrFunctionExercisedUnderActOfParliament ∧
   a.agreementBetweenCabinetMemberAndRecipient ∧
   a.consistentWithEnablingAct ∧ a.takesEffectByPresidentialProclamation
-
-/-- Valid section 97(a) transfer of administration of legislation. -/
-def section97_valid_administration_transfer : InterMemberFunctionTransfer where
-  transferByPresidentialProclamation := True
-  kind := .administrationOfLegislation
-  administrationOfLegislationEntrustedToAnotherMember := True
-  administrationTransferredToCabinetMember := True
-  statutoryPowerOrFunctionEntrustedByLegislationToAnotherMember := False
-  statutoryPowerOrFunctionTransferredToCabinetMember := False
-
-theorem section97_valid_administration_transfer_is_valid :
-    section97_valid_administration_transfer.valid := by
-  simp [InterMemberFunctionTransfer.valid,
-    section97_valid_administration_transfer]
-
-/-- Valid section 97(b) transfer of a statutory power or function. -/
-def section97_valid_statutory_power_transfer : InterMemberFunctionTransfer where
-  transferByPresidentialProclamation := True
-  kind := .statutoryPowerOrFunction
-  administrationOfLegislationEntrustedToAnotherMember := False
-  administrationTransferredToCabinetMember := False
-  statutoryPowerOrFunctionEntrustedByLegislationToAnotherMember := True
-  statutoryPowerOrFunctionTransferredToCabinetMember := True
-
-theorem section97_valid_statutory_power_transfer_is_valid :
-    section97_valid_statutory_power_transfer.valid := by
-  simp [InterMemberFunctionTransfer.valid,
-    section97_valid_statutory_power_transfer]
-
-/-- A proclamation cannot use the administration-of-legislation route
-without an actual legislative administration entrustment and transfer. -/
-def section97_unentrusted_administration_transfer : InterMemberFunctionTransfer where
-  transferByPresidentialProclamation := True
-  kind := .administrationOfLegislation
-  administrationOfLegislationEntrustedToAnotherMember := False
-  administrationTransferredToCabinetMember := True
-  statutoryPowerOrFunctionEntrustedByLegislationToAnotherMember := True
-  statutoryPowerOrFunctionTransferredToCabinetMember := True
-
-theorem section97_unentrusted_administration_transfer_is_invalid :
-    ¬ section97_unentrusted_administration_transfer.valid := by
-  simp [InterMemberFunctionTransfer.valid,
-    section97_unentrusted_administration_transfer]
-
-/-- A statutory power/function cannot be transferred under section 97(b)
-unless legislation entrusted it to another Cabinet member. -/
-def section97_unentrusted_statutory_power_transfer : InterMemberFunctionTransfer where
-  transferByPresidentialProclamation := True
-  kind := .statutoryPowerOrFunction
-  administrationOfLegislationEntrustedToAnotherMember := True
-  administrationTransferredToCabinetMember := True
-  statutoryPowerOrFunctionEntrustedByLegislationToAnotherMember := False
-  statutoryPowerOrFunctionTransferredToCabinetMember := True
-
-theorem section97_unentrusted_statutory_power_transfer_is_invalid :
-    ¬ section97_unentrusted_statutory_power_transfer.valid := by
-  simp [InterMemberFunctionTransfer.valid,
-    section97_unentrusted_statutory_power_transfer]
 
 /-- Section 98: an absent source member's function may be temporarily
 assigned to another Cabinet member. -/
