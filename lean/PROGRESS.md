@@ -10651,3 +10651,8 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 - Added an independent negative witness for section 140(1)(b): an unwritten Premier decision with legal consequences is invalid even when it was not taken under legislation. This complements the existing 140(1)(a) witness, proving that the two writing triggers stand independently.
 - Added a valid public subordinate-instrument witness where specified tabling and approval requirements are met, plus isolated countermodels for failure to table and failure to obtain required approval. Existing inaccessible-instrument and uncountersigned assigned-function countermodels remain.
 - Updated all eight Section 140 audit/queue rows with clause-specific declarations and assessments, and added proof-set enforcement for the decision-writing, countersignature, public-access, tabling and approval provisions. Exact-head CI pending.
+
+
+### Section 139 Council-review proof-set naming correction
+
+- Workflow 9348 / run 52139137693 reached the Section 139 clause guard and found a spelling mismatch in the new validator: it required `section139_council_reviews_intervention_while_it_continues`, while the actual Lean theorem and audit row are `section139_council_reviews_while_intervention_continues`. Corrected both validator references in commit `7d5a921fc88a9ac979b7e9fbfc22ef7c7972f7fd`. No semantic change; exact-head CI required.
