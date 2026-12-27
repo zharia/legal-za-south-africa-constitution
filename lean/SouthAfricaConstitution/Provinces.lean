@@ -7645,7 +7645,13 @@ def section120_compliant_money_bill_scope : ProvincialMoneyBillScopeAndProcedure
 
 theorem section120_compliant_money_bill_scope_is_valid :
     section120_compliant_money_bill_scope.valid := by
-  decide
+  unfold ProvincialMoneyBillScopeAndProcedure.valid
+  constructor
+  · exact section120_appropriation_is_money_bill
+  · constructor
+    · intro matter hIncluded
+      exact hIncluded
+    · constructor <;> trivial
 
 /-- A money Bill containing a non-ancillary other matter is invalid. -/
 def section120_scope_with_other_matter : ProvincialMoneyBillScopeAndProcedure where
@@ -7656,7 +7662,8 @@ def section120_scope_with_other_matter : ProvincialMoneyBillScopeAndProcedure wh
 
 theorem section120_other_matter_is_forbidden :
     ¬ section120_scope_with_other_matter.valid := by
-  decide
+  intro hValid
+  exact hValid.2.2.1 trivial
 
 /-- A provincial Act that omits the required money-Bill amendment procedure
 does not satisfy Section 120(3). -/
@@ -7669,7 +7676,8 @@ def section120_scope_without_amendment_procedure :
 
 theorem section120_amendment_procedure_is_mandatory :
     ¬ section120_scope_without_amendment_procedure.valid := by
-  decide
+  intro hValid
+  exact hValid.2.2.2
 
 /-! ## Sections 121–124: clause-specific assent, challenge, publication and custody
 
