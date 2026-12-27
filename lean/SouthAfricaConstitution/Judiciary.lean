@@ -4604,6 +4604,31 @@ theorem section179_review_requires_consultation_and_representations
       p.representationsTakenWithinSpecifiedPeriod := by
   exact h.2.2.2.2.2 hReview
 
+theorem section179_review_requires_accused_representations
+    (p : NationalDirectorProsecutionPowers) (h : p.valid)
+    (hReview : p.reviewOccurs) :
+    p.accusedRepresentationsTaken :=
+  (section179_review_requires_consultation_and_representations p h hReview).2.1
+
+theorem section179_review_requires_complainant_representations
+    (p : NationalDirectorProsecutionPowers) (h : p.valid)
+    (hReview : p.reviewOccurs) :
+    p.complainantRepresentationsTaken :=
+  (section179_review_requires_consultation_and_representations p h hReview).2.2.1
+
+theorem section179_review_requires_relevant_other_party_representations
+    (p : NationalDirectorProsecutionPowers) (h : p.valid)
+    (hReview : p.reviewOccurs) :
+    p.otherPartyConsideredRelevant →
+      p.otherRelevantPartyRepresentationsTaken :=
+  (section179_review_requires_consultation_and_representations p h hReview).2.2.2.1
+
+theorem section179_review_representations_within_specified_period
+    (p : NationalDirectorProsecutionPowers) (h : p.valid)
+    (hReview : p.reviewOccurs) :
+    p.representationsTakenWithinSpecifiedPeriod :=
+  (section179_review_requires_consultation_and_representations p h hReview).2.2.2.2
+
 /-- Section 179(1): the Constitution requires one national
 prosecuting authority structured by national legislation. -/
 theorem section179_single_national_authority_and_legislative_structure
