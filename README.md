@@ -32,36 +32,28 @@ The ambition is straightforward, but substantial: make the Constitution not only
 
 > **A constitutional rule should be possible to trace from its source, through its interpretation and assumptions, to the conclusions claimed on its authority.**
 
-## Formalisation status — 26 December 2026
+## Formalisation status — 27 December 2026
 
-The Section 22 occupational-regime audit has since advanced through a further Gazette-level source increment. HPA Notice 8101 (2026) is recorded as an operative biokinetics scope regulation; HPA Notice 8166 is correctly treated as a proposal, not operative law. The Pharmacy Act register now includes the 2026 supervision amendment and the December 2026 Good Pharmacy Practice, pharmacist-fee and prospective CPD notices. The SAFLII Pharmacy Act consolidation is now correctly described as updated to 22 August 2025, not 1 July 2005. See `lean/SECTION22_OCCUPATIONAL_REGIME_AUDIT.md` and `lean/SECTION22_OCCUPATIONAL_REGIME_REGISTER.tsv`. These source updates do not close the HPA or Pharmacy Act ledgers, and Section 22 remains partial; the current instrument review is not a constitutional validity finding.
+The latest verified baseline is Section 172. Exact-head Lean workflow [9924](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52168021992) passed all 37 Lean targets and repository guards on commit `ae0aa2b5256f1a7372f6cd41f0e754b451cba74a`.
 
+- **Chapter 6:** 288/288 numbered clauses MODELLED.
+- **Chapter 7:** all 103 source-audit records MODELLED.
+- **Chapter 8:** 62 MODELLED / 62 PARTIAL. Sections 165–172 are verified and closed; Section 173 is the current unnumbered operative-text task.
+- **Global semantic inventory:** 1,292 MODELLED / 328 PARTIAL / 80 UNASSESSED across 1,700 clause/text records.
+- **Amendment history:** 101 recorded effects across the eighteen enacted constitutional amendment Acts. This is an instrument-level replay, not yet exhaustive provision-by-provision lineage.
+- **Remaining work:** the sequential constitutional text, unnumbered operative provisions, schedules, annexures, amendment-to-provision reconciliation and known source discrepancies remain open.
 
-The latest completed master Lean verification for the Section 22 doctrinal model is [CI run 51335666403](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51335666403), on commit `e2737a850109bc227bba333179bf11f8d73e0ed2`: all 37 Lean targets and repository guards passed. The current Section 22 work has since added a Health Professions Act statutory audit, an occupational-regime instrument register and five Constitutional Court authorities. The expanded case-law register and validator passed integrated CI run [51337674669](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51337674669) on commit `cc3fb4e092ed99f3a0c6ecc14aaa375a418dbeae`. The later separate-regime audit for nursing, pharmacy and allied health, plus the post-judgment NHI commencement update, passed the full integrated gate in [CI run 51338074704](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51338074704): all 37 Lean jobs and repository guards passed. The subsequent Nursing Act section 31 statutory gate model also passed in [CI run 51338487330](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51338487330), again with all 37 Lean jobs and repository guards green. The Pharmacy Act section 13/14A increment subsequently passed in [CI run 51338907646](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51338907646), again with all 37 Lean jobs and repository guards green. The Allied Health Professions Act section 19/31 increment then passed in [CI run 51339403021](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51339403021), also with all 37 Lean jobs and repository guards green. The Dental Technicians and Traditional Health Practitioners source-mapping increment passed in [CI run 51339784735](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51339784735), again with the complete 37-job build and repository guards green. The subsequent Dental Technicians Act amendment reconciliation and registration/independent-practice model passed in [CI run 51340299195](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51340299195), with all 37 Lean jobs and repository guards green. The corrected Dental Technicians Act instrument register and audit then passed in [CI run 51340593099](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51340593099), also with the complete verification gate green. Six source-heading defects and the wider semantic/legal audit backlog remain open. Green CI is not legal or semantic closure.
+### Active scope — Constitution and constitutional amendments only
 
-The latest Section 12 review also records a bounded Children’s Act reconciliation: ss 9 and 31 commenced on 1 July 2007 and carry no section-specific amendment annotation in the Department of Justice consolidated text through 28 May 2025. Section 31 requires due consideration of the child's views in specified major decisions affecting health or well-being; it is not treated as an independent research-consent power or a substitute for NHA s 71. See `lean/SECTION12_EXPERIMENT_CONSENT_REVIEW.md` and `MILESTONES.md`. The same review now models the separate POPIA Information Regulator authorisation routes in ss 27(2) and 35(2), including Gazette notice, public-interest and safeguards requirements, and conditional compliance with imposed terms. For child special personal information, both statutory regimes remain necessary under s 4(5); data-processing authorisation is not NHA s 71 participation consent.
+The workstream formalises the Constitution of the Republic of South Africa, 1996, and its enacted constitutional amendments. It covers the Constitution's own provisions, schedules, annexures and express transitional text, together with the amendment instructions, commencement evidence and express savings/repeal/consequential provisions that alter or qualify that constitutional text.
 
-The chronological amendment replay is complete at **101 recorded effects across all 18 enacted constitutional amendment Acts**. The three previously open Sixth Amendment clause-model entries (A06-02, A06-03 and A06-04) are now represented as `CURRENT_RULE_REPRESENTED` and enforced by the amendment-register validator. The Eighteenth Amendment's two section 6 substitutions are represented separately in Lean and in the replay.
+Ordinary Acts of Parliament, subordinate legislation, unrelated Gazette notices, case law, judicial commentary, administrative practice and policy are not research targets. A constitutional cross-reference to another law is recorded as a dependency only; it does not authorise a separate audit of that law. Proposed amendment Bills are not operative amendments and are excluded from the enacted amendment replay.
 
-This is an instrument-level replay milestone, not a claim that every amendment has been exhaustively reconciled against every affected declaration, transitional provision or later authority. The Eighteenth Amendment's March signature / June Gazette-publication commencement discrepancy remains explicitly qualified; the model uses 26 June 2026 provisionally and preserves the Department of Justice index's 26 March entry for legal review.
+### Current execution
 
-The formalisation remains partial: the historical English corpus has 1,700 clause/text records (**623 MODELLED, 997 PARTIAL and 80 UNASSESSED**), in addition to 243 separately indexed section headings. Of the 1,579 numbered clauses, **582 are MODELLED and 997 remain PARTIAL**. The 121 standalone unnumbered records comprise 40 MODELLED, one PARTIAL and 80 UNASSESSED; three separately audited operative spans overlap numbered audit spans and are counted only once in the canonical inventory. Chapter 4 now has **294 MODELLED and 26 PARTIAL numbered clauses**. Sections 73–82 are complete at source-bounded semantic scope. Exact-head Lean workflow [7983](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51939488373) passed all 37 Lean targets and repository guards for the Chapter 4 close-out, including the reconciled unnumbered provisions. Section 83 is the current sequential task.
+Section 173 is an unnumbered operative provision and must remain in the unnumbered source register rather than being given artificial subclause numbers. Its formalisation is being strengthened to represent the three named courts, both distinct inherent powers and the interests-of-justice condition on exercise. Section 174 follows in constitutional order after Section 173's source-to-model trace and exact-head CI are complete.
 
-The second-pass semantic review of Chapter 2 has reached sections 7–39. Of the 239 numbered Chapter 2 records, 169 are MODELLED at source-bounded textual scope and 70 remain PARTIAL; all remain historical-source-only. Recent refinements include clause-specific proofs for the Section 35 silence-notice and protected-visitor duties; factor-by-factor projections for Section 36; emergency declaration, duration, judicial-review and derogation safeguards for Section 37; and grounded actor-capacity proofs for all five Section 38 standing bases. The remaining PARTIAL records still require clause-level semantic work, legal interpretation and current-law reconciliation.
-
-## Primary work target — outstanding formalisation audit
-
-The chronological amendment replay is an important prerequisite, not the completion criterion. The current Section 9 equality authority tranche—including *Mahlangu*, *Daniels*, *Pillay* and *King*—and its unresolved legal questions are documented in [Section 9 authority review](lean/SECTION9_AUTHORITY_REVIEW.md). The **primary work target is now the outstanding formalisation audit backlog**, with Section 9's foundational equality-authority integration and State/person actor-boundary questions retained as a separate unresolved authority tranche in the canonical [milestone plan](MILESTONES.md#primary-outstanding-work-target--formalisation-audit-backlog). It governs the next work in constitutional order and records the unresolved requirements for:
-
-- individual clause-to-model semantic closure across Chapter 2 sections 7–39 (the second-pass review is complete, but all 239 numbered rows remain partial), including the 108 unassessed Section 7(2) contextual measure/engagement assessments (each now requires a bounded factual/legal context before review), Section 8(2)'s natural/juristic-person-only duty-bearer type and Section 8(3)(a)'s necessity-conditioned apply/develop branch, finite catalogue/holder alignment in Sections 12–19 (where catalogues exist), 23, 25, 28 and 35, and all three Section 23 collective-bargaining holder classes; Section 9's five-subsection index and separate subsection 9(4) prohibition/legislation components are now represented, but all five clause rows remain partial and await full Lean/guard verification and doctrinal review;
-- provision-version and date-indexed current-law semantics, including commencement, savings and transitional effects;
-- complete primary-source provenance and cryptographic hashes for the Constitution and its amending instruments;
-- clause-to-model semantic relevance and completeness, beyond declaration-name resolution, including all unnumbered operative-text spans; the 997-row remediation queue is reconciled exactly to all thirteen chapter audits but remains an open work inventory, and the 124-record unnumbered register is now checked against every explicit source marker;
-- ontology coverage, proof assumptions and dependency strength;
-- source corpus, translation, schedule, annexure and unnumbered-span reconciliation; and
-- a final bounded source-to-model recheck and independent legal review.
-
-The milestone backlog is the single controlling queue; [the detailed reconnaissance report](lean/FORMALISATION_RECON_AUDIT.md) records findings, and [the progress ledger](lean/PROGRESS.md) records execution. Green CI verifies the checked artefacts—it does not close legal or semantic audit items.
+The [workstream handoff](lean/WORKSTREAM_HANDOFF.md) is the authoritative restart point. The [Golden Path](lean/GOLDEN_PATH.md) controls the ordered completion gates; the [progress ledger](lean/PROGRESS.md) and [milestones](MILESTONES.md) record execution. A green Lean build is necessary but does not, by itself, establish semantic completeness or source reconciliation.
 
 ## Start exploring
 
@@ -161,20 +153,20 @@ The project is not complete. The existence of a declaration, index entry or data
 
 ## Current state and intellectual honesty
 
-This is an active research and engineering project, not a claim that the Constitution has been completely encoded or that legal interpretation can now be automated.
+This is an active source-to-model formalisation project. Its coverage classifications describe the degree to which the pinned constitutional text has been represented; they are not claims of legal advice, factual compliance or exhaustive interpretation.
 
-The formalisation records currently report:
+The current inventory records:
 
 - **243** section-level coverage records;
-- **1,700** clause/text inventory records, each tied to a source span in the pinned English corpus;
-- bounded clause audits for Chapters 1–13 and 14: **24** Chapter 1, **239** Chapter 2, **22** Chapter 3, **320** Chapter 4, **97** Chapter 5, **288** Chapter 6, **103** Chapter 7, **124** Chapter 8, **84** Chapter 9, **63** Chapter 10, **72** Chapter 11 and **7** Chapter 12 and **112** Chapter 13 numbered clauses are PARTIAL, **24** Chapter 14 numbered clauses are MODELLED; the **124** unnumbered spans comprise **44 model-scope-reconciled operative spans** (three overlap numbered clause-audit spans), **78** provenance notes, **one** structural caption and **one** superseded placeholder; the **121** standalone unnumbered-text records contribute **40 MODELLED**, **one PARTIAL** and **80 UNASSESSED**;
-- targeted section-level review entries for all Bill of Rights sections 7–39 and Chapter 14 sections 231–243;
-- amendment, source-provenance and interpretation registers;
-- Lean compilation and repository-integrity checks in continuous integration.
+- **1,700** clause/text records in the canonical source inventory;
+- **1,579** numbered clauses, currently **1,292 MODELLED** and **328 PARTIAL**;
+- **80 UNASSESSED** records in the semantic inventory;
+- **124** raw unnumbered source spans, including three that overlap numbered audit spans; and
+- **101** recorded amendment effects across eighteen enacted constitutional amendment Acts.
 
-These figures describe the project's inventories and review infrastructure. They do **not** mean that the 1,700 clause/text records have all been semantically formalised or proved. The fourteen numbered chapter audits contain 1,579 clauses: 997 PARTIAL and 582 MODELLED. The 124 unnumbered source spans comprise 44 model-scope-reconciled operative spans, 78 amendment/commencement metadata notes, one structural caption and one superseded placeholder. Three model-scope records overlap numbered clause-audit spans; the remaining 41 standalone unnumbered-source records comprise 40 MODELLED, one PARTIAL and 80 UNASSESSED canonical records as separately classified. All chapter audits remain historical-source-only and do not certify current law, factual compliance or authoritative interpretation. The canonical clause register records 623 MODELLED, 997 PARTIAL and 80 UNASSESSED across its 1,700 clause/text entries. See [`Chapter 13 clause audit`](lean/CHAPTER13_CLAUSE_AUDIT.tsv) for the public-finance source-to-model ledger and missing section 226 source heading. See [`Chapter 11 clause audit`](lean/CHAPTER11_CLAUSE_AUDIT.tsv) for security-services source-to-model traceability. See [`Chapter 10 clause audit`](lean/CHAPTER10_CLAUSE_AUDIT.tsv) for public-administration source-to-model traceability. See [`Chapter 9 clause audit`](lean/CHAPTER9_CLAUSE_AUDIT.tsv) for the Chapter 9 institutions source-to-model ledger and the section 192 heading correction. See [`Chapter 8 clause audit`](lean/CHAPTER8_CLAUSE_AUDIT.tsv) for the Judiciary source-to-model ledger. See [`Chapter 7 clause audit`](lean/CHAPTER7_CLAUSE_AUDIT.tsv) for the local-government clause ledger. See [`Chapter 5 clause audit`](lean/CHAPTER5_CLAUSE_AUDIT.tsv) for the new source-to-model ledger and the explicit section 95 source gap. See [`Chapter 4 clause audit`](lean/CHAPTER4_CLAUSE_AUDIT.tsv) for the new source-ranged review and the correction of the misnumbered section 52 heading. The Bill of Rights and Chapter 14 review logs record targeted source/model reviews; they are not certifications that every clause has received exhaustive legal review.
+The amendment replay is a chronological instrument-level ledger. It does not yet prove that every affected constitutional provision has been reconstructed from every successive amendment. The pinned English corpus remains an immutable historical snapshot; the source-to-current-text reconciliation must preserve each amendment's exact wording, commencement and express transitional effect. The Eighteenth Amendment commencement-date discrepancy remains explicitly unresolved rather than silently selected.
 
-The pinned English corpus is a historical snapshot, not a verified consolidated statement of current law. Amendments, commencement instruments, legislation and binding judicial decisions must be reconciled before a model can responsibly be treated as representing current law. Known source discrepancies are recorded rather than silently corrected.
+Chapter 6's 288 numbered records and Chapter 7's 103 source-audit records are closed at their stated source-bounded scope. Chapter 8 has 62 MODELLED and 62 PARTIAL numbered records; Section 173 is currently being strengthened as an unnumbered operative-text record. Schedules, annexures, remaining provisions and complete amendment-to-provision lineage remain part of the outstanding constitutional work.
 
 ### What Lean verification means
 
@@ -188,7 +180,7 @@ A successful Lean build means that the declarations and proofs in the checked pr
 
 The governing principle is **precision without false certainty**. Where the source is incomplete, the law is unsettled, the facts are unknown or an interpretation is contestable, that uncertainty must remain visible.
 
-For the authoritative legal text, always consult the [official Constitution publication](https://www.gov.za/documents/constitution-republic-south-africa-1996) and relevant current legislation and judgments. This repository is an independent educational and research project, not legal advice.
+For the authoritative legal text, consult the [official Constitution publication](https://www.gov.za/documents/constitution-republic-south-africa-1996) and the enacted constitutional amendment texts linked from the amendment register. This repository is an independent research project.
 
 ## Build the formalisation
 
@@ -266,50 +258,20 @@ The ontology is the canonical conceptual reference, not a source of law. It expr
 
 ## Project governance and milestones
 
-The repository-wide operating procedures, legal-method rules and completion criteria are defined in [AGENTS.md](AGENTS.md). The dated [repository inventory](REPOSITORY_INVENTORY.md) maps the source corpora, formal model, audits, ontology, workflows and publication artefacts. The [status vocabulary](lean/STATUS_VOCABULARY.md) explains how semantic coverage, legal currency, authority integration, assessment and CI status differ. The ordered plan for completing and rechecking the entire constitutional formalisation is tracked in [MILESTONES.md](MILESTONES.md). These are the canonical governance and milestone records; update them alongside the detailed `lean/` registers as work progresses.
+The repository operating rules are in [AGENTS.md](AGENTS.md). The ordered completion plan is [Golden Path — complete constitutional formalisation](lean/GOLDEN_PATH.md); the active scope and acceptance criteria are in [Constitution text and amendment audit](lean/CONSTITUTION_TEXT_AMENDMENT_AUDIT.md). The current restart point is the [workstream handoff](lean/WORKSTREAM_HANDOFF.md), supported by the [progress ledger](lean/PROGRESS.md) and [milestones](MILESTONES.md).
 
-The active audit is limited to the Constitution and enacted constitutional amendments. Its source-only scope, amendment replay priorities and completion gates are documented in [the Constitution text and amendment audit](lean/CONSTITUTION_TEXT_AMENDMENT_AUDIT.md). Judicial decisions, external interpretations and ordinary implementing legislation are outside this workstream.
+The constitutional source and amendment records are:
 
-The amendment instrument URLs and commencement references are indexed in [the amendment source manifest](lean/AMENDMENT_SOURCE_MANIFEST.tsv). The available consolidated-text sources are compared in [the current-text source reconciliation](lean/CURRENT_TEXT_SOURCE_RECONCILIATION.md), and the Eighteenth Amendment's section 6 substitutions are transcribed in [the section 6 concordance](lean/SECTION6_EIGHTEENTH_AMENDMENT_CONCORDANCE.md). The Third-to-Twelfth Amendment chain for sections 155 and 157 is documented in [the sections 155/157 concordance](lean/SECTION155_157_THIRD_TO_TWELFTH_CONCORDANCE.md). The Fourth and Fifth Amendment changes to sections 49, 108, 221 and Schedule 3 are documented in [their text concordance](lean/SECTION49_108_221_FOURTH_FIFTH_CONCORDANCE.md). The Sixth-to-Eleventh Amendment target inventory, including the Sixth Amendment transition clause and the Eighth/Tenth Schedule 6A-to-6B lineage, is documented in [the Sixth-to-Eleventh concordance](lean/SECTION51_230A_SCHEDULE6A_SIXTH_TO_ELEVENTH_CONCORDANCE.md).
+- [Pinned constitutional source manifest](lean/SOURCE_MANIFEST.tsv)
+- [Constitutional amendment register](lean/AMENDMENT_REGISTER.md)
+- [Enacted amendment source manifest and hashes](lean/AMENDMENT_SOURCE_MANIFEST.tsv)
+- [Chronological amendment replay](lean/AMENDMENT_REPLAY.tsv)
+- [Current constitutional text reconciliation](lean/CURRENT_TEXT_SOURCE_RECONCILIATION.md)
+- [Section 6 Eighteenth Amendment concordance](lean/SECTION6_EIGHTEENTH_AMENDMENT_CONCORDANCE.md)
+- [Third-to-Twelfth Amendment concordance for sections 155 and 157](lean/SECTION155_157_THIRD_TO_TWELFTH_CONCORDANCE.md)
+- [Fourth and Fifth Amendment concordance for sections 49, 108, 221 and Schedule 3](lean/SECTION49_108_221_FOURTH_FIFTH_CONCORDANCE.md)
+- [Sixth-to-Eleventh Amendment concordance](lean/SECTION51_230A_SCHEDULE6A_SIXTH_TO_ELEVENTH_CONCORDANCE.md)
+- [Schedule coverage and clause audits](lean/SCHEDULE_COVERAGE.tsv)
 
+The active task is confined to constitutional text and enacted constitutional amendments. Ordinary legislation, subordinate instruments, case-law research, policy and administrative practice are not workstream targets. Where a constitutional provision refers to an external law, the model records only the constitutional reference and its boundary; it does not expand into a separate audit of that law.
 
-
-
-The Section 9 authority review has been corrected to preserve separate majority and dissenting reasoning in *Mahlangu* and *Daniels*, and to model State/person capacities independently. See [Section 9 authority review](lean/SECTION9_AUTHORITY_REVIEW.md).
-
-
-Section 9 authority records now distinguish the *Mahlangu* and *Daniels* majority judgments from their separate dissenting opinions. The actor model no longer forces State capacity and section 9(4) person status into mutually exclusive categories. See [the Section 9 authority review](lean/SECTION9_AUTHORITY_REVIEW.md) and [progress log](lean/PROGRESS.md).
-
-
-The latest Section 9 authority tranche now preserves separate majority and dissenting reasoning in *Mahlangu* and *Daniels*, distinct majority/concurrence routes in *King*, and non-exclusive State/person actor capacities. The 28-record case-law register and repository guards passed in [Lean workflow run 3542](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51186758027). Section 9 remains partial; see the [authority review](lean/SECTION9_AUTHORITY_REVIEW.md) and [progress log](lean/PROGRESS.md).
-
-
-### Sequential audit continuation — 23 December 2026
-
-The latest verified sequential Chapter 2 milestone is section 21
-([Lean CI 51319310626](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51319310626)).
-The next source unit is section 22. Reconnaissance located its existing
-citizen-indexed Lean model and a register discrepancy: the generated
-coverage register marks its clause `MODELLED`, but the Chapter 2 clause
-audit and remediation queue omit it. This is now recorded as an open audit
-reconciliation item, not treated as completed formalisation. See
-[`lean/PROGRESS.md`](lean/PROGRESS.md),
-[`lean/FORMALISATION_RECON_AUDIT.md`](lean/FORMALISATION_RECON_AUDIT.md)
-and [`MILESTONES.md`](MILESTONES.md). Section 9's separate authority
-questions remain open; they do not supersede the sequential Chapter 2
-execution record.
-
-
-The section 22 register omission identified during the 23 December 2026
-continuation has since been repaired: its clause-level audit row and open
-remediation-queue entry now both point to `en/02.md:120`. Section 22
-remains partial and historical-source-only pending semantic review and CI.
-
-
-**Section 22 register clarification:** section 22 is an unnumbered section-level provision, not an additional numbered Chapter 2 clause. Its semantic review is maintained in [`lean/SECTION22_AUDIT.md`](lean/SECTION22_AUDIT.md); the numbered audit and remediation queue retain their exact 239-record scope. An earlier extra-row attempt was reverted after the CI guard rejected the count mismatch. Section 22 remains partial.
-
-
-The corrected register treatment passed Lean workflow [51334421429](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51334421429): all 37 Lean targets built, all 239 Chapter 2 numbered records validated, and the 1,555-item remediation queue passed exact audit parity. Section 22 remains a separately audited unnumbered provision and is not marked semantically complete.
-
-
-**Section 22 occupational-regime audit:** The current source audit distinguishes operative instruments from consultation drafts. In particular, the 2024 Traditional Health Practitioners Regulations (GN 4986) and the December 2026 Dental Technicians student-training regulations (GN 8247) are proposals, not operative law. The Pharmacy 2027 fee schedule (BN 1017) and the distinct tutor, supervision and training-premises conditions are recorded in the [occupational-regime audit](lean/SECTION22_OCCUPATIONAL_REGIME_AUDIT.md) and [instrument register](lean/SECTION22_OCCUPATIONAL_REGIME_REGISTER.tsv).
