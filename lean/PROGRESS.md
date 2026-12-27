@@ -10601,3 +10601,8 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 ### Section 133 proof-order correction
 
 - Workflow 9316 / run 52137695863 built the new source model but caught a declaration-order error: the Section 133 reporting countermodel referred to `section133_constitutional_compliance_and_regular_reports` before that theorem was declared. Rewrote the negative proof to project the reporting conjunct directly from `ProvincialExecutiveCouncilGovernance.valid`, avoiding a forward reference. Commit `628f57cfe9ffcf5fe420bbe26a64639461ce5660`; fresh exact-head CI required.
+
+
+### Section 132 audit proof-set correction
+
+- Workflow 9324 / run 52137922760 reached repository validation and caught one missing source-to-proof reference in the Section 132(2) audit row: `section132_premier_assigns_functions_and_may_dismiss` existed in Lean but was not listed in the clause declaration set. Added the reference and synchronised its remediation-queue copy in commits `d04cbbb16bf73b982cc8d740d5957363247bcf41` and `4c2d30b74a819019a67aaa0d9dfc77554b98c034`. Fresh exact-head CI required.
