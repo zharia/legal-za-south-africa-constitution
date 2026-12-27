@@ -10833,3 +10833,9 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 ### Section 139 report reproducibility correction
 
 - Workflow 9493 passed all Lean builds, Chapter 6 clause validation, amendment/source checks, register reproduction and schedule checks. The final reproducibility comparison found a one-character formatting difference in the interpretation summary: the generator emits the numbered MODELLED count without a thousands separator. Corrected `COVERAGE_REPORT.md` to match the generator exactly; rerun exact-head CI.
+
+
+### Section 139 close-out fully reverified
+
+- Workflow 9495 / run 52150223035 passed exact-head CI after the report reconciliation: all 37 Lean targets passed; all 288 Chapter 6 audit rows validated at 232 MODELLED / 56 PARTIAL; the 1,943-record clause register reproduced; all 243 section and 1,700 clause/text records validated; semantic totals are 1,071 MODELLED / 549 PARTIAL / 80 UNASSESSED; the 549-entry remediation queue has exact audit parity; and `COVERAGE_REPORT.md` reproduced exactly.
+- Section 139 remains closed at clause level with all 36 numbered records MODELLED. Section 140 is active.
