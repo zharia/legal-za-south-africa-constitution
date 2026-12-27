@@ -75,7 +75,7 @@ def main() -> None:
         if not declarations:
             fail(f"line {line}: mapped clause needs at least one Lean declaration")
         if row["coverage_class"] == "MODELLED":
-            if row["section"] not in {"151", "152"}:
+            if row["section"] not in {"151", "152", "153"}:
                 fail(f"line {line}: only Sections 151 and 152 have completed Chapter 7 proof sets")
             required_by_clause = {
                 "1": {"MunicipalityStatus.compliant",
@@ -103,6 +103,23 @@ def main() -> None:
                 "1.3": {"section152_includes_social_and_economic_development"},
                 "1.4": {"section152_includes_safe_and_healthy_environment"},
                 "1.5": {"section152_includes_community_involvement"},
+                "1": {"MunicipalDevelopmentDuty.compliant",
+                      "section153_requires_all_developmental_duties",
+                      "section153_compliant_development_duty_is_valid",
+                      "section153_omits_planning_process_duty_is_invalid",
+                      "section153_omits_basic_needs_priority_is_invalid",
+                      "section153_omits_social_economic_development_is_invalid",
+                      "section153_omits_national_programme_participation_is_invalid",
+                      "section153_omits_provincial_programme_participation_is_invalid"},
+                "1.1": {"section153_planning_process_prioritises_basic_needs",
+                        "section153_planning_process_promotes_social_economic_development",
+                        "section153_omits_planning_process_duty_is_invalid",
+                        "section153_omits_basic_needs_priority_is_invalid",
+                        "section153_omits_social_economic_development_is_invalid"},
+                "1.2": {"section153_participates_in_national_development_programmes",
+                        "section153_participates_in_provincial_development_programmes",
+                        "section153_omits_national_programme_participation_is_invalid",
+                        "section153_omits_provincial_programme_participation_is_invalid"},
                 "2": {"MunicipalObjectsDuty.compliant",
                       "section152_striving_duty_is_capacity_qualified",
                       "section152_compliant_municipal_objects_duty_is_valid",
@@ -139,7 +156,7 @@ def main() -> None:
 
     if seen != set(index_by_key):
         fail("audit does not cover the exact indexed Chapter 7 clause set")
-    print("Validated all 103 Chapter 7 clauses: 11 modelled, 92 partial; historical-source-only.")
+    print("Validated all 103 Chapter 7 clauses: 14 modelled, 89 partial; historical-source-only.")
 
 
 if __name__ == "__main__":
