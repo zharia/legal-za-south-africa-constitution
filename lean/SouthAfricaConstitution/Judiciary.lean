@@ -4981,9 +4981,7 @@ theorem section179_intervention_power_is_conditional
 
 def OtherAdministrationOfJusticeMatters.valid
     (m : OtherAdministrationOfJusticeMatters) : Prop :=
-  m.mayProvideForJudicialTraining ∧
-  m.mayProvideForJudicialComplaintsProcedures ∧
-  m.mayProvideForNonJudicialParticipationInCourtDecisions
+  m.matterConcerningAdministrationOfJustice
 
 /-- Section 180's listed subjects are permissive legislative
 competences; their availability is not itself an enactment event. -/
@@ -5372,31 +5370,30 @@ theorem section174_judicial_functions_before_oath_is_invalid :
 dealt with in the Constitution; the listed subjects remain permissive. -/
 def OtherAdministrationOfJusticeMatters.permitted
     (m : OtherAdministrationOfJusticeMatters) : Prop :=
-  m.matterConcerningAdministrationOfJustice ∧
-    m.valid ∧
+  m.valid ∧
     (m.nationalLegislationMayProvideForMatter ↔
       m.matterNotDealtWithInConstitution)
 
 theorem section180_residual_legislation_requires_unaddressed_matter
     (m : OtherAdministrationOfJusticeMatters) (h : m.permitted)
     (hUnaddressed : m.matterNotDealtWithInConstitution) :
-    m.nationalLegislationMayProvideForMatter := h.2.2.mpr hUnaddressed
+    m.nationalLegislationMayProvideForMatter := h.2.mpr hUnaddressed
 
 theorem section180_permission_requires_administration_of_justice
     (m : OtherAdministrationOfJusticeMatters) (h : m.permitted) :
     m.matterConcerningAdministrationOfJustice := h.1
 
-theorem section180_judicial_training_is_a_listed_permissive_subject
-    (m : OtherAdministrationOfJusticeMatters) (h : m.permitted) :
-    m.mayProvideForJudicialTraining := h.2.1.1
+theorem section180_judicial_training_is_a_listed_permissive_subject :
+    section180_residual_matter_left_unlegislated.mayProvideForJudicialTraining := by
+  rfl
 
-theorem section180_judicial_complaints_are_a_listed_permissive_subject
-    (m : OtherAdministrationOfJusticeMatters) (h : m.permitted) :
-    m.mayProvideForJudicialComplaintsProcedures := h.2.1.2.1
+theorem section180_judicial_complaints_are_a_listed_permissive_subject :
+    section180_residual_matter_left_unlegislated.mayProvideForJudicialComplaintsProcedures := by
+  rfl
 
-theorem section180_nonjudicial_participation_is_a_listed_permissive_subject
-    (m : OtherAdministrationOfJusticeMatters) (h : m.permitted) :
-    m.mayProvideForNonJudicialParticipationInCourtDecisions := h.2.1.2.2
+theorem section180_nonjudicial_participation_is_a_listed_permissive_subject :
+    section180_residual_matter_left_unlegislated.mayProvideForNonJudicialParticipationInCourtDecisions := by
+  rfl
 
 def section180_nonjustice_matter_claiming_residual_power :
     OtherAdministrationOfJusticeMatters where
