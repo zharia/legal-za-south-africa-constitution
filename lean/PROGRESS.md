@@ -10611,3 +10611,8 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 ### Section 133 parent-clause proof trace
 
 - The next Section 133 validation pass (workflow 9327 / run 52138115979) compiled all Lean targets but found that the parent 133(3) audit row did not repeat the reporting countermodel required by its clause-specific proof set, although the child 133(3)(b) row did. Added the explicit declaration to the parent row and reconciled its queue copy in commits `18b8d7b81f63f0d8f540e0c0cce94a723eacc729` and `39f0dfd5c99918ef141e3212ebc2a9dd846d48e9`. Exact-head CI required.
+
+
+### Section 133 subparagraph-to-source mapping correction
+
+- Workflow 9330 / run 52138287761 exposed a source mapping defect rather than a missing theorem: the provincial-constitution conditionality witnesses had been recorded under 133(3)(b), while the source places them in 133(3)(a); the reporting obligation is 133(3)(b). Moved the proof references and corrected the clause assessments/gaps for both rows, then reconciled both queue entries. Commits `fec3cdfdc99b773208c3469de16f424486168aa1` and `77ef00e547eab56f357b4a8e62e3654edd41d7a6`. Exact-head CI required.
