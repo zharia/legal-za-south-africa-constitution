@@ -4730,6 +4730,43 @@ theorem section139_6_financial_intervention_notice_requires_all_recipients
     i h hTrigger
   exact ⟨hNotice.2.1, hNotice.2.2.1, hNotice.2.2.2.1⟩
 
+/-- All three Section 139(6) notices may be submitted on the inclusive
+seventh-day boundary. -/
+def section139_subsection4or5_notice_exactly_seven_days :
+    ProvincialLocalGovernmentIntervention :=
+  { section139_no_intervention with
+    financialCrisisOrSeriousPersistentMaterialBreach := True
+    recoveryPlanImposed := True
+    recoveryPlanPreparedUnderNationalLaw := True
+    recoveryPlanBindsOnlyToExtentNecessary := True
+    subsection4Or5NoticeWithinSevenDays := True
+    subsection4Or5NoticeToCabinetMemberWithinSevenDays := True
+    subsection4Or5NoticeToRelevantProvincialLegislatureWithinSevenDays := True
+    subsection4Or5NoticeToNCOPWithinSevenDays := True
+    subsection4Or5NoticeToCabinetMemberDays := 7
+    subsection4Or5NoticeToProvincialLegislatureDays := 7
+    subsection4Or5NoticeToNCOPDays := 7 }
+
+theorem section139_subsection4or5_notice_exactly_seven_days_is_valid :
+    section139_subsection4or5_notice_exactly_seven_days.valid := by
+  simp [ProvincialLocalGovernmentIntervention.valid,
+    section139_subsection4or5_notice_exactly_seven_days,
+    section139_no_intervention, ProvincialInterventionContinuation.valid]
+
+/-- An eight-day notice to any one of the three recipients breaches the
+Section 139(6) deadline even if the other recipients are notified on time. -/
+def section139_subsection4or5_notice_eight_days_to_ncop :
+    ProvincialLocalGovernmentIntervention :=
+  { section139_subsection4or5_notice_exactly_seven_days with
+    subsection4Or5NoticeToNCOPDays := 8 }
+
+theorem section139_subsection4or5_notice_eight_days_to_ncop_is_invalid :
+    ¬ section139_subsection4or5_notice_eight_days_to_ncop.valid := by
+  simp [ProvincialLocalGovernmentIntervention.valid,
+    section139_subsection4or5_notice_eight_days_to_ncop,
+    section139_subsection4or5_notice_exactly_seven_days,
+    section139_no_intervention, ProvincialInterventionContinuation.valid]
+
 theorem section139_national_executive_must_intervene_if_province_fails
     (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
     (hProvincialFailure :
