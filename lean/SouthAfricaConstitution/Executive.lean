@@ -1962,11 +1962,6 @@ def NationalProvincialIntervention.procedurallyValid
     ¬ i.councilDisapprovesWithin180Days ∧
     i.councilReviewsInterventionRegularly)
 
-/--
-Section 100(2)(c): while an intervention continues, the NCOP has the
-constitutional power to make appropriate recommendations to the national
-executive. The power is distinct from the separate duty to review regularly.
--/
 /-- Section 100(1) is a permissive intervention power. Its substantive
 and procedural conditions apply when the national executive exercises it;
 the Constitution does not compel intervention in every provincial failure. -/
@@ -1982,17 +1977,6 @@ theorem section100_exercised_intervention_must_be_valid
     (a : NationalInterventionAuthority) (h : a.valid)
     (hExercise : a.interventionExercised) :
     a.proposedIntervention.procedurallyValid := h hExercise
-
-/-- Non-exercise of the national intervention power is permitted. -/
-def section100_no_intervention_is_permitted :
-    NationalInterventionAuthority where
-  interventionExercised := False
-  proposedIntervention := section100_inappropriate_intervention_steps
-
-theorem section100_no_intervention_is_permitted_is_valid :
-    section100_no_intervention_is_permitted.valid := by
-  intro hExercise
-  exact False.elim hExercise
 
 /-- A positive intervention witness for any of the four enumerated
 subsection (1)(b)(ii) grounds. -/
@@ -2026,6 +2010,19 @@ theorem section100_each_enumerated_intervention_ground_has_a_valid_witness
     simp [NationalProvincialIntervention.procedurallyValid,
       NationalProvincialIntervention.groundSatisfied,
       section100_valid_intervention_for_ground]
+
+/-- Non-exercise of the national intervention power is permitted. -/
+def section100_no_intervention_is_permitted :
+    NationalInterventionAuthority where
+  interventionExercised := False
+  proposedIntervention :=
+    section100_valid_intervention_for_ground
+      .essentialNationalOrMinimumServiceStandards
+
+theorem section100_no_intervention_is_permitted_is_valid :
+    section100_no_intervention_is_permitted.valid := by
+  intro hExercise
+  exact False.elim hExercise
 
 /-- If the selected statutory ground is not satisfied, assumed
 responsibility is invalid even where the other grounds happen to be true. -/
@@ -2088,6 +2085,11 @@ theorem section100_issued_directive_requires_description
     (hIssued : i.directiveIssued) :
     i.directiveDescribesFailureAndRequiredSteps := h.2.1 hIssued
 
+/--
+Section 100(2)(c): while an intervention continues, the NCOP has the
+constitutional power to make appropriate recommendations to the national
+executive. The power is distinct from the separate duty to review regularly.
+-/
 structure Section100RecommendationAuthority where
   interventionContinues : Prop
   councilHasPowerToMakeAppropriateRecommendations : Prop
