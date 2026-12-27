@@ -253,6 +253,33 @@ def main() -> None:
             required = required_by_clause.get(row["clause_path"], set())
             if not required.issubset(set(declarations)):
                 fail(f"Section 177 clause {row['clause_path']} is missing its removal-ground, vote-threshold or suspension proof set")
+        elif row["section"] == "178":
+            if row["coverage_class"] != "MODELLED":
+                fail("Section 178 must carry complete JSC membership, appointment, tenure, decision and alternate proofs")
+            required_by_clause = {
+                "1": {"JudicialServiceCommissionComposition.valid", "section178_valid_composition_is_valid", "section178_required_officeholders_are_present", "section178_membership_numbers_and_thresholds", "section178_one_k_requires_each_division_officeholder_or_validly_designated_alternate", "section178_composition_missing_chief_justice_presiding_is_invalid", "section178_composition_with_only_two_opposition_members_is_invalid", "section178_composition_with_five_supporting_provinces_is_invalid"},
+                "1.1": {"section178_required_officeholders_are_present", "section178_composition_missing_chief_justice_presiding_is_invalid"},
+                "1.2": {"section178_required_officeholders_are_present"},
+                "1.3": {"section178_required_officeholders_are_present"},
+                "1.4": {"JudicialServiceCommissionJusticeMember.valid", "section178_justice_member_alternate_requires_ministerial_designation", "section178_justice_cabinet_member_may_be_represented_by_designated_alternate", "section178_justice_member_and_alternate_are_not_both_members"},
+                "1.5": {"section178_membership_numbers_and_thresholds"},
+                "1.6": {"section178_membership_numbers_and_thresholds"},
+                "1.7": {"section178_required_officeholders_are_present"},
+                "1.8": {"section178_membership_numbers_and_thresholds", "section178_composition_with_only_two_opposition_members_is_invalid"},
+                "1.9": {"section178_membership_numbers_and_thresholds", "section178_composition_with_five_supporting_provinces_is_invalid"},
+                "1.10": {"section178_membership_numbers_and_thresholds"},
+                "1.11": {"section178_one_k_requires_each_division_officeholder_or_validly_designated_alternate", "section178_one_k_allows_each_officeholder_to_designate_alternate", "section178_division_matter_without_premier_participation_is_invalid"},
+                "2": {"JudicialServiceCommissionAdditionalRules.valid", "section178_two_professional_appointments_fill_vacancies", "section178_valid_additional_rules_is_valid", "section178_underfilled_professional_vacancies_are_invalid", "section178_professional_excess_without_consultation_is_invalid"},
+                "3": {"JudicialServiceCommissionMemberTenure.valid", "section178_three_NCOP_member_tenure_ends_on_joint_replacement_or_vacancy", "section178_three_other_member_tenure_ends_on_replacement", "section178_members_remain_in_office_before_replacement_or_vacancy", "section178_ncop_membership_ends_on_vacancy"},
+                "4": {"section178_four_commission_powers_and_functions"},
+                "5": {"section178_non_appointment_business_and_advisory_power"},
+                "6": {"JudicialServiceCommissionDecision.valid", "section178_six_decision_requires_majority_of_all_members", "section178_majority_decision_is_valid_proof", "section178_half_of_members_does_not_satisfy_majority"},
+                "7": {"JudicialServiceCommissionDeputyAlternates.compliant", "section178_seven_deputy_chief_justice_acts_when_required", "section178_seven_deputy_sca_president_acts_when_required"},
+                "8": {"JudicialServiceCommissionAlternateCategory", "JudicialServiceCommissionAlternateAppointment.permitted", "section178_eight_alternate_requires_same_manner_and_temporary_inability", "section178_judge_president_alternate_is_permitted", "section178_judge_president_alternate_wrong_manner_is_invalid", "section178_judge_president_alternate_without_temporary_inability_is_invalid"},
+            }
+            required = required_by_clause.get(row["clause_path"], set())
+            if not required.issubset(set(declarations)):
+                fail(f"Section 178 clause {row['clause_path']} is missing its JSC composition, appointment, tenure, procedure or alternate proof set")
         elif row["coverage_class"] != "PARTIAL":
             fail("Later Chapter 8 records must remain PARTIAL until doctrinal review")
         if row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
