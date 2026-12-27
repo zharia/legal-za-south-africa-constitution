@@ -4920,6 +4920,53 @@ theorem section140_existing_instrument_not_accessible_is_invalid :
   simp [ProvincialExecutiveDecision.valid,
     section140_existing_instrument_not_accessible]
 
+/-- A public subordinate instrument is valid when any provincial-law
+tabling and approval requirements are met. -/
+def section140_valid_public_instrument_with_legislative_controls :
+    ProvincialExecutiveDecision where
+  decisionTakenInTermsOfLegislation := False
+  decisionHasLegalConsequences := False
+  decisionInWriting := False
+  concernsFunctionAssignedToOtherMEC := False
+  countersignedByAssignedMEC := False
+  subordinateInstrumentsExist := True
+  subordinateInstrumentsPubliclyAccessible := True
+  legislationSpecifiesTabling := True
+  instrumentsTabledAsRequired := True
+  legislationSpecifiesApproval := True
+  instrumentsApprovedAsRequired := True
+
+theorem section140_valid_public_instrument_with_legislative_controls_is_valid :
+    section140_valid_public_instrument_with_legislative_controls.valid := by
+  simp [ProvincialExecutiveDecision.valid,
+    section140_valid_public_instrument_with_legislative_controls]
+
+/-- Where provincial legislation requires tabling, failure to table the
+existing instrument is invalid. -/
+def section140_instrument_not_tabled_when_required :
+    ProvincialExecutiveDecision :=
+  { section140_valid_public_instrument_with_legislative_controls with
+    instrumentsTabledAsRequired := False }
+
+theorem section140_instrument_not_tabled_when_required_is_invalid :
+    ¬ section140_instrument_not_tabled_when_required.valid := by
+  simp [ProvincialExecutiveDecision.valid,
+    section140_instrument_not_tabled_when_required,
+    section140_valid_public_instrument_with_legislative_controls]
+
+/-- Where provincial legislation requires approval, failure to obtain
+approval for the existing instrument is invalid. -/
+def section140_instrument_not_approved_when_required :
+    ProvincialExecutiveDecision :=
+  { section140_valid_public_instrument_with_legislative_controls with
+    instrumentsApprovedAsRequired := False }
+
+theorem section140_instrument_not_approved_when_required_is_invalid :
+    ¬ section140_instrument_not_approved_when_required.valid := by
+  simp [ProvincialExecutiveDecision.valid,
+    section140_instrument_not_approved_when_required,
+    section140_valid_public_instrument_with_legislative_controls]
+
 /-- A decision taken under legislation must be written even if it is
 assumed to have no separate legal consequences. -/
 def section140_unwritten_legislative_decision : ProvincialExecutiveDecision where
