@@ -182,6 +182,24 @@ def main() -> None:
             required = required_by_clause.get(row["clause_path"], set())
             if not required.issubset(set(declarations)):
                 fail("Section 169 clause is missing its High Court jurisdiction or Division-structure proof set")
+        elif row["section"] == "172":
+            if row["coverage_class"] != "MODELLED":
+                fail("Section 172 must carry clause-specific constitutional-remedy and referral proofs")
+            required_by_clause = {
+                "1": {"ConstitutionalMatterRemedy.compliant", "section172_constitutional_remedy_obligations", "section172_no_inconsistency_no_remedy_required_is_compliant", "section172_mandatory_invalidity_declaration_is_compliant", "section172_inconsistency_without_invalidity_declaration_is_invalid", "section172_just_and_equitable_order_is_permitted"},
+                "1.1": {"section172_mandatory_invalidity_declaration_is_compliant", "section172_inconsistency_without_invalidity_declaration_is_invalid"},
+                "1.2": {"section172_just_and_equitable_order_is_permitted", "section172_no_inconsistency_no_remedy_required_is_compliant"},
+                "1.2.1": {"section172_retrospective_limitation_is_compliant", "section172_retrospective_limitation_requires_just_and_equitable_order"},
+                "1.2.2": {"section172_suspension_order_is_compliant", "section172_suspension_requires_specified_period", "section172_suspension_requires_specified_conditions", "section172_suspension_requires_just_and_equitable_order"},
+                "2": {"ConstitutionalValidityOrderAuthority.permitted", "ConstitutionalInvalidityConfirmation.hasForce", "ConstitutionalInvalidityReferral.valid", "section172_specified_superior_courts_may_make_validity_orders", "section172_superior_court_validity_order_is_permitted", "section172_confirmed_invalidity_order_has_force", "section172_unconfirmed_invalidity_order_has_no_force", "section172_valid_referral_case_satisfies_framework", "section172_invalidity_referral_and_interim_relief", "section172_direct_appeal_requires_sufficient_interest_and_proper_object", "section172_direct_application_requires_sufficient_interest_and_proper_object"},
+                "2.1": {"section172_specified_superior_courts_may_make_validity_orders", "section172_superior_court_validity_order_is_permitted", "section172_act_of_parliament_validity_is_a_permitted_subject", "section172_provincial_act_validity_is_a_permitted_subject", "section172_presidential_conduct_validity_is_a_permitted_subject", "section172_confirmed_invalidity_order_has_force", "section172_unconfirmed_invalidity_order_has_no_force"},
+                "2.2": {"section172_valid_temporary_relief_case", "section172_temporary_relief_is_permitted_pending_confirmation", "section172_valid_adjournment_case", "section172_adjournment_is_permitted_pending_confirmation", "section172_temporary_relief_without_invalidity_order_is_invalid", "section172_adjournment_without_invalidity_order_is_invalid"},
+                "2.3": {"section172_national_legislation_must_provide_for_referral", "section172_invalidity_order_must_be_referred", "section172_valid_referral_case_satisfies_framework", "section172_national_referral_duty_is_mandatory", "section172_invalidity_order_without_referral_is_invalid"},
+                "2.4": {"section172_direct_appeal_requires_sufficient_interest_and_proper_object", "section172_direct_application_requires_sufficient_interest_and_proper_object", "section172_valid_direct_appeal_is_permitted", "section172_valid_direct_application_is_permitted", "section172_direct_appeal_requires_sufficient_interest", "section172_direct_application_must_seek_confirmation_or_variation", "section172_direct_appeal_without_confirmation_or_variation_is_invalid", "section172_direct_application_without_sufficient_interest_is_invalid"},
+            }
+            required = required_by_clause.get(row["clause_path"], set())
+            if not required.issubset(set(declarations)):
+                fail("Section 172 clause is missing its invalidity, remedial-discretion, confirmation or referral proof set")
         elif row["coverage_class"] != "PARTIAL":
             fail("Later Chapter 8 records must remain PARTIAL until doctrinal review")
         if row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
