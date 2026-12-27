@@ -170,7 +170,10 @@ def main() -> None:
     if "section13_no_one_is_protected_from_" in detailed_rights:
         raise SystemExit("Section 13 prohibition theorem names must not invert the protected person's position")
     require("SouthAfricaConstitution/SecurityServices.lean", [
-        "civilianDefenceSecretariatUnderDirectionOfResponsibleCabinetMember",
+        "structure DefenceCivilianSecretariat",
+        "establishedByNationalLegislation",
+        "functionsUnderDirectionOfResponsibleCabinetMember",
+        "section204_defence_civilian_secretariat",
         "section204_secretariat_functions_under_responsible_cabinet_member",
     ])
     require("SouthAfricaConstitution/Finance.lean", [
