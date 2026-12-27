@@ -41,9 +41,6 @@ def render() -> str:
     rows = read_tsv(COVERAGE)
     sections = [r for r in rows if r["record_type"] == "section"]
     clauses = [r for r in rows if r["record_type"] == "clause"]
-    unnumbered_classes = Counter(
-        r["semantic_assessment"] for r in clauses if r["clause_path"] == "text"
-    )
     unnumbered_rows = read_tsv(UNNUMBERED_REGISTER)
     reviews = read_tsv(REVIEWS)
     chapter14_reviews = read_tsv(CHAPTER14_REVIEWS)
@@ -92,6 +89,41 @@ def render() -> str:
         ("Chapter 11", chapter11_audit), ("Chapter 12", chapter12_audit),
         ("Chapter 13", chapter13_audit), ("Chapter 14", chapter14_audit),
     ]
+    audit_spans = {
+        (row["source_file"], row["source_line_start"], row["source_line_end"])
+        for audit in (chapter1_audit, chapter2_audit, chapter3_audit,
+                      chapter4_all_audit, chapter5_audit, chapter6_audit,
+                      chapter7_audit, chapter8_audit, chapter9_audit,
+                      chapter10_audit, chapter11_audit, chapter12_audit,
+                      chapter13_audit, chapter14_audit)
+        for row in audit
+    }
+    unnumbered_by_span = {
+        (row["source_file"], row["line_start"], row["line_end"]): row
+        for row in unnumbered_rows
+    }
+
+    def effective_semantic_status(row: dict[str, str]) -> str:
+        if row["clause_path"] != "text":
+            return row["semantic_assessment"]
+        span = (row["source_file"], row["line_start"], row["line_end"])
+        if span in audit_spans:
+            return row["semantic_assessment"]
+        source_record = unnumbered_by_span.get(span)
+        if source_record is None or source_record["review_status"] != "MODEL_SCOPE_RECONCILED":
+            return "UNASSESSED"
+        if source_record["reconciliation_status"] in {
+            "MODEL_SCOPE_RECONCILED", "NEW_MODEL_ADDED", "NEW_MODEL_REFINEMENT",
+        }:
+            return "MODELLED"
+        if source_record["reconciliation_status"] == "MODEL_LINKED_REVIEW_REMAINS":
+            return "PARTIAL"
+        return "UNASSESSED"
+
+    effective_statuses = [effective_semantic_status(row) for row in clauses]
+    unnumbered_classes = Counter(
+        effective_semantic_status(row) for row in clauses if row["clause_path"] == "text"
+    )
     numbered_classes = Counter(
         row["coverage_class"] for _, audit in chapter_audits for row in audit
     )
@@ -150,7 +182,7 @@ def render() -> str:
     if len(chapter9_audit) != 84:
         raise SystemExit(f"Expected 84 Chapter 9 clause audit rows, found {len(chapter9_audit)}")
     chapter9_classes = Counter(r["coverage_class"] for r in chapter9_audit)
-    if chapter9_classes != Counter({"MODELLED": 41, "PARTIAL": 43}):
+    if chapter9_classes != Counter({"MODELLED": 53, "PARTIAL": 31}):
         raise SystemExit(f"Unexpected Chapter 9 clause audit classification: {chapter9_classes}")
     if len(chapter10_audit) != 63:
         raise SystemExit(f"Expected 63 Chapter 10 clause audit rows, found {len(chapter10_audit)}")
@@ -191,13 +223,13 @@ def render() -> str:
         raise SystemExit("Section index contains duplicate or missing section numbers")
     if any(r["semantic_assessment"] != "UNASSESSED" for r in sections):
         raise SystemExit("Section heading records must remain UNASSESSED")
-    if Counter(r["semantic_assessment"] for r in clauses) != Counter({"MODELLED": 1354, "PARTIAL": 266, "UNASSESSED": 80}):
-        raise SystemExit("Clause assessment counts differ from the Chapter 14 audit baseline")
+    if Counter(effective_statuses) != Counter({"MODELLED": 1407, "PARTIAL": 213, "UNASSESSED": 80}):
+        raise SystemExit(f"Clause assessment counts differ from the audited baseline: {Counter(effective_statuses)}")
 
     by_source = Counter(r["source_file"] for r in clauses)
     reviewed_sections = sorted({r["section"] for r in all_reviews}, key=int)
     mapping = Counter(r["source_mapping_status"] for r in clauses)
-    statuses = Counter(r["semantic_assessment"] for r in clauses)
+    statuses = Counter(effective_statuses)
     # This table describes the supplementary register itself, not only the
     # standalone text rows in CLAUSE_COVERAGE.tsv. Three registered markers
     # overlap numbered clause-audit spans and therefore do not create extra
@@ -348,7 +380,7 @@ def render() -> str:
         "|---|---:|",
         f"| Partially modelled | {chapter9_classes['PARTIAL']} |",
         "",
-        "Chapter 9 numbered clauses in sections 181–194 are linked to the Chapter9 model, covering the Chapter 9 institutions, their functions and independence, Public Protector and Auditor-General tenure, human-rights and community commissions, Electoral Commission, broadcasting regulation, appointments and removal. Sections 181, 182 and 184–186 are MODELLED across 41 records. Section 181 formalises the six distinct institutions and universally applies the common independence, assistance/protection, non-interference, accountability and annual-report guarantees. Section 182 formalises the Public Protector's three primary powers, investigation-scope conditions and court-decision exclusion, the conditional additional-powers route, accessibility and public-report default with its exceptional-confidentiality qualification. Section 184 formalises the Human Rights Commission's three mandatory functions, its distinct powers and their regulation/necessity conditions, the annual information request covering all seven listed rights categories, and the conditional additional-powers route. Section 185 formalises the cultural-community Commission's three primary objects and their express bases, seven powers subject to regulation and functional necessity, its conditional referral power to the Human Rights Commission, and conditional additional powers. Section 186 formalises the national-legislation requirement for membership, appointment and tenure, and both distinct broad-representation conditions. The remaining 43 numbered records in Sections 187–194 remain PARTIAL and HISTORICAL_SOURCE_ONLY; Section 183 remains separately represented as unnumbered operative text. Sections 183, 189 and 191 remain unnumbered source text; the Broadcasting Authority provision is indexed as unnumbered text under canonical section 192 because the source labels its heading 193.",
+        "Chapter 9 numbered clauses in sections 181–194 are linked to the Chapter9 model, covering the Chapter 9 institutions, their functions and independence, Public Protector and Auditor-General tenure, human-rights and community commissions, Electoral Commission, broadcasting regulation, appointments and removal. Sections 181, 182 and 184–188 are MODELLED across 53 records. Section 181 formalises the six distinct institutions and universally applies the common independence, assistance/protection, non-interference, accountability and annual-report guarantees. Section 182 formalises the Public Protector's three primary powers, investigation-scope conditions and court-decision exclusion, the conditional additional-powers route, accessibility and public-report default with its exceptional-confidentiality qualification. Section 184 formalises the Human Rights Commission's three mandatory functions, its distinct powers and their regulation/necessity conditions, the annual information request covering all seven listed rights categories, and the conditional additional-powers route. Section 185 formalises the cultural-community Commission's three primary objects and their express bases, seven powers subject to regulation and functional necessity, its conditional referral power to the Human Rights Commission, and conditional additional powers. Section 186 formalises the national-legislation requirement for membership, appointment and tenure, and both distinct broad-representation conditions. Section 187 formalises the Commission for Gender Equality's two mandatory objects, seven separately identified powers, regulation/necessity conditions, non-compulsory exercise and conditional additional powers. Section 188 formalises the Auditor-General's mandatory three-class audit-and-report remit, both alternative discretionary-audit gateways subject to legislation, interested-legislature and public-reporting duties, conditional additional powers, and the conditional submission to other prescribed authorities. The remaining 31 numbered records in Sections 189–194 remain PARTIAL and HISTORICAL_SOURCE_ONLY; Section 183 remains separately represented as unnumbered operative text. Sections 183, 189 and 191 remain unnumbered source text; the Broadcasting Authority provision is indexed as unnumbered text under canonical section 192 because the source labels its heading 193.",
         "",
         "## Chapter 10 clause audit",
         "",
