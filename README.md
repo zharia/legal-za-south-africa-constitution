@@ -16,7 +16,7 @@
 
 ---
 
-> **Formalisation continuation:** the current state, verified baseline, ordered remaining work and explicit next task are maintained in the [workstream handoff](lean/WORKSTREAM_HANDOFF.md). The handoff is the authoritative restart point. Chapter 6 (Sections 103–150) is complete at clause level: 288 MODELLED / 0 PARTIAL. Chapter 7's 103 source-audit records are all MODELLED, with no PARTIAL records. Sections 161 and 164 are formally modelled as unnumbered provisions. Section 165's six Chapter 8 records are MODELLED; Chapter 8 now has 62 MODELLED / 62 PARTIAL: Sections 165–169 are verified and closed. Global semantic totals are 1,292 MODELLED / 328 PARTIAL / 80 UNASSESSED. Sections 170 and 171 are verified as unnumbered MODELLED operative-text records with explicit proof traces (U074/U075). Section 172 is verified and closed. Section 173 is verified and closed as an unnumbered operative-text record (U077); Section 174 is next. Section 146's missing heading remains an explicit defect in the pinned source. The remainder of the Constitution and schedules is still outstanding. Continue in constitutional order through the remaining provisions, schedules and annexures without waiting for another prompt.
+> **Formalisation continuation:** the current state, verified baseline, ordered remaining work and explicit next task are maintained in the [workstream handoff](lean/WORKSTREAM_HANDOFF.md). The handoff is the authoritative restart point. Chapter 6 (Sections 103–150) is complete at clause level: 288 MODELLED / 0 PARTIAL. Chapter 7's 103 source-audit records are MODELLED. Chapter 8 now has 124 MODELLED / 0 PARTIAL numbered records; Sections 165–180 are provisionally closed, with Section 173 separately reconciled as unnumbered operative-text record U077. Provisional global semantic totals are 1,354 MODELLED / 266 PARTIAL / 80 UNASSESSED. Section 181 is next. The formalisation remains limited to the Constitution and its enacted constitutional amendments; all other Acts and instruments are excluded. The rest of the Constitution and schedules remains outstanding.
 
 ## Welcome
 
@@ -39,7 +39,7 @@ The latest verified baseline is Section 172. Exact-head Lean workflow [9924](htt
 - **Chapter 6:** 288/288 numbered clauses MODELLED.
 - **Chapter 7:** all 103 source-audit records MODELLED.
 - **Chapter 8:** 62 MODELLED / 62 PARTIAL. Sections 165–172 are verified and closed; Section 173 is the current unnumbered operative-text task.
-- **Global semantic inventory:** 1,332 MODELLED / 288 PARTIAL / 80 UNASSESSED across 1,700 clause/text records.
+- **Global semantic inventory:** 1,354 MODELLED / 266 PARTIAL / 80 UNASSESSED across 1,700 clause/text records.
 - **Amendment history:** 101 recorded effects across the eighteen enacted constitutional amendment Acts. This is an instrument-level replay, not yet exhaustive provision-by-provision lineage.
 - **Remaining work:** the sequential constitutional text, unnumbered operative provisions, schedules, annexures, amendment-to-provision reconciliation and known source discrepancies remain open.
 
@@ -166,7 +166,7 @@ The current inventory records:
 
 The amendment replay is a chronological instrument-level ledger. It does not yet prove that every affected constitutional provision has been reconstructed from every successive amendment. The pinned English corpus remains an immutable historical snapshot; the source-to-current-text reconciliation must preserve each amendment's exact wording, commencement and express transitional effect. The Eighteenth Amendment commencement-date discrepancy remains explicitly unresolved rather than silently selected.
 
-Chapter 6's 288 numbered records and Chapter 7's 103 source-audit records are closed at their stated source-bounded scope. Chapter 8 has 102 MODELLED and 22 PARTIAL numbered records; Sections 173–178 are verified (Section 173 as unnumbered record U077). Schedules, annexures, remaining provisions and complete amendment-to-provision lineage remain part of the outstanding constitutional work.
+Chapter 6's 288 numbered records and Chapter 7's 103 source-audit records are closed at their stated source-bounded scope. Chapter 8 has 124 MODELLED and 0 PARTIAL numbered records; Sections 173–180 are provisionally closed (Section 173 as unnumbered record U077). Section 181 is next. Schedules, annexures, remaining provisions and complete amendment-to-provision lineage remain part of the outstanding constitutional work.
 
 ### What Lean verification means
 
