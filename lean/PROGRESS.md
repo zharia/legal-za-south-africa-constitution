@@ -10073,6 +10073,7 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 
 ## 27 December 2026 — Section 85 formalisation close-out
 
+- The generated report's cross-chapter summary was also stale: Chapters 5–13 now contain 807 PARTIAL numbered records, recalculated from the updated chapter audits. The generated report now reflects that computed total.
 - The next exact-head run found the report's Section 85 narrative had been expanded in the checked-in report but not in the generator's template. The generator and report now share the same Section 85 description; this is a documentation-generation synchronisation, not a model/proof failure.
 - The first Section 85 aggregate run passed the Lean build and every chapter audit, including the revised Chapter 5 24/73 split. It then exposed a second stale aggregate constant in the coverage-report generator (distinct from the clause-coverage guard); the generator baseline is now synchronised to 766/854/80.
 - Section 85's seven clause-audit rows are now MODELLED / HISTORICAL_SOURCE_ONLY. The existing Lean model exhaustively enumerates the five executive-function classes, proves validity equivalent to vesting, collective Cabinet exercise and satisfaction of every enumerated function, and preserves the local exception for national-legislation implementation.
