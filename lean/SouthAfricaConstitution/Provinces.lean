@@ -7236,6 +7236,121 @@ theorem section147_section44_2_schedule5_conflict_yields_to_national_law
     c.section44_2NationalLawPrevailsOverSchedule5ProvincialLaw :=
   h.2.2.2 ⟨hSchedule5, hIntervention⟩
 
+/-- A neutral baseline keeps the four Section 147 priority routes independent. -/
+def section147_conflict_base : OtherNationalProvincialConflict where
+  conflictWithProvincialConstitution := False
+  constitutionSpecificallyRequiresOrEnvisagesNationalLegislation := False
+  nationalInterventionUnderSection44_2 := False
+  matterWithinSchedule4 := False
+  matterWithinSchedule5 := False
+  section146ConditionsSatisfied := False
+  nationalLegislationPrevailsOverConstitution := False
+  section146AppliedToProvincialConstitutionConflict := False
+  section44_2NationalLawPrevailsOverSchedule5ProvincialLaw := False
+
+/-- National legislation prevails over the affected provincial-constitution
+provision where the Constitution specifically requires or envisages it. -/
+def section147_required_national_legislation_prevails :
+    OtherNationalProvincialConflict :=
+  { section147_conflict_base with
+    conflictWithProvincialConstitution := True
+    constitutionSpecificallyRequiresOrEnvisagesNationalLegislation := True
+    nationalLegislationPrevailsOverConstitution := True }
+
+theorem section147_required_national_legislation_prevails_is_valid :
+    section147_required_national_legislation_prevails.valid := by
+  simp [OtherNationalProvincialConflict.valid,
+    section147_required_national_legislation_prevails,
+    section147_conflict_base]
+
+/-- Section 44(2) intervention is a separate basis for national legislation
+to prevail over a conflicting provincial-constitution provision. -/
+def section147_section44_2_intervention_prevails :
+    OtherNationalProvincialConflict :=
+  { section147_conflict_base with
+    conflictWithProvincialConstitution := True
+    nationalInterventionUnderSection44_2 := True
+    nationalLegislationPrevailsOverConstitution := True }
+
+theorem section147_section44_2_intervention_prevails_is_valid :
+    section147_section44_2_intervention_prevails.valid := by
+  simp [OtherNationalProvincialConflict.valid,
+    section147_section44_2_intervention_prevails,
+    section147_conflict_base]
+
+/-- A Schedule 4 conflict with a provincial constitution must satisfy and
+apply the Section 146 test. -/
+def section147_schedule4_conflict_with_section146_satisfied :
+    OtherNationalProvincialConflict :=
+  { section147_conflict_base with
+    conflictWithProvincialConstitution := True
+    matterWithinSchedule4 := True
+    section146ConditionsSatisfied := True
+    section146AppliedToProvincialConstitutionConflict := True }
+
+theorem section147_schedule4_conflict_with_section146_satisfied_is_valid :
+    section147_schedule4_conflict_with_section146_satisfied.valid := by
+  simp [OtherNationalProvincialConflict.valid,
+    section147_schedule4_conflict_with_section146_satisfied,
+    section147_conflict_base]
+
+/-- Section 44(2) national legislation prevails over provincial legislation
+in a Schedule 5 functional area. -/
+def section147_section44_2_schedule5_conflict_prevails :
+    OtherNationalProvincialConflict :=
+  { section147_conflict_base with
+    nationalInterventionUnderSection44_2 := True
+    matterWithinSchedule5 := True
+    section44_2NationalLawPrevailsOverSchedule5ProvincialLaw := True }
+
+theorem section147_section44_2_schedule5_conflict_prevails_is_valid :
+    section147_section44_2_schedule5_conflict_prevails.valid := by
+  simp [OtherNationalProvincialConflict.valid,
+    section147_section44_2_schedule5_conflict_prevails,
+    section147_conflict_base]
+
+/-- Schedule 5 status alone does not activate the Section 147(2) priority;
+the national measure must be enacted under section 44(2). -/
+def section147_schedule5_conflict_without_section44_2 :
+    OtherNationalProvincialConflict :=
+  { section147_conflict_base with
+    matterWithinSchedule5 := True
+    section44_2NationalLawPrevailsOverSchedule5ProvincialLaw := False }
+
+theorem section147_schedule5_conflict_without_section44_2_is_valid :
+    section147_schedule5_conflict_without_section44_2.valid := by
+  simp [OtherNationalProvincialConflict.valid,
+    section147_schedule5_conflict_without_section44_2,
+    section147_conflict_base]
+
+/-- A constitutionally required national measure cannot be denied priority
+in a conflict with a provincial constitution. -/
+def section147_required_national_legislation_denied_priority :
+    OtherNationalProvincialConflict :=
+  { section147_required_national_legislation_prevails with
+    nationalLegislationPrevailsOverConstitution := False }
+
+theorem section147_required_national_legislation_denied_priority_is_invalid :
+    ¬ section147_required_national_legislation_denied_priority.valid := by
+  simp [OtherNationalProvincialConflict.valid,
+    section147_required_national_legislation_denied_priority,
+    section147_required_national_legislation_prevails,
+    section147_conflict_base]
+
+/-- A Schedule 4 conflict must not be treated as Section 146-compliant
+unless the section 146 conditions are satisfied and the test is applied. -/
+def section147_schedule4_section146_not_applied :
+    OtherNationalProvincialConflict :=
+  { section147_schedule4_conflict_with_section146_satisfied with
+    section146AppliedToProvincialConstitutionConflict := False }
+
+theorem section147_schedule4_section146_not_applied_is_invalid :
+    ¬ section147_schedule4_section146_not_applied.valid := by
+  simp [OtherNationalProvincialConflict.valid,
+    section147_schedule4_section146_not_applied,
+    section147_schedule4_conflict_with_section146_satisfied,
+    section147_conflict_base]
+
 
 /-! ## Provincial legislature procedure and safeguards (sections 106–124) -/
 
