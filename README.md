@@ -16,7 +16,7 @@
 
 ---
 
-> **Formalisation continuation:** the current state, verified baseline, ordered remaining work and explicit next task are maintained in the [workstream handoff](lean/WORKSTREAM_HANDOFF.md). The handoff is the authoritative restart point. The sequential source pass has advanced through section 139; Sections 125–139 are closed at clause level, and Section 139 passed exact-head Lean CI (workflow 9495, run 52150223035), including coverage-report reproducibility and exact remediation-queue parity. Chapter 6 stands at 232 MODELLED / 56 PARTIAL; the semantic register stands at 1,071 MODELLED / 549 PARTIAL / 80 UNASSESSED. Section 140 is the active formalisation target. Continue in constitutional order through the remaining provisions, schedules and annexures without waiting for another prompt.
+> **Formalisation continuation:** the current state, verified baseline, ordered remaining work and explicit next task are maintained in the [workstream handoff](lean/WORKSTREAM_HANDOFF.md). The handoff is the authoritative restart point. The sequential source pass has advanced through section 139; Sections 125–139 are closed at clause level, and Section 140 passed exact-head Lean CI (workflow 9509 retry, run 52150791080); all eight Section 140 clauses are now closed. Chapter 6 stands at 240 MODELLED / 48 PARTIAL; the semantic register stands at 1,079 MODELLED / 541 PARTIAL / 80 UNASSESSED. Section 141 is the active formalisation target. Continue in constitutional order through the remaining provisions, schedules and annexures without waiting for another prompt.
 
 ## Welcome
 
