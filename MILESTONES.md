@@ -5896,3 +5896,8 @@ Chapter 13: 112 MODELLED / 0 PARTIAL. Aggregate: 742 MODELLED / 878 PARTIAL / 80
 ## 27 December 2026 — Section 173 closed; Section 174 opened
 
 Exact-head workflow 9940 / run 52168714923 passed all 37 Lean targets and repository guards on commit `08492cb62c98ed5e88198e06364c86354cf10e45`. Section 173 is now verified as unnumbered operative-text record U077. The model separately identifies the Constitutional Court, Supreme Court of Appeal and High Court; both inherent powers; and the interests-of-justice constraint on exercise. The next source unit is Section 174. The active scope remains the Constitution and enacted constitutional amendments only.
+
+
+## 27 December 2026 — Section 174 formalisation underway
+
+Section 174's eleven numbered source records are provisionally MODELLED with direct proof traces. The model now covers the two Sixth Amendment substitution routes in subsections (3)–(4), exact nominee-list arithmetic, conditional supplementation, the continuous four-judge minimum, JSC advice, each of the five fair-process categories for other judicial officers, and a direct Schedule 2 item 6 oath/affirmation event before functions. The Sixth Amendment's section 13 and section 18 amendment effects have been reconciled in the replay. The first CI run compiled the model but exposed the need to update the documented in-repository import boundary for the Schedule 2 dependency; that boundary and theorem-dependency map are updated. Await exact-head verification before close-out.
