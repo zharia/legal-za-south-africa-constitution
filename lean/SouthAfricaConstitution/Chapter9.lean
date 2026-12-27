@@ -1048,6 +1048,53 @@ def CommissionAppointmentRepresentation.valid
 theorem section181_six_institutions_are_distinct :
     section181Institutions.Nodup := by decide
 
+theorem section181_public_protector_is_named_institution :
+    Institution.publicProtector ∈ section181Institutions := by decide
+
+theorem section181_human_rights_commission_is_named_institution :
+    Institution.southAfricanHumanRightsCommission ∈ section181Institutions := by decide
+
+theorem section181_cultural_religious_linguistic_commission_is_named_institution :
+    Institution.culturalReligiousAndLinguisticRightsCommission ∈ section181Institutions := by decide
+
+theorem section181_gender_equality_commission_is_named_institution :
+    Institution.commissionForGenderEquality ∈ section181Institutions := by decide
+
+theorem section181_auditor_general_is_named_institution :
+    Institution.auditorGeneral ∈ section181Institutions := by decide
+
+theorem section181_electoral_commission_is_named_institution :
+    Institution.electoralCommission ∈ section181Institutions := by decide
+
+theorem section181_independence_and_impartiality_guarantees
+    (i : InstitutionalIndependence) (h : i.compliant) :
+    i.independent ∧ i.subjectOnlyToConstitutionAndLaw ∧ i.impartial ∧
+      i.exercisesPowersAndFunctionsWithoutFearFavourOrPrejudice := by
+  rcases h with ⟨h1, h2, h3, h4, _, _, _, _, _, _, _, _, _, _⟩
+  exact ⟨h1, h2, h3, h4⟩
+
+theorem section181_assistance_and_protection_measures
+    (i : InstitutionalIndependence) (h : i.compliant) :
+    i.otherOrgansUseLegislativeMeasuresToAssistAndProtect ∧
+      i.otherOrgansUseOtherMeasuresToAssistAndProtect ∧
+      i.measuresEnsureIndependence ∧ i.measuresEnsureImpartiality ∧
+      i.measuresEnsureDignity ∧ i.measuresEnsureEffectiveness := by
+  rcases h with ⟨_, _, _, _, h5, h6, h7, h8, h9, h10, _, _, _, _⟩
+  exact ⟨h5, h6, h7, h8, h9, h10⟩
+
+theorem section181_noninterference_prohibitions
+    (i : InstitutionalIndependence) (h : i.compliant) :
+    i.noPersonMayInterfereWithFunctioning ∧
+      i.noOrganOfStateMayInterfereWithFunctioning := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, h11, h12, _, _⟩
+  exact ⟨h11, h12⟩
+
+theorem section181_accountability_and_annual_reporting
+    (i : InstitutionalIndependence) (h : i.compliant) :
+    i.accountableToNationalAssembly ∧ i.reportsAtLeastAnnuallyToAssembly := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, h13, h14⟩
+  exact ⟨h13, h14⟩
+
 theorem section181_common_institutional_guarantees
     (i : InstitutionalIndependence) (h : i.compliant) :
     i.independent ∧
