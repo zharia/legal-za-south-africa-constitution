@@ -4193,10 +4193,10 @@ def section139_dissolution_set_aside_by_unauthorised_actor :
 
 theorem section139_dissolution_set_aside_by_unauthorised_actor_is_invalid :
     ¬ section139_dissolution_set_aside_by_unauthorised_actor.valid := by
-  simp [ProvincialLocalGovernmentIntervention.valid,
-    section139_dissolution_set_aside_by_unauthorised_actor,
-    section139_dissolution_set_aside_within_14_days,
-    section139_no_intervention, ProvincialInterventionContinuation.valid]
+  intro h
+  have hActor := section139_3_set_aside_requires_authorised_actor
+    section139_dissolution_set_aside_by_unauthorised_actor h True.intro True.intro
+  cases hActor
 
 
 
@@ -4850,9 +4850,8 @@ def section139_financial_crisis_without_material_breach :
 theorem section139_financial_crisis_without_material_breach_is_not_trigger :
     ¬ Section139RecoveryPlanTrigger
       section139_financial_crisis_without_material_breach := by
-  simp [Section139RecoveryPlanTrigger,
-    section139_financial_crisis_without_material_breach,
-    section139_no_intervention]
+  change ¬ ((True ∧ False ∧ False) ∨ (False ∧ False))
+  simp
 
 /-- An admission of inability unrelated to basic services or financial
 commitments does not satisfy the second section 139(5)(a) route. -/
@@ -4864,9 +4863,8 @@ def section139_admitted_inability_outside_constitutional_subject :
 theorem section139_admitted_inability_outside_constitutional_subject_is_not_trigger :
     ¬ Section139RecoveryPlanTrigger
       section139_admitted_inability_outside_constitutional_subject := by
-  simp [Section139RecoveryPlanTrigger,
-    section139_admitted_inability_outside_constitutional_subject,
-    section139_no_intervention]
+  change ¬ ((False ∧ False ∧ False) ∨ (True ∧ False))
+  simp
 
 /-- The admission route is a separate positive trigger and carries the same
 recovery-plan and seven-day notice consequences. -/
