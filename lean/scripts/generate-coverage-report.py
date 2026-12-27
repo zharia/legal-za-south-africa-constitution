@@ -137,8 +137,8 @@ def render() -> str:
     chapter6_classes = Counter(r["coverage_class"] for r in chapter6_audit)
     if chapter6_classes != Counter({"MODELLED": 288, "PARTIAL": 0}):
         raise SystemExit(f"Unexpected Chapter 6 clause audit classification: {chapter6_classes}")
-    if len(chapter7_audit) != 103:
-        raise SystemExit(f"Expected 103 Chapter 7 clause audit rows, found {len(chapter7_audit)}")
+    if len(chapter7_audit) != 106:
+        raise SystemExit(f"Expected 106 Chapter 7 clause audit rows, found {len(chapter7_audit)}")
     chapter7_classes = Counter(r["coverage_class"] for r in chapter7_audit)
     if chapter7_classes != Counter({"MODELLED": 95, "PARTIAL": 8}):
         raise SystemExit(f"Unexpected Chapter 7 clause audit classification: {chapter7_classes}")
