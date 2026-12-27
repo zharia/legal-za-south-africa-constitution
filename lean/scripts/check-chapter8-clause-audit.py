@@ -229,6 +229,17 @@ def main() -> None:
             required = required_by_clause.get(row["clause_path"], set())
             if not required.issubset(set(declarations)):
                 fail(f"Section 175 clause {row['clause_path']} is missing its acting-appointment duty, eligibility or consultation proof set")
+        elif row["section"] == "176":
+            if row["coverage_class"] != "MODELLED":
+                fail("Section 176 must carry clause-specific tenure, discharge and remuneration proofs")
+            required_by_clause = {
+                "1": {"ConstitutionalJudgeTerm.valid", "section176_twelve_year_limit_can_occur_first", "section176_age_limit_can_occur_first", "section176_ordinary_term_cannot_end_before_either_limit", "section176_statutory_extension_is_exception", "section176_constitutional_court_term_is_nonrenewable", "section176_term_beyond_ordinary_limit_requires_act_extension", "section176_term_beyond_both_limits_without_act_is_invalid"},
+                "2": {"JudicialTenureAndRemuneration.valid", "section176_other_judges_hold_office_until_statutory_discharge", "section176_other_judge_not_yet_discharged_is_valid", "section176_other_judge_discharged_under_act_is_valid"},
+                "3": {"section176_judicial_remuneration_protection_is_compliant", "section176_reduction_of_judicial_remuneration_is_noncompliant"},
+            }
+            required = required_by_clause.get(row["clause_path"], set())
+            if not required.issubset(set(declarations)):
+                fail(f"Section 176 clause {row['clause_path']} is missing its term, statutory-discharge or non-reduction proof set")
         elif row["coverage_class"] != "PARTIAL":
             fail("Later Chapter 8 records must remain PARTIAL until doctrinal review")
         if row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
