@@ -32,16 +32,18 @@ The ambition is straightforward, but substantial: make the Constitution not only
 
 > **A constitutional rule should be possible to trace from its source, through its interpretation and assumptions, to the conclusions claimed on its authority.**
 
-## Formalisation status — 27 December 2026
+## Formalisation status — 28 December 2026
 
-The latest verified baseline is Section 172. Exact-head Lean workflow [9924](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52168021992) passed all 37 Lean targets and repository guards on commit `ae0aa2b5256f1a7372f6cd41f0e754b451cba74a`.
+The latest verified exact-head baseline is commit `2644484d3eba6d2774cbfe4638e26eae23ddf96b`, Lean workflow [10202](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52185038608). All 37 Lean targets and repository guards passed.
 
 - **Chapter 6:** 288/288 numbered clauses MODELLED.
 - **Chapter 7:** all 103 source-audit records MODELLED.
-- **Chapter 8:** 62 MODELLED / 62 PARTIAL. Sections 165–172 are verified and closed; Section 173 is the current unnumbered operative-text task.
-- **Global semantic inventory:** 1,354 MODELLED / 266 PARTIAL / 80 UNASSESSED across 1,700 clause/text records.
-- **Amendment history:** 101 recorded effects across the eighteen enacted constitutional amendment Acts. This is an instrument-level replay, not yet exhaustive provision-by-provision lineage.
-- **Remaining work:** the sequential constitutional text, unnumbered operative provisions, schedules, annexures, amendment-to-provision reconciliation and known source discrepancies remain open.
+- **Chapter 8:** 124/124 numbered clauses MODELLED; Sections 165–180 closed, including the Section 179 prosecuting authority and Section 180 residual legislative competence.
+- **Chapter 9:** 84/84 numbered clauses MODELLED; Sections 183, 189, 191 and 192 remain separately reconciled as unnumbered operative text.
+- **Global semantic inventory:** 1,456 MODELLED / 164 PARTIAL / 80 UNASSESSED across 1,700 records.
+- **Numbered clause inventory:** 1,415 MODELLED / 164 PARTIAL across 1,579 numbered records.
+- **Amendment replay:** 101 recorded effects across all eighteen enacted constitutional amendment Acts. Full provision-by-provision amendment-to-final-text concordance remains open.
+- **Next numbered source unit:** Section 195 is closed; Section 196 is the next unfinished section in constitutional order. Schedules, annexures, remaining provisions and amendment-to-provision concordance remain open.
 
 ### Active scope — Constitution and constitutional amendments only
 
@@ -166,7 +168,7 @@ The current inventory records:
 
 The amendment replay is a chronological instrument-level ledger. It does not yet prove that every affected constitutional provision has been reconstructed from every successive amendment. The pinned English corpus remains an immutable historical snapshot; the source-to-current-text reconciliation must preserve each amendment's exact wording, commencement and express transitional effect. The Eighteenth Amendment commencement-date discrepancy remains explicitly unresolved rather than silently selected.
 
-Chapter 6's 288 numbered records and Chapter 7's 103 source-audit records are closed at their stated source-bounded scope. Chapter 8 has 124 MODELLED and 0 PARTIAL numbered records; Sections 173–180 are provisionally closed (Section 173 as unnumbered record U077). Section 181 is next. Schedules, annexures, remaining provisions and complete amendment-to-provision lineage remain part of the outstanding constitutional work.
+Chapter 6's 288 numbered records and Chapter 7's 103 source-audit records are closed at their stated source-bounded scope. Chapter 8 has 124 MODELLED / 0 PARTIAL; Chapter 9 has 84 MODELLED / 0 PARTIAL, with unnumbered operative text separately reconciled. Exact-head workflow 10202 passed all 37 Lean targets and repository guards on commit `2644484d3eba6d2774cbfe4638e26eae23ddf96b`. Section 196 is next. Schedules, annexures, remaining provisions and complete amendment-to-provision lineage remain outstanding.
 
 ### What Lean verification means
 
@@ -275,7 +277,7 @@ The active task is confined to constitutional text and enacted constitutional am
 
 
 
-**Current formalisation note:** Section 179 has provisional clause-level models and proof declarations; its final verified status awaits exact-head CI. A stale Section 185 witness identifier was corrected in commit `5a3d7bb08d0da347245e9578a78034109e26af72`.
+**Current formalisation note:** Sections 179–180 are closed at clause level. Section 179's eighteen records cover the NPA's structure, NDPP appointment and powers, DPP qualifications and jurisdiction, independence, policy/directive duties, discretionary intervention/review, consultation and representations, final ministerial responsibility and the residual legislative reservation. Section 180's four records preserve the residual competence gate and its three permissive examples. Both passed exact-head workflow 10202.
 
 
-**Formalisation progress:** Chapter 9 Sections 181–194 now have 84/84 numbered records provisionally MODELLED, with clause-specific positive and negative proof sets. Exact-head CI is pending. The formalisation scope remains the Constitution and enacted constitutional amendments only.
+**Formalisation progress:** Chapter 9 Sections 181–194 have 84/84 numbered records MODELLED, with clause-specific proof sets. Exact-head workflow 10202 passed. The global inventory is 1,456 MODELLED / 164 PARTIAL / 80 UNASSESSED. The formalisation scope remains the Constitution and enacted constitutional amendments only.
