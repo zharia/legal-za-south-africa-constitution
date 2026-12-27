@@ -73,7 +73,7 @@ def main() -> None:
             fail(f"line {line}: source range outside en/06.md")
         if row["source_file"] != "en/06.md":
             fail(f"line {line}: unexpected source file")
-        expected_class = "MODELLED" if row["section"] in ("103", "104", "105", "106", "107", "108", "109", "110", "111", "112", "113", "114", "115", "116", "117", "118", "119", "120", "121", "122", "123", "124", "125", "126", "127", "128", "129", "130", "131", "132", "133", "134", "135", "136", "137", "138", "139", "140", "141", "142", "143", "144", "145", "146") else "PARTIAL"
+        expected_class = "MODELLED" if row["section"] in ("103", "104", "105", "106", "107", "108", "109", "110", "111", "112", "113", "114", "115", "116", "117", "118", "119", "120", "121", "122", "123", "124", "125", "126", "127", "128", "129", "130", "131", "132", "133", "134", "135", "136", "137", "138", "139", "140", "141", "142", "143", "144", "145", "146", "147") else "PARTIAL"
         if row["coverage_class"] != expected_class:
             fail(f"line {line}: expected {expected_class} for section {row['section']}, found {row['coverage_class']}")
         declarations = [d.strip() for d in row["lean_declarations"].split(";") if d.strip()]
@@ -421,6 +421,30 @@ def main() -> None:
                         "section138_assignment_to_nonmember_is_invalid"}
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: Section 138 is missing temporary-assignment trigger, actor-eligibility or function-identity proof coverage")
+        if row["section"] == "147":
+            required_by_clause = {
+                "1": {"OtherNationalProvincialConflict.valid",
+                      "section147_provincial_constitution_yields_to_required_national_law",
+                      "section147_section44_2_intervention_yields_to_national_law",
+                      "section147_required_national_legislation_prevails_is_valid",
+                      "section147_section44_2_intervention_prevails_is_valid"},
+                "1.1": {"section147_provincial_constitution_yields_to_required_national_law",
+                        "section147_required_national_legislation_prevails_is_valid",
+                        "section147_required_national_legislation_denied_priority_is_invalid"},
+                "1.2": {"section147_section44_2_intervention_yields_to_national_law",
+                        "section147_section44_2_intervention_prevails_is_valid"},
+                "1.3": {"section147_schedule4_constitutional_conflict_requires_section146_conditions",
+                        "section147_schedule4_constitutional_conflict_applies_section146",
+                        "section147_schedule4_conflict_with_section146_satisfied_is_valid",
+                        "section147_schedule4_conflict_without_section146_conditions_is_invalid",
+                        "section147_schedule4_section146_not_applied_is_invalid"},
+                "2": {"section147_section44_2_schedule5_conflict_yields_to_national_law",
+                      "section147_section44_2_schedule5_conflict_prevails_is_valid",
+                      "section147_schedule5_conflict_without_section44_2_is_valid"},
+            }
+            required = required_by_clause.get(row["clause_path"], set())
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 147 clause {row['clause_path']} is missing its separate priority-route or Schedule 4/5 proof coverage")
         if row["section"] == "146":
             required_by_clause = {
                 "1": {"NationalProvincialConflictTest.precedenceGroundApplies",
