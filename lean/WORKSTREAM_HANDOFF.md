@@ -2908,3 +2908,12 @@ The remaining Chapter 8 records are Sections 179 and 180. Section 179 has been d
 ## 27 December 2026 — Section 179 active
 
 Section 179 is provisionally formalised across eighteen records. The model distinguishes mandatory policy/directive duties from discretionary intervention/review, requires DPP consultation and the prescribed representations when review occurs, and retains the justice Cabinet member's final responsibility. Positive and negative witnesses cover the NPA structure, DPP qualifications/jurisdictions, prosecutorial independence, NDPP appointment, review safeguards and residual legislative reservation. No enacted amendment replay effect targets section 179; external Acts remain out of scope. Exact-head CI is pending.
+
+
+## 27 December 2026 — Sections 179–180 closed provisionally; Section 181 next
+
+- Sections 179 and 180 now have clause-specific proof sets and validator enforcement. Section 179's eighteen records and Section 180's four records are provisionally MODELLED; Chapter 8 is 124 MODELLED / 0 PARTIAL.
+- The Section 180 model was refined so its general residual competence gate is separate from its three permissive examples. The gate requires a matter concerning administration of justice and a matter not dealt with in the Constitution. The three examples are not cumulative conditions on every residual matter and do not compel enactment.
+- Provisional global semantic totals: 1,354 MODELLED / 266 PARTIAL / 80 UNASSESSED. The exact-head run is reconciling the generated coverage report; do not call the repository baseline fully accepted until the current master workflow passes all 37 targets and repository guards.
+- Scope is now expressly locked to the Constitution and the eighteen enacted constitutional amendment Acts, and only the provisions of those Acts that alter the Constitution. Separate commencement proclamations, errata, ordinary Acts, regulations, notices and all other instruments are out of scope. Where an amendment Act delegates commencement to a separate instrument, preserve that dependency as unresolved; do not retrieve or analyse the instrument.
+- Section 181 is the next constitutional source unit. Continue with the text of Sections 181–210, preserving the same Constitution-only boundary.
