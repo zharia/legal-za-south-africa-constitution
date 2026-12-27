@@ -1408,6 +1408,21 @@ theorem section186_composition_requirements
     c.broadlyRepresentsMainCulturalReligiousLinguisticCommunities ∧
     c.broadlyReflectsNationalGenderComposition := h
 
+theorem section186_membership_appointment_and_tenure_require_national_law
+    (c : CulturalCommissionComposition) (h : c.valid) :
+    c.numberAppointmentAndTermsPrescribedByNationalLaw := h.1
+
+def section186_composition_without_national_law :
+    CulturalCommissionComposition :=
+  { section186_composition_satisfying_both_representation_requirements with
+    numberAppointmentAndTermsPrescribedByNationalLaw := False }
+
+theorem section186_membership_appointment_and_tenure_without_law_is_invalid :
+    ¬ section186_composition_without_national_law.valid := by
+  simp [CulturalCommissionComposition.valid,
+    section186_composition_without_national_law,
+    section186_composition_satisfying_both_representation_requirements]
+
 theorem section187_gender_equality_mandate
     (g : GenderEqualityCommissionFunctions) (h : g.compliant) :
     g.promotesRespectForGenderEquality ∧
