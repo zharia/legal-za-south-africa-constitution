@@ -4192,6 +4192,56 @@ theorem section95_valid_minister_schedule2_oath_event_is_valid :
     Schedule2Invocation.valid,
     section95_valid_minister_schedule2_oath_event]
 
+/-- Positive Deputy President witness using the Schedule 2 solemn-affirmation
+route, with office-specific commitments and the prescribed administering authority. -/
+def section95_valid_deputy_president_schedule2_affirmation_event :
+    Schedule2OathEvent where
+  office := .deputyPresident
+  judicialCourt := none
+  commitment := .deputyPresident {
+    faithfulToRepublic := True
+    obeyObserveUpholdAndMaintainConstitutionAndLaw := True
+    promoteWhatAdvancesRepublic := True
+    opposeWhatMayHarmRepublic := True
+    beTrueAndFaithfulCounsellor := True
+    dischargeDutiesWithAllStrengthAndTalents := True
+    dischargeDutiesToBestKnowledgeAndAbility := True
+    dischargeDutiesTrueToConscience := True
+    doJusticeToAll := True
+    devoteToWellbeingOfRepublicAndPeople := True
+  }
+  invocation := { form := .solemnAffirmation, saysSoHelpMeGod := false }
+  administeringAuthority := .chiefJusticeOrDesignatedJudge
+  legislativeVacancy := False
+  newChiefJusticeNotAlreadyJudge := False
+  deputyChiefJusticeAvailable := False
+  oathTakenInPresenceOfAssembly := True
+
+theorem section95_valid_deputy_president_schedule2_affirmation_event_is_valid :
+    section95_valid_deputy_president_schedule2_affirmation_event.valid := by
+  simp [Schedule2OathEvent.valid,
+    Schedule2OathCommitment.matchesOffice,
+    Schedule2OathCommitment.compliant,
+    DeputyPresidentOathCommitment.compliant,
+    Schedule2Invocation.valid,
+    section95_valid_deputy_president_schedule2_affirmation_event]
+
+/-- A Deputy President's solemn affirmation is an authorised Schedule 2
+alternative and, when taken beforehand, satisfies Section 95. -/
+def section95_deputy_president_affirmation_before_functions :
+    ExecutiveMemberOath where
+  office := .deputyPresident
+  beginsFunctions := True
+  schedule2OathEvent := section95_valid_deputy_president_schedule2_affirmation_event
+  oathTakenBeforeBeginningFunctions := True
+
+theorem section95_deputy_president_affirmation_before_functions_is_valid :
+    section95_deputy_president_affirmation_before_functions.valid := by
+  refine ⟨Or.inl rfl, rfl,
+    section95_valid_deputy_president_schedule2_affirmation_event_is_valid, ?_⟩
+  intro _
+  exact True.intro
+
 /-- A Minister who has taken the correct Schedule 2 oath before beginning
 functions satisfies section 95. -/
 def section95_minister_oath_taken_before_functions : ExecutiveMemberOath where

@@ -65,7 +65,7 @@ def main() -> None:
             fail(f"line {line}: source range outside en/05.md")
         if row["source_file"] != "en/05.md":
             fail(f"line {line}: unexpected source file")
-        expected_class = "MODELLED" if row["section"] in ("83", "84", "85", "86", "87", "88", "89", "90", "91", "92", "93", "94") else "PARTIAL"
+        expected_class = "MODELLED" if row["section"] in ("83", "84", "85", "86", "87", "88", "89", "90", "91", "92", "93", "94", "95") else "PARTIAL"
         if row["coverage_class"] != expected_class:
             fail(f"line {line}: expected {expected_class} for section {row['section']}, found {row['coverage_class']}")
         if row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
@@ -395,6 +395,22 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: Section 94 must preserve all four officeholder classes and the assumption-of-office endpoint")
+        elif row["section"] == "95":
+            required = {
+                "ExecutiveMemberOath", "ExecutiveMemberOath.valid",
+                "section95_oath_required_before_executive_functions",
+                "section95_oath_must_match_office_specific_schedule2_event",
+                "section95_valid_minister_schedule2_oath_event_is_valid",
+                "section95_minister_oath_taken_before_functions_is_valid",
+                "section95_minister_begins_without_prior_oath_is_invalid",
+                "section95_valid_deputy_president_schedule2_affirmation_event_is_valid",
+                "section95_deputy_president_affirmation_before_functions_is_valid",
+                "Schedule2OathEvent.valid",
+                "Schedule2OathCommitment.matchesOffice",
+                "ExecutiveOfficeOathCommitment.compliant",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 95 must preserve office-specific Schedule 2 commitments and the prior-oath/affirmation condition")
         for declaration in declarations:
             if declaration not in lean_text:
                 fail(f"line {line}: referenced Lean declaration is missing: {declaration}")
@@ -402,9 +418,9 @@ def main() -> None:
     if seen != set(index_by_key):
         fail("audit does not cover the exact indexed Chapter 5 clause set")
     counts = Counter(row["coverage_class"] for row in audit)
-    if counts != Counter({"MODELLED": 61, "PARTIAL": 36}):
+    if counts != Counter({"MODELLED": 62, "PARTIAL": 35}):
         fail(f"unexpected Chapter 5 classification baseline: {counts}")
-    print("Validated all 97 Chapter 5 clauses: 61 modelled (Sections 83–94), 36 partial; historical-source-only.")
+    print("Validated all 97 Chapter 5 clauses: 62 modelled (Sections 83–95), 35 partial; historical-source-only.")
 
 
 if __name__ == "__main__":
