@@ -75,7 +75,7 @@ def main() -> None:
         if not declarations:
             fail(f"line {line}: mapped clause needs at least one Lean declaration")
         if row["coverage_class"] == "MODELLED":
-            if row["section"] not in {"151", "152", "153", "154", "155", "156", "157", "158", "159", "160"}:
+            if row["section"] not in {"151", "152", "153", "154", "155", "156", "157", "158", "159", "160", "162"}:
                 fail(f"line {line}: no completed Chapter 7 proof-set policy for this section")
             required_by_section_and_clause = {
                 ("151", "1"): {"MunicipalityStatus.compliant",
@@ -454,6 +454,18 @@ def main() -> None:
                       "section160_8_has_two_regulation_subjects",
                       "section160_8_permits_regulation_of_council_participation",
                       "section160_8_permits_regulation_of_committee_participation"},
+                ("162", "1"): {"MunicipalBylawPublication.publicationRuleSatisfied",
+                      "section162_enforcement_requires_gazette_publication",
+                      "section162_publication_without_accessibility_satisfies_publication_rule",
+                      "section162_enforcement_without_publication_violates_subsection_one",
+                      "section162_published_accessible_bylaw_is_compliant"},
+                ("162", "2"): {"MunicipalBylawPublication.publicationRequestHonoured",
+                      "section162_gazette_must_publish_on_municipal_request",
+                      "section162_municipal_request_honoured_is_compliant",
+                      "section162_municipal_request_ignored_is_invalid"},
+                ("162", "3"): {"MunicipalBylawPublication.accessibilityDutySatisfied",
+                      "section162_publication_without_accessibility_satisfies_publication_rule",
+                      "section162_accessible_bylaw_satisfies_accessibility_duty"},
             }
             required = required_by_section_and_clause.get(
                 (row["section"], row["clause_path"]), set())
