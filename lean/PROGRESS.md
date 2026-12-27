@@ -10530,3 +10530,8 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 - Replaced the former boolean-only oath-before-assumption condition with an explicit optional Schedule2OathEvent. Whenever an Acting Premier assumes functions, validity now requires the correct Premier/Acting Premier/Executive Council office category, a valid Schedule 2 event and prior oath/affirmation.
 - Added a positive solemn-affirmation Acting Premier witness alongside the oath witness; added positive second-tier and Speaker-tier succession witnesses, a theorem for the Speaker's cessation when the legislature designates a successor, and a countermodel for the Speaker continuing after that designation.
 - Updated all six Section 131 audit records with clause-specific proof references and reconciled their six remediation-queue copies. Added per-clause proof requirements for 131(1), (1.1)–(1.3), (2) and (3). The records remain PARTIAL pending exact-head CI.
+
+
+### Section 131 oath-witness proof correction
+
+- The first-tier positive witness now explicitly consumes the verified Schedule 2 oath-event theorem rather than relying on simplification of the event's internal fields. This makes the source-to-event proof dependency explicit. Commit 57d7b9336562e68dac309c97bb7e426c2394923f. The exact-head build will validate the correction.
