@@ -10083,6 +10083,75 @@ theorem section146_rejection_reasons_timely_number_without_forwarding_is_invalid
     section146_rejection_reasons_to_referrer_on_day_30,
     section146_act_law_ground_without_ncop_approval]
 
+/-- Actual NCOP approval after referral satisfies the subsection (6)/(7)
+approval condition without relying on deemed approval. -/
+def section146_ncop_actual_approval_after_referral :
+    NationalProvincialConflictTest :=
+  { section146_act_law_ground_without_ncop_approval with
+    ncopApprovalObtained := True }
+
+theorem section146_ncop_actual_approval_after_referral_is_approval_condition :
+    section146_ncop_actual_approval_after_referral.ncopApprovalCondition := by
+  simp [NationalProvincialConflictTest.ncopApprovalCondition,
+    section146_ncop_actual_approval_after_referral,
+    section146_act_law_ground_without_ncop_approval]
+
+/-- Where neither subsection (2) nor subsection (3) applies within Schedule 4,
+provincial legislation prevails under subsection (5). -/
+def section146_no_national_precedence_ground :
+    NationalProvincialConflictTest :=
+  { section146_act_law_ground_without_ncop_approval with
+    nationalLawAppliesUniformlyCountrywide := False
+    provincialIndividualRegulationIneffective := False
+    nationalUniformityRequired := False
+    uniformityInstrument := none
+    necessaryForNationalSecurity := False
+    necessaryForEconomicUnity := False
+    necessaryToProtectCommonMarketMobility := False
+    necessaryToPromoteCrossBoundaryEconomicActivity := False
+    necessaryToPromoteEqualOpportunityOrServiceAccess := False
+    necessaryToProtectEnvironment := False
+    aimedAtPreventingUnreasonableProvincialAction := False
+    provincialInterestPrejudiced := none
+    prejudiceAffectsAnotherProvinceOrCountry := False
+    provincialActionImpairsNationalEconomicPolicy := False }
+
+theorem section146_no_national_precedence_ground_gives_provincial_precedence :
+    section146_no_national_precedence_ground.provincialLawPrevails := by
+  simp [NationalProvincialConflictTest.provincialLawPrevails,
+    NationalProvincialConflictTest.subsection2GroundApplies,
+    NationalProvincialConflictTest.subsection2cPurposeApplies,
+    NationalProvincialConflictTest.subsection3GroundApplies,
+    section146_no_national_precedence_ground,
+    section146_act_law_ground_without_ncop_approval]
+
+/-- A court resolving a subsection (2)(c) necessity dispute must give due
+regard to the NCOP's approval or rejection. -/
+def section146_necessity_dispute_due_regard :
+    NationalProvincialConflictTest :=
+  { section146_act_law_ground_without_ncop_approval with
+    necessityDisputeConcernsSubsection2cPurpose := True
+    necessityDisputeComesBeforeCourt := True
+    courtGivesDueRegardToNCOPApprovalOrRejection := True }
+
+theorem section146_necessity_dispute_due_regard_is_compliant :
+    section146_necessity_dispute_due_regard.necessityDisputeProperlyConsidered := by
+  simp [NationalProvincialConflictTest.necessityDisputeProperlyConsidered,
+    section146_necessity_dispute_due_regard,
+    section146_act_law_ground_without_ncop_approval]
+
+def section146_necessity_dispute_without_due_regard :
+    NationalProvincialConflictTest :=
+  { section146_necessity_dispute_due_regard with
+    courtGivesDueRegardToNCOPApprovalOrRejection := False }
+
+theorem section146_necessity_dispute_without_due_regard_is_noncompliant :
+    ¬ section146_necessity_dispute_without_due_regard.necessityDisputeProperlyConsidered := by
+  simp [NationalProvincialConflictTest.necessityDisputeProperlyConsidered,
+    section146_necessity_dispute_without_due_regard,
+    section146_necessity_dispute_due_regard,
+    section146_act_law_ground_without_ncop_approval]
+
 theorem section146_rejection_reasons_forwarding_is_not_satisfied_by_a_timely_number_alone :
     ¬ section146_rejection_reasons_timely_number_without_forwarding.rejectionReasonsTimely := by
   simp [NationalProvincialConflictTest.rejectionReasonsTimely,
