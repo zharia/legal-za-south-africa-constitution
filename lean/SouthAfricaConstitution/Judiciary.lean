@@ -2888,6 +2888,39 @@ theorem section179_multiple_prosecuting_authorities_is_noncompliant :
     section179_multiple_prosecuting_authorities,
     section179_valid_national_prosecuting_authority]
 
+def section179_authority_without_legislative_structure :
+    NationalProsecutingAuthority :=
+  { section179_valid_national_prosecuting_authority with
+    establishedByNationalLegislation := False }
+
+theorem section179_authority_without_legislative_structure_is_noncompliant :
+    ¬ section179_authority_without_legislative_structure.compliant := by
+  simp [NationalProsecutingAuthority.compliant,
+    section179_authority_without_legislative_structure,
+    section179_valid_national_prosecuting_authority]
+
+def section179_authority_without_national_director_head :
+    NationalProsecutingAuthority :=
+  { section179_valid_national_prosecuting_authority with
+    nationalDirectorHeadsAuthority := False }
+
+theorem section179_authority_without_national_director_head_is_noncompliant :
+    ¬ section179_authority_without_national_director_head.compliant := by
+  simp [NationalProsecutingAuthority.compliant,
+    section179_authority_without_national_director_head,
+    section179_valid_national_prosecuting_authority]
+
+def section179_dpps_and_prosecutors_not_provided_by_act :
+    NationalProsecutingAuthority :=
+  { section179_valid_national_prosecuting_authority with
+    directorsAndProsecutorsProvidedByAct := False }
+
+theorem section179_dpps_and_prosecutors_not_provided_by_act_is_noncompliant :
+    ¬ section179_dpps_and_prosecutors_not_provided_by_act.compliant := by
+  simp [NationalProsecutingAuthority.compliant,
+    section179_dpps_and_prosecutors_not_provided_by_act,
+    section179_valid_national_prosecuting_authority]
+
 def section179_prosecuting_authority_without_independence :
     NationalProsecutingAuthority :=
   { section179_valid_national_prosecuting_authority with
