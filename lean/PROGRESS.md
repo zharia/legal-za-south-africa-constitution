@@ -11062,3 +11062,13 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 - Promoted all three Section 162 numbered records to MODELLED, removed their remediation queue entries, synchronised canonical coverage, and added clause-specific validator enforcement. The Chapter 7 audit now contains 106 records.
 - Updated totals: Chapter 7 95 MODELLED / 8 PARTIAL; numbered corpus 1,181 MODELLED / 398 PARTIAL; semantic register 1,222 MODELLED / 398 PARTIAL / 80 UNASSESSED; Chapters 5–13 retain 351 PARTIAL numbered clauses.
 - Section 162 is pending exact-head CI. Section 163 is next: formalise recognition of municipal organisations and each distinct national-law participation procedure.
+
+
+## 27 December 2026 — Section 160/161 verified; Sections 162–163 formalised
+
+- Exact-head workflow 9767 / run 52160311771 passed the Section 160/161 increment: all 37 Lean targets built; the 103-row Chapter 7 audit, reproducible coverage report, source/semantic totals and remediation-queue parity passed.
+- Section 162's three numbered records now have separate positive/negative witnesses for Gazette publication before enforcement, the provincial Gazette's mandatory response to municipal publication requests, and public accessibility. The published-but-inaccessible case remains distinct from the accessible-but-unpublished enforcement case.
+- Section 163's six numbered records now have a positive national Act witness enacted under section 76, recognition of national and provincial municipal organisations, and all three participation procedures. Countermodels separately reject no Act, incorrect enactment procedure, missing recognition, missing consultation procedure, missing NCOP designation procedure and missing section 221(1)(c) participation procedure.
+- Promoted all nine Section 162–163 records to MODELLED, removed their remediation queue entries, synchronised canonical coverage and report generation, and added clause-specific proof enforcement. Chapter 7 audit size is now 112 records.
+- Updated totals: Chapter 7 101 MODELLED / 2 PARTIAL; numbered corpus 1,187 MODELLED / 392 PARTIAL; semantic register 1,228 MODELLED / 392 PARTIAL / 80 UNASSESSED; Chapters 5–13 retain 345 PARTIAL numbered clauses.
+- Sections 162–163 are pending exact-head CI. Section 164 is next: model the provincial Constitution's override of inconsistent provincial legislation only where it is constitutionally permitted, and preserve national constitutional supremacy.
