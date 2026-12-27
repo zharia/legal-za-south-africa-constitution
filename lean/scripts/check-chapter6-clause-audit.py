@@ -278,6 +278,44 @@ def main() -> None:
             required = required_by_clause.get(row["clause_path"], set())
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: Section 130 clause {row['clause_path']} is missing its term-limit, removal-ground, threshold or consequence proof coverage")
+        if row["section"] == "131":
+            required_by_clause = {
+                "1": {"ActingPremierSuccession.valid",
+                      "section131_acting_premier_requires_absence_inability_or_vacancy",
+                      "section131_premier_designation_is_required_for_first_tier",
+                      "section131_second_tier_requires_first_tier_unavailable_and_valid_council_designee",
+                      "section131_speaker_tier_requires_both_designation_tiers_unavailable",
+                      "section131_valid_first_tier_acting_premier_is_valid",
+                      "section131_valid_second_tier_acting_premier_is_valid",
+                      "section131_valid_speaker_tier_acting_premier_is_valid",
+                      "section131_second_tier_while_first_tier_available_is_invalid",
+                      "section131_speaker_while_second_tier_available_is_invalid",
+                      "section131_speaker_ceases_when_legislature_designates_successor",
+                      "section131_speaker_continues_after_successor_designated_is_invalid"},
+                "1.1": {"section131_premier_designation_is_required_for_first_tier",
+                        "section131_valid_first_tier_acting_premier_is_valid",
+                        "section131_first_tier_non_council_designee_is_invalid"},
+                "1.2": {"section131_second_tier_requires_first_tier_unavailable_and_valid_council_designee",
+                        "section131_valid_second_tier_acting_premier_is_valid",
+                        "section131_second_tier_while_first_tier_available_is_invalid"},
+                "1.3": {"section131_speaker_tier_requires_both_designation_tiers_unavailable",
+                        "section131_valid_speaker_tier_acting_premier_is_valid",
+                        "section131_speaker_acts_until_legislature_designates_successor",
+                        "section131_speaker_ceases_when_legislature_designates_successor",
+                        "section131_speaker_continues_after_successor_designated_is_invalid",
+                        "section131_speaker_while_second_tier_available_is_invalid"},
+                "2": {"section131_acting_premier_has_full_premier_powers"},
+                "3": {"section131_oath_precedes_assumption_of_functions",
+                      "section131_schedule2_oath_or_affirmation_event_is_valid_before_assumption",
+                      "section131_valid_first_tier_acting_premier_is_valid",
+                      "section131_valid_first_tier_acting_premier_by_affirmation_is_valid",
+                      "Schedule2OathEvent.valid",
+                      "Schedule2OathCommitment.compliant",
+                      "Schedule2Invocation.valid"},
+            }
+            required = required_by_clause.get(row["clause_path"], set())
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 131 clause {row['clause_path']} is missing its ordered-succession, Speaker endpoint, full-powers or Schedule 2 proof coverage")
         if row["section"] == "121":
             required_by_clause = {
                 "1": {"ProvincialBillReconsideration.valid",
