@@ -10551,3 +10551,11 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 ### Section 131 affirmation proof dependency
 
 - Replaced expansion of the full Schedule 2 affirmation structure in the Acting Premier positive witness with the already verified Section 129 affirmation-event theorem. This keeps the proof compositional and avoids duplicating Schedule 2 internals. Commit 2a07ef48cbc06820157fffd9737145d7018814bc; exact-head CI required.
+
+
+## 27 December 2026 — Section 130/131 verification and proof correction
+
+- Exact-head workflow 9294 / run 52136876683 built the earlier 37-target graph but failed in `Provinces.lean` at the two Section 131 positive witnesses: the Schedule 2 event validity theorem did not unfold the event's office-category projection. The unresolved goals were the Premier/Acting Premier/Executive Council office equality for the oath and affirmation events.
+- Corrected both witnesses by unfolding the exact Section 129 oath/affirmation event definitions alongside their already-proved validity theorems. Commit `ad9f4d80947584903d071d4e867fef6a90a8a16a`. Exact-head CI is required before promoting Section 131.
+- Section 130's consequence model has now been refactored to carry the `PremierRemovalResolution` itself, rather than duplicating its vote count, adoption status and removal ground. Thus subsection (4) bars and adopted-resolution/two-thirds requirements are structurally inherited from the same subsection (3) resolution. The exact two-thirds boundary, serious-misconduct consequence, inability exception, no-removal case and invalid removal countermodels remain in place. This refactor is awaiting exact-head verification.
+- Section 131 remains PARTIAL pending proof/guard verification. Sections 132–138 are the next source-order work queue; Sections 132–136 already share a governance model but still need clause-by-clause audit closure and CI. Preserve explicit evidence-dependent gaps and HISTORICAL_SOURCE_ONLY status.
