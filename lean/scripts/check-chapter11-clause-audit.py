@@ -64,8 +64,27 @@ def main() -> None:
             fail(f"line {line}: source range outside en/11.md")
         if row["source_file"] != "en/11.md":
             fail(f"line {line}: unexpected source file")
-        if row["coverage_class"] != "PARTIAL":
-            fail(f"line {line}: Chapter 11 records must remain PARTIAL until doctrinal review")
+        required_by_clause = {
+            ("198", "1"): "section11_clause_198_1_source_proof",
+            ("198", "1.1"): "section11_clause_198_1_1_source_proof",
+            ("198", "1.2"): "section11_clause_198_1_2_source_proof",
+            ("198", "1.3"): "section11_clause_198_1_3_source_proof",
+            ("198", "1.4"): "section11_clause_198_1_4_source_proof",
+            ("199", "1"): "section11_clause_199_1_source_proof",
+            ("199", "2"): "section11_clause_199_2_source_proof",
+            ("199", "3"): "section11_clause_199_3_source_proof",
+            ("199", "4"): "section11_clause_199_4_source_proof",
+            ("199", "5"): "section11_clause_199_5_source_proof",
+            ("199", "6"): "section11_clause_199_6_source_proof",
+            ("199", "7"): "section11_clause_199_7_source_proof",
+            ("199", "7.1"): "section11_clause_199_7_1_source_proof",
+            ("199", "7.2"): "section11_clause_199_7_2_source_proof",
+            ("199", "8"): "section11_clause_199_8_source_proof",
+        }
+        required_proof = required_by_clause.get(key)
+        expected_class = "MODELLED" if required_proof else "PARTIAL"
+        if row["coverage_class"] != expected_class:
+            fail(f"line {line}: clause {key} must be {expected_class} under its clause-specific source-proof gate")
         if row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
             fail(f"line {line}: audit must not claim current-law currency")
         if not row["operative_rule_assessment"].strip() or not row["unresolved_gap"].strip():
@@ -76,10 +95,12 @@ def main() -> None:
         for declaration in declarations:
             if declaration not in lean_text:
                 fail(f"line {line}: referenced Lean declaration is missing: {declaration}")
+        if required_proof and required_proof not in declarations:
+            fail(f"line {line}: MODELLED clause lacks its exact proof declaration {required_proof}")
 
     if seen != set(index_by_key):
         fail("audit does not cover the exact indexed Chapter 11 clause set")
-    print("Validated all 72 Chapter 11 clauses: 72 partial; historical-source-only.")
+    print("Validated all 72 Chapter 11 clauses: 15 modelled, 57 partial; historical-source-only.")
 
 
 if __name__ == "__main__":
