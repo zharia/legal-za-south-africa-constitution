@@ -10796,3 +10796,9 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 
 
 - Extended the Section 139(1)(b)(ii) witness set to cover both protected interests separately: another municipality and the province as a whole. The audit, validator and queue now require both alternatives.
+
+
+### Section 139 purpose/notice projection and audit correction
+
+- The subsection (1)(b)(ii) purpose now has independent witnesses for prejudice to another municipality and prejudice to the province as a whole. The validator also now enforces the subsection (4) non-dissolution budget-intervention witness as well as its dissolution branch.
+- CI 9462 exposed projection mismatches after the model began requiring writtenness and express continued-functioning/plan-aim predicates, and two orphaned documentation comments after moving the day-seven base witness. Corrected the projection proofs to preserve the earlier theorem interfaces while exposing new requirements through separate theorems; restored the subsection (5)(a)–(c) comment placement; corrected the affected validator trace. Exact-head CI remains pending.
