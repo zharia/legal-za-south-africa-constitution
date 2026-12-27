@@ -287,3 +287,8 @@ The nineteen Section 178 records are provisionally MODELLED. The current model a
 ## 27 December 2026 — Section 178 verified; Section 179 next
 
 Section 178's nineteen clause records passed exact-head workflow 10059 / run 52173441173. The model preserves all JSC membership categories, exact thresholds, the professional appointment rules, tenure, powers, advisory/meeting rules, majority decisions and all five alternate categories. Section 179 is next.
+
+
+## 27 December 2026 — Section 179 source-to-model checkpoint
+
+The eighteen Section 179 records are provisionally MODELLED. The model covers the single NPA, NDPP appointment, prosecutorial powers, DPP qualifications and jurisdictions, independence, mandatory policy/directive duties, discretionary intervention/review, consultation and representations, ministerial final responsibility and residual national-legislation reservation. No constitutional amendment replay effect targets section 179. References to ordinary Acts are treated as bounded dependencies only. Exact-head CI remains pending.
