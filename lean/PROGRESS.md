@@ -10496,3 +10496,8 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 ### Section 130 exact-threshold trace restoration
 
 - The consequence-model refactor inadvertently displaced the standalone exact two-thirds witness while preserving its audit declaration. Workflow 9260 / run 52134832185 caught the missing declaration before any coverage promotion. Restored the 30-member/20-vote witness and proof immediately after the closed removal-ground catalogue in commit 3a30c68b1f33ade8dd24f1bf0d58dbfd2238791e.
+
+
+### Section 130 CI infrastructure retry
+
+- The next exact-head attempt (workflow 9262 / run 52135057381) did not reach Lean: the runner's elan installer endpoint returned HTTP 503 during toolchain installation. This is an infrastructure failure, not a source/build failure. Re-ran the failed job via GitHub Actions; await the retry result before changing source or claiming verification.
