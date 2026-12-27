@@ -64,8 +64,9 @@ def main() -> None:
             fail(f"line {line}: source range outside en/07.md")
         if row["source_file"] != "en/07.md":
             fail(f"line {line}: unexpected source file")
-        if row["coverage_class"] != "PARTIAL":
-            fail(f"line {line}: Chapter 7 records must remain PARTIAL until doctrinal review")
+        if row["coverage_class"] not in {"PARTIAL", "MODELLED"}:
+            fail(f"line {line}: unexpected Chapter 7 coverage class")
+
         if row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
             fail(f"line {line}: audit must not claim current-law currency")
         if not row["operative_rule_assessment"].strip() or not row["unresolved_gap"].strip():
@@ -73,13 +74,52 @@ def main() -> None:
         declarations = [d.strip() for d in row["lean_declarations"].split(";") if d.strip()]
         if not declarations:
             fail(f"line {line}: mapped clause needs at least one Lean declaration")
+        if row["coverage_class"] == "MODELLED":
+            if row["section"] != "151":
+                fail(f"line {line}: only Section 151 has a completed Chapter 7 proof set")
+            required_by_clause = {
+                "1": {"MunicipalityStatus.compliant",
+                      "section151_requires_municipal_establishment_for_whole_republic",
+                      "section151_compliant_municipality_status_is_compliant",
+                      "section151_municipality_not_established_for_whole_republic_is_invalid"},
+                "2": {"section151_vests_municipal_authority_in_council",
+                      "section151_compliant_municipality_status_is_compliant",
+                      "section151_municipal_authority_not_vested_in_council_is_invalid"},
+                "3": {"section151_self_government_is_subject_to_higher_law",
+                      "section151_compliant_municipality_status_is_compliant",
+                      "section151_self_government_without_own_initiative_is_invalid",
+                      "section151_self_government_without_higher_law_constraint_is_invalid"},
+                "4": {"MunicipalHigherSphereNonInterference.compliant",
+                      "section151_binds_both_higher_spheres_to_non_interference",
+                      "section151_both_higher_spheres_respect_municipal_powers_is_compliant",
+                      "section151_provincial_government_impedes_municipal_right_to_perform_functions_is_invalid",
+                      "nationalDoesNotCompromiseAbilityToExercisePowers",
+                      "nationalDoesNotCompromiseAbilityToPerformFunctions",
+                      "nationalDoesNotCompromiseRightToExercisePowers",
+                      "nationalDoesNotCompromiseRightToPerformFunctions",
+                      "nationalDoesNotImpedeAbilityToExercisePowers",
+                      "nationalDoesNotImpedeAbilityToPerformFunctions",
+                      "nationalDoesNotImpedeRightToExercisePowers",
+                      "nationalDoesNotImpedeRightToPerformFunctions",
+                      "provincialDoesNotCompromiseAbilityToExercisePowers",
+                      "provincialDoesNotCompromiseAbilityToPerformFunctions",
+                      "provincialDoesNotCompromiseRightToExercisePowers",
+                      "provincialDoesNotCompromiseRightToPerformFunctions",
+                      "provincialDoesNotImpedeAbilityToExercisePowers",
+                      "provincialDoesNotImpedeAbilityToPerformFunctions",
+                      "provincialDoesNotImpedeRightToExercisePowers",
+                      "provincialDoesNotImpedeRightToPerformFunctions"},
+            }
+            required = required_by_clause.get(row["clause_path"], set())
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 151 clause {row['clause_path']} is missing its source-specific positive/negative proof coverage")
         for declaration in declarations:
             if declaration not in lean_text:
                 fail(f"line {line}: referenced Lean declaration is missing: {declaration}")
 
     if seen != set(index_by_key):
         fail("audit does not cover the exact indexed Chapter 7 clause set")
-    print("Validated all 103 Chapter 7 clauses: 103 partial; historical-source-only.")
+    print("Validated all 103 Chapter 7 clauses: 4 modelled, 99 partial; historical-source-only.")
 
 
 if __name__ == "__main__":
