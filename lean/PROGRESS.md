@@ -10104,3 +10104,13 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - The 16 clause rows across Sections 87–90 are MODELLED / HISTORICAL_SOURCE_ONLY. Their remediation entries have been removed; the Chapter 5 validator, coverage register, generated report and aggregate guards are synchronised.
 - Chapter 5: 43 MODELLED / 54 PARTIAL. Aggregate: 785 MODELLED / 835 PARTIAL / 80 UNASSESSED; numbered clauses: 744 MODELLED / 835 PARTIAL.
 - Next canonical target: Section 91. Exact-head CI for the fully synchronised code/audit/queue/coverage/report/documentation head is pending.
+
+
+## 27 December 2026 — Section 91 Cabinet formalisation close-out
+
+- Reconciled the existing Section 91 model with all eight source-audit rows. Two complementary structures are retained: the original CabinetComposition count model and the richer Section91Cabinet model. This avoids collapsing Cabinet membership, Minister selection, appointment, assignment and dismissal into a single undifferentiated count.
+- Added direct extraction theorems for the Deputy President's mandatory assistance duty and the ceiling of two Ministers selected from outside the Assembly.
+- Positive witnesses cover zero Ministers, any natural-number count of Assembly-selected Ministers, and exactly two outside-Assembly Ministers. Countermodels reject an unreconciled total and three outside-Assembly Ministers. The Deputy President's Assembly eligibility is not incorrectly imposed on Ministers.
+- All eight Section 91 clause rows are now MODELLED / HISTORICAL_SOURCE_ONLY. Their eight remediation entries have been closed. The Chapter 5 validator now requires the composition, authority, eligibility, selection, membership and assistance proof chain.
+- Chapter 5: 51 MODELLED / 46 PARTIAL. Aggregate: 793 MODELLED / 827 PARTIAL / 80 UNASSESSED (1,700 records); numbered clauses: 752 MODELLED / 827 PARTIAL. No current-law status is implied.
+- Next canonical target: Section 92. Exact-head CI for this synchronised code/audit/queue/coverage/report/documentation head is pending.

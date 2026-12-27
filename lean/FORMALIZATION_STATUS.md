@@ -709,3 +709,9 @@ These are source-bounded model claims, not current-law or factual findings. Nati
 The Section 84 general-power predicate represents both express constitutional/statutory entrustment and the narrow auxiliary-power route: a function assigned by the Constitution or legislation plus reasonable necessity to fulfil that function. Separate countermodels reject necessity without assignment and assignment without reasonable necessity. The Head-of-State and head-of-national-executive dimensions remain distinct and optional.
 
 Chonco [2009] ZACC 25 is integrated at proposition level. Its Section 84(2)(j) doctrine distinguishes no entitlement to a pardon outcome from the right to a rational, good-faith, lawful, diligent and timely decision; preserves the President's sole final responsibility; and treats preparatory assistance as auxiliary, non-binding and bypassable. Section 84 and Section 85 functionary modes are represented as distinct. This is not full judgment formalisation or current-law certification.
+
+## Chapter 5 sequential close-out position — 27 December 2026
+
+Sections 83–91 are MODELLED at source-bounded textual scope. Section 91's Cabinet composition, appointment/assignment/dismissal, Deputy President eligibility and assistance, leader-of-government-business condition, and Minister-count constraints are supported by complementary formal structures, positive witnesses, countermodels and extraction theorems. Chapter 5 stands at 51 MODELLED / 46 PARTIAL. The next canonical target is Section 92.
+
+The overall project is not yet a complete formalisation of the Constitution. The remaining partial/unassessed clause inventory, historical-source-only limitation, amendment and commencement reconciliation, current-law verification, schedules/annexures, applicable legislation, precedent coverage and independent legal review remain open. The formal model does not determine factual compliance or legal outcomes in particular disputes.

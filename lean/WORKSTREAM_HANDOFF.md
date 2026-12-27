@@ -2117,3 +2117,11 @@ Sections 87–90 are now MODELLED at source-bounded textual scope. Section 87 ca
 Sixteen clause-audit rows have been promoted, sixteen remediation entries removed, and the Chapter 5 validator, canonical coverage register, aggregate guard and generated report synchronised. Chapter 5: 43 MODELLED / 54 PARTIAL. Aggregate: 785 MODELLED / 835 PARTIAL / 80 UNASSESSED (1,700 records); numbered clauses: 744 MODELLED / 835 PARTIAL. All remain HISTORICAL_SOURCE_ONLY. Exact-head CI for this synchronised documentation head is pending.
 
 Next canonical target: Section 91. Current-law, amendment/commencement, statutory implementation, factual application, precedent and independent legal review remain external.
+
+## 27 December 2026 — Section 91 close-out and current handoff
+
+Section 91 is MODELLED at source-bounded textual scope. Two complementary Cabinet models preserve the membership/role composition and Minister-count constraints. Appointment, assignment and dismissal remain distinct; the Deputy President must be an Assembly member and assist the President; the leader of government business must be a Cabinet member. Any natural-number count of Assembly-selected Ministers is permitted, while no more than two Ministers may be selected from outside the Assembly. Positive witnesses and countermodels guard the count partition and ceiling.
+
+All eight Section 91 audit rows are MODELLED and the eight remediation entries have been removed. The Chapter 5 validator, canonical coverage register, generated report and aggregate guards are synchronised. Chapter 5: 51 MODELLED / 46 PARTIAL. Aggregate: 793 MODELLED / 827 PARTIAL / 80 UNASSESSED (1,700 records); numbered clauses: 752 MODELLED / 827 PARTIAL. All remain HISTORICAL_SOURCE_ONLY. Exact-head CI is pending.
+
+Next canonical target: Section 92. Actual appointments, assignment/dismissal decisions, amendment/commencement, current-law, precedent and independent legal review remain external.
