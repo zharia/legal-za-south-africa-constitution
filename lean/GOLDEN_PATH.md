@@ -186,3 +186,7 @@ Sections 83–93 are now MODELLED at source-bounded textual scope. Section 92 ca
 ## 27 December 2026 — Chapter 5 sequential formalisation position
 
 Sections 83–94 are now MODELLED at source-bounded textual scope. Section 94 completes the post-election continuity rule for the Cabinet, Deputy President, Ministers and Deputy Ministers, ending when the next elected President assumes office. Chapter 5 stands at 61 MODELLED / 36 PARTIAL. The next canonical target is Section 95. Amendment/commencement reconciliation, implementing legislation, current-law analysis, binding precedent and independent legal review remain open.
+
+## 27 December 2026 — Chapter 5 sequential formalisation position
+
+Sections 83–95 are now MODELLED at source-bounded textual scope. Section 95 links the Deputy President, Ministers and Deputy Ministers to the correct Schedule 2 office-specific oath/affirmation commitments and requires completion before functions begin. Both oath and solemn-affirmation forms have positive witnesses. Chapter 5 stands at 62 MODELLED / 35 PARTIAL. The next canonical target is Section 96. Schedule 2 current-law and commencement reconciliation, factual event evidence, applicable legislation, binding precedent and independent legal review remain open.

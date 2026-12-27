@@ -733,3 +733,9 @@ The overall project is not yet a complete formalisation of the Constitution. The
 Sections 83–94 are MODELLED at source-bounded textual scope. Section 94's post-election continuity duty is represented across all four officeholder categories, with a positive witness, endpoint and no-election boundaries, and an early-cessation countermodel. Chapter 5 stands at 61 MODELLED / 36 PARTIAL. The next canonical target is Section 95.
 
 The overall project is not yet a complete formalisation of the Constitution. The remaining partial/unassessed clause inventory, historical-source-only limitation, amendment and commencement reconciliation, current-law verification, schedules/annexures, applicable legislation, precedent coverage and independent legal review remain open. The formal model does not determine factual compliance or legal outcomes in particular disputes.
+
+## Chapter 5 sequential close-out position — 27 December 2026
+
+Sections 83–95 are MODELLED at source-bounded textual scope. Section 95's oath/affirmation requirement is tied to the office-specific Schedule 2 commitments and administering rules, with both forms witnessed and a prior-completion countermodel. Chapter 5 stands at 62 MODELLED / 35 PARTIAL. The next canonical target is Section 96.
+
+The overall project is not yet a complete formalisation of the Constitution. The remaining partial/unassessed clause inventory, historical-source-only limitation, amendment and commencement reconciliation, current-law verification, schedules/annexures, applicable legislation, precedent coverage and independent legal review remain open. The formal model does not determine factual compliance or legal outcomes in particular disputes.

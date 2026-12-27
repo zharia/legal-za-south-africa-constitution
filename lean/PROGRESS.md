@@ -10143,3 +10143,12 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - The Section 94 remediation entry has been closed. Chapter 5 validator, canonical coverage register, aggregate guards, report generator and generated report are synchronised.
 - Chapter 5: 61 MODELLED / 36 PARTIAL. Aggregate: 803 MODELLED / 817 PARTIAL / 80 UNASSESSED (1,700 records); numbered clauses: 762 MODELLED / 817 PARTIAL. Legal-currency classifications remain HISTORICAL_SOURCE_ONLY.
 - Next canonical target: Section 95. Exact-head CI for the synchronised Section 94 head is pending.
+
+
+## 27 December 2026 — Section 95 oath/affirmation formalisation close-out
+
+- Section 95's single source-audit record is now MODELLED / HISTORICAL_SOURCE_ONLY. The generic executive-oath model binds the Deputy President or Minister/Deputy Minister to the matching Schedule 2 office category, the corresponding office-specific commitment, valid invocation and administering-authority requirements.
+- Added a positive Deputy President solemn-affirmation witness, complementing the existing Minister oath witness. The model therefore exercises both prescribed forms and both office categories; the existing countermodel rejects beginning functions without prior completion.
+- The Section 95 remediation entry has been closed. Chapter 5 validator, coverage register, aggregate guards, report generator and generated report are synchronised.
+- Chapter 5: 62 MODELLED / 35 PARTIAL. Aggregate: 804 MODELLED / 816 PARTIAL / 80 UNASSESSED (1,700 records); numbered clauses: 763 MODELLED / 816 PARTIAL. Legal-currency classifications remain HISTORICAL_SOURCE_ONLY.
+- Next canonical target: Section 96. Exact-head CI for the synchronised Section 95 head is pending.

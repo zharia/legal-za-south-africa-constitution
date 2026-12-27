@@ -2149,3 +2149,11 @@ Section 94 is MODELLED at source-bounded textual scope. A generic theorem projec
 The Section 94 audit row is MODELLED and its remediation entry has been removed. The Chapter 5 validator, canonical coverage register, report generator, generated report and aggregate guards are synchronised. Chapter 5: 61 MODELLED / 36 PARTIAL. Aggregate: 803 MODELLED / 817 PARTIAL / 80 UNASSESSED (1,700 records); numbered clauses: 762 MODELLED / 817 PARTIAL. All remain HISTORICAL_SOURCE_ONLY. Exact-head CI is pending.
 
 Next canonical target: Section 95. Event timing, factual competence and transition-specific application remain external.
+
+## 27 December 2026 — Section 95 close-out and current handoff
+
+Section 95 is MODELLED at source-bounded textual scope. The oath model binds the officeholder to the correct Schedule 2 office category, its full office-specific commitments, the prescribed invocation and administering authority, and prior completion before beginning functions. Positive witnesses cover a Minister's oath and the Deputy President's solemn affirmation; the existing countermodel rejects beginning functions without prior completion.
+
+The Section 95 audit row is MODELLED and its remediation entry has been removed. The Chapter 5 validator, canonical coverage register, report generator, generated report and aggregate guards are synchronised. Chapter 5: 62 MODELLED / 35 PARTIAL. Aggregate: 804 MODELLED / 816 PARTIAL / 80 UNASSESSED (1,700 records); numbered clauses: 763 MODELLED / 816 PARTIAL. All remain HISTORICAL_SOURCE_ONLY. Exact-head CI is pending.
+
+Next canonical target: Section 96. Real-world oath events, Schedule 2 legal currency and evidence of timely completion remain external.
