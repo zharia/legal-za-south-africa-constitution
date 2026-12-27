@@ -817,13 +817,16 @@ theorem section198_b_citizen_armed_conflict_rule
 
 theorem section198_c_international_law_compliance
     (p : NationalSecurityPrinciples) (h : p.compliant) :
-    p.compliesWithLawIncludingInternationalLaw := h.2.2.2.2.2.2.2.2.1
+    p.compliesWithLawIncludingInternationalLaw := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, hLaw, _, _⟩
+  exact hLaw
 
 theorem section198_d_authority_of_parliament_and_national_executive
     (p : NationalSecurityPrinciples) (h : p.compliant) :
     p.subjectToAuthorityOfParliament ∧
       p.subjectToAuthorityOfNationalExecutive := by
-  exact ⟨h.2.2.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.2⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, hParliament, hExecutive⟩
+  exact ⟨hParliament, hExecutive⟩
 
 
 /-- Section 199(1): the security services comprise the three constitutional
