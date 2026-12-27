@@ -37,8 +37,8 @@ This report distinguishes source indexing from semantic legal review.
 
 | Status | Clause/text records |
 |---|---:|
-| MODELLED | 1,228 |
-| PARTIAL | 392 |
+| MODELLED | 1,230 |
+| PARTIAL | 390 |
 | UNASSESSED | 80 |
 
 ## Source mapping status
@@ -67,7 +67,7 @@ All 124 unnumbered source spans are individually classified: 78 amendment/commen
 | Coverage class | Clauses |
 |---|---:|
 | Modelled | 16 |
-| Partially modelled | 2 |
+| Partially modelled | 0 |
 
 The five section 1 records, all five section 3 records and section 6(1) are MODELLED at source-bounded textual scope. Section 3 proves one common South African citizenship for every person classified as a citizen; equal entitlement and equal subjection for every citizen pair as distinct limbs; and the national-legislation duty to provide for acquisition, loss and restoration, with an independent omission countermodel for each subject. Statutory grounds, dual-nationality consequences, the substantive catalogue of citizenship rights/duties and individual status evidence remain external. Section 6(1) separately preserves the eleven-language historical list and the twelve-language Eighteenth Amendment replacement, proving ordered preservation and the one-entry addition of South African Sign Language. The amendment's legal commencement date remains unresolved; the model does not select the signature date, Gazette publication date or index entry as legally controlling. Section 6(2) now models all four independent requirements—practical measures, positive measures, elevation of status and advancement of use—universally over the indigenous-language domain, with a separate omission countermodel for each. Section 6(3) now preserves its two-branch structure: each national/provincial government must consider all five listed factors and use at least two distinct official languages; every municipality must consider both resident language usage and preferences. The five considerations and both municipal limbs are separately projected, with municipal omission countermodels. Section 6(4) separately requires both legislative and other measures for every national/provincial-government and official-language pair; it preserves the subsection (2) duty and requires parity of esteem and equitable treatment for every official language. Independent countermodels reject omission of legislative measures, other measures, parity and equitable treatment. The other eight section 6 records remain PARTIAL pending further clause-specific work.
 
@@ -181,15 +181,15 @@ Chapter 13 sections 213–230 are linked to the Finance model, covering the Nati
 | Partially modelled | 0 |
 | Unmodelled | 0 |
 
-The generated source register incorporates all fourteen clause audits. Chapters 5–13 retain 345 PARTIAL numbered records. All remaining chapter records are classified in the clause-level summary below. All remain HISTORICAL_SOURCE_ONLY and do not establish current law.
+The generated source register incorporates all fourteen clause audits. Chapters 5–13 retain 343 PARTIAL numbered records. All remaining chapter records are classified in the clause-level summary below. All remain HISTORICAL_SOURCE_ONLY and do not establish current law.
 
 ## Interpretation
 
 - The 1,700 clause/text records are a navigational index into the pinned English Markdown snapshot.
 - Generated clause paths are inferred from Markdown list indentation and have not been editorially validated.
 - A Lean module mapping is not proof that the clause's complete legal meaning is formalised.
-- The Chapter 1–14 audits classify 1,579 numbered clauses: 392 PARTIAL and 1187 MODELLED; 121 standalone unnumbered text records are 41 MODELLED, 0 PARTIAL and 80 UNASSESSED metadata/structural/superseded records. Three additional unnumbered Chapter 4 source markers overlap audited spans and are counted only once.
-- By chapter, numbered clauses classified PARTIAL: 8 Chapter 1, 13 Chapter 2, 26 Chapter 4, 2 Chapter 7, 124 Chapter 8, 84 Chapter 9, 63 Chapter 10, 72 Chapter 11; MODELLED: 16 Chapter 1, 226 Chapter 2, 22 Chapter 3, 294 Chapter 4, 97 Chapter 5, 288 Chapter 6, 101 Chapter 7, 7 Chapter 12, 112 Chapter 13, 24 Chapter 14. All are historical-source-only; legal-currency status is not implied.
+- The Chapter 1–14 audits classify 1,579 numbered clauses: 390 PARTIAL and 1189 MODELLED; 121 standalone unnumbered text records are 41 MODELLED, 0 PARTIAL and 80 UNASSESSED metadata/structural/superseded records. Three additional unnumbered Chapter 4 source markers overlap audited spans and are counted only once.
+- By chapter, numbered clauses classified PARTIAL: 8 Chapter 1, 13 Chapter 2, 26 Chapter 4, 0 Chapter 7, 124 Chapter 8, 84 Chapter 9, 63 Chapter 10, 72 Chapter 11; MODELLED: 16 Chapter 1, 226 Chapter 2, 22 Chapter 3, 294 Chapter 4, 97 Chapter 5, 288 Chapter 6, 103 Chapter 7, 7 Chapter 12, 112 Chapter 13, 24 Chapter 14. All are historical-source-only; legal-currency status is not implied.
 - The 46 targeted review-log entries record selected section-level model refinements only; they do not certify exhaustive review of every subsection or paragraph within those sections.
 - The 33 Bill of Rights entries, 13 Chapter 14 entries, and all fourteen clause audit files are explicitly HISTORICAL_SOURCE_ONLY; none establishes current-law currency or factual compliance.
 - Current-law verification, amendment/commencement analysis, binding precedent integration and independent legal review remain separate tasks.
