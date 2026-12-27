@@ -2884,3 +2884,10 @@ Section 177 is provisionally modelled across all five audit records: the three a
 - Section 177 passed exact-head workflow 10037 / run 52172386233. All 37 Lean targets and repository guards passed; all five records are MODELLED.
 - Chapter 8 now stands at 83 MODELLED / 41 PARTIAL; global semantic totals are 1,313 MODELLED / 307 PARTIAL / 80 UNASSESSED.
 - Section 178 is active. Reconcile the Second, Sixth and Seventeenth Amendment effects separately, including JSC membership, professional appointments, Division-specific participation and the distinct alternate categories.
+
+
+## 27 December 2026 — Section 178 active; JSC membership and alternate audit
+
+- Section 178 is provisionally modelled across nineteen records. The model now has a positive complete JSC composition witness, exact membership/provincial/opposition thresholds, the professional vacancy appointment rules, member tenure, advisory and non-appointment sitting rules, majority decision, automatic deputy alternates and optional alternates.
+- Corrected subsection (8)'s alternate categories: the Judge President under subsection (1)(c) is included. The five categories are President's designees, Judge President, advocates, attorneys and law teacher. The replay and audit no longer omit the (1)(c) route.
+- Second, Sixth and Seventeenth Amendment lineage has been reconciled for the changing JSC seats, deputy alternate offices and specific-Division participation. Exact-head CI remains pending.
