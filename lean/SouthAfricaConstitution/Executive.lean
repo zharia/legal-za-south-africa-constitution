@@ -2078,6 +2078,60 @@ theorem section100_notice_on_day_fifteen_is_invalid :
     section100_notice_on_day_fifteen,
     section100_valid_intervention_for_ground]
 
+/-- A continuing intervention without a prior NCOP disapproval may
+continue on day 179 even if the Council has not yet approved it. -/
+def section100_continuing_on_day_179_without_approval :
+    NationalProvincialIntervention :=
+  { section100_valid_intervention_for_ground
+      .essentialNationalOrMinimumServiceStandards with
+    daysSinceInterventionStarted := 179
+    councilApprovedWithin180Days := False }
+
+theorem section100_continuing_on_day_179_without_approval_is_valid :
+    section100_continuing_on_day_179_without_approval.procedurallyValid := by
+  simp [NationalProvincialIntervention.procedurallyValid,
+    NationalProvincialIntervention.groundSatisfied,
+    section100_continuing_on_day_179_without_approval,
+    section100_valid_intervention_for_ground]
+
+/-- At the end of day 180, a continuing subsection (1)(b) intervention
+without NCOP approval is invalid. -/
+def section100_continuing_on_day_180_without_approval :
+    NationalProvincialIntervention :=
+  { section100_valid_intervention_for_ground
+      .essentialNationalOrMinimumServiceStandards with
+    daysSinceInterventionStarted := 180
+    councilApprovedWithin180Days := False }
+
+theorem section100_continuing_on_day_180_without_approval_is_invalid :
+    ¬ section100_continuing_on_day_180_without_approval.procedurallyValid := by
+  simp [NationalProvincialIntervention.procedurallyValid,
+    NationalProvincialIntervention.groundSatisfied,
+    section100_continuing_on_day_180_without_approval,
+    section100_valid_intervention_for_ground]
+
+/-- Regular NCOP review is a duty throughout every continuing intervention. -/
+theorem section100_continuing_intervention_requires_regular_review
+    (i : NationalProvincialIntervention) (h : i.procedurallyValid)
+    (hContinues : i.interventionContinues) :
+    i.councilReviewsInterventionRegularly :=
+  (h.2.2.2.2 hContinues).2.2.2
+
+/-- Countermodel: an intervention cannot continue without regular NCOP
+review, even if the other subsection (2)(b) conditions are met. -/
+def section100_continuing_without_regular_review :
+    NationalProvincialIntervention :=
+  { section100_valid_intervention_for_ground
+      .essentialNationalOrMinimumServiceStandards with
+    councilReviewsInterventionRegularly := False }
+
+theorem section100_continuing_without_regular_review_is_invalid :
+    ¬ section100_continuing_without_regular_review.procedurallyValid := by
+  simp [NationalProvincialIntervention.procedurallyValid,
+    NationalProvincialIntervention.groundSatisfied,
+    section100_continuing_without_regular_review,
+    section100_valid_intervention_for_ground]
+
 /-- A directive must describe both the extent of the provincial failure
 and the steps required to meet the obligation. -/
 theorem section100_issued_directive_requires_description
@@ -2097,19 +2151,28 @@ structure Section100RecommendationAuthority where
 
 def Section100RecommendationAuthority.valid
     (r : Section100RecommendationAuthority) : Prop :=
-  r.councilHasPowerToMakeAppropriateRecommendations ∧
-  (r.recommendationsMade → r.interventionContinues)
+  (r.interventionContinues →
+    r.councilHasPowerToMakeAppropriateRecommendations) ∧
+  (r.councilHasPowerToMakeAppropriateRecommendations →
+    r.interventionContinues) ∧
+  (r.recommendationsMade →
+    r.councilHasPowerToMakeAppropriateRecommendations)
 
-theorem section100_recommendation_power_exists :
-    ∀ r : Section100RecommendationAuthority,
-      r.valid → r.councilHasPowerToMakeAppropriateRecommendations :=
-  fun _ h => h.1
+theorem section100_recommendation_power_exists
+    (r : Section100RecommendationAuthority) (h : r.valid)
+    (hContinues : r.interventionContinues) :
+    r.councilHasPowerToMakeAppropriateRecommendations := h.1 hContinues
 
 theorem section100_recommendations_are_exercised_during_continuing_intervention
     (r : Section100RecommendationAuthority) (h : r.valid)
     (hMade : r.recommendationsMade) :
     r.interventionContinues :=
-  h.2 hMade
+  h.2.1 (h.2.2 hMade)
+
+theorem section100_recommendations_require_constitutional_authority
+    (r : Section100RecommendationAuthority) (h : r.valid)
+    (hMade : r.recommendationsMade) :
+    r.councilHasPowerToMakeAppropriateRecommendations := h.2.2 hMade
 
 /-- The NCOP's recommendation power need not be exercised in every
 continuing intervention; the Constitution confers a power, not a duty to
@@ -2124,6 +2187,32 @@ theorem section100_recommendation_power_is_not_a_duty_to_recommend :
     section100_recommendation_power_not_exercised.valid := by
   simp [Section100RecommendationAuthority.valid,
     section100_recommendation_power_not_exercised]
+
+/-- Outside a continuing intervention, section 100(2)(c) confers no
+recommendation power under this subsection. -/
+def section100_no_intervention_no_recommendation_power :
+    Section100RecommendationAuthority where
+  interventionContinues := False
+  councilHasPowerToMakeAppropriateRecommendations := False
+  recommendationsMade := False
+
+theorem section100_no_recommendation_power_without_continuing_intervention :
+    section100_no_intervention_no_recommendation_power.valid := by
+  simp [Section100RecommendationAuthority.valid,
+    section100_no_intervention_no_recommendation_power]
+
+/-- Countermodel: the subsection (2)(c) recommendation power cannot be
+detached from a continuing intervention. -/
+def section100_recommendation_power_without_continuing_intervention :
+    Section100RecommendationAuthority where
+  interventionContinues := False
+  councilHasPowerToMakeAppropriateRecommendations := True
+  recommendationsMade := False
+
+theorem section100_recommendation_power_without_continuing_intervention_is_invalid :
+    ¬ section100_recommendation_power_without_continuing_intervention.valid := by
+  simp [Section100RecommendationAuthority.valid,
+    section100_recommendation_power_without_continuing_intervention]
 
 /-- Countermodel: a recommendation cannot be made under this section's
 power when the constitutional recommendation authority is absent. -/
@@ -2169,6 +2258,19 @@ theorem section100_process_regulation_is_permissive_not_mandatory :
     section100_no_implementing_regulation_enacted.valid := by
   simp [Section100ProcessRegulationAuthority.valid,
     section100_no_implementing_regulation_enacted]
+
+/-- Positive witness: national legislation may regulate the process
+established by section 100. -/
+def section100_valid_process_regulation :
+    Section100ProcessRegulationAuthority where
+  nationalLegislationHasPowerToRegulateProcess := True
+  nationalLegislationEnactsProcessRegulation := True
+  regulationConcernsProcessEstablishedBySection100 := True
+
+theorem section100_valid_process_regulation_is_valid :
+    section100_valid_process_regulation.valid := by
+  simp [Section100ProcessRegulationAuthority.valid,
+    section100_valid_process_regulation]
 
 /-- Countermodel: an enacted regulation under subsection (3) must concern
 the intervention process established by section 100. -/
