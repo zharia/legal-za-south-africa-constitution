@@ -65,7 +65,7 @@ def main() -> None:
             fail(f"line {line}: source range outside en/05.md")
         if row["source_file"] != "en/05.md":
             fail(f"line {line}: unexpected source file")
-        expected_class = "MODELLED" if row["section"] in ("83", "84", "85", "86", "87", "88", "89", "90", "91", "92", "93", "94", "95", "96", "97") else "PARTIAL"
+        expected_class = "MODELLED" if row["section"] in ("83", "84", "85", "86", "87", "88", "89", "90", "91", "92", "93", "94", "95", "96", "97", "98") else "PARTIAL"
         if row["coverage_class"] != expected_class:
             fail(f"line {line}: expected {expected_class} for section {row['section']}, found {row['coverage_class']}")
         if row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
@@ -450,6 +450,24 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: Section 97 must preserve both transfer routes, proclamation/source limits and permissive non-exercise")
+        elif row["section"] == "98":
+            required = {
+                "TemporaryExecutiveAssignment", "TemporaryExecutiveAssignment.valid",
+                "section98_temporary_assignment_requires_source_absence_or_inability",
+                "section98_temporary_assignment_recipient_must_be_cabinet_member",
+                "section98_source_and_recipient_are_distinct",
+                "section98_valid_assignment_due_to_absence_is_valid",
+                "section98_valid_assignment_due_to_inability_is_valid",
+                "section98_assignment_to_non_cabinet_member_is_invalid",
+                "section98_assignment_without_absence_or_inability_is_invalid",
+                "section98_assignment_to_same_member_is_invalid",
+                "PresidentialTemporaryAssignmentAuthority",
+                "PresidentialTemporaryAssignmentAuthority.valid",
+                "section98_no_temporary_assignment_is_permitted_is_valid",
+                "section98_exercised_assignment_must_be_valid",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 98 must preserve source/recipient identity, absence/inability triggers and permissive non-exercise")
         for declaration in declarations:
             if declaration not in lean_text:
                 fail(f"line {line}: referenced Lean declaration is missing: {declaration}")
@@ -457,9 +475,9 @@ def main() -> None:
     if seen != set(index_by_key):
         fail("audit does not cover the exact indexed Chapter 5 clause set")
     counts = Counter(row["coverage_class"] for row in audit)
-    if counts != Counter({"MODELLED": 70, "PARTIAL": 27}):
+    if counts != Counter({"MODELLED": 71, "PARTIAL": 26}):
         fail(f"unexpected Chapter 5 classification baseline: {counts}")
-    print("Validated all 97 Chapter 5 clauses: 70 modelled (Sections 83–97), 27 partial; historical-source-only.")
+    print("Validated all 97 Chapter 5 clauses: 71 modelled (Sections 83–98), 26 partial; historical-source-only.")
 
 
 if __name__ == "__main__":

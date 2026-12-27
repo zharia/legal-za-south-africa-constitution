@@ -1586,6 +1586,8 @@ theorem section97_transfer_without_proclamation_is_invalid :
 is absent from office or unable to exercise the relevant power/function.
 The assigned function must belong to that same absent or unable member. -/
 structure TemporaryExecutiveAssignment where
+  sourceMemberId : Nat
+  recipientMemberId : Nat
   sourceMemberAbsentFromOffice : Prop
   sourceMemberUnableToExerciseRelevantPowerOrFunction : Prop
   powerOrFunctionBelongsToThatMember : Prop
@@ -1598,7 +1600,8 @@ def TemporaryExecutiveAssignment.valid
     a.sourceMemberUnableToExerciseRelevantPowerOrFunction) ∧
   a.powerOrFunctionBelongsToThatMember ∧
   a.assignedToCabinetMember ∧
-  a.temporaryAssignmentMade
+  a.temporaryAssignmentMade ∧
+  a.sourceMemberId ≠ a.recipientMemberId
 
 inductive InterSphereAssignmentRecipient where
   | provincialExecutiveCouncilMember
@@ -1679,6 +1682,8 @@ theorem section97_unentrusted_statutory_power_transfer_is_invalid :
 /-- Section 98: an absent source member's function may be temporarily
 assigned to another Cabinet member. -/
 def section98_valid_assignment_due_to_absence : TemporaryExecutiveAssignment where
+  sourceMemberId := 1
+  recipientMemberId := 2
   sourceMemberAbsentFromOffice := True
   sourceMemberUnableToExerciseRelevantPowerOrFunction := False
   powerOrFunctionBelongsToThatMember := True
@@ -1697,6 +1702,8 @@ theorem section98_temporary_assignment_recipient_must_be_cabinet_member
 /-- Section 98 may be used when the source member is unable to exercise
 the relevant function even if the member is not absent from office. -/
 def section98_valid_assignment_due_to_inability : TemporaryExecutiveAssignment where
+  sourceMemberId := 1
+  recipientMemberId := 2
   sourceMemberAbsentFromOffice := False
   sourceMemberUnableToExerciseRelevantPowerOrFunction := True
   powerOrFunctionBelongsToThatMember := True
@@ -1711,6 +1718,8 @@ theorem section98_valid_assignment_due_to_inability_is_valid :
 /-- Section 98 does not permit assignment to a person who is not
 a Cabinet member, even where the source member is absent. -/
 def section98_assignment_to_non_cabinet_member : TemporaryExecutiveAssignment where
+  sourceMemberId := 1
+  recipientMemberId := 2
   sourceMemberAbsentFromOffice := True
   sourceMemberUnableToExerciseRelevantPowerOrFunction := False
   powerOrFunctionBelongsToThatMember := True
@@ -1725,6 +1734,8 @@ theorem section98_assignment_to_non_cabinet_member_is_invalid :
 /-- Section 98 does not authorise temporary assignment merely for
 convenience where the source member is neither absent nor unable. -/
 def section98_assignment_without_absence_or_inability : TemporaryExecutiveAssignment where
+  sourceMemberId := 1
+  recipientMemberId := 2
   sourceMemberAbsentFromOffice := False
   sourceMemberUnableToExerciseRelevantPowerOrFunction := False
   powerOrFunctionBelongsToThatMember := True
@@ -1735,6 +1746,51 @@ theorem section98_assignment_without_absence_or_inability_is_invalid :
     ¬ section98_assignment_without_absence_or_inability.valid := by
   simp [TemporaryExecutiveAssignment.valid,
     section98_assignment_without_absence_or_inability]
+
+/-- The source and recipient must be distinct members: the
+constitutional phrase "another member" is not satisfied by self-assignment. -/
+def section98_assignment_to_same_member : TemporaryExecutiveAssignment where
+  sourceMemberId := 7
+  recipientMemberId := 7
+  sourceMemberAbsentFromOffice := True
+  sourceMemberUnableToExerciseRelevantPowerOrFunction := False
+  powerOrFunctionBelongsToThatMember := True
+  assignedToCabinetMember := True
+  temporaryAssignmentMade := True
+
+theorem section98_assignment_to_same_member_is_invalid :
+    ¬ section98_assignment_to_same_member.valid := by
+  simp [TemporaryExecutiveAssignment.valid,
+    section98_assignment_to_same_member]
+
+theorem section98_source_and_recipient_are_distinct
+    (a : TemporaryExecutiveAssignment) (h : a.valid) :
+    a.sourceMemberId ≠ a.recipientMemberId := h.2.2.2.2.2
+
+/-- Section 98's authority is permissive. If no temporary assignment is
+made, the conditional requirements for an actual assignment do not apply. -/
+structure PresidentialTemporaryAssignmentAuthority where
+  assignmentExercised : Prop
+  proposedAssignment : TemporaryExecutiveAssignment
+
+def PresidentialTemporaryAssignmentAuthority.valid
+    (a : PresidentialTemporaryAssignmentAuthority) : Prop :=
+  a.assignmentExercised → a.proposedAssignment.valid
+
+def section98_no_temporary_assignment_is_permitted :
+    PresidentialTemporaryAssignmentAuthority where
+  assignmentExercised := False
+  proposedAssignment := section98_assignment_without_absence_or_inability
+
+theorem section98_no_temporary_assignment_is_permitted_is_valid :
+    section98_no_temporary_assignment_is_permitted.valid := by
+  intro hExercise
+  exact False.elim hExercise
+
+theorem section98_exercised_assignment_must_be_valid
+    (a : PresidentialTemporaryAssignmentAuthority)
+    (h : a.valid) (hExercise : a.assignmentExercised) :
+    a.proposedAssignment.valid := h hExercise
 
 /-- Section 99 assignment to a provincial Executive Council member, with
 agreement, consistency with the enabling Act and proclamation. -/
