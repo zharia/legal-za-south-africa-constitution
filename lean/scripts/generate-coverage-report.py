@@ -145,7 +145,7 @@ def render() -> str:
     if len(chapter8_audit) != 124:
         raise SystemExit(f"Expected 124 Chapter 8 clause audit rows, found {len(chapter8_audit)}")
     chapter8_classes = Counter(r["coverage_class"] for r in chapter8_audit)
-    if chapter8_classes != Counter({"MODELLED": 32, "PARTIAL": 92}):
+    if chapter8_classes != Counter({"MODELLED": 40, "PARTIAL": 84}):
         raise SystemExit(f"Unexpected Chapter 8 clause audit classification: {chapter8_classes}")
     if len(chapter9_audit) != 84:
         raise SystemExit(f"Expected 84 Chapter 9 clause audit rows, found {len(chapter9_audit)}")
@@ -191,7 +191,7 @@ def render() -> str:
         raise SystemExit("Section index contains duplicate or missing section numbers")
     if any(r["semantic_assessment"] != "UNASSESSED" for r in sections):
         raise SystemExit("Section heading records must remain UNASSESSED")
-    if Counter(r["semantic_assessment"] for r in clauses) != Counter({"MODELLED": 1262, "PARTIAL": 358, "UNASSESSED": 80}):
+    if Counter(r["semantic_assessment"] for r in clauses) != Counter({"MODELLED": 1270, "PARTIAL": 350, "UNASSESSED": 80}):
         raise SystemExit("Clause assessment counts differ from the Chapter 14 audit baseline")
 
     by_source = Counter(r["source_file"] for r in clauses)
@@ -340,7 +340,7 @@ def render() -> str:
         "|---|---:|",
         f"| Partially modelled | {chapter8_classes['PARTIAL']} |",
         "",
-        "Chapter 8 sections 165–180 are linked to the Judiciary model, including judicial authority and independence, court structure and jurisdiction, constitutional remedies, appointments, tenure, removal, the Judicial Service Commission and the prosecuting authority. Sections 165–167 are MODELLED at clause level: Section 165 covers judicial authority and independence; Section 166 proves the exact five court categories and statutory routes; Section 167 proves the eleven-judge composition, eight-judge minimum panel, constitutional and qualified other-matter jurisdiction, six exclusive jurisdiction categories, final constitutional-decision subjects, invalidity-order confirmation, both direct routes with leave/interests safeguards, and the inclusive non-exhaustive constitutional-matter definition. The remaining 92 records in Sections 168–180 remain PARTIAL and HISTORICAL_SOURCE_ONLY; the audit does not establish exhaustive doctrine, statutory implementation, precedent or current-law currency.",
+        "Chapter 8 sections 165–180 are linked to the Judiciary model, including judicial authority and independence, court structure and jurisdiction, constitutional remedies, appointments, tenure, removal, the Judicial Service Commission and the prosecuting authority. Sections 165–168 are MODELLED at clause level: Section 165 covers judicial authority and independence; Section 166 proves the exact five court categories and statutory routes; Section 167 proves the Constitutional Court composition and jurisdiction, six exclusive categories, invalidity confirmation, direct access/appeal safeguards and the inclusive constitutional-matter definition; Section 168 proves statutory SCA composition and matter-specific bench determination, the High Court/similar-status appeal source, the Act-defined labour/competition exclusion, connected-issue source requirements and the separate Act-defined referral route. The remaining 84 records in Sections 169–180 remain PARTIAL and HISTORICAL_SOURCE_ONLY; the audit does not establish exhaustive doctrine, statutory implementation, precedent or current-law currency.",
         "",
         "## Chapter 9 clause audit",
         "",
