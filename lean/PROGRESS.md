@@ -10828,3 +10828,8 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 - Promoted all 36 Section 139 numbered records to MODELLED in the Chapter 6 audit and canonical coverage register; removed all 36 from the remediation queue. The generated coverage report and all count baselines were reconciled.
 - Current counts: Chapter 6 232 MODELLED / 56 PARTIAL; numbered corpus 1,030 MODELLED / 549 PARTIAL; semantic register 1,071 MODELLED / 549 PARTIAL / 80 UNASSESSED; Chapters 5–13 retain 502 PARTIAL numbered records.
 - Section 140 is now active. Continue sequentially; preserve HISTORICAL_SOURCE_ONLY and do not infer current-law currency from formal proof.
+
+
+### Section 139 report reproducibility correction
+
+- Workflow 9493 passed all Lean builds, Chapter 6 clause validation, amendment/source checks, register reproduction and schedule checks. The final reproducibility comparison found a one-character formatting difference in the interpretation summary: the generator emits the numbered MODELLED count without a thousands separator. Corrected `COVERAGE_REPORT.md` to match the generator exactly; rerun exact-head CI.
