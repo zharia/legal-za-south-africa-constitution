@@ -5640,3 +5640,8 @@ Chapter 13: 112 MODELLED / 0 PARTIAL. Aggregate: 742 MODELLED / 878 PARTIAL / 80
 - Section 140 passed exact-head workflow 9509 retry / run 52150791080; all 37 Lean targets and repository guards passed. All eight numbered Section 140 records are MODELLED.
 - Chapter 6 now stands at 240 MODELLED / 48 PARTIAL; the numbered corpus at 1,038 MODELLED / 541 PARTIAL; the semantic register at 1,079 MODELLED / 541 PARTIAL / 80 UNASSESSED. Chapters 5–13 retain 494 PARTIAL numbered records.
 - Section 141 is the next active formalisation target.
+
+
+### Section 141 no-confidence branch coverage
+
+- Added a Premier-targeted minimum-majority positive witness and a countermodel rejecting Council reconstitution as a substitute for the Premier and all MECs resigning. Audit rows, validator and queue now distinguish both constitutional consequences. Exact-head CI pending.
