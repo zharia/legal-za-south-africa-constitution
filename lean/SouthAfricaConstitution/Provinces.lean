@@ -6560,12 +6560,25 @@ theorem section145_published_text_not_entrusted_is_invalid :
 represented independently; the three uniformity/necessity grounds in
 subsection (2) are distinct from the unreasonable-provincial-action ground
 in subsection (3). -/
+/-- Closed list of the three instruments by which national uniformity may
+be provided under section 146(2)(b). -/
+inductive NationalUniformityInstrument
+  | normsAndStandards
+  | frameworks
+  | nationalPolicies
+  deriving DecidableEq, Repr
+
+theorem section146_uniformity_instrument_catalogue_is_exhaustive
+    (i : NationalUniformityInstrument) :
+    i = .normsAndStandards ∨ i = .frameworks ∨ i = .nationalPolicies := by
+  cases i <;> simp
+
 structure NationalProvincialConflictTest where
   schedule4FunctionalArea : Prop
   nationalLawAppliesUniformlyCountrywide : Prop
   provincialIndividualRegulationIneffective : Prop
   nationalUniformityRequired : Prop
-  uniformityProvidedByNormsStandardsFrameworksOrPolicies : Prop
+  uniformityInstrument : Option NationalUniformityInstrument
   necessaryForNationalSecurity : Prop
   necessaryForEconomicUnity : Prop
   necessaryToProtectCommonMarketMobility : Prop
@@ -6582,7 +6595,7 @@ structure NationalProvincialConflictTest where
   ncopDecisionReached : Prop
   daysAfterFirstSittingFollowingReferral : Nat
   ncopDecisionRejected : Prop
-  rejectionReasonsForwarded : Prop
+  rejectionReasonsForwardedToReferringAuthority : Prop
   daysToForwardReasonsAfterRejection : Nat
   necessityDisputeConcernsSubsection2cPurpose : Prop
   necessityDisputeComesBeforeCourt : Prop
@@ -6601,8 +6614,7 @@ def NationalProvincialConflictTest.subsection2GroundApplies
     (c : NationalProvincialConflictTest) : Prop :=
   c.nationalLawAppliesUniformlyCountrywide ∧
   (c.provincialIndividualRegulationIneffective ∨
-    (c.nationalUniformityRequired ∧
-      c.uniformityProvidedByNormsStandardsFrameworksOrPolicies) ∨
+    (c.nationalUniformityRequired ∧ c.uniformityInstrument.isSome) ∨
     c.subsection2cPurposeApplies)
 
 def NationalProvincialConflictTest.subsection3GroundApplies
@@ -6659,7 +6671,7 @@ def NationalProvincialConflictTest.noPrecedenceEstablished
 def NationalProvincialConflictTest.rejectionReasonsTimely
     (c : NationalProvincialConflictTest) : Prop :=
   (c.lawReferredToNCOP ∧ c.ncopDecisionRejected) →
-    c.rejectionReasonsForwarded ∧
+    c.rejectionReasonsForwardedToReferringAuthority ∧
       c.daysToForwardReasonsAfterRejection ≤ 30
 
 def NationalProvincialConflictTest.necessityDisputeProperlyConsidered
@@ -6773,8 +6785,16 @@ theorem section146_rejection_reasons_must_be_forwarded
     (hReferred : c.lawReferredToNCOP)
     (hRejected : c.ncopDecisionRejected)
     (h : c.rejectionReasonsTimely) :
-    c.rejectionReasonsForwarded :=
+    c.rejectionReasonsForwardedToReferringAuthority :=
   (h ⟨hReferred, hRejected⟩).1
+
+theorem section146_rejection_reasons_must_be_forwarded_to_referring_authority
+    (c : NationalProvincialConflictTest)
+    (hReferred : c.lawReferredToNCOP)
+    (hRejected : c.ncopDecisionRejected)
+    (h : c.rejectionReasonsTimely) :
+    c.rejectionReasonsForwardedToReferringAuthority :=
+  section146_rejection_reasons_must_be_forwarded c hReferred hRejected h
 
 theorem section146_rejection_reasons_due_within_thirty_days
     (c : NationalProvincialConflictTest)
@@ -6812,7 +6832,7 @@ structure LegislativeConflict where
   nationalLegislationAppliesUniformly : Prop
   ground : NationalLegislationPrecedenceGround
   provincialIndividualRegulationIneffective : Prop
-  nationalUniformityRequiresNormsFrameworksOrPolicies : Prop
+  uniformityInstrument : Option NationalUniformityInstrument
   necessaryForNationalSecurity : Prop
   necessaryForEconomicUnity : Prop
   necessaryToProtectCommonMarketMobility : Prop
@@ -6827,7 +6847,7 @@ structure LegislativeConflict where
   ncopApprovalObtained : Prop
   lawReferredToNCOP : Prop
   ncopDecisionRejected : Prop
-  ncopReasonsForwarded : Prop
+  ncopReasonsForwardedToReferringAuthority : Prop
   daysSinceFirstNCOPSitting : Nat
   ncopReasonsIfRejectedForwardedWithinDays : Nat
   isDelegatedLegislationMadeUnderActOfParliamentOrProvincialAct : Prop
@@ -6840,7 +6860,7 @@ def LegislativeConflict.groundApplies
   | .provincialIndividualRegulationIneffective =>
       c.provincialIndividualRegulationIneffective
   | .nationalUniformityAndNormsFrameworksOrPoliciesRequired =>
-      c.nationalUniformityRequiresNormsFrameworksOrPolicies
+      c.uniformityInstrument.isSome
   | .nationalSecurity => c.necessaryForNationalSecurity
   | .economicUnity => c.necessaryForEconomicUnity
   | .commonMarketMobility => c.necessaryToProtectCommonMarketMobility
@@ -6918,7 +6938,7 @@ def LegislativeConflict.nationalLawPrevails
 def LegislativeConflict.rejectionReasonsTimely
     (c : LegislativeConflict) : Prop :=
   (c.lawReferredToNCOP ∧ c.ncopDecisionRejected) →
-    c.ncopReasonsForwarded ∧
+    c.ncopReasonsForwardedToReferringAuthority ∧
       c.ncopReasonsIfRejectedForwardedWithinDays ≤ 30
 
 def LegislativeConflict.necessityDisputeProperlyConsidered
@@ -9729,7 +9749,7 @@ def section146_act_law_ground_without_ncop_approval :
   nationalLawAppliesUniformlyCountrywide := True
   provincialIndividualRegulationIneffective := True
   nationalUniformityRequired := False
-  uniformityProvidedByNormsStandardsFrameworksOrPolicies := False
+  uniformityInstrument := none
   necessaryForNationalSecurity := False
   necessaryForEconomicUnity := False
   necessaryToProtectCommonMarketMobility := False
@@ -9746,7 +9766,7 @@ def section146_act_law_ground_without_ncop_approval :
   ncopDecisionReached := True
   daysAfterFirstSittingFollowingReferral := 0
   ncopDecisionRejected := True
-  rejectionReasonsForwarded := False
+  rejectionReasonsForwardedToReferringAuthority := False
   daysToForwardReasonsAfterRejection := 0
   necessityDisputeConcernsSubsection2cPurpose := False
   necessityDisputeComesBeforeCourt := False
@@ -9815,8 +9835,16 @@ theorem section146_legislative_conflict_rejection_reasons_must_be_forwarded
     (c : LegislativeConflict) (h : c.rejectionReasonsTimely)
     (hReferred : c.lawReferredToNCOP)
     (hRejected : c.ncopDecisionRejected) :
-    c.ncopReasonsForwarded :=
+    c.ncopReasonsForwardedToReferringAuthority :=
   (h ⟨hReferred, hRejected⟩).1
+
+theorem section146_legislative_conflict_rejection_reasons_must_be_forwarded_to_referring_authority
+    (c : LegislativeConflict) (h : c.rejectionReasonsTimely)
+    (hReferred : c.lawReferredToNCOP)
+    (hRejected : c.ncopDecisionRejected) :
+    c.ncopReasonsForwardedToReferringAuthority :=
+  section146_legislative_conflict_rejection_reasons_must_be_forwarded
+    c h hReferred hRejected
 
 theorem section146_legislative_conflict_rejection_reasons_must_be_forwarded_within_thirty_days
     (c : LegislativeConflict) (h : c.rejectionReasonsTimely)
