@@ -10656,3 +10656,8 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 ### Section 139 Council-review proof-set naming correction
 
 - Workflow 9348 / run 52139137693 reached the Section 139 clause guard and found a spelling mismatch in the new validator: it required `section139_council_reviews_intervention_while_it_continues`, while the actual Lean theorem and audit row are `section139_council_reviews_while_intervention_continues`. Corrected both validator references in commit `7d5a921fc88a9ac979b7e9fbfc22ef7c7972f7fd`. No semantic change; exact-head CI required.
+
+
+### Section 140(2) countermodel trace
+
+- Added the existing uncountersigned assigned-function decision countermodel to the Section 140(2) audit row and reconciled its queue copy in commits `4071bed6e5ffcc51436e55bda15cd3896f9e91e3` and `824c3333238dae7e9a66d85232bfe72944ccd808`. The theorem and countermodel were already in Lean; this closes the missing source-to-proof trace. Exact-head CI pending.
