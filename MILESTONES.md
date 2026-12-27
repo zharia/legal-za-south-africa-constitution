@@ -5479,3 +5479,9 @@ Chapter 13 now stands at 110 MODELLED and two PARTIAL numbered clauses (Section 
 - Chapter 13 is now 112 MODELLED / 0 PARTIAL. Aggregate canonical coverage is 742 MODELLED / 878 PARTIAL / 80 UNASSESSED across 1,700 clause/text records; numbered clauses are 701 MODELLED / 878 PARTIAL.
 - All legal-currency classifications remain HISTORICAL_SOURCE_ONLY. Operative national legislation, particular borrowing facts, FFC recommendation records and independent legal review remain outside this source-bounded milestone.
 - The exact-head workflow for the immediately preceding head compiled all 37 Lean targets and passed the source, ontology, chapter, amendment and schedule guards; its final failure was a stale Chapter 13/aggregate coverage-generator baseline. The generator has been synchronised. Exact-head verification of the generated report and latest audit/documentation head is pending.
+
+## 27 December 2026 — Chapter 13 borrowing provisions completed
+
+Section 230 now formalises provincial borrowing permission, the capital/current distinction, both current-expenditure bridging conditions and the conditional FFC recommendation gate. Section 230A uses an explicit conditional FFC recommendation model and projection theorem. No borrowing or legislative-enactment duty is inferred. The Chapter 13 audit, canonical register, remediation queue, coverage generator/report and workstream records are aligned.
+
+Chapter 13: 112 MODELLED / 0 PARTIAL. Aggregate: 742 MODELLED / 878 PARTIAL / 80 UNASSESSED. Next canonical target: Chapter 5, Section 83. All classifications remain HISTORICAL_SOURCE_ONLY.
