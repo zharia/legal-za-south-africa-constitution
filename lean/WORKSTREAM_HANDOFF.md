@@ -1962,3 +1962,7 @@ All five Section 213 audit rows now list the expanded theorem/witness inventory.
 ## Section 222 handoff — FFC reporting obligations
 
 Section 222 is a single unnumbered operative sentence. Its model now explicitly requires regular reporting to Parliament and to provincial legislatures. Added a compliant witness, a theorem projecting both obligations, and separate countermodels rejecting omission of either recipient. Updated unnumbered-source reconciliation U102 with the full theorem inventory. The record remains source-bounded and HISTORICAL_SOURCE_ONLY; actual reporting frequency and compliance remain external. Next canonical target: Section 223.
+
+## Section 223 handoff — Reserve Bank establishment
+
+Section 223 is now MODELLED at source-bounded textual scope. Its model separates the identity of the South African Reserve Bank, its status as the Republic's central bank and regulation by an Act of Parliament. Added a positive witness and three independent negative witnesses for omission/substitution of each element. Updated the Chapter 13 audit, remediation queue, canonical coverage register, generator and report. The legal-currency status remains HISTORICAL_SOURCE_ONLY; statutory content, amendment currency and factual compliance remain external. Chapter 13: 74 MODELLED / 38 PARTIAL. Aggregate: 704 MODELLED / 916 PARTIAL / 80 UNASSESSED. Next target: Section 224. Exact-head integrated CI pending.
