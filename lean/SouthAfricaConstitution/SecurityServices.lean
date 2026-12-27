@@ -1155,6 +1155,62 @@ theorem section202_defence_command
     c.commandExercisedUnderDefenceCabinetMemberDirections ∧
     c.commandUnderAuthorityOfPresident := h
 
+
+/-! ## Clause-level source proofs: Sections 202–203 -/
+
+/-- Section 202(1): the President is Commander-in-Chief and appoints the
+Military Command of the defence force. -/
+theorem section11_clause_202_1_source_proof
+    (c : DefenceCommand) (h : c.valid) :
+    c.presidentIsCommanderInChief ∧ c.presidentAppointsMilitaryCommand :=
+  ⟨h.1, h.2.1⟩
+
+/-- Section 202(2): command is exercised in accordance with the responsible
+Cabinet member's directions and under presidential authority. -/
+theorem section11_clause_202_2_source_proof
+    (c : DefenceCommand) (h : c.valid) :
+    c.commandExercisedUnderDefenceCabinetMemberDirections ∧
+    c.commandUnderAuthorityOfPresident :=
+  ⟨h.2.2.1, h.2.2.2⟩
+
+/-- Section 203(1): the President may declare a state of national defence
+and must promptly inform Parliament in appropriate detail of the reasons,
+places of employment and number of people involved. -/
+theorem section11_clause_203_1_source_proof
+    (d : NationalDefenceDeclaration) (h : d.valid) :
+    d.declaredByPresident ∧
+    d.parliamentInformedPromptlyAndInAppropriateDetail ∧
+    d.reasonsForDeclarationReported ∧ d.placesOfEmploymentReported ∧
+    d.numberOfPeopleInvolvedReported :=
+  ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2.1⟩
+
+theorem section11_clause_203_1_1_source_proof
+    (d : NationalDefenceDeclaration) (h : d.valid) :
+    d.reasonsForDeclarationReported := h.2.2.1
+
+theorem section11_clause_203_1_2_source_proof
+    (d : NationalDefenceDeclaration) (h : d.valid) :
+    d.placesOfEmploymentReported := h.2.2.2.1
+
+theorem section11_clause_203_1_3_source_proof
+    (d : NationalDefenceDeclaration) (h : d.valid) :
+    d.numberOfPeopleInvolvedReported := h.2.2.2.2.1
+
+/-- Section 203(2): if Parliament is not sitting at declaration, it must be
+summoned to an extraordinary sitting within seven days. -/
+theorem section11_clause_203_2_source_proof
+    (d : NationalDefenceDeclaration) (h : d.valid) :
+    d.parliamentNotSittingAtDeclaration →
+      d.parliamentSummonedWithinSevenDaysIfNotSitting := h.2.2.2.2.2.1
+
+/-- Section 203(3): approval within seven days prevents lapse; absent that
+approval, the declaration lapses. -/
+theorem section11_clause_203_3_source_proof
+    (d : NationalDefenceDeclaration) (h : d.valid) :
+    (d.parliamentApprovalWithinSevenDays ∨ d.declarationHasLapsed) ∧
+    (d.declarationHasLapsed ↔ ¬ d.parliamentApprovalWithinSevenDays) :=
+  ⟨h.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2⟩
+
 /-- Section 203: a national-defence declaration requires prompt and detailed
 Parliamentary notification, conditional extraordinary sitting, and approval
 within seven days to avoid lapse. -/
