@@ -2464,3 +2464,9 @@ This entry supersedes the earlier Section 130 pending-CI notes.
 ### Section 139(1)(b) purpose-specific proof coverage
 
 - Separate witnesses now instantiate essential national standards, minimum service standards, prejudice prevention, and economic unity; an invalid countermodel rejects assumption without any listed purpose. The four audit/queue rows and clause validator have been updated. Exact-head CI pending.
+
+
+### Section 139 final semantic refinement before clause close-out
+
+- The prejudice-prevention purpose now has separate positive witnesses for harm to another municipality and to the province as a whole. The subsection (4) validator requires both non-dissolution and dissolution route witnesses.
+- Workflow 9462 identified stale theorem projections after adding writtenness, recovery-plan aim and continued-functioning predicates, plus comment-placement errors caused by moving the seven-day witness ahead of its dependants. Projection theorems and comment ordering were corrected; rerun exact-head CI. Section 139 remains PARTIAL until every guard passes and the 36 rows are promoted together.
