@@ -134,8 +134,20 @@ def main() -> None:
             required = required_by_clause.get(row["clause_path"], set())
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: Section 185 clause {row['clause_path']} is missing its object, power or conditional referral proof set")
+        elif row["section"] == "186":
+            if row["coverage_class"] != "MODELLED":
+                fail(f"line {line}: Section 186 must be MODELLED with statutory prescription and both composition proofs")
+            required_by_clause = {
+                "1": {"CulturalCommissionComposition.valid", "section186_composition_requirements", "section186_membership_appointment_and_tenure_require_national_law", "section186_membership_appointment_and_tenure_without_law_is_invalid"},
+                "2": {"CulturalCommissionComposition.valid", "section186_composition_requirements", "section186_composition_must_satisfy_both_broad_representation_requirements", "section186_composition_satisfying_both_representation_requirements"},
+                "2.1": {"section186_community_representation_is_mandatory", "section186_composition_missing_community_representation"},
+                "2.2": {"section186_gender_representation_is_mandatory", "section186_composition_missing_gender_representation"},
+            }
+            required = required_by_clause.get(row["clause_path"], set())
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 186 clause {row['clause_path']} is missing its national-law or broad-representation proof set")
         elif row["coverage_class"] != "PARTIAL":
-            fail(f"line {line}: Chapter 9 records after Section 185 must remain PARTIAL until their own clause review")
+            fail(f"line {line}: Chapter 9 records after Section 186 must remain PARTIAL until their own clause review")
         if row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
             fail(f"line {line}: audit must not claim current-law currency")
         if not row["operative_rule_assessment"].strip() or not row["unresolved_gap"].strip():
@@ -149,7 +161,7 @@ def main() -> None:
 
     if seen != set(index_by_key):
         fail("audit does not cover the exact indexed Chapter 9 clause set")
-    print("Validated all 84 Chapter 9 clauses: 37 modelled, 47 partial; historical-source-only.")
+    print("Validated all 84 Chapter 9 clauses: 41 modelled, 43 partial; historical-source-only.")
 
 
 if __name__ == "__main__":
