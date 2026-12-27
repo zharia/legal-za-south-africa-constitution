@@ -5777,3 +5777,10 @@ Chapter 13: 112 MODELLED / 0 PARTIAL. Aggregate: 742 MODELLED / 878 PARTIAL / 80
 - Section 160's 29 numbered records are MODELLED. The model separates mandatory governance duties from conditional permissions, enumerates all four non-delegable functions, and formalises quorum/voting/by-law thresholds, notice/publication, criteria and by-law powers, open proceedings and participation rights.
 - Added positive and negative witnesses for by-law passage, notice/publication, governance conditions, non-delegation, open/closed proceedings and participation conditions.
 - Chapter 7: 92 MODELLED / 11 PARTIAL. Global semantic totals: 1,219 MODELLED / 401 PARTIAL / 80 UNASSESSED. Exact-head CI pending; Section 161 is next.
+
+
+## 27 December 2026 — Section 160/161 formalisation
+
+- Section 160's 29 numbered records are MODELLED with separate positive/negative coverage for governance duties, committee/personnel permissions, non-delegable functions, voting/quorum, by-law procedures, criteria/by-law powers, open proceedings and participation rights.
+- Section 161's unnumbered paragraph U062 is formally modelled as permissive provincial competence bounded by the national framework. Positive, no-duty and two invalid-scope witnesses are linked from the unnumbered register; the coverage validator enforces their presence.
+- Chapter 7 numbered totals remain 92 MODELLED / 11 PARTIAL; global semantic totals remain 1,219 MODELLED / 401 PARTIAL / 80 UNASSESSED. Exact-head CI 9767 pending; Section 162 next.
