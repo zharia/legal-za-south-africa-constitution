@@ -9807,6 +9807,12 @@ theorem section146_5_provincial_law_prevails_only_when_subsections_2_and_3_do_no
 /-- An Act-based national law with an established section 146(2) ground
 but no NCOP approval and no deemed approval does not automatically confer
 provincial precedence under subsection (5). -/
+theorem section146_subsection2_individual_provincial_ineffectiveness_is_ground :
+    section146_act_law_ground_without_ncop_approval.subsection2GroundApplies := by
+  simp [NationalProvincialConflictTest.subsection2GroundApplies,
+    NationalProvincialConflictTest.subsection2cPurposeApplies,
+    section146_act_law_ground_without_ncop_approval]
+
 def section146_act_law_ground_without_ncop_approval :
     NationalProvincialConflictTest where
   schedule4FunctionalArea := True
@@ -9904,6 +9910,20 @@ theorem section146_subsection3_prejudice_confined_to_acting_province_is_not_grou
   simp [NationalProvincialConflictTest.subsection3GroundApplies,
     section146_subsection3_prejudice_confined_to_acting_province,
     section146_subsection3_economic_prejudice,
+    section146_act_law_ground_without_ncop_approval]
+
+/-- Impairment of national economic policy is the distinct subsection
+3(b) route, independently of the subsection 3(a) prejudice route. -/
+def section146_subsection3_impedes_national_economic_policy :
+    NationalProvincialConflictTest :=
+  { section146_act_law_ground_without_ncop_approval with
+    aimedAtPreventingUnreasonableProvincialAction := True
+    provincialActionImpairsNationalEconomicPolicy := True }
+
+theorem section146_subsection3_impedes_national_economic_policy_is_ground :
+    section146_subsection3_impedes_national_economic_policy.subsection3GroundApplies := by
+  simp [NationalProvincialConflictTest.subsection3GroundApplies,
+    section146_subsection3_impedes_national_economic_policy,
     section146_act_law_ground_without_ncop_approval]
 
 theorem section146_subsection3_prejudice_requires_unreasonable_action_purpose
