@@ -864,7 +864,7 @@ def section185_report_outside_commission_powers :
     reportActuallyMade := True }
 
 theorem section185_report_outside_commission_powers_is_invalid :
-    ¬ section185_report_outside_commission.valid := by
+    ¬ section185_report_outside_commission_powers.valid := by
   simp [CulturalCommunityCommissionAdditionalPowers.valid,
     section185_report_outside_commission_powers,
     section185_no_report_to_human_rights_commission]
