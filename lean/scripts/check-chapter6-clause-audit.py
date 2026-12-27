@@ -318,6 +318,81 @@ def main() -> None:
             required = required_by_clause.get(row["clause_path"], set())
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: Section 131 clause {row['clause_path']} is missing its ordered-succession, Speaker endpoint, full-powers or Schedule 2 proof coverage")
+        if row["section"] == "132":
+            required_by_clause = {
+                "1": {"ProvincialExecutiveCouncilGovernance.valid",
+                      "section132_executive_council_has_five_to_ten_mecs",
+                      "section132_each_mec_is_a_legislature_member_and_premier_appointed",
+                      "section132_executive_council_members_have_distinct_identities",
+                      "section132_five_mec_council_is_valid",
+                      "section132_ten_mec_council_is_valid",
+                      "section132_four_mec_council_is_invalid",
+                      "section132_eleven_mec_council_is_invalid",
+                      "section132_non_legislator_mec_council_is_invalid",
+                      "section132_unappointed_mec_council_is_invalid",
+                      "section132_duplicate_mec_identity_council_is_invalid"},
+                "2": {"section132_premier_assigns_functions_and_may_dismiss",
+                      "section132_each_mec_has_premier_assigned_powers_and_functions",
+                      "section132_one_mec_without_assigned_functions_is_invalid"},
+            }
+            required = required_by_clause.get(row["clause_path"], set())
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 132 clause {row['clause_path']} is missing MEC composition, identity, appointment or assignment proof coverage")
+        if row["section"] == "133":
+            required_by_clause = {
+                "1": {"section133_each_member_responsible_for_assigned_functions",
+                      "section133_member_not_responsible_council_is_invalid"},
+                "2": {"section133_each_member_individually_accountable",
+                      "section133_collective_accountability",
+                      "section133_member_not_individually_accountable_council_is_invalid"},
+                "3": {"section133_constitutional_compliance_and_regular_reports",
+                      "section133_council_without_full_regular_reports_is_invalid"},
+                "3.1": {"section133_constitutional_compliance_and_regular_reports",
+                        "section133_no_provincial_constitution_council_is_valid",
+                        "section133_passed_provincial_constitution_but_noncompliant_council_is_invalid"},
+                "3.2": {"section133_constitutional_compliance_and_regular_reports",
+                        "section133_council_without_full_regular_reports_is_invalid"},
+            }
+            required = required_by_clause.get(row["clause_path"], set())
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 133 clause {row['clause_path']} is missing individual/collective accountability, conditional provincial-constitution or reporting proof coverage")
+        if row["section"] == "134":
+            required = {"section134_executive_council_continues_during_transition",
+                        "section134_transition_council_remains_competent_is_valid",
+                        "section134_new_premier_assumed_outgoing_council_ended_is_valid",
+                        "section134_transition_council_wrongly_ceases_is_invalid"}
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 134 is missing election-transition continuity proof coverage")
+        if row["section"] == "135":
+            required = {"section135_each_mec_must_take_oath_before_performing_functions",
+                        "section135_each_started_mec_has_a_valid_office_matched_schedule2_event",
+                        "section135_valid_mec_schedule2_oath_event_is_valid",
+                        "section135_mec_not_yet_started_functions_is_valid",
+                        "section135_mec_begins_without_oath_is_invalid",
+                        "section135_mec_oath_event_wrong_authority_is_invalid",
+                        "section135_mec_begins_after_invalid_oath_event_is_invalid"}
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 135 is missing per-MEC Schedule 2 oath/affirmation and administering-authority proof coverage")
+        if row["section"] == "136":
+            required_by_clause = {
+                "1": {"section136_national_ethics_code_must_be_prescribed_by_legislation",
+                      "section136_members_must_comply_with_national_ethics_code",
+                      "section136_ethics_code_not_legislated_is_invalid"},
+                "2": {"section136_each_mec_must_observe_individual_ethics_restrictions"},
+                "2.1": {"section136_members_may_not_undertake_other_paid_work",
+                        "section136_one_mec_undertakes_other_paid_work_is_invalid"},
+                "2.2": {"section136_members_must_not_act_inconsistently_with_office",
+                        "section136_members_must_not_expose_themselves_to_conflict_risk",
+                        "section136_mec_acts_inconsistently_with_office_is_invalid",
+                        "section136_mec_exposes_conflict_risk_is_invalid"},
+                "2.3": {"section136_members_must_not_misuse_position_for_improper_benefit",
+                        "section136_members_must_not_misuse_entrusted_information_for_improper_benefit",
+                        "section136_mec_misuses_position_for_benefit_is_invalid",
+                        "section136_mec_misuses_entrusted_information_is_invalid"},
+            }
+            required = required_by_clause.get(row["clause_path"], set())
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 136 clause {row['clause_path']} is missing its statutory ethics-code or individual prohibition proof coverage")
         if row["section"] == "121":
             required_by_clause = {
                 "1": {"ProvincialBillReconsideration.valid",
