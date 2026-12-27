@@ -142,6 +142,18 @@ def main() -> None:
             required = required_by_clause.get(row["clause_path"], set())
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: Section 196 clause {row['clause_path']} is missing its clause-specific Commission or commissioner proof set")
+        elif row["section"] == "197":
+            if row["coverage_class"] != "MODELLED":
+                fail(f"line {line}: Section 197 must be MODELLED with clause-specific public-service, political-neutrality and provincial-responsibility proofs")
+            required_by_clause = {
+                "1": {"PublicServiceEmployment.compliant", "section197_public_service_employment", "section197_complete_public_service_employment_is_compliant", "section197_public_service_must_exist_for_republic", "section197_public_service_function_must_follow_national_legislation", "section197_public_service_structure_must_follow_national_legislation", "section197_public_service_must_execute_lawful_policy"},
+                "2": {"PublicServiceEmployment.compliant", "section197_public_service_employment", "section197_employment_conditions_require_national_legislation", "section197_employees_are_entitled_to_fair_pension", "section197_fair_pension_must_be_legislatively_regulated"},
+                "3": {"PublicServicePoliticalNeutralityAndProvincialControl.valid", "section197_political_neutrality_and_provincial_control", "section197_complete_political_neutrality_and_provincial_control_is_valid", "section197_no_employee_favoured_for_political_support", "section197_no_employee_prejudiced_for_political_support"},
+                "4": {"PublicServicePoliticalNeutralityAndProvincialControl.valid", "section197_political_neutrality_and_provincial_control", "section197_complete_political_neutrality_and_provincial_control_is_valid", "section197_provincial_government_responsible_for_recruitment", "section197_provincial_government_responsible_for_appointment", "section197_provincial_government_responsible_for_promotion", "section197_provincial_government_responsible_for_transfer", "section197_provincial_government_responsible_for_dismissal", "section197_provincial_responsibility_is_confined_to_its_administration", "section197_provincial_responsibility_requires_uniform_norms"},
+            }
+            required = required_by_clause.get(row["clause_path"], set())
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 197 clause {row['clause_path']} is missing its public-service or provincial-responsibility proof set")
         elif row["coverage_class"] != "PARTIAL":
             fail(f"line {line}: Chapter 10 records after Section 195 must remain PARTIAL until their own clause review")
         if row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
