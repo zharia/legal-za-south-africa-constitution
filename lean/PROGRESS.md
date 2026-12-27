@@ -11147,3 +11147,10 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 
 - Section 169 passed exact-head workflow 9891 / run 52166244297 on commit eb0e6c49227d474b6829ee5efc6f0730995a167d. All 37 Lean targets compiled; Chapter 8 validated 52 MODELLED / 72 PARTIAL; the generated register/report were reproducible; global totals were 1,282 MODELLED / 338 PARTIAL / 80 UNASSESSED; remediation queue parity passed at 338 PARTIAL.
 - Section 169 is closed at clause level. Section 170 is next, but is an unnumbered operative-text provision, not a numbered audit row. Its existing semantic coverage record is MODELLED; the next work is to strengthen its source-bounded proof witnesses and explicit evidence trace without inventing numbered subclauses.
+
+
+### Section 170 unnumbered operative text strengthened
+
+- Section 170 has no numbered subclauses. Its existing canonical unnumbered text record remains MODELLED; the source-to-model notes now carry an explicit proof trace.
+- Added a negative witness where no Act determines the matter; a negative witness where the court is already within sections 167–169; a positive non-lower-status court witness showing the lower-court prohibition is not universal; and a combined negative witness where a lower-status court attempts both prohibited constitutional subjects. Existing witnesses continue to prove Act-determined ordinary matters and independently prohibit lower-status courts from enquiring into legislation's constitutionality or ruling on the President's conduct.
+- No numbered clause counts change. Section 171 is the next numbered provision after this unnumbered text review.
