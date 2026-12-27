@@ -544,6 +544,49 @@ theorem section128_candidate_outside_textual_class_is_invalid :
   simp [PremierElection.valid, section128_candidate_outside_textual_class,
     section128_valid_premier_election]
 
+/-- The legislature must itself elect the Premier; a purported election
+by another actor does not satisfy section 128(1). -/
+def section128_election_not_by_provincial_legislature : PremierElection :=
+  { section128_valid_premier_election with
+    electedByProvincialLegislature := False }
+
+theorem section128_election_not_by_provincial_legislature_is_invalid :
+    ¬ section128_election_not_by_provincial_legislature.valid := by
+  simp [PremierElection.valid, section128_election_not_by_provincial_legislature,
+    section128_valid_premier_election]
+
+/-- Election from outside the provincial legislature is not an eligible
+Premier election under section 128(1). -/
+def section128_premier_not_from_legislature : PremierElection :=
+  { section128_valid_premier_election with
+    electedFromAmongItsMembers := False }
+
+theorem section128_premier_not_from_legislature_is_invalid :
+    ¬ section128_premier_not_from_legislature.valid := by
+  simp [PremierElection.valid, section128_premier_not_from_legislature,
+    section128_valid_premier_election]
+
+/-- An election outside both the first-sitting and vacancy occasions is
+not authorised by section 128(1). -/
+def section128_election_without_required_occasion : PremierElection :=
+  { section128_valid_premier_election with
+    electionAtFirstSittingAfterProvincialElection := False }
+
+theorem section128_election_without_required_occasion_is_invalid :
+    ¬ section128_election_without_required_occasion.valid := by
+  simp [PremierElection.valid, section128_election_without_required_occasion,
+    section128_valid_premier_election]
+
+/-- The presiding judge must be designated by the Chief Justice. -/
+def section128_election_without_designated_judge : PremierElection :=
+  { section128_valid_premier_election with
+    judgeDesignatedByChiefJusticePresides := False }
+
+theorem section128_election_without_designated_judge_is_invalid :
+    ¬ section128_election_without_designated_judge.valid := by
+  simp [PremierElection.valid, section128_election_without_designated_judge,
+    section128_valid_premier_election]
+
 /-- A Schedule 3 process for electing the National Assembly President may
 itself be valid, but it cannot be substituted for the provincial Premier
 election procedure. -/
