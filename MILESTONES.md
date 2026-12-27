@@ -5659,3 +5659,10 @@ Chapter 13: 112 MODELLED / 0 PARTIAL. Aggregate: 742 MODELLED / 878 PARTIAL / 80
 - Formalised both Section 142 instrument forms: a new provincial constitution and an amendment. The two-thirds threshold is measured against all members, with a non-empty membership denominator and bounded votes; exact-boundary positive witnesses cover both forms, and below-threshold/empty-membership countermodels reject invalid adoption.
 - Promoted the single Section 142 numbered clause to MODELLED and reconciled the proof validator, remediation queue, canonical coverage and generated report. Exact-head CI pending.
 - Expected Chapter 6 totals: 243 MODELLED / 45 PARTIAL. Section 143 is the next unit.
+
+
+## 27 December 2026 — Section 143 model completed
+
+- Formalised the unconditional consistency requirement and both permitted alternative-content categories. Section 1 values, Chapter 3, Schedules 4/5 competence and other constitutional powers are now four distinct constraints, each independently projected; negative witnesses isolate each failure.
+- All eight Section 143 numbered records are MODELLED in the audit and canonical coverage register, removed from the remediation queue, and guarded by per-clause proof requirements. Exact-head CI pending.
+- Expected Chapter 6 totals: 251 MODELLED / 37 PARTIAL. Section 144 is next.
