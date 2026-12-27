@@ -2872,3 +2872,8 @@ Section 176 is being closed across its three numbered clauses. The model separat
 - Section 176 passed exact-head workflow 10016 / run 52171769009. All 37 Lean targets and repository guards passed; all three clauses are MODELLED.
 - Chapter 8 now stands at 78 MODELLED / 46 PARTIAL; global semantic totals are 1,308 MODELLED / 312 PARTIAL / 80 UNASSESSED.
 - The term calculation is independent of remuneration. The Sixth Amendment substitution is the current section 176(1) wording; no later enacted amendment to section 176 is identified in the Seventeenth Amendment. Section 177 is next.
+
+
+## 27 December 2026 — Section 177 active
+
+Section 177 is provisionally modelled across all five audit records: the three alternative JSC grounds, the two-thirds vote of all National Assembly members, mandatory presidential removal after a qualifying resolution, and discretionary suspension only during a pending procedure and on JSC advice. Added positive and negative witnesses for each branch. The audit, validator, coverage and queue are updated; exact-head CI is pending.
