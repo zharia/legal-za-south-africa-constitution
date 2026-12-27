@@ -5680,3 +5680,11 @@ Chapter 13: 112 MODELLED / 0 PARTIAL. Aggregate: 742 MODELLED / 878 PARTIAL / 80
 - Formalised Premier assent/signature, Gazette publication, commencement at publication or a later specified date, conclusive evidentiary status and post-publication Constitutional Court custody. Added negative witnesses for each omitted/invalid stage and retained positive default/later commencement witnesses.
 - All three Section 145 numbered records are MODELLED in the audit and canonical coverage register, removed from the remediation queue, and guarded by clause-specific proof requirements. Exact-head CI pending.
 - Expected Chapter 6 totals: 258 MODELLED / 30 PARTIAL. Section 146 is next; its missing heading in the pinned source remains an explicit defect.
+
+
+## 27 December 2026 — Section 146 model completed
+
+- Formalised the complete Section 146 precedence framework, including all subsection (2) grounds and subsection (2)(c) purposes; typed the three national-uniformity instruments and three protected-interest categories; modelled the two subsection (3) harm routes, NCOP due regard, provincial precedence, delegated-law approval, deemed approval, and the referring-authority reasons duty.
+- Added exact 29/30/31-day boundaries and negative witnesses for missing referral, missing approval, wrong recipient, local-only prejudice, missing national uniformity, and out-of-scope Schedule 4 conflicts.
+- All 22 numbered Section 146 records are MODELLED, queue-cleared and proof-guarded. The absent source heading remains an explicit provenance defect. Exact-head CI pending.
+- Expected Chapter 6 totals: 280 MODELLED / 8 PARTIAL. Section 147 is next.
