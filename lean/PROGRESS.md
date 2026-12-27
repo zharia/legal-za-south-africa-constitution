@@ -10062,3 +10062,10 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - Added extraction theorems and isolated countermodels for borrowing on behalf of another entity and for a future-Council commitment that lacks the specified combined authority capacity. The existing FFC condition remains separately conditional on both enactment of enabling national legislation and recommendations having been made.
 - Updated the four Section 230A audit mappings and strengthened the Chapter 13 validator so these source predicates cannot silently disappear from the audit.
 - The Section 230/230A audit remains MODELLED / HISTORICAL_SOURCE_ONLY. National municipal-finance legislation, factual characterisation of a loan/commitment, FFC process evidence, amendment/commencement currency, precedent and independent legal review remain external. Exact-head CI is the next acceptance gate.
+
+## 27 December 2026 — Section 230A verification and Chonco interpretive refinement
+
+- Exact-head Lean workflow for commit 88533ac5f5a246624a53ea023c31dbe83d4cf811 passed. The Section 230A refinement is therefore verified across Lean compilation, all repository guards and generated coverage checks.
+- Section 84(1) now distinguishes express constitutional/statutory entrustment from the narrow auxiliary-power route: an assigned constitutional/statutory function plus reasonable necessity to fulfil it. Necessity alone and an assigned function without reasonable necessity are rejected by separate countermodels.
+- Chonco [2009] ZACC 25 is integrated at bounded proposition level. The pardon doctrine distinguishes no right to a pardon outcome from the right to a rational, good-faith, lawful, diligent and timely decision; final responsibility remains with the President; preparatory advice is auxiliary, non-binding and bypassable.
+- Section 84 and Section 85 functionary modes are represented as President-alone and collective-with-Cabinet respectively. Both clause audits and the case-law register now link the propositions to Lean declarations. Exact-head CI for the Chonco update remains pending.

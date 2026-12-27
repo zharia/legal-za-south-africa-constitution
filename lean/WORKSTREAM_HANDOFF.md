@@ -2075,3 +2075,13 @@ The Finance.lean model, Section 230A clause audit and Chapter 13 validator have 
 - Added extraction theorems and isolated countermodels for borrowing on behalf of another entity and for a future-Council commitment that lacks the specified combined authority capacity. The existing FFC condition remains separately conditional on both enactment of enabling national legislation and recommendations having been made.
 - Updated the four Section 230A audit mappings and strengthened the Chapter 13 validator so these source predicates cannot silently disappear from the audit.
 - The Section 230/230A audit remains MODELLED / HISTORICAL_SOURCE_ONLY. National municipal-finance legislation, factual characterisation of a loan/commitment, FFC process evidence, amendment/commencement currency, precedent and independent legal review remain external. Exact-head CI is the next acceptance gate.
+
+## 27 December 2026 — Chonco interpretation and current handoff
+
+Current branch: master. Work remains directly on master; no branches or pull requests.
+
+The Section 84(1) model distinguishes express constitutional/statutory entrustment from auxiliary powers reasonably necessary to fulfil a function assigned by the Constitution or legislation. Chonco [2009] ZACC 25 paras 29 and 31–33 supplies the narrow auxiliary-power boundary. Separate countermodels reject necessity without an assigned function and an assigned function without reasonable necessity. The two presidential-capacity assessments remain distinct and optional; subsection (2)'s eleven listed responsibilities do not exhaust subsection (1).
+
+Chonco's bounded Section 84(2)(j) doctrine is formalised: no right to a pardon outcome, but a right to a rational, good-faith, lawful, diligent and timely decision; final responsibility remains with the President; preparatory assistance is auxiliary, recommendations are non-binding and may be bypassed. Section 84 and Section 85 functionary modes are explicitly distinguished as President-alone and collective-with-Cabinet. The case-law register, both clause-audit mappings, validators and generated coverage-report prose are synchronised.
+
+Section 230A's municipal-purpose and legislative/executive-authority refinements passed exact-head CI on commit 88533ac5f5a246624a53ea023c31dbe83d4cf811. The Chonco update is now on master at a new head; exact-head CI remains pending. Section 85 is the next canonical source target. Legal currency remains HISTORICAL_SOURCE_ONLY; statutory implementation, factual application, current-law and amendment/commencement reconciliation, complete precedent review and independent legal review remain open.
