@@ -540,6 +540,20 @@ def main() -> None:
             required = required_by_clause.get(row["clause_path"], set())
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: Section 140 clause {row['clause_path']} is missing its written-decision, countersignature or subordinate-instrument proof coverage")
+        if row["section"] == "141":
+            required = {"ProvincialNoConfidenceMotion.valid",
+                        "section141_no_confidence_requires_majority_of_all_members",
+                        "section141_no_confidence_requires_nonempty_legislature_and_bounded_votes",
+                        "section141_half_membership_vote_is_invalid",
+                        "section141_minimum_majority_vote_is_valid",
+                        "section141_no_confidence_motion_has_exactly_one_constitutional_target",
+                        "section141_council_only_no_confidence_requires_reconstitution",
+                        "section141_premier_no_confidence_requires_premier_and_council_resignation",
+                        "section141_no_confidence_without_target_is_invalid",
+                        "section141_no_confidence_with_both_targets_is_invalid",
+                        "section141_empty_legislature_no_confidence_is_invalid"}
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 141 is missing strict-majority, exclusive-target or no-confidence consequence proof coverage")
         if row["section"] == "121":
             required_by_clause = {
                 "1": {"ProvincialBillReconsideration.valid",
