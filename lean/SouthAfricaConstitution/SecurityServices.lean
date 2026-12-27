@@ -878,7 +878,7 @@ national executive. -/
 theorem section11_clause_198_1_4_source_proof
     (p : NationalSecurityPrinciples) (h : p.compliant) :
     p.subjectToAuthorityOfParliament ∧ p.subjectToAuthorityOfNationalExecutive :=
-  ⟨h.2.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2⟩
+  ⟨h.2.2.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.2⟩
 
 /-- Section 199(1): one defence force, one police service and intelligence
 services established in terms of the Constitution. -/
