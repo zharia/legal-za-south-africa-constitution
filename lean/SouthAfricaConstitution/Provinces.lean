@@ -4167,7 +4167,8 @@ theorem section139_dissolution_effective_after_thirteen_days_is_invalid :
   simp [ProvincialLocalGovernmentIntervention.valid,
     section139_dissolution_effective_after_thirteen_days,
     section139_dissolution_not_set_aside,
-    section139_no_intervention, ProvincialInterventionContinuation.valid]
+    section139_no_intervention, ProvincialInterventionContinuation.valid,
+    Section139RecoveryPlanTrigger]
 
 /-- The model's dissolution-effect boundary is exactly 14 days, not a
 later discretionary interval. -/
@@ -4181,7 +4182,8 @@ theorem section139_dissolution_effective_after_fifteen_days_is_invalid :
   simp [ProvincialLocalGovernmentIntervention.valid,
     section139_dissolution_effective_after_fifteen_days,
     section139_dissolution_not_set_aside,
-    section139_no_intervention, ProvincialInterventionContinuation.valid]
+    section139_no_intervention, ProvincialInterventionContinuation.valid,
+    Section139RecoveryPlanTrigger]
 
 /-- A set-aside flag without either constitutionally authorised actor
 cannot prevent dissolution from taking effect. -/
@@ -4193,10 +4195,11 @@ def section139_dissolution_set_aside_by_unauthorised_actor :
 
 theorem section139_dissolution_set_aside_by_unauthorised_actor_is_invalid :
     ¬ section139_dissolution_set_aside_by_unauthorised_actor.valid := by
-  intro h
-  have hActor := section139_3_set_aside_requires_authorised_actor
-    section139_dissolution_set_aside_by_unauthorised_actor h True.intro True.intro
-  cases hActor
+  simp [ProvincialLocalGovernmentIntervention.valid,
+    section139_dissolution_set_aside_by_unauthorised_actor,
+    section139_dissolution_set_aside_within_14_days,
+    section139_no_intervention, ProvincialInterventionContinuation.valid,
+    Section139RecoveryPlanTrigger]
 
 
 
