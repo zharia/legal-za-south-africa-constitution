@@ -145,6 +145,34 @@ def main() -> None:
                         "section119_committee_cannot_introduce_money_bill"}
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: Section 119 introducer-class and money-Bill restriction proof coverage is missing")
+        if row["section"] == "120":
+            required_by_clause = {
+                "1": {"ProvincialMoneyBillClassification.isMoneyBill",
+                      "section120_money_bill_classification_has_four_express_grounds",
+                      "section120_appropriation_is_money_bill",
+                      "section120_tax_imposition_is_money_bill",
+                      "section120_tax_reduction_or_exemption_is_money_bill",
+                      "section120_direct_charge_is_money_bill",
+                      "section120_no_ground_is_not_money_bill"},
+                "1.1": {"section120_appropriation_is_money_bill"},
+                "1.2": {"section120_tax_imposition_is_money_bill"},
+                "1.3": {"section120_tax_reduction_or_exemption_is_money_bill"},
+                "1.4": {"section120_direct_charge_is_money_bill"},
+                "2": {"section120_ancillary_matter_catalogue_is_closed_and_complete",
+                      "section120_money_bill_must_be_confined_to_permitted_matter",
+                      "section120_each_ancillary_matter_must_be_in_closed_catalogue",
+                      "section120_compliant_money_bill_scope_is_valid",
+                      "section120_other_matter_is_forbidden"},
+                "2.1": {"section120_subordinate_appropriation_is_permitted_ancillary"},
+                "2.2": {"section120_tax_change_is_permitted_ancillary"},
+                "2.3": {"section120_tax_exemption_is_permitted_ancillary"},
+                "2.4": {"section120_direct_charge_is_permitted_ancillary"},
+                "3": {"section120_provincial_act_must_provide_amendment_procedure",
+                      "section120_amendment_procedure_is_mandatory"},
+            }
+            required = required_by_clause.get(row["clause_path"], set())
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 120 clause-specific money-Bill proof coverage is missing")
         if row["section"] == "121":
             required_by_clause = {
                 "1": {"ProvincialBillReconsideration.valid",

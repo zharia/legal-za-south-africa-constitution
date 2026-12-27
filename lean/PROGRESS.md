@@ -10363,3 +10363,14 @@ Next canonical target: Section 106, provincial legislature membership and eligib
 ## 27 December 2026 — Coverage-count reconciliation
 
 A clause-by-clause recount found that Section 114 contains eight audited records, not nine. The previous progress total was therefore one too high. The corrected, source-derived counts are 123 MODELLED / 165 PARTIAL of 288 Chapter 6 numbered records; 921 MODELLED / 658 PARTIAL of 1,579 numbered clauses overall; and 962 MODELLED / 658 PARTIAL / 80 UNASSESSED semantic records. Section 120 remains deliberately PARTIAL. The audit, coverage generator, validators and report have been synchronised to these counts; CI is the acceptance gate.
+
+
+## 27 December 2026 — Section 120 clause-level close-out
+
+- Formalised each of the four independent Section 120(1) money-Bill grounds with isolated positive witnesses and a no-ground negative witness.
+- Proved that the Section 120(2) ancillary catalogue contains exactly four distinct categories; added an explicit membership theorem for each category, a compliant scope witness and a counterexample showing that other matter is forbidden.
+- Proved the Section 120(3) provincial-Act amendment-procedure requirement and a negative witness for an Act omitting that procedure.
+- Upgraded all eleven numbered Section 120 audit records from PARTIAL to MODELLED, with clause-specific declarations, explanations and limits. The Chapter 6 validator now requires the relevant theorem set for every clause path.
+- Chapter 6 now stands at 134 MODELLED / 154 PARTIAL of 288 numbered records. Numbered-clause inventory: 932 MODELLED / 647 PARTIAL of 1,579. Semantic register: 973 MODELLED / 647 PARTIAL / 80 UNASSESSED of 1,700.
+- Section 120 remains HISTORICAL_SOURCE_ONLY. Classification of a real Bill's provisions, whether a matter is legally incidental, and the detailed content/compliance of a provincial amendment procedure remain external legal determinations.
+- Next target: Section 125 onward, beginning with the provincial executive and legislative accountability provisions; continue clause-by-clause and do not promote section-level placeholders to MODELLED status.
