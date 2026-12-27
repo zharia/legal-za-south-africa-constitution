@@ -2598,3 +2598,11 @@ This entry supersedes the earlier Section 130 pending-CI notes.
 - Chapter 7 now stands at 11 MODELLED / 92 PARTIAL. Chapter 6 remains 288/0. Global semantic totals: 1,138 MODELLED / 482 PARTIAL / 80 UNASSESSED; numbered corpus: 1,097/482.
 - Exact-head CI is mandatory before verified closure. Section 153 is next: model the administration/budgeting/planning duty, priority to basic needs, promotion of social/economic development, and participation in both national and provincial development programmes as cumulative but distinct duties.
 - Continue on `master`; no branches or PRs. Preserve `HISTORICAL_SOURCE_ONLY` and the Section 146 missing-heading defect.
+
+
+## 27 December 2026 — Section 153 close-out candidate; Section 154 next
+
+- Section 153's three clause records are MODELLED. The administration/budgeting/planning process, basic-needs priority, social/economic-development purpose, and participation in national and provincial development programmes are separate cumulative duties with positive/negative witnesses.
+- Chapter 7 now stands at 14 MODELLED / 89 PARTIAL. Chapter 6 remains 288/0. Global semantic totals: 1,141 MODELLED / 479 PARTIAL / 80 UNASSESSED; numbered corpus: 1,100/479.
+- Exact-head CI is required before verified closure. Section 154 is next: separate national and provincial government support duties (legislative and other measures, three capacity dimensions) from the conditional draft-legislation publication/representation procedure.
+- Continue on `master`; no branches or PRs. Preserve `HISTORICAL_SOURCE_ONLY` and the Section 146 missing-heading defect.
