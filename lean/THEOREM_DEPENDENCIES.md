@@ -3259,3 +3259,37 @@ consultation with the relevant DPP and representations from the accused,
 complainant and any other person or party the NDPP considers relevant,
 within the specified period. References to Acts are recorded as bounded
 constitutional dependencies; their contents are not audited here.
+
+
+## Section 196 — Public Service Commission
+
+- `section196_requires_single_national_commission`
+- `section196_commission_independence_and_impartiality_are_required`
+- `section196_state_must_assist_and_protect_commission`
+- `section196_interference_with_commission_is_prohibited`
+- `section196_commission_must_promote_section195_values`
+- `section196_commission_must_investigate_monitor_and_evaluate`
+- `section196_commission_must_give_personnel_directions`
+- `section196_commission_must_report_findings_and_compliance`
+- `section196_additional_statutory_powers_require_act_route`
+- `section196_fourteen_member_composition`
+- `section196_appointment_routes`
+- `section196_commissioner_must_meet_woman_or_man_description`
+- `section196_removal_requires_one_of_three_findings`
+- `section196_removal_requires_relevant_legislative_committee_finding`
+- `section196_removal_resolution_requires_majority`
+- `section196_national_removal_resolution_triggers_presidential_duty`
+- `section196_provincial_removal_notification_triggers_presidential_duty`
+- `section196_13_requires_national_legislation`
+
+Section 196's 41 numbered records are mapped to clause-specific proof sets.
+The model distinguishes the single national Commission, its independence,
+the State's assistance/protection duty and non-interference prohibition,
+each listed standing function and the conditional additional-function route,
+accountability and annual reporting, the fourteen-member national/provincial
+composition, both appointment routes and their majority conditions,
+commissioner eligibility and renewable-once tenure, the three alternative
+removal grounds, the relevant committee finding, majority resolution,
+the two mandatory presidential-removal triggers, and the conditional
+provincial exercise authority. References to other Acts remain bounded
+constitutional dependencies; their contents are outside this workstream.
