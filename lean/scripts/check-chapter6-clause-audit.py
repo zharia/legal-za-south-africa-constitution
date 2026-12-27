@@ -73,7 +73,7 @@ def main() -> None:
             fail(f"line {line}: source range outside en/06.md")
         if row["source_file"] != "en/06.md":
             fail(f"line {line}: unexpected source file")
-        expected_class = "MODELLED" if row["section"] in ("103", "104", "105", "106", "107", "108", "109", "110", "111", "112", "113", "114", "115") else "PARTIAL"
+        expected_class = "MODELLED" if row["section"] in ("103", "104", "105", "106", "107", "108", "109", "110", "111", "112", "113", "114", "115", "116", "117", "118") else "PARTIAL"
         if row["coverage_class"] != expected_class:
             fail(f"line {line}: expected {expected_class} for section {row['section']}, found {row['coverage_class']}")
         declarations = [d.strip() for d in row["lean_declarations"].split(";") if d.strip()]
@@ -137,6 +137,54 @@ def main() -> None:
             required = required_by_clause.get(row["clause_path"], set())
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: Section 108 election cycle clause-specific proof coverage is missing")
+        if row["section"] == "116":
+            required_by_clause = {
+                "1": {"section116_internal_arrangements_and_rules_remain_subject_to_constitution",
+                      "section116_legislature_may_control_internal_arrangements_and_rules"},
+                "1.1": {"section116_legislature_may_control_internal_arrangements_and_rules"},
+                "1.2": {"section116_rules_must_give_due_regard_to_democracy_accountability_and_openness"},
+                "2": {"section116_rules_must_provide_for_all_committee_attributes",
+                      "section116_minority_parties_must_be_enabled_to_participate",
+                      "section116_each_represented_party_must_receive_proportional_support",
+                      "section116_largest_opposition_party_leader_is_recognised"},
+                "2.1": {"section116_rules_must_provide_for_all_committee_attributes"},
+                "2.2": {"section116_minority_parties_must_be_enabled_to_participate"},
+                "2.3": {"section116_each_represented_party_must_receive_proportional_support"},
+                "2.4": {"section116_largest_opposition_party_leader_is_recognised"},
+            }
+            required = required_by_clause.get(row["clause_path"], set())
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 116 procedural-autonomy or mandatory-rules proof coverage is missing")
+        if row["section"] == "117":
+            required_by_clause = {
+                "1": {"section117_immunity_applies_to_members_and_permanent_delegates",
+                      "section117_members_and_permanent_delegates_have_protected_speech",
+                      "section117_immunity_covers_enumerated_liabilities_and_material"},
+                "1.1": {"section117_members_and_permanent_delegates_have_protected_speech"},
+                "1.2": {"section117_immunity_covers_enumerated_liabilities_and_material"},
+                "1.2.1": {"section117_immunity_covers_enumerated_liabilities_and_material"},
+                "1.2.2": {"section117_immunity_covers_enumerated_liabilities_and_material"},
+                "2": {"section117_other_privileges_may_be_prescribed_by_national_law"},
+                "3": {"section117_member_remuneration_is_direct_charge_on_provincial_revenue"},
+            }
+            required = required_by_clause.get(row["clause_path"], set())
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 117 privilege, immunity or remuneration proof coverage is missing")
+        if row["section"] == "118":
+            required_by_clause = {
+                "1": {"section118_legislature_must_facilitate_public_involvement",
+                      "section118_legislative_business_and_sittings_must_be_open_to_public"},
+                "1.1": {"section118_legislature_must_facilitate_public_involvement",
+                        "doctors_for_life_provincial_legislature_requires_meaningful_opportunity"},
+                "1.2": {"section118_legislative_business_and_sittings_must_be_open_to_public",
+                        "section118_reasonable_access_and_security_measures_are_permitted"},
+                "1.2.1": {"section118_reasonable_access_and_security_measures_are_permitted"},
+                "1.2.2": {"section118_reasonable_access_and_security_measures_are_permitted"},
+                "2": {"section118_committee_public_exclusion_requires_justification"},
+            }
+            required = required_by_clause.get(row["clause_path"], set())
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 118 public-involvement, openness or exclusion proof coverage is missing")
         if row["section"] == "113":
             required = {"PermanentDelegateParticipation.valid",
                         "section113_permanent_delegates_may_attend_and_speak_but_not_vote",
@@ -325,7 +373,7 @@ def main() -> None:
 
     if seen != set(index_by_key):
         fail("audit does not cover the exact indexed Chapter 6 clause set")
-    print("Validated all 288 Chapter 6 clauses: 87 modelled (Sections 103–115), 201 partial; historical-source-only.")
+    print("Validated all 288 Chapter 6 clauses: 108 modelled (Sections 103–118), 180 partial; historical-source-only.")
 
 
 if __name__ == "__main__":

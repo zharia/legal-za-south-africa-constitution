@@ -10336,3 +10336,13 @@ Next canonical target: Section 106, provincial legislature membership and eligib
 - Chapter 6 now stands at 87 MODELLED / 201 PARTIAL of 288 numbered records. Aggregate numbered-clause inventory: 885 MODELLED / 694 PARTIAL (1,579 clauses). The semantic register has 926 MODELLED / 694 PARTIAL / 80 UNASSESSED records (1,700 total).
 - Sections 113–115 remain HISTORICAL_SOURCE_ONLY. The models do not decide a particular delegate's status, the design or adequacy of accountability/oversight mechanisms, the validity or relevance of a particular summons/report, the exercise of coercive powers, or whether a particular person is interested for public-input purposes.
 - Next target: Section 116 (internal arrangements, business rules, committee structure, minority participation and proportional assistance), then Sections 117–118.
+
+
+## 27 December 2026 — Sections 116–118 close-out
+
+- Section 116 is MODELLED across eight numbered records: constitutional subordination of internal arrangements/rules; procedural autonomy; five separate due-regard considerations; committee establishment/composition/powers/functions/procedures/duration; democratic minority participation; proportional financial and administrative support; and recognition of the largest opposition party's leader.
+- Section 117 is MODELLED across seven numbered records: freedom of speech subject to rules; immunity for members and permanent delegates; distinct civil/criminal proceedings, arrest, imprisonment and damages protections; three protected-material categories and derivative disclosures; possible additional national-law privileges; and direct Provincial Revenue Fund charges for remuneration.
+- Section 118 is MODELLED across six numbered records: public-involvement facilitation; open legislative and committee sittings; reasonable public/media access and security measures; and the two-part reasonableness/open-democratic-society test for committee exclusion. The Doctors for Life meaningful-opportunity floor is recorded as a doctrinal overlay, not as enacted text.
+- Chapter 6 now stands at 108 MODELLED / 180 PARTIAL of 288 numbered records. Aggregate numbered-clause inventory: 906 MODELLED / 673 PARTIAL (1,579 clauses). The semantic register has 947 MODELLED / 673 PARTIAL / 80 UNASSESSED records (1,700 total).
+- These sections remain HISTORICAL_SOURCE_ONLY. The models do not assess the adequacy of particular rules, committee structures, oversight mechanisms, public-participation processes, access restrictions or immunity claims.
+- Next target: Sections 119–120 (provincial money Bills), then Sections 121–124 (assent, challenge, publication and custody).
