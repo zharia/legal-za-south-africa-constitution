@@ -2665,6 +2665,11 @@ theorem section156_valid_competence_permits_bylaw_administration :
     section156_schedule4_part_b_competence
     section156_schedule4_part_b_competence_is_valid
 
+theorem section156_schedule4_competence_permits_incidental_power :
+    section156_schedule4_part_b_competence.mayExerciseIncidentalPower := by
+  simp [MunicipalCompetence.mayExerciseIncidentalPower,
+    MunicipalCompetence.valid, section156_schedule4_part_b_competence]
+
 /-- Section 156(3): a by-law conflicting with operative higher-sphere
 legislation is invalid. -/
 theorem section156_3_conflicting_bylaw_is_invalid_while_higher_law_operates
