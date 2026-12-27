@@ -4834,7 +4834,11 @@ theorem section139_dissolution_requires_immediate_notice_and_conditional_14_day_
     (¬ i.dissolutionSetAsideWithin14Days →
       i.dissolutionTakesEffect ∧ i.daysFromMunicipalCouncilReceiptUntilDissolutionEffective = 14) := by
   rcases h with ⟨_, _, _, _, _, hNotice, _, _, _, _, _, _, _⟩
-  exact hNotice hDissolve
+  rcases hNotice hDissolve with
+    ⟨hImmediate, _, hCabinet, hLegislature, hNCOP, hReceipt,
+      hExceptional, hActors, hSetAside, hEffect⟩
+  exact ⟨hImmediate, hCabinet, hLegislature, hNCOP, hReceipt,
+    hExceptional, hActors, hSetAside, hEffect⟩
 
 /-- Stable amendment-baseline theorem name retained for source-marker
 traceability. The conclusion now includes the constitutionally correct
@@ -4937,7 +4941,9 @@ theorem section139_budget_failure_requires_mandatory_intervention
       i.budgetInterventionAdministratorUntilNewCouncil ∧
       i.temporaryBudgetOrRevenueMeasuresApproved) := by
   rcases h with ⟨_, _, _, _, _, _, hBudgetRule, _, _, _, _, _, _⟩
-  exact hBudgetRule hBudget
+  rcases hBudgetRule hBudget with ⟨hMandatory, hSteps, hDissolution⟩
+  exact ⟨hMandatory, hSteps, fun hDissolves =>
+    ⟨(hDissolution hDissolves).1, (hDissolution hDissolves).2.1⟩⟩
 
 theorem section139_municipal_obligation_source_is_constitution_or_legislation
     (i : ProvincialLocalGovernmentIntervention) :
@@ -4986,9 +4992,8 @@ theorem section139_4_temporary_measures_must_provide_for_continued_functioning
     (hBudget : i.budgetOrRevenueApprovalFailure)
     (hDissolves : i.budgetInterventionDissolvesCouncil) :
     i.temporaryBudgetOrRevenueMeasuresProvideForContinuedFunctioning := by
-  rcases section139_budget_failure_requires_mandatory_intervention
-    i h hBudget with ⟨_, _, hDissolution⟩
-  exact (hDissolution hDissolves).2.2
+  rcases h with ⟨_, _, _, _, _, _, hBudgetRule, _, _, _, _, _, _⟩
+  exact ((hBudgetRule hBudget).2.2 hDissolves).2.2
 
 theorem section139_4_dissolution_requires_administrator_and_temporary_measures
     (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
@@ -5068,7 +5073,8 @@ theorem section139_financial_crisis_or_admitted_inability_requires_recovery_plan
     i.recoveryPlanImposed ∧ i.recoveryPlanPreparedUnderNationalLaw ∧
       i.recoveryPlanBindsOnlyToExtentNecessary := by
   rcases h with ⟨_, _, _, _, _, _, _, hCrisisRule, _, _, _, _, _⟩
-  exact hCrisisRule hCrisis
+  rcases hCrisisRule hCrisis with ⟨hImposed, _, hPrepared, hBound⟩
+  exact ⟨hImposed, hPrepared, hBound⟩
 
 /-- Section 139(5)(b): the dissolution route carries the administrator
 and temporary-budget/revenue/other-measures requirements once the exact
@@ -5090,7 +5096,9 @@ theorem section139_recovery_plan_dissolution_requires_follow_on_measures
       i.recoveryPlanAdministratorUntilNewCouncil ∧
       i.recoveryPlanTemporaryBudgetOrRevenueOrOtherMeasuresApproved := by
   rcases h with ⟨_, _, _, _, _, _, _, _, hRecoveryRules, _, _, _, _⟩
-  exact hRecoveryRules.1 hTrigger
+  rcases hRecoveryRules.1 hTrigger with
+    ⟨hDissolved, hAdministrator, hMeasures, _⟩
+  exact ⟨hDissolved, hAdministrator, hMeasures⟩
 
 /-- Section 139(5)(c) cannot be used as an alternative to the
 mandatory dissolution route where the Council cannot or does not approve
@@ -5298,7 +5306,11 @@ theorem section139_recovery_plan_requires_notice_within_seven_days
     i.subsection4Or5NoticeToProvincialLegislatureDays ≤ 7 ∧
     i.subsection4Or5NoticeToNCOPDays ≤ 7 := by
   rcases h with ⟨_, _, _, _, _, _, _, _, _, hNotice, _, _, _⟩
-  exact hNotice hTrigger
+  rcases hNotice hTrigger with
+    ⟨hWithin, _, hCabinet, hLegislature, hNCOP,
+      hCabinetDays, hLegislatureDays, hNCOPDays⟩
+  exact ⟨hWithin, hCabinet, hLegislature, hNCOP,
+    hCabinetDays, hLegislatureDays, hNCOPDays⟩
 
 /-- Section 139(6) requires the subsection (4)/(5) notice to be written. -/
 theorem section139_6_notice_must_be_written
