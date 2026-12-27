@@ -182,6 +182,21 @@ def main() -> None:
         "MunicipalCouncilPrivilegeFramework.authorised",
         "ResidualLocalGovernmentLegislation.authorisedPrescription",
     ])
+    require("SouthAfricaConstitution/Judiciary.lean", [
+        "Section173Court",
+        "Section173Authority.valid",
+        "Section173Authority.exerciseCompliant",
+        "section173_authority_is_limited_to_three_named_courts",
+        "section173_process_regulation_requires_interests_of_justice",
+        "section173_common_law_development_requires_interests_of_justice",
+        "section173_constitutional_court_has_inherent_authority",
+        "section173_supreme_court_of_appeal_has_inherent_authority",
+        "section173_high_court_has_inherent_authority",
+        "section173_process_regulation_with_justice_is_compliant",
+        "section173_common_law_development_with_justice_is_compliant",
+        "section173_process_regulation_without_justice_is_invalid",
+        "section173_common_law_development_without_justice_is_invalid",
+    ])
 
     parliament = (ROOT / "SouthAfricaConstitution/Parliament.lean").read_text(encoding="utf-8")
     if "signedOriginalEntrustedToPresident" in parliament or "presidentKeepsOriginalSafely" in parliament:
