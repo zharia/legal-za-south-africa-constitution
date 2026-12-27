@@ -2565,3 +2565,12 @@ This entry supersedes the earlier Section 130 pending-CI notes.
 - Expected totals: Chapter 6 280/8; numbered corpus 1,078/501; semantic register 1,119/501/80. Exact-head CI is required before verified closure.
 - Section 147 is next. Audit its Schedule 4 provincial-constitution conflict rule and ensure it does not conflate constitutional conflicts with ordinary legislative conflicts governed by Section 146.
 - Continue on `master`; no branches or PRs. Preserve `HISTORICAL_SOURCE_ONLY` and all explicit source-structure defects.
+
+
+## 27 December 2026 — Section 147 close-out candidate; Section 148 next
+
+- All five Section 147 records are MODELLED and removed from the remediation queue. The model preserves four distinct routes: constitutionally required/envisaged national legislation, section 44(2) intervention against a provincial constitution, Section 146 conditions for Schedule 4 constitutional conflicts, and section 44(2) priority in Schedule 5 provincial-legislation conflicts.
+- Positive and negative witnesses distinguish the routes and prevent Schedule 5 status alone from triggering section 44(2) priority or a Schedule 4 constitutional conflict from bypassing Section 146.
+- Expected totals: Chapter 6 285/3; numbered corpus 1,083/496; semantic register 1,124/496/80. Exact-head CI is mandatory.
+- Section 148 is next. The existing `ConflictResolutionPrinciples` model should be audited for the precise condition: the dispute must concern a conflict between national and provincial law/constitution and the court must be unable to resolve that conflict. Do not extend national precedence to unrelated unresolved disputes.
+- Continue on `master`; no branches or PRs. Preserve `HISTORICAL_SOURCE_ONLY` and source provenance limitations.
