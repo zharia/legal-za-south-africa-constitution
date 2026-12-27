@@ -146,6 +146,22 @@ def main() -> None:
             required = required_by_clause.get(row["clause_path"], set())
             if not required.issubset(set(declarations)):
                 fail("Section 167 clause is missing its jurisdiction, exclusive-power, confirmation or direct-route proof set")
+        elif row["section"] == "168":
+            if row["coverage_class"] != "MODELLED":
+                fail("Section 168 must carry clause-specific SCA composition and jurisdiction proofs")
+            required_by_clause = {
+                "1": {"SupremeCourtOfAppealComposition.valid", "section168_sca_composition_is_statutorily_determined", "section168_valid_sca_composition_is_valid", "section168_sca_requires_president", "section168_sca_requires_deputy_president", "section168_sca_total_judges_must_be_statutorily_determined"},
+                "2": {"SupremeCourtOfAppealComposition.valid", "section168_sca_composition_is_statutorily_determined", "section168_valid_sca_composition_is_valid", "section168_sca_panel_size_must_be_statutorily_determined"},
+                "3": {"SupremeCourtOfAppealJurisdiction.withinPower", "section168_sca_appellate_jurisdiction", "section168_ordinary_high_court_appeal_is_within_power", "section168_connected_issue_from_qualifying_appeal_is_within_power", "section168_statutory_referral_is_a_separate_route", "section168_unreferred_other_matter_is_outside_power"},
+                "3.1": {"section168_ordinary_high_court_appeal_is_within_power", "section168_labour_or_competition_is_not_a_blanket_exclusion", "section168_labour_or_competition_is_excluded_to_act_defined_extent", "section168_appeal_from_non_qualifying_court_is_invalid"},
+                "3.2": {"section168_sca_appellate_jurisdiction", "section168_ordinary_high_court_appeal_is_within_power", "section168_connected_issue_from_qualifying_appeal_is_within_power", "section168_statutory_referral_is_a_separate_route", "section168_unreferred_other_matter_is_outside_power"},
+                "3.2.1": {"section168_ordinary_high_court_appeal_is_within_power", "section168_appeal_from_non_qualifying_court_is_invalid", "section168_labour_or_competition_is_not_a_blanket_exclusion", "section168_labour_or_competition_is_excluded_to_act_defined_extent"},
+                "3.2.2": {"section168_connected_issue_from_qualifying_appeal_is_within_power", "section168_connected_issue_from_non_qualifying_court_is_invalid", "section168_connected_labour_issue_excluded_by_act_is_invalid"},
+                "3.2.3": {"section168_statutory_referral_is_a_separate_route", "section168_unreferred_other_matter_is_outside_power"},
+            }
+            required = required_by_clause.get(row["clause_path"], set())
+            if not required.issubset(set(declarations)):
+                fail("Section 168 clause is missing its statutory composition, source-court or referral proof set")
         elif row["coverage_class"] != "PARTIAL":
             fail("Later Chapter 8 records must remain PARTIAL until doctrinal review")
         if row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
