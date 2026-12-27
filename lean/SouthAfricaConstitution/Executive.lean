@@ -2327,6 +2327,17 @@ theorem section94_all_outgoing_officeholders_remain_competent_is_valid :
   simp [ExecutiveContinuityAfterElection.valid,
     section94_all_outgoing_officeholders_remain_competent]
 
+/-- Compatibility name retained by the canonical clause-audit index:
+the executive officeholder set is exactly the Cabinet, Deputy President,
+Ministers and Deputy Ministers enumerated by section 94. -/
+def section94_all_outgoing_executive_remains_competent :
+    ExecutiveContinuityAfterElection :=
+  section94_all_outgoing_officeholders_remain_competent
+
+theorem section94_all_outgoing_executive_remains_competent_is_valid :
+    section94_all_outgoing_executive_remains_competent.valid :=
+  section94_all_outgoing_officeholders_remain_competent_is_valid
+
 /-- Validity extracts all four continuation guarantees together. -/
 theorem section94_all_four_categories_remain_competent
     (c : ExecutiveContinuityAfterElection) (h : c.valid)
