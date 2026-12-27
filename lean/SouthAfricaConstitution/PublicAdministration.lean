@@ -619,9 +619,6 @@ theorem section196_13_authority_does_not_compel_exercise :
   simp [PublicServiceCommissionProvincialExercise.valid,
     section196_13_authorised_but_not_exercised]
 
-/-- Section 197(3)–(4): political viewpoint is not a lawful basis for
-favour or prejudice; provinces manage their administrations' personnel
-within uniform public-service norms and standards. -/
 /-- Section 197(3)–(4): political favour and prejudice are separate
 prohibitions. Provincial responsibility is decomposed across the five
 listed personnel actions and confined to members of the province's own
