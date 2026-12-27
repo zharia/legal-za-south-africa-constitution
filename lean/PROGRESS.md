@@ -10616,3 +10616,10 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 ### Section 133 subparagraph-to-source mapping correction
 
 - Workflow 9330 / run 52138287761 exposed a source mapping defect rather than a missing theorem: the provincial-constitution conditionality witnesses had been recorded under 133(3)(b), while the source places them in 133(3)(a); the reporting obligation is 133(3)(b). Moved the proof references and corrected the clause assessments/gaps for both rows, then reconciled both queue entries. Commits `fec3cdfdc99b773208c3469de16f424486168aa1` and `77ef00e547eab56f357b4a8e62e3654edd41d7a6`. Exact-head CI required.
+
+
+## 27 December 2026 — Section 139 intervention semantics refined
+
+- Review of the pinned Section 139 text found two precision issues worth resolving before clause closure. The jurisdictional trigger now carries an explicit closed source type distinguishing an executive obligation under the Constitution from one under legislation; the model no longer leaves that source implicit.
+- Section 139(4) now distinguishes the provincial executive's mandatory duty to take appropriate steps to secure budget/revenue approval from the eventual outcome of whether the Municipal Council approves those measures. The latter is no longer a precondition of validity. Where dissolution is chosen, the administrator and temporary budget/revenue measures remain mandatory. Added a countermodel rejecting failure to take appropriate steps even where dissolution is not selected.
+- Added the new source and budget proof references to the clause audit and remediation queue, and proof-set enforcement for the affected Section 139 clauses. Commit `f0933a3e28146f2c9987294400380b62c6cdc44b`; exact-head CI pending. Section 139 remains PARTIAL.
