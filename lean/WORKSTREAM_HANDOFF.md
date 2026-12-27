@@ -2747,3 +2747,12 @@ This entry supersedes the earlier Section 130 pending-CI notes.
 - Section 167 is now active. The existing model covers composition and minimum panel, highest-court/jurisdiction routes, exclusive jurisdiction, final constitutional decisions, invalidity-order confirmation, mandatory direct access/appeal routes and the inclusive constitutional-matter definition. Added concrete positive/negative witnesses for the constitutional and other-matter jurisdiction routes, each missing other-matter threshold, direct access and appeal, their interests-of-justice and leave conditions, mandatory rule routes, exclusivity, confirmation for each specified court source, and the three inclusive-definition examples plus a non-exhaustiveness witness.
 - Section 167 has 17 numbered audit records. Keep them PARTIAL until clause-specific proof requirements and positive/negative traces are recorded, then reconcile canonical coverage, remediation queue, generator/report and global totals before exact-head CI.
 - Continue directly on master; no branches or PRs. All source records remain HISTORICAL_SOURCE_ONLY; current-law and amendment/commencement verification remain separate.
+
+
+## 27 December 2026 — Section 167 formalised; integrated verification pending
+
+- Section 166 is verified and closed by workflow 9844 / run 52164466473. Section 167 now has all **20** numbered audit rows MODELLED (correction: earlier planning notes incorrectly said 17).
+- The Section 167 proof set covers composition and the eight-judge minimum; the constitutional-matter route and the cumulative other-matter leave/arguability/general-public-importance/ought conditions; all six exclusive-jurisdiction categories and exclusivity; final decisions on Acts/provincial Acts/Presidential conduct; confirmation before force for each specified lower-court invalidity order; both mandatory direct routes and their separate interests-of-justice/leave conditions; and the inclusive, non-exhaustive constitutional-matter definition.
+- Canonical coverage and remediation queue are reconciled. Provisional totals: Chapter 8 32 MODELLED / 92 PARTIAL; numbered corpus 1,221 MODELLED / 358 PARTIAL; semantic register 1,262 MODELLED / 358 PARTIAL / 80 UNASSESSED.
+- The first integrated run built all 37 Lean targets and passed the Chapter 8 validator but found the generated coverage report stale. The exact report output has now been installed; fresh exact-head CI must pass before Section 167 is verified and Section 168 begins.
+- Continue on master, no branches or PRs. Preserve HISTORICAL_SOURCE_ONLY.
