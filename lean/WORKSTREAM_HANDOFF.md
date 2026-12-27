@@ -2489,3 +2489,9 @@ This entry supersedes the earlier Section 130 pending-CI notes.
 - Updated counts: Chapter 6 232 MODELLED / 56 PARTIAL; numbered corpus 1,030 MODELLED / 549 PARTIAL; semantic register 1,071 MODELLED / 549 PARTIAL / 80 UNASSESSED. Chapters 5–13 retain 502 PARTIAL numbered records.
 - Section 140 is the next active unit. Continue clause-by-clause, preserve source defects explicitly, and do not change HISTORICAL_SOURCE_ONLY or imply current-law currency. Section 146 remains a missing heading in the pinned English source and must not be reconstructed from the Lean model.
 - Continue directly on master, no branches or PRs.
+
+
+### Section 139 final verification; Section 140 active
+
+- Workflow 9495 / run 52150223035 passed exact-head CI after canonical coverage/report reconciliation. It built all 37 Lean targets, validated Chapter 6 at 232 MODELLED / 56 PARTIAL, reproduced all 1,943 clause-register records, validated 243 section records and 1,700 clause/text records, confirmed semantic totals 1,071/549/80, and passed exact remediation-queue parity and report reproducibility.
+- Section 139 is fully closed at clause level (36/36 MODELLED). Section 140 is the active task; continue by correcting any semantic overreach before promoting its eight audit records.
