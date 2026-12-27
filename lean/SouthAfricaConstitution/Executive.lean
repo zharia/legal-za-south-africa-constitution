@@ -412,6 +412,46 @@ def section86_schedule3_presidential_single_candidate_process :
     Schedule3SingleCandidateElection.valid,
     section86_schedule3_presidential_single_candidate_process]
 
+/-- A concrete contested presidential election exercises Schedule 3 Part A's
+secret-ballot, one-vote, majority-declaration branch. The single-candidate
+and contested branches remain mutually exclusive. -/
+def section86_schedule3_presidential_contested_process :
+    Schedule3ElectionProcess :=
+  { section86_schedule3_presidential_single_candidate_process with
+    candidateCount := 2
+    singleCandidateElection := none
+    contestedElection := some {
+      candidateCount := 2
+      secretBallotWhenMultipleCandidates := True
+      oneVotePerMemberOrRepresentedProvince := True
+      votesForWinner := 2
+      votesCast := 3
+      winnerReceivesMajority := True
+      presidingPersonDeclaresMajorityWinnerElected := True
+      lowestCandidateHasFewestVotes := False
+      lowestCandidateEliminatedIfNoMajority := False
+      candidateCountAfterElimination := 0
+      tieForLowestExists := False
+      tieForLowestResolvedBySeparateVote := False
+      separateVoteRepeatedUntilEliminationDetermined := False
+      finalTieBetweenTwoCandidates := False
+      furtherMeetingHeld := False
+      finalTieFurtherMeetingWithinDays := 0
+      furtherMeetingTimeDeterminedByPresidingOfficer := False
+      furtherMeetingUsesProcedureAsFirstMeeting := False
+    } }
+
+theorem section86_schedule3_presidential_contested_process_is_valid :
+    section86_schedule3_presidential_contested_process.valid := by
+  simp [Schedule3ElectionProcess.valid,
+    Schedule3NominationFormalities.valid,
+    Schedule3NominationFormalities.signatureRouteValid,
+    Schedule3CoveredElection.forum,
+    ElectionNomination.valid,
+    ConstitutionalOfficeElection.valid,
+    section86_schedule3_presidential_contested_process,
+    section86_schedule3_presidential_single_candidate_process]
+
 /-- Schedule 3 Part A item 9: the Chief Justice's rules cover meeting
 procedure, presiding/assistance duties, nomination forms and voting, and
 must be made known as the Chief Justice determines. -/
@@ -2929,6 +2969,21 @@ theorem section86_first_sitting_election_is_valid :
   simp [PresidentialElection.valid,
     section86_first_sitting_election_witness,
     section86_schedule3_presidential_process_is_valid,
+    section86_schedule3_presidential_rules_are_valid]
+
+/-- A contested election at the Assembly's first sitting also satisfies the
+Section 86 requirements, using the contested Schedule 3 Part A branch. -/
+def section86_first_sitting_contested_election_witness :
+    PresidentialElection :=
+  { section86_first_sitting_election_witness with
+    schedule3Process := section86_schedule3_presidential_contested_process }
+
+theorem section86_first_sitting_contested_election_witness_is_valid :
+    section86_first_sitting_contested_election_witness.valid := by
+  simp [PresidentialElection.valid,
+    section86_first_sitting_contested_election_witness,
+    section86_first_sitting_election_witness,
+    section86_schedule3_presidential_contested_process_is_valid,
     section86_schedule3_presidential_rules_are_valid]
 
 /-- Section 87: assumption of office is required within five days and
