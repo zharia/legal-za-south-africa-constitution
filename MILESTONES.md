@@ -5616,3 +5616,10 @@ Chapter 13: 112 MODELLED / 0 PARTIAL. Aggregate: 742 MODELLED / 878 PARTIAL / 80
 ### Section 139 amendment-baseline marker correction
 
 - Workflow 9477 built all 37 Lean targets and passed the clause audit, then correctly caught a stale amendment-register source marker for the decomposed recovery-plan trigger. Updated the guard to track the new trigger and explicit notice/receipt/purpose predicates. Exact-head CI pending.
+
+
+## 27 December 2026 — Section 139 closed; Section 140 active
+
+- Section 139 passed exact-head workflow 9483 / run 52149475051; all 37 Lean targets and all repository guards passed. Its 36 numbered clause records are MODELLED.
+- Chapter 6 now stands at 232 MODELLED / 56 PARTIAL; the numbered corpus at 1,030 MODELLED / 549 PARTIAL; the semantic register at 1,071 MODELLED / 549 PARTIAL / 80 UNASSESSED. Chapters 5–13 retain 502 PARTIAL numbered records.
+- Section 140 is the next active formalisation target. All records remain HISTORICAL_SOURCE_ONLY; source defects, including the missing Section 146 heading, remain explicit.
