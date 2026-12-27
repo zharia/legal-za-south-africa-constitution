@@ -792,6 +792,68 @@ theorem section170_lower_court_cannot_rule_on_presidential_conduct_constitutiona
   simp [OtherCourtJurisdiction.withinPower,
     section170_lower_court_attempts_presidential_conduct_constitutionality]
 
+/-- A court outside sections 167–169 cannot derive this residual
+jurisdiction merely from the subject-matter label: an Act of Parliament
+must determine the matter. -/
+def section170_other_court_without_act_determined_matter :
+    OtherCourtJurisdiction where
+  courtOutsideSections167To169 := True
+  matterDeterminedByActOfParliament := False
+  courtBelowHighCourtStatus := False
+  enquiresIntoConstitutionalityOfLegislation := False
+  rulesOnConstitutionalityOfPresidentialConduct := False
+
+theorem section170_other_court_without_act_determined_matter_is_invalid :
+    ¬ section170_other_court_without_act_determined_matter.withinPower := by
+  simp [OtherCourtJurisdiction.withinPower,
+    section170_other_court_without_act_determined_matter]
+
+/-- The residual section 170 route does not duplicate the jurisdiction
+assigned by sections 167–169. -/
+def section170_court_within_sections167_to169 :
+    OtherCourtJurisdiction where
+  courtOutsideSections167To169 := False
+  matterDeterminedByActOfParliament := True
+  courtBelowHighCourtStatus := False
+  enquiresIntoConstitutionalityOfLegislation := False
+  rulesOnConstitutionalityOfPresidentialConduct := False
+
+theorem section170_court_within_sections167_to169_is_outside_residual_route :
+    ¬ section170_court_within_sections167To169.withinPower := by
+  simp [OtherCourtJurisdiction.withinPower,
+    section170_court_within_sections167To169]
+
+/-- The constitutional prohibition is specifically attached to courts
+below High Court status, not every court using the residual Act-defined
+jurisdiction route. -/
+def section170_non_lower_status_court_act_determined_matter :
+    OtherCourtJurisdiction where
+  courtOutsideSections167To169 := True
+  matterDeterminedByActOfParliament := True
+  courtBelowHighCourtStatus := False
+  enquiresIntoConstitutionalityOfLegislation := True
+  rulesOnConstitutionalityOfPresidentialConduct := True
+
+theorem section170_lower_status_prohibition_is_not_universal :
+    section170_non_lower_status_court_act_determined_matter.withinPower := by
+  simp [OtherCourtJurisdiction.withinPower,
+    section170_non_lower_status_court_act_determined_matter]
+
+/-- Both prohibited constitutional subjects remain independently barred
+when raised together before a lower-status court. -/
+def section170_lower_court_attempts_both_constitutionality_questions :
+    OtherCourtJurisdiction where
+  courtOutsideSections167To169 := True
+  matterDeterminedByActOfParliament := True
+  courtBelowHighCourtStatus := True
+  enquiresIntoConstitutionalityOfLegislation := True
+  rulesOnConstitutionalityOfPresidentialConduct := True
+
+theorem section170_lower_court_cannot_decide_both_constitutionality_questions :
+    ¬ section170_lower_court_attempts_both_constitutionality_questions.withinPower := by
+  simp [OtherCourtJurisdiction.withinPower,
+    section170_lower_court_attempts_both_constitutionality_questions]
+
 /-- Section 172: constitutional invalidity is mandatory to the extent of
 inconsistency; just-and-equitable remedial orders are discretionary. -/
 structure ConstitutionalMatterRemedy where
