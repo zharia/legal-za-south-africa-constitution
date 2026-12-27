@@ -1149,6 +1149,21 @@ theorem section91_leader_of_government_business_is_cabinet_member
   rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, hMember, ..⟩
   exact hMember
 
+/-- The Deputy President's assistance is a mandatory Cabinet duty. -/
+theorem section91_deputy_president_must_assist
+    (c : Section91Cabinet) (h : c.valid) :
+    c.deputyPresidentAssistsPresidentInGovernmentFunctions := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, hAssists, _, _⟩
+  exact hAssists
+
+/-- The two-Minister ceiling applies only to Ministers selected from outside
+the Assembly, not to the Assembly-selected group. -/
+theorem section91_outside_minister_ceiling
+    (c : Section91Cabinet) (h : c.valid) :
+    c.ministersSelectedFromOutsideAssembly ≤ 2 := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hCeiling⟩
+  exact hCeiling
+
 def section91_ministers_not_in_cabinet_countermodel : Section91Cabinet :=
   { section91_unbounded_assembly_minister_witness 0 with
     ministersAreCabinetMembers := False }

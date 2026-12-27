@@ -65,7 +65,7 @@ def main() -> None:
             fail(f"line {line}: source range outside en/05.md")
         if row["source_file"] != "en/05.md":
             fail(f"line {line}: unexpected source file")
-        expected_class = "MODELLED" if row["section"] in ("83", "84", "85", "86", "87", "88", "89", "90") else "PARTIAL"
+        expected_class = "MODELLED" if row["section"] in ("83", "84", "85", "86", "87", "88", "89", "90", "91") else "PARTIAL"
         if row["coverage_class"] != expected_class:
             fail(f"line {line}: expected {expected_class} for section {row['section']}, found {row['coverage_class']}")
         if row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
@@ -309,6 +309,32 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: Section 90 must preserve all four succession tiers, activation triggers, Speaker endpoint and oath-reuse rules")
+        elif row["section"] == "91":
+            required = {
+                "CabinetComposition", "CabinetComposition.valid",
+                "Section91Cabinet", "Section91Cabinet.valid",
+                "section91_cabinet_membership_is_explicit",
+                "section91_presidential_appointment_and_assignment_are_distinct",
+                "section91_deputy_president_eligibility_is_separate",
+                "section91_unbounded_assembly_minister_witness",
+                "section91_any_assembly_minister_count_is_permitted",
+                "section91_two_outside_ministers_witness",
+                "section91_two_outside_ministers_is_valid",
+                "section91_three_outside_ministers_countermodel",
+                "section91_three_outside_ministers_is_invalid",
+                "section91_minister_count_is_partitioned",
+                "section91_presidential_dismissal_authority_is_explicit",
+                "section91_leader_of_government_business_is_cabinet_member",
+                "section91_deputy_president_must_assist",
+                "section91_outside_minister_ceiling",
+                "section91_at_most_two_ministers_from_outside_assembly",
+                "section91_three_ministers_two_inside_one_outside_is_valid",
+                "section91_unreconciled_minister_count_is_invalid",
+                "section91_zero_ministers_is_valid",
+                "section91_ministers_must_be_cabinet_members",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 91 must preserve Cabinet membership, presidential authority, eligibility, selection limits and assistance")
         for declaration in declarations:
             if declaration not in lean_text:
                 fail(f"line {line}: referenced Lean declaration is missing: {declaration}")
@@ -316,9 +342,9 @@ def main() -> None:
     if seen != set(index_by_key):
         fail("audit does not cover the exact indexed Chapter 5 clause set")
     counts = Counter(row["coverage_class"] for row in audit)
-    if counts != Counter({"MODELLED": 43, "PARTIAL": 54}):
+    if counts != Counter({"MODELLED": 51, "PARTIAL": 46}):
         fail(f"unexpected Chapter 5 classification baseline: {counts}")
-    print("Validated all 97 Chapter 5 clauses: 43 modelled (Sections 83–90), 54 partial; historical-source-only.")
+    print("Validated all 97 Chapter 5 clauses: 51 modelled (Sections 83–91), 46 partial; historical-source-only.")
 
 
 if __name__ == "__main__":
