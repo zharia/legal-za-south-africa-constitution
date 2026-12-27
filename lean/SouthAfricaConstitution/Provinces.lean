@@ -230,7 +230,7 @@ theorem section104_recommendation_powers_are_distinct
     (p : ProvincialLegislatureGeneralPowers) (h : p.valid) :
     p.mayRecommendNationalLegislationOutsideCompetence ∧
     p.mayRecommendLegislationWhereActOfParliamentPrevails := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, hOutside, _, hPrevails, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, hOutside, hPrevails, _⟩
   exact ⟨hOutside, hPrevails⟩
 
 theorem section104_schedule4_incidental_legislation_classification
