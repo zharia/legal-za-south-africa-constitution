@@ -2353,3 +2353,16 @@ The current master continuation has advanced beyond the older Section 85/90/120 
 - Section 127 is the active Gate 2 task. Its existing model represented six subsection (2) function classes, but incorrectly used that closed enum as the universe for subsection (1) exercises. Commit c7f9d41b64ff6ada79cf429650dcbb5fa9abd70c introduces PremierFunctionAuthority, distinguishing the six enumerated functions from other source-backed constitutional/statutory functions, and adds an exhaustive catalogue theorem plus a positive witness for the broader subsection (1) scope.
 - Section 127 remains PARTIAL. Complete clause-specific semantics and proof anchors for clause 1, clause 2 and each of its six subclauses; update all eight Chapter 6 audit rows, the remediation queue, canonical coverage and generated report; then run exact-head CI and repair every source/guard defect. Do not advance to Section 128 until Section 127 closes.
 - Continue directly on master. Do not create branches or pull requests. Keep all legal-currency fields HISTORICAL_SOURCE_ONLY; source-bounded formalisation is not current-law certification.
+
+
+## 27 December 2026 — Section 127 close-out candidate; exact-head verification pending
+
+Section 127 has now been advanced from preliminary model to clause-level audit candidate. This update supersedes the earlier statement that Section 127 remained unmodelled, but it does not supersede the requirement for exact-head CI.
+
+- The model now separates `PremierFunctionAuthority.enumerated` from `otherEntrustedFunction`. This preserves subsection (1)'s broad source-based authority while keeping the six subsection (2) responsibilities as a closed catalogue. Only the referendum function requires the distinct national-legislation compliance predicate.
+- Each of the six subsection (2) function constructors has an explicit membership theorem; the catalogue has an exhaustive-constructor theorem. The general authority route has a positive witness and a no-source countermodel.
+- All eight Section 127 audit records are marked MODELLED; the Chapter 6 validator requires proof anchors for clause 1, clause 2 and each of 2.1–2.6. Eight queue entries were removed and canonical coverage was synchronised.
+- Current reported totals: Chapter 6 161 MODELLED / 127 PARTIAL; numbered corpus 959 MODELLED / 620 PARTIAL; semantic register 1,000 MODELLED / 620 PARTIAL / 80 UNASSESSED.
+- CI run 52130780905 built all 37 Lean targets but failed the Chapter 6 audit guard because six membership theorem declarations were inadvertently omitted during replacement of the old Section 127 block. They have been restored in commit `b4f2940ad62439c444cbf1599c11385a8c303090`.
+- Exact-head run 52131493115 was started for that correction. Subsequent audit, queue, coverage, validator, generator and report updates followed; therefore obtain a fresh workflow result for the current master head before claiming verification. The previous Section 126 run 52130567956 failed only at the generated-report freshness check; the report was corrected to match the generator narrative.
+- Next source unit after Section 127 is Section 128 (Election of Premiers), but do not begin it until the current Section 127 head passes the full Lean and repository-integrity workflow. Continue directly on master; no branches or PRs.
