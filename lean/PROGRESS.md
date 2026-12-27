@@ -11229,3 +11229,11 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 ### Section 175 proof-chain correction
 
 - Workflow 9993 compiled the surrounding model but found one stale conjunction projection in `section175_other_court_acting_appointment_conditions`: adding the explicit other-court appointment-need duty appended a fifth validity conjunct, so the existing consultation theorem needed to project the first component of the fourth pair. Corrected the proof to use `h.2.2.2.1` in commit `6435c1dc7d06d1b38289ecddce5a7ca43c4396e5`. Workflow 9998 is the fresh exact-head acceptance gate.
+
+
+### Section 175 verified; Section 176 opened
+
+- Exact-head workflow 9999 / run 52171231188 passed on commit `6edf9d4bf2f23455b81565cdf341e466a49307b5`. All 37 Lean targets and repository guards passed, including the Seventeenth Amendment proof set, canonical coverage, generated report and queue parity.
+- Section 175 is closed: two MODELLED / zero PARTIAL. Chapter 8 is 75 MODELLED / 49 PARTIAL; global semantic totals are 1,305 MODELLED / 315 PARTIAL / 80 UNASSESSED.
+- A source-level correction was made before closure: subsection (2) says the justice Cabinet member **must appoint** acting judges to other courts after consultation. The model now represents that mandatory duty when an acting appointment is needed, while keeping the need as a factual input. Subsection (1) remains a permissive presidential power with vacancy/absence, recommendation and concurrence conditions.
+- Section 176 is next. Review the Sixth Amendment substitution for subsection (1); no later amendment to section 176 is identified in the Seventeenth Amendment text.
