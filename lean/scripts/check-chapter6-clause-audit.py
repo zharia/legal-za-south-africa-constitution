@@ -427,7 +427,7 @@ def main() -> None:
 
     if seen != set(index_by_key):
         fail("audit does not cover the exact indexed Chapter 6 clause set")
-    print("Validated all 288 Chapter 6 clauses: 124 modelled (Sections 103–119 and 121–124), 164 partial; Section 120 remains under remediation; historical-source-only.")
+    print("Validated all 288 Chapter 6 clauses: 123 modelled (Sections 103–119 and 121–124), 165 partial; Section 120 remains under remediation; historical-source-only.")
 
 
 if __name__ == "__main__":

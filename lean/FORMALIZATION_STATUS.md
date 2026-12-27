@@ -925,3 +925,8 @@ Next canonical target: Section 106, provincial legislature membership and eligib
 - Chapter 6 now stands at 124 MODELLED / 164 PARTIAL of 288 numbered records. Aggregate numbered-clause inventory: 922 MODELLED / 657 PARTIAL (1,579 clauses). The semantic register has 963 MODELLED / 657 PARTIAL / 80 UNASSESSED records (1,700 total).
 - These sections remain HISTORICAL_SOURCE_ONLY. The model does not classify disputed Bills, decide the facts of a challenge, assess judicial discretion, determine whether publication was prompt, or establish actual signed-copy authenticity/custody.
 - Next target: complete Section 120's clause-specific money-Bill model; then Section 125 onward.
+
+
+## 27 December 2026 — Coverage-count reconciliation
+
+A clause-by-clause recount found that Section 114 contains eight audited records, not nine. The previous progress total was therefore one too high. The corrected, source-derived counts are 123 MODELLED / 165 PARTIAL of 288 Chapter 6 numbered records; 921 MODELLED / 658 PARTIAL of 1,579 numbered clauses overall; and 962 MODELLED / 658 PARTIAL / 80 UNASSESSED semantic records. Section 120 remains deliberately PARTIAL. The audit, coverage generator, validators and report have been synchronised to these counts; CI is the acceptance gate.
