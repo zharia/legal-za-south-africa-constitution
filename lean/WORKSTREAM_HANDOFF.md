@@ -2682,3 +2682,13 @@ This entry supersedes the earlier Section 130 pending-CI notes.
 - Chapter 7 remains 92 MODELLED / 11 PARTIAL. Chapter 6 remains 288/0. Global semantic totals: 1,219 MODELLED / 401 PARTIAL / 80 UNASSESSED; numbered corpus: 1,178 MODELLED / 401 PARTIAL.
 - Exact-head workflow 9767 / run 52160311771 is pending. Section 162 is next: Gazette publication as a condition of enforcement; publication by the provincial official gazette when requested by a municipality; and public accessibility. Keep these as three distinct obligations.
 - Continue directly on `master`; no branches or PRs. Preserve `HISTORICAL_SOURCE_ONLY` and the Section 146 missing-heading defect.
+
+
+## 27 December 2026 — Section 162 close-out candidate; Section 163 next
+
+- Section 160/161 passed exact-head workflow 9767 / run 52160311771. All 37 Lean targets and repository guards passed; Chapter 7 stood at 92 MODELLED / 11 PARTIAL and semantic totals at 1,219 MODELLED / 401 PARTIAL / 80 UNASSESSED.
+- Section 160's 29 records are verified MODELLED. Section 161's unnumbered text U062 is verified through the canonical unnumbered register and proof-presence guard.
+- Section 162's three numbered records are MODELLED: Gazette publication before enforcement, publication by the provincial Gazette on municipal request, and public accessibility are independent rules with separate positive/negative witnesses. The published-but-inaccessible boundary must not be collapsed into the enforcement publication rule.
+- Current totals: Chapter 7 95 MODELLED / 8 PARTIAL; Chapter 6 288/0; global semantic 1,222 MODELLED / 398 PARTIAL / 80 UNASSESSED; numbered corpus 1,181 MODELLED / 398 PARTIAL.
+- Exact-head CI is mandatory before verified Section 162 closure. Section 163 is next: national legislation must recognise national and provincial organisations representing municipalities and establish consultation, NCOP-representative designation and section 221(1)(c) participation procedures.
+- Continue directly on `master`; no branches or PRs. Preserve `HISTORICAL_SOURCE_ONLY` and the Section 146 missing-heading defect.
