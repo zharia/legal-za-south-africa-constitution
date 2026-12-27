@@ -5076,9 +5076,6 @@ theorem section139_financial_crisis_or_admitted_inability_requires_recovery_plan
   rcases hCrisisRule hCrisis with ⟨hImposed, _, hPrepared, hBound⟩
   exact ⟨hImposed, hPrepared, hBound⟩
 
-/-- Section 139(5)(b): the dissolution route carries the administrator
-and temporary-budget/revenue/other-measures requirements once the exact
-legislative-measure trigger is present and the Council is dissolved. -/
 /-- Section 139(5)(a): the recovery plan must aim to secure the
 municipality's ability to meet basic-services or financial-commitments
 obligations. -/
@@ -5111,12 +5108,6 @@ theorem section139_subsection5c_cannot_replace_mandatory_dissolution
     (section139_recovery_plan_dissolution_requires_follow_on_measures
       i h hTrigger).1
 
-/-- Section 139(5)(c): the non-dissolution implementation route requires
-provincial assumption of implementation and preserves the constitutional
-limit to the municipality's inability or failure to implement the plan. -/
-/-- When necessary recovery legislation is not approved, the Council
-is dissolved and the complete administrator/temporary-measures package
-is present. -/
 /-- All three Section 139(6) notices may be submitted on the inclusive
 seventh-day boundary. -/
 def section139_subsection4or5_notice_exactly_seven_days :
@@ -5146,6 +5137,9 @@ theorem section139_subsection4or5_notice_exactly_seven_days_is_valid :
     Section139RecoveryPlanTrigger]
 
 
+/-- When necessary recovery legislation is not approved, the Council
+is dissolved and the complete administrator/temporary-measures package
+is present. -/
 def section139_recovery_plan_dissolution_package :
     ProvincialLocalGovernmentIntervention :=
   { section139_subsection4or5_notice_exactly_seven_days with
@@ -5284,6 +5278,9 @@ theorem section139_recovery_plan_measures_must_provide_for_continued_functioning
   rcases h with ⟨_, _, _, _, _, _, _, _, hRecoveryRules, _, _, _, _⟩
   exact (hRecoveryRules.1 hTrigger).2.2.2
 
+/-- Section 139(5)(c): the non-dissolution implementation route requires
+provincial assumption of implementation and preserves the constitutional
+limit to the municipality's inability or failure to implement the plan. -/
 theorem section139_recovery_implementation_preserves_extent_limit
     (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
     (hNotDissolved : ¬ i.councilDissolvedForRecoveryPlan)
