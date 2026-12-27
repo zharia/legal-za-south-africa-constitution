@@ -65,7 +65,7 @@ def main() -> None:
             fail(f"line {line}: source range outside en/05.md")
         if row["source_file"] != "en/05.md":
             fail(f"line {line}: unexpected source file")
-        expected_class = "MODELLED" if row["section"] in ("83", "84", "85", "86") else "PARTIAL"
+        expected_class = "MODELLED" if row["section"] in ("83", "84", "85", "86", "87", "88", "89", "90") else "PARTIAL"
         if row["coverage_class"] != expected_class:
             fail(f"line {line}: expected {expected_class} for section {row['section']}, found {row['coverage_class']}")
         if row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
@@ -226,6 +226,89 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: Section 86 must preserve both presidential Schedule 3 election branches and all timing/eligibility boundaries")
+        elif row["section"] == "87":
+            required = {
+                "PresidentialAssumptionOfOffice", "PresidentialAssumptionOfOffice.valid",
+                "Schedule2PresidentOath", "Schedule2PresidentOath.valid",
+                "section87_assumption_within_five_days",
+                "section87_assumption_requires_prescribed_presidential_oath",
+                "section87_elected_president_ceases_assembly_membership",
+                "section87_schedule2_oath_precedes_assumption",
+                "section87_schedule2_oath_has_authorised_administrator",
+                "schedule2_oath_mode_requires_so_help_me_god",
+                "section87_valid_presidential_oath_is_valid",
+                "section87_valid_affirmation_assumption_is_valid",
+                "section87_late_assumption_is_invalid",
+                "section87_assumption_without_ceasing_assembly_membership_is_invalid",
+                "section87_assumption_before_oath_is_invalid",
+                "section87_assumption_with_unauthorised_oath_administrator_is_invalid",
+                "section87_wrong_officeholder_oath_is_invalid",
+                "section87_incomplete_oath_commitment_is_invalid",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 87 must preserve the five-day assumption, cessation, Schedule 2 oath and solemn-affirmation alternatives")
+        elif row["section"] == "88":
+            required = {
+                "PresidentialTermLimit", "PresidentialTermLimit.valid",
+                "PresidentialTermLifecycle", "PresidentialTermLifecycle.valid",
+                "section88_term_begins_on_assumption_of_office",
+                "section88_term_ends_on_vacancy_or_successor_assumption",
+                "section88_counted_presidential_terms_at_most_two",
+                "section88_vacancy_period_excluded_from_term",
+                "section88_two_counted_terms_is_valid",
+                "section88_three_counted_terms_is_invalid",
+                "section88_vacancy_period_not_counted_is_valid",
+                "section88_vacancy_period_counted_is_invalid",
+                "section88_counted_partial_vacancy_requires_vacancy_election",
+                "section88_partial_period_without_vacancy_election_is_invalid",
+                "section88_term_ends_without_termination_event_is_invalid",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 88 must preserve term commencement/end, two-term limit and vacancy-period exclusion")
+        elif row["section"] == "89":
+            required = {
+                "PresidentialRemovalGround", "PresidentialRemoval",
+                "PresidentialRemoval.valid", "PresidentialRemovalConsequences",
+                "PresidentialRemovalConsequences.valid",
+                "section89_removal_ground_is_one_of_three",
+                "section89_removal_requires_resolution_ground_and_two_thirds",
+                "section89_removal_consequences_apply_only_to_grounds_a_and_b",
+                "section89_inability_removal_without_subsection_two_disqualification_is_valid",
+                "section89_serious_misconduct_removal_with_consequences_is_valid",
+                "section89_removal_below_two_thirds_is_invalid",
+                "section89_removal_without_resolution_is_invalid",
+                "section89_removal_without_established_ground_is_invalid",
+                "section89_conditions_met_but_removal_not_exercised_is_valid",
+                "section89_serious_violation_removal_retains_benefits_is_invalid",
+                "section89_serious_misconduct_removal_serves_publicly_is_invalid",
+                "section89_votes_exceed_assembly_members_is_invalid",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 89 must preserve the exhaustive grounds, two-thirds threshold, optional removal and ground-specific consequences")
+        elif row["section"] == "90":
+            required = {
+                "ActingPresidentSource", "actingPresidentOrder",
+                "ActingPresidentSuccession", "ActingPresidentSuccession.valid",
+                "ActingPresidentAuthority", "ActingPresidentAuthority.valid",
+                "section90_succession_order_has_four_sources",
+                "section90_acting_president_requires_constitutional_trigger",
+                "section90_acting_authority_includes_presidential_powers",
+                "section90_acting_authority_requires_prior_oath_or_same_period_oath",
+                "section90_four_previously_sworn_acting_president_does_not_repeat_oath",
+                "section90_deputy_president_has_first_priority",
+                "section90_presidentially_designated_minister_requires_deputy_unavailable",
+                "section90_cabinet_designated_minister_requires_higher_sources_unavailable",
+                "section90_speaker_authority_ends_on_assembly_designation",
+                "section90_prior_oath_waiver_expires_after_next_president_assumes",
+                "section90_deputy_president_succession_witness_is_valid",
+                "section90_president_designated_minister_succession_witness_is_valid",
+                "section90_cabinet_designated_minister_succession_witness_is_valid",
+                "section90_speaker_succession_witness_is_valid",
+                "section90_no_trigger_countermodel_is_invalid",
+                "section90_prior_affirmation_same_inter_election_period_is_valid",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 90 must preserve all four succession tiers, activation triggers, Speaker endpoint and oath-reuse rules")
         for declaration in declarations:
             if declaration not in lean_text:
                 fail(f"line {line}: referenced Lean declaration is missing: {declaration}")
@@ -233,9 +316,9 @@ def main() -> None:
     if seen != set(index_by_key):
         fail("audit does not cover the exact indexed Chapter 5 clause set")
     counts = Counter(row["coverage_class"] for row in audit)
-    if counts != Counter({"MODELLED": 27, "PARTIAL": 70}):
+    if counts != Counter({"MODELLED": 43, "PARTIAL": 54}):
         fail(f"unexpected Chapter 5 classification baseline: {counts}")
-    print("Validated all 97 Chapter 5 clauses: 27 modelled (Sections 83–86), 70 partial; historical-source-only.")
+    print("Validated all 97 Chapter 5 clauses: 43 modelled (Sections 83–90), 54 partial; historical-source-only.")
 
 
 if __name__ == "__main__":
