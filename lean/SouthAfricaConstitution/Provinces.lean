@@ -5460,6 +5460,7 @@ def ProvincialExecutiveDecision.valid
 
 /-- Section 141: no-confidence motions use a majority of all provincial
 legislature members, with distinct consequences for the Council and Premier. -/
+/-- A value represents a provincial no-confidence motion that has passed. Its vote must satisfy the constitutional strict-majority threshold, and its exclusive target determines which constitutional consequence follows. -/
 structure ProvincialNoConfidenceMotion where
   votesFor : Nat
   totalMembers : Nat
