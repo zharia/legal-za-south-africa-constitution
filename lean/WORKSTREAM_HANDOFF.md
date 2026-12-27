@@ -2205,3 +2205,15 @@ Section 100 is now MODELLED at source-bounded textual scope across all 12 number
 Positive witnesses and countermodels cover the principal source, directive, ground, necessity, notice, termination, review, recommendation and regulation boundaries. The 12 Section 100 remediation entries have been closed. Chapter 5: 87 MODELLED / 10 PARTIAL. Aggregate: 829 MODELLED / 791 PARTIAL / 80 UNASSESSED (1,700 records); numbered clauses: 788 MODELLED / 791 PARTIAL. All classifications remain HISTORICAL_SOURCE_ONLY. Exact-head CI for the synchronised model/audit/coverage/report head is pending.
 
 Next canonical target: Section 101. Factual evidence, actual NCOP action, detailed implementing legislation, amendment/commencement currency, binding precedent and independent legal review remain external.
+
+
+## 27 December 2026 — Section 101 executive-decision formalisation close-out
+
+- Section 101's eight numbered audit records are now MODELLED at source-bounded textual scope. The model preserves the two independent, disjunctive writing triggers: a decision taken in terms of legislation, or a decision with legal consequences.
+- Corrected an over-strong reading of subsection (2): countersignature is required for a written presidential decision concerning a function assigned to the countersigning Cabinet member. The model no longer imposes that requirement on an unwritten decision where neither subsection (1) writing trigger applies. A dedicated positive witness guards this boundary; the written-assigned-function countermodel continues to reject omission of the required countersignature.
+- Subsection (3) applies to existing subordinate instruments; no accessibility duty is fabricated for a nonexistent instrument. Subsection (4) preserves Parliament's permissive choice to specify tabling and approval controls; once specified for an existing instrument, compliance is mandatory. Independent countermodels reject failures to table or obtain approval when the corresponding statutory requirement exists.
+- Added a Section 101-specific CI audit gate. Promoted all eight audit rows, closed the eight remediation records, synchronised the generated clause register and report, and updated aggregate guards.
+- Chapter 5: 95 MODELLED / 2 PARTIAL (Sections 83–101 modelled; Sections 102(1)–(2) remain partial). Aggregate semantic inventory: 837 MODELLED / 783 PARTIAL / 80 UNASSESSED (1,700 records). Numbered clauses: 796 MODELLED / 783 PARTIAL. All classifications remain HISTORICAL_SOURCE_ONLY.
+- Exact-head CI is required before treating this commit as validated. Current-law reconciliation, applicable subordinate-legislation inventory, evidence of publication/tabling/approval, binding precedent and independent legal review remain external.
+
+Next canonical target: Section 102, including the distinct majority threshold and consequences for a motion against the Cabinet excluding the President versus a motion against the President.

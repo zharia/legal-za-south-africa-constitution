@@ -2404,7 +2404,7 @@ structure PresidentialDecisionForm where
 def PresidentialDecisionForm.compliant
     (d : PresidentialDecisionForm) : Prop :=
   ((d.takenUnderLegislation ∨ d.hasLegalConsequences) → d.decisionInWriting) ∧
-  (d.concernsFunctionAssignedToOtherCabinetMember →
+  (d.decisionInWriting ∧ d.concernsFunctionAssignedToOtherCabinetMember →
     d.countersignedByAssignedCabinetMember) ∧
   (d.subordinateInstrumentsExist →
     d.subordinateInstrumentsPubliclyAccessible) ∧
@@ -5212,8 +5212,20 @@ theorem section101_decision_with_legal_consequences_must_be_written
 /-- Section 101(2): an assigned-function decision requires the relevant Cabinet countersignature. -/
 theorem section101_assigned_function_decision_requires_countersignature
     (d : PresidentialDecisionForm) (h : d.compliant)
+    (hWritten : d.decisionInWriting)
     (hAssigned : d.concernsFunctionAssignedToOtherCabinetMember) :
-    d.countersignedByAssignedCabinetMember := h.2.1 hAssigned
+    d.countersignedByAssignedCabinetMember :=
+  h.2.1 ⟨hWritten, hAssigned⟩
+
+/-- Subsection (2) attaches the countersignature requirement only to a
+written decision concerning a function assigned to the countersigning
+Cabinet member. -/
+theorem section101_countersignature_is_limited_to_written_assigned_decisions
+    (d : PresidentialDecisionForm) (h : d.compliant)
+    (hWritten : d.decisionInWriting)
+    (hAssigned : d.concernsFunctionAssignedToOtherCabinetMember) :
+    d.countersignedByAssignedCabinetMember :=
+  h.2.1 ⟨hWritten, hAssigned⟩
 
 /-- Section 101(3): an existing subordinate instrument must be
 accessible to the public. The duty is not imposed where no such instrument
@@ -5418,6 +5430,29 @@ theorem section101_unassigned_function_decision_without_countersignature_is_comp
   simp [PresidentialDecisionForm.compliant,
     section101_unassigned_function_decision_without_countersignature,
     section101_compliant_presidential_decision]
+
+/-- If neither writing trigger applies and the President does not voluntarily
+write the decision, subsection (2) does not create a countersignature duty,
+even when the subject function is assigned to another Cabinet member. -/
+def section101_unwritten_assigned_function_decision_without_countersignature :
+    PresidentialDecisionForm :=
+  { section101_compliant_presidential_decision with
+    takenUnderLegislation := False
+    hasLegalConsequences := False
+    decisionInWriting := False
+    concernsFunctionAssignedToOtherCabinetMember := True
+    countersignedByAssignedCabinetMember := False }
+
+theorem section101_unwritten_assigned_function_decision_without_countersignature_is_compliant :
+    section101_unwritten_assigned_function_decision_without_countersignature.compliant := by
+  simp [PresidentialDecisionForm.compliant,
+    section101_unwritten_assigned_function_decision_without_countersignature,
+    section101_compliant_presidential_decision]
+
+theorem section101_writing_trigger_is_disjunction
+    (d : PresidentialDecisionForm) (h : d.compliant) :
+    (d.takenUnderLegislation ∨ d.hasLegalConsequences) → d.decisionInWriting :=
+  h.1
 
 /-- Section 102: the supporting vote cannot exceed the Assembly membership and must exceed one half of all members. -/
 theorem section102_no_confidence_requires_bounded_absolute_majority

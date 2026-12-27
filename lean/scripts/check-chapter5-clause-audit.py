@@ -468,6 +468,32 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: Section 98 must preserve source/recipient identity, absence/inability triggers and permissive non-exercise")
+        elif row["section"] == "101":
+            required = {
+                "PresidentialDecisionForm", "PresidentialDecisionForm.compliant",
+                "section101_statutory_decision_must_be_written",
+                "section101_decision_with_legal_consequences_must_be_written",
+                "section101_writing_trigger_is_disjunction",
+                "section101_assigned_function_decision_requires_countersignature",
+                "section101_countersignature_is_limited_to_written_assigned_decisions",
+                "section101_existing_subordinate_instrument_must_be_accessible",
+                "section101_existing_instrument_must_be_tabled_when_legislation_requires",
+                "section101_existing_instrument_must_be_approved_when_legislation_requires",
+                "section101_no_subordinate_instrument_is_compliant",
+                "section101_inaccessible_existing_subordinate_instrument_is_invalid",
+                "section101_compliant_presidential_decision_is_compliant",
+                "section101_unwritten_statutory_decision_is_invalid",
+                "section101_unwritten_legal_consequence_decision_is_invalid",
+                "section101_assigned_function_without_countersignature_is_invalid",
+                "section101_instrument_not_tabled_when_required_is_invalid",
+                "section101_instrument_not_approved_when_required_is_invalid",
+                "section101_no_optional_tabulation_or_approval_rules_is_compliant",
+                "section101_decision_without_either_writing_trigger_is_compliant",
+                "section101_unassigned_function_decision_without_countersignature_is_compliant",
+                "section101_unwritten_assigned_function_decision_without_countersignature_is_compliant",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 101 must preserve disjunctive writing triggers, written-decision countersignature, accessibility and conditional legislative controls")
         elif row["section"] == "100":
             required = {
                 "NationalProvincialIntervention", "NationalProvincialIntervention.groundSatisfied",
@@ -540,9 +566,9 @@ def main() -> None:
     if seen != set(index_by_key):
         fail("audit does not cover the exact indexed Chapter 5 clause set")
     counts = Counter(row["coverage_class"] for row in audit)
-    if counts != Counter({"MODELLED": 87, "PARTIAL": 10}):
+    if counts != Counter({"MODELLED": 95, "PARTIAL": 2}):
         fail(f"unexpected Chapter 5 classification baseline: {counts}")
-    print("Validated all 97 Chapter 5 clauses: 87 modelled (Sections 83–100), 10 partial; historical-source-only.")
+    print("Validated all 97 Chapter 5 clauses: 95 modelled (Sections 83–101), 2 partial; historical-source-only.")
 
 
 if __name__ == "__main__":
