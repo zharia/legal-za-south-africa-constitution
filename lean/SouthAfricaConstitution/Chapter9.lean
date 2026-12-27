@@ -2204,8 +2204,8 @@ def section193_commission_appointment_consideration : CommissionAppointmentRepre
 
 theorem section193_both_representation_factors_must_be_considered :
     section193_commission_appointment_consideration.valid := by
-  simp [CommissionAppointmentRepresentation.valid,
-    section193_commission_appointment_consideration]
+  intro _
+  exact ⟨True.intro, True.intro⟩
 
 def section193_commission_appointment_omits_race_consideration :
     CommissionAppointmentRepresentation :=
@@ -2214,8 +2214,9 @@ def section193_commission_appointment_omits_race_consideration :
 
 theorem section193_race_composition_must_be_considered :
     ¬ section193_commission_appointment_omits_race_consideration.valid := by
-  simp [CommissionAppointmentRepresentation.valid,
-    section193_commission_appointment_omits_race_consideration]
+  intro h
+  have hFactors := h True.intro
+  exact hFactors.1.elim
 
 def section193_commission_appointment_omits_gender_consideration :
     CommissionAppointmentRepresentation :=
@@ -2224,8 +2225,9 @@ def section193_commission_appointment_omits_gender_consideration :
 
 theorem section193_gender_composition_must_be_considered :
     ¬ section193_commission_appointment_omits_gender_consideration.valid := by
-  simp [CommissionAppointmentRepresentation.valid,
-    section193_commission_appointment_omits_gender_consideration]
+  intro h
+  have hFactors := h True.intro
+  exact hFactors.2.elim
 
 def section193_valid_ag_specialist_appointment : AuditorGeneralAppointmentQualifications where
   southAfricanCitizen := True
@@ -2259,9 +2261,7 @@ def section193_commission_member_majority_witness :
 
 theorem section193_commission_member_majority_threshold_is_sufficient :
     section193_commission_member_majority_witness.valid := by
-  norm_num [NationalAssemblyAppointmentRecommendation.valid,
-    NationalAssemblyAppointmentRecommendation.thresholdMet,
-    section193_commission_member_majority_witness]
+  decide
 
 def section193_commission_member_exact_half :
     NationalAssemblyAppointmentRecommendation :=
@@ -2269,9 +2269,7 @@ def section193_commission_member_exact_half :
 
 theorem section193_commission_member_exact_half_is_insufficient :
     ¬ section193_commission_member_exact_half.thresholdMet := by
-  norm_num [NationalAssemblyAppointmentRecommendation.thresholdMet,
-    section193_commission_member_exact_half,
-    section193_commission_member_majority_witness]
+  decide
 
 def section193_missing_proportional_committee_nomination :
     NationalAssemblyAppointmentRecommendation :=
