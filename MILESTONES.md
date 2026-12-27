@@ -5633,3 +5633,10 @@ Chapter 13: 112 MODELLED / 0 PARTIAL. Aggregate: 742 MODELLED / 878 PARTIAL / 80
 ### Section 140 active refinement
 
 - Corrected the countersignature predicate to require a written decision concerning another MEC's assigned function, matching subsection (2). Added positive witnesses for both writing triggers, the countersigned route and the unwritten/untriggered boundary. Eight audit/validator/queue rows updated; exact-head CI pending.
+
+
+## 27 December 2026 — Section 140 closed; Section 141 active
+
+- Section 140 passed exact-head workflow 9509 retry / run 52150791080; all 37 Lean targets and repository guards passed. All eight numbered Section 140 records are MODELLED.
+- Chapter 6 now stands at 240 MODELLED / 48 PARTIAL; the numbered corpus at 1,038 MODELLED / 541 PARTIAL; the semantic register at 1,079 MODELLED / 541 PARTIAL / 80 UNASSESSED. Chapters 5–13 retain 494 PARTIAL numbered records.
+- Section 141 is the next active formalisation target.
