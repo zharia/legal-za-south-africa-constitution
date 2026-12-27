@@ -2527,6 +2527,30 @@ theorem section131_valid_first_tier_acting_premier_by_affirmation_is_valid :
     Schedule2OathCommitment.compliant, ExecutiveOfficeOathCommitment.compliant,
     Schedule2Invocation.valid]
 
+/-- Assuming the Premier's functions without a Schedule 2 event is
+invalid even if the succession tier itself is otherwise valid. -/
+def section131_assumes_without_schedule2_event : ActingPremierSuccession :=
+  { section131_valid_first_tier_acting_premier with schedule2OathEvent := none }
+
+theorem section131_assumes_without_schedule2_event_is_invalid :
+    ¬ section131_assumes_without_schedule2_event.valid := by
+  simp [ActingPremierSuccession.valid, ActingPremierSuccession.sourceValid,
+    section131_assumes_without_schedule2_event,
+    section131_valid_first_tier_acting_premier]
+
+/-- A valid Schedule 2 event for a Minister does not satisfy the Acting
+Premier's distinct office-category requirement. -/
+def section131_assumes_with_wrong_schedule2_office : ActingPremierSuccession :=
+  { section131_valid_first_tier_acting_premier with
+    schedule2OathEvent := some section129_mismatched_minister_oath_event }
+
+theorem section131_assumes_with_wrong_schedule2_office_is_invalid :
+    ¬ section131_assumes_with_wrong_schedule2_office.valid := by
+  simp [ActingPremierSuccession.valid, ActingPremierSuccession.sourceValid,
+    section131_assumes_with_wrong_schedule2_office,
+    section131_valid_first_tier_acting_premier,
+    section129_mismatched_minister_oath_event]
+
 
 /-- The second tier is valid only after the Premier-designated member is
 unavailable and the other Executive Council members designate an available
