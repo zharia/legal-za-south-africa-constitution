@@ -2654,3 +2654,12 @@ This entry supersedes the earlier Section 130 pending-CI notes.
 - Chapter 7 stands at 60 MODELLED / 43 PARTIAL. Chapter 6 remains 288/0. Global semantic totals: 1,187 MODELLED / 433 PARTIAL / 80 UNASSESSED; numbered corpus: 1,146 MODELLED / 433 PARTIAL. Chapters 5–13 retain 386 PARTIAL numbered clauses.
 - Exact-head CI is mandatory before verified closure. Section 159 is next: model the maximum five-year term, election within 90 days after dissolution/expiry, and the Council's caretaker continuity only after dissolution/expiry, only until successor declaration, and not where dissolution followed a section 139 intervention.
 - Continue directly on `master`; no branches or PRs. Preserve `HISTORICAL_SOURCE_ONLY` and the Section 146 missing-heading defect.
+
+
+## 27 December 2026 — Section 159 close-out candidate; Section 160 next
+
+- Sections 156–158 passed exact-head Lean workflow 9739 / run 52159418502. All 37 Lean targets and repository guards passed, including Chapter 7 audit, reproducible report, global semantic totals and remediation-queue parity.
+- Section 159's three numbered records are MODELLED. The model has five-year/day-90 inclusive boundary witnesses and six-year/day-91 countermodels. Continuity is required only after dissolution/expiry, before successor declaration, and outside the section 139 intervention exception.
+- Chapter 7 now stands at 63 MODELLED / 40 PARTIAL. Chapter 6 remains 288/0. Global semantic totals: 1,190 MODELLED / 430 PARTIAL / 80 UNASSESSED; numbered corpus: 1,149 MODELLED / 430 PARTIAL. Chapters 5–13 retain 383 PARTIAL numbered clauses.
+- Exact-head CI is mandatory before verified closure. Section 160 is next: formalise the Council's decision authority and chairperson election, committee/personnel permissions, four non-delegable functions, majority quorum, distinct ordinary/by-law thresholds, by-law notice/publication, criteria/by-law powers, open proceedings and participation rights.
+- Continue directly on `master`; no branches or PRs. Preserve `HISTORICAL_SOURCE_ONLY` and the Section 146 missing-heading defect.
