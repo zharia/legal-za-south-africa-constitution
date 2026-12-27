@@ -2059,3 +2059,19 @@ All 13 Section 84 audit rows and canonical coverage entries are MODELLED / HISTO
 The Section 84 exact-head workflow is pending. Do not claim integration success until Lean compilation, chapter audit, aggregate coverage and generated-report checks all pass.
 
 Next target: Section 85. Open-textured necessity assessments, actual exercises of power, current-law reconciliation, precedent, schedules and annexures, and independent legal review remain open.
+
+## 27 December 2026 — Section 230A refinement and current handoff
+
+Current branch: master. All changes are intended for direct integration; no branches or pull requests.
+
+The municipal-loan model now makes two previously implicit source qualifications explicit. An actual municipal loan must be for the municipality; an actual commitment binding a future Council must be made in the exercise of legislative and executive authority, must secure qualifying municipal loans or investments, and must comply with national legislation. These predicates are conditional on the corresponding action actually occurring. The provincial and municipal borrowing permissions remain permissive, not mandatory. Current-expenditure loans remain subject to the bridging-purpose and fiscal-year conditions. Enactment of enabling national legislation triggers FFC consideration only where recommendations have actually been made.
+
+The Finance.lean model, Section 230A clause audit and Chapter 13 validator have been updated together. Exact-head CI has not yet been observed for this new head; do not report verification until the Lean build and all repository guards pass. All related coverage remains HISTORICAL_SOURCE_ONLY. The broader Constitution-wide source, amendment, schedule, precedent and independent-review gates remain open.
+
+## 27 December 2026 — Section 230A scope refinement
+
+- A second semantic pass over the pinned Section 230A text identified two source-level qualifications that the earlier model did not expose as first-class predicates: the loan must be for the municipality, and a future-Council commitment is made in the exercise of the Council's legislative and executive authority.
+- Refined `MunicipalLoan` to represent both predicates independently and to apply them only when the corresponding action actually occurs. This preserves the distinction between constitutional permission and actual borrowing/commitment.
+- Added extraction theorems and isolated countermodels for borrowing on behalf of another entity and for a future-Council commitment that lacks the specified combined authority capacity. The existing FFC condition remains separately conditional on both enactment of enabling national legislation and recommendations having been made.
+- Updated the four Section 230A audit mappings and strengthened the Chapter 13 validator so these source predicates cannot silently disappear from the audit.
+- The Section 230/230A audit remains MODELLED / HISTORICAL_SOURCE_ONLY. National municipal-finance legislation, factual characterisation of a loan/commitment, FFC process evidence, amendment/commencement currency, precedent and independent legal review remain external. Exact-head CI is the next acceptance gate.

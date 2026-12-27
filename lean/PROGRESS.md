@@ -10052,3 +10052,12 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - Promoted the 13 Section 84 audit rows and canonical coverage entries to MODELLED / HISTORICAL_SOURCE_ONLY; removed the 13 corresponding remediation entries. Chapter 5: 17 MODELLED / 80 PARTIAL. Aggregate: 759 MODELLED / 861 PARTIAL / 80 UNASSESSED; numbered clauses: 718 MODELLED / 861 PARTIAL.
 - Exact-head CI is pending for this commit. The legal evaluation of whether a particular power is entrusted or necessary, actual exercise, current-law reconciliation, precedent and independent review remain external.
 - Next target: Section 85.
+
+
+## 27 December 2026 — Section 230A scope refinement
+
+- A second semantic pass over the pinned Section 230A text identified two source-level qualifications that the earlier model did not expose as first-class predicates: the loan must be for the municipality, and a future-Council commitment is made in the exercise of the Council's legislative and executive authority.
+- Refined `MunicipalLoan` to represent both predicates independently and to apply them only when the corresponding action actually occurs. This preserves the distinction between constitutional permission and actual borrowing/commitment.
+- Added extraction theorems and isolated countermodels for borrowing on behalf of another entity and for a future-Council commitment that lacks the specified combined authority capacity. The existing FFC condition remains separately conditional on both enactment of enabling national legislation and recommendations having been made.
+- Updated the four Section 230A audit mappings and strengthened the Chapter 13 validator so these source predicates cannot silently disappear from the audit.
+- The Section 230/230A audit remains MODELLED / HISTORICAL_SOURCE_ONLY. National municipal-finance legislation, factual characterisation of a loan/commitment, FFC process evidence, amendment/commencement currency, precedent and independent legal review remain external. Exact-head CI is the next acceptance gate.

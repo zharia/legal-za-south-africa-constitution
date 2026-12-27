@@ -88,6 +88,16 @@ def main() -> None:
                 fail(f"line {line}: invalid section 230A clause path {row['clause_path']}")
             if "MunicipalLoan" not in declarations:
                 fail(f"line {line}: section 230A municipal borrowing must map to MunicipalLoan")
+            if row["clause_path"] in {"1", "1.1"} and not {
+                "municipal_actual_loan_is_for_the_municipality",
+                "section230A_loan_must_be_for_the_municipality",
+            }.issubset(set(declarations)):
+                fail(f"line {line}: section 230A borrowing must be limited to the municipality")
+            if row["clause_path"] == "1.2" and not {
+                "municipal_future_council_commitment_uses_both_authority_capacities",
+                "section230A_future_commitment_requires_both_authority_capacities",
+            }.issubset(set(declarations)):
+                fail(f"line {line}: section 230A future-Council binding must preserve the legislative/executive-authority condition")
         elif row["provision_ref"] != row["section"]:
             fail(f"line {line}: unexpected suffix-bearing provision reference {row['provision_ref']}")
 

@@ -694,3 +694,12 @@ The Human Rights Commission's subsection (2) powers are now constrained by both 
 Section 185 now has negative witnesses for the absence of national-legislation regulation and functional necessity of the CRL Commission's seven powers; its no-exercise witness remains. Section 186 has a compliant witness and separate countermodels for missing broad community representation and missing broad gender reflection. The model does not invent a numerical quota for 'broadly'. Section 187 now has negative witnesses for missing regulation and functional necessity of the Gender Equality Commission's powers, while preserving its no-exercise and missing-monitoring countermodels. The affected audit/queue rows are synchronised.
 
 The Section 182 statutory-regulation field shifted the conjunction projections for judicial-decision exclusion and accessibility/public-report guarantees; those proofs have been repaired. Exact-head CI pending.
+
+
+## Section 230 / 230A — provincial and municipal borrowing model refinement
+
+Section 230 distinguishes an actual provincial loan from the permission to borrow, and distinguishes enactment of enabling national legislation from the FFC recommendation-consideration trigger. The latter applies only where legislation is enacted and recommendations have been made. Current-expenditure loans are constrained to bridging purposes during a fiscal year; capital loans do not inherit that restriction.
+
+Section 230A additionally makes explicit that an actual municipal loan is for the municipality, and that an actual future-Council commitment is exercised in the Council's legislative and executive authority. Such a commitment remains limited to securing municipal loans or investments and compliance with national legislation. The added predicates are conditional on actual borrowing or commitment; unused permissions remain valid. Positive extraction theorems and isolated countermodels document both boundaries.
+
+These are source-bounded model claims, not current-law or factual findings. National legislation, actual loan terms and purpose, FFC recommendations and consideration records, commencement/current-law reconciliation, precedent and independent legal review remain external.
