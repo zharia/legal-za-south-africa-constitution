@@ -10591,3 +10591,8 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 - Added a positive ten-MEC witness at the inclusive Section 132(1) upper boundary. The existing four/eleven-member, non-legislator, unappointed and duplicate-identity countermodels remain. Section 132(2) already exposes per-member Premier allocation and the dismissal authority; an individual no-assignment countermodel prevents a council-wide assertion from curing a member-level omission.
 - Added a Section 133(3)(b) countermodel showing that otherwise compliant governance is invalid where full and regular reports are absent. This keeps reporting independent from constitutional compliance and from the conditional provincial-constitution limb.
 - Added clause-specific proof-set enforcement for Sections 132, 133, 134, 135 and 136. All 14 audit declaration references across those sections were checked against the Lean source and are present; the seven affected queue traces were reconciled. These records remain PARTIAL pending exact-head CI and any proof-set corrections.
+
+
+### Section 135 oath/affirmation symmetry
+
+- The MEC oath model previously had an explicit positive Schedule 2 oath event but relied on the generic Schedule 2 type for the affirmation alternative. Added a direct theorem proving that the solemn-affirmation event is valid and belongs to the same Premier/Acting Premier/Provincial Executive Council office category. The Section 135 audit row, queue trace and proof-set guard now require both forms. Commit `fd2898a8a672dee4f03543b5bb7ebdf6b8527f31`; exact-head CI pending.
