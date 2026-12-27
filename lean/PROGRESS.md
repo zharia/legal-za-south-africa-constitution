@@ -10596,3 +10596,8 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 ### Section 135 oath/affirmation symmetry
 
 - The MEC oath model previously had an explicit positive Schedule 2 oath event but relied on the generic Schedule 2 type for the affirmation alternative. Added a direct theorem proving that the solemn-affirmation event is valid and belongs to the same Premier/Acting Premier/Provincial Executive Council office category. The Section 135 audit row, queue trace and proof-set guard now require both forms. Commit `fd2898a8a672dee4f03543b5bb7ebdf6b8527f31`; exact-head CI pending.
+
+
+### Section 133 proof-order correction
+
+- Workflow 9316 / run 52137695863 built the new source model but caught a declaration-order error: the Section 133 reporting countermodel referred to `section133_constitutional_compliance_and_regular_reports` before that theorem was declared. Rewrote the negative proof to project the reporting conjunct directly from `ProvincialExecutiveCouncilGovernance.valid`, avoiding a forward reference. Commit `628f57cfe9ffcf5fe420bbe26a64639461ce5660`; fresh exact-head CI required.
