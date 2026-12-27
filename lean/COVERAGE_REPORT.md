@@ -37,8 +37,8 @@ This report distinguishes source indexing from semantic legal review.
 
 | Status | Clause/text records |
 |---|---:|
-| MODELLED | 1,354 |
-| PARTIAL | 266 |
+| MODELLED | 1,365 |
+| PARTIAL | 255 |
 | UNASSESSED | 80 |
 
 ## Source mapping status
@@ -135,9 +135,10 @@ Chapter 8 sections 165–180 are linked to the Judiciary model, including judici
 
 | Coverage class | Clauses |
 |---|---:|
-| Partially modelled | 84 |
+| Modelled | 11 |
+| Partially modelled | 73 |
 
-Chapter 9 numbered clauses in sections 181–194 are linked to the Chapter9 model, covering the Chapter 9 institutions, their functions and independence, Public Protector and Auditor-General tenure, human-rights and community commissions, Electoral Commission, broadcasting regulation, appointments and removal. All 84 numbered records remain PARTIAL and HISTORICAL_SOURCE_ONLY. Sections 183, 189 and 191 remain unnumbered source text; the Broadcasting Authority provision is indexed as unnumbered text under canonical section 192 because the source labels its heading 193.
+Chapter 9 numbered clauses in sections 181–194 are linked to the Chapter9 model, covering the Chapter 9 institutions, their functions and independence, Public Protector and Auditor-General tenure, human-rights and community commissions, Electoral Commission, broadcasting regulation, appointments and removal. Section 181's eleven records are MODELLED: the six distinct institutions and all common independence, assistance/protection, non-interference, accountability and annual-report guarantees are represented universally. The remaining 73 numbered records in Sections 182–194 remain PARTIAL and HISTORICAL_SOURCE_ONLY. Sections 183, 189 and 191 remain unnumbered source text; the Broadcasting Authority provision is indexed as unnumbered text under canonical section 192 because the source labels its heading 193.
 
 ## Chapter 10 clause audit
 
@@ -181,7 +182,7 @@ Chapter 13 sections 213–230 are linked to the Finance model, covering the Nati
 | Partially modelled | 0 |
 | Unmodelled | 0 |
 
-The generated source register incorporates all fourteen clause audits. Chapters 5–13 retain 219 PARTIAL numbered records. All remaining chapter records are classified in the clause-level summary below. All remain HISTORICAL_SOURCE_ONLY and do not establish current law.
+The generated source register incorporates all fourteen clause audits. Chapters 5–13 retain 208 PARTIAL numbered records. All remaining chapter records are classified in the clause-level summary below. All remain HISTORICAL_SOURCE_ONLY and do not establish current law.
 
 ## Interpretation
 
@@ -189,7 +190,7 @@ The generated source register incorporates all fourteen clause audits. Chapters 
 - Generated clause paths are inferred from Markdown list indentation and have not been editorially validated.
 - A Lean module mapping is not proof that the clause's complete legal meaning is formalised.
 - The Chapter 1–14 audits classify 1,579 numbered clauses: 270 PARTIAL and 1309 MODELLED; 121 standalone unnumbered text records are 41 MODELLED, 0 PARTIAL and 80 UNASSESSED metadata/structural/superseded records. Three additional unnumbered Chapter 4 source markers overlap audited spans and are counted only once.
-- By chapter, numbered clauses classified PARTIAL: 8 Chapter 1, 13 Chapter 2, 26 Chapter 4, 0 Chapter 8, 84 Chapter 9, 63 Chapter 10, 72 Chapter 11; MODELLED: 16 Chapter 1, 226 Chapter 2, 22 Chapter 3, 294 Chapter 4, 97 Chapter 5, 288 Chapter 6, 103 Chapter 7, 124 Chapter 8, 7 Chapter 12, 112 Chapter 13, 24 Chapter 14. All are historical-source-only; legal-currency status is not implied.
+- By chapter, numbered clauses classified PARTIAL: 8 Chapter 1, 13 Chapter 2, 26 Chapter 4, 0 Chapter 8, 73 Chapter 9, 63 Chapter 10, 72 Chapter 11; MODELLED: 16 Chapter 1, 226 Chapter 2, 22 Chapter 3, 294 Chapter 4, 97 Chapter 5, 288 Chapter 6, 103 Chapter 7, 124 Chapter 8, 11 Chapter 9, 7 Chapter 12, 112 Chapter 13, 24 Chapter 14. All are historical-source-only; legal-currency status is not implied.
 - The 46 targeted review-log entries record selected section-level model refinements only; they do not certify exhaustive review of every subsection or paragraph within those sections.
 - The 33 Bill of Rights entries, 13 Chapter 14 entries, and all fourteen clause audit files are explicitly HISTORICAL_SOURCE_ONLY; none establishes current-law currency or factual compliance.
 - Current-law verification, amendment/commencement analysis, binding precedent integration and independent legal review remain separate tasks.
