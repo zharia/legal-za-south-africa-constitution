@@ -282,6 +282,32 @@ def main() -> None:
                 fail(f"Section 178 clause {row['clause_path']} is missing its JSC composition, appointment, tenure, procedure or alternate proof set")
         elif row["section"] == "179":
             if row["coverage_class"] != "MODELLED":
+                fail("Section 179 must carry clause-specific prosecuting-authority and NDPP power proofs")
+            required_by_clause = {
+                "1": {"NationalProsecutingAuthority.compliant", "section179_valid_national_prosecuting_authority_is_compliant", "section179_multiple_prosecuting_authorities_is_noncompliant", "section179_authority_without_legislative_structure_is_noncompliant", "section179_authority_without_national_director_head_is_noncompliant"},
+                "1.1": {"NationalDirectorAppointment.valid", "section179_ndpp_appointment_by_president_as_head_is_valid", "section179_ndpp_appointment_without_executive_capacity_is_invalid"},
+                "1.2": {"NationalProsecutingAuthority.compliant", "section179_dpps_and_prosecutors_not_provided_by_act_is_noncompliant"},
+                "2": {"NationalProsecutingAuthority.compliant", "section179_prosecuting_authority_without_incidental_functions_is_noncompliant"},
+                "3": {"NationalProsecutingAuthority.compliant", "section179_unqualified_dpps_are_noncompliant", "section179_dpps_without_specific_jurisdictions_are_noncompliant"},
+                "3.1": {"section179_unqualified_dpps_are_noncompliant"},
+                "3.2": {"section179_dpps_without_specific_jurisdictions_are_noncompliant"},
+                "4": {"section179_prosecuting_authority_without_independence_is_noncompliant"},
+                "5": {"NationalDirectorProsecutionPowers.valid", "section179_policy_functions_without_review", "section179_review_with_all_representations_is_valid", "section179_intervention_is_discretionary", "section179_intervention_is_permitted_on_noncompliance"},
+                "5.1": {"section179_policy_functions_without_review", "section179_policy_without_justice_minister_concurrence_is_invalid", "section179_policy_without_dpp_consultation_is_invalid"},
+                "5.2": {"ProsecutionProcessCompliance.valid", "section179_process_observes_policy_and_directives_is_valid", "section179_process_ignores_policy_is_invalid", "section179_process_ignores_directives_is_invalid", "section179_policy_without_directives_is_invalid"},
+                "5.3": {"ProsecutionDirectiveIntervention.valid", "section179_intervention_is_discretionary", "section179_intervention_is_permitted_on_noncompliance", "section179_intervention_without_directive_breach_is_invalid"},
+                "5.4": {"section179_review_power_does_not_compel_review", "section179_review_with_all_representations_is_valid", "section179_review_must_take_relevant_party_representations", "section179_review_without_relevant_director_consultation_is_invalid", "section179_review_outside_ndpp_specified_period_is_invalid"},
+                "5.4.1": {"section179_review_with_all_representations_is_valid", "section179_review_without_accused_representations_is_invalid"},
+                "5.4.2": {"section179_review_with_all_representations_is_valid", "section179_review_without_complainant_representations_is_invalid"},
+                "5.4.3": {"section179_review_must_take_relevant_party_representations", "section179_review_with_all_representations_is_valid"},
+                "6": {"NationalProsecutingAuthority.compliant", "section179_authority_without_final_ministerial_responsibility_is_noncompliant"},
+                "7": {"NationalProsecutingAuthority.compliant", "section179_authority_without_residual_legislation_is_noncompliant"},
+            }
+            required = required_by_clause.get(row["clause_path"], set())
+            if not required.issubset(set(declarations)):
+                fail(f"Section 179 clause {row['clause_path']} is missing its NPA structure, NDPP policy, intervention or review proof set")
+        elif row["section"] == "179":
+            if row["coverage_class"] != "MODELLED":
                 fail("Section 179 must carry clause-specific constitutional prosecution proofs")
             required_by_clause = {
                 "1": {"NationalProsecutingAuthority.compliant", "section179_single_national_authority_and_legislative_structure"},
