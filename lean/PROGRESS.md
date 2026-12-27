@@ -11354,3 +11354,13 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 - The Chapter 9 audit, proof-enforcing validator, canonical coverage register, remediation queue, coverage checker, report generator and generated report have been advanced together. Chapter 9: 84 MODELLED / 0 PARTIAL. Global semantic inventory: 1,438 MODELLED / 182 PARTIAL / 80 UNASSESSED; numbered records: 1,352 MODELLED / 227 PARTIAL.
 - Sections 183, 189, 191 and 192 remain separately reconciled unnumbered provisions; the pinned source's misnumbered Broadcasting Authority heading is preserved as a source defect, not silently corrected.
 - Latest exact-head CI is pending. Do not treat the new Section 187–194 proof sets as verified until Lean and all repository guards pass. Next in constitutional order: Chapter 10, Section 195.
+
+
+## 28 December 2026 — Sections 179–180 closed; exact-head verification passed
+
+- Completed the Section 179 clause audit and Lean proof set: all eighteen numbered records are MODELLED. The NPA structural and independence conditions, NDPP appointment capacity, DPP qualification/jurisdiction requirements, institutional prosecutorial powers, mandatory policy/directive duties, discretionary intervention/review, DPP consultation, accused/complainant/relevant-party representations, final ministerial responsibility and residual legislative reservation are represented with positive and negative witnesses.
+- Completed the Section 180 clause audit and Lean proof set: all four numbered records are MODELLED. The residual legislative competence is limited to matters concerning administration of justice not dealt with in the Constitution; the three examples are permissions, not duties to legislate.
+- Corrected the generated coverage report's stale Chapter 10 and aggregate summaries against the canonical audit data. The generator's expected output, the report and the independent clause-coverage checker now agree.
+- Exact-head workflow 10202 passed all 37 Lean targets and repository guards on commit `2644484d3eba6d2774cbfe4638e26eae23ddf96b`. Chapter 8: 124 MODELLED / 0 PARTIAL. Chapter 9: 84 MODELLED / 0 PARTIAL. Global semantic inventory: 1,456 MODELLED / 164 PARTIAL / 80 UNASSESSED; numbered clauses: 1,415 MODELLED / 164 PARTIAL.
+- The amendment replay validated 101 effects across all eighteen enacted constitutional amendment Acts. Full provision-by-provision amendment-to-final-text concordance remains open.
+- Next unfinished numbered source unit: Section 196. All work remains confined to constitutional text and enacted constitutional amendments; references to other laws remain bounded dependencies only.
