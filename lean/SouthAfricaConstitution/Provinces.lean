@@ -6882,6 +6882,47 @@ theorem section112_other_question_quorum_requires_one_third
   rcases h.1 hNoException with ⟨_, hOtherRule, _⟩
   exact hOtherRule hOther
 
+/-- Exactly one third rounded upward is sufficient for an ordinary
+non-Bill question: 34 of 100 members are present and all vote counts are
+bounded by attendance. -/
+def section112_other_question_at_one_third_boundary :
+    ProvincialLegislatureDecision where
+  totalMembers := 100
+  membersPresent := 34
+  isBillOrBillAmendment := False
+  isOtherQuestion := True
+  constitutionProvidesOtherwise := False
+  votesFor := 18
+  votesAgainst := 16
+  presidingMember := True
+  presidingMemberCastsDecidingVote := False
+  presidingMemberCastsDecidingVoteFor := False
+  presidingMemberCastsDecidingVoteAgainst := False
+  presidingMemberHasNoDeliberativeVoteExceptWhenTwoThirdsRequired := True
+  questionRequiresTwoThirdsOfLegislature := False
+  presidingMemberMayCastDeliberativeVote := False
+  presidingMemberCastsDeliberativeVote := False
+
+theorem section112_one_third_boundary_is_valid :
+    section112_other_question_at_one_third_boundary.valid := by
+  simp [ProvincialLegislatureDecision.valid,
+    ProvincialLegislatureDecision.majorityOfVotesCast,
+    section112_other_question_at_one_third_boundary]
+
+/-- 33 of 100 is below one third and cannot satisfy the ordinary quorum. -/
+def section112_other_question_below_one_third :
+    ProvincialLegislatureDecision :=
+  { section112_other_question_at_one_third_boundary with
+    membersPresent := 33
+    votesAgainst := 15 }
+
+theorem section112_below_one_third_is_invalid :
+    ¬ section112_other_question_below_one_third.valid := by
+  simp [ProvincialLegislatureDecision.valid,
+    ProvincialLegislatureDecision.majorityOfVotesCast,
+    section112_other_question_below_one_third,
+    section112_other_question_at_one_third_boundary]
+
 theorem section112_questions_decided_by_majority_of_votes_cast
     (d : ProvincialLegislatureDecision)
     (h : d.valid)
