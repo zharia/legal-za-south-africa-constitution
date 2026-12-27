@@ -2189,3 +2189,11 @@ Section 99 is MODELLED at source-bounded textual scope. Its recipient domain is 
 All four Section 99 audit rows are MODELLED and the four remediation entries have been removed. The Chapter 5 validator, canonical coverage register, report generator, generated report and aggregate guards are synchronised. Chapter 5: 75 MODELLED / 22 PARTIAL. Aggregate: 817 MODELLED / 803 PARTIAL / 80 UNASSESSED (1,700 records); numbered clauses: 776 MODELLED / 803 PARTIAL. All remain HISTORICAL_SOURCE_ONLY. Exact-head CI is pending.
 
 Next canonical target: Section 100. The model does not identify the enabling Act or validate a concrete agreement, party capacity or proclamation.
+
+## 27 December 2026 — Section 100 current handoff
+
+Section 100 is under active close-out and remains PARTIAL. The Lean model now includes an explicit permission/non-exercise wrapper, positive witnesses for all four subsection (1)(b)(ii) grounds, a missing-selected-ground countermodel, the day-14/day-15 notice boundary and an explicit directive-description projection. The pre-existing model continues to cover the obligation-source trigger, appropriate steps, necessity, 14-day notice, 180-day NCOP approval/disapproval, regular review, recommendations as a separate permissive power, and permissive national process regulation.
+
+The Section 97 declaration-order regression has been corrected by moving the existing route-specific witnesses before their consumers. The exact-head CI result is still pending. Chapter 5 remains 75 MODELLED / 22 PARTIAL; aggregate 817 MODELLED / 803 PARTIAL / 80 UNASSESSED; numbered clauses 776 MODELLED / 803 PARTIAL. All formalisation classifications remain HISTORICAL_SOURCE_ONLY.
+
+Next canonical target after Section 100: Section 101. Do not promote Section 100 audit rows until the model, validator, generated report and exact-head CI agree.

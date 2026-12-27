@@ -10192,3 +10192,13 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - Four remediation entries have been closed. Chapter 5 validator, canonical coverage register, report generator, generated report and aggregate guards are synchronised.
 - Chapter 5: 75 MODELLED / 22 PARTIAL. Aggregate: 817 MODELLED / 803 PARTIAL / 80 UNASSESSED (1,700 records); numbered clauses: 776 MODELLED / 803 PARTIAL. Legal-currency classifications remain HISTORICAL_SOURCE_ONLY.
 - Next canonical target: Section 100. Exact-head CI for the synchronised Section 99 head is pending.
+
+## 27 December 2026 — Section 100 intervention model extension
+
+- The Section 97 CI regression was traced to declaration order: route witnesses were defined later in the module than theorems that consumed them. The existing witness definitions were moved before their dependent theorems; the model's intended semantics and audit classifications were not changed.
+- Section 100's existing model was reviewed against the pinned source. It already distinguishes the constitutional/legislative source of the provincial executive obligation, appropriate steps, the directive description duty, the four Section 100(1)(b)(ii) grounds, necessity, written notice within 14 days, the 180-day approval/disapproval stop, regular NCOP review, permissive recommendations and permissive national process regulation.
+- Added an explicit permissive intervention-authority wrapper; a no-intervention witness proves that the power is not a duty to intervene in every provincial failure.
+- Added a parameterised positive witness for each of the four intervention grounds and a countermodel where the selected ground is unsatisfied.
+- Added an inclusive day-14 notice witness, a day-15 invalid countermodel, and an explicit theorem projecting the directive's description requirement.
+- Section 100 remains PARTIAL pending clause-specific validation and complete audit/report reconciliation. Chapter 5 remains 75 MODELLED / 22 PARTIAL. Aggregate remains 817 MODELLED / 803 PARTIAL / 80 UNASSESSED (1,700 records); numbered clauses remain 776 MODELLED / 803 PARTIAL.
+- Next target after Section 100: Section 101. Exact-head Lean CI is pending.
