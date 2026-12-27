@@ -162,6 +162,26 @@ def main() -> None:
             required = required_by_clause.get(row["clause_path"], set())
             if not required.issubset(set(declarations)):
                 fail("Section 168 clause is missing its statutory composition, source-court or referral proof set")
+        elif row["section"] == "169":
+            if row["coverage_class"] != "MODELLED":
+                fail("Section 169 must carry clause-specific High Court jurisdiction and Division proofs")
+            required_by_clause = {
+                "1": {"HighCourtJurisdiction.withinPower", "section169_high_court_jurisdiction_is_bounded", "section169_constitutional_matter_within_high_court_power_is_valid", "section169_constitutional_matter_agreed_for_direct_access_is_excluded", "section169_constitutional_matter_assigned_to_similar_status_court_is_excluded", "section169_other_matter_not_assigned_elsewhere_is_valid", "section169_other_matter_assigned_elsewhere_is_excluded"},
+                "1.1": {"section169_constitutional_matter_within_high_court_power_is_valid", "section169_constitutional_matter_agreed_for_direct_access_is_excluded", "section169_constitutional_matter_assigned_to_similar_status_court_is_excluded"},
+                "1.1.1": {"section169_constitutional_matter_agreed_for_direct_access_is_excluded"},
+                "1.1.2": {"section169_constitutional_matter_assigned_to_similar_status_court_is_excluded"},
+                "1.2": {"section169_other_matter_not_assigned_elsewhere_is_valid", "section169_other_matter_assigned_elsewhere_is_excluded"},
+                "2": {"HighCourtDivisionStructure.valid", "section169_high_court_divisions_follow_statutory_framework", "section169_valid_high_court_division_is_valid", "section169_division_requires_statutory_establishment"},
+                "2.1": {"section169_valid_high_court_division_is_valid", "section169_division_requires_at_least_one_seat"},
+                "2.2": {"section169_valid_high_court_division_is_valid", "section169_division_jurisdiction_allocation_requires_act"},
+                "3": {"HighCourtDivisionStructure.valid", "section169_valid_high_court_division_is_valid", "section169_deputy_judges_president_is_permissive_not_mandatory", "section169_deputy_judge_president_appointment_is_permitted", "section169_division_requires_judge_president", "section169_division_must_preserve_deputy_appointment_permission", "section169_other_judges_complement_requires_national_law"},
+                "3.1": {"section169_valid_high_court_division_is_valid", "section169_division_requires_judge_president"},
+                "3.2": {"section169_deputy_judges_president_is_permissive_not_mandatory", "section169_deputy_judge_president_appointment_is_permitted"},
+                "3.3": {"section169_valid_high_court_division_is_valid", "section169_other_judges_complement_requires_national_law"},
+            }
+            required = required_by_clause.get(row["clause_path"], set())
+            if not required.issubset(set(declarations)):
+                fail("Section 169 clause is missing its High Court jurisdiction or Division-structure proof set")
         elif row["coverage_class"] != "PARTIAL":
             fail("Later Chapter 8 records must remain PARTIAL until doctrinal review")
         if row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
