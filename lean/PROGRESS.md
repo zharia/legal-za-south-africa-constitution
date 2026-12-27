@@ -11102,3 +11102,8 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 - Promoted all six Section 166 numbered audit records to MODELLED; added clause-specific positive/negative proof requirements to the Chapter 8 validator; corrected declaration extraction to occur before clause-specific proof checks; removed the six Section 166 remediation entries; synchronised canonical coverage, global semantic baseline and generated-report narrative.
 - Provisional totals after Section 166: Chapter 8 12 MODELLED / 112 PARTIAL; numbered corpus 1,201 MODELLED / 378 PARTIAL; semantic register 1,242 MODELLED / 378 PARTIAL / 80 UNASSESSED. All records remain HISTORICAL_SOURCE_ONLY. This is source-bounded formalisation, not a current-law certification.
 - Exact-head CI is pending. Do not mark Section 166 verified or start Section 167 until all Lean targets and repository guards pass on the final documentation commit.
+
+
+### Section 166 integrated-CI reconciliation
+
+- Workflow 9835 / run 52163294890 built all 37 Lean targets and passed the Chapter 8 clause validator (12 MODELLED / 112 PARTIAL). It then exposed a stale Chapter 14-era aggregate-count assertion in the coverage-report generator: expected 1,230 MODELLED / 390 PARTIAL, while the Section 166 promotion correctly produces 1,242 / 378. Updated the generator's semantic baseline in commit 10a381f702a09c89589d79836ebff78b9f14dd7a. Fresh integrated exact-head CI is required.
