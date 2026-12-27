@@ -11386,3 +11386,12 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 - Chapter 10: 63 MODELLED / 0 PARTIAL. Provisional global totals: 1,501 MODELLED / 119 PARTIAL / 80 UNASSESSED; numbered clauses: 1,460 MODELLED / 119 PARTIAL.
 - Workflow 10237 completed all 37 Lean targets and all Chapter 8–10 clause validators. The generated report's Chapter 5–13 partial summary was corrected; exact-head CI is pending.
 - Next source unit: Section 198.
+
+
+## 28 December 2026 — Sections 198–199 formalised at clause level
+
+- Added fifteen clause-specific Lean projection proofs across Sections 198 and 199. Section 198's five source records now distinguish the scope of the governing principles, all six paragraph (a) resolve components, the citizen armed-conflict rule and its two permitted constitutional/legal routes, compliance with law including international law, and both Parliament and national-executive authority. Section 199's ten source records separately prove the service-class cardinalities, sole lawful military force, statutory route for other armed organisations, statutory structuring/regulation, service conduct and training requirements, manifestly illegal order prohibition, both political-partisanship prohibitions, and multi-party parliamentary oversight with its constitutionally specified sources for oversight manner.
+- Added exact proof gates for all fifteen promoted records in the Chapter 11 audit validator. Promoted the same records in the canonical coverage register and removed their remediation queue entries. The validator no longer requires external doctrinal review before a constitutional source-text clause can be MODELLED.
+- Chapter 11: 15 MODELLED / 57 PARTIAL. Global semantic inventory: 1,516 MODELLED / 104 PARTIAL / 80 UNASSESSED; numbered clauses: 1,475 MODELLED / 104 PARTIAL.
+- Scope remained exclusively the Constitution and its amendments. References to national legislation, customary international law and binding agreements are represented only as constitutional text predicates; no external instrument or implementing statute was researched or formalised.
+- Exact-head integration CI is pending. Section 200 is next.
