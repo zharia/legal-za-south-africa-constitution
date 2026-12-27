@@ -7546,6 +7546,131 @@ theorem section120_provincial_act_must_provide_amendment_procedure
     (b : ProvincialMoneyBillScopeAndProcedure) (h : b.valid) :
     b.provincialActProvidesAmendmentProcedure := h.2.2.2
 
+/-- Section 120(1.1): an appropriation is independently sufficient
+to classify a provincial Bill as a money Bill. -/
+def section120_appropriation_money_bill : ProvincialMoneyBillClassification where
+  appropriatesMoney := True
+  imposesProvincialTaxLevyDutyOrSurcharge := False
+  abolishesReducesOrGrantsExemptionFromProvincialTax := False
+  authorisesDirectChargeAgainstProvincialRevenueFund := False
+
+theorem section120_appropriation_is_money_bill :
+    section120_appropriation_money_bill.isMoneyBill := by
+  simp [ProvincialMoneyBillClassification.isMoneyBill,
+    section120_appropriation_money_bill]
+
+/-- Section 120(1.2): imposing a provincial tax, levy, duty or surcharge
+is an independent money-Bill ground. -/
+def section120_tax_imposition_money_bill : ProvincialMoneyBillClassification where
+  appropriatesMoney := False
+  imposesProvincialTaxLevyDutyOrSurcharge := True
+  abolishesReducesOrGrantsExemptionFromProvincialTax := False
+  authorisesDirectChargeAgainstProvincialRevenueFund := False
+
+theorem section120_tax_imposition_is_money_bill :
+    section120_tax_imposition_money_bill.isMoneyBill := by
+  simp [ProvincialMoneyBillClassification.isMoneyBill,
+    section120_tax_imposition_money_bill]
+
+/-- Section 120(1.3): abolition, reduction or exemption is a distinct
+money-Bill ground. -/
+def section120_tax_reduction_or_exemption_money_bill :
+    ProvincialMoneyBillClassification where
+  appropriatesMoney := False
+  imposesProvincialTaxLevyDutyOrSurcharge := False
+  abolishesReducesOrGrantsExemptionFromProvincialTax := True
+  authorisesDirectChargeAgainstProvincialRevenueFund := False
+
+theorem section120_tax_reduction_or_exemption_is_money_bill :
+    section120_tax_reduction_or_exemption_money_bill.isMoneyBill := by
+  simp [ProvincialMoneyBillClassification.isMoneyBill,
+    section120_tax_reduction_or_exemption_money_bill]
+
+/-- Section 120(1.4): authorising a direct charge against the Provincial
+Revenue Fund is the fourth independent money-Bill ground. -/
+def section120_direct_charge_money_bill : ProvincialMoneyBillClassification where
+  appropriatesMoney := False
+  imposesProvincialTaxLevyDutyOrSurcharge := False
+  abolishesReducesOrGrantsExemptionFromProvincialTax := False
+  authorisesDirectChargeAgainstProvincialRevenueFund := True
+
+theorem section120_direct_charge_is_money_bill :
+    section120_direct_charge_money_bill.isMoneyBill := by
+  simp [ProvincialMoneyBillClassification.isMoneyBill,
+    section120_direct_charge_money_bill]
+
+/-- A Bill meeting none of the four enumerated grounds is not a money
+Bill under the Section 120(1) classification. -/
+def section120_no_ground_non_money_bill : ProvincialMoneyBillClassification where
+  appropriatesMoney := False
+  imposesProvincialTaxLevyDutyOrSurcharge := False
+  abolishesReducesOrGrantsExemptionFromProvincialTax := False
+  authorisesDirectChargeAgainstProvincialRevenueFund := False
+
+theorem section120_no_ground_is_not_money_bill :
+    ¬ section120_no_ground_non_money_bill.isMoneyBill := by
+  simp [ProvincialMoneyBillClassification.isMoneyBill,
+    section120_no_ground_non_money_bill]
+
+/-- Each of the four Section 120(2) ancillary categories is present in the
+closed catalogue. -/
+theorem section120_subordinate_appropriation_is_permitted_ancillary :
+    ProvincialMoneyBillAncillaryMatter.subordinateMatterIncidentalToAppropriation ∈
+      permittedProvincialMoneyBillAncillaryMatters := by
+  decide
+
+theorem section120_tax_change_is_permitted_ancillary :
+    ProvincialMoneyBillAncillaryMatter.impositionAbolitionOrReductionOfProvincialTax ∈
+      permittedProvincialMoneyBillAncillaryMatters := by
+  decide
+
+theorem section120_tax_exemption_is_permitted_ancillary :
+    ProvincialMoneyBillAncillaryMatter.exemptionFromProvincialTax ∈
+      permittedProvincialMoneyBillAncillaryMatters := by
+  decide
+
+theorem section120_direct_charge_is_permitted_ancillary :
+    ProvincialMoneyBillAncillaryMatter.authorisationOfDirectChargeAgainstProvincialRevenueFund ∈
+      permittedProvincialMoneyBillAncillaryMatters := by
+  decide
+
+/-- A fully compliant Section 120 scope witness: one enumerated money-Bill
+ground, only catalogue-listed ancillary matters, no other matter, and the
+mandatory provincial-Act amendment procedure. -/
+def section120_compliant_money_bill_scope : ProvincialMoneyBillScopeAndProcedure where
+  moneyBill := section120_appropriation_money_bill
+  ancillaryMatters := permittedProvincialMoneyBillAncillaryMatters
+  otherMatterIncluded := False
+  provincialActProvidesAmendmentProcedure := True
+
+theorem section120_compliant_money_bill_scope_is_valid :
+    section120_compliant_money_bill_scope.valid := by
+  decide
+
+/-- A money Bill containing a non-ancillary other matter is invalid. -/
+def section120_scope_with_other_matter : ProvincialMoneyBillScopeAndProcedure where
+  moneyBill := section120_appropriation_money_bill
+  ancillaryMatters := permittedProvincialMoneyBillAncillaryMatters
+  otherMatterIncluded := True
+  provincialActProvidesAmendmentProcedure := True
+
+theorem section120_other_matter_is_forbidden :
+    ¬ section120_scope_with_other_matter.valid := by
+  decide
+
+/-- A provincial Act that omits the required money-Bill amendment procedure
+does not satisfy Section 120(3). -/
+def section120_scope_without_amendment_procedure :
+    ProvincialMoneyBillScopeAndProcedure where
+  moneyBill := section120_appropriation_money_bill
+  ancillaryMatters := permittedProvincialMoneyBillAncillaryMatters
+  otherMatterIncluded := False
+  provincialActProvidesAmendmentProcedure := False
+
+theorem section120_amendment_procedure_is_mandatory :
+    ¬ section120_scope_without_amendment_procedure.valid := by
+  decide
+
 /-! ## Sections 121–124: clause-specific assent, challenge, publication and custody
 
 These refinements expose the decision points and numerical/time conditions
