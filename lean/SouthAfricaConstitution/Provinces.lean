@@ -4843,7 +4843,7 @@ theorem section139_3_dissolution_effective_only_after_fourteen_days_and_no_set_a
     (hNotSetAside : ¬ i.dissolutionSetAsideWithin14Days) :
     i.dissolutionTakesEffect ∧ i.daysFromMunicipalCouncilReceiptUntilDissolutionEffective = 14 := by
   rcases section139_dissolution_requires_immediate_notice_and_conditional_14_day_effect
-    i h hDissolve with ⟨_, _, _, _, _, _, _, hEffectRule⟩
+    i h hDissolve with ⟨_, _, _, _, _, _, _, _, hEffectRule⟩
   exact hEffectRule hNotSetAside
 
 theorem section139_budget_failure_requires_mandatory_intervention
@@ -5027,6 +5027,35 @@ limit to the municipality's inability or failure to implement the plan. -/
 /-- When necessary recovery legislation is not approved, the Council
 is dissolved and the complete administrator/temporary-measures package
 is present. -/
+/-- All three Section 139(6) notices may be submitted on the inclusive
+seventh-day boundary. -/
+def section139_subsection4or5_notice_exactly_seven_days :
+    ProvincialLocalGovernmentIntervention :=
+  { section139_no_intervention with
+    financialAffairsCrisis := True
+    seriousOrPersistentMaterialBreach := True
+    breachConcernsBasicServicesOrFinancialCommitments := True
+    recoveryPlanImposed := True
+    recoveryPlanAimsToSecureBasicServicesOrFinancialCommitments := True
+    recoveryPlanPreparedUnderNationalLaw := True
+    recoveryPlanBindsOnlyToExtentNecessary := True
+    subsection4Or5NoticeWithinSevenDays := True
+    subsection4Or5WrittenNotice := True
+    subsection4Or5NoticeToCabinetMemberWithinSevenDays := True
+    subsection4Or5NoticeToRelevantProvincialLegislatureWithinSevenDays := True
+    subsection4Or5NoticeToNCOPWithinSevenDays := True
+    subsection4Or5NoticeToCabinetMemberDays := 7
+    subsection4Or5NoticeToProvincialLegislatureDays := 7
+    subsection4Or5NoticeToNCOPDays := 7 }
+
+theorem section139_subsection4or5_notice_exactly_seven_days_is_valid :
+    section139_subsection4or5_notice_exactly_seven_days.valid := by
+  simp [ProvincialLocalGovernmentIntervention.valid,
+    section139_subsection4or5_notice_exactly_seven_days,
+    section139_no_intervention, ProvincialInterventionContinuation.valid,
+    Section139RecoveryPlanTrigger]
+
+
 def section139_recovery_plan_dissolution_package :
     ProvincialLocalGovernmentIntervention :=
   { section139_subsection4or5_notice_exactly_seven_days with
@@ -5218,33 +5247,6 @@ theorem section139_6_financial_intervention_notice_requires_all_recipients
     i h hTrigger
   exact ⟨hNotice.2.1, hNotice.2.2.1, hNotice.2.2.2.1⟩
 
-/-- All three Section 139(6) notices may be submitted on the inclusive
-seventh-day boundary. -/
-def section139_subsection4or5_notice_exactly_seven_days :
-    ProvincialLocalGovernmentIntervention :=
-  { section139_no_intervention with
-    financialAffairsCrisis := True
-    seriousOrPersistentMaterialBreach := True
-    breachConcernsBasicServicesOrFinancialCommitments := True
-    recoveryPlanImposed := True
-    recoveryPlanAimsToSecureBasicServicesOrFinancialCommitments := True
-    recoveryPlanPreparedUnderNationalLaw := True
-    recoveryPlanBindsOnlyToExtentNecessary := True
-    subsection4Or5NoticeWithinSevenDays := True
-    subsection4Or5WrittenNotice := True
-    subsection4Or5NoticeToCabinetMemberWithinSevenDays := True
-    subsection4Or5NoticeToRelevantProvincialLegislatureWithinSevenDays := True
-    subsection4Or5NoticeToNCOPWithinSevenDays := True
-    subsection4Or5NoticeToCabinetMemberDays := 7
-    subsection4Or5NoticeToProvincialLegislatureDays := 7
-    subsection4Or5NoticeToNCOPDays := 7 }
-
-theorem section139_subsection4or5_notice_exactly_seven_days_is_valid :
-    section139_subsection4or5_notice_exactly_seven_days.valid := by
-  simp [ProvincialLocalGovernmentIntervention.valid,
-    section139_subsection4or5_notice_exactly_seven_days,
-    section139_no_intervention, ProvincialInterventionContinuation.valid,
-    Section139RecoveryPlanTrigger]
 
 /-- An eight-day notice to any one of the three recipients breaches the
 Section 139(6) deadline even if the other recipients are notified on time. -/
