@@ -5916,3 +5916,8 @@ Section 175 has been reconciled to the Seventeenth Amendment's section 9 substit
 ## 27 December 2026 — Section 175 close-out; Section 176 opened
 
 Section 175 passed exact-head workflow 9999 / run 52171231188 on commit `6edf9d4bf2f23455b81565cdf341e466a49307b5`. Its two clauses are MODELLED, including the Seventeenth Amendment's exact substitution and the mandatory other-court appointment route. Chapter 8 is 75 MODELLED / 49 PARTIAL. Section 176 is the next constitutional source unit.
+
+
+## 27 December 2026 — Section 176 close-out; Section 177 opened
+
+Section 176 passed exact-head workflow 10016 / run 52171769009 on commit `f8398bdd088c78ec971d99d7974b41d7ca934cf1`. All three clauses are MODELLED, with the Constitutional Court term, statutory discharge and remuneration protection kept distinct. Chapter 8 is 78 MODELLED / 46 PARTIAL. Section 177 is next.
