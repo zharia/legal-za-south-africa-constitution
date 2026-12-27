@@ -73,7 +73,7 @@ def main() -> None:
             fail(f"line {line}: source range outside en/06.md")
         if row["source_file"] != "en/06.md":
             fail(f"line {line}: unexpected source file")
-        expected_class = "MODELLED" if row["section"] in ("103", "104", "105", "106", "107", "108", "109", "110", "111", "112", "113", "114", "115", "116", "117", "118", "119", "120", "121", "122", "123", "124") else "PARTIAL"
+        expected_class = "MODELLED" if row["section"] in ("103", "104", "105", "106", "107", "108", "109", "110", "111", "112", "113", "114", "115", "116", "117", "118", "119", "120", "121", "122", "123", "124", "125") else "PARTIAL"
         if row["coverage_class"] != expected_class:
             fail(f"line {line}: expected {expected_class} for section {row['section']}, found {row['coverage_class']}")
         declarations = [d.strip() for d in row["lean_declarations"].split(";") if d.strip()]
@@ -219,6 +219,27 @@ def main() -> None:
                         "section124_published_signed_copy_must_be_entrusted"}
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: Section 124 signed-copy evidence or custody proof coverage is missing")
+        if row["section"] == "125":
+            required_by_clause = {
+                "1": {"ProvincialExecutiveAuthority.valid", "section125_authority_is_vested_in_premier", "section125_compliant_executive_authority_is_valid"},
+                "2": {"section125_authority_is_exercised_with_executive_council", "section125_executive_function_catalogue_is_closed", "section125_each_executive_function_category_is_enumerated"},
+                "2.1": {"section125_implement_provincial_legislation_is_enumerated"},
+                "2.2": {"ProvincialScheduleImplementation.valid", "section125_2b_exercise_requires_national_scheduled_legislation", "section125_2b_exceptions_displace_this_specific_route", "section125_2b_requires_effective_administrative_capacity", "section125_2b_valid_schedule_implementation_is_valid", "section125_2b_act_exception_countermodel_is_invalid", "section125_2b_no_capacity_countermodel_is_invalid"},
+                "2.3": {"ProvincialAdministrationOfAssignedNationalLegislation.valid", "section125_2c_requires_national_legislation_outside_schedules", "section125_2c_requires_assignment_by_act_of_parliament", "section125_2c_administration_occurs_within_province", "section125_valid_assigned_national_administration_is_valid", "section125_assigned_national_administration_without_act_is_invalid", "section125_schedule_area_misclassified_as_outside_schedules_is_invalid"},
+                "2.4": {"section125_develop_and_implement_policy_is_enumerated"},
+                "2.5": {"section125_coordinate_administration_is_enumerated"},
+                "2.6": {"section125_prepare_and_initiate_legislation_is_enumerated"},
+                "2.7": {"section125_other_assigned_function_is_enumerated"},
+                "3": {"ProvincialCapacityDevelopmentAssistance.valid", "section125_3_national_capacity_assistance_has_both_measure_types", "section125_3_assistance_covers_all_subsection2_functions", "section125_compliant_capacity_development_assistance_is_valid", "section125_capacity_assistance_without_legislation_is_invalid", "section125_capacity_assistance_without_other_measures_is_invalid"},
+                "4": {"ProvincialExecutiveCapacity.valid", "section125_capacity_dispute_must_be_referred_and_resolved_within_thirty_days", "section125_capacity_dispute_resolved_on_day_30_is_valid", "section125_capacity_dispute_resolved_on_day_31_is_invalid", "section125_capacity_dispute_not_referred_to_ncop_is_invalid"},
+                "5": {"section125_provincial_legislation_implementation_is_exclusive", "section125_exclusive_implementation_remains_subject_to_section100"},
+                "6": {"section125_executive_must_follow_national_constitution", "section125_executive_must_follow_provincial_constitution_if_present"},
+                "6.1": {"section125_executive_must_follow_national_constitution"},
+                "6.2": {"section125_executive_must_follow_provincial_constitution_if_present"},
+            }
+            required = required_by_clause.get(row["clause_path"], set())
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 125 clause-specific executive-authority proof coverage is missing")
         if row["section"] == "116":
             required_by_clause = {
                 "1": {"section116_internal_arrangements_and_rules_remain_subject_to_constitution",
@@ -455,7 +476,7 @@ def main() -> None:
 
     if seen != set(index_by_key):
         fail("audit does not cover the exact indexed Chapter 6 clause set")
-    print("Validated all 288 Chapter 6 clauses: 134 modelled (Sections 103–124), 154 partial; historical-source-only.")
+    print("Validated all 288 Chapter 6 clauses: 149 modelled (Sections 103–125), 139 partial; historical-source-only.")
 
 
 if __name__ == "__main__":

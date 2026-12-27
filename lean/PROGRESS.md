@@ -10374,3 +10374,14 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 - Chapter 6 now stands at 134 MODELLED / 154 PARTIAL of 288 numbered records. Numbered-clause inventory: 932 MODELLED / 647 PARTIAL of 1,579. Semantic register: 973 MODELLED / 647 PARTIAL / 80 UNASSESSED of 1,700.
 - Section 120 remains HISTORICAL_SOURCE_ONLY. Classification of a real Bill's provisions, whether a matter is legally incidental, and the detailed content/compliance of a provincial amendment procedure remain external legal determinations.
 - Next target: Section 125 onward, beginning with the provincial executive and legislative accountability provisions; continue clause-by-clause and do not promote section-level placeholders to MODELLED status.
+
+
+## 27 December 2026 — Section 125 clause-level close-out
+
+- All fifteen numbered Section 125 audit records are now MODELLED, with an individual Lean declaration set, operative-rule assessment and explicit residual limitation for each clause path.
+- The seven subsection (2) executive-function classes have constructor-level membership proofs and an exhaustive closed-catalogue proof. The Schedule 4/5 implementation route remains distinct from the out-of-schedule Act-assignment route.
+- Capacity, constitutional/statutory exceptions, assignment, both capacity-development measure types, NCOP referral and the 30-day dispute limit retain separate positive and negative witnesses. Exact day-30/day-31 and no-referral countermodels guard the dispute rule.
+- The provincial-legislation exclusivity rule retains its section 100 qualification; national and conditional provincial-constitution compliance are separately projected.
+- Chapter 6 now stands at 149 MODELLED / 139 PARTIAL of 288 numbered records. Numbered-clause inventory: 947 MODELLED / 632 PARTIAL of 1,579. Semantic register: 988 MODELLED / 632 PARTIAL / 80 UNASSESSED of 1,700.
+- Section 125 remains HISTORICAL_SOURCE_ONLY. The model does not classify real Schedule functions, identify a concrete assignment Act, assess actual capacity-development adequacy, or decide whether section 100 intervention is justified.
+- Next target: Section 126, provincial function assignments to municipalities, followed by Sections 127–133.
