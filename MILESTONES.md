@@ -5581,3 +5581,8 @@ Chapter 13: 112 MODELLED / 0 PARTIAL. Aggregate: 742 MODELLED / 878 PARTIAL / 80
 - Corrected the dissolution-effect clock to measure 14 days from Municipal Council receipt; receipt is now a required event, and set-aside is tied to the responsible Cabinet member or Municipal Council.
 - Decomposed the Section 139(5) recovery-plan trigger into its financial-crisis/breach/scope conjunction and a separate, subject-scoped admission-of-inability route. Added positive and negative witnesses.
 - Added day-14/day-15 Section 139(2) notice boundaries and a day-180 NCOP approval witness. Audit, validator and remediation-queue traces have been extended. Section 139 remains PARTIAL pending exact-head CI and clause-by-clause review.
+
+
+### Section 139 route coverage expanded
+
+- Added positive and negative witnesses for both set-aside actors, exceptional-circumstances necessity, budget-intervention dissolution, both recovery-plan response branches, and national substitution after provincial failure. Clause audit, validator and remediation queue now carry the corresponding proof traces. Exact-head CI and full Section 139 clause review remain pending.
