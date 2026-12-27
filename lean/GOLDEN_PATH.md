@@ -6,28 +6,27 @@
 
 The enacted constitutional text is the canonical object. Formalisation must distinguish:
 
-1. **Text** — what the Constitution expressly provides, including actors, powers, duties, permissions, prohibitions, conditions, exceptions, procedures, thresholds, deadlines and cross-references.
-2. **Amendment state** — when each provision was inserted, substituted, amended, repealed or brought into force, including savings and transitional effects.
-3. **Interpretation** — binding judicial propositions and any genuinely necessary interpretive premise, kept distinct from the text.
-4. **Assumptions and evidence** — facts, statutory implementation, institutional practice and evaluative inputs that the formal model cannot establish from the constitutional text.
-5. **Derivation** — what follows from the foregoing premises, proved by Lean rather than asserted in commentary.
+1. **Text** — the exact constitutional provisions, schedules, annexures and unnumbered operative text, including actors, powers, duties, permissions, prohibitions, conditions, exceptions, procedures, thresholds, deadlines and internal cross-references.
+2. **Amendment state** — when each provision was inserted, substituted, amended, deleted, repealed or brought into force by an enacted constitutional amendment, including express savings and transitional effects.
+3. **Source uncertainty** — conflicting or incomplete constitutional and amendment-source records, preserved as explicit unresolved facts rather than silently reconciled.
+4. **Assumptions and dependencies** — facts or external-law matters that the Constitution itself references but that are not independently researched or formalised in this workstream.
+5. **Derivation** — what follows from the foregoing textual premises, proved by Lean rather than asserted in commentary.
 
-No model may silently turn a contested interpretation, factual assumption, secondary commentary or historical rule into constitutional text or current law. MODELLED means the stated source-bounded rule is represented and anchored; it does not certify legal currency, factual compliance or the correctness of every possible interpretation.
+The active scope excludes ordinary Acts, subordinate legislation, case law, judicial commentary, policy, administrative practice and factual compliance. A cross-reference to another law is represented only as a bounded dependency in the constitutional model. Proposed amendment Bills are not operative amendments. MODELLED means the stated source-bounded constitutional rule is represented and anchored; it does not certify legal advice, factual compliance or questions outside the constitutional text.
 
 ## Current baseline
 
-The canonical source inventory and build controls already exist. The current coverage register records **1,700 clause/text records**:
+The latest verified baseline is exact-head workflow [9924](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52168021992), which passed all 37 Lean targets and repository guards on commit `ae0aa2b5256f1a7372f6cd41f0e754b451cba74a`.
 
-- 1,579 numbered clauses: **718 MODELLED and 861 PARTIAL**.
-- 121 unique canonical unnumbered records: **41 MODELLED and 80 UNASSESSED**. The raw unnumbered-source register contains 124 spans, including three that overlap Chapter 4 audit markers; 44 spans are model-scope reconciled (three overlapping and 41 standalone).
-- Aggregate: **759 MODELLED, 861 PARTIAL and 80 UNASSESSED**. The three overlapping Chapter 4 source markers are counted only once in the canonical register.
-- All fourteen numbered chapter audits remain HISTORICAL_SOURCE_ONLY. Chapter 1 has 16 MODELLED and eight PARTIAL; Chapter 2 has 226 MODELLED and 13 PARTIAL; Chapter 3 has 22 MODELLED; Chapter 4 has 294 MODELLED and 26 PARTIAL numbered clauses; Chapter 12 has seven MODELLED clauses; Chapter 13 has 112 MODELLED and zero PARTIAL clauses (Sections 213–230 and Section 230A are MODELLED); Chapter 5 has 43 MODELLED (Sections 83–90) and 54 PARTIAL; Chapters 6–11 retain 734 PARTIAL numbered clauses; Chapter 14 has 24 MODELLED records.
-- The Preamble has its own source-span audit and is being refined to preserve the full wording and grouping of its acknowledgements and purposes. Its closing invocation is textual material, not an independently enforceable duty.
-- All 243 section headings are indexed, but source heading defects and unnumbered text are separately classified.
-- Schedule 2 has six item-level MODELLED records. Schedules 1, 1A, 3–7 and Annexures A–D still contain substantive or evidential gaps. Schedule 6 item-level model anchors do not mean the transitional schedule and annexures are fully formalised.
-- The root Lean aggregator imports the Preamble and all fourteen chapter modules. Importing a module is not proof that its provisions are semantically complete.
+- Canonical inventory: **1,700 clause/text records**, comprising 1,579 numbered clauses and 121 unique unnumbered records (the raw register has 124 spans, including three overlaps).
+- Semantic totals: **1,292 MODELLED / 328 PARTIAL / 80 UNASSESSED**.
+- Chapter 6: **288 MODELLED / 0 PARTIAL**.
+- Chapter 7: **103 source-audit records MODELLED**.
+- Chapter 8: **62 MODELLED / 62 PARTIAL**. Sections 165–172 are verified and closed; Section 173 is the active unnumbered-text unit.
+- Amendment replay: **101 recorded effects across eighteen enacted constitutional amendment Acts**. This is an instrument-level replay; exhaustive provision-by-provision lineage remains outstanding.
+- Schedules and annexures remain a major unfinished workstream. Schedule coverage and amendment effects must be reconciled to the actual constitutional text, not to ordinary implementing laws.
 
-These figures are a baseline, not a completion claim. The generated CLAUSE_COVERAGE.tsv, chapter audits, PREAMBLE_AUDIT.md, SCHEDULE_COVERAGE.tsv, UNNUMBERED_TEXT_REGISTER.tsv and their validators remain the evidence for changing coverage status.
+The source inventory, clause audits, unnumbered register, amendment replay and their validators are the evidence for all status changes. Importing a module or passing CI does not establish semantic completeness.
 
 ## Ordered execution gates
 
@@ -55,9 +54,9 @@ This is the principal outstanding work and the immediate priority.
 
 - Formalise the full operative content of Schedules 1–7 and Annexures A–D, including all table entries, formulae, cross-references, exceptions and temporal effects.
 - Preserve repealed schedules as historical source records; do not model them as current operative provisions.
-- Complete Schedule 1A's 52 map-reference reconciliation and acquire/validate the authoritative boundary geometry where it is part of the legal source. Do not substitute modern municipal boundaries.
+- Reconcile every map-sheet and map-reference entry expressly incorporated into Schedule 1A against the constitutional schedule source. Do not substitute modern boundaries or introduce external map data as a new legal source.
 - Complete Schedule 6's clause-level and temporal semantics, including the detailed Annexure A–D edge cases and savings effects.
-- Complete Schedule 7's repeal effects against sections 242–243 and Schedule 6; distinguish the eleven-law inventory from provision-specific commencement, transitional preservation and conditional general repeal savings.
+- Model Schedule 7's own enumerated repeal text and its constitutional interaction with sections 242–243 and Schedule 6. Do not research the repealed Acts themselves; record only the repeal effect expressed by the Constitution.
 - **Exit condition:** each schedule/annexure source unit has a reviewed model or a precise, bounded reason why its legal effect depends on unavailable external evidence; all schedule coverage and source-reference validators pass.
 
 ### Gate 4 — replay the amendment history into the model
@@ -69,14 +68,12 @@ This is the principal outstanding work and the immediate priority.
 - Resolve the Eighteenth Amendment commencement construction from authoritative instruments and legal analysis, or preserve it as a named unresolved legal question without obscuring the operative amended text.
 - **Exit condition:** every amendment effect has a provision-level concordance to the affected Lean declarations and current text; no amendment is treated as operative solely from assent or a stale consolidated PDF.
 
-### Gate 5 — integrate interpretation and external legal dependencies
+### Gate 5 — resolve constitutional internal references and textual dependencies
 
-- Maintain separate registers for binding judicial holdings, persuasive authority, legislation, factual predicates and modelling assumptions.
-- Integrate only propositions needed to formalise the Constitution's operative meaning; record neutral citations and pinpoint paragraphs, majority/minority status, ratio/scope and subsequent treatment.
-- Complete the interpretation register for contested and open-textured terms. Keep evaluative standards such as reasonableness, fairness, necessity and proportionality as explicit legal inputs unless a bounded rule is established by authority.
-- Keep the 108 section 7(2) right/duty pairs as a structured queue; assess applicability and discharge only in a defined legal/factual context.
-- Treat section 161 provincial legislation as a bounded Chapter 7 dependency. It must not become a separate research programme or block formalisation of unrelated constitutional provisions.
-- **Exit condition:** every external legal dependency used by a theorem is classified, sourced and scoped; no minority reasoning is represented as binding; unresolved doctrine remains visible.
+- Reconcile every cross-reference between constitutional sections, schedules, annexures and transitional provisions.
+- Represent references to ordinary legislation or external facts only as typed, bounded dependencies where the Constitution expressly uses them; do not research or model the external law or facts.
+- Keep unresolved wording, source conflicts, missing amendment records and ambiguous temporal effects explicit. Do not resolve them by importing judicial doctrine, commentary or statutory interpretation.
+- **Exit condition:** every internal constitutional cross-reference used by a model resolves to the correct constitutional provision or schedule; every external reference is bounded and does not become an independent workstream; all unresolved source questions are visible.
 
 ### Gate 6 — strengthen proof quality and global consistency
 
@@ -92,7 +89,7 @@ This is the principal outstanding work and the immediate priority.
 - Regenerate all coverage reports and confirm source-to-model, audit-to-queue and declaration-reference parity.
 - Run the complete pinned Lean build and every repository integrity guard.
 - Publish a reproducible proof-status report that distinguishes source coverage, semantic formalisation, theorem verification, amendment currency, interpretation and factual application.
-- Obtain independent South African constitutional-law review of the consolidated legal baseline and material interpretive models.
+- Complete a source-to-model review against the Constitution and enacted constitutional amendment texts; record any questions requiring later legal review as outside this workstream.
 - Record all residual limitations explicitly. Do not claim that Lean proves legal correctness or real-world compliance.
 - **Exit condition:** every preceding gate is closed or has a formally accepted, narrowly bounded external dependency; the project status and public documentation accurately reflect that position.
 
