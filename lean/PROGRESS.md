@@ -10929,3 +10929,13 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 - Promoted all five Section 147 audit rows to MODELLED, removed queue entries, added clause-specific proof enforcement and synchronised canonical coverage and generated report.
 - Expected totals: Chapter 6 285 MODELLED / 3 PARTIAL; numbered corpus 1,083 MODELLED / 496 PARTIAL; semantic register 1,124 MODELLED / 496 PARTIAL / 80 UNASSESSED; Chapters 5–13 retain 449 PARTIAL numbered records.
 - Section 147 remains pending exact-head CI. Section 148 is next; preserve the distinction between unresolved conflict-of-laws disputes and ordinary unresolvable disputes.
+
+
+## 27 December 2026 — Sections 148–150; Chapter 6 clause audit complete
+
+- Added positive and negative Section 148 witnesses: national law prevails only for a qualifying unresolved dispute about a national/provincial conflict; unrelated and resolvable disputes do not activate the rule.
+- Added Section 149 witnesses proving that a precedence decision does not invalidate displaced legislation and that inoperability lasts only while the conflict remains. Countermodels reject invalidation, failure to make the other law inoperative while conflict persists, and continued inoperability after the conflict ends.
+- Added Section 150 positive/negative witnesses: a reasonable conflict-avoiding interpretation must be preferred when available; no such duty is imposed when no reasonable interpretation is available.
+- Promoted Sections 148, 149 and 150 to MODELLED; added clause-specific validator requirements; removed all three queue entries; synchronised canonical coverage and generated report.
+- Chapter 6 now has 288/288 numbered records MODELLED and zero PARTIAL. Global semantic register: 1,127 MODELLED / 493 PARTIAL / 80 UNASSESSED. Numbered corpus: 1,086 MODELLED / 493 PARTIAL. Chapters 5–13 retain 446 PARTIAL numbered records.
+- Chapter 6 is complete at clause level, but exact-head CI must pass before verified closure. Section 151 (Chapter 7) is next. Continue through all remaining chapters and schedules; do not confuse Chapter 6 completion with completion of the whole Constitution.
