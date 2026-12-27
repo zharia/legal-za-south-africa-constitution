@@ -517,6 +517,29 @@ def main() -> None:
             required = required_by_clause.get(row["clause_path"], set())
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: Section 139 clause {row['clause_path']} is missing its intervention-trigger, procedure, notice, review or consequence proof coverage")
+        if row["section"] == "140":
+            required_by_clause = {
+                "1": {"ProvincialExecutiveDecision.valid",
+                      "section140_decisions_with_legal_effect_must_be_written"},
+                "1.1": {"section140_decisions_taken_under_legislation_must_be_written",
+                        "section140_unwritten_legislative_decision_is_invalid"},
+                "1.2": {"section140_decisions_with_legal_consequences_must_be_written",
+                        "section140_unwritten_legal_consequence_decision_is_invalid"},
+                "2": {"section140_assigned_function_decisions_require_countersignature",
+                      "section140_uncountersigned_assigned_function_decision_is_invalid"},
+                "3": {"section140_subordinate_instruments_must_be_publicly_accessible",
+                      "section140_valid_public_instrument_with_legislative_controls_is_valid",
+                      "section140_existing_instrument_not_accessible_is_invalid"},
+                "4": {"section140_tabling_is_required_when_legislation_specifies",
+                      "section140_approval_is_required_when_legislation_specifies"},
+                "4.1": {"section140_tabling_is_required_when_legislation_specifies",
+                        "section140_instrument_not_tabled_when_required_is_invalid"},
+                "4.2": {"section140_approval_is_required_when_legislation_specifies",
+                        "section140_instrument_not_approved_when_required_is_invalid"},
+            }
+            required = required_by_clause.get(row["clause_path"], set())
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 140 clause {row['clause_path']} is missing its written-decision, countersignature or subordinate-instrument proof coverage")
         if row["section"] == "121":
             required_by_clause = {
                 "1": {"ProvincialBillReconsideration.valid",
