@@ -12,16 +12,24 @@ In scope:
 
 Out of scope: every other Act, regulation, proclamation, notice, erratum, subordinate instrument, judicial decision, case-law interpretation, legal commentary, administrative practice, policy and factual-compliance inquiry. A constitutional or amendment-text reference to another law or instrument is represented only as a bounded textual dependency; its contents and operation are not researched or formalised. If an amendment Act makes commencement depend on a separate instrument, record that dependency as unresolved without retrieving or analysing the instrument. Proposed amendment Bills are not operative constitutional amendments.
 
+
+
+### 28 December 2026 — Sections 198–199 clause close-out (integration pending)
+
+- Added fifteen explicit Lean clause-projection proofs for every operative numbered record in Sections 198 and 199. Section 198 now separates the governing scope, all individual/national resolve elements, the citizen armed-conflict exception, international-law compliance and both constitutional authorities. Section 199 separately proves the service taxonomy/cardinality, exclusive lawful defence force, statutory establishment/structuring, lawful conduct and training, manifestly illegal orders, both political-partisanship prohibitions and multi-party parliamentary oversight.
+- Promoted the matching fifteen Chapter 11 audit and canonical coverage records to MODELLED, removed their fifteen remediation entries, and changed the Chapter 11 validator from a blanket doctrinal-review hold to exact clause-proof gates. No ordinary legislation, external instrument, case law or doctrinal material was consulted or formalised.
+- Chapter 11: 15 MODELLED / 57 PARTIAL. Global semantic totals: 1,516 MODELLED / 104 PARTIAL / 80 UNASSESSED; numbered records: 1,475 MODELLED / 104 PARTIAL. Exact-head integration CI is pending.
+- Next constitutional source unit: Section 200.
 ## Latest verified baseline
 
-Lean workflow [10237](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52187197311) completed all 37 targets and all Chapter 8–10 clause validators. It found one stale generated-report summary after the Chapter 10 completion; that summary has been corrected and the corrected exact-head run is pending. Chapters 8, 9 and 10 are provisionally closed at numbered-clause level.
+Exact-head Lean workflow [10245](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52187840929) passed all 37 targets and repository guards on commit `ad6f7e106ec7db06c8b96cf225fd189acdbc767d`. The next exact-head integration after the Section 198–199 clause proofs is pending.
 
-- Canonical semantic inventory: **1,700 records — 1,456 MODELLED, 164 PARTIAL, 80 UNASSESSED**.
+- Canonical semantic inventory: **1,700 records — 1,516 MODELLED, 104 PARTIAL, 80 UNASSESSED**.
 - Numbered clause inventory: **1,579 records — 1,415 MODELLED, 164 PARTIAL**.
 - Unnumbered source register: 124 source spans, comprising 44 source-to-model reconciled spans (three overlap numbered audit spans), 78 amendment/commencement notes, one structural caption and one superseded placeholder.
 - Chapter 6: **288/288 numbered clauses MODELLED**.
 - Chapter 7: **103/103 source-audit records MODELLED**.
-- Chapter 8: **124 MODELLED / 0 PARTIAL**. Sections 165–180 are closed at numbered-clause level. Section 173 remains separately reconciled as unnumbered operative-text record U077. Section 198 is next.
+- Chapter 8: **124 MODELLED / 0 PARTIAL**. Sections 165–180 are closed at numbered-clause level. Section 173 remains separately reconciled as unnumbered operative-text record U077. Sections 198–199 are now closed at clause level; Section 200 is next.
 - Amendment replay: **101 recorded effects across eighteen enacted constitutional amendment Acts**. Only constitutional amendment text is in scope; separate commencement instruments and other external materials are excluded. Exhaustive provision-by-provision final-text concordance remains outstanding.
 - Six known source-heading defects remain explicit in the pinned corpus. They are not silently corrected from the Lean model or a later transcription.
 
