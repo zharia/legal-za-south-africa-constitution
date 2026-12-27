@@ -5832,3 +5832,9 @@ Chapter 13: 112 MODELLED / 0 PARTIAL. Aggregate: 742 MODELLED / 878 PARTIAL / 80
 
 - Section 166 passed exact-head workflow 9844 / run 52164466473. All 37 Lean targets and repository guards passed; generated coverage was reproducible; Chapter 8 stands at 12 MODELLED / 112 PARTIAL; global semantic totals 1,242 MODELLED / 378 PARTIAL / 80 UNASSESSED.
 - Section 167 is active. Expanded concrete witnesses for Constitutional Court composition/jurisdiction, exclusive jurisdiction, direct access/appeal conditions, invalidity-order confirmation and the inclusive constitutional-matter definition. Its 17 numbered records remain PARTIAL pending clause-specific audit proof enforcement and exact-head CI.
+
+
+## 27 December 2026 — Section 167 formalised
+
+- All 20 Section 167 records now have clause-specific positive/negative proof traces. Added witnesses for Constitutional Court composition, minimum panel, jurisdiction routes, all six exclusive categories, direct access/appeal conditions, invalidity-order confirmation and the inclusive constitutional-matter definition.
+- Chapter 8 provisional coverage: 32 MODELLED / 92 PARTIAL. Global semantic totals: 1,262 MODELLED / 358 PARTIAL / 80 UNASSESSED. Exact-head CI pending after generated report reconciliation.
