@@ -356,3 +356,15 @@ Next canonical target: Section 106, provincial legislature membership and eligib
 - Chapter 6 now stands at 108 MODELLED / 180 PARTIAL of 288 numbered records. Aggregate numbered-clause inventory: 906 MODELLED / 673 PARTIAL (1,579 clauses). The semantic register has 947 MODELLED / 673 PARTIAL / 80 UNASSESSED records (1,700 total).
 - These sections remain HISTORICAL_SOURCE_ONLY. The models do not assess the adequacy of particular rules, committee structures, oversight mechanisms, public-participation processes, access restrictions or immunity claims.
 - Next target: Sections 119–120 (provincial money Bills), then Sections 121–124 (assent, challenge, publication and custody).
+
+
+## 27 December 2026 — Sections 119 and 121–124 close-out
+
+- Section 119 is MODELLED: only the enumerated classes may introduce a provincial Bill; the finance-MEC restriction applies conditionally to money Bills, not non-money Bills; a committee cannot introduce a money Bill.
+- Section 120 deliberately remains PARTIAL. Its current model connects the four money-Bill classification grounds, a closed ancillary-matter catalogue and the required provincial amendment procedure, but the clause audit correctly flags that it does not yet prove the full interpretive interaction and clause-specific conditions. I am not inflating coverage merely because a model declaration exists.
+- Section 121 is MODELLED: Premier decision states for initial assent/return, reconsideration after accommodation/non-accommodation and post-Constitutional-Court finding are represented as a sequence with mandatory and permissive branches.
+- Section 122 is MODELLED: invalidity application scope and grounds, member standing, 20% support threshold, 30-day filing window, interim suspension conditions and costs discretion are distinct; exact 20%/day-30, 19% and day-31 witnesses are included.
+- Sections 123–124 are MODELLED: assent/signature, prompt publication and default/Act-specified commencement dates are separate; the signed copy's conclusive evidentiary status and post-publication Constitutional Court custody are represented.
+- Chapter 6 now stands at 124 MODELLED / 164 PARTIAL of 288 numbered records. Aggregate numbered-clause inventory: 922 MODELLED / 657 PARTIAL (1,579 clauses). The semantic register has 963 MODELLED / 657 PARTIAL / 80 UNASSESSED records (1,700 total).
+- These sections remain HISTORICAL_SOURCE_ONLY. The model does not classify disputed Bills, decide the facts of a challenge, assess judicial discretion, determine whether publication was prompt, or establish actual signed-copy authenticity/custody.
+- Next target: complete Section 120's clause-specific money-Bill model; then Section 125 onward.

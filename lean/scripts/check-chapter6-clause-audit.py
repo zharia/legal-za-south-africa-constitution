@@ -73,7 +73,7 @@ def main() -> None:
             fail(f"line {line}: source range outside en/06.md")
         if row["source_file"] != "en/06.md":
             fail(f"line {line}: unexpected source file")
-        expected_class = "MODELLED" if row["section"] in ("103", "104", "105", "106", "107", "108", "109", "110", "111", "112", "113", "114", "115", "116", "117", "118") else "PARTIAL"
+        expected_class = "MODELLED" if row["section"] in ("103", "104", "105", "106", "107", "108", "109", "110", "111", "112", "113", "114", "115", "116", "117", "118", "119", "121", "122", "123", "124") else "PARTIAL"
         if row["coverage_class"] != expected_class:
             fail(f"line {line}: expected {expected_class} for section {row['section']}, found {row['coverage_class']}")
         declarations = [d.strip() for d in row["lean_declarations"].split(";") if d.strip()]
@@ -137,6 +137,60 @@ def main() -> None:
             required = required_by_clause.get(row["clause_path"], set())
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: Section 108 election cycle clause-specific proof coverage is missing")
+        if row["section"] == "119":
+            required = {"ProvincialBillIntroductionEligibility.valid",
+                        "section119_only_enumerated_introducers_are_permitted",
+                        "section119_money_bill_requires_finance_mec",
+                        "section119_nonmoney_bill_need_not_be_introduced_by_finance_mec",
+                        "section119_committee_cannot_introduce_money_bill"}
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 119 introducer-class and money-Bill restriction proof coverage is missing")
+        if row["section"] == "121":
+            required_by_clause = {
+                "1": {"ProvincialBillReconsideration.valid",
+                      "section121_reservations_require_assent_or_reconsideration",
+                      "section121_no_reservations_require_assent_and_signature"},
+                "2": {"section121_accommodated_reservations_require_assent",
+                      "section121_unaccommodated_reservations_allow_assent_or_court_referral"},
+                "2.1": {"section121_accommodated_reservations_require_assent"},
+                "2.2": {"section121_unaccommodated_reservations_allow_assent_or_court_referral"},
+                "3": {"section121_constitutional_court_finding_requires_assent"},
+            }
+            required = required_by_clause.get(row["clause_path"], set())
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 121 Premier assent/reconsideration sequence proof coverage is missing")
+        if row["section"] == "122":
+            required = {"ProvincialActChallengeEligibility.eligible",
+                        "section122_application_must_seek_invalidity_for_unconstitutionality",
+                        "section122_eligibility_requires_member_applicants",
+                        "section122_eligibility_requires_positive_membership_and_valid_applicant_count",
+                        "section122_eligibility_requires_at_least_twenty_percent",
+                        "section122_eligibility_requires_thirty_day_filing",
+                        "section122_twenty_percent_on_day_30_is_eligible",
+                        "section122_nineteen_percent_is_ineligible",
+                        "section122_day_31_is_ineligible",
+                        "ProvincialActChallengeDiscretion.valid",
+                        "section122_interim_suspension_power_available_when_both_conditions_met",
+                        "section122_interim_suspension_order_requires_both_conditions",
+                        "section122_costs_power_available_only_after_unsuccessful_application_without_reasonable_prospect",
+                        "section122_costs_order_requires_unsuccessful_application_without_reasonable_prospect"}
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 122 standing, support threshold, filing window or discretion proof coverage is missing")
+        if row["section"] == "123":
+            required = {"ProvincialActCommencement.valid",
+                        "section123_assented_and_signed_bill_becomes_provincial_act",
+                        "section123_provincial_act_must_be_published_promptly",
+                        "section123_effective_day_is_publication_or_act_specified_date",
+                        "section123_default_commencement_is_publication_day",
+                        "section123_act_specified_date_controls_commencement"}
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 123 Act-creation, publication or commencement proof coverage is missing")
+        if row["section"] == "124":
+            required = {"ProvincialActSignedCopy.valid",
+                        "section124_signed_copy_is_conclusive_evidence",
+                        "section124_published_signed_copy_must_be_entrusted"}
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 124 signed-copy evidence or custody proof coverage is missing")
         if row["section"] == "116":
             required_by_clause = {
                 "1": {"section116_internal_arrangements_and_rules_remain_subject_to_constitution",
@@ -373,7 +427,7 @@ def main() -> None:
 
     if seen != set(index_by_key):
         fail("audit does not cover the exact indexed Chapter 6 clause set")
-    print("Validated all 288 Chapter 6 clauses: 108 modelled (Sections 103–118), 180 partial; historical-source-only.")
+    print("Validated all 288 Chapter 6 clauses: 124 modelled (Sections 103–119 and 121–124), 164 partial; Section 120 remains under remediation; historical-source-only.")
 
 
 if __name__ == "__main__":
