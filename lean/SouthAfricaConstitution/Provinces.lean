@@ -2045,7 +2045,9 @@ theorem section130_serious_violation_or_misconduct_removal_bars_benefits_and_pub
       r.resolution.ground = .seriousMisconduct) :
     ¬ r.receivesBenefitsOfOffice ∧ ¬ r.servesInPublicOffice := by
   have hBars := h.2 hRemoved
-  cases hGroundValue : r.resolution.ground <;> simp_all [PremierRemovalConsequences.valid]
+  rcases hGround with hViolation | hMisconduct
+  · simpa [hViolation] using hBars
+  · simpa [hMisconduct] using hBars
 
 theorem section130_consequence_model_requires_two_thirds_only_when_removed
     (r : PremierRemovalConsequences) (h : r.valid)
