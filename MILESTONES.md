@@ -5798,3 +5798,11 @@ Chapter 13: 112 MODELLED / 0 PARTIAL. Aggregate: 742 MODELLED / 878 PARTIAL / 80
 - Section 162's three numbered records are MODELLED with separate positive/negative witnesses for Gazette publication before enforcement, publication upon municipal request and public accessibility.
 - Section 163's six numbered records are MODELLED with a section 76 national Act witness, national/provincial organisation recognition and three distinct local-government participation procedures; separate countermodels reject omission of each required procedure/recognition.
 - Chapter 7: 101 MODELLED / 2 PARTIAL. Global semantic totals: 1,228 MODELLED / 392 PARTIAL / 80 UNASSESSED. Exact-head CI pending; Section 164 is next.
+
+
+## 27 December 2026 — Chapter 7 source closure; Section 164 formalised
+
+- Closed the two remaining Section 157 records by explicitly modelling subsection (4)'s parent structure and the deleted paragraph (b) as historical/non-operative.
+- Chapter 7's 103 source-audit records are all MODELLED; no PARTIAL numbered records remain. The validator retains 112 detailed audit rows.
+- Section 164 (U064) has positive witnesses for national and provincial-within-framework residual legislation, plus countermodels for provincial legislation outside the national framework and a matter already dealt with by the Constitution. The unnumbered register and canonical checker now require these proofs.
+- Global semantic totals: 1,230 MODELLED / 390 PARTIAL / 80 UNASSESSED. Sections 162–163 and Section 164 await integrated exact-head CI. Chapter 8 Section 165 is next.
