@@ -237,3 +237,8 @@ The active audit remains confined to the Constitution and enacted constitutional
 
 - Section 173's unnumbered operative text was reconciled to the three named courts, their two distinct inherent powers and the interests-of-justice condition. Its source register, Lean proof anchors and validator passed exact-head workflow 9940 / run 52168714923 (37 Lean targets and repository guards).
 - Section 173 is closed at source-bounded scope. Section 174 is next in constitutional order. The audit remains limited to the Constitution and enacted constitutional amendments.
+
+
+## 27 December 2026 — Section 174 source-to-model work in progress
+
+The eleven Section 174 numbered records are being reconciled to the current constitutional text and the Sixth Amendment's exact substitutions: section 13 substitutes subsections (3) and (4), and section 18 substitutes Schedule 2. The current model has been strengthened with clause-specific positive/negative proofs and a direct Section 174(8) link to Schedule 2 item 6. The first CI attempt found an unrecorded internal module dependency; the import-boundary validator and dependency documentation have been updated. Keep Section 174 provisional until the exact-head Lean workflow passes. This work remains confined to constitutional text and enacted constitutional amendments.
