@@ -1691,6 +1691,136 @@ theorem section188_additional_statutory_powers
     a.hasAdditionalPowersPrescribedByNationalLegislation :=
   h hPrescribed
 
+/-- Complete positive witness for the three mandatory audit classes,
+the corresponding reports, interested-legislature submission and public
+reporting in section 188(1) and (3). -/
+def section188_complete_mandatory_witness : AuditorGeneralFunctions where
+  auditsNationalAndProvincialDepartments := True
+  auditsMunicipalities := True
+  auditsOtherStatutorilyRequiredEntities := True
+  reportsOnNationalAndProvincialDepartments := True
+  reportsOnMunicipalities := True
+  reportsOnOtherStatutorilyRequiredEntities := True
+  reportsToInterestedLegislatures := True
+  reportsMadePublic := True
+  nationalLegislationPrescribesAdditionalPowers := False
+  hasAdditionalPowersPrescribedByNationalLegislation := False
+
+theorem section188_complete_mandatory_witness_is_compliant :
+    section188_complete_mandatory_witness.compliant := by
+  simp [AuditorGeneralFunctions.compliant, section188_complete_mandatory_witness]
+
+def section188_omits_national_provincial_audit : AuditorGeneralFunctions :=
+  { section188_complete_mandatory_witness with
+    auditsNationalAndProvincialDepartments := False }
+
+theorem section188_national_provincial_audit_is_mandatory :
+    ¬ section188_omits_national_provincial_audit.compliant := by
+  simp [AuditorGeneralFunctions.compliant,
+    section188_omits_national_provincial_audit,
+    section188_complete_mandatory_witness]
+
+def section188_omits_municipal_audit : AuditorGeneralFunctions :=
+  { section188_complete_mandatory_witness with auditsMunicipalities := False }
+
+theorem section188_municipal_audit_is_mandatory :
+    ¬ section188_omits_municipal_audit.compliant := by
+  simp [AuditorGeneralFunctions.compliant,
+    section188_omits_municipal_audit, section188_complete_mandatory_witness]
+
+def section188_omits_other_required_entity_audit : AuditorGeneralFunctions :=
+  { section188_complete_mandatory_witness with
+    auditsOtherStatutorilyRequiredEntities := False }
+
+theorem section188_other_required_entity_audit_is_mandatory :
+    ¬ section188_omits_other_required_entity_audit.compliant := by
+  simp [AuditorGeneralFunctions.compliant,
+    section188_omits_other_required_entity_audit,
+    section188_complete_mandatory_witness]
+
+def section188_omits_national_provincial_report : AuditorGeneralFunctions :=
+  { section188_complete_mandatory_witness with
+    reportsOnNationalAndProvincialDepartments := False }
+
+theorem section188_national_provincial_report_is_mandatory :
+    ¬ section188_omits_national_provincial_report.compliant := by
+  simp [AuditorGeneralFunctions.compliant,
+    section188_omits_national_provincial_report,
+    section188_complete_mandatory_witness]
+
+def section188_omits_other_required_entity_report : AuditorGeneralFunctions :=
+  { section188_complete_mandatory_witness with
+    reportsOnOtherStatutorilyRequiredEntities := False }
+
+theorem section188_other_required_entity_report_is_mandatory :
+    ¬ section188_omits_other_required_entity_report.compliant := by
+  simp [AuditorGeneralFunctions.compliant,
+    section188_omits_other_required_entity_report,
+    section188_complete_mandatory_witness]
+
+def section188_discretionary_funded_institution : AuditorGeneralDiscretionaryAudit where
+  subjectToAnyLegislation := True
+  institutionFundedByNationalOrProvincialRevenueFundOrMunicipality := True
+  institutionAuthorisedByLawToReceivePublicPurposeMoney := False
+  auditAndReportOnAccountsAndFinancialManagement := True
+
+theorem section188_funding_route_is_within_discretionary_power :
+    section188_discretionary_funded_institution.withinPower := by
+  simp [AuditorGeneralDiscretionaryAudit.withinPower,
+    section188_discretionary_funded_institution]
+
+def section188_discretionary_public_purpose_institution : AuditorGeneralDiscretionaryAudit where
+  subjectToAnyLegislation := True
+  institutionFundedByNationalOrProvincialRevenueFundOrMunicipality := False
+  institutionAuthorisedByLawToReceivePublicPurposeMoney := True
+  auditAndReportOnAccountsAndFinancialManagement := True
+
+theorem section188_public_purpose_route_is_within_discretionary_power :
+    section188_discretionary_public_purpose_institution.withinPower := by
+  simp [AuditorGeneralDiscretionaryAudit.withinPower,
+    section188_discretionary_public_purpose_institution]
+
+def section188_discretionary_institution_without_either_gateway :
+    AuditorGeneralDiscretionaryAudit where
+  subjectToAnyLegislation := True
+  institutionFundedByNationalOrProvincialRevenueFundOrMunicipality := False
+  institutionAuthorisedByLawToReceivePublicPurposeMoney := False
+  auditAndReportOnAccountsAndFinancialManagement := True
+
+theorem section188_discretionary_power_requires_one_textual_gateway :
+    ¬ section188_discretionary_institution_without_either_gateway.withinPower := by
+  simp [AuditorGeneralDiscretionaryAudit.withinPower,
+    section188_discretionary_institution_without_either_gateway]
+
+def section188_discretionary_audit_without_audit_and_report :
+    AuditorGeneralDiscretionaryAudit :=
+  { section188_discretionary_funded_institution with
+    auditAndReportOnAccountsAndFinancialManagement := False }
+
+theorem section188_discretionary_power_includes_audit_and_report :
+    ¬ section188_discretionary_audit_without_audit_and_report.withinPower := by
+  simp [AuditorGeneralDiscretionaryAudit.withinPower,
+    section188_discretionary_audit_without_audit_and_report,
+    section188_discretionary_funded_institution]
+
+def section188_reporting_with_prescribed_authority : AuditorGeneralReporting where
+  submittedToLegislatureWithDirectInterest := True
+  otherAuthorityPrescribedByNationalLegislation := True
+  submittedToOtherAuthorityPrescribedByNationalLaw := True
+  reportMadePublic := True
+
+theorem section188_prescribed_authority_must_receive_report :
+    section188_reporting_with_prescribed_authority.valid := by
+  simp [AuditorGeneralReporting.valid, section188_reporting_with_prescribed_authority]
+
+def section188_reporting_omits_publication : AuditorGeneralReporting :=
+  { section188_no_other_prescribed_authority with reportMadePublic := False }
+
+theorem section188_all_reports_must_be_public :
+    ¬ section188_reporting_omits_publication.valid := by
+  simp [AuditorGeneralReporting.valid, section188_reporting_omits_publication,
+    section188_no_other_prescribed_authority]
+
 /-- Section 189: the Auditor-General's term is bounded inclusively by five
 and ten years and is non-renewable. -/
 theorem section189_term_bounds_and_nonrenewal
