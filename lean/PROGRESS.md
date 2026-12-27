@@ -10606,3 +10606,8 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 ### Section 132 audit proof-set correction
 
 - Workflow 9324 / run 52137922760 reached repository validation and caught one missing source-to-proof reference in the Section 132(2) audit row: `section132_premier_assigns_functions_and_may_dismiss` existed in Lean but was not listed in the clause declaration set. Added the reference and synchronised its remediation-queue copy in commits `d04cbbb16bf73b982cc8d740d5957363247bcf41` and `4c2d30b74a819019a67aaa0d9dfc77554b98c034`. Fresh exact-head CI required.
+
+
+### Section 133 parent-clause proof trace
+
+- The next Section 133 validation pass (workflow 9327 / run 52138115979) compiled all Lean targets but found that the parent 133(3) audit row did not repeat the reporting countermodel required by its clause-specific proof set, although the child 133(3)(b) row did. Added the explicit declaration to the parent row and reconciled its queue copy in commits `18b8d7b81f63f0d8f540e0c0cce94a723eacc729` and `39f0dfd5c99918ef141e3212ebc2a9dd846d48e9`. Exact-head CI required.
