@@ -119,8 +119,7 @@ Chapter 6 source records in sections 103–150 are linked to the Provinces model
 
 | Coverage class | Clauses |
 |---|---:|
-| Modelled | 14 |
-| Partially modelled | 89 |
+| Partially modelled | 87 |
 
 Chapter 7 numbered clauses in sections 151–164 are linked to the LocalGovernment model. The audit covers municipal status and objects, developmental duties, establishment, powers and functions, councils, internal procedures, publication of by-laws and organised local government. Section 163 now has an explicit statutory-framework predicate for section 76 enactment, recognition of municipal organisations and the three required participation procedures. Sixteen Chapter 7 records (Sections 151–154) are MODELLED with clause-specific positive/negative proof witnesses; the remaining 87 Chapter 7 numbered records remain PARTIAL and HISTORICAL_SOURCE_ONLY. Sections 161 and 164 also have unnumbered operative-text records reconciled to MunicipalCouncilPrivilegeFramework.authorised and ResidualLocalGovernmentLegislation.authorisedPrescription; both are MODELLED at source-to-model scope.
 
