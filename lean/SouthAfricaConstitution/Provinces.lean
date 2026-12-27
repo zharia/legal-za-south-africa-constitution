@@ -6034,6 +6034,7 @@ def section145_certified_but_unpublished :
   mayVaryProvincialStructuresAndProcedures := False
   mayProvideForTraditionalMonarch := False
   section1ValuesRespected := True
+  chapter3Respected := True
   withinSchedules4And5Competence := True
   withinOtherConstitutionalPowers := True
   courtCertifiesPassedInAccordanceWithSection142 := True
@@ -6216,6 +6217,7 @@ def section143_traditional_monarch_within_limits :
   { section142_exact_two_thirds_adoption with
     mayProvideForTraditionalMonarch := True
     section1ValuesRespected := True
+    chapter3Respected := True
     withinSchedules4And5Competence := True
     withinOtherConstitutionalPowers := True }
 
@@ -6243,6 +6245,7 @@ theorem section143_traditional_monarch_requires_values_and_competence
     (p : ProvincialConstitutionProcedure) (h : p.valid)
     (hMonarch : p.mayProvideForTraditionalMonarch) :
     p.section1ValuesRespected ∧
+      p.chapter3Respected ∧
       p.withinSchedules4And5Competence ∧
       p.withinOtherConstitutionalPowers := by
   rcases h with ⟨_, _, _, hContent, _, _, _, _, _, _, _, _, _⟩
@@ -6262,7 +6265,7 @@ theorem section143_alternative_content_requires_schedules4_and5_competence
       p.mayProvideForTraditionalMonarch) :
     p.withinSchedules4And5Competence := by
   rcases h with ⟨_, _, _, hContent, _, _, _, _, _, _, _, _, _⟩
-  exact (hContent hAlternative).2.1
+  exact (hContent hAlternative).2.2.2.1
 
 theorem section143_alternative_content_requires_other_constitutional_powers
     (p : ProvincialConstitutionProcedure) (h : p.valid)
@@ -6347,6 +6350,7 @@ def section142_empty_legislature_procedure :
   mayVaryProvincialStructuresAndProcedures := False
   mayProvideForTraditionalMonarch := False
   section1ValuesRespected := False
+  chapter3Respected := False
   withinSchedules4And5Competence := False
   withinOtherConstitutionalPowers := False
   courtCertifiesPassedInAccordanceWithSection142 := False
@@ -6377,6 +6381,7 @@ theorem section143_permitted_alternative_content_must_respect_values_and_compete
     (hIncluded : p.mayVaryProvincialStructuresAndProcedures ∨
       p.mayProvideForTraditionalMonarch) :
     p.section1ValuesRespected ∧
+      p.chapter3Respected ∧
       p.withinSchedules4And5Competence ∧
       p.withinOtherConstitutionalPowers := by
   rcases h with ⟨_, _, _, hContent, _, _, _, _, _, _, _⟩
