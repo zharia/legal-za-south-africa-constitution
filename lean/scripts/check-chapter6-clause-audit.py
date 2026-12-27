@@ -73,7 +73,7 @@ def main() -> None:
             fail(f"line {line}: source range outside en/06.md")
         if row["source_file"] != "en/06.md":
             fail(f"line {line}: unexpected source file")
-        expected_class = "MODELLED" if row["section"] in ("103", "104", "105", "106", "107", "108", "109", "110", "111", "112", "113", "114", "115", "116", "117", "118", "119", "120", "121", "122", "123", "124", "125", "126", "127", "128", "129", "130", "131", "132", "133", "134", "135", "136", "137", "138", "139", "140", "141", "142") else "PARTIAL"
+        expected_class = "MODELLED" if row["section"] in ("103", "104", "105", "106", "107", "108", "109", "110", "111", "112", "113", "114", "115", "116", "117", "118", "119", "120", "121", "122", "123", "124", "125", "126", "127", "128", "129", "130", "131", "132", "133", "134", "135", "136", "137", "138", "139", "140", "141", "142", "143") else "PARTIAL"
         if row["coverage_class"] != expected_class:
             fail(f"line {line}: expected {expected_class} for section {row['section']}, found {row['coverage_class']}")
         declarations = [d.strip() for d in row["lean_declarations"].split(";") if d.strip()]
@@ -421,6 +421,42 @@ def main() -> None:
                         "section138_assignment_to_nonmember_is_invalid"}
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: Section 138 is missing temporary-assignment trigger, actor-eligibility or function-identity proof coverage")
+        if row["section"] == "143":
+            required_by_clause = {
+                "1": {"ProvincialConstitutionProcedure.valid",
+                      "section143_provincial_constitution_must_be_consistent_with_national_constitution",
+                      "section143_inconsistent_with_national_constitution_is_invalid"},
+                "1.1": {"section143_alternative_structures_within_limits_is_valid",
+                        "section143_alternative_structure_requires_values_and_competence",
+                        "section143_alternative_content_requires_section1_values",
+                        "section143_alternative_content_requires_chapter3",
+                        "section143_alternative_content_requires_schedules4_and5_competence",
+                        "section143_alternative_content_requires_other_constitutional_powers",
+                        "section143_alternative_content_violates_section1_values_is_invalid",
+                        "section143_alternative_content_violates_chapter3_is_invalid",
+                        "section143_alternative_structure_outside_competence_is_invalid",
+                        "section143_alternative_content_outside_other_constitutional_powers_is_invalid"},
+                "1.2": {"section143_traditional_monarch_within_limits_is_valid",
+                        "section143_traditional_monarch_requires_values_and_competence"},
+                "2": {"section143_permitted_alternative_content_must_respect_values_and_competence",
+                      "section143_alternative_structure_requires_values_and_competence",
+                      "section143_traditional_monarch_requires_values_and_competence"},
+                "2.1": {"section143_alternative_content_requires_section1_values",
+                        "section143_alternative_content_requires_chapter3",
+                        "section143_alternative_content_violates_section1_values_is_invalid",
+                        "section143_alternative_content_violates_chapter3_is_invalid"},
+                "2.2": {"section143_alternative_content_requires_schedules4_and5_competence",
+                        "section143_alternative_content_requires_other_constitutional_powers",
+                        "section143_alternative_structure_outside_competence_is_invalid",
+                        "section143_alternative_content_outside_other_constitutional_powers_is_invalid"},
+                "2.2.1": {"section143_alternative_content_requires_schedules4_and5_competence",
+                          "section143_alternative_structure_outside_competence_is_invalid"},
+                "2.2.2": {"section143_alternative_content_requires_other_constitutional_powers",
+                          "section143_alternative_content_outside_other_constitutional_powers_is_invalid"},
+            }
+            required = required_by_clause.get(row["clause_path"], set())
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 143 clause {row['clause_path']} is missing its consistency, alternative-content, values or independent competence proof coverage")
         if row["section"] == "142":
             required = {"ProvincialConstitutionProcedure.valid",
                         "ProvincialConstitutionInstrument",
