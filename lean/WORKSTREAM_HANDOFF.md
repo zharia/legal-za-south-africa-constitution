@@ -2877,3 +2877,10 @@ Section 176 is being closed across its three numbered clauses. The model separat
 ## 27 December 2026 — Section 177 active
 
 Section 177 is provisionally modelled across all five audit records: the three alternative JSC grounds, the two-thirds vote of all National Assembly members, mandatory presidential removal after a qualifying resolution, and discretionary suspension only during a pending procedure and on JSC advice. Added positive and negative witnesses for each branch. The audit, validator, coverage and queue are updated; exact-head CI is pending.
+
+
+## 27 December 2026 — Section 177 verified; Section 178 active
+
+- Section 177 passed exact-head workflow 10037 / run 52172386233. All 37 Lean targets and repository guards passed; all five records are MODELLED.
+- Chapter 8 now stands at 83 MODELLED / 41 PARTIAL; global semantic totals are 1,313 MODELLED / 307 PARTIAL / 80 UNASSESSED.
+- Section 178 is active. Reconcile the Second, Sixth and Seventeenth Amendment effects separately, including JSC membership, professional appointments, Division-specific participation and the distinct alternate categories.
