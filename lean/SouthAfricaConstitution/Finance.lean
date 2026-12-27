@@ -2078,6 +2078,7 @@ Act is enacted. -/
 structure ProvincialTaxAndSurchargePower where
   ownTaxActuallyImposed : Option ProvincialOwnTaxCategory
   flatRateSurchargeActuallyImposed : Option ProvincialSurchargeBase
+  surchargeBaseImposedByNationalLegislation : Prop
   exerciseDoesNotMateriallyAndUnreasonablyPrejudiceNationalEconomicPolicyOrCrossBoundaryMobility : Prop
   nationalActEnacted : Prop
   nationalActRegulatesProvincialTaxPowers : Prop
@@ -2090,6 +2091,8 @@ def ProvincialTaxAndSurchargePower.valid
     p.ownTaxActuallyImposed = some ProvincialOwnTaxCategory.other) ∧
   (p.flatRateSurchargeActuallyImposed = none ∨
     p.flatRateSurchargeActuallyImposed = some ProvincialSurchargeBase.other) ∧
+  (p.flatRateSurchargeActuallyImposed.isSome →
+    p.surchargeBaseImposedByNationalLegislation) ∧
   ((p.ownTaxActuallyImposed.isSome ∨
     p.flatRateSurchargeActuallyImposed.isSome) →
     p.exerciseDoesNotMateriallyAndUnreasonablyPrejudiceNationalEconomicPolicyOrCrossBoundaryMobility) ∧
@@ -2101,6 +2104,7 @@ def ProvincialTaxAndSurchargePower.valid
 def section228_valid_power : ProvincialTaxAndSurchargePower where
   ownTaxActuallyImposed := some ProvincialOwnTaxCategory.other
   flatRateSurchargeActuallyImposed := some ProvincialSurchargeBase.other
+  surchargeBaseImposedByNationalLegislation := True
   exerciseDoesNotMateriallyAndUnreasonablyPrejudiceNationalEconomicPolicyOrCrossBoundaryMobility := True
   nationalActEnacted := True
   nationalActRegulatesProvincialTaxPowers := True
@@ -2114,6 +2118,7 @@ theorem section228_permitted_tax_and_surcharge_categories_are_valid :
 def section228_no_tax_power_exercised : ProvincialTaxAndSurchargePower where
   ownTaxActuallyImposed := none
   flatRateSurchargeActuallyImposed := none
+  surchargeBaseImposedByNationalLegislation := False
   exerciseDoesNotMateriallyAndUnreasonablyPrejudiceNationalEconomicPolicyOrCrossBoundaryMobility := False
   nationalActEnacted := True
   nationalActRegulatesProvincialTaxPowers := True
@@ -2142,6 +2147,17 @@ theorem section228_prohibited_surcharge_base_is_rejected :
     ¬ section228_invalid_prohibited_surcharge.valid := by
   simp [ProvincialTaxAndSurchargePower.valid,
     section228_invalid_prohibited_surcharge, section228_valid_power]
+
+def section228_invalid_surcharge_base_not_nationally_imposed :
+    ProvincialTaxAndSurchargePower :=
+  { section228_valid_power with
+    surchargeBaseImposedByNationalLegislation := False }
+
+theorem section228_surcharge_base_must_be_nationally_imposed :
+    ¬ section228_invalid_surcharge_base_not_nationally_imposed.valid := by
+  simp [ProvincialTaxAndSurchargePower.valid,
+    section228_invalid_surcharge_base_not_nationally_imposed,
+    section228_valid_power]
 
 def section228_invalid_prejudicial_exercise : ProvincialTaxAndSurchargePower :=
   { section228_valid_power with
