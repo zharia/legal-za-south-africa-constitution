@@ -4527,6 +4527,7 @@ theorem section178_valid_additional_rules_is_valid :
     section178_valid_additional_rules,
     section178_judge_president_alternate,
     JudicialServiceCommissionMemberTenure.valid,
+    section178_members_before_tenure_ending_event,
     JudicialServiceCommissionDeputyAlternates.compliant,
     JudicialServiceCommissionAlternateAppointment.permitted]
 
@@ -4542,6 +4543,7 @@ theorem section178_professional_excess_without_consultation_is_invalid :
     section178_valid_additional_rules,
     section178_judge_president_alternate,
     JudicialServiceCommissionMemberTenure.valid,
+    section178_members_before_tenure_ending_event,
     JudicialServiceCommissionDeputyAlternates.compliant,
     JudicialServiceCommissionAlternateAppointment.permitted]
 
