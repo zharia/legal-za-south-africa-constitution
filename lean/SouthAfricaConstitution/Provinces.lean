@@ -6720,14 +6720,6 @@ theorem section146_subsection2b_requires_uniformity_and_national_instrument
   exact ⟨hSchedule4,
     Or.inl ⟨h.1, Or.inr (Or.inl ⟨hGround, hInstrument⟩)⟩⟩
 
-/-- A subsection 2(b) ground in the parallel finite-ground model requires
-one of the three enumerated uniformity instruments. -/
-theorem section146_legislative_conflict_subsection2b_requires_enumerated_instrument
-    (c : LegislativeConflict) (h : c.subsection2GroundApplies)
-    (hGround : c.ground = .nationalUniformityAndNormsFrameworksOrPoliciesRequired) :
-    c.uniformityInstrument.isSome := by
-  have hInstrument := h.2.2.1
-  simpa [LegislativeConflict.groundApplies, hGround] using hInstrument
 
 theorem section146_subsection2c_lists_six_national_purposes
     (c : NationalProvincialConflictTest) :
@@ -6959,6 +6951,16 @@ def LegislativeConflict.subsection2GroundApplies
    | .environmentalProtection => True
    | .unreasonableProvincialPrejudiceToOtherProvinceOrCountry
    | .impedesNationalEconomicPolicy => False)
+
+
+/-- A subsection 2(b) ground in the parallel finite-ground model requires
+one of the three enumerated uniformity instruments. -/
+theorem section146_legislative_conflict_subsection2b_requires_enumerated_instrument
+    (c : LegislativeConflict) (h : c.subsection2GroundApplies)
+    (hGround : c.ground = .nationalUniformityAndNormsFrameworksOrPoliciesRequired) :
+    c.uniformityInstrument.isSome := by
+  have hInstrument := h.2.2.1
+  simpa [LegislativeConflict.groundApplies, hGround] using hInstrument
 
 def LegislativeConflict.subsection3GroundApplies
     (c : LegislativeConflict) : Prop :=
