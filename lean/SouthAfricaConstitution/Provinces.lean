@@ -6595,6 +6595,7 @@ structure NationalProvincialConflictTest where
   ncopDecisionReached : Prop
   daysAfterFirstSittingFollowingReferral : Nat
   ncopDecisionRejected : Prop
+  rejectionReasonsForwarded : Prop
   rejectionReasonsForwardedToReferringAuthority : Prop
   daysToForwardReasonsAfterRejection : Nat
   necessityDisputeConcernsSubsection2cPurpose : Prop
@@ -6671,7 +6672,8 @@ def NationalProvincialConflictTest.noPrecedenceEstablished
 def NationalProvincialConflictTest.rejectionReasonsTimely
     (c : NationalProvincialConflictTest) : Prop :=
   (c.lawReferredToNCOP ∧ c.ncopDecisionRejected) →
-    c.rejectionReasonsForwardedToReferringAuthority ∧
+    c.rejectionReasonsForwarded ∧
+      c.rejectionReasonsForwardedToReferringAuthority ∧
       c.daysToForwardReasonsAfterRejection ≤ 30
 
 def NationalProvincialConflictTest.necessityDisputeProperlyConsidered
@@ -6785,7 +6787,7 @@ theorem section146_rejection_reasons_must_be_forwarded
     (hReferred : c.lawReferredToNCOP)
     (hRejected : c.ncopDecisionRejected)
     (h : c.rejectionReasonsTimely) :
-    c.rejectionReasonsForwardedToReferringAuthority :=
+    c.rejectionReasonsForwarded :=
   (h ⟨hReferred, hRejected⟩).1
 
 theorem section146_rejection_reasons_must_be_forwarded_to_referring_authority
@@ -6794,7 +6796,7 @@ theorem section146_rejection_reasons_must_be_forwarded_to_referring_authority
     (hRejected : c.ncopDecisionRejected)
     (h : c.rejectionReasonsTimely) :
     c.rejectionReasonsForwardedToReferringAuthority :=
-  section146_rejection_reasons_must_be_forwarded c hReferred hRejected h
+  (h ⟨hReferred, hRejected⟩).2.1
 
 theorem section146_rejection_reasons_due_within_thirty_days
     (c : NationalProvincialConflictTest)
@@ -6847,6 +6849,7 @@ structure LegislativeConflict where
   ncopApprovalObtained : Prop
   lawReferredToNCOP : Prop
   ncopDecisionRejected : Prop
+  ncopReasonsForwarded : Prop
   ncopReasonsForwardedToReferringAuthority : Prop
   daysSinceFirstNCOPSitting : Nat
   ncopReasonsIfRejectedForwardedWithinDays : Nat
@@ -6938,7 +6941,8 @@ def LegislativeConflict.nationalLawPrevails
 def LegislativeConflict.rejectionReasonsTimely
     (c : LegislativeConflict) : Prop :=
   (c.lawReferredToNCOP ∧ c.ncopDecisionRejected) →
-    c.ncopReasonsForwardedToReferringAuthority ∧
+    c.ncopReasonsForwarded ∧
+      c.ncopReasonsForwardedToReferringAuthority ∧
       c.ncopReasonsIfRejectedForwardedWithinDays ≤ 30
 
 def LegislativeConflict.necessityDisputeProperlyConsidered
@@ -9766,6 +9770,7 @@ def section146_act_law_ground_without_ncop_approval :
   ncopDecisionReached := True
   daysAfterFirstSittingFollowingReferral := 0
   ncopDecisionRejected := True
+  rejectionReasonsForwarded := False
   rejectionReasonsForwardedToReferringAuthority := False
   daysToForwardReasonsAfterRejection := 0
   necessityDisputeConcernsSubsection2cPurpose := False
@@ -9835,7 +9840,7 @@ theorem section146_legislative_conflict_rejection_reasons_must_be_forwarded
     (c : LegislativeConflict) (h : c.rejectionReasonsTimely)
     (hReferred : c.lawReferredToNCOP)
     (hRejected : c.ncopDecisionRejected) :
-    c.ncopReasonsForwardedToReferringAuthority :=
+    c.ncopReasonsForwarded :=
   (h ⟨hReferred, hRejected⟩).1
 
 theorem section146_legislative_conflict_rejection_reasons_must_be_forwarded_to_referring_authority
@@ -9843,8 +9848,7 @@ theorem section146_legislative_conflict_rejection_reasons_must_be_forwarded_to_r
     (hReferred : c.lawReferredToNCOP)
     (hRejected : c.ncopDecisionRejected) :
     c.ncopReasonsForwardedToReferringAuthority :=
-  section146_legislative_conflict_rejection_reasons_must_be_forwarded
-    c h hReferred hRejected
+  (h ⟨hReferred, hRejected⟩).2.1
 
 theorem section146_legislative_conflict_rejection_reasons_must_be_forwarded_within_thirty_days
     (c : LegislativeConflict) (h : c.rejectionReasonsTimely)
