@@ -271,3 +271,5 @@ Next canonical target: Section 104, provincial legislative authority.
 Next canonical target: Section 105, composition and election of provincial legislatures.
 
 - The first Section 104 validator run correctly rejected a too-global declaration requirement applied to every clause row. The validator now checks the declarations appropriate to each exact clause path, and subsection (1)(a)'s provincial-constitution power has its own extraction theorem.
+
+- The source-to-register generator was synchronised with the Section 104 audit promotion: all twelve Section 104 source spans are now MODELLED in CLAUSE_COVERAGE.tsv. Aggregate semantic counts are 865 MODELLED / 755 PARTIAL / 80 UNASSESSED (1,700 records); the chapter audit totals are 824 MODELLED / 755 PARTIAL across 1,579 numbered clauses. The coverage-report generator now includes both Chapter 6 classes and the Section 104 narrative.

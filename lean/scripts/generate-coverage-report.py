@@ -135,7 +135,7 @@ def render() -> str:
     if len(chapter6_audit) != 288:
         raise SystemExit(f"Expected 288 Chapter 6 clause audit rows, found {len(chapter6_audit)}")
     chapter6_classes = Counter(r["coverage_class"] for r in chapter6_audit)
-    if chapter6_classes != Counter({"MODELLED": 14, "PARTIAL": 274}):
+    if chapter6_classes != Counter({"MODELLED": 26, "PARTIAL": 262}):
         raise SystemExit(f"Unexpected Chapter 6 clause audit classification: {chapter6_classes}")
     if len(chapter7_audit) != 103:
         raise SystemExit(f"Expected 103 Chapter 7 clause audit rows, found {len(chapter7_audit)}")
@@ -191,7 +191,7 @@ def render() -> str:
         raise SystemExit("Section index contains duplicate or missing section numbers")
     if any(r["semantic_assessment"] != "UNASSESSED" for r in sections):
         raise SystemExit("Section heading records must remain UNASSESSED")
-    if Counter(r["semantic_assessment"] for r in clauses) != Counter({"MODELLED": 853, "PARTIAL": 767, "UNASSESSED": 80}):
+    if Counter(r["semantic_assessment"] for r in clauses) != Counter({"MODELLED": 865, "PARTIAL": 755, "UNASSESSED": 80}):
         raise SystemExit("Clause assessment counts differ from the Chapter 14 audit baseline")
 
     by_source = Counter(r["source_file"] for r in clauses)
@@ -321,9 +321,10 @@ def render() -> str:
         "",
         "| Coverage class | Clauses |",
         "|---|---:|",
+        f"| Modelled | {chapter6_classes['MODELLED']} |",
         f"| Partially modelled | {chapter6_classes['PARTIAL']} |",
         "",
-        "Chapter 6 source records in sections 103–150 are linked to the Provinces model, covering provincial legislative institutions, elections, executive powers, provincial constitutions and national/provincial conflicts. Section 103's 14 numbered records are MODELLED at source-bounded textual scope. The model preserves the nine provinces in exact order without duplicates; map-based geographical areas; Parliament's permissive consequence-measures power; all four consequence-measures limits; and the distinction between advance enactment/implementation and post-amendment transfer. Positive witnesses and independent countermodels guard non-enactment, all six transfer categories, the amendment-effectiveness gate, and the enacted/implemented Act conditions. The remaining 274 numbered records remain PARTIAL and HISTORICAL_SOURCE_ONLY. Section 146 remains a missing heading in the pinned corpus and is not silently reconstructed from the Lean model.",
+        "Chapter 6 source records in sections 103–150 are linked to the Provinces model, covering provincial legislative institutions, elections, executive powers, provincial constitutions and national/provincial conflicts. Sections 103–104 account for 26 numbered records MODELLED at source-bounded textual scope. Section 103 preserves the nine provinces in exact order without duplicates; map-based geographical areas; Parliament's permissive consequence-measures power; all four consequence-measures limits; and the distinction between advance enactment/implementation and post-amendment transfer. Section 104 represents four distinct provincial legislative subject-matter routes, provincial-constitution authority and its conditional constraints, municipal delegation, the two-thirds name-change threshold, Schedule 4 incidental powers, and both national-legislation recommendation grounds. The remaining 262 numbered records remain PARTIAL and HISTORICAL_SOURCE_ONLY. Section 146 remains a missing heading in the pinned corpus and is not silently reconstructed from the Lean model.",
         "",
         "## Chapter 7 clause audit",
         "",
