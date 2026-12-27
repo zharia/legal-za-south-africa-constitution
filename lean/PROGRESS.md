@@ -10480,3 +10480,8 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 ### Section 130 Lean proof correction
 
 - Workflow 9253 / run 52134175080 found that `decide` could not synthesise a Decidable instance for the reducible exact-threshold proposition because the witness carried Prop-valued fields. Replaced it with an explicit simplification proof unfolding PremierRemovalResolution.valid and the witness in commit 9f23b54d98b4733ee5126e22780c99ab3049a3b9. A fresh exact-head build is required.
+
+
+### Section 130 remediation-queue reconciliation
+
+- Workflow 9256 / run 52134378959 confirmed the Lean build and coverage generators passed but the remediation-queue guard detected declaration-trace drift for Section 130(3): the audit had been strengthened while its queue copies still carried the older declaration set. Reconciled all seven Section 130 queue rows to the clause audit (assessment, declarations, gap and currency fields) in commit d78f431fadc85271c30662032004345c6c1af2c1. Section 130 remains PARTIAL pending fresh exact-head CI and subsequent close-out.
