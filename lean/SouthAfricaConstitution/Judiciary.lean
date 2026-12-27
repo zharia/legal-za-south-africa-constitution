@@ -819,9 +819,9 @@ def section170_court_within_sections167_to169 :
   rulesOnConstitutionalityOfPresidentialConduct := False
 
 theorem section170_court_within_sections167_to169_is_outside_residual_route :
-    ¬ section170_court_within_sections167To169.withinPower := by
+    ¬ section170_court_within_sections167_to169.withinPower := by
   simp [OtherCourtJurisdiction.withinPower,
-    section170_court_within_sections167To169]
+    section170_court_within_sections167_to169]
 
 /-- The constitutional prohibition is specifically attached to courts
 below High Court status, not every court using the residual Act-defined
