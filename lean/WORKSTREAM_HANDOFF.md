@@ -2556,3 +2556,12 @@ This entry supersedes the earlier Section 130 pending-CI notes.
 - Expected totals: Chapter 6 258/30; numbered corpus 1,056/523; semantic register 1,097/523/80. Exact-head CI remains mandatory.
 - Section 146 is next, but its heading is missing from the pinned English source. Continue clause-by-clause from the source records and existing audit, preserving the missing-heading defect as a provenance issue. Do not reconstruct the absent heading from model names or assumptions.
 - Continue on `master`; no branches or PRs. Keep `HISTORICAL_SOURCE_ONLY` and distinguish source-bounded formalisation from current-law and factual/legal review.
+
+
+## 27 December 2026 — Section 146 close-out candidate; Section 147 next
+
+- All 22 Section 146 numbered records are MODELLED and removed from the remediation queue. The missing heading in `en/06.md` remains explicitly recorded; no heading was inferred or inserted.
+- The model now types the three national-uniformity instruments and the three protected provincial interests, keeps subsection (2)(c)'s six purposes distinct, preserves both subsection (3) routes, and explicitly requires rejection reasons to reach the referring authority. It tests Schedule 4 scope, national uniformity, no-precedence states, primary-Act exclusions, delegated-law approval, exact 30-day boundaries, no referral, wrong recipient and due regard.
+- Expected totals: Chapter 6 280/8; numbered corpus 1,078/501; semantic register 1,119/501/80. Exact-head CI is required before verified closure.
+- Section 147 is next. Audit its Schedule 4 provincial-constitution conflict rule and ensure it does not conflate constitutional conflicts with ordinary legislative conflicts governed by Section 146.
+- Continue on `master`; no branches or PRs. Preserve `HISTORICAL_SOURCE_ONLY` and all explicit source-structure defects.
