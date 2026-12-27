@@ -3718,7 +3718,9 @@ theorem section172_direct_application_requires_sufficient_interest_and_proper_ob
 common-law powers, taking the interests of justice into account. -/
 theorem section173_inherent_judicial_power
     (p : InherentJudicialPower) (h : p.valid) :
-    p.courtIsConstitutionalCourtSCAOrHighCourt := h
+    p.courtIsConstitutionalCourt ∨
+      p.courtIsSupremeCourtOfAppeal ∨
+      p.courtIsHighCourtOfSouthAfrica := h
 
 
 /-! ## Direct proof anchors: Chapter 8, Sections 174–180 -/
