@@ -2262,6 +2262,17 @@ theorem section135_valid_mec_schedule2_oath_event_is_valid :
     ExecutiveOfficeOathCommitment.compliant,
     Schedule2Invocation.valid, section135_valid_mec_schedule2_oath_event]
 
+/-- Schedule 2's solemn-affirmation form is also available to a
+provincial Executive Council member; the office category is unchanged. -/
+def section135_valid_mec_schedule2_affirmation_event : Schedule2OathEvent :=
+  section129_valid_premier_schedule2_affirmation_event
+
+theorem section135_valid_mec_schedule2_affirmation_event_is_valid :
+    section135_valid_mec_schedule2_affirmation_event.office =
+      .premierOrActingPremierOrProvincialExecutiveCouncilMember ∧
+    section135_valid_mec_schedule2_affirmation_event.valid := by
+  exact ⟨rfl, section129_valid_premier_schedule2_affirmation_event_is_valid⟩
+
 /-- One appointed Member of a provincial Executive Council. The
 legislature-membership and appointment conditions attach to each actual
 member. A commenced MEC's Schedule 2 oath is bound to an actual event record,
