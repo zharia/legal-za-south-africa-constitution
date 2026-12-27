@@ -40,7 +40,7 @@ The latest verified baseline is Section 172. Exact-head Lean workflow [9924](htt
 - **Chapter 7:** all 103 source-audit records MODELLED.
 - **Chapter 8:** 62 MODELLED / 62 PARTIAL. Sections 165–172 are verified and closed; Section 173 is the current unnumbered operative-text task.
 - **Global semantic inventory:** 1,292 MODELLED / 328 PARTIAL / 80 UNASSESSED across 1,700 clause/text records.
-- **Amendment history:** 101 recorded effects across the eighteen enacted constitutional amendment Acts. This is an instrument-level replay, not yet exhaustive provision-by-provision lineage.
+- **Amendment history:** 103 recorded effects across the eighteen enacted constitutional amendment Acts. This is an instrument-level replay, not yet exhaustive provision-by-provision lineage.
 - **Remaining work:** the sequential constitutional text, unnumbered operative provisions, schedules, annexures, amendment-to-provision reconciliation and known source discrepancies remain open.
 
 ### Active scope — Constitution and constitutional amendments only
