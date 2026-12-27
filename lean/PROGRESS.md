@@ -10633,3 +10633,9 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 ### Section 139 declaration-order syntax correction
 
 - Workflow 9341 / run 52138728212 caught adjacent Lean documentation comments after introducing the typed municipal-obligation source: the Section 139 structure's existing doc comment was left immediately before the new inductive's doc comment. Moved each comment to its intended declaration in commit `fe987f8b13af9495aea932c70020dc057411d096`. No semantic change; exact-head CI required.
+
+
+### Section 139 clause-proof enforcement expanded
+
+- Expanded the Chapter 6 guard from only the general intervention trigger and budget-intervention refinement to all 36 Section 139 numbered/subnumbered audit rows. Each row now has a clause-specific required proof set for intervention routes, directives, assumed responsibility, dissolution, notice recipients/deadlines, Minister/NCOP continuation thresholds, budget response, recovery-plan consequences, national substitution and implementation regulation.
+- Cross-checked all 36 audit rows against the Lean source: every referenced declaration is present. Section 139 remains PARTIAL until the full exact-head workflow passes; the model's new obligation-source and budget-duty refinements are included in the pending build.
