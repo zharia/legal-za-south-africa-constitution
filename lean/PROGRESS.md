@@ -11253,3 +11253,11 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 - Section 176 is closed: three MODELLED / zero PARTIAL. Chapter 8 is 78 MODELLED / 46 PARTIAL; global semantic totals are 1,308 MODELLED / 312 PARTIAL / 80 UNASSESSED.
 - The term predicate was separated from remuneration: subsection (1)'s non-renewable 12-year/age-70 rule and statutory extension are now independent of subsection (3)'s non-reduction protection. Section 176(2)'s discharge Act is recorded only as a bounded constitutional dependency.
 - Section 177 is next. It is not identified as amended by the enacted amendment replay; formalise its three removal grounds, the two-thirds National Assembly threshold, mandatory presidential removal and conditional suspension power.
+
+
+## 27 December 2026 — Section 177 removal and suspension formalisation
+
+- Section 177 has five numbered records and no enacted amendment effect in the current replay. The model now has a reusable removal witness for each of the three alternative JSC findings: incapacity, gross incompetence and gross misconduct. A no-ground countermodel is rejected.
+- The National Assembly threshold remains two-thirds of all members; existing 267/400 and 266/400 boundary witnesses are retained. Added an explicit theorem that the President must remove after a qualifying resolution and a countermodel rejecting presidential non-removal after such a resolution.
+- Section 177(3) remains distinct: suspension is discretionary, requires a pending subsection (1) procedure and JSC advice, and is not compelled by advice. Added separate countermodels for suspension without JSC advice and without a pending procedure.
+- All five Section 177 audit rows and canonical coverage entries are provisionally MODELLED; queue rows removed. Expected Chapter 8 totals: 83 MODELLED / 41 PARTIAL; global semantic totals: 1,313 MODELLED / 307 PARTIAL / 80 UNASSESSED. Exact-head CI is pending.
