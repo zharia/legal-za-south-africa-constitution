@@ -1798,6 +1798,110 @@ theorem section151_binds_both_higher_spheres_to_non_interference
     n.provincialDoesNotImpedeRightToExercisePowers ∧
     n.provincialDoesNotImpedeRightToPerformFunctions := h
 
+/-- Positive witness: the four Section 151(1)–(3) status requirements hold
+together for a constitutionally compliant municipality. -/
+def section151_compliant_municipality_status : MunicipalityStatus where
+  establishedForWholeRepublic := True
+  authorityVestedInMunicipalCouncil := True
+  governsLocalAffairsOnOwnInitiative := True
+  subjectToConstitutionAndNationalProvincialLaw := True
+
+theorem section151_compliant_municipality_status_is_compliant :
+    section151_compliant_municipality_status.compliant := by
+  simp [MunicipalityStatus.compliant,
+    section151_compliant_municipality_status]
+
+/-- Municipalities must be established for the whole territory of the
+Republic; a status model omitting that requirement is invalid. -/
+def section151_municipality_not_established_for_whole_republic :
+    MunicipalityStatus :=
+  { section151_compliant_municipality_status with
+    establishedForWholeRepublic := False }
+
+theorem section151_municipality_not_established_for_whole_republic_is_invalid :
+    ¬ section151_municipality_not_established_for_whole_republic.compliant := by
+  simp [MunicipalityStatus.compliant,
+    section151_municipality_not_established_for_whole_republic,
+    section151_compliant_municipality_status]
+
+/-- Municipal executive and legislative authority must be vested in the
+Municipal Council. -/
+def section151_municipal_authority_not_vested_in_council :
+    MunicipalityStatus :=
+  { section151_compliant_municipality_status with
+    authorityVestedInMunicipalCouncil := False }
+
+theorem section151_municipal_authority_not_vested_in_council_is_invalid :
+    ¬ section151_municipal_authority_not_vested_in_council.compliant := by
+  simp [MunicipalityStatus.compliant,
+    section151_municipal_authority_not_vested_in_council,
+    section151_compliant_municipality_status]
+
+/-- Self-government on a municipality's own initiative is an express
+component of Section 151(3). -/
+def section151_self_government_without_own_initiative :
+    MunicipalityStatus :=
+  { section151_compliant_municipality_status with
+    governsLocalAffairsOnOwnInitiative := False }
+
+theorem section151_self_government_without_own_initiative_is_invalid :
+    ¬ section151_self_government_without_own_initiative.compliant := by
+  simp [MunicipalityStatus.compliant,
+    section151_self_government_without_own_initiative,
+    section151_compliant_municipality_status]
+
+/-- Municipal initiative remains subject to the Constitution and national
+and provincial legislation. -/
+def section151_self_government_without_higher_law_constraint :
+    MunicipalityStatus :=
+  { section151_compliant_municipality_status with
+    subjectToConstitutionAndNationalProvincialLaw := False }
+
+theorem section151_self_government_without_higher_law_constraint_is_invalid :
+    ¬ section151_self_government_without_higher_law_constraint.compliant := by
+  simp [MunicipalityStatus.compliant,
+    section151_self_government_without_higher_law_constraint,
+    section151_compliant_municipality_status]
+
+/-- Positive witness: all sixteen non-interference combinations apply
+separately to national and provincial government. -/
+def section151_both_higher_spheres_respect_municipal_powers :
+    MunicipalHigherSphereNonInterference where
+  nationalDoesNotCompromiseAbilityToExercisePowers := True
+  nationalDoesNotCompromiseAbilityToPerformFunctions := True
+  nationalDoesNotCompromiseRightToExercisePowers := True
+  nationalDoesNotCompromiseRightToPerformFunctions := True
+  nationalDoesNotImpedeAbilityToExercisePowers := True
+  nationalDoesNotImpedeAbilityToPerformFunctions := True
+  nationalDoesNotImpedeRightToExercisePowers := True
+  nationalDoesNotImpedeRightToPerformFunctions := True
+  provincialDoesNotCompromiseAbilityToExercisePowers := True
+  provincialDoesNotCompromiseAbilityToPerformFunctions := True
+  provincialDoesNotCompromiseRightToExercisePowers := True
+  provincialDoesNotCompromiseRightToPerformFunctions := True
+  provincialDoesNotImpedeAbilityToExercisePowers := True
+  provincialDoesNotImpedeAbilityToPerformFunctions := True
+  provincialDoesNotImpedeRightToExercisePowers := True
+  provincialDoesNotImpedeRightToPerformFunctions := True
+
+theorem section151_both_higher_spheres_respect_municipal_powers_is_compliant :
+    section151_both_higher_spheres_respect_municipal_powers.compliant := by
+  simp [MunicipalHigherSphereNonInterference.compliant,
+    section151_both_higher_spheres_respect_municipal_powers]
+
+/-- Countermodel: provincial government may not impede a municipality's
+right to perform its functions. -/
+def section151_provincial_government_impedes_municipal_right_to_perform_functions :
+    MunicipalHigherSphereNonInterference :=
+  { section151_both_higher_spheres_respect_municipal_powers with
+    provincialDoesNotImpedeRightToPerformFunctions := False }
+
+theorem section151_provincial_government_impedes_municipal_right_to_perform_functions_is_invalid :
+    ¬ section151_provincial_government_impedes_municipal_right_to_perform_functions.compliant := by
+  simp [MunicipalHigherSphereNonInterference.compliant,
+    section151_provincial_government_impedes_municipal_right_to_perform_functions,
+    section151_both_higher_spheres_respect_municipal_powers]
+
 /-- Section 152(1): the source text enumerates exactly five local-government
 objects. This is a structural count, not a claim that the objects are
 exhaustively interpreted. -/
