@@ -3825,7 +3825,15 @@ def ProvincialInterventionContinuation.valid
 
 /-- Section 139: the intervention routes have different triggers, mandatory
 steps, notice periods and termination safeguards. -/
+/-- Section 139 intervention jurisdiction is tied to an executive
+obligation sourced in the Constitution or legislation. -/
+inductive Section139MunicipalObligationSource
+  | constitution
+  | legislation
+  deriving DecidableEq, Repr
+
 structure ProvincialLocalGovernmentIntervention where
+  obligationSource : Section139MunicipalObligationSource := .constitution
   municipalityFailsExecutiveObligation : Prop
   directiveIssued : Prop
   directiveDescribesFailureAndRequiredSteps : Prop
@@ -3854,6 +3862,8 @@ structure ProvincialLocalGovernmentIntervention where
   dissolutionSetAsideWithin14Days : Prop
   budgetOrRevenueApprovalFailure : Prop
   mandatoryBudgetIntervention : Prop
+  /-- Appropriate steps must be taken to secure approval; actual approval is a separate outcome. -/
+  appropriateBudgetInterventionStepsTaken : Prop := True
   budgetOrRevenueMeasuresApproved : Prop
   budgetInterventionDissolvesCouncil : Prop
   budgetInterventionAdministratorUntilNewCouncil : Prop
@@ -3917,7 +3927,7 @@ def ProvincialLocalGovernmentIntervention.valid
     (¬ i.dissolutionSetAsideWithin14Days →
       i.dissolutionTakesEffect ∧ i.daysUntilDissolutionEffective = 14)) ∧
   (i.budgetOrRevenueApprovalFailure →
-    i.mandatoryBudgetIntervention ∧ i.budgetOrRevenueMeasuresApproved ∧
+    i.mandatoryBudgetIntervention ∧ i.appropriateBudgetInterventionStepsTaken ∧
     (i.budgetInterventionDissolvesCouncil →
       i.budgetInterventionAdministratorUntilNewCouncil ∧
       i.temporaryBudgetOrRevenueMeasuresApproved)) ∧
@@ -4593,12 +4603,34 @@ theorem section139_budget_failure_requires_mandatory_intervention
     (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
     (hBudget : i.budgetOrRevenueApprovalFailure) :
     i.mandatoryBudgetIntervention ∧
-    i.budgetOrRevenueMeasuresApproved ∧
+    i.appropriateBudgetInterventionStepsTaken ∧
     (i.budgetInterventionDissolvesCouncil →
       i.budgetInterventionAdministratorUntilNewCouncil ∧
       i.temporaryBudgetOrRevenueMeasuresApproved) := by
   rcases h with ⟨_, _, _, _, _, _, hBudgetRule, _, _, _, _, _, _⟩
   exact hBudgetRule hBudget
+
+theorem section139_municipal_obligation_source_is_constitution_or_legislation
+    (i : ProvincialLocalGovernmentIntervention) :
+    i.obligationSource = .constitution ∨ i.obligationSource = .legislation := by
+  cases i.obligationSource <;> simp
+
+/-- Section 139(4) requires appropriate intervention steps, not a guarantee
+that the Council will in fact approve the budget or revenue measure. -/
+def section139_budget_failure_without_appropriate_steps :
+    ProvincialLocalGovernmentIntervention :=
+  { section139_budget_failure_without_dissolution with
+    appropriateBudgetInterventionStepsTaken := False
+    budgetOrRevenueMeasuresApproved := False }
+
+theorem section139_budget_failure_without_appropriate_steps_is_invalid :
+    ¬ section139_budget_failure_without_appropriate_steps.valid := by
+  intro h
+  have hSteps :=
+    (section139_budget_failure_requires_mandatory_intervention
+      section139_budget_failure_without_appropriate_steps h True.intro).2.1
+  change False at hSteps
+  exact hSteps
 
 theorem section139_4_dissolution_requires_administrator_and_temporary_measures
     (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
