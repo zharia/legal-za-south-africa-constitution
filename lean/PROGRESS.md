@@ -11127,3 +11127,9 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 
 - Section 167 passed exact-head workflow 9862 / run 52165157126 on commit c65fae13548fefbe3046a6eeac070f1f0dd7f0b7. All 37 Lean targets compiled; the Chapter 8 validator accepted 32 MODELLED / 92 PARTIAL; generated coverage was reproducible; global totals were 1,262 MODELLED / 358 PARTIAL / 80 UNASSESSED; the remediation queue passed exact parity at 358 PARTIAL.
 - Section 167 is verified and closed at clause level. The audit has 20 records (not 17). Section 168 is now active. Added positive/negative witnesses for SCA composition and both statutory determinations, qualifying and non-qualifying appeal sources, connected-issue source requirements, Act-defined labour/competition exclusion, and the separate statutory-referral route. Eight Section 168 records are provisionally MODELLED; exact-head CI remains pending.
+
+
+### Section 168 exact-head verification passed; Section 169 opened
+
+- Section 168 passed exact-head workflow 9875 / run 52165702377 on commit a9744186ad6e1c44393e0654a99f0944a2cd6db0. All 37 Lean targets compiled; Chapter 8 validated 40 MODELLED / 84 PARTIAL; the coverage report and clause register were reproducible; global totals were 1,270 MODELLED / 350 PARTIAL / 80 UNASSESSED; queue parity passed at 350 PARTIAL.
+- Section 168 is closed at clause level. Section 169 is active. The existing High Court model is being strengthened with independent positive/negative witnesses for the two jurisdiction branches, both constitutional-matter exceptions, statutory assignment of other matters, Division establishment/seats/jurisdiction allocation, Judge President requirement, permissive Deputy Judge President appointment and statutory determination of other judges. Preserve the enacted Seventeenth Amendment wording and the recorded discrepancy with the pinned consolidated transcription; do not silently repair the source.
