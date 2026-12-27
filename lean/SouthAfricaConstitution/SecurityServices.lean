@@ -170,8 +170,16 @@ structure DefenceForceMandate where
   disciplinedMilitaryForce : Prop
   defendsAndProtectsRepublicTerritorialIntegrityAndPeople : Prop
   conformsToConstitutionAndInternationalLawOnUseOfForce : Prop
-  civilianDefenceSecretariatEstablishedByNationalLegislation : Prop
-  civilianDefenceSecretariatUnderDirectionOfResponsibleCabinetMember : Prop
+
+/-- Section 204 is kept separate from the defence-force mandate in section 200. -/
+structure DefenceCivilianSecretariat where
+  establishedByNationalLegislation : Prop
+  functionsUnderDirectionOfResponsibleCabinetMember : Prop
+
+def DefenceCivilianSecretariat.compliant
+    (s : DefenceCivilianSecretariat) : Prop :=
+  s.establishedByNationalLegislation ∧
+    s.functionsUnderDirectionOfResponsibleCabinetMember
 
 /-- Section 201(1): Cabinet-level political responsibility for defence. -/
 structure DefencePoliticalResponsibility where
@@ -192,14 +200,12 @@ def DefenceCommand.valid (c : DefenceCommand) : Prop :=
 def DefenceForceMandate.compliant (d : DefenceForceMandate) : Prop :=
   d.disciplinedMilitaryForce ∧
   d.defendsAndProtectsRepublicTerritorialIntegrityAndPeople ∧
-  d.conformsToConstitutionAndInternationalLawOnUseOfForce ∧
-  d.civilianDefenceSecretariatEstablishedByNationalLegislation ∧
-  d.civilianDefenceSecretariatUnderDirectionOfResponsibleCabinetMember
+  d.conformsToConstitutionAndInternationalLawOnUseOfForce
 
 theorem section204_secretariat_functions_under_responsible_cabinet_member
-    (d : DefenceForceMandate)
-    (h : d.compliant) :
-    d.civilianDefenceSecretariatUnderDirectionOfResponsibleCabinetMember := h.2.2.2.2
+    (s : DefenceCivilianSecretariat)
+    (h : s.compliant) :
+    s.functionsUnderDirectionOfResponsibleCabinetMember := h.2
 
 structure PoliceSecretariat where
   civilianSecretariatEstablishedByNationalLegislation : Prop
@@ -836,6 +842,125 @@ theorem section199_three_service_classes :
   exact section199_has_three_security_service_classes
 
 
+/-- Section 200(1): the defence force must be structured and managed as a
+disciplined military force. -/
+theorem section11_clause_200_1_source_proof
+    (d : DefenceForceMandate) (h : d.compliant) :
+    d.disciplinedMilitaryForce := h.1
+
+/-- Section 200(2): the primary object is defence and protection of the
+Republic, its territorial integrity and people, in accordance with the
+Constitution and international-law principles governing use of force. -/
+theorem section11_clause_200_2_source_proof
+    (d : DefenceForceMandate) (h : d.compliant) :
+    d.defendsAndProtectsRepublicTerritorialIntegrityAndPeople ∧
+    d.conformsToConstitutionAndInternationalLawOnUseOfForce :=
+  ⟨h.2.1, h.2.2⟩
+
+/-- Section 201(1): a Cabinet member must be responsible for defence. -/
+theorem section11_clause_201_1_source_proof
+    (r : DefencePoliticalResponsibility)
+    (h : r.cabinetMemberResponsibleForDefence) :
+    r.cabinetMemberResponsibleForDefence := h
+
+/-- A valid section 201 employment has presidential authorisation and one
+of the three constitutionally enumerated purposes. -/
+theorem section11_clause_201_2_source_proof
+    (d : DefenceDeployment) (h : d.valid) :
+    d.authorisedByPresident ∧
+      (d.purpose = .cooperationWithPolice ∨
+       d.purpose = .defenceOfRepublic ∨
+       d.purpose = .fulfilInternationalObligation) := by
+  constructor
+  · exact h.1
+  · cases d.purpose <;> simp
+
+/-- Section 201(2)(a): cooperation with the police service is an enumerated
+purpose for which the President may authorise employment. -/
+def section201_cooperation_with_police_witness : DefenceDeployment where
+  authorisedByPresident := True
+  purpose := .cooperationWithPolice
+  parliamentInformedPromptlyAndInAppropriateDetail := True
+  reasonsForDeploymentReported := True
+  placesOfDeploymentReported := True
+  numberOfPeopleInvolvedReported := True
+  expectedDeploymentPeriodReported := True
+  parliamentNotSittingFirstSevenDays := False
+  oversightCommitteeInformedIfParliamentNotSitting := False
+
+theorem section11_clause_201_2_1_source_proof :
+    section201_cooperation_with_police_witness.valid := by
+  simp [DefenceDeployment.valid, section201_cooperation_with_police_witness]
+
+/-- Section 201(2)(b): defence of the Republic is an enumerated purpose. -/
+def section201_defence_of_republic_witness : DefenceDeployment where
+  authorisedByPresident := True
+  purpose := .defenceOfRepublic
+  parliamentInformedPromptlyAndInAppropriateDetail := True
+  reasonsForDeploymentReported := True
+  placesOfDeploymentReported := True
+  numberOfPeopleInvolvedReported := True
+  expectedDeploymentPeriodReported := True
+  parliamentNotSittingFirstSevenDays := False
+  oversightCommitteeInformedIfParliamentNotSitting := False
+
+theorem section11_clause_201_2_2_source_proof :
+    section201_defence_of_republic_witness.valid := by
+  simp [DefenceDeployment.valid, section201_defence_of_republic_witness]
+
+/-- Section 201(2)(c): fulfilment of an international obligation is the third
+enumerated purpose. -/
+def section201_international_obligation_witness : DefenceDeployment where
+  authorisedByPresident := True
+  purpose := .fulfilInternationalObligation
+  parliamentInformedPromptlyAndInAppropriateDetail := True
+  reasonsForDeploymentReported := True
+  placesOfDeploymentReported := True
+  numberOfPeopleInvolvedReported := True
+  expectedDeploymentPeriodReported := True
+  parliamentNotSittingFirstSevenDays := False
+  oversightCommitteeInformedIfParliamentNotSitting := False
+
+theorem section11_clause_201_2_3_source_proof :
+    section201_international_obligation_witness.valid := by
+  simp [DefenceDeployment.valid, section201_international_obligation_witness]
+
+/-- Section 201(3): the President must promptly inform Parliament in
+appropriate detail and provide all four listed particulars. -/
+theorem section11_clause_201_3_source_proof
+    (d : DefenceDeployment) (h : d.valid) :
+    d.parliamentInformedPromptlyAndInAppropriateDetail ∧
+    d.reasonsForDeploymentReported ∧ d.placesOfDeploymentReported ∧
+    d.numberOfPeopleInvolvedReported ∧ d.expectedDeploymentPeriodReported := by
+  rcases h with ⟨_, hInfo, hReasons, hPlaces, hPeople, hPeriod, _⟩
+  exact ⟨hInfo, hReasons, hPlaces, hPeople, hPeriod⟩
+
+theorem section11_clause_201_3_1_source_proof
+    (d : DefenceDeployment) (h : d.valid) :
+    d.reasonsForDeploymentReported := h.2.2.1
+
+theorem section11_clause_201_3_2_source_proof
+    (d : DefenceDeployment) (h : d.valid) :
+    d.placesOfDeploymentReported := h.2.2.2.1
+
+theorem section11_clause_201_3_3_source_proof
+    (d : DefenceDeployment) (h : d.valid) :
+    d.numberOfPeopleInvolvedReported := h.2.2.2.2.1
+
+theorem section11_clause_201_3_4_source_proof
+    (d : DefenceDeployment) (h : d.valid) :
+    d.expectedDeploymentPeriodReported := h.2.2.2.2.2.1
+
+/-- Section 201(4): when Parliament does not sit during the first seven days
+after employment, the President must provide the subsection (3)
+information to the appropriate oversight committee. -/
+theorem section11_clause_201_4_source_proof
+    (d : DefenceDeployment) (h : d.valid) :
+    d.parliamentNotSittingFirstSevenDays →
+      d.oversightCommitteeInformedIfParliamentNotSitting := h.2.2.2.2.2.2
+
+
+
 /-! ## Clause-level source proofs: Sections 198–199
 
 These projections are deliberately conditional: they establish exactly what
@@ -986,15 +1111,21 @@ theorem section199_security_service_conduct
     s.oversightByMultiPartyParliamentaryCommittees ∧
     s.oversightMannerDeterminedByNationalLegislationOrParliamentaryRules := h
 
-/-- Sections 200 and 204: disciplined defence-force mandate and civilian
-secretariat established by law under the responsible Cabinet member. -/
+/-- Section 200: the disciplined-force requirement and the primary
+defence/protection object, bounded by the Constitution and international
+law principles governing the use of force. -/
 theorem section200_defence_mandate
     (d : DefenceForceMandate) (h : d.compliant) :
     d.disciplinedMilitaryForce ∧
     d.defendsAndProtectsRepublicTerritorialIntegrityAndPeople ∧
-    d.conformsToConstitutionAndInternationalLawOnUseOfForce ∧
-    d.civilianDefenceSecretariatEstablishedByNationalLegislation ∧
-    d.civilianDefenceSecretariatUnderDirectionOfResponsibleCabinetMember := h
+    d.conformsToConstitutionAndInternationalLawOnUseOfForce := h
+
+/-- Section 204: a civilian defence secretariat is established by national
+legislation and functions under the responsible Cabinet member. -/
+theorem section204_defence_civilian_secretariat
+    (s : DefenceCivilianSecretariat) (h : s.compliant) :
+    s.establishedByNationalLegislation ∧
+    s.functionsUnderDirectionOfResponsibleCabinetMember := h
 
 /-- Section 201(1): Cabinet-level political responsibility for defence. -/
 theorem section201_cabinet_responsibility
