@@ -1168,9 +1168,6 @@ structure MunicipalCouncilElectoralSystem where
   mayCombineWardRepresentation : Prop
   wardBoundariesDelimitedByIndependentAuthority : Prop
   generallyProportionalResult : Prop
-  votersRegisteredOnMunicipalSegment : Prop
-  appointedMembersProvidedByNationalLaw : Prop
-  appointingCouncilPartiesAndInterestsFairlyRepresented : Prop
 
 def MunicipalCouncilElectoralSystem.valid
     (e : MunicipalCouncilElectoralSystem) : Prop :=
@@ -1179,9 +1176,16 @@ def MunicipalCouncilElectoralSystem.valid
   e.partyListOrderOfPreference ∧
   (e.mayCombineWardRepresentation →
     e.wardBoundariesDelimitedByIndependentAuthority) ∧
-  e.generallyProportionalResult ∧ e.votersRegisteredOnMunicipalSegment ∧
-  (e.appointedMembersProvidedByNationalLaw →
-    e.appointingCouncilPartiesAndInterestsFairlyRepresented)
+  e.generallyProportionalResult
+
+/-- Section 157(5) is a person-specific voting qualification, not a property
+of the electoral system itself. -/
+structure MunicipalVoterEligibility where
+  registeredOnMunicipalSegment : Prop
+
+def MunicipalVoterEligibility.eligible (v : MunicipalVoterEligibility) : Prop :=
+  v.registeredOnMunicipalSegment
+
 
 /-- Section 157(1): elected members are governed by the electoral
 framework, while appointed members require national legislative authority
@@ -2789,7 +2793,7 @@ theorem section157_requires_proportional_electoral_framework
       e.proportionalRepresentationFromMunicipalVotersRoll ∧
       e.partyListOrderOfPreference ∧ e.generallyProportionalResult :=
   by
-    rcases h with ⟨hNational, hProportional, hLists, _, hGeneral, _, _⟩
+    rcases h with ⟨hNational, hProportional, hLists, _, hGeneral⟩
     exact ⟨hNational, hProportional, hLists, hGeneral⟩
 
 /-- Section 157(4): where ward representation is used, ward delimitation
@@ -2803,10 +2807,8 @@ theorem section157_ward_delimitation_requires_independent_authority
 /-- Section 157(5): a person may vote in a municipality only when
 registered on that municipality's segment of the national common voters roll. -/
 theorem section157_voting_requires_registration_on_municipal_roll_segment
-    (e : MunicipalCouncilElectoralSystem) (h : e.valid) :
-    e.votersRegisteredOnMunicipalSegment := by
-  rcases h with ⟨_, _, _, _, _, hRegistered, _⟩
-  exact hRegistered
+    (v : MunicipalVoterEligibility) (h : v.eligible) :
+    v.registeredOnMunicipalSegment := h
 
 /-- Section 157(6): appointments from another Council are constrained by
 national legislation and fair representation of that Council's parties
@@ -2819,6 +2821,154 @@ theorem section157_appointments_require_fair_representation
       c.fairRepresentationOfAppointingCouncilPartiesAndInterests :=
   h.2 hAppointed
 
+
+/-- A valid ward-based electoral system satisfies the prescribed
+national framework, municipal-roll proportionality, party-list ordering,
+independent ward delimitation and general proportionality. -/
+def section157_valid_ward_electoral_system : MunicipalCouncilElectoralSystem where
+  nationalLegislationPrescribesSystem := True
+  proportionalRepresentationFromMunicipalVotersRoll := True
+  partyListOrderOfPreference := True
+  mayCombineWardRepresentation := True
+  wardBoundariesDelimitedByIndependentAuthority := True
+  generallyProportionalResult := True
+
+theorem section157_valid_ward_electoral_system_is_valid :
+    section157_valid_ward_electoral_system.valid := by
+  simp [MunicipalCouncilElectoralSystem.valid,
+    section157_valid_ward_electoral_system]
+
+/-- Where no ward system is used, the independent ward-delimitation
+condition is not activated. -/
+def section157_valid_non_ward_electoral_system : MunicipalCouncilElectoralSystem where
+  nationalLegislationPrescribesSystem := True
+  proportionalRepresentationFromMunicipalVotersRoll := True
+  partyListOrderOfPreference := True
+  mayCombineWardRepresentation := False
+  wardBoundariesDelimitedByIndependentAuthority := False
+  generallyProportionalResult := True
+
+theorem section157_non_ward_system_needs_no_ward_delimitation_is_valid :
+    section157_valid_non_ward_electoral_system.valid := by
+  simp [MunicipalCouncilElectoralSystem.valid,
+    section157_valid_non_ward_electoral_system]
+
+def section157_electoral_system_without_national_law :=
+  { section157_valid_ward_electoral_system with
+    nationalLegislationPrescribesSystem := False }
+
+theorem section157_electoral_system_without_national_law_is_invalid :
+    ¬ section157_electoral_system_without_national_law.valid := by
+  simp [MunicipalCouncilElectoralSystem.valid,
+    section157_electoral_system_without_national_law,
+    section157_valid_ward_electoral_system]
+
+def section157_electoral_system_without_proportional_representation :=
+  { section157_valid_ward_electoral_system with
+    proportionalRepresentationFromMunicipalVotersRoll := False }
+
+theorem section157_electoral_system_without_proportional_representation_is_invalid :
+    ¬ section157_electoral_system_without_proportional_representation.valid := by
+  simp [MunicipalCouncilElectoralSystem.valid,
+    section157_electoral_system_without_proportional_representation,
+    section157_valid_ward_electoral_system]
+
+def section157_electoral_system_without_party_list_order :=
+  { section157_valid_ward_electoral_system with
+    partyListOrderOfPreference := False }
+
+theorem section157_electoral_system_without_party_list_order_is_invalid :
+    ¬ section157_electoral_system_without_party_list_order.valid := by
+  simp [MunicipalCouncilElectoralSystem.valid,
+    section157_electoral_system_without_party_list_order,
+    section157_valid_ward_electoral_system]
+
+def section157_electoral_system_without_general_proportionality :=
+  { section157_valid_ward_electoral_system with
+    generallyProportionalResult := False }
+
+theorem section157_electoral_system_without_general_proportionality_is_invalid :
+    ¬ section157_electoral_system_without_general_proportionality.valid := by
+  simp [MunicipalCouncilElectoralSystem.valid,
+    section157_electoral_system_without_general_proportionality,
+    section157_valid_ward_electoral_system]
+
+def section157_ward_system_without_independent_boundary_authority :=
+  { section157_valid_ward_electoral_system with
+    wardBoundariesDelimitedByIndependentAuthority := False }
+
+theorem section157_ward_system_without_independent_boundary_authority_is_invalid :
+    ¬ section157_ward_system_without_independent_boundary_authority.valid := by
+  simp [MunicipalCouncilElectoralSystem.valid,
+    section157_ward_system_without_independent_boundary_authority,
+    section157_valid_ward_electoral_system]
+
+/-- Elected-only and mixed Councils are both permitted composition routes;
+appointment-specific conditions attach only when appointed members exist. -/
+def section157_elected_only_council : MunicipalCouncilComposition where
+  electedMembers := 10
+  appointedMembers := 0
+  appointmentAuthorisedByNationalLegislation := False
+  appointedByOtherMunicipalCouncilsToRepresentThem := False
+  fairRepresentationOfAppointingCouncilPartiesAndInterests := False
+
+theorem section157_elected_only_council_is_valid :
+    section157_elected_only_council.validWithElectoralSystem
+      section157_valid_ward_electoral_system := by
+  simp [MunicipalCouncilComposition.validWithElectoralSystem,
+    MunicipalCouncilComposition.valid, section157_elected_only_council,
+    MunicipalCouncilElectoralSystem.valid,
+    section157_valid_ward_electoral_system]
+
+def section157_mixed_elected_and_appointed_council : MunicipalCouncilComposition where
+  electedMembers := 7
+  appointedMembers := 3
+  appointmentAuthorisedByNationalLegislation := True
+  appointedByOtherMunicipalCouncilsToRepresentThem := True
+  fairRepresentationOfAppointingCouncilPartiesAndInterests := True
+
+theorem section157_mixed_elected_and_appointed_council_is_valid :
+    section157_mixed_elected_and_appointed_council.validWithElectoralSystem
+      section157_valid_ward_electoral_system := by
+  simp [MunicipalCouncilComposition.validWithElectoralSystem,
+    MunicipalCouncilComposition.valid, section157_mixed_elected_and_appointed_council,
+    MunicipalCouncilElectoralSystem.valid,
+    section157_valid_ward_electoral_system]
+
+def section157_appointed_members_not_representing_other_councils :=
+  { section157_appointed_members_only_example with
+    appointedByOtherMunicipalCouncilsToRepresentThem := False }
+
+theorem section157_appointed_members_not_representing_other_councils_is_invalid :
+    ¬ section157_appointed_members_not_representing_other_councils.valid := by
+  simp [MunicipalCouncilComposition.valid,
+    section157_appointed_members_not_representing_other_councils,
+    section157_appointed_members_only_example]
+
+def section157_appointed_members_without_fair_representation :=
+  { section157_appointed_members_only_example with
+    fairRepresentationOfAppointingCouncilPartiesAndInterests := False }
+
+theorem section157_appointed_members_without_fair_representation_is_invalid :
+    ¬ section157_appointed_members_without_fair_representation.valid := by
+  simp [MunicipalCouncilComposition.valid,
+    section157_appointed_members_without_fair_representation,
+    section157_appointed_members_only_example]
+
+def section157_registered_voter : MunicipalVoterEligibility where
+  registeredOnMunicipalSegment := True
+
+theorem section157_registered_voter_is_eligible :
+    section157_registered_voter.eligible := by
+  simp [MunicipalVoterEligibility.eligible, section157_registered_voter]
+
+def section157_voter_not_registered_on_municipal_segment : MunicipalVoterEligibility where
+  registeredOnMunicipalSegment := False
+
+theorem section157_voter_not_registered_is_ineligible :
+    ¬ section157_voter_not_registered_on_municipal_segment.eligible := by
+  simp [MunicipalVoterEligibility.eligible,
+    section157_voter_not_registered_on_municipal_segment]
 
 /-! ## Sections 158–160: direct clause-level proof anchors -/
 
