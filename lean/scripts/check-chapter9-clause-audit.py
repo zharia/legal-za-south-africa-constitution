@@ -84,8 +84,24 @@ def main() -> None:
             required = required_by_clause.get(row["clause_path"], set())
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: Section 181 clause {row['clause_path']} is missing its exact institution or guarantee proof set")
+        elif row["section"] == "182":
+            if row["coverage_class"] != "MODELLED":
+                fail(f"line {line}: Section 182 must be MODELLED with the Public Protector's powers and constitutional limits")
+            required_by_clause = {
+                "1": {"PublicProtectorFunctions.compliant", "section182_three_core_functions", "section182_power_does_not_compel_exercise", "section182_primary_powers_require_national_legislative_regulation"},
+                "1.1": {"PublicProtectorInvestigationScope.withinPower", "section182_investigation_scope_is_limited", "section182_provincial_public_administration_is_within_scope", "section182_alleged_or_suspected_condition_is_required", "section182_investigation_requires_state_affairs_or_public_administration", "section182_investigation_requires_impropriety_or_prejudice", "section182_court_decisions_are_excluded_from_investigative_power"},
+                "1.2": {"PublicProtectorFunctions.compliant", "section182_three_core_functions", "section182_reporting_power_is_regulated"},
+                "1.3": {"PublicProtectorFunctions.compliant", "section182_three_core_functions", "section182_remedial_action_power_is_regulated"},
+                "2": {"PublicProtectorFunctions.additionalPowersRule", "section182_additional_statutory_powers"},
+                "3": {"PublicProtectorFunctions.compliant", "section182_judicial_decisions_excluded", "PublicProtectorInvestigationScope.withinPower", "section182_court_decisions_are_excluded_from_investigative_power"},
+                "4": {"PublicProtectorFunctions.compliant", "section182_accessibility_and_public_reports", "section182_accessibility_is_mandatory"},
+                "5": {"PublicProtectorFunctions.compliant", "section182_accessibility_and_public_reports", "section182_reports_are_public_unless_exceptional_confidentiality"},
+            }
+            required = required_by_clause.get(row["clause_path"], set())
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 182 clause {row['clause_path']} is missing its investigation, power or disclosure proof set")
         elif row["coverage_class"] != "PARTIAL":
-            fail(f"line {line}: Chapter 9 records after Section 181 must remain PARTIAL until their own clause review")
+            fail(f"line {line}: Chapter 9 records after Section 182 must remain PARTIAL until their own clause review")
         if row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
             fail(f"line {line}: audit must not claim current-law currency")
         if not row["operative_rule_assessment"].strip() or not row["unresolved_gap"].strip():
@@ -99,7 +115,7 @@ def main() -> None:
 
     if seen != set(index_by_key):
         fail("audit does not cover the exact indexed Chapter 9 clause set")
-    print("Validated all 84 Chapter 9 clauses: 11 modelled, 73 partial; historical-source-only.")
+    print("Validated all 84 Chapter 9 clauses: 19 modelled, 65 partial; historical-source-only.")
 
 
 if __name__ == "__main__":
