@@ -2475,3 +2475,8 @@ This entry supersedes the earlier Section 130 pending-CI notes.
 ### Section 139 validator rebuild
 
 - Lean compilation passed all 37 targets in workflow 9473; the repository audit stopped on a Python syntax error caused by malformed incremental edits to the Section 139 proof-set dictionary. Replaced the complete Section 139 validator block with a generated static map covering all 36 clause rows and 237 audit declarations. Run exact-head CI; if it passes, perform the final 36-row promotion and coverage reconciliation.
+
+
+### Section 139 amendment-baseline guard updated
+
+- Workflow 9477 compiled all 37 Lean targets and passed the clause-audit validator, but the amendment-register guard still expected the superseded collapsed recovery-trigger expression. Updated it to pin the new `Section139RecoveryPlanTrigger` disjunction and explicit dissolution receipt/clock, written notices and recovery-plan purpose predicates. Run exact-head CI again.
