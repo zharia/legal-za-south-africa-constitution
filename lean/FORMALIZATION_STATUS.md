@@ -949,3 +949,11 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 - Chapter 6: 161 MODELLED / 127 PARTIAL of 288 numbered clauses. Canonical numbered corpus: 959 MODELLED / 620 PARTIAL of 1,579. Semantic register: 1,000 MODELLED / 620 PARTIAL / 80 UNASSESSED of 1,700.
 - Section 128 is the active provision. Its model now explicitly includes the source's candidate-category requirement (woman or man) as distinct from election from among provincial legislature members. The three Section 128 audit records remain PARTIAL until clause-specific proof coverage, audit/queue parity and exact-head CI are complete.
 - All classifications remain HISTORICAL_SOURCE_ONLY. Current-law, amendment/commencement, evidential application, interpretation and independent legal review remain separate gates.
+
+
+## 27 December 2026 — Sections 125–130 verified
+
+- Sections 125–130 are closed at clause level. Section 130 passed exact-head workflow 9273 / run 52135556673, with all 37 Lean targets and repository guards passing.
+- Chapter 6: 172 MODELLED / 116 PARTIAL of 288 numbered clauses. Canonical numbered corpus: 970 MODELLED / 609 PARTIAL of 1,579. Semantic register: 1,011 MODELLED / 609 PARTIAL / 80 UNASSESSED of 1,700.
+- Section 131 is active. Its audit records remain PARTIAL pending clause-specific proof review and exact-head CI.
+- Formalisation remains source-bounded and HISTORICAL_SOURCE_ONLY. Six source-heading defects, 80 unassessed semantic records, remaining partial clause records, amendment/commencement concordance and independent legal review remain open.
