@@ -16,7 +16,7 @@
 
 ---
 
-> **Formalisation continuation:** the current state, verified baseline, ordered remaining work and explicit next task are maintained in the [workstream handoff](lean/WORKSTREAM_HANDOFF.md). The handoff is the authoritative restart point. The sequential source pass has advanced through section 138; sections 125–138 are closed at clause level, and Sections 132–138 passed exact-head Lean CI (workflow 9392). Section 139 (Provincial intervention in local government) is the active formalisation target. Its current refinements distinguish the Municipal Council's receipt-based dissolution clock and authorised set-aside actors, and decompose the financial-crisis and admitted-inability recovery-plan triggers. Section 139 remains PARTIAL pending exact-head CI and clause-by-clause close-out. Continue in constitutional order through the remaining provisions, schedules and annexures without waiting for another prompt.
+> **Formalisation continuation:** the current state, verified baseline, ordered remaining work and explicit next task are maintained in the [workstream handoff](lean/WORKSTREAM_HANDOFF.md). The handoff is the authoritative restart point. The sequential source pass has advanced through section 139; Sections 125–139 are closed at clause level, and Section 139 passed exact-head Lean CI (workflow 9483, run 52149475051). Chapter 6 now stands at 232 MODELLED / 56 PARTIAL; the semantic register stands at 1,071 MODELLED / 549 PARTIAL / 80 UNASSESSED. Section 140 is the active formalisation target. Continue in constitutional order through the remaining provisions, schedules and annexures without waiting for another prompt.
 
 ## Welcome
 
