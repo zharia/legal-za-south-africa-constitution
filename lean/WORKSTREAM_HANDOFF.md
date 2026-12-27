@@ -2398,3 +2398,13 @@ This entry supersedes the earlier Section 128 pending-CI notes.
 - Section 129 is the active provision. Existing model: PremierAssumptionOfOffice.valid; five-day deadline; Premier-specific Schedule 2 office category and oath/affirmation; oath must precede assumption. Existing witnesses cover valid assumption, late assumption, mismatched ministerial oath event and assumption before oath.
 - Section 129 is still PARTIAL. Verify the exact source and Schedule 2 commitment composition, add per-clause proof requirements to the Chapter 6 validator, ensure the five-day exact boundary and day-six countermodel are explicit, then promote the audit row and synchronise queue, canonical coverage, generator/report and docs. Require exact-head CI before Section 130.
 - Continue directly on master, without branches or PRs. Do not equate formal proof with current-law or factual certification.
+
+
+## 27 December 2026 — Section 129 verified; Section 130 active
+
+- Section 129 passed exact-head workflow 9247 / run 52133716686 on commit `af94b1eaaeff4a15442ecff702e836f0daa0accd`. All 37 Lean targets and repository guards passed, including the 288-row Chapter 6 audit, reproducible 1,943-record source register, 1,700-record semantic totals and exact remediation-queue parity.
+- Section 129 is closed. It preserves the five-day assumption limit, Premier-specific Schedule 2 office category, all six executive-office commitments, Chief Justice/designated-judge administration, both oath and solemn-affirmation forms, and oath/affirmation before assumption. The inclusive day-five boundary is valid; day six, wrong office and pre-oath assumption are invalid.
+- Current totals: Chapter 6 165 MODELLED / 123 PARTIAL; numbered corpus 963 MODELLED / 616 PARTIAL; semantic register 1,004 MODELLED / 616 PARTIAL / 80 UNASSESSED.
+- Section 130 is active. Preliminary model: PremierTermBoundary, PremierTermLimit, PremierRemovalResolution, PremierRemovalConsequences. Strengthen subsection (4) so an actual removal is explicitly tied to an adopted subsection (3) resolution; add a valid exact two-thirds removal witness, and an inability-ground removal witness showing that the subsection (4) benefit/public-office bars do not apply to paragraph (c). Keep serious-violation and serious-misconduct bars distinct and conditional on actual removal.
+- Add proof-set requirements for section 130(1), (2), (3), (3)(a)–(c) and (4). Promote all seven audit rows only after clause-specific positive/negative witnesses, queue/coverage/report reconciliation and exact-head CI.
+- Continue directly on master; no branches or PRs. Preserve HISTORICAL_SOURCE_ONLY status.
