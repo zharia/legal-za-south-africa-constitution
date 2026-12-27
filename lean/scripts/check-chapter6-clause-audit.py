@@ -421,6 +421,43 @@ def main() -> None:
                         "section138_assignment_to_nonmember_is_invalid"}
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: Section 138 is missing temporary-assignment trigger, actor-eligibility or function-identity proof coverage")
+        if row["section"] == "141":
+            required_by_clause = {
+                "1": {
+                    "ProvincialNoConfidenceMotion.valid",
+                    "section141_no_confidence_requires_majority_of_all_members",
+                    "section141_no_confidence_requires_nonempty_legislature_and_bounded_votes",
+                    "section141_no_confidence_motion_has_exactly_one_constitutional_target",
+                    "section141_no_confidence_without_target",
+                    "section141_no_confidence_without_target_is_invalid",
+                    "section141_no_confidence_with_both_targets",
+                    "section141_no_confidence_with_both_targets_is_invalid",
+                    "section141_empty_legislature_no_confidence",
+                    "section141_empty_legislature_no_confidence_is_invalid",
+                    "section141_half_membership_vote_is_invalid",
+                    "section141_council_only_no_confidence_requires_reconstitution",
+                    "section141_minimum_majority_vote_is_valid",
+                },
+                "2": {
+                    "ProvincialNoConfidenceMotion.valid",
+                    "section141_no_confidence_requires_majority_of_all_members",
+                    "section141_no_confidence_requires_nonempty_legislature_and_bounded_votes",
+                    "section141_no_confidence_motion_has_exactly_one_constitutional_target",
+                    "section141_no_confidence_without_target",
+                    "section141_no_confidence_without_target_is_invalid",
+                    "section141_no_confidence_with_both_targets",
+                    "section141_no_confidence_with_both_targets_is_invalid",
+                    "section141_empty_legislature_no_confidence",
+                    "section141_empty_legislature_no_confidence_is_invalid",
+                    "section141_half_membership_vote_is_invalid",
+                    "section141_premier_no_confidence_requires_premier_and_council_resignation",
+                    "section141_minimum_majority_premier_no_confidence_is_valid",
+                    "section141_premier_no_confidence_without_full_resignation_is_invalid",
+                },
+            }
+            required = required_by_clause.get(row["clause_path"], set())
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 141 clause {row['clause_path']} is missing one or more source-traced proof declarations")
         if row["section"] == "140":
             required_by_clause = {
                 "1": {
