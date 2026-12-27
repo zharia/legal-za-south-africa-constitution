@@ -145,7 +145,7 @@ def render() -> str:
     if len(chapter8_audit) != 124:
         raise SystemExit(f"Expected 124 Chapter 8 clause audit rows, found {len(chapter8_audit)}")
     chapter8_classes = Counter(r["coverage_class"] for r in chapter8_audit)
-    if chapter8_classes != Counter({"MODELLED": 12, "PARTIAL": 112}):
+    if chapter8_classes != Counter({"MODELLED": 32, "PARTIAL": 92}):
         raise SystemExit(f"Unexpected Chapter 8 clause audit classification: {chapter8_classes}")
     if len(chapter9_audit) != 84:
         raise SystemExit(f"Expected 84 Chapter 9 clause audit rows, found {len(chapter9_audit)}")
@@ -340,7 +340,7 @@ def render() -> str:
         "|---|---:|",
         f"| Partially modelled | {chapter8_classes['PARTIAL']} |",
         "",
-        "Chapter 8 sections 165–180 are linked to the Judiciary model, including judicial authority and independence, court structure and jurisdiction, constitutional remedies, appointments, tenure, removal, the Judicial Service Commission and the prosecuting authority. Sections 165 and 166 are MODELLED at clause level: Section 165 has six records with positive/negative judicial-authority witnesses; Section 166 has six records proving the exact five court categories, each named category, both independent statutory bases for residual courts, both express similar-status inclusions, the non-universal nature of similarity, and the two cumulative conditions for a statutory high court of appeal. The remaining 112 records in Sections 167–180 remain PARTIAL and HISTORICAL_SOURCE_ONLY; the audit does not establish exhaustive doctrine, statutory implementation, precedent or current-law currency.",
+        "Chapter 8 sections 165–180 are linked to the Judiciary model, including judicial authority and independence, court structure and jurisdiction, constitutional remedies, appointments, tenure, removal, the Judicial Service Commission and the prosecuting authority. Sections 165–167 are MODELLED at clause level: Section 165 covers judicial authority and independence; Section 166 proves the exact five court categories and statutory routes; Section 167 proves the eleven-judge composition, eight-judge minimum panel, constitutional and qualified other-matter jurisdiction, six exclusive jurisdiction categories, final constitutional-decision subjects, invalidity-order confirmation, both direct routes with leave/interests safeguards, and the inclusive non-exhaustive constitutional-matter definition. The remaining 92 records in Sections 168–180 remain PARTIAL and HISTORICAL_SOURCE_ONLY; the audit does not establish exhaustive doctrine, statutory implementation, precedent or current-law currency.",
         "",
         "## Chapter 9 clause audit",
         "",
