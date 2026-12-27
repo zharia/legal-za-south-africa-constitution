@@ -6752,6 +6752,30 @@ theorem section111_exact_half_is_not_a_valid_removal_quorum :
   simp [ProvincialLegislatureSittings.valid,
     section111_exact_half_removal_quorum]
 
+/-- The fourteenth day is within the first-sitting deadline. -/
+def section110_first_sitting_on_day_14 : ProvincialLegislatureSittings :=
+  { section111_exact_half_removal_quorum with
+    firstSittingAfterElection := True
+    daysAfterElectionResult := 14
+    removalResolutionAdopted := False }
+
+theorem section110_first_sitting_on_day_14_is_valid :
+    section110_first_sitting_on_day_14.valid := by
+  simp [ProvincialLegislatureSittings.valid,
+    section110_first_sitting_on_day_14,
+    section111_exact_half_removal_quorum]
+
+/-- The fifteenth day is outside the first-sitting deadline. -/
+def section110_first_sitting_on_day_15 : ProvincialLegislatureSittings :=
+  { section110_first_sitting_on_day_14 with daysAfterElectionResult := 15 }
+
+theorem section110_first_sitting_on_day_15_is_invalid :
+    ¬ section110_first_sitting_on_day_15.valid := by
+  simp [ProvincialLegislatureSittings.valid,
+    section110_first_sitting_on_day_15,
+    section110_first_sitting_on_day_14,
+    section111_exact_half_removal_quorum]
+
 theorem section111_other_presiding_officers_may_be_elected_under_rules
     (s : ProvincialLegislatureSittings) (h : s.valid) :
     s.legislatureMayElectOtherPresidingOfficersUnderRulesAndOrders ∧
