@@ -10820,3 +10820,11 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 
 - Workflow 9481 built all 37 Lean targets and passed the Chapter 6 clause validator, amendment-register markers and preceding repository checks. The remediation-queue parity guard then found one stale declaration trace in Section 139 clause 2 after the cumulative audit refinements.
 - Reconciled all 36 Section 139 queue rows—not merely the individually touched rows—against their canonical clause-audit assessment, proof declarations, unresolved gap and currency status. Exact-head CI pending.
+
+
+## 27 December 2026 — Section 139 verified and closed
+
+- Exact-head workflow 9483 / run 52149475051 passed on commit `337e65fce3ee107333442d7b41a0dde192e7b293`. All 37 Lean targets and all repository guards passed, including the Chapter 6 clause validator, amendment baseline, source register, generated report reproducibility and exact queue parity.
+- Promoted all 36 Section 139 numbered records to MODELLED in the Chapter 6 audit and canonical coverage register; removed all 36 from the remediation queue. The generated coverage report and all count baselines were reconciled.
+- Current counts: Chapter 6 232 MODELLED / 56 PARTIAL; numbered corpus 1,030 MODELLED / 549 PARTIAL; semantic register 1,071 MODELLED / 549 PARTIAL / 80 UNASSESSED; Chapters 5–13 retain 502 PARTIAL numbered records.
+- Section 140 is now active. Continue sequentially; preserve HISTORICAL_SOURCE_ONLY and do not infer current-law currency from formal proof.
