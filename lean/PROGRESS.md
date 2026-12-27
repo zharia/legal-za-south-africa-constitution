@@ -11245,3 +11245,11 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 - Separated the Constitutional Court's non-renewable 12-year/age-70 earlier-ending term from the subsection (3) remuneration protection. Removed the remuneration predicate from `ConstitutionalJudgeTerm.valid` so a remuneration issue cannot invalidate a subsection (1) term model.
 - Added a theorem proving that a term extending beyond both ordinary limits requires the statutory-extension exception, plus a negative witness for a 13-year/age-71 term without an Act extension. Added an explicit non-renewability projection and a positive other-judge discharged-under-Act witness.
 - Section 176's three audit rows and canonical coverage entries are provisionally MODELLED; queue rows removed. Expected Chapter 8 totals: 78 MODELLED / 46 PARTIAL; global semantic totals: 1,308 MODELLED / 312 PARTIAL / 80 UNASSESSED. Exact-head workflow 10016 is pending.
+
+
+### Section 176 verified; Section 177 opened
+
+- Exact-head workflow 10016 / run 52171769009 passed on commit `f8398bdd088c78ec971d99d7974b41d7ca934cf1`. All 37 Lean targets and repository guards passed, including Section 176 clause proof sets, amendment replay, canonical coverage, report reproducibility and queue parity.
+- Section 176 is closed: three MODELLED / zero PARTIAL. Chapter 8 is 78 MODELLED / 46 PARTIAL; global semantic totals are 1,308 MODELLED / 312 PARTIAL / 80 UNASSESSED.
+- The term predicate was separated from remuneration: subsection (1)'s non-renewable 12-year/age-70 rule and statutory extension are now independent of subsection (3)'s non-reduction protection. Section 176(2)'s discharge Act is recorded only as a bounded constitutional dependency.
+- Section 177 is next. It is not identified as amended by the enacted amendment replay; formalise its three removal grounds, the two-thirds National Assembly threshold, mandatory presidential removal and conditional suspension power.
