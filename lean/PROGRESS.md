@@ -11021,3 +11021,13 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 - Promoted all eight Section 158 numbered records to MODELLED, removed their remediation queue entries, updated canonical coverage, and added clause-specific validator proof requirements.
 - Updated totals: Chapter 7 60 MODELLED / 43 PARTIAL; numbered corpus 1,146 MODELLED / 433 PARTIAL; semantic register 1,187 MODELLED / 433 PARTIAL / 80 UNASSESSED; Chapters 5–13 retain 386 PARTIAL numbered clauses.
 - Sections 156–158 are pending exact-head CI. Section 159 is next: preserve the five-year Council term ceiling, 90-day election trigger, and caretaker continuity rule with its section 139 intervention exception and successor-declaration endpoint.
+
+
+## 27 December 2026 — Sections 156–158 verified; Section 159 formalised
+
+- Exact-head Lean workflow 9739 / run 52159418502 passed for the Section 156–158 increment: all 37 Lean targets built; all 103 Chapter 7 audit rows validated; the coverage report was reproducible; the global semantic baseline and exact remediation-queue parity passed.
+- The verified run reports Chapter 7 60 MODELLED / 43 PARTIAL and semantic totals 1,187 MODELLED / 433 PARTIAL / 80 UNASSESSED.
+- Section 159 now has an inclusive five-year positive boundary and a six-year countermodel; a day-90 election witness and day-91 countermodel; and caretaker-continuity witnesses for the ordinary post-expiry interval, section 139 intervention exclusion, pre-end boundary and successor-declared endpoint.
+- All three Section 159 numbered records are promoted to MODELLED, removed from the remediation queue, synchronised in canonical coverage, and enforced by the Chapter 7 validator.
+- Updated totals: Chapter 7 63 MODELLED / 40 PARTIAL; numbered corpus 1,149 MODELLED / 430 PARTIAL; semantic register 1,190 MODELLED / 430 PARTIAL / 80 UNASSESSED; Chapters 5–13 retain 383 PARTIAL numbered clauses.
+- Section 159 is pending exact-head CI. Section 160 is next: keep Council decision authority, non-delegable functions, quorum, voting thresholds, by-law notice/publication, open proceedings and participation rights separate; do not infer that non-delegability changes the voting threshold.
