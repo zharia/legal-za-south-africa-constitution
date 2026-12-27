@@ -10891,3 +10891,12 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 - Added valid witnesses for both permitted alternatives: differing provincial legislative/executive structures and procedures, and (where applicable) a traditional monarch. Added direct projections for each of the four conditions and separate countermodels for section 1 values failure, Chapter 3 failure, Schedules 4/5 overreach, and overreach beyond other constitutional powers; the unconditional national-Constitution consistency rule retains its own negative witness.
 - Promoted all eight Section 143 audit records to MODELLED; added per-clause proof enforcement and removed the eight remediation entries. Updated canonical coverage and the expected totals: Chapter 6 251 MODELLED / 37 PARTIAL; numbered corpus 1,049 MODELLED / 530 PARTIAL; semantic register 1,090 MODELLED / 530 PARTIAL / 80 UNASSESSED; Chapters 5–13 retain 483 PARTIAL numbered records.
 - Section 143 remains a close-out candidate until exact-head CI passes. Section 144 is next: verify Speaker submission and the two separate Constitutional Court certification conditions, including that neither certification alone is sufficient for the text to become law.
+
+
+## 27 December 2026 — Section 144 certification formalisation
+
+- Formalised the Speaker's mandatory submission of a provincial constitution or amendment to the Constitutional Court. Added a negative witness rejecting a procedure where the Speaker does not submit the text.
+- Preserved the two certification requirements as independent and cumulative: certification that the text was passed in accordance with Section 142, and certification that the whole text complies with Section 143. Added a countermodel for each missing certification, plus a direct theorem projecting both requirements from the effective-law gate.
+- Promoted all four Section 144 audit rows to MODELLED, removed their queue entries, added per-clause proof-set enforcement and synchronised canonical coverage and global baselines.
+- Expected totals: Chapter 6 255 MODELLED / 33 PARTIAL; numbered corpus 1,053 MODELLED / 526 PARTIAL; semantic register 1,094 MODELLED / 526 PARTIAL / 80 UNASSESSED; Chapters 5–13 retain 479 PARTIAL numbered records.
+- Section 144 remains pending exact-head CI. Section 145 is next: keep Premier assent/signature, Gazette publication, commencement date, conclusive evidentiary status and post-publication custody as distinct requirements.
