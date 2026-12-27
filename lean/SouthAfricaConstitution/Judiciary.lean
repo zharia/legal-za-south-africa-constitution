@@ -3927,7 +3927,7 @@ theorem section175_other_court_acting_appointment_conditions
     (a : ActingJudicialAppointment) (h : a.valid)
     (hOther : a.appointmentToOtherCourt) :
     a.ministerHasAuthorityToAppointActingJudge ∧ a.seniorJudgeConsulted := by
-  exact h.2.2.2 hOther
+  exact h.2.2.2.1 hOther
 
 /-- Section 175(2) uses mandatory language. When the factual need for an
 acting appointment to another court exists, the justice Cabinet member must
