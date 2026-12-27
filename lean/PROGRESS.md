@@ -9949,3 +9949,11 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - Promoted the sole numbered Section 223 clause to MODELLED at source-bounded textual scope. Updated the Chapter 13 clause audit, remediation inventory, canonical coverage register, coverage generator and generated report. The clause remains HISTORICAL_SOURCE_ONLY; the model does not certify the content/currentness of the Reserve Bank Act or actual institutional compliance.
 - Chapter 13 now has 74 MODELLED / 38 PARTIAL numbered clauses. Aggregate coverage is 704 MODELLED / 916 PARTIAL / 80 UNASSESSED across 1,700 canonical records; 663 of 1,579 numbered clauses are MODELLED.
 - Next canonical target: Section 224 (Reserve Bank primary object and independence/consultation requirements). Exact-head CI for the synchronised code and documentation is pending.
+
+## 27 December 2026 — Section 224 Reserve Bank primary object
+
+- Strengthened the existing Reserve Bank mandate model to preserve the exact relationship in subsection (2): independent performance of functions is required in pursuit of the primary object, not as an untethered abstract condition.
+- Added a compliant witness and separate countermodels for omission of currency-value protection, omission of balanced and sustainable growth from the object, absence of independent performance, detachment of independence from the primary object, and omission of regular consultation with the responsible Cabinet member.
+- Promoted both numbered Section 224 clauses to MODELLED and synchronised the Chapter 13 audit, remediation queue, canonical coverage register, coverage generator and generated report. The records remain HISTORICAL_SOURCE_ONLY; the model does not prescribe monetary-policy instruments, quantify growth or establish actual practice.
+- Chapter 13 now has 76 MODELLED / 36 PARTIAL numbered clauses. Aggregate coverage is 706 MODELLED / 914 PARTIAL / 80 UNASSESSED across 1,700 canonical records; 665 of 1,579 numbered clauses are MODELLED.
+- Next canonical target: Section 225 (Reserve Bank powers and functions). Exact-head CI remains pending.
