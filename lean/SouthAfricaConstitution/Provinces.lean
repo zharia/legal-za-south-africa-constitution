@@ -6417,6 +6417,59 @@ theorem section108_caretaker_competence_runs_until_day_before_polling
     e.competenceContinuesUntilDayBeforeFirstPolling :=
   h.2.2.2.2 hTrigger
 
+/-- Boundary witness: the Premier's election deadline permits day 90. -/
+def section108_premier_deadline_boundary : ProvincialLegislatureElectionCycle where
+  termYears := 5
+  dissolutionOrTermExpiry := True
+  premierCallsAndSetsElectionDatesByProclamation := True
+  daysUntilElection := 90
+  premierMayIssueProclamationBeforeOrAfterTermExpiry := True
+  electionResultNotDeclaredWithinSection190Period := False
+  daysFromExpiryOfSection190PeriodToRepeatElection := 0
+  electionSetAsideByCourt := False
+  daysFromCourtSetAsideToRepeatElection := 0
+  presidentCallsAndSetsAnotherElectionByProclamation := False
+  legislatureRemainsCompetentFromDissolutionOrTermExpiry := True
+  competenceContinuesUntilDayBeforeFirstPolling := True
+
+theorem section108_ninetieth_day_is_within_premier_deadline :
+    section108_premier_deadline_boundary.valid := by
+  simp [ProvincialLegislatureElectionCycle.valid,
+    section108_premier_deadline_boundary]
+
+/-- Negative witness: day 91 exceeds the Premier's constitutional deadline. -/
+def section108_premier_deadline_exceeded : ProvincialLegislatureElectionCycle :=
+  { section108_premier_deadline_boundary with daysUntilElection := 91 }
+
+theorem section108_ninety_first_day_exceeds_premier_deadline :
+    ¬ section108_premier_deadline_exceeded.valid := by
+  simp [ProvincialLegislatureElectionCycle.valid,
+    section108_premier_deadline_exceeded,
+    section108_premier_deadline_boundary]
+
+/-- The two presidential repeat-election clocks are independent. A court
+setting aside an election starts its own clock; it does not imply expiry of
+the Section 190 result period. -/
+def section108_court_set_aside_only : ProvincialLegislatureElectionCycle where
+  termYears := 5
+  dissolutionOrTermExpiry := False
+  premierCallsAndSetsElectionDatesByProclamation := False
+  daysUntilElection := 0
+  premierMayIssueProclamationBeforeOrAfterTermExpiry := True
+  electionResultNotDeclaredWithinSection190Period := False
+  daysFromExpiryOfSection190PeriodToRepeatElection := 0
+  electionSetAsideByCourt := True
+  daysFromCourtSetAsideToRepeatElection := 90
+  presidentCallsAndSetsAnotherElectionByProclamation := True
+  legislatureRemainsCompetentFromDissolutionOrTermExpiry := False
+  competenceContinuesUntilDayBeforeFirstPolling := False
+
+theorem section108_court_set_aside_uses_its_own_ninety_day_clock :
+    section108_court_set_aside_only.valid ∧
+    ¬ section108_court_set_aside_only.electionResultNotDeclaredWithinSection190Period := by
+  simp [ProvincialLegislatureElectionCycle.valid,
+    section108_court_set_aside_only]
+
 /-- Section 109: the Premier's mandatory dissolution duty is equivalent
 to the conjunction of a legislature resolution, a strict majority of the
 full membership, and at least three elapsed years. The Acting Premier's
