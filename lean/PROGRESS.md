@@ -9941,3 +9941,11 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - Added a valid reporting witness, a projection theorem exposing both duties, and independent negative witnesses for omission of parliamentary reporting and omission of provincial reporting.
 - Updated the Section 222 unnumbered-source reconciliation record with the full declaration inventory. It remains MODEL_SCOPE_RECONCILED and HISTORICAL_SOURCE_ONLY; the model does not determine reporting frequency in a concrete institutional context or establish actual compliance.
 - The next canonical source provision is Section 223 (Reserve Bank establishment). The current exact-head workflow remains the verification authority; previous workflow failures were documentation-generator drift (stale Chapter 13 counts and stale Chapter 5–13 partial aggregate), not Lean compilation errors. Both report discrepancies have been repaired and a new integrated run is pending.
+
+## 27 December 2026 — Section 223 Reserve Bank establishment
+
+- Formalised the constitutional identity of the South African Reserve Bank, its status as the Republic's central bank, and the requirement that it be regulated by an Act of Parliament as three separate predicates.
+- Added a compliant establishment witness and independent countermodels rejecting (1) substitution of another institution, (2) denial of central-bank status, and (3) absence of parliamentary legislation.
+- Promoted the sole numbered Section 223 clause to MODELLED at source-bounded textual scope. Updated the Chapter 13 clause audit, remediation inventory, canonical coverage register, coverage generator and generated report. The clause remains HISTORICAL_SOURCE_ONLY; the model does not certify the content/currentness of the Reserve Bank Act or actual institutional compliance.
+- Chapter 13 now has 74 MODELLED / 38 PARTIAL numbered clauses. Aggregate coverage is 704 MODELLED / 916 PARTIAL / 80 UNASSESSED across 1,700 canonical records; 663 of 1,579 numbered clauses are MODELLED.
+- Next canonical target: Section 224 (Reserve Bank primary object and independence/consultation requirements). Exact-head CI for the synchronised code and documentation is pending.
