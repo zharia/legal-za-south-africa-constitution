@@ -4713,6 +4713,70 @@ theorem section139_2_notice_exactly_fourteen_days_is_valid :
     section139_no_intervention, ProvincialInterventionContinuation.valid,
     Section139RecoveryPlanTrigger]
 
+/-- The first subsection (1)(b) purpose: maintaining essential national
+standards. -/
+def section139_assumption_for_essential_national_standards :
+    ProvincialLocalGovernmentIntervention :=
+  { section139_2_notice_exactly_fourteen_days with
+    maintainsEconomicUnity := False
+    maintainsEssentialNationalStandards := True }
+
+theorem section139_assumption_for_essential_national_standards_is_valid :
+    section139_assumption_for_essential_national_standards.valid := by
+  simp [ProvincialLocalGovernmentIntervention.valid,
+    section139_assumption_for_essential_national_standards,
+    section139_2_notice_exactly_fourteen_days,
+    section139_no_intervention, ProvincialInterventionContinuation.valid,
+    Section139RecoveryPlanTrigger]
+
+/-- The alternative subsection (1)(b) purpose: meeting established
+minimum standards for rendering services. -/
+def section139_assumption_for_minimum_service_standards :
+    ProvincialLocalGovernmentIntervention :=
+  { section139_2_notice_exactly_fourteen_days with
+    maintainsEconomicUnity := False
+    meetsEstablishedMinimumServiceStandards := True }
+
+theorem section139_assumption_for_minimum_service_standards_is_valid :
+    section139_assumption_for_minimum_service_standards.valid := by
+  simp [ProvincialLocalGovernmentIntervention.valid,
+    section139_assumption_for_minimum_service_standards,
+    section139_2_notice_exactly_fourteen_days,
+    section139_no_intervention, ProvincialInterventionContinuation.valid,
+    Section139RecoveryPlanTrigger]
+
+/-- The subsection (1)(b) prejudice-prevention purpose may protect another
+municipality or the province as a whole. -/
+def section139_assumption_to_prevent_unreasonable_prejudice :
+    ProvincialLocalGovernmentIntervention :=
+  { section139_2_notice_exactly_fourteen_days with
+    maintainsEconomicUnity := False
+    preventsUnreasonablePrejudiceToAnotherMunicipality := True }
+
+theorem section139_assumption_to_prevent_unreasonable_prejudice_is_valid :
+    section139_assumption_to_prevent_unreasonable_prejudice.valid := by
+  simp [ProvincialLocalGovernmentIntervention.valid,
+    section139_assumption_to_prevent_unreasonable_prejudice,
+    section139_2_notice_exactly_fourteen_days,
+    section139_no_intervention, ProvincialInterventionContinuation.valid,
+    Section139RecoveryPlanTrigger]
+
+/-- Assuming responsibility without any of the listed constitutional
+purposes is not a valid subsection (1)(b) intervention. -/
+def section139_assumption_without_constitutional_purpose :
+    ProvincialLocalGovernmentIntervention :=
+  { section139_2_notice_exactly_fourteen_days with
+    maintainsEconomicUnity := False }
+
+theorem section139_assumption_without_constitutional_purpose_is_invalid :
+    ¬ section139_assumption_without_constitutional_purpose.valid := by
+  simp [ProvincialLocalGovernmentIntervention.valid,
+    section139_assumption_without_constitutional_purpose,
+    section139_2_notice_exactly_fourteen_days,
+    section139_no_intervention, ProvincialInterventionContinuation.valid,
+    Section139RecoveryPlanTrigger]
+
+
 /-- A single recipient notified on day 15 breaches subsection (2)'s
 14-day deadline even when the other recipients are notified on time. -/
 def section139_2_notice_fifteen_days_to_ncop :
