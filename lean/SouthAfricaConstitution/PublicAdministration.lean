@@ -86,26 +86,28 @@ def PublicServiceCommission.compliant
   c.jurisdictionAcrossAllSpheresAndOrgansOfState ∧
   c.reportsToNationalAssemblyAndProvincialLegislatures
 
-/-- Section 197: the public service functions within national and provincial
-departments, with employment governed by national legislation. -/
+/-- Section 197(1)–(2): the existence, statutory functioning and
+structure, loyal execution of lawful government policy, regulated employment
+conditions, and fair-pension entitlement are kept as distinct constitutional
+requirements. -/
 structure PublicServiceEmployment where
-  nationalAndProvincialDepartments : Prop
-  publicServiceStructuredByNationalLegislation : Prop
+  publicServiceExistsWithinPublicAdministrationForRepublic : Prop
+  publicServiceFunctionsInTermsOfNationalLegislation : Prop
+  publicServiceStructuredInTermsOfNationalLegislation : Prop
   loyallyExecutesLawfulPoliciesOfGovernmentOfDay : Prop
   employmentConditionsRegulatedByNationalLegislation : Prop
-  fairPensionEntitlementProvidedByNationalLegislation : Prop
-  appointmentsAndPromotionsBasedOnAbilityObjectivityAndFairness : Prop
-  personnelPracticesDoNotUnfairlyDiscriminate : Prop
+  employeesEntitledToFairPension : Prop
+  fairPensionRegulatedByNationalLegislation : Prop
 
 def PublicServiceEmployment.compliant
     (e : PublicServiceEmployment) : Prop :=
-  e.nationalAndProvincialDepartments ∧
-  e.publicServiceStructuredByNationalLegislation ∧
+  e.publicServiceExistsWithinPublicAdministrationForRepublic ∧
+  e.publicServiceFunctionsInTermsOfNationalLegislation ∧
+  e.publicServiceStructuredInTermsOfNationalLegislation ∧
   e.loyallyExecutesLawfulPoliciesOfGovernmentOfDay ∧
   e.employmentConditionsRegulatedByNationalLegislation ∧
-  e.fairPensionEntitlementProvidedByNationalLegislation ∧
-  e.appointmentsAndPromotionsBasedOnAbilityObjectivityAndFairness ∧
-  e.personnelPracticesDoNotUnfairlyDiscriminate
+  e.employeesEntitledToFairPension ∧
+  e.fairPensionRegulatedByNationalLegislation
 
 
 /-- Section 195(2)–(6): scope, legislative implementation and the
@@ -620,16 +622,32 @@ theorem section196_13_authority_does_not_compel_exercise :
 /-- Section 197(3)–(4): political viewpoint is not a lawful basis for
 favour or prejudice; provinces manage their administrations' personnel
 within uniform public-service norms and standards. -/
+/-- Section 197(3)–(4): political favour and prejudice are separate
+prohibitions. Provincial responsibility is decomposed across the five
+listed personnel actions and confined to members of the province's own
+administration within uniform public-service norms and standards. -/
 structure PublicServicePoliticalNeutralityAndProvincialControl where
-  noFavourOrPrejudiceSolelyForPoliticalSupport : Prop
-  provincialGovernmentControlsRecruitmentAppointmentPromotionTransferAndDismissal : Prop
-  provincialPersonnelDecisionsWithinUniformNationalNormsAndStandards : Prop
+  noEmployeeFavouredSolelyForPoliticalPartyOrCauseSupport : Prop
+  noEmployeePrejudicedSolelyForPoliticalPartyOrCauseSupport : Prop
+  provincialGovernmentResponsibleForRecruitment : Prop
+  provincialGovernmentResponsibleForAppointment : Prop
+  provincialGovernmentResponsibleForPromotion : Prop
+  provincialGovernmentResponsibleForTransfer : Prop
+  provincialGovernmentResponsibleForDismissal : Prop
+  responsibilityConfinedToMembersInProvincialAdministration : Prop
+  provincialResponsibilityWithinUniformPublicServiceNormsAndStandards : Prop
 
 def PublicServicePoliticalNeutralityAndProvincialControl.valid
     (p : PublicServicePoliticalNeutralityAndProvincialControl) : Prop :=
-  p.noFavourOrPrejudiceSolelyForPoliticalSupport ∧
-  p.provincialGovernmentControlsRecruitmentAppointmentPromotionTransferAndDismissal ∧
-  p.provincialPersonnelDecisionsWithinUniformNationalNormsAndStandards
+  p.noEmployeeFavouredSolelyForPoliticalPartyOrCauseSupport ∧
+  p.noEmployeePrejudicedSolelyForPoliticalPartyOrCauseSupport ∧
+  p.provincialGovernmentResponsibleForRecruitment ∧
+  p.provincialGovernmentResponsibleForAppointment ∧
+  p.provincialGovernmentResponsibleForPromotion ∧
+  p.provincialGovernmentResponsibleForTransfer ∧
+  p.provincialGovernmentResponsibleForDismissal ∧
+  p.responsibilityConfinedToMembersInProvincialAdministration ∧
+  p.provincialResponsibilityWithinUniformPublicServiceNormsAndStandards
 
 
 /-! ## Clause-level proof anchors: Sections 195–197 -/
@@ -1382,26 +1400,245 @@ theorem section196_commissioner_term_is_five_years :
     section196_wrong_five_year_term,
     section196_provincial_commissioner_before_removal_resolution]
 
-/-- Section 197(1)–(2): the Republic's public service executes lawful policy,
-and statutory regulation governs structure, employment conditions and pension. -/
+/-- Section 197(1)–(2): each constitutional feature of the public
+service, its statutory functioning/structure, lawful-policy execution,
+employment regulation and fair-pension entitlement is projected separately. -/
 theorem section197_public_service_employment
     (e : PublicServiceEmployment) (h : e.compliant) :
-    e.nationalAndProvincialDepartments ∧
-    e.publicServiceStructuredByNationalLegislation ∧
+    e.publicServiceExistsWithinPublicAdministrationForRepublic ∧
+    e.publicServiceFunctionsInTermsOfNationalLegislation ∧
+    e.publicServiceStructuredInTermsOfNationalLegislation ∧
     e.loyallyExecutesLawfulPoliciesOfGovernmentOfDay ∧
     e.employmentConditionsRegulatedByNationalLegislation ∧
-    e.fairPensionEntitlementProvidedByNationalLegislation ∧
-    e.appointmentsAndPromotionsBasedOnAbilityObjectivityAndFairness ∧
-    e.personnelPracticesDoNotUnfairlyDiscriminate := h
+    e.employeesEntitledToFairPension ∧
+    e.fairPensionRegulatedByNationalLegislation := h
 
-/-- Section 197(3)–(4): political support alone is not a lawful basis for
-favour or prejudice; provincial personnel control operates within uniform norms. -/
+/-- Section 197(3)–(4): political neutrality and each provincial personnel
+responsibility remain distinct constitutional propositions. -/
 theorem section197_political_neutrality_and_provincial_control
     (p : PublicServicePoliticalNeutralityAndProvincialControl)
     (h : p.valid) :
-    p.noFavourOrPrejudiceSolelyForPoliticalSupport ∧
-    p.provincialGovernmentControlsRecruitmentAppointmentPromotionTransferAndDismissal ∧
-    p.provincialPersonnelDecisionsWithinUniformNationalNormsAndStandards := h
+    p.noEmployeeFavouredSolelyForPoliticalPartyOrCauseSupport ∧
+    p.noEmployeePrejudicedSolelyForPoliticalPartyOrCauseSupport ∧
+    p.provincialGovernmentResponsibleForRecruitment ∧
+    p.provincialGovernmentResponsibleForAppointment ∧
+    p.provincialGovernmentResponsibleForPromotion ∧
+    p.provincialGovernmentResponsibleForTransfer ∧
+    p.provincialGovernmentResponsibleForDismissal ∧
+    p.responsibilityConfinedToMembersInProvincialAdministration ∧
+    p.provincialResponsibilityWithinUniformPublicServiceNormsAndStandards := h
+
+/-- Positive Section 197(1)–(2) witness containing only propositions stated
+in the constitutional text. -/
+def section197_complete_public_service_employment : PublicServiceEmployment where
+  publicServiceExistsWithinPublicAdministrationForRepublic := True
+  publicServiceFunctionsInTermsOfNationalLegislation := True
+  publicServiceStructuredInTermsOfNationalLegislation := True
+  loyallyExecutesLawfulPoliciesOfGovernmentOfDay := True
+  employmentConditionsRegulatedByNationalLegislation := True
+  employeesEntitledToFairPension := True
+  fairPensionRegulatedByNationalLegislation := True
+
+theorem section197_complete_public_service_employment_is_compliant :
+    section197_complete_public_service_employment.compliant := by
+  simp [PublicServiceEmployment.compliant, section197_complete_public_service_employment]
+
+/-- Each Section 197(1)–(2) requirement has an independent omission
+countermodel; no extra service-employment criteria are imported. -/
+def section197_public_service_missing_constitutional_existence :
+    PublicServiceEmployment :=
+  { section197_complete_public_service_employment with
+    publicServiceExistsWithinPublicAdministrationForRepublic := False }
+
+theorem section197_public_service_must_exist_for_republic :
+    ¬ section197_public_service_missing_constitutional_existence.compliant := by
+  simp [PublicServiceEmployment.compliant,
+    section197_public_service_missing_constitutional_existence,
+    section197_complete_public_service_employment]
+
+def section197_public_service_function_not_legislatively_governed :
+    PublicServiceEmployment :=
+  { section197_complete_public_service_employment with
+    publicServiceFunctionsInTermsOfNationalLegislation := False }
+
+theorem section197_public_service_function_must_follow_national_legislation :
+    ¬ section197_public_service_function_not_legislatively_governed.compliant := by
+  simp [PublicServiceEmployment.compliant,
+    section197_public_service_function_not_legislatively_governed,
+    section197_complete_public_service_employment]
+
+def section197_public_service_structure_not_legislatively_governed :
+    PublicServiceEmployment :=
+  { section197_complete_public_service_employment with
+    publicServiceStructuredInTermsOfNationalLegislation := False }
+
+theorem section197_public_service_structure_must_follow_national_legislation :
+    ¬ section197_public_service_structure_not_legislatively_governed.compliant := by
+  simp [PublicServiceEmployment.compliant,
+    section197_public_service_structure_not_legislatively_governed,
+    section197_complete_public_service_employment]
+
+def section197_public_service_disloyal_to_lawful_policy :
+    PublicServiceEmployment :=
+  { section197_complete_public_service_employment with
+    loyallyExecutesLawfulPoliciesOfGovernmentOfDay := False }
+
+theorem section197_public_service_must_execute_lawful_policy :
+    ¬ section197_public_service_disloyal_to_lawful_policy.compliant := by
+  simp [PublicServiceEmployment.compliant,
+    section197_public_service_disloyal_to_lawful_policy,
+    section197_complete_public_service_employment]
+
+def section197_employment_conditions_not_legislatively_regulated :
+    PublicServiceEmployment :=
+  { section197_complete_public_service_employment with
+    employmentConditionsRegulatedByNationalLegislation := False }
+
+theorem section197_employment_conditions_require_national_legislation :
+    ¬ section197_employment_conditions_not_legislatively_regulated.compliant := by
+  simp [PublicServiceEmployment.compliant,
+    section197_employment_conditions_not_legislatively_regulated,
+    section197_complete_public_service_employment]
+
+def section197_employees_without_fair_pension_entitlement :
+    PublicServiceEmployment :=
+  { section197_complete_public_service_employment with
+    employeesEntitledToFairPension := False }
+
+theorem section197_employees_are_entitled_to_fair_pension :
+    ¬ section197_employees_without_fair_pension_entitlement.compliant := by
+  simp [PublicServiceEmployment.compliant,
+    section197_employees_without_fair_pension_entitlement,
+    section197_complete_public_service_employment]
+
+def section197_fair_pension_not_legislatively_regulated :
+    PublicServiceEmployment :=
+  { section197_complete_public_service_employment with
+    fairPensionRegulatedByNationalLegislation := False }
+
+theorem section197_fair_pension_must_be_legislatively_regulated :
+    ¬ section197_fair_pension_not_legislatively_regulated.compliant := by
+  simp [PublicServiceEmployment.compliant,
+    section197_fair_pension_not_legislatively_regulated,
+    section197_complete_public_service_employment]
+
+/-- Positive witness for the two political-neutrality prohibitions and all
+five provincial personnel responsibilities in Section 197(3)–(4). -/
+def section197_complete_political_neutrality_and_provincial_control :
+    PublicServicePoliticalNeutralityAndProvincialControl where
+  noEmployeeFavouredSolelyForPoliticalPartyOrCauseSupport := True
+  noEmployeePrejudicedSolelyForPoliticalPartyOrCauseSupport := True
+  provincialGovernmentResponsibleForRecruitment := True
+  provincialGovernmentResponsibleForAppointment := True
+  provincialGovernmentResponsibleForPromotion := True
+  provincialGovernmentResponsibleForTransfer := True
+  provincialGovernmentResponsibleForDismissal := True
+  responsibilityConfinedToMembersInProvincialAdministration := True
+  provincialResponsibilityWithinUniformPublicServiceNormsAndStandards := True
+
+theorem section197_complete_political_neutrality_and_provincial_control_is_valid :
+    section197_complete_political_neutrality_and_provincial_control.valid := by
+  simp [PublicServicePoliticalNeutralityAndProvincialControl.valid,
+    section197_complete_political_neutrality_and_provincial_control]
+
+def section197_employee_favoured_for_political_support :
+    PublicServicePoliticalNeutralityAndProvincialControl :=
+  { section197_complete_political_neutrality_and_provincial_control with
+    noEmployeeFavouredSolelyForPoliticalPartyOrCauseSupport := False }
+
+theorem section197_no_employee_favoured_for_political_support :
+    ¬ section197_employee_favoured_for_political_support.valid := by
+  simp [PublicServicePoliticalNeutralityAndProvincialControl.valid,
+    section197_employee_favoured_for_political_support,
+    section197_complete_political_neutrality_and_provincial_control]
+
+def section197_employee_prejudiced_for_political_support :
+    PublicServicePoliticalNeutralityAndProvincialControl :=
+  { section197_complete_political_neutrality_and_provincial_control with
+    noEmployeePrejudicedSolelyForPoliticalPartyOrCauseSupport := False }
+
+theorem section197_no_employee_prejudiced_for_political_support :
+    ¬ section197_employee_prejudiced_for_political_support.valid := by
+  simp [PublicServicePoliticalNeutralityAndProvincialControl.valid,
+    section197_employee_prejudiced_for_political_support,
+    section197_complete_political_neutrality_and_provincial_control]
+
+def section197_provincial_recruitment_not_assigned :
+    PublicServicePoliticalNeutralityAndProvincialControl :=
+  { section197_complete_political_neutrality_and_provincial_control with
+    provincialGovernmentResponsibleForRecruitment := False }
+
+theorem section197_provincial_government_responsible_for_recruitment :
+    ¬ section197_provincial_recruitment_not_assigned.valid := by
+  simp [PublicServicePoliticalNeutralityAndProvincialControl.valid,
+    section197_provincial_recruitment_not_assigned,
+    section197_complete_political_neutrality_and_provincial_control]
+
+def section197_provincial_appointment_not_assigned :
+    PublicServicePoliticalNeutralityAndProvincialControl :=
+  { section197_complete_political_neutrality_and_provincial_control with
+    provincialGovernmentResponsibleForAppointment := False }
+
+theorem section197_provincial_government_responsible_for_appointment :
+    ¬ section197_provincial_appointment_not_assigned.valid := by
+  simp [PublicServicePoliticalNeutralityAndProvincialControl.valid,
+    section197_provincial_appointment_not_assigned,
+    section197_complete_political_neutrality_and_provincial_control]
+
+def section197_provincial_promotion_not_assigned :
+    PublicServicePoliticalNeutralityAndProvincialControl :=
+  { section197_complete_political_neutrality_and_provincial_control with
+    provincialGovernmentResponsibleForPromotion := False }
+
+theorem section197_provincial_government_responsible_for_promotion :
+    ¬ section197_provincial_promotion_not_assigned.valid := by
+  simp [PublicServicePoliticalNeutralityAndProvincialControl.valid,
+    section197_provincial_promotion_not_assigned,
+    section197_complete_political_neutrality_and_provincial_control]
+
+def section197_provincial_transfer_not_assigned :
+    PublicServicePoliticalNeutralityAndProvincialControl :=
+  { section197_complete_political_neutrality_and_provincial_control with
+    provincialGovernmentResponsibleForTransfer := False }
+
+theorem section197_provincial_government_responsible_for_transfer :
+    ¬ section197_provincial_transfer_not_assigned.valid := by
+  simp [PublicServicePoliticalNeutralityAndProvincialControl.valid,
+    section197_provincial_transfer_not_assigned,
+    section197_complete_political_neutrality_and_provincial_control]
+
+def section197_provincial_dismissal_not_assigned :
+    PublicServicePoliticalNeutralityAndProvincialControl :=
+  { section197_complete_political_neutrality_and_provincial_control with
+    provincialGovernmentResponsibleForDismissal := False }
+
+theorem section197_provincial_government_responsible_for_dismissal :
+    ¬ section197_provincial_dismissal_not_assigned.valid := by
+  simp [PublicServicePoliticalNeutralityAndProvincialControl.valid,
+    section197_provincial_dismissal_not_assigned,
+    section197_complete_political_neutrality_and_provincial_control]
+
+def section197_provincial_responsibility_without_own_administration_scope :
+    PublicServicePoliticalNeutralityAndProvincialControl :=
+  { section197_complete_political_neutrality_and_provincial_control with
+    responsibilityConfinedToMembersInProvincialAdministration := False }
+
+theorem section197_provincial_responsibility_is_confined_to_its_administration :
+    ¬ section197_provincial_responsibility_without_own_administration_scope.valid := by
+  simp [PublicServicePoliticalNeutralityAndProvincialControl.valid,
+    section197_provincial_responsibility_without_own_administration_scope,
+    section197_complete_political_neutrality_and_provincial_control]
+
+def section197_provincial_responsibility_without_uniform_norms :
+    PublicServicePoliticalNeutralityAndProvincialControl :=
+  { section197_complete_political_neutrality_and_provincial_control with
+    provincialResponsibilityWithinUniformPublicServiceNormsAndStandards := False }
+
+theorem section197_provincial_responsibility_requires_uniform_norms :
+    ¬ section197_provincial_responsibility_without_uniform_norms.valid := by
+  simp [PublicServicePoliticalNeutralityAndProvincialControl.valid,
+    section197_provincial_responsibility_without_uniform_norms,
+    section197_complete_political_neutrality_and_provincial_control]
 
 
 end SouthAfricaConstitution.PublicAdministration
