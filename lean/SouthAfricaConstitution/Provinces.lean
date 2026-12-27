@@ -6717,6 +6717,42 @@ theorem section146_subsection2c_lists_six_national_purposes
        c.necessaryToPromoteEqualOpportunityOrServiceAccess ∨
        c.necessaryToProtectEnvironment) := rfl
 
+theorem section146_subsection2c_includes_national_security
+    (c : NationalProvincialConflictTest)
+    (h : c.necessaryForNationalSecurity) :
+    c.subsection2cPurposeApplies := by
+  simp [NationalProvincialConflictTest.subsection2cPurposeApplies, h]
+
+theorem section146_subsection2c_includes_economic_unity
+    (c : NationalProvincialConflictTest)
+    (h : c.necessaryForEconomicUnity) :
+    c.subsection2cPurposeApplies := by
+  simp [NationalProvincialConflictTest.subsection2cPurposeApplies, h]
+
+theorem section146_subsection2c_includes_common_market_mobility
+    (c : NationalProvincialConflictTest)
+    (h : c.necessaryToProtectCommonMarketMobility) :
+    c.subsection2cPurposeApplies := by
+  simp [NationalProvincialConflictTest.subsection2cPurposeApplies, h]
+
+theorem section146_subsection2c_includes_cross_boundary_economic_activity
+    (c : NationalProvincialConflictTest)
+    (h : c.necessaryToPromoteCrossBoundaryEconomicActivity) :
+    c.subsection2cPurposeApplies := by
+  simp [NationalProvincialConflictTest.subsection2cPurposeApplies, h]
+
+theorem section146_subsection2c_includes_equal_opportunity_or_service_access
+    (c : NationalProvincialConflictTest)
+    (h : c.necessaryToPromoteEqualOpportunityOrServiceAccess) :
+    c.subsection2cPurposeApplies := by
+  simp [NationalProvincialConflictTest.subsection2cPurposeApplies, h]
+
+theorem section146_subsection2c_includes_environmental_protection
+    (c : NationalProvincialConflictTest)
+    (h : c.necessaryToProtectEnvironment) :
+    c.subsection2cPurposeApplies := by
+  simp [NationalProvincialConflictTest.subsection2cPurposeApplies, h]
+
 theorem section146_subsection3_requires_unreasonable_action_and_listed_harm
     (c : NationalProvincialConflictTest)
     (h : c.subsection3GroundApplies) :
@@ -9830,6 +9866,150 @@ theorem section146_no_referral_no_deemed_approval :
     ¬ section146_unreferred_law_after_thirty_days.ncopApprovalCondition := by
   simp [section146_unreferred_law_after_thirty_days,
     NationalProvincialConflictTest.ncopApprovalCondition]
+
+/-- Each permitted subsection 2(b) instrument is represented as a distinct
+member of the closed national-uniformity instrument catalogue. -/
+def section146_uniformity_by_norms_and_standards :
+    NationalProvincialConflictTest :=
+  { section146_act_law_ground_without_ncop_approval with
+    provincialIndividualRegulationIneffective := False
+    nationalUniformityRequired := True
+    uniformityInstrument := some .normsAndStandards }
+
+theorem section146_uniformity_by_norms_and_standards_is_ground :
+    section146_uniformity_by_norms_and_standards.subsection2GroundApplies := by
+  simp [NationalProvincialConflictTest.subsection2GroundApplies,
+    NationalProvincialConflictTest.subsection2cPurposeApplies,
+    section146_uniformity_by_norms_and_standards,
+    section146_act_law_ground_without_ncop_approval]
+
+def section146_uniformity_by_frameworks :
+    NationalProvincialConflictTest :=
+  { section146_act_law_ground_without_ncop_approval with
+    provincialIndividualRegulationIneffective := False
+    nationalUniformityRequired := True
+    uniformityInstrument := some .frameworks }
+
+theorem section146_uniformity_by_frameworks_is_ground :
+    section146_uniformity_by_frameworks.subsection2GroundApplies := by
+  simp [NationalProvincialConflictTest.subsection2GroundApplies,
+    NationalProvincialConflictTest.subsection2cPurposeApplies,
+    section146_uniformity_by_frameworks,
+    section146_act_law_ground_without_ncop_approval]
+
+def section146_uniformity_by_national_policies :
+    NationalProvincialConflictTest :=
+  { section146_act_law_ground_without_ncop_approval with
+    provincialIndividualRegulationIneffective := False
+    nationalUniformityRequired := True
+    uniformityInstrument := some .nationalPolicies }
+
+theorem section146_uniformity_by_national_policies_is_ground :
+    section146_uniformity_by_national_policies.subsection2GroundApplies := by
+  simp [NationalProvincialConflictTest.subsection2GroundApplies,
+    NationalProvincialConflictTest.subsection2cPurposeApplies,
+    section146_uniformity_by_national_policies,
+    section146_act_law_ground_without_ncop_approval]
+
+def section146_uniformity_required_without_enumerated_instrument :
+    NationalProvincialConflictTest :=
+  { section146_act_law_ground_without_ncop_approval with
+    provincialIndividualRegulationIneffective := False
+    nationalUniformityRequired := True
+    uniformityInstrument := none }
+
+theorem section146_uniformity_required_without_enumerated_instrument_is_not_ground :
+    ¬ section146_uniformity_required_without_enumerated_instrument.subsection2GroundApplies := by
+  simp [NationalProvincialConflictTest.subsection2GroundApplies,
+    NationalProvincialConflictTest.subsection2cPurposeApplies,
+    section146_uniformity_required_without_enumerated_instrument,
+    section146_act_law_ground_without_ncop_approval]
+
+/-- Deemed approval applies at the inclusive thirty-day boundary after
+referral when the Council has not reached a decision. -/
+def section146_ncop_no_decision_at_day_30 :
+    NationalProvincialConflictTest :=
+  { section146_act_law_ground_without_ncop_approval with
+    ncopDecisionReached := False
+    daysAfterFirstSittingFollowingReferral := 30 }
+
+theorem section146_ncop_no_decision_at_day_30_is_deemed_approved :
+    section146_ncop_no_decision_at_day_30.ncopApprovalCondition := by
+  simp [NationalProvincialConflictTest.ncopApprovalCondition,
+    section146_ncop_no_decision_at_day_30,
+    section146_act_law_ground_without_ncop_approval]
+
+/-- Twenty-nine days without a decision is not yet deemed approval. -/
+def section146_ncop_no_decision_at_day_29 :
+    NationalProvincialConflictTest :=
+  { section146_ncop_no_decision_at_day_30 with
+    daysAfterFirstSittingFollowingReferral := 29 }
+
+theorem section146_ncop_no_decision_at_day_29_is_not_deemed_approved :
+    ¬ section146_ncop_no_decision_at_day_29.ncopApprovalCondition := by
+  simp [NationalProvincialConflictTest.ncopApprovalCondition,
+    section146_ncop_no_decision_at_day_29,
+    section146_ncop_no_decision_at_day_30,
+    section146_act_law_ground_without_ncop_approval]
+
+/-- Reasons forwarded to the referring authority on day thirty satisfy
+subsection (8)'s inclusive deadline. -/
+def section146_rejection_reasons_to_referrer_on_day_30 :
+    NationalProvincialConflictTest :=
+  { section146_act_law_ground_without_ncop_approval with
+    rejectionReasonsForwarded := True
+    rejectionReasonsForwardedToReferringAuthority := True
+    daysToForwardReasonsAfterRejection := 30 }
+
+theorem section146_rejection_reasons_to_referrer_on_day_30_are_timely :
+    section146_rejection_reasons_to_referrer_on_day_30.rejectionReasonsTimely := by
+  simp [NationalProvincialConflictTest.rejectionReasonsTimely,
+    section146_rejection_reasons_to_referrer_on_day_30,
+    section146_act_law_ground_without_ncop_approval]
+
+/-- Forwarding on day thirty-one misses subsection (8)'s deadline. -/
+def section146_rejection_reasons_to_referrer_on_day_31 :
+    NationalProvincialConflictTest :=
+  { section146_rejection_reasons_to_referrer_on_day_30 with
+    daysToForwardReasonsAfterRejection := 31 }
+
+theorem section146_rejection_reasons_to_referrer_on_day_31_are_not_timely :
+    ¬ section146_rejection_reasons_to_referrer_on_day_31.rejectionReasonsTimely := by
+  simp [NationalProvincialConflictTest.rejectionReasonsTimely,
+    section146_rejection_reasons_to_referrer_on_day_31,
+    section146_rejection_reasons_to_referrer_on_day_30,
+    section146_act_law_ground_without_ncop_approval]
+
+/-- Sending reasons somewhere other than the authority that referred the
+law does not satisfy subsection (8), even when the forwarding date is timely. -/
+def section146_rejection_reasons_sent_to_wrong_authority :
+    NationalProvincialConflictTest :=
+  { section146_rejection_reasons_to_referrer_on_day_30 with
+    rejectionReasonsForwarded := True
+    rejectionReasonsForwardedToReferringAuthority := False
+    daysToForwardReasonsAfterRejection := 10 }
+
+theorem section146_rejection_reasons_sent_to_wrong_authority_are_not_timely :
+    ¬ section146_rejection_reasons_sent_to_wrong_authority.rejectionReasonsTimely := by
+  simp [NationalProvincialConflictTest.rejectionReasonsTimely,
+    section146_rejection_reasons_sent_to_wrong_authority,
+    section146_rejection_reasons_to_referrer_on_day_30,
+    section146_act_law_ground_without_ncop_approval]
+
+/-- A timely number of days alone cannot replace the duty to forward
+reasons to the referring authority. -/
+def section146_rejection_reasons_timely_number_without_forwarding :
+    NationalProvincialConflictTest :=
+  { section146_rejection_reasons_to_referrer_on_day_30 with
+    rejectionReasonsForwarded := False
+    rejectionReasonsForwardedToReferringAuthority := False }
+
+theorem section146_rejection_reasons_timely_number_without_forwarding_is_invalid :
+    ¬ section146_rejection_reasons_timely_number_without_forwarding.rejectionReasonsTimely := by
+  simp [NationalProvincialConflictTest.rejectionReasonsTimely,
+    section146_rejection_reasons_timely_number_without_forwarding,
+    section146_rejection_reasons_to_referrer_on_day_30,
+    section146_act_law_ground_without_ncop_approval]
 
 theorem section146_rejection_reasons_forwarding_is_not_satisfied_by_a_timely_number_alone :
     ¬ section146_act_law_ground_without_ncop_approval.rejectionReasonsTimely := by
