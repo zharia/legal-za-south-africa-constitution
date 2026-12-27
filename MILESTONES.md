@@ -5446,3 +5446,7 @@ Sections 213, 214 and 217 were advanced to MODELLED across 25 numbered clause re
 - Added positive witnesses for no withdrawal, appropriation, direct charge and both framework states; added negative witnesses for omitted receipts, unreasonable exclusion, unauthorised withdrawal, missing direct charge and each omitted framework component.
 - Updated audit, remediation, canonical coverage, generator and report. The source heading defect remains explicitly tracked; legal currency remains HISTORICAL_SOURCE_ONLY.
 - Chapter 13: 84 MODELLED / 28 PARTIAL. Aggregate: 714 MODELLED / 906 PARTIAL / 80 UNASSESSED. Next target: Section 227; exact-head CI pending.
+
+## 27 December 2026 — Revenue Fund model correction
+
+The National and Provincial Revenue Fund models now make withdrawal-route compliance conditional on an actual withdrawal. This prevents the model from imposing a mandatory spending event while preserving the constitutional requirement that any actual withdrawal be authorised. Added boundary witnesses for s 213 and s 226 and corrected an orphaned Section 228 doc-comment delimiter found by CI. Exact-head Lean verification at `72dce51e1a2684d42c941cbed27a310e8005cf1a` is pending; no green status is claimed.
