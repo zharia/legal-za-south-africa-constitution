@@ -10717,3 +10717,11 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 
 - Strengthened the Section 139(6) model: the Cabinet member, relevant provincial legislature and NCOP now each have a separate numeric notice-day field, and validity requires each to be no greater than seven days. This replaces the prior Boolean-only timing representation.
 - Added an inclusive day-seven positive witness and an isolated eight-day NCOP countermodel; the generic recipient theorem now returns the numeric deadline bounds. Updated the three clause audit rows, queue copies and validator proof sets. Exact-head CI pending.
+
+
+## 27 December 2026 — Sections 132–138 verified and closed
+
+- Exact-head workflow 9392 / run 52141081153 passed on commit `ddaee2102e0a64f4ead106664b136b511da74efc`. All 37 Lean targets built; Chapter 6 clause audit, source baseline, amendment/schedule guards, generated clause register/report, global semantic totals and remediation-queue parity passed.
+- Sections 132–138 are now closed at clause level: 18 numbered records MODELLED, removed from the remediation queue and synchronised in canonical coverage/report.
+- Verified totals: Chapter 6 196 MODELLED / 92 PARTIAL; numbered corpus 994 MODELLED / 585 PARTIAL; semantic register 1,035 MODELLED / 585 PARTIAL / 80 UNASSESSED. The classifications remain HISTORICAL_SOURCE_ONLY.
+- Section 139 remains the active refinement. Section 139(6) now has numeric seven-day recipient-specific deadlines and day-seven/day-eight witnesses; that later change awaits exact-head CI. Sections 140–145 and 147–150 have clause proof guards but remain PARTIAL pending deliberate closure review. Section 146's heading remains absent from the pinned source.
