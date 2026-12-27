@@ -221,6 +221,26 @@ def main() -> None:
             required = required_by_clause.get(row["clause_path"], set())
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: Section 128 clause {row['clause_path']} is missing its election, candidate, judicial or Schedule 3 proof coverage")
+        if row["section"] == "129":
+            required = {"PremierAssumptionOfOffice.valid",
+                        "section129_assumption_within_five_days",
+                        "section129_oath_event_must_match_premier_schedule2_office",
+                        "section129_schedule2_oath_form_required",
+                        "section129_valid_premier_schedule2_oath_event_is_valid",
+                        "section129_valid_premier_schedule2_affirmation_event_is_valid",
+                        "section129_valid_premier_assumption_is_valid",
+                        "section129_valid_premier_affirmation_assumption_is_valid",
+                        "section129_late_premier_assumption_is_invalid",
+                        "section129_mismatched_minister_oath_event_is_valid_schedule2_event",
+                        "section129_premier_uses_minister_oath_event_is_invalid",
+                        "section129_premier_assumes_before_oath_is_invalid",
+                        "Schedule2OathEvent.valid",
+                        "Schedule2OathCommitment.matchesOffice",
+                        "Schedule2OathCommitment.compliant",
+                        "ExecutiveOfficeOathCommitment.compliant",
+                        "Schedule2Invocation.valid"}
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 129 is missing its five-day, Schedule 2, oath/affirmation or precedence proof coverage")
         if row["section"] == "121":
             required_by_clause = {
                 "1": {"ProvincialBillReconsideration.valid",
