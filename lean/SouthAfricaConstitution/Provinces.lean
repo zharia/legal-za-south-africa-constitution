@@ -7247,6 +7247,25 @@ theorem section149_inoperability_after_conflict_ends_is_invalid :
   simp [ConflictResolutionPrinciples.compliant,
     section149_inoperability_after_conflict_ends]
 
+/-- If the conflict remains after a judicial precedence determination, the
+other legislation must be inoperative. -/
+def section149_conflict_remains_but_other_not_inoperative :
+    ConflictResolutionPrinciples where
+  disputeConcerningConflict := False
+  disputeCannotBeResolvedByCourt := False
+  nationalLawPrevailsWhenUnresolved := False
+  courtHasDeterminedWhichLawPrevails := True
+  otherLegislationInvalidated := False
+  conflictRemains := True
+  otherLegislationInoperative := False
+  reasonableConflictAvoidingInterpretationAvailable := False
+  courtChoosesConflictAvoidingInterpretation := False
+
+theorem section149_conflict_remains_but_other_not_inoperative_is_invalid :
+    ¬ section149_conflict_remains_but_other_not_inoperative.compliant := by
+  simp [ConflictResolutionPrinciples.compliant,
+    section149_conflict_remains_but_other_not_inoperative]
+
 /-- If a reasonable conflict-avoiding interpretation is available, the
 court must choose it. -/
 def section150_reasonable_conflict_avoiding_interpretation :
@@ -7284,6 +7303,25 @@ theorem section150_no_reasonable_conflict_avoiding_interpretation_is_compliant :
     section150_no_reasonable_conflict_avoiding_interpretation.compliant := by
   simp [ConflictResolutionPrinciples.compliant,
     section150_no_reasonable_conflict_avoiding_interpretation]
+
+/-- A court cannot choose a conflict-producing interpretation where a
+reasonable conflict-avoiding interpretation is available. -/
+def section150_court_does_not_choose_reasonable_interpretation :
+    ConflictResolutionPrinciples where
+  disputeConcerningConflict := False
+  disputeCannotBeResolvedByCourt := False
+  nationalLawPrevailsWhenUnresolved := False
+  courtHasDeterminedWhichLawPrevails := False
+  otherLegislationInvalidated := False
+  conflictRemains := False
+  otherLegislationInoperative := False
+  reasonableConflictAvoidingInterpretationAvailable := True
+  courtChoosesConflictAvoidingInterpretation := False
+
+theorem section150_court_does_not_choose_reasonable_interpretation_is_invalid :
+    ¬ section150_court_does_not_choose_reasonable_interpretation.compliant := by
+  simp [ConflictResolutionPrinciples.compliant,
+    section150_court_does_not_choose_reasonable_interpretation]
 
 
 
