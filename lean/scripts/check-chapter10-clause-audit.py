@@ -154,7 +154,9 @@ def main() -> None:
 
     if seen != set(index_by_key):
         fail("audit does not cover the exact indexed Chapter 10 clause set")
-    print("Validated all 63 Chapter 10 clauses: 18 modelled, 45 partial; historical-source-only.")
+    modelled = sum(row["coverage_class"] == "MODELLED" for row in audit)
+    partial = sum(row["coverage_class"] == "PARTIAL" for row in audit)
+    print(f"Validated all 63 Chapter 10 clauses: {modelled} modelled, {partial} partial; historical-source-only.")
 
 
 if __name__ == "__main__":
