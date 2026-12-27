@@ -340,7 +340,7 @@ def render() -> str:
         "|---|---:|",
         f"| Partially modelled | {chapter8_classes['PARTIAL']} |",
         "",
-        "Chapter 8 sections 165–180 are linked to the Judiciary model, including judicial authority and independence, court structure and jurisdiction, constitutional remedies, appointments, tenure, removal, the Judicial Service Commission and the prosecuting authority. The six Section 165 records are MODELLED with positive/negative proof witnesses. The remaining 118 records in Sections 166–180 remain PARTIAL and HISTORICAL_SOURCE_ONLY; the audit does not establish exhaustive doctrine, statutory implementation, precedent or current-law currency.",
+        "Chapter 8 sections 165–180 are linked to the Judiciary model, including judicial authority and independence, court structure and jurisdiction, constitutional remedies, appointments, tenure, removal, the Judicial Service Commission and the prosecuting authority. Sections 165 and 166 are MODELLED at clause level: Section 165 has six records with positive/negative judicial-authority witnesses; Section 166 has six records proving the exact five court categories, each named category, both independent statutory bases for residual courts, both express similar-status inclusions, the non-universal nature of similarity, and the two cumulative conditions for a statutory high court of appeal. The remaining 112 records in Sections 167–180 remain PARTIAL and HISTORICAL_SOURCE_ONLY; the audit does not establish exhaustive doctrine, statutory implementation, precedent or current-law currency.",
         "",
         "## Chapter 9 clause audit",
         "",
