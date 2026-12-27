@@ -194,7 +194,7 @@ The machine-readable replay is maintained in `AMENDMENT_REPLAY.tsv`. This first 
 
 ## Chronological replay status
 
-The instrument-level chronological replay is now complete: **101 ordered effects across all eighteen enacted amendment Acts**. The machine-readable record is `AMENDMENT_REPLAY.tsv`, and `scripts/check-amendment-register.py` validates the effect count, order, source identifiers, key Lean anchors, the Eighteenth Amendment commencement qualification and the closure of Sixth Amendment entries A06-02/A06-03/A06-04.
+The instrument-level chronological replay is now complete: **103 ordered effects across all eighteen enacted amendment Acts**. The machine-readable record is `AMENDMENT_REPLAY.tsv`, and `scripts/check-amendment-register.py` validates the effect count, order, source identifiers, key Lean anchors, the Eighteenth Amendment commencement qualification and the closure of Sixth Amendment entries A06-02/A06-03/A06-04.
 
 This does **not** mean that every affected current declaration has been exhaustively reconciled to every historical amendment, nor that every transitional consequence has been modelled. The replay is an instrument-level change ledger. Declaration-level lineage, date-indexed historical reconstruction, full provision-level textual lineage and express transitional/savings reconciliation remain open. The Eighteenth Amendment's commencement remains date-qualified (26 March signature/DOJ index versus 26 June Gazette publication); see `AMENDMENT_COMMENCEMENT_AUDIT.md` and `SOURCE_BASELINE.md`.
 
