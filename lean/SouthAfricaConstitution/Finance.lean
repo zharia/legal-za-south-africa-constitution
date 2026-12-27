@@ -1682,8 +1682,10 @@ structure ProvincialAndLocalGovernmentFunding where
   localGovernmentHasEquitableShareEntitlement : Prop
   provincialShareEnablesBasicServicesAndAllocatedFunctions : Prop
   localGovernmentShareEnablesBasicServicesAndAllocatedFunctions : Prop
-  eachProvinceMayReceiveConditionalOrUnconditionalOtherAllocations : Prop
-  localGovernmentMayReceiveConditionalOrUnconditionalOtherAllocations : Prop
+  eachProvinceMayReceiveConditionalOtherAllocations : Prop
+  eachProvinceMayReceiveUnconditionalOtherAllocations : Prop
+  localGovernmentMayReceiveConditionalOtherAllocations : Prop
+  localGovernmentMayReceiveUnconditionalOtherAllocations : Prop
   provincialOwnRevenueNotDeductedFromNationalShareOrOtherAllocations : Prop
   municipalOwnRevenueNotDeductedFromNationalShareOrOtherAllocations : Prop
   noNationalDutyToCompensateUndercollectingProvinceAgainstFiscalCapacityAndTaxBase : Prop
@@ -1700,8 +1702,10 @@ def ProvincialAndLocalGovernmentFunding.valid
   f.localGovernmentHasEquitableShareEntitlement ∧
   f.provincialShareEnablesBasicServicesAndAllocatedFunctions ∧
   f.localGovernmentShareEnablesBasicServicesAndAllocatedFunctions ∧
-  f.eachProvinceMayReceiveConditionalOrUnconditionalOtherAllocations ∧
-  f.localGovernmentMayReceiveConditionalOrUnconditionalOtherAllocations ∧
+  f.eachProvinceMayReceiveConditionalOtherAllocations ∧
+  f.eachProvinceMayReceiveUnconditionalOtherAllocations ∧
+  f.localGovernmentMayReceiveConditionalOtherAllocations ∧
+  f.localGovernmentMayReceiveUnconditionalOtherAllocations ∧
   f.provincialOwnRevenueNotDeductedFromNationalShareOrOtherAllocations ∧
   f.municipalOwnRevenueNotDeductedFromNationalShareOrOtherAllocations ∧
   f.noNationalDutyToCompensateUndercollectingProvinceAgainstFiscalCapacityAndTaxBase ∧
@@ -1718,8 +1722,10 @@ def section227_valid_funding_framework :
   localGovernmentHasEquitableShareEntitlement := True
   provincialShareEnablesBasicServicesAndAllocatedFunctions := True
   localGovernmentShareEnablesBasicServicesAndAllocatedFunctions := True
-  eachProvinceMayReceiveConditionalOrUnconditionalOtherAllocations := True
-  localGovernmentMayReceiveConditionalOrUnconditionalOtherAllocations := True
+  eachProvinceMayReceiveConditionalOtherAllocations := True
+  eachProvinceMayReceiveUnconditionalOtherAllocations := True
+  localGovernmentMayReceiveConditionalOtherAllocations := True
+  localGovernmentMayReceiveUnconditionalOtherAllocations := True
   provincialOwnRevenueNotDeductedFromNationalShareOrOtherAllocations := True
   municipalOwnRevenueNotDeductedFromNationalShareOrOtherAllocations := True
   noNationalDutyToCompensateUndercollectingProvinceAgainstFiscalCapacityAndTaxBase := True
@@ -1736,8 +1742,10 @@ theorem section227_all_funding_rules_are_preserved :
       section227_valid_funding_framework.localGovernmentHasEquitableShareEntitlement ∧
       section227_valid_funding_framework.provincialShareEnablesBasicServicesAndAllocatedFunctions ∧
       section227_valid_funding_framework.localGovernmentShareEnablesBasicServicesAndAllocatedFunctions ∧
-      section227_valid_funding_framework.eachProvinceMayReceiveConditionalOrUnconditionalOtherAllocations ∧
-      section227_valid_funding_framework.localGovernmentMayReceiveConditionalOrUnconditionalOtherAllocations ∧
+      section227_valid_funding_framework.eachProvinceMayReceiveConditionalOtherAllocations ∧
+      section227_valid_funding_framework.eachProvinceMayReceiveUnconditionalOtherAllocations ∧
+      section227_valid_funding_framework.localGovernmentMayReceiveConditionalOtherAllocations ∧
+      section227_valid_funding_framework.localGovernmentMayReceiveUnconditionalOtherAllocations ∧
       section227_valid_funding_framework.provincialOwnRevenueNotDeductedFromNationalShareOrOtherAllocations ∧
       section227_valid_funding_framework.municipalOwnRevenueNotDeductedFromNationalShareOrOtherAllocations ∧
       section227_valid_funding_framework.noNationalDutyToCompensateUndercollectingProvinceAgainstFiscalCapacityAndTaxBase ∧
@@ -1756,8 +1764,10 @@ def section227_invalid_omitted_provincial_entitlement :
   localGovernmentHasEquitableShareEntitlement := True
   provincialShareEnablesBasicServicesAndAllocatedFunctions := True
   localGovernmentShareEnablesBasicServicesAndAllocatedFunctions := True
-  eachProvinceMayReceiveConditionalOrUnconditionalOtherAllocations := True
-  localGovernmentMayReceiveConditionalOrUnconditionalOtherAllocations := True
+  eachProvinceMayReceiveConditionalOtherAllocations := True
+  eachProvinceMayReceiveUnconditionalOtherAllocations := True
+  localGovernmentMayReceiveConditionalOtherAllocations := True
+  localGovernmentMayReceiveUnconditionalOtherAllocations := True
   provincialOwnRevenueNotDeductedFromNationalShareOrOtherAllocations := True
   municipalOwnRevenueNotDeductedFromNationalShareOrOtherAllocations := True
   noNationalDutyToCompensateUndercollectingProvinceAgainstFiscalCapacityAndTaxBase := True
@@ -1779,8 +1789,10 @@ def section227_invalid_omitted_local_government_entitlement :
   localGovernmentHasEquitableShareEntitlement := False
   provincialShareEnablesBasicServicesAndAllocatedFunctions := True
   localGovernmentShareEnablesBasicServicesAndAllocatedFunctions := True
-  eachProvinceMayReceiveConditionalOrUnconditionalOtherAllocations := True
-  localGovernmentMayReceiveConditionalOrUnconditionalOtherAllocations := True
+  eachProvinceMayReceiveConditionalOtherAllocations := True
+  eachProvinceMayReceiveUnconditionalOtherAllocations := True
+  localGovernmentMayReceiveConditionalOtherAllocations := True
+  localGovernmentMayReceiveUnconditionalOtherAllocations := True
   provincialOwnRevenueNotDeductedFromNationalShareOrOtherAllocations := True
   municipalOwnRevenueNotDeductedFromNationalShareOrOtherAllocations := True
   noNationalDutyToCompensateUndercollectingProvinceAgainstFiscalCapacityAndTaxBase := True
@@ -1802,8 +1814,10 @@ def section227_invalid_provincial_own_revenue_deduction :
   localGovernmentHasEquitableShareEntitlement := True
   provincialShareEnablesBasicServicesAndAllocatedFunctions := True
   localGovernmentShareEnablesBasicServicesAndAllocatedFunctions := True
-  eachProvinceMayReceiveConditionalOrUnconditionalOtherAllocations := True
-  localGovernmentMayReceiveConditionalOrUnconditionalOtherAllocations := True
+  eachProvinceMayReceiveConditionalOtherAllocations := True
+  eachProvinceMayReceiveUnconditionalOtherAllocations := True
+  localGovernmentMayReceiveConditionalOtherAllocations := True
+  localGovernmentMayReceiveUnconditionalOtherAllocations := True
   provincialOwnRevenueNotDeductedFromNationalShareOrOtherAllocations := False
   municipalOwnRevenueNotDeductedFromNationalShareOrOtherAllocations := True
   noNationalDutyToCompensateUndercollectingProvinceAgainstFiscalCapacityAndTaxBase := True
@@ -1825,8 +1839,10 @@ def section227_invalid_municipal_own_revenue_deduction :
   localGovernmentHasEquitableShareEntitlement := True
   provincialShareEnablesBasicServicesAndAllocatedFunctions := True
   localGovernmentShareEnablesBasicServicesAndAllocatedFunctions := True
-  eachProvinceMayReceiveConditionalOrUnconditionalOtherAllocations := True
-  localGovernmentMayReceiveConditionalOrUnconditionalOtherAllocations := True
+  eachProvinceMayReceiveConditionalOtherAllocations := True
+  eachProvinceMayReceiveUnconditionalOtherAllocations := True
+  localGovernmentMayReceiveConditionalOtherAllocations := True
+  localGovernmentMayReceiveUnconditionalOtherAllocations := True
   provincialOwnRevenueNotDeductedFromNationalShareOrOtherAllocations := True
   municipalOwnRevenueNotDeductedFromNationalShareOrOtherAllocations := False
   noNationalDutyToCompensateUndercollectingProvinceAgainstFiscalCapacityAndTaxBase := True
@@ -1848,8 +1864,10 @@ def section227_invalid_late_provincial_transfer :
   localGovernmentHasEquitableShareEntitlement := True
   provincialShareEnablesBasicServicesAndAllocatedFunctions := True
   localGovernmentShareEnablesBasicServicesAndAllocatedFunctions := True
-  eachProvinceMayReceiveConditionalOrUnconditionalOtherAllocations := True
-  localGovernmentMayReceiveConditionalOrUnconditionalOtherAllocations := True
+  eachProvinceMayReceiveConditionalOtherAllocations := True
+  eachProvinceMayReceiveUnconditionalOtherAllocations := True
+  localGovernmentMayReceiveConditionalOtherAllocations := True
+  localGovernmentMayReceiveUnconditionalOtherAllocations := True
   provincialOwnRevenueNotDeductedFromNationalShareOrOtherAllocations := True
   municipalOwnRevenueNotDeductedFromNationalShareOrOtherAllocations := True
   noNationalDutyToCompensateUndercollectingProvinceAgainstFiscalCapacityAndTaxBase := True
@@ -1871,8 +1889,10 @@ def section227_invalid_unjustified_transfer_deduction :
   localGovernmentHasEquitableShareEntitlement := True
   provincialShareEnablesBasicServicesAndAllocatedFunctions := True
   localGovernmentShareEnablesBasicServicesAndAllocatedFunctions := True
-  eachProvinceMayReceiveConditionalOrUnconditionalOtherAllocations := True
-  localGovernmentMayReceiveConditionalOrUnconditionalOtherAllocations := True
+  eachProvinceMayReceiveConditionalOtherAllocations := True
+  eachProvinceMayReceiveUnconditionalOtherAllocations := True
+  localGovernmentMayReceiveConditionalOtherAllocations := True
+  localGovernmentMayReceiveUnconditionalOtherAllocations := True
   provincialOwnRevenueNotDeductedFromNationalShareOrOtherAllocations := True
   municipalOwnRevenueNotDeductedFromNationalShareOrOtherAllocations := True
   noNationalDutyToCompensateUndercollectingProvinceAgainstFiscalCapacityAndTaxBase := True
@@ -1894,8 +1914,10 @@ def section227_invalid_failure_to_self_fund_additional_resources :
   localGovernmentHasEquitableShareEntitlement := True
   provincialShareEnablesBasicServicesAndAllocatedFunctions := True
   localGovernmentShareEnablesBasicServicesAndAllocatedFunctions := True
-  eachProvinceMayReceiveConditionalOrUnconditionalOtherAllocations := True
-  localGovernmentMayReceiveConditionalOrUnconditionalOtherAllocations := True
+  eachProvinceMayReceiveConditionalOtherAllocations := True
+  eachProvinceMayReceiveUnconditionalOtherAllocations := True
+  localGovernmentMayReceiveConditionalOtherAllocations := True
+  localGovernmentMayReceiveUnconditionalOtherAllocations := True
   provincialOwnRevenueNotDeductedFromNationalShareOrOtherAllocations := True
   municipalOwnRevenueNotDeductedFromNationalShareOrOtherAllocations := True
   noNationalDutyToCompensateUndercollectingProvinceAgainstFiscalCapacityAndTaxBase := True
@@ -1910,6 +1932,85 @@ theorem section227_province_must_self_fund_additional_constitutional_resources :
     ¬ section227_invalid_failure_to_self_fund_additional_resources.valid := by
   simp [ProvincialAndLocalGovernmentFunding.valid,
     section227_invalid_failure_to_self_fund_additional_resources]
+
+def section227_no_additional_provincial_resources_required :
+    ProvincialAndLocalGovernmentFunding :=
+  { section227_valid_funding_framework with
+    additionalResourcesRequiredUnderProvincialConstitution := False
+    provinceProvidesForItselfThoseAdditionalResources := False }
+
+theorem section227_self_funding_duty_has_a_constitutional_trigger :
+    section227_no_additional_provincial_resources_required.valid ∧
+    ¬ section227_no_additional_provincial_resources_required.additionalResourcesRequiredUnderProvincialConstitution := by
+  simp [ProvincialAndLocalGovernmentFunding.valid,
+    section227_no_additional_provincial_resources_required,
+    section227_valid_funding_framework]
+
+def section227_invalid_missing_provincial_conditional_allocations :
+    ProvincialAndLocalGovernmentFunding :=
+  { section227_valid_funding_framework with
+    eachProvinceMayReceiveConditionalOtherAllocations := False }
+
+theorem section227_provinces_may_receive_conditional_allocations :
+    ¬ section227_invalid_missing_provincial_conditional_allocations.valid := by
+  simp [ProvincialAndLocalGovernmentFunding.valid,
+    section227_invalid_missing_provincial_conditional_allocations,
+    section227_valid_funding_framework]
+
+def section227_invalid_missing_provincial_unconditional_allocations :
+    ProvincialAndLocalGovernmentFunding :=
+  { section227_valid_funding_framework with
+    eachProvinceMayReceiveUnconditionalOtherAllocations := False }
+
+theorem section227_provinces_may_receive_unconditional_allocations :
+    ¬ section227_invalid_missing_provincial_unconditional_allocations.valid := by
+  simp [ProvincialAndLocalGovernmentFunding.valid,
+    section227_invalid_missing_provincial_unconditional_allocations,
+    section227_valid_funding_framework]
+
+def section227_invalid_missing_local_conditional_allocations :
+    ProvincialAndLocalGovernmentFunding :=
+  { section227_valid_funding_framework with
+    localGovernmentMayReceiveConditionalOtherAllocations := False }
+
+theorem section227_local_government_may_receive_conditional_allocations :
+    ¬ section227_invalid_missing_local_conditional_allocations.valid := by
+  simp [ProvincialAndLocalGovernmentFunding.valid,
+    section227_invalid_missing_local_conditional_allocations,
+    section227_valid_funding_framework]
+
+def section227_invalid_missing_local_unconditional_allocations :
+    ProvincialAndLocalGovernmentFunding :=
+  { section227_valid_funding_framework with
+    localGovernmentMayReceiveUnconditionalOtherAllocations := False }
+
+theorem section227_local_government_may_receive_unconditional_allocations :
+    ¬ section227_invalid_missing_local_unconditional_allocations.valid := by
+  simp [ProvincialAndLocalGovernmentFunding.valid,
+    section227_invalid_missing_local_unconditional_allocations,
+    section227_valid_funding_framework]
+
+def section227_invalid_compensation_duty_for_undercollecting_province :
+    ProvincialAndLocalGovernmentFunding :=
+  { section227_valid_funding_framework with
+    noNationalDutyToCompensateUndercollectingProvinceAgainstFiscalCapacityAndTaxBase := False }
+
+theorem section227_no_provincial_undercollection_compensation_duty :
+    ¬ section227_invalid_compensation_duty_for_undercollecting_province.valid := by
+  simp [ProvincialAndLocalGovernmentFunding.valid,
+    section227_invalid_compensation_duty_for_undercollecting_province,
+    section227_valid_funding_framework]
+
+def section227_invalid_compensation_duty_for_undercollecting_municipality :
+    ProvincialAndLocalGovernmentFunding :=
+  { section227_valid_funding_framework with
+    noNationalDutyToCompensateUndercollectingMunicipalityAgainstFiscalCapacityAndTaxBase := False }
+
+theorem section227_no_municipal_undercollection_compensation_duty :
+    ¬ section227_invalid_compensation_duty_for_undercollecting_municipality.valid := by
+  simp [ProvincialAndLocalGovernmentFunding.valid,
+    section227_invalid_compensation_duty_for_undercollecting_municipality,
+    section227_valid_funding_framework]
 
 /-- Section 228:
 
