@@ -73,7 +73,7 @@ def main() -> None:
             fail(f"line {line}: source range outside en/06.md")
         if row["source_file"] != "en/06.md":
             fail(f"line {line}: unexpected source file")
-        expected_class = "MODELLED" if row["section"] in ("103", "104", "105") else "PARTIAL"
+        expected_class = "MODELLED" if row["section"] in ("103", "104", "105", "106") else "PARTIAL"
         if row["coverage_class"] != expected_class:
             fail(f"line {line}: expected {expected_class} for section {row['section']}, found {row['coverage_class']}")
         declarations = [d.strip() for d in row["lean_declarations"].split(";") if d.strip()]
@@ -115,6 +115,51 @@ def main() -> None:
             required = required_by_clause.get(row["clause_path"], set())
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: Section 104 clause {row['clause_path']} is missing its clause-specific semantic declarations")
+        if row["section"] == "106":
+            required_by_clause = {
+                "1": {"section106_eligibility_requires_national_assembly_voter_qualification",
+                      "section106_ordinary_eligible_witness_is_eligible",
+                      "section106_paid_state_service_requires_an_express_exception",
+                      "section106_incompatible_legislative_memberships_are_excluded",
+                      "section106_unrehabilitated_insolvency_is_disqualifying",
+                      "section106_court_declaration_is_disqualifying",
+                      "section106_criminal_disqualification_preserves_appeal_and_five_year_rule"},
+                "1.1": {"section106_paid_state_service_without_exception_is_invalid",
+                        "section106_premier_paid_state_service_exception_is_eligible",
+                        "section106_compatible_office_bearer_exception_is_eligible"},
+                "1.1.1": {"section106_premier_paid_state_service_exception_is_eligible"},
+                "1.1.2": {"section106_compatible_office_bearer_exception_is_eligible"},
+                "1.2": {"section106_national_assembly_membership_is_incompatible",
+                        "section106_permanent_ncop_delegation_is_incompatible",
+                        "section106_municipal_council_membership_is_incompatible"},
+                "1.3": {"section106_unrehabilitated_insolvency_is_disqualifying",
+                        "section106_unrehabilitated_insolvent_cannot_use_candidate_exception"},
+                "1.4": {"section106_court_declaration_is_disqualifying",
+                        "section106_unsound_mind_precludes_candidate_exception"},
+                "1.5": {"Section106CriminalRecord", "Section106CriminalRecord.disqualified",
+                        "section106_thirteen_month_sentence_is_within_disqualification",
+                        "section106_twelve_month_sentence_is_not_more_than_twelve",
+                        "section106_pending_appeal_precludes_sentence_disqualification",
+                        "section106_fine_option_precludes_sentence_disqualification",
+                        "section106_five_year_boundary_ends_disqualification"},
+                "2": {"section106_candidate_exception_remains_subject_to_national_conditions",
+                      "section106_paid_state_service_candidate_exception_is_permitted",
+                      "section106_unrehabilitated_insolvent_cannot_use_candidate_exception",
+                      "section106_unsound_mind_precludes_candidate_exception",
+                      "section106_criminally_disqualified_cannot_stand_as_candidate"},
+                "3": {"section106_enumerated_membership_loss_grounds_are_sufficient",
+                      "section106_membership_loss_requires_listed_ground",
+                      "section106_membership_loss_without_ground_is_invalid"},
+                "3.1": {"section106_ceasing_eligibility_is_loss_ground"},
+                "3.2": {"section106_absence_with_prescribed_rule_is_loss_ground",
+                        "section106_absence_loss_requires_legislative_rule"},
+                "3.3": {"section106_leaving_nominating_party_is_loss_ground"},
+                "4": {"section106_vacancy_must_be_filled_under_national_legislation",
+                      "section106_vacancy_without_national_legislation_is_invalid"},
+            }
+            required = required_by_clause.get(row["clause_path"], set())
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 106 clause {row['clause_path']} is missing its eligibility, candidacy, membership-loss or vacancy proof coverage")
         if row["section"] == "105":
             required_by_clause = {
                 "1": {"section105_members_are_elected_under_that_system",
@@ -150,7 +195,7 @@ def main() -> None:
 
     if seen != set(index_by_key):
         fail("audit does not cover the exact indexed Chapter 6 clause set")
-    print("Validated all 288 Chapter 6 clauses: 32 modelled (Sections 103–105), 256 partial; historical-source-only.")
+    print("Validated all 288 Chapter 6 clauses: 46 modelled (Sections 103–106), 242 partial; historical-source-only.")
 
 
 if __name__ == "__main__":

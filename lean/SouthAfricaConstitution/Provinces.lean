@@ -6161,6 +6161,22 @@ theorem section106_unrehabilitated_insolvent_cannot_use_candidate_exception :
     section106_insolvent_candidate_countermodel,
     section106_ordinary_eligible_witness]
 
+/-- A court declaration of unsound mind is not within the limited
+subsection (2) candidacy exception, which only relaxes the paid-State-service
+and incompatible-office exclusions. -/
+def section106_unsound_mind_candidate_countermodel :
+    ProvincialLegislatureMembership :=
+  { section106_ordinary_eligible_witness with
+    declaredOfUnsoundMindByCourtOfRepublic := True }
+
+theorem section106_unsound_mind_precludes_candidate_exception :
+    ¬ section106_unsound_mind_candidate_countermodel.mayStandAsCandidate := by
+  simp [ProvincialLegislatureMembership.mayStandAsCandidate,
+    ProvincialLegislatureMembership.eligible,
+    ProvincialLegislatureMembership.criminalDisqualificationDoesNotApply,
+    section106_unsound_mind_candidate_countermodel,
+    section106_ordinary_eligible_witness]
+
 /-- Active criminal disqualification: all offence/sentence triggers are
 present, appeal finality has occurred, and fewer than five years have passed
 since completion of the sentence. -/
@@ -6194,6 +6210,16 @@ theorem section106_criminal_disqualification_expires_at_five_years :
   simp [ProvincialLegislatureMembership.eligible,
     ProvincialLegislatureMembership.criminalDisqualificationDoesNotApply,
     section106_criminal_disqualification_expired_at_five_years,
+    section106_active_criminal_disqualification,
+    section106_ordinary_eligible_witness]
+
+/-- A candidate who remains within the five-year criminal
+disqualification cannot use subsection (2) to bypass subsection (1)(e). -/
+theorem section106_criminally_disqualified_cannot_stand_as_candidate :
+    ¬ section106_active_criminal_disqualification.mayStandAsCandidate := by
+  simp [ProvincialLegislatureMembership.mayStandAsCandidate,
+    ProvincialLegislatureMembership.eligible,
+    ProvincialLegislatureMembership.criminalDisqualificationDoesNotApply,
     section106_active_criminal_disqualification,
     section106_ordinary_eligible_witness]
 
