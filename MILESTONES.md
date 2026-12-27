@@ -5411,3 +5411,10 @@ Sections 213, 214 and 217 were advanced to MODELLED across 25 numbered clause re
 - Updated the five Section 213 audit records and repaired the stale aggregate guard in the coverage generator.
 - Aggregate: 703 MODELLED / 917 PARTIAL / 80 UNASSESSED; numbered clauses: 662 MODELLED / 917 PARTIAL. Legal currency remains HISTORICAL_SOURCE_ONLY.
 - Integrated exact-head verification is pending; the preceding build passed but its aggregate guard failed before repair. Next target: Section 222.
+
+## 27 December 2026 — Section 222 source-bounded completion
+
+- Strengthened the Financial and Fiscal Commission reporting model with separate parliamentary and provincial-legislature obligations.
+- Added a compliant witness, a joint projection theorem and independent omission countermodels for each required recipient.
+- Updated unnumbered-source reconciliation U102; it remains HISTORICAL_SOURCE_ONLY.
+- Next target: Section 223. Exact-head integrated CI pending.
