@@ -73,7 +73,7 @@ def main() -> None:
             fail(f"line {line}: source range outside en/06.md")
         if row["source_file"] != "en/06.md":
             fail(f"line {line}: unexpected source file")
-        expected_class = "MODELLED" if row["section"] == "103" else "PARTIAL"
+        expected_class = "MODELLED" if row["section"] in ("103", "104") else "PARTIAL"
         if row["coverage_class"] != expected_class:
             fail(f"line {line}: expected {expected_class} for section {row['section']}, found {row['coverage_class']}")
         declarations = [d.strip() for d in row["lean_declarations"].split(";") if d.strip()]
@@ -95,6 +95,21 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: Section 103 must preserve the nine-province catalogue, map-based areas, permissive measures power and transfer timing/Act gates")
+        if row["section"] == "104":
+            required = {
+                "section104_may_legislate_on_schedule4_matters",
+                "section104_may_legislate_on_schedule5_matters",
+                "section104_outside_schedule_matter_requires_express_national_assignment",
+                "section104_may_legislate_where_constitution_envisages_provincial_law",
+                "section104_all_four_provincial_legislative_subject_routes",
+                "section104_municipal_assignment_power_is_explicit",
+                "section104_name_change_request_requires_two_thirds",
+                "section104_provincial_constitution_constraints_are_conditional",
+                "section104_schedule4_incidental_legislation_classification",
+                "section104_recommendation_powers_are_distinct",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 104 must preserve the four distinct legislative subject routes, municipal assignment, name-change threshold, conditional provincial constitution, incidental-power classification and both recommendation grounds")
         if row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
             fail(f"line {line}: audit must not claim current-law currency")
         if not row["operative_rule_assessment"].strip() or not row["unresolved_gap"].strip():
@@ -107,7 +122,7 @@ def main() -> None:
 
     if seen != set(index_by_key):
         fail("audit does not cover the exact indexed Chapter 6 clause set")
-    print("Validated all 288 Chapter 6 clauses: 14 modelled (Section 103), 274 partial; historical-source-only.")
+    print("Validated all 288 Chapter 6 clauses: 26 modelled (Sections 103–104), 262 partial; historical-source-only.")
 
 
 if __name__ == "__main__":

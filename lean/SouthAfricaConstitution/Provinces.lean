@@ -91,6 +91,10 @@ classification grounds, and the two recommendation grounds distinct. -/
 structure ProvincialLegislatureGeneralPowers where
   mayPassOrAmendProvincialConstitutionUnderSections142And143 : Prop
   provincialConstitutionPassedUnderSections142And143 : Prop
+  mayPassProvincialLegislationOnSchedule4Matters : Prop
+  mayPassProvincialLegislationOnSchedule5Matters : Prop
+  mayPassProvincialLegislationOnMattersExpresslyAssignedByNationalLegislation : Prop
+  mayPassProvincialLegislationOnMattersForWhichConstitutionEnvisagesProvincialLegislation : Prop
   provincialConstitutionExists : Prop
   boundOnlyByNationalConstitutionAndIfPassedProvincialConstitution : Prop
   actsInAccordanceWithNationalConstitution : Prop
@@ -112,6 +116,10 @@ structure ProvincialLegislatureGeneralPowers where
 def ProvincialLegislatureGeneralPowers.valid
     (p : ProvincialLegislatureGeneralPowers) : Prop :=
   p.mayPassOrAmendProvincialConstitutionUnderSections142And143 ∧
+  p.mayPassProvincialLegislationOnSchedule4Matters ∧
+  p.mayPassProvincialLegislationOnSchedule5Matters ∧
+  p.mayPassProvincialLegislationOnMattersExpresslyAssignedByNationalLegislation ∧
+  p.mayPassProvincialLegislationOnMattersForWhichConstitutionEnvisagesProvincialLegislation ∧
   p.boundOnlyByNationalConstitutionAndIfPassedProvincialConstitution ∧
   p.actsInAccordanceWithNationalConstitution ∧
   p.actsWithinLimitsOfNationalConstitution ∧
@@ -135,6 +143,51 @@ theorem section104_legislative_authority_is_vested_in_provincial_legislature
     (a : ProvincialLegislativeAuthority)
     (h : a.valid) :
     a.legislativeAuthorityVestedInProvincialLegislature := h.1
+
+/-- Section 104(1)(b)(i): provincial legislative authority extends to
+matters within Schedule 4. -/
+theorem section104_may_legislate_on_schedule4_matters
+    (p : ProvincialLegislatureGeneralPowers) (h : p.valid) :
+    p.mayPassProvincialLegislationOnSchedule4Matters := by
+  rcases h with ⟨_, hSchedule4, _, _, _, _, _, _, _, _, _, _, _, _⟩
+  exact hSchedule4
+
+/-- Section 104(1)(b)(ii): provincial legislative authority extends to
+matters within Schedule 5. -/
+theorem section104_may_legislate_on_schedule5_matters
+    (p : ProvincialLegislatureGeneralPowers) (h : p.valid) :
+    p.mayPassProvincialLegislationOnSchedule5Matters := by
+  rcases h with ⟨_, _, hSchedule5, _, _, _, _, _, _, _, _, _, _, _, _⟩
+  exact hSchedule5
+
+/-- Section 104(1)(b)(iii): an outside-schedule matter is included only
+where national legislation expressly assigns it to the province. -/
+theorem section104_outside_schedule_matter_requires_express_national_assignment
+    (p : ProvincialLegislatureGeneralPowers) (h : p.valid) :
+    p.mayPassProvincialLegislationOnMattersExpresslyAssignedByNationalLegislation := by
+  rcases h with ⟨_, _, _, hAssigned, _, _, _, _, _, _, _, _, _, _, _, _⟩
+  exact hAssigned
+
+/-- Section 104(1)(b)(iv): provincial legislative authority includes a
+matter for which the Constitution envisages provincial legislation. -/
+theorem section104_may_legislate_where_constitution_envisages_provincial_law
+    (p : ProvincialLegislatureGeneralPowers) (h : p.valid) :
+    p.mayPassProvincialLegislationOnMattersForWhichConstitutionEnvisagesProvincialLegislation := by
+  rcases h with ⟨_, _, _, _, hEnvisaged, _, _, _, _, _, _, _, _, _, _, _⟩
+  exact hEnvisaged
+
+/-- Each of the four Section 104(1)(b) jurisdictional routes is separately
+represented; the routes are not collapsed into a generic legislative power. -/
+theorem section104_all_four_provincial_legislative_subject_routes
+    (p : ProvincialLegislatureGeneralPowers) (h : p.valid) :
+    p.mayPassProvincialLegislationOnSchedule4Matters ∧
+    p.mayPassProvincialLegislationOnSchedule5Matters ∧
+    p.mayPassProvincialLegislationOnMattersExpresslyAssignedByNationalLegislation ∧
+    p.mayPassProvincialLegislationOnMattersForWhichConstitutionEnvisagesProvincialLegislation := by
+  exact ⟨section104_may_legislate_on_schedule4_matters p h,
+    section104_may_legislate_on_schedule5_matters p h,
+    section104_outside_schedule_matter_requires_express_national_assignment p h,
+    section104_may_legislate_where_constitution_envisages_provincial_law p h⟩
 
 theorem section104_name_change_request_requires_two_thirds
     (p : ProvincialLegislatureGeneralPowers)
@@ -162,6 +215,23 @@ theorem section104_provincial_constitution_constraints_are_conditional
     p.actsWithinLimitsOfProvincialConstitutionIfPassed := by
   rcases h with ⟨_, _, _, _, hProvincialRule, _, _, _, _, _⟩
   exact hProvincialRule hExists
+
+/-- Section 104(1)(c): the provincial legislature may assign any of
+its legislative powers to a Municipal Council in that province. -/
+theorem section104_municipal_assignment_power_is_explicit
+    (p : ProvincialLegislatureGeneralPowers) (h : p.valid) :
+    p.mayAssignAnyLegislativePowerToMunicipalCouncilInProvince := by
+  rcases h with ⟨_, _, _, _, _, _, _, hAssign, _, _, _, _, _, _⟩
+  exact hAssign
+
+/-- Section 104(5) preserves both grounds on which a provincial legislature
+may recommend national legislation. -/
+theorem section104_recommendation_powers_are_distinct
+    (p : ProvincialLegislatureGeneralPowers) (h : p.valid) :
+    p.mayRecommendNationalLegislationOutsideCompetence ∧
+    p.mayRecommendLegislationWhereActOfParliamentPrevails := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, hOutside, hPrevails, _⟩
+  exact ⟨hOutside, hPrevails⟩
 
 theorem section104_schedule4_incidental_legislation_classification
     (p : ProvincialLegislatureGeneralPowers)

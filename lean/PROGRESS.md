@@ -10247,3 +10247,15 @@ Chapter 5's numbered-clause formalisation is now closed at the stated source-bou
 - Exact-head CI is required before treating this close-out as validated. Schedule 1A geometry, amendment commencement evidence, particular implementing Acts, real transfers, current-law currency, applicable legislation, precedent and independent legal review remain external.
 
 Next canonical target: Section 104, provincial legislative authority.
+
+
+## 27 December 2026 — Section 104 provincial legislative authority formalisation
+
+- Expanded `ProvincialLegislatureGeneralPowers` so Section 104(1)(b)'s four jurisdictional routes are represented independently: Schedule 4 matters; Schedule 5 matters; matters outside those schedules expressly assigned by national legislation; and matters for which the Constitution envisages provincial legislation. The model no longer leaves these four operative categories implicit inside a generic legislative-authority label.
+- Added extraction theorems for each route and a combined theorem proving that a valid model preserves all four without collapsing their distinct predicates.
+- Added explicit extraction for the provincial legislature's municipal legislative-power assignment and for the two separate Section 104(5) recommendation grounds. Existing coverage preserves provincial-constitution conditionality, the two-thirds province-name request threshold and vote ceiling, and the Schedule 4 incidental/necessary classification.
+- Promoted all 12 Section 104 clause-audit rows to MODELLED at source-bounded textual scope, strengthened their operative assessments and limitations, removed the corresponding 12 open remediation rows, and extended the Chapter 6 validator to enforce the Section 104 model's required declarations.
+- Chapter 6 now has 26 MODELLED / 262 PARTIAL numbered clauses if the exact-head checks pass. All remain HISTORICAL_SOURCE_ONLY; this is not current-law certification.
+- Outstanding dependencies include the authoritative Schedule 4/5 classification, provincial constitutions and national assignment instruments, municipal delegation instruments, implementing legislation, binding precedent, factual application and independent legal review. The generated coverage report and aggregate guards still require regeneration/synchronisation after this close-out.
+
+Next canonical target: Section 105, composition and election of provincial legislatures.
