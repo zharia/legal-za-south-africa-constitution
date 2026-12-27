@@ -6022,6 +6022,49 @@ theorem section144_missing_second_certification_prevents_effect :
   simp [ProvincialConstitutionProcedure.lawHasTakenEffect,
     section144_only_section142_certified]
 
+/-- The Speaker's submission is a mandatory procedural step after the
+provincial legislature has passed or amended the text. -/
+def section144_speaker_fails_to_submit :
+    ProvincialConstitutionProcedure :=
+  { section145_publication_default_commencement with
+    textSubmittedBySpeakerToConstitutionalCourt := False }
+
+theorem section144_speaker_fails_to_submit_is_invalid :
+    ¬ section144_speaker_fails_to_submit.valid := by
+  simp [ProvincialConstitutionProcedure.valid,
+    section144_speaker_fails_to_submit,
+    section145_publication_default_commencement,
+    section145_certified_but_unpublished]
+
+/-- Certification of section 143 compliance alone cannot substitute for
+certification that the text was passed in accordance with section 142. -/
+def section144_only_section143_certified :
+    ProvincialConstitutionProcedure :=
+  { section145_publication_default_commencement with
+    courtCertifiesPassedInAccordanceWithSection142 := False
+    courtCertifiesWholeTextCompliesWithSection143 := True }
+
+theorem section144_missing_first_certification_prevents_effect :
+    ¬ section144_only_section143_certified.lawHasTakenEffect := by
+  simp [ProvincialConstitutionProcedure.lawHasTakenEffect,
+    section144_only_section143_certified,
+    section145_publication_default_commencement,
+    section145_certified_but_unpublished]
+
+theorem section144_missing_first_certification_is_invalid :
+    ¬ section144_only_section143_certified.valid := by
+  simp [ProvincialConstitutionProcedure.valid,
+    section144_only_section143_certified,
+    section145_publication_default_commencement,
+    section145_certified_but_unpublished]
+
+theorem section144_effect_requires_section142_and_section143_certification
+    (p : ProvincialConstitutionProcedure)
+    (h : p.lawHasTakenEffect) :
+    p.courtCertifiesPassedInAccordanceWithSection142 ∧
+      p.courtCertifiesWholeTextCompliesWithSection143 :=
+  section144_145_effect_requires_both_constitutional_court_certifications p h
+
 /-- Even a fully certified and signed provincial constitution has not
 taken effect before Gazette publication. -/
 def section145_certified_but_unpublished :
