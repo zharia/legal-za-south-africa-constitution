@@ -5523,3 +5523,10 @@ Chapter 13: 112 MODELLED / 0 PARTIAL. Aggregate: 742 MODELLED / 878 PARTIAL / 80
 - All eight Section 127 audit rows are now MODELLED with clause-specific proof requirements; the remediation queue and canonical coverage register are synchronised. Chapter 6: 161 MODELLED / 127 PARTIAL. Numbered corpus: 959 MODELLED / 620 PARTIAL. Semantic register: 1,000 MODELLED / 620 PARTIAL / 80 UNASSESSED.
 - CI caught six omitted membership-theorem declarations in the first model-block replacement; they were restored. A fresh exact-head workflow is required after the subsequent audit and report updates. Section 127 is not considered verified until the complete gate passes.
 - Next sequential source unit: Section 128. It is blocked until Section 127's current exact head passes CI.
+
+
+## 27 December 2026 — Section 127 verified; Section 128 candidate-category refinement
+
+- Section 127's exact-head workflow 52132037862 passed on `3ec28c6640ac76728fdc52d5cdf9f9d85ec533e5`: all 37 Lean targets and all source, audit, amendment, schedule, dependency, generated-report and remediation guards passed. Chapter 6 is 161 MODELLED / 127 PARTIAL; global semantic coverage is 1,000 MODELLED / 620 PARTIAL / 80 UNASSESSED.
+- Section 128 reconnaissance found that the preliminary PremierElection structure did not preserve the source's express candidate category. Added the independent woman-or-man predicate, a validity projection and a countermodel demonstrating that membership in the provincial legislature alone is insufficient. Code commit `e0fcc8cbe8d2076eb0c6f0480e6f02eb001e3bc4`; audit update `2a0e3ba19debc19d5772cf82f1b8fcef69555f9e`.
+- Section 128 remains PARTIAL. Complete all three clause records, strengthen the Chapter 6 proof-set guard, synchronise coverage and queue records, and pass exact-head CI before moving to Section 129.
