@@ -277,3 +277,8 @@ Section 177's five records are provisionally MODELLED. The model separates the t
 ## 27 December 2026 — Section 177 verified; Section 178 next
 
 Section 177's five clause records passed exact-head workflow 10037 / run 52172386233. The model preserves the three alternative JSC grounds, full-membership two-thirds threshold, mandatory presidential removal and discretionary suspension safeguards. Section 178 is next.
+
+
+## 27 December 2026 — Section 178 source-to-model checkpoint
+
+The nineteen Section 178 records are provisionally MODELLED. The current model and audit preserve all JSC membership categories, thresholds, professional appointment rules, tenure, powers, advisory rules, decision majority and alternates. A source-audit error was corrected: subsection (8) includes the Judge President designated under subsection (1)(c), making five alternate categories. The Second, Sixth and Seventeenth Amendment effects are reconciled; exact-head CI is pending.
