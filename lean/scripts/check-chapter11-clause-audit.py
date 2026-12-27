@@ -93,6 +93,14 @@ def main() -> None:
             ("201", "3.3"): "section11_clause_201_3_3_source_proof",
             ("201", "3.4"): "section11_clause_201_3_4_source_proof",
             ("201", "4"): "section11_clause_201_4_source_proof",
+            ("202", "1"): "section11_clause_202_1_source_proof",
+            ("202", "2"): "section11_clause_202_2_source_proof",
+            ("203", "1"): "section11_clause_203_1_source_proof",
+            ("203", "1.1"): "section11_clause_203_1_1_source_proof",
+            ("203", "1.2"): "section11_clause_203_1_2_source_proof",
+            ("203", "1.3"): "section11_clause_203_1_3_source_proof",
+            ("203", "2"): "section11_clause_203_2_source_proof",
+            ("203", "3"): "section11_clause_203_3_source_proof",
         }
         required_proof = required_by_clause.get((row["section"], row["clause_path"]))
         expected_class = "MODELLED" if required_proof else "PARTIAL"
@@ -113,7 +121,7 @@ def main() -> None:
 
     if seen != set(index_by_key):
         fail("audit does not cover the exact indexed Chapter 11 clause set")
-    print("Validated all 72 Chapter 11 clauses: 28 modelled, 44 partial; historical-source-only.")
+    print("Validated all 72 Chapter 11 clauses: 36 modelled, 36 partial; historical-source-only.")
 
 
 if __name__ == "__main__":
