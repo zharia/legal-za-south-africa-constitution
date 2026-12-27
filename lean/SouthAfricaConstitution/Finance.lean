@@ -809,20 +809,130 @@ def ProvincialTaxPower.valid (t : ProvincialTaxPower) : Prop :=
   t.doesNotMateriallyAndUnreasonablyPrejudiceNationalEconomicPolicyOrCrossBoundaryMobility ∧
   t.regulatedByNationalActAfterFFCRecommendationsConsidered
 
+/-- Section 229(1)–(2): the constitutional permission to impose a
+municipal fiscal charge is not a duty to impose one. The ordinary property-rate
+and municipal-service-fee-surcharge route is distinct from the residual-tax
+route, which requires both national legislative authorisation and suitability
+for local government or the municipality's category. The four prohibited
+taxes are excluded from every route. The prejudice restriction applies to an
+actual exercise; national legislation's power to regulate is permissive. -/
 structure MunicipalFiscalPower where
-  propertyRatesOrServiceFeeSurcharge : Prop
+  taxActuallyImposed : Prop
+  propertyRatesImposed : Prop
+  surchargeOnMunicipalServiceFeeImposed : Prop
+  otherTaxImposed : Prop
   otherTaxAuthorisedByNationalLegislation : Prop
+  otherTaxAppropriateToLocalGovernmentOrMunicipalCategory : Prop
   prohibitedTax : Option MunicipalProhibitedTax
   doesNotMateriallyAndUnreasonablyPrejudiceNationalEconomicPolicyOrCrossBoundaryMobility : Prop
-  FFCAndOrganisedLocalGovernmentConsultedWhereRequired : Prop
   nationalLegislationMayRegulateMunicipalFiscalPower : Prop
 
 def MunicipalFiscalPower.valid (m : MunicipalFiscalPower) : Prop :=
-  (m.propertyRatesOrServiceFeeSurcharge ∨ m.otherTaxAuthorisedByNationalLegislation) ∧
-  m.prohibitedTax = none ∧
-  m.doesNotMateriallyAndUnreasonablyPrejudiceNationalEconomicPolicyOrCrossBoundaryMobility ∧
-  m.FFCAndOrganisedLocalGovernmentConsultedWhereRequired ∧
-  m.nationalLegislationMayRegulateMunicipalFiscalPower
+  (m.taxActuallyImposed →
+    ((m.propertyRatesImposed ∨ m.surchargeOnMunicipalServiceFeeImposed) ∨
+      (m.otherTaxImposed ∧
+        m.otherTaxAuthorisedByNationalLegislation ∧
+        m.otherTaxAppropriateToLocalGovernmentOrMunicipalCategory)) ∧
+    m.prohibitedTax = none ∧
+    m.doesNotMateriallyAndUnreasonablyPrejudiceNationalEconomicPolicyOrCrossBoundaryMobility)
+
+/-- A municipality need not impose any tax merely because the
+Constitution confers the power. -/
+def section229_no_tax_imposed : MunicipalFiscalPower where
+  taxActuallyImposed := False
+  propertyRatesImposed := False
+  surchargeOnMunicipalServiceFeeImposed := False
+  otherTaxImposed := False
+  otherTaxAuthorisedByNationalLegislation := False
+  otherTaxAppropriateToLocalGovernmentOrMunicipalCategory := False
+  prohibitedTax := none
+  doesNotMateriallyAndUnreasonablyPrejudiceNationalEconomicPolicyOrCrossBoundaryMobility := True
+  nationalLegislationMayRegulateMunicipalFiscalPower := True
+
+theorem section229_taxing_power_is_permissive_not_mandatory :
+    section229_no_tax_imposed.valid ∧
+    ¬ section229_no_tax_imposed.taxActuallyImposed := by
+  simp [MunicipalFiscalPower.valid, section229_no_tax_imposed]
+
+/-- Ordinary property rates are a distinct constitutional route and do
+not depend on the residual-tax authorisation condition. -/
+def section229_valid_property_rate : MunicipalFiscalPower where
+  taxActuallyImposed := True
+  propertyRatesImposed := True
+  surchargeOnMunicipalServiceFeeImposed := False
+  otherTaxImposed := False
+  otherTaxAuthorisedByNationalLegislation := False
+  otherTaxAppropriateToLocalGovernmentOrMunicipalCategory := False
+  prohibitedTax := none
+  doesNotMateriallyAndUnreasonablyPrejudiceNationalEconomicPolicyOrCrossBoundaryMobility := True
+  nationalLegislationMayRegulateMunicipalFiscalPower := True
+
+theorem section229_property_rates_are_a_permitted_category :
+    section229_valid_property_rate.valid := by
+  simp [MunicipalFiscalPower.valid, section229_valid_property_rate]
+
+/-- The residual-tax route requires both national legislative
+authorisation and appropriateness to local government or the municipality's
+category. -/
+def section229_invalid_unauthorised_residual_tax : MunicipalFiscalPower where
+  taxActuallyImposed := True
+  propertyRatesImposed := False
+  surchargeOnMunicipalServiceFeeImposed := False
+  otherTaxImposed := True
+  otherTaxAuthorisedByNationalLegislation := False
+  otherTaxAppropriateToLocalGovernmentOrMunicipalCategory := True
+  prohibitedTax := none
+  doesNotMateriallyAndUnreasonablyPrejudiceNationalEconomicPolicyOrCrossBoundaryMobility := True
+  nationalLegislationMayRegulateMunicipalFiscalPower := True
+
+theorem section229_residual_tax_requires_national_authorisation :
+    ¬ section229_invalid_unauthorised_residual_tax.valid := by
+  simp [MunicipalFiscalPower.valid, section229_invalid_unauthorised_residual_tax]
+
+def section229_invalid_inappropriate_residual_tax : MunicipalFiscalPower where
+  taxActuallyImposed := True
+  propertyRatesImposed := False
+  surchargeOnMunicipalServiceFeeImposed := False
+  otherTaxImposed := True
+  otherTaxAuthorisedByNationalLegislation := True
+  otherTaxAppropriateToLocalGovernmentOrMunicipalCategory := False
+  prohibitedTax := none
+  doesNotMateriallyAndUnreasonablyPrejudiceNationalEconomicPolicyOrCrossBoundaryMobility := True
+  nationalLegislationMayRegulateMunicipalFiscalPower := True
+
+theorem section229_residual_tax_must_be_appropriate :
+    ¬ section229_invalid_inappropriate_residual_tax.valid := by
+  simp [MunicipalFiscalPower.valid, section229_invalid_inappropriate_residual_tax]
+
+def section229_invalid_prohibited_income_tax : MunicipalFiscalPower where
+  taxActuallyImposed := True
+  propertyRatesImposed := False
+  surchargeOnMunicipalServiceFeeImposed := False
+  otherTaxImposed := True
+  otherTaxAuthorisedByNationalLegislation := True
+  otherTaxAppropriateToLocalGovernmentOrMunicipalCategory := True
+  prohibitedTax := some MunicipalProhibitedTax.incomeTax
+  doesNotMateriallyAndUnreasonablyPrejudiceNationalEconomicPolicyOrCrossBoundaryMobility := True
+  nationalLegislationMayRegulateMunicipalFiscalPower := True
+
+theorem section229_prohibited_income_tax_is_never_permitted :
+    ¬ section229_invalid_prohibited_income_tax.valid := by
+  simp [MunicipalFiscalPower.valid, section229_invalid_prohibited_income_tax]
+
+def section229_invalid_prejudicial_tax_exercise : MunicipalFiscalPower where
+  taxActuallyImposed := True
+  propertyRatesImposed := True
+  surchargeOnMunicipalServiceFeeImposed := False
+  otherTaxImposed := False
+  otherTaxAuthorisedByNationalLegislation := False
+  otherTaxAppropriateToLocalGovernmentOrMunicipalCategory := False
+  prohibitedTax := none
+  doesNotMateriallyAndUnreasonablyPrejudiceNationalEconomicPolicyOrCrossBoundaryMobility := False
+  nationalLegislationMayRegulateMunicipalFiscalPower := True
+
+theorem section229_actual_exercise_must_respect_prejudice_limit :
+    ¬ section229_invalid_prejudicial_tax_exercise.valid := by
+  simp [MunicipalFiscalPower.valid, section229_invalid_prejudicial_tax_exercise]
 
 /-- Section 230: a province may raise capital or current-expenditure
 loans under national legislation. Current-expenditure loans are restricted to
