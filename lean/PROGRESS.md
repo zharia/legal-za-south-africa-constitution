@@ -10731,3 +10731,10 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 
 - Exact-head workflow 9398 / run 52141356955 passed all 37 Lean targets and repository guards after the Section 139(6) numeric notice refinement. The Chapter 6 audit, source register, remediation queue and reproducible report remained valid; current totals remain 196 MODELLED / 92 PARTIAL for Chapter 6 and 1,035 MODELLED / 585 PARTIAL / 80 UNASSESSED in the semantic register.
 - The Section 139(6) model now separately bounds the Cabinet member, provincial legislature and NCOP notice elapsed days at seven, with an exact day-seven positive witness and an eight-day negative countermodel. Section 139 remains PARTIAL pending broader purpose-specific and route-specific positive witnesses before clause closure.
+
+
+### Section 139(3) dissolution-clock source correction
+
+- The existing model measured the 14-day dissolution effect from an unspecified event and represented set-aside as an unqualified Boolean. The enacted text measures the period from receipt of the notice by the Municipal Council and identifies the responsible Cabinet member or the Council as the actors able to set aside the dissolution.
+- Replaced the ambiguous elapsed-time field with `daysFromMunicipalCouncilReceiptUntilDissolutionEffective`; the validity predicate now ties the set-aside flag to one of the two named actors. Added projection theorems for the receipt-based clock and authorised actor.
+- Updated the three affected clause-audit proof traces, their validator requirements and the matching remediation-queue entries. The clauses remain PARTIAL pending exact-head CI and broader Section 139 closure review.
