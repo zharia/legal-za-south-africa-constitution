@@ -2801,3 +2801,11 @@ This entry supersedes the earlier Section 130 pending-CI notes.
 - Sections 170 and 171 are unnumbered operative text. Their canonical source records U074/U075 are MODEL_SCOPE_RECONCILED and MODELLED with explicit proof references; no artificial clause numbers were introduced.
 - Section 172 is active. Existing model represents mandatory invalidity to extent of inconsistency, discretionary just-and-equitable relief, retrospective limitation, suspension conditions, specified superior-court authority, confirmation, mandatory referral, optional interim relief/adjournment and sufficient-interest appeal/application routes. Add positive/negative witnesses for each branch and enforce clause-specific proof coverage across its ten audit records before promotion.
 - Continue directly on master, no branches or PRs. Preserve HISTORICAL_SOURCE_ONLY.
+
+
+## 27 December 2026 — Section 172 formalised; exact-head verification pending
+
+- Section 172 has ten clause audit rows, all provisionally MODELLED with explicit declaration traces and clause-specific validator requirements. The model now tests mandatory invalidity to the extent of inconsistency; no mandatory remedy without inconsistency; just-and-equitable discretion; retrospective limitation; suspension with specified period/conditions; each of the three superior-court validity-order subjects; confirmation before force; optional temporary relief/adjournment; mandatory national referral; and separate sufficient-interest direct appeal/application routes.
+- Canonical coverage and remediation queue are reconciled. Provisional totals: Chapter 8 62 MODELLED / 62 PARTIAL; numbered corpus 1,251 MODELLED / 328 PARTIAL; semantic register 1,292 MODELLED / 328 PARTIAL / 80 UNASSESSED.
+- All 37 Lean targets and the Chapter 8 validator passed on the first integrated attempt; only the generated report was stale. COVERAGE_REPORT.md has now been regenerated from the generator output. Fresh exact-head CI is the closure gate; Section 173 follows only after all repository guards pass.
+- Sections 170 and 171 remain verified unnumbered MODELLED text records U074/U075; no artificial numbered rows.
