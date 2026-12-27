@@ -5754,3 +5754,11 @@ Chapter 13: 112 MODELLED / 0 PARTIAL. Aggregate: 742 MODELLED / 878 PARTIAL / 80
 - Section 157's electoral-system model was corrected so voter registration is a person-specific qualification rather than a property of the electoral system. Appointment and fair-representation conditions remain attached to appointed Council members, not the elected electoral system.
 - Added elected-only, appointed-only and mixed Council witnesses; ward/non-ward electoral-system witnesses; countermodels for omitted national authority, proportionality, party-list ordering, general proportionality, independent ward delimitation, appointed-member representation and fair representation; and registered/unregistered voter witnesses.
 - Twelve Section 157 numbered records are MODELLED. The blank subsection (4) parent and deleted paragraph (b) placeholder remain PARTIAL. Chapter 7: 52 MODELLED / 51 PARTIAL. Global semantic totals: 1,179 MODELLED / 441 PARTIAL / 80 UNASSESSED. Exact-head CI pending; Section 158 is next.
+
+
+## 27 December 2026 — Section 158 formalised
+
+- Formalised the baseline eligibility rule and five disqualification classes, preserving the specific national-law exemptions and cross-reference boundaries. Added a positive eligible-member witness and negative/exception witnesses for each class.
+- Formalised the subsection (2) candidacy exception for the specified incompatibilities, distinct from membership eligibility; a national-law permission cannot cure section 47 disqualification.
+- Formalised subsection (3) vacancy filling under national legislation, with a positive witness, missing-procedure countermodel and no-vacancy boundary.
+- All eight Section 158 numbered records are MODELLED and queue-cleared. Chapter 7: 60 MODELLED / 43 PARTIAL. Global semantic totals: 1,187 MODELLED / 433 PARTIAL / 80 UNASSESSED. Exact-head CI pending; Section 159 is next.
