@@ -10546,3 +10546,8 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 ### Section 131 field-placement correction
 
 - Workflow 9283 / run 52136246212 caught a duplicate schedule2OathEvent field on PremierAssumptionOfOffice and the corresponding missing field on ActingPremierSuccession. The field was moved to the correct structure in commit a41412c4e88f925a8823d67dc6c5c4ad502ea359; Section 129's existing non-optional Schedule2OathEvent field remains unchanged. A fresh exact-head Lean run is required.
+
+
+### Section 131 affirmation proof dependency
+
+- Replaced expansion of the full Schedule 2 affirmation structure in the Acting Premier positive witness with the already verified Section 129 affirmation-event theorem. This keeps the proof compositional and avoids duplicating Schedule 2 internals. Commit 2a07ef48cbc06820157fffd9737145d7018814bc; exact-head CI required.
