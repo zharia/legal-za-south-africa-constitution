@@ -2737,3 +2737,13 @@ This entry supersedes the earlier Section 130 pending-CI notes.
 ### Section 166 CI correction
 
 - Workflow 9835 built all 37 Lean targets and passed the Chapter 8 validator, then failed because generate-coverage-report.py still expected the pre-Section-166 aggregate (1,230/390). Updated that independent baseline to 1,242/378 in commit 10a381f702a09c89589d79836ebff78b9f14dd7a. Run the full exact-head workflow before treating Section 166 as verified.
+
+
+## 27 December 2026 — Section 166 verified; Section 167 active
+
+- Section 166 passed exact-head workflow 9844 / run 52164466473 on commit 95e7cf83e3730c2e414e4771c3ac9eb13bcd984e: all 37 Lean targets, all chapter validators, amendment/source guards, generated clause register/report, global totals and exact remediation-queue parity passed.
+- Section 166 is closed at clause level: exact five court categories; separate named-category membership; statutory high-court-of-appeal Act and qualifying appellate-subject conditions; establishment and recognition as independent sufficient residual-court routes; rejection where neither exists; separate similar-status inclusions for High Court and Magistrates' Courts; and no universal similarity requirement.
+- Verified totals after Section 166: Chapter 8 12 MODELLED / 112 PARTIAL; numbered corpus 1,201 MODELLED / 378 PARTIAL; semantic register 1,242 MODELLED / 378 PARTIAL / 80 UNASSESSED.
+- Section 167 is now active. The existing model covers composition and minimum panel, highest-court/jurisdiction routes, exclusive jurisdiction, final constitutional decisions, invalidity-order confirmation, mandatory direct access/appeal routes and the inclusive constitutional-matter definition. Added concrete positive/negative witnesses for the constitutional and other-matter jurisdiction routes, each missing other-matter threshold, direct access and appeal, their interests-of-justice and leave conditions, mandatory rule routes, exclusivity, confirmation for each specified court source, and the three inclusive-definition examples plus a non-exhaustiveness witness.
+- Section 167 has 17 numbered audit records. Keep them PARTIAL until clause-specific proof requirements and positive/negative traces are recorded, then reconcile canonical coverage, remediation queue, generator/report and global totals before exact-head CI.
+- Continue directly on master; no branches or PRs. All source records remain HISTORICAL_SOURCE_ONLY; current-law and amendment/commencement verification remain separate.
