@@ -1985,6 +1985,20 @@ theorem section130_removal_ground_catalogue_is_exhaustive
     (g : PremierRemovalGround) : g ∈ permittedPremierRemovalGrounds := by
   cases g <;> simp [permittedPremierRemovalGrounds]
 
+/-- Exactly two-thirds support, an adopted resolution and an authorised
+ground satisfy the subsection (3) removal threshold. -/
+def section130_removal_at_exactly_two_thirds : PremierRemovalResolution where
+  totalLegislatureMembers := 30
+  votesForRemoval := 20
+  resolutionAdopted := True
+  removalOccurs := True
+  ground := .seriousViolationOfConstitutionOrLaw
+
+theorem section130_removal_at_exactly_two_thirds_is_valid :
+    section130_removal_at_exactly_two_thirds.valid := by
+  simp [PremierRemovalResolution.valid, section130_removal_at_exactly_two_thirds]
+
+
 theorem section130_serious_violation_ground_is_enumerated :
     PremierRemovalGround.seriousViolationOfConstitutionOrLaw ∈
       permittedPremierRemovalGrounds := by
