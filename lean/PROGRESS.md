@@ -10501,3 +10501,8 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 ### Section 130 CI infrastructure retry
 
 - The next exact-head attempt (workflow 9262 / run 52135057381) did not reach Lean: the runner's elan installer endpoint returned HTTP 503 during toolchain installation. This is an infrastructure failure, not a source/build failure. Re-ran the failed job via GitHub Actions; await the retry result before changing source or claiming verification.
+
+
+### Section 130 proof simplification
+
+- Replaced a broad simp_all/case split in the subsection (4) consequence theorem with two direct branches on the permitted serious-violation and serious-misconduct grounds. The proof now reduces the corresponding match branch directly, avoiding unnecessary simplification over the wider module. Commit 07c21c16aac06b6139578fa3442f75a103813c90. Exact-head CI is required.
