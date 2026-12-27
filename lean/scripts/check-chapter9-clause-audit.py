@@ -93,7 +93,7 @@ def main() -> None:
                 "1.2": {"PublicProtectorFunctions.compliant", "section182_three_core_functions", "section182_reporting_power_is_regulated"},
                 "1.3": {"PublicProtectorFunctions.compliant", "section182_three_core_functions", "section182_remedial_action_power_is_regulated"},
                 "2": {"PublicProtectorFunctions.additionalPowersRule", "section182_additional_statutory_powers"},
-                "3": {"PublicProtectorFunctions.compliant", "section182_judicial_decisions_excluded_from_investigative_power", "PublicProtectorInvestigationScope.withinPower", "section182_court_decisions_are_excluded_from_investigative_power"},
+                "3": {"PublicProtectorFunctions.compliant", "section182_judicial_decisions_excluded", "PublicProtectorInvestigationScope.withinPower", "section182_court_decisions_are_excluded_from_investigative_power"},
                 "4": {"PublicProtectorFunctions.compliant", "section182_accessibility_and_public_reports", "section182_accessibility_is_mandatory"},
                 "5": {"PublicProtectorFunctions.compliant", "section182_accessibility_and_public_reports", "section182_reports_are_public_unless_exceptional_confidentiality"},
             }
