@@ -73,7 +73,7 @@ def main() -> None:
             fail(f"line {line}: source range outside en/06.md")
         if row["source_file"] != "en/06.md":
             fail(f"line {line}: unexpected source file")
-        expected_class = "MODELLED" if row["section"] in ("103", "104", "105", "106", "107", "108", "109", "110", "111", "112", "113", "114", "115", "116", "117", "118", "119", "120", "121", "122", "123", "124", "125", "126", "127", "128", "129", "130", "131", "132", "133", "134", "135", "136", "137", "138", "139", "140", "141", "142", "143") else "PARTIAL"
+        expected_class = "MODELLED" if row["section"] in ("103", "104", "105", "106", "107", "108", "109", "110", "111", "112", "113", "114", "115", "116", "117", "118", "119", "120", "121", "122", "123", "124", "125", "126", "127", "128", "129", "130", "131", "132", "133", "134", "135", "136", "137", "138", "139", "140", "141", "142", "143", "144") else "PARTIAL"
         if row["coverage_class"] != expected_class:
             fail(f"line {line}: expected {expected_class} for section {row['section']}, found {row['coverage_class']}")
         declarations = [d.strip() for d in row["lean_declarations"].split(";") if d.strip()]
@@ -421,6 +421,28 @@ def main() -> None:
                         "section138_assignment_to_nonmember_is_invalid"}
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: Section 138 is missing temporary-assignment trigger, actor-eligibility or function-identity proof coverage")
+        if row["section"] == "144":
+            required_by_clause = {
+                "1": {"ProvincialConstitutionProcedure.valid",
+                      "section144_speaker_must_submit_text_for_certification",
+                      "section144_speaker_fails_to_submit",
+                      "section144_speaker_fails_to_submit_is_invalid"},
+                "2": {"ProvincialConstitutionProcedure.lawHasTakenEffect",
+                      "section144_145_effect_requires_both_constitutional_court_certifications",
+                      "section144_effect_requires_section142_and_section143_certification",
+                      "section144_missing_second_certification_prevents_effect",
+                      "section144_missing_first_certification_prevents_effect"},
+                "2.1": {"section144_certification_requires_section142_procedure",
+                        "section144_only_section143_certified",
+                        "section144_missing_first_certification_is_invalid",
+                        "section144_missing_first_certification_prevents_effect"},
+                "2.2": {"section144_certification_requires_section143_compliance",
+                        "section144_only_section142_certified",
+                        "section144_missing_second_certification_prevents_effect"},
+            }
+            required = required_by_clause.get(row["clause_path"], set())
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 144 clause {row['clause_path']} is missing Speaker-submission or cumulative certification proof coverage")
         if row["section"] == "143":
             required_by_clause = {
                 "1": {"ProvincialConstitutionProcedure.valid",
