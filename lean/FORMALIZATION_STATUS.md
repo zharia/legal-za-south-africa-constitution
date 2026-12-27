@@ -82,3 +82,6 @@ The Second, Sixth and Seventeenth Amendment effects are reconciled as distinct h
 
 A provision is not complete merely because a Lean declaration exists or a build passes. Its complete operative constitutional wording, actors, modalities, conditions, exceptions, internal cross-references and temporal effects must be represented and source-traced. An amendment effect is not complete merely because it appears in the replay: its exact target and resulting constitutional wording must be reconciled. Do not promote a record beyond the evidence in its audit.
 
+
+
+**Verification note:** Section 179 clause coverage and proofs are implemented but remain provisional pending an exact-head Lean and repository-guard pass. The latest integration repair also corrected a Section 185 countermodel identifier. Do not treat these as verified until CI passes.
