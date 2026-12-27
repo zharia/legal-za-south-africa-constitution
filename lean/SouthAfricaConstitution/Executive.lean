@@ -2017,6 +2017,36 @@ theorem section100_each_enumerated_intervention_ground_has_a_valid_witness
       NationalProvincialIntervention.groundSatisfied,
       section100_valid_intervention_for_ground]
 
+/-- The service-standards ground can be satisfied by maintaining
+essential national standards without relying on the minimum-standards limb. -/
+def section100_essential_national_standards_only :
+    NationalProvincialIntervention :=
+  { section100_valid_intervention_for_ground
+      .essentialNationalOrMinimumServiceStandards with
+    meetsEstablishedMinimumServiceStandards := False }
+
+theorem section100_essential_national_standards_only_is_valid :
+    section100_essential_national_standards_only.procedurallyValid := by
+  simp [NationalProvincialIntervention.procedurallyValid,
+    NationalProvincialIntervention.groundSatisfied,
+    section100_essential_national_standards_only,
+    section100_valid_intervention_for_ground]
+
+/-- The service-standards ground can alternatively be satisfied by
+meeting established minimum service standards. -/
+def section100_minimum_service_standards_only :
+    NationalProvincialIntervention :=
+  { section100_valid_intervention_for_ground
+      .essentialNationalOrMinimumServiceStandards with
+    maintainsEssentialNationalStandards := False }
+
+theorem section100_minimum_service_standards_only_is_valid :
+    section100_minimum_service_standards_only.procedurallyValid := by
+  simp [NationalProvincialIntervention.procedurallyValid,
+    NationalProvincialIntervention.groundSatisfied,
+    section100_minimum_service_standards_only,
+    section100_valid_intervention_for_ground]
+
 /-- Non-exercise of the national intervention power is permitted. -/
 def section100_no_intervention_is_permitted :
     NationalInterventionAuthority where
@@ -2147,6 +2177,53 @@ theorem section100_issued_directive_requires_description
     (hIssued : i.directiveIssued) :
     i.directiveDescribesExtentOfFailure ∧
       i.directiveStatesRequiredSteps := h.2.1 hIssued
+
+/-- A directive that omits the extent of the provincial failure is
+invalid even if it states the steps required to meet the obligation. -/
+def section100_directive_omits_failure_extent :
+    NationalProvincialIntervention :=
+  { section100_valid_intervention_for_ground
+      .essentialNationalOrMinimumServiceStandards with
+    directiveDescribesExtentOfFailure := False }
+
+theorem section100_directive_omits_failure_extent_is_invalid :
+    ¬ section100_directive_omits_failure_extent.procedurallyValid := by
+  simp [NationalProvincialIntervention.procedurallyValid,
+    NationalProvincialIntervention.groundSatisfied,
+    section100_directive_omits_failure_extent,
+    section100_valid_intervention_for_ground]
+
+/-- A directive that omits the required steps is invalid even if it
+describes the extent of the provincial failure. -/
+def section100_directive_omits_required_steps :
+    NationalProvincialIntervention :=
+  { section100_valid_intervention_for_ground
+      .essentialNationalOrMinimumServiceStandards with
+    directiveStatesRequiredSteps := False }
+
+theorem section100_directive_omits_required_steps_is_invalid :
+    ¬ section100_directive_omits_required_steps.procedurallyValid := by
+  simp [NationalProvincialIntervention.procedurallyValid,
+    NationalProvincialIntervention.groundSatisfied,
+    section100_directive_omits_required_steps,
+    section100_valid_intervention_for_ground]
+
+/-- The directive-specific description conditions are not triggered
+where the national executive does not issue a directive. -/
+def section100_no_directive_issued :
+    NationalProvincialIntervention :=
+  { section100_valid_intervention_for_ground
+      .essentialNationalOrMinimumServiceStandards with
+    directiveIssued := False
+    directiveDescribesExtentOfFailure := False
+    directiveStatesRequiredSteps := False }
+
+theorem section100_no_directive_issued_is_valid :
+    section100_no_directive_issued.procedurallyValid := by
+  simp [NationalProvincialIntervention.procedurallyValid,
+    NationalProvincialIntervention.groundSatisfied,
+    section100_no_directive_issued,
+    section100_valid_intervention_for_ground]
 
 /--
 Section 100(2)(c): while an intervention continues, the NCOP has the
