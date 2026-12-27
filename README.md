@@ -16,7 +16,7 @@
 
 ---
 
-> **Formalisation continuation:** the current state, verified baseline, ordered remaining work and explicit next task are maintained in the [workstream handoff](lean/WORKSTREAM_HANDOFF.md). The handoff is the authoritative restart point. The sequential source pass has advanced through section 129; sections 125–129 are closed at clause level, and Section 129 passed exact-head Lean CI (workflow 52133716686). Section 130 (Term of office of Premiers) is now the active task. Continue in constitutional order through the remaining provisions, schedules and annexures without waiting for another prompt.
+> **Formalisation continuation:** the current state, verified baseline, ordered remaining work and explicit next task are maintained in the [workstream handoff](lean/WORKSTREAM_HANDOFF.md). The handoff is the authoritative restart point. The sequential source pass has advanced through section 130; sections 125–130 are closed at clause level, and Section 130 passed exact-head Lean CI (workflow 52135556673). Section 131 (Acting Premiers) is now the active task. Continue in constitutional order through the remaining provisions, schedules and annexures without waiting for another prompt.
 
 ## Welcome
 
