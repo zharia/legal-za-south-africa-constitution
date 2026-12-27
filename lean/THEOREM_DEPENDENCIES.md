@@ -3239,3 +3239,23 @@ including the Judge President designated under subsection (1)(c). The
 Second, Sixth and Seventeenth Amendment replay rows preserve the successive
 office titles and the specific-Division trigger; they are not collapsed into
 one undated rule.
+
+
+## Section 179 — prosecuting authority
+
+- `section179_valid_national_prosecuting_authority_is_compliant`
+- `section179_multiple_prosecuting_authorities_is_noncompliant`
+- `section179_ndpp_appointment_by_president_as_head_is_valid`
+- `section179_review_power_does_not_compel_review`
+- `section179_review_with_all_representations_is_valid`
+- `section179_intervention_is_discretionary`
+- `section179_intervention_without_directive_breach_is_invalid`
+- `section179_authority_without_final_ministerial_responsibility_is_noncompliant`
+- `section179_authority_without_residual_legislation_is_noncompliant`
+
+Section 179's mandatory policy/directive duties are distinguished from the
+NDPP's discretionary intervention and review powers. A review requires
+consultation with the relevant DPP and representations from the accused,
+complainant and any other person or party the NDPP considers relevant,
+within the specified period. References to Acts are recorded as bounded
+constitutional dependencies; their contents are not audited here.
