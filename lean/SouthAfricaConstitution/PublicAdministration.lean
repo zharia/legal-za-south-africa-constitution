@@ -899,6 +899,341 @@ theorem section196_commissioner_eligibility_tenure_and_removal
       (c.removalResolutionAdopted ∧
         (¬ c.nominatedByPremier ∨ c.premierProvidesWrittenRemovalNotification))) := h
 
+def section196_complete_safeguards : PublicServiceCommissionSafeguards where
+  singleCommissionForRepublic := True
+  independentAndImpartial := True
+  actsWithoutFearFavourOrPrejudice := True
+  servesEffectiveEfficientAdministrationAndProfessionalEthics := True
+  regulatedByNationalLegislation := True
+  stateAssistsAndProtectsCommission := True
+  noInterferenceWithCommission := True
+  accountableToNationalAssembly := True
+  reportsAtLeastAnnuallyToNationalAssembly := True
+  activitiesInProvince := True
+  annualReportsToProvincialLegislatureForProvincialActivities := True
+
+theorem section196_complete_safeguards_are_valid :
+    section196_complete_safeguards.valid := by
+  simp [PublicServiceCommissionSafeguards.valid, section196_complete_safeguards]
+
+def section196_multiple_commissions_countermodel : PublicServiceCommissionSafeguards :=
+  { section196_complete_safeguards with singleCommissionForRepublic := False }
+
+theorem section196_requires_single_national_commission :
+    ¬ section196_multiple_commissions_countermodel.valid := by
+  simp [PublicServiceCommissionSafeguards.valid,
+    section196_multiple_commissions_countermodel, section196_complete_safeguards]
+
+def section196_commission_not_independent_countermodel : PublicServiceCommissionSafeguards :=
+  { section196_complete_safeguards with independentAndImpartial := False }
+
+theorem section196_commission_independence_and_impartiality_are_required :
+    ¬ section196_commission_not_independent_countermodel.valid := by
+  simp [PublicServiceCommissionSafeguards.valid,
+    section196_commission_not_independent_countermodel, section196_complete_safeguards]
+
+def section196_commission_not_fearless_countermodel : PublicServiceCommissionSafeguards :=
+  { section196_complete_safeguards with actsWithoutFearFavourOrPrejudice := False }
+
+theorem section196_commission_must_act_without_fear_favour_or_prejudice :
+    ¬ section196_commission_not_fearless_countermodel.valid := by
+  simp [PublicServiceCommissionSafeguards.valid,
+    section196_commission_not_fearless_countermodel, section196_complete_safeguards]
+
+def section196_commission_not_statutorily_regulated_countermodel :
+    PublicServiceCommissionSafeguards :=
+  { section196_complete_safeguards with regulatedByNationalLegislation := False }
+
+theorem section196_commission_must_be_regulated_by_national_legislation :
+    ¬ section196_commission_not_statutorily_regulated_countermodel.valid := by
+  simp [PublicServiceCommissionSafeguards.valid,
+    section196_commission_not_statutorily_regulated_countermodel,
+    section196_complete_safeguards]
+
+def section196_state_does_not_protect_commission_countermodel :
+    PublicServiceCommissionSafeguards :=
+  { section196_complete_safeguards with stateAssistsAndProtectsCommission := False }
+
+theorem section196_state_must_assist_and_protect_commission :
+    ¬ section196_state_does_not_protect_commission_countermodel.valid := by
+  simp [PublicServiceCommissionSafeguards.valid,
+    section196_state_does_not_protect_commission_countermodel,
+    section196_complete_safeguards]
+
+def section196_interference_not_prohibited_countermodel :
+    PublicServiceCommissionSafeguards :=
+  { section196_complete_safeguards with noInterferenceWithCommission := False }
+
+theorem section196_interference_with_commission_is_prohibited :
+    ¬ section196_interference_not_prohibited_countermodel.valid := by
+  simp [PublicServiceCommissionSafeguards.valid,
+    section196_interference_not_prohibited_countermodel,
+    section196_complete_safeguards]
+
+def section196_commission_not_accountable_countermodel :
+    PublicServiceCommissionSafeguards :=
+  { section196_complete_safeguards with accountableToNationalAssembly := False }
+
+theorem section196_commission_is_accountable_to_assembly :
+    ¬ section196_commission_not_accountable_countermodel.valid := by
+  simp [PublicServiceCommissionSafeguards.valid,
+    section196_commission_not_accountable_countermodel,
+    section196_complete_safeguards]
+
+def section196_commission_no_annual_national_report_countermodel :
+    PublicServiceCommissionSafeguards :=
+  { section196_complete_safeguards with reportsAtLeastAnnuallyToNationalAssembly := False }
+
+theorem section196_commission_must_report_annually_to_assembly :
+    ¬ section196_commission_no_annual_national_report_countermodel.valid := by
+  simp [PublicServiceCommissionSafeguards.valid,
+    section196_commission_no_annual_national_report_countermodel,
+    section196_complete_safeguards]
+
+def section196_complete_core_functions : PublicServiceCommissionFunctions where
+  promotesSection195ValuesThroughoutPublicService := True
+  investigatesMonitorsAndEvaluatesOrganisationAdministrationAndPersonnel := True
+  proposesMeasuresForEffectiveAndEfficientPerformance := True
+  directsPersonnelProceduresToComplyWithSection195 := True
+  reportsFindingsDirectionsAdviceAndComplianceEvaluation := True
+  investigatesAndEvaluatesPersonnelPracticesOnOwnAccordOrComplaint := True
+  reportsToRelevantExecutiveAuthorityAndLegislature := True
+  investigatesEmployeeGrievancesAndRecommendsRemedies := True
+  monitorsAdherenceToApplicablePublicServiceProcedures := True
+  advisesNationalAndProvincialOrgansOnPersonnelPractices := True
+  anActPrescribesAdditionalPowersOrFunctions := False
+  additionalPowersOrFunctionsPrescribedByActAreExercised := False
+
+theorem section196_complete_core_functions_are_valid :
+    section196_complete_core_functions.valid := by
+  simp [PublicServiceCommissionFunctions.valid, section196_complete_core_functions]
+
+def section196_omits_promotion_function : PublicServiceCommissionFunctions :=
+  { section196_complete_core_functions with
+    promotesSection195ValuesThroughoutPublicService := False }
+
+theorem section196_commission_must_promote_section195_values :
+    ¬ section196_omits_promotion_function.valid := by
+  simp [PublicServiceCommissionFunctions.valid, section196_omits_promotion_function,
+    section196_complete_core_functions]
+
+def section196_omits_investigation_monitoring_evaluation :
+    PublicServiceCommissionFunctions :=
+  { section196_complete_core_functions with
+    investigatesMonitorsAndEvaluatesOrganisationAdministrationAndPersonnel := False }
+
+theorem section196_commission_must_investigate_monitor_and_evaluate :
+    ¬ section196_omits_investigation_monitoring_evaluation.valid := by
+  simp [PublicServiceCommissionFunctions.valid,
+    section196_omits_investigation_monitoring_evaluation,
+    section196_complete_core_functions]
+
+def section196_omits_performance_measures : PublicServiceCommissionFunctions :=
+  { section196_complete_core_functions with
+    proposesMeasuresForEffectiveAndEfficientPerformance := False }
+
+theorem section196_commission_must_propose_performance_measures :
+    ¬ section196_omits_performance_measures.valid := by
+  simp [PublicServiceCommissionFunctions.valid, section196_omits_performance_measures,
+    section196_complete_core_functions]
+
+def section196_omits_personnel_directions : PublicServiceCommissionFunctions :=
+  { section196_complete_core_functions with
+    directsPersonnelProceduresToComplyWithSection195 := False }
+
+theorem section196_commission_must_give_personnel_directions :
+    ¬ section196_omits_personnel_directions.valid := by
+  simp [PublicServiceCommissionFunctions.valid, section196_omits_personnel_directions,
+    section196_complete_core_functions]
+
+def section196_omits_activity_reporting : PublicServiceCommissionFunctions :=
+  { section196_complete_core_functions with
+    reportsFindingsDirectionsAdviceAndComplianceEvaluation := False }
+
+theorem section196_commission_must_report_findings_and_compliance :
+    ¬ section196_omits_activity_reporting.valid := by
+  simp [PublicServiceCommissionFunctions.valid, section196_omits_activity_reporting,
+    section196_complete_core_functions]
+
+def section196_omits_practice_investigation : PublicServiceCommissionFunctions :=
+  { section196_complete_core_functions with
+    investigatesAndEvaluatesPersonnelPracticesOnOwnAccordOrComplaint := False }
+
+theorem section196_commission_must_investigate_personnel_practices :
+    ¬ section196_omits_practice_investigation.valid := by
+  simp [PublicServiceCommissionFunctions.valid, section196_omits_practice_investigation,
+    section196_complete_core_functions]
+
+def section196_omits_executive_and_legislature_reporting :
+    PublicServiceCommissionFunctions :=
+  { section196_complete_core_functions with reportsToRelevantExecutiveAuthorityAndLegislature := False }
+
+theorem section196_commission_must_report_to_relevant_executive_and_legislature :
+    ¬ section196_omits_executive_and_legislature_reporting.valid := by
+  simp [PublicServiceCommissionFunctions.valid,
+    section196_omits_executive_and_legislature_reporting,
+    section196_complete_core_functions]
+
+def section196_omits_employee_grievance_remedies : PublicServiceCommissionFunctions :=
+  { section196_complete_core_functions with
+    investigatesEmployeeGrievancesAndRecommendsRemedies := False }
+
+theorem section196_commission_must_investigate_grievances_and_recommend_remedies :
+    ¬ section196_omits_employee_grievance_remedies.valid := by
+  simp [PublicServiceCommissionFunctions.valid,
+    section196_omits_employee_grievance_remedies,
+    section196_complete_core_functions]
+
+def section196_omits_procedure_monitoring : PublicServiceCommissionFunctions :=
+  { section196_complete_core_functions with
+    monitorsAdherenceToApplicablePublicServiceProcedures := False }
+
+theorem section196_commission_must_monitor_procedure_adherence :
+    ¬ section196_omits_procedure_monitoring.valid := by
+  simp [PublicServiceCommissionFunctions.valid, section196_omits_procedure_monitoring,
+    section196_complete_core_functions]
+
+def section196_omits_personnel_advice : PublicServiceCommissionFunctions :=
+  { section196_complete_core_functions with
+    advisesNationalAndProvincialOrgansOnPersonnelPractices := False }
+
+theorem section196_commission_must_advise_national_and_provincial_organs :
+    ¬ section196_omits_personnel_advice.valid := by
+  simp [PublicServiceCommissionFunctions.valid, section196_omits_personnel_advice,
+    section196_complete_core_functions]
+
+def section196_commission_additional_act_prescribed :
+    PublicServiceCommissionFunctions :=
+  { section196_complete_core_functions with
+    anActPrescribesAdditionalPowersOrFunctions := True
+    additionalPowersOrFunctionsPrescribedByActAreExercised := True }
+
+theorem section196_additional_act_powers_are_recognised :
+    section196_commission_additional_act_prescribed.additionalPowersRule := by
+  intro _
+  exact True.intro
+
+def section196_commission_additional_act_power_omitted :
+    PublicServiceCommissionFunctions :=
+  { section196_commission_additional_act_prescribed with
+    additionalPowersOrFunctionsPrescribedByActAreExercised := False }
+
+theorem section196_prescribed_additional_act_powers_must_be_exercised :
+    ¬ section196_commission_additional_act_power_omitted.additionalPowersRule := by
+  intro h
+  have hAct : section196_commission_additional_act_power_omitted.anActPrescribesAdditionalPowersOrFunctions := True.intro
+  exact h hAct
+
+def section196_complete_composition : PublicServiceCommissionComposition where
+  nationalCommissioners := 5
+  provincialCommissioners := 9
+  totalCommissioners := 14
+  nationalAssemblyApprovesFive := True
+  eachProvincialPremierNominatesOne := True
+  allCommissionersAppointedByPresident := True
+
+theorem section196_complete_composition_is_valid :
+    section196_complete_composition.valid := by
+  simp [PublicServiceCommissionComposition.valid, section196_complete_composition]
+
+def section196_wrong_national_commissioner_count : PublicServiceCommissionComposition :=
+  { section196_complete_composition with nationalCommissioners := 4 }
+
+theorem section196_five_national_commissioners_are_required :
+    ¬ section196_wrong_national_commissioner_count.valid := by
+  simp [PublicServiceCommissionComposition.valid,
+    section196_wrong_national_commissioner_count, section196_complete_composition]
+
+def section196_wrong_provincial_commissioner_count : PublicServiceCommissionComposition :=
+  { section196_complete_composition with provincialCommissioners := 8 }
+
+theorem section196_nine_provincial_commissioners_are_required :
+    ¬ section196_wrong_provincial_commissioner_count.valid := by
+  simp [PublicServiceCommissionComposition.valid,
+    section196_wrong_provincial_commissioner_count, section196_complete_composition]
+
+def section196_wrong_total_commissioner_count : PublicServiceCommissionComposition :=
+  { section196_complete_composition with totalCommissioners := 13 }
+
+theorem section196_fourteen_total_commissioners_are_required :
+    ¬ section196_wrong_total_commissioner_count.valid := by
+  simp [PublicServiceCommissionComposition.valid,
+    section196_wrong_total_commissioner_count, section196_complete_composition]
+
+def section196_five_not_approved_by_assembly : PublicServiceCommissionComposition :=
+  { section196_complete_composition with nationalAssemblyApprovesFive := False }
+
+theorem section196_five_national_commissioners_require_assembly_approval :
+    ¬ section196_five_not_approved_by_assembly.valid := by
+  simp [PublicServiceCommissionComposition.valid,
+    section196_five_not_approved_by_assembly, section196_complete_composition]
+
+def section196_not_each_premier_nominates_one : PublicServiceCommissionComposition :=
+  { section196_complete_composition with eachProvincialPremierNominatesOne := False }
+
+theorem section196_each_provincial_premier_nominates_one :
+    ¬ section196_not_each_premier_nominates_one.valid := by
+  simp [PublicServiceCommissionComposition.valid,
+    section196_not_each_premier_nominates_one, section196_complete_composition]
+
+def section196_not_all_president_appointed : PublicServiceCommissionComposition :=
+  { section196_complete_composition with allCommissionersAppointedByPresident := False }
+
+theorem section196_all_commissioners_are_presidentially_appointed :
+    ¬ section196_not_all_president_appointed.valid := by
+  simp [PublicServiceCommissionComposition.valid,
+    section196_not_all_president_appointed, section196_complete_composition]
+
+def section196_tenure_without_citizenship : PublicServiceCommissionerTenure :=
+  { section196_provincial_commissioner_before_removal_resolution with
+    southAfricanCitizen := False }
+
+theorem section196_commissioner_must_be_citizen :
+    ¬ section196_tenure_without_citizenship.valid := by
+  simp [PublicServiceCommissionerTenure.valid,
+    section196_tenure_without_citizenship,
+    section196_provincial_commissioner_before_removal_resolution]
+
+def section196_tenure_without_fit_and_proper : PublicServiceCommissionerTenure :=
+  { section196_provincial_commissioner_before_removal_resolution with
+    fitAndProper := False }
+
+theorem section196_commissioner_must_be_fit_and_proper :
+    ¬ section196_tenure_without_fit_and_proper.valid := by
+  simp [PublicServiceCommissionerTenure.valid,
+    section196_tenure_without_fit_and_proper,
+    section196_provincial_commissioner_before_removal_resolution]
+
+def section196_tenure_without_relevant_knowledge : PublicServiceCommissionerTenure :=
+  { section196_provincial_commissioner_before_removal_resolution with
+    knowledgeOrExperienceInAdministrationManagementOrPublicServices := False }
+
+theorem section196_commissioner_must_have_relevant_knowledge_or_experience :
+    ¬ section196_tenure_without_relevant_knowledge.valid := by
+  simp [PublicServiceCommissionerTenure.valid,
+    section196_tenure_without_relevant_knowledge,
+    section196_provincial_commissioner_before_removal_resolution]
+
+def section196_three_terms_served : PublicServiceCommissionerTenure :=
+  { section196_provincial_commissioner_before_removal_resolution with
+    termsServed := 3 }
+
+theorem section196_commissioner_cannot_serve_three_terms :
+    ¬ section196_three_terms_served.valid := by
+  simp [PublicServiceCommissionerTenure.valid,
+    section196_three_terms_served,
+    section196_provincial_commissioner_before_removal_resolution]
+
+def section196_wrong_five_year_term : PublicServiceCommissionerTenure :=
+  { section196_provincial_commissioner_before_removal_resolution with
+    termYears := 6 }
+
+theorem section196_commissioner_term_is_five_years :
+    ¬ section196_wrong_five_year_term.valid := by
+  simp [PublicServiceCommissionerTenure.valid,
+    section196_wrong_five_year_term,
+    section196_provincial_commissioner_before_removal_resolution]
+
 /-- Section 197(1)–(2): the Republic's public service executes lawful policy,
 and statutory regulation governs structure, employment conditions and pension. -/
 theorem section197_public_service_employment
