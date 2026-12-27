@@ -5432,3 +5432,10 @@ Sections 213, 214 and 217 were advanced to MODELLED across 25 numbered clause re
 - Bound independent performance of functions to pursuit of the primary object and separately required regular consultation with the responsible Cabinet member.
 - Added a compliant witness and five independent omission/scope countermodels. Updated audit, queue, canonical coverage, generator and report.
 - Chapter 13: 76 MODELLED / 36 PARTIAL. Aggregate: 706 MODELLED / 914 PARTIAL / 80 UNASSESSED. Legal currency remains HISTORICAL_SOURCE_ONLY. Next target: Section 225.
+
+## 27 December 2026 — Section 225 source-bounded completion
+
+- Formalised the Bank's powers and functions as those customarily exercised/performed by central banks, determined by Act of Parliament and subject to statutory conditions.
+- Added a compliant witness and independent countermodels for each of the three cumulative requirements.
+- Updated unnumbered-source reconciliation U103. Current statutory content and actual practice remain external.
+- Next target: Section 226 (Provincial Revenue Funds); exact-head CI pending.
