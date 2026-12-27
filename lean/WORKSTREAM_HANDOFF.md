@@ -2816,3 +2816,11 @@ This entry supersedes the earlier Section 130 pending-CI notes.
 - Section 172 passed exact-head workflow 9924 / run 52168021992: all 37 Lean targets, all chapter validators, generated register/report, source/amendment guards, global totals and queue parity. Chapter 8 62 MODELLED / 62 PARTIAL; semantic register 1,292 MODELLED / 328 PARTIAL / 80 UNASSESSED.
 - Section 172 is closed. Section 173 is unnumbered operative text, already MODELLED in canonical coverage. Strengthen its trace for the Constitutional Court, SCA and High Court; each court's inherent powers to protect/regulate its process and develop the common law; and the interests-of-justice constraint. Do not create numbered audit rows.
 - Section 174 follows after the Section 173 text record and proof references are reconciled.
+
+
+## 27 December 2026 — Section 173 proof refinement; scope narrowed
+
+- Scope is now Constitution text and enacted constitutional amendments only. The work includes constitutional schedules, annexures, amendment instructions and directly relevant commencement/savings/transitional text. It excludes ordinary Acts, subordinate instruments, unrelated Gazette notices, case law, commentary and general statutory research.
+- Section 173 remains an unnumbered operative-text record U077. Its model now uses a closed three-court type and separates the power to protect/regulate each court's own process from the power to develop the common law. Each named court has a positive authority witness; each power has an independent positive and negative interests-of-justice test. No duty to exercise either power is inferred.
+- The source-to-model trace and validator now require the new Section 173 declarations. The exact-head CI gate is pending; do not mark U077 complete or advance to Section 174 until it passes.
+- Latest verified baseline before this increment: workflow 9924 / run 52168021992, all 37 Lean targets and repository guards passed; global semantic inventory 1,292 MODELLED / 328 PARTIAL / 80 UNASSESSED; Chapter 8 62 MODELLED / 62 PARTIAL.
