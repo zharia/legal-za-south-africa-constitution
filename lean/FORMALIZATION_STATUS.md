@@ -16,14 +16,14 @@ Out of scope: ordinary Acts of Parliament, subordinate legislation, unrelated Ga
 
 ## Latest verified baseline
 
-Exact-head Lean workflow [10016](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52171769009) passed on commit `f8398bdd088c78ec971d99d7974b41d7ca934cf1`. All 37 Lean targets and repository guards passed.
+Exact-head Lean workflow [10037](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52172386233) passed on commit `a85191cf65789683f8f10b825a0e379d686d8d42`. All 37 Lean targets and repository guards passed.
 
-- Canonical semantic inventory: **1,700 records — 1,308 MODELLED, 312 PARTIAL, 80 UNASSESSED**.
-- Numbered clause inventory: **1,579 records — 1,267 MODELLED, 312 PARTIAL**.
+- Canonical semantic inventory: **1,700 records — 1,313 MODELLED, 307 PARTIAL, 80 UNASSESSED**.
+- Numbered clause inventory: **1,579 records — 1,272 MODELLED, 307 PARTIAL**.
 - Unnumbered source register: 124 source spans, comprising 44 source-to-model reconciled spans (three overlap numbered audit spans), 78 amendment/commencement notes, one structural caption and one superseded placeholder.
 - Chapter 6: **288/288 numbered clauses MODELLED**.
 - Chapter 7: **103/103 source-audit records MODELLED**.
-- Chapter 8: **78 MODELLED / 46 PARTIAL**. Sections 165–176 are verified and closed. Section 173 is separately reconciled as unnumbered operative-text record U077. Section 177 is next.
+- Chapter 8: **83 MODELLED / 41 PARTIAL**. Sections 165–177 are verified and closed. Section 173 is separately reconciled as unnumbered operative-text record U077. Section 178 is next.
 - Amendment replay: **101 effects across eighteen enacted constitutional amendment Acts**. The 18 amendment Act PDFs have recorded SHA-256 hashes. The replay is not yet an exhaustive provision-by-provision final-text concordance.
 - Six known source-heading defects remain explicit in the pinned corpus. They are not silently corrected from the Lean model or a later transcription.
 
@@ -56,6 +56,12 @@ All three numbered records are MODELLED. Subsection (1), substituted by section 
 The model now proves non-renewability, both earlier-ending boundaries, the statutory-extension exception and a negative beyond-both-limits case without extension. It also has positive states for other judges both before and after statutory discharge, and a separate remuneration reduction countermodel. The remuneration field was removed from the Constitutional Court term predicate to prevent conflating subsections (1) and (3).
 
 Exact-head workflow 10016 passed all 37 Lean targets and repository guards. No later enacted amendment to section 176 is identified in the Seventeenth Amendment.
+
+### Section 177
+
+All five numbered records are MODELLED. The JSC's three grounds—incapacity, gross incompetence and gross misconduct—are represented as alternatives, each with an independent positive witness; removal without any ground is rejected. The National Assembly threshold is two-thirds of all members, with 267/400 sufficient and 266/400 insufficient. A qualifying resolution makes presidential removal mandatory. Suspension is a separate discretionary power, available only during a pending subsection (1) procedure and on JSC advice; advice does not compel suspension.
+
+The clause-specific validator requires the ground, threshold, mandatory-removal and suspension proof sets. Exact-head workflow 10037 passed all 37 Lean targets and repository guards.
 
 ## Remaining work — ordered
 
