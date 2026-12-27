@@ -1612,18 +1612,26 @@ theorem premier_has_six_enumerated_function_classes :
 theorem premier_enumerated_function_classes_are_distinct :
     premierEnumeratedFunctions.Nodup := by decide
 
-/-- Section 127(1)–(2): an exercised Premier function must have a
-constitutional or legislative source. The referendum function additionally
-must be exercised in accordance with national legislation. -/
+/-- Section 127(1) is broader than the six functions enumerated in
+subsection (2). This authority type keeps the open constitutional/statutory
+power universe distinct from the closed subsection (2) catalogue. -/
+inductive PremierFunctionAuthority where
+  | enumerated (function : PremierFunction)
+  | otherEntrustedFunction
+  deriving DecidableEq, Repr
+
+/-- An exercised Premier function must have a constitutional or legislative
+source. Only the enumerated referendum function carries the additional
+subsection (2)(f) compliance condition. -/
 structure PremierFunctionExercise where
-  function : PremierFunction
+  function : PremierFunctionAuthority
   entrustedByConstitutionOrLegislation : Prop
   referendumInAccordanceWithNationalLegislation : Prop
 
 def PremierFunctionExercise.valid (e : PremierFunctionExercise) : Prop :=
   e.entrustedByConstitutionOrLegislation ∧
   (match e.function with
-   | .callReferendumUnderNationalLegislation =>
+   | .enumerated .callReferendumUnderNationalLegislation =>
       e.referendumInAccordanceWithNationalLegislation
    | _ => True)
 
@@ -1634,7 +1642,7 @@ theorem section127_premier_function_requires_constitutional_or_legislative_sourc
 theorem section127_referendum_must_follow_national_legislation
     (e : PremierFunctionExercise) (h : e.valid)
     (hReferendum :
-      e.function = .callReferendumUnderNationalLegislation) :
+      e.function = .enumerated .callReferendumUnderNationalLegislation) :
     e.referendumInAccordanceWithNationalLegislation := by
   have hRoute := h.2
   rw [hReferendum] at hRoute
@@ -1643,7 +1651,7 @@ theorem section127_referendum_must_follow_national_legislation
 /-- A referendum exercise with a constitutional/legislative source and
 compliance with national legislation is valid. -/
 def section127_valid_referendum_exercise : PremierFunctionExercise where
-  function := .callReferendumUnderNationalLegislation
+  function := .enumerated .callReferendumUnderNationalLegislation
   entrustedByConstitutionOrLegislation := True
   referendumInAccordanceWithNationalLegislation := True
 
@@ -1656,7 +1664,7 @@ theorem section127_valid_referendum_exercise_is_valid :
 national legislation governing the referendum. -/
 def section127_referendum_contrary_to_national_legislation :
     PremierFunctionExercise where
-  function := .callReferendumUnderNationalLegislation
+  function := .enumerated .callReferendumUnderNationalLegislation
   entrustedByConstitutionOrLegislation := True
   referendumInAccordanceWithNationalLegislation := False
 
@@ -1665,10 +1673,10 @@ theorem section127_referendum_contrary_to_national_legislation_is_invalid :
   simp [PremierFunctionExercise.valid,
     section127_referendum_contrary_to_national_legislation]
 
-/-- A non-referendum Premier function is not subject to the distinct
+/-- A non-referendum enumerated function is not subject to the distinct
 referendum-compliance predicate. -/
 def section127_valid_commission_of_inquiry_exercise : PremierFunctionExercise where
-  function := .appointCommissionOfInquiry
+  function := .enumerated .appointCommissionOfInquiry
   entrustedByConstitutionOrLegislation := True
   referendumInAccordanceWithNationalLegislation := False
 
@@ -1677,10 +1685,23 @@ theorem section127_valid_commission_of_inquiry_exercise_is_valid :
   simp [PremierFunctionExercise.valid,
     section127_valid_commission_of_inquiry_exercise]
 
-/-- A Premier function cannot be exercised without a constitutional or
-legislative source merely because it appears in the subsection (2) list. -/
+/-- Section 127(1) permits other powers/functions entrusted to the Premier
+by the Constitution or legislation; subsection (2)'s six-item list does not
+exhaust the wider subsection (1) authority universe. -/
+def section127_other_entrusted_function_exercise : PremierFunctionExercise where
+  function := .otherEntrustedFunction
+  entrustedByConstitutionOrLegislation := True
+  referendumInAccordanceWithNationalLegislation := False
+
+theorem section127_other_entrusted_function_exercise_is_valid :
+    section127_other_entrusted_function_exercise.valid := by
+  simp [PremierFunctionExercise.valid,
+    section127_other_entrusted_function_exercise]
+
+/-- A function cannot be exercised without a constitutional or legislative
+source merely because it appears in the subsection (2) list. -/
 def section127_premier_function_without_source : PremierFunctionExercise where
-  function := .appointCommissionOfInquiry
+  function := .enumerated .appointCommissionOfInquiry
   entrustedByConstitutionOrLegislation := False
   referendumInAccordanceWithNationalLegislation := True
 
@@ -1689,33 +1710,11 @@ theorem section127_premier_function_without_source_is_invalid :
   simp [PremierFunctionExercise.valid,
     section127_premier_function_without_source]
 
-/-- Section 127: each enumerated Premier function is represented in the
-closed list; this is a textual catalogue, not an exhaustive account of
-all powers conferred elsewhere by the Constitution or legislation. -/
-theorem section127_assent_and_signing_is_enumerated :
-    PremierFunction.assentAndSignProvincialBills ∈ premierEnumeratedFunctions := by
-  simp [premierEnumeratedFunctions]
-
-theorem section127_bill_reconsideration_is_enumerated :
-    PremierFunction.referBillToLegislatureForReconsideration ∈ premierEnumeratedFunctions := by
-  simp [premierEnumeratedFunctions]
-
-theorem section127_constitutional_court_referral_is_enumerated :
-    PremierFunction.referBillToConstitutionalCourt ∈ premierEnumeratedFunctions := by
-  simp [premierEnumeratedFunctions]
-
-theorem section127_extraordinary_sitting_is_enumerated :
-    PremierFunction.summonExtraordinaryLegislatureSitting ∈ premierEnumeratedFunctions := by
-  simp [premierEnumeratedFunctions]
-
-theorem section127_commission_of_inquiry_is_enumerated :
-    PremierFunction.appointCommissionOfInquiry ∈ premierEnumeratedFunctions := by
-  simp [premierEnumeratedFunctions]
-
-theorem section127_referendum_power_is_enumerated :
-    PremierFunction.callReferendumUnderNationalLegislation ∈ premierEnumeratedFunctions := by
-  simp [premierEnumeratedFunctions]
-
+/-- Every constructor in the closed subsection (2) catalogue is present.
+This does not close the wider subsection (1) source universe. -/
+theorem section127_premier_function_catalogue_is_exhaustive
+    (f : PremierFunction) : f ∈ premierEnumeratedFunctions := by
+  cases f <;> simp [premierEnumeratedFunctions]
 
 /-- Section 130(3)–(4): removal requires two-thirds support and a specified
 ground; removal for serious violation or misconduct carries the additional
