@@ -2480,3 +2480,12 @@ This entry supersedes the earlier Section 130 pending-CI notes.
 ### Section 139 amendment-baseline guard updated
 
 - Workflow 9477 compiled all 37 Lean targets and passed the clause-audit validator, but the amendment-register guard still expected the superseded collapsed recovery-trigger expression. Updated it to pin the new `Section139RecoveryPlanTrigger` disjunction and explicit dissolution receipt/clock, written notices and recovery-plan purpose predicates. Run exact-head CI again.
+
+
+## 27 December 2026 — Section 139 closed; Section 140 active
+
+- Section 139 passed exact-head Lean workflow 9483 / run 52149475051 on commit `337e65fce3ee107333442d7b41a0dde192e7b293`. All 37 Lean targets and repository guards passed, including the Section 139 clause validator, amendment baseline, source register, coverage generator and exact remediation-queue parity.
+- All 36 Section 139 numbered records are now MODELLED. The model covers intervention triggers, directive/assumption routes and five purposes; written notices and 14/28/7/180-day clocks; Municipal Council receipt-based dissolution and both authorised set-aside actors; mandatory budget intervention; decomposed recovery-plan triggers, aim and national-law/necessity conditions; both recovery-plan response branches; and national substitution.
+- Updated counts: Chapter 6 232 MODELLED / 56 PARTIAL; numbered corpus 1,030 MODELLED / 549 PARTIAL; semantic register 1,071 MODELLED / 549 PARTIAL / 80 UNASSESSED. Chapters 5–13 retain 502 PARTIAL numbered records.
+- Section 140 is the next active unit. Continue clause-by-clause, preserve source defects explicitly, and do not change HISTORICAL_SOURCE_ONLY or imply current-law currency. Section 146 remains a missing heading in the pinned English source and must not be reconstructed from the Lean model.
+- Continue directly on master, no branches or PRs.
