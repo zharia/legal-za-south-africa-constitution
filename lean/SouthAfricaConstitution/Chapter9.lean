@@ -838,6 +838,37 @@ def CulturalCommunityCommissionAdditionalPowers.additionalPowersRule
   p.nationalLegislationPrescribesAdditionalPowers →
     p.hasAdditionalPowersPrescribedByNationalLegislation
 
+theorem section185_report_to_human_rights_commission_is_conditional
+    (p : CulturalCommunityCommissionAdditionalPowers) (h : p.valid) :
+    p.mayReportMatterToSouthAfricanHumanRightsCommissionForInvestigation ∧
+      (p.reportActuallyMade →
+        p.matterFallsWithinCommissionPowersAndFunctions) := h
+
+def section185_no_report_to_human_rights_commission :
+    CulturalCommunityCommissionAdditionalPowers where
+  mayReportMatterToSouthAfricanHumanRightsCommissionForInvestigation := True
+  matterFallsWithinCommissionPowersAndFunctions := False
+  reportActuallyMade := False
+  nationalLegislationPrescribesAdditionalPowers := False
+  hasAdditionalPowersPrescribedByNationalLegislation := False
+
+theorem section185_reporting_power_need_not_be_exercised :
+    section185_no_report_to_human_rights_commission.valid ∧
+      ¬ section185_no_report_to_human_rights_commission.reportActuallyMade := by
+  simp [CulturalCommunityCommissionAdditionalPowers.valid,
+    section185_no_report_to_human_rights_commission]
+
+def section185_report_outside_commission_powers :
+    CulturalCommunityCommissionAdditionalPowers :=
+  { section185_no_report_to_human_rights_commission with
+    reportActuallyMade := True }
+
+theorem section185_report_outside_commission_powers_is_invalid :
+    ¬ section185_report_outside_commission.valid := by
+  simp [CulturalCommunityCommissionAdditionalPowers.valid,
+    section185_report_outside_commission_powers,
+    section185_no_report_to_human_rights_commission]
+
 /-- Section 186: CRL Commission membership, appointment and tenure are
 prescribed by national legislation; its composition has representative
 community and gender requirements. -/
