@@ -11327,3 +11327,9 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 - Section 184's eleven numbered records now have explicit projections for all three mandatory Human Rights Commission functions; its three distinct subsection (2) powers; the national-legislation regulation and functional-necessity limits; the annual request to relevant organs covering all seven enumerated rights categories; and the conditional additional-powers rule.
 - Chapter 9 is provisionally 30 MODELLED / 54 PARTIAL; global semantic totals provisionally 1,384 MODELLED / 236 PARTIAL / 80 UNASSESSED. Chapter 8 remains 124/124 MODELLED. Exact-head CI and generated-report reproducibility remain acceptance gates.
 - Next numbered source unit: Section 185. Continue using only the Constitution and its enacted constitutional amendments; do not inspect external implementing Acts or instruments.
+
+
+### Section 179 proof integration and inherited Section 185 correction
+
+- The first Section 179 build exposed one incorrect witness reference in the new intervention countermodel; the theorem now refers to the actual `section179_intervention_without_directive_breach` witness. The same build exposed a pre-existing stale identifier in the Section 185 reporting countermodel; corrected it to `section185_report_outside_commission_powers` in commit `5a3d7bb08d0da347245e9578a78034109e26af72`.
+- Section 180's permissive-subject proofs now use proposition proofs (`trivial`) rather than equality proofs (`rfl`), matching the source fields' `Prop` types. The next exact-head build determines whether the integrated model and guards pass.
