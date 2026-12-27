@@ -6560,6 +6560,19 @@ theorem section145_published_text_not_entrusted_is_invalid :
 represented independently; the three uniformity/necessity grounds in
 subsection (2) are distinct from the unreasonable-provincial-action ground
 in subsection (3). -/
+/-- The three expressly listed kinds of provincial interest protected by
+section 146(3)(a). -/
+inductive ProvincialInterestType
+  | economic
+  | health
+  | security
+  deriving DecidableEq, Repr
+
+theorem section146_subsection3_interest_catalogue_is_exhaustive
+    (i : ProvincialInterestType) :
+    i = .economic ∨ i = .health ∨ i = .security := by
+  cases i <;> simp
+
 /-- Closed list of the three instruments by which national uniformity may
 be provided under section 146(2)(b). -/
 inductive NationalUniformityInstrument
@@ -6586,7 +6599,7 @@ structure NationalProvincialConflictTest where
   necessaryToPromoteEqualOpportunityOrServiceAccess : Prop
   necessaryToProtectEnvironment : Prop
   aimedAtPreventingUnreasonableProvincialAction : Prop
-  provincialActionPrejudicesEconomicHealthOrSecurityInterests : Prop
+  provincialInterestPrejudiced : Option ProvincialInterestType
   prejudiceAffectsAnotherProvinceOrCountry : Prop
   provincialActionImpairsNationalEconomicPolicy : Prop
   isDelegatedLegislationMadeUnderActOfParliamentOrProvincialAct : Prop
@@ -6621,7 +6634,7 @@ def NationalProvincialConflictTest.subsection2GroundApplies
 def NationalProvincialConflictTest.subsection3GroundApplies
     (c : NationalProvincialConflictTest) : Prop :=
   c.aimedAtPreventingUnreasonableProvincialAction ∧
-  ((c.provincialActionPrejudicesEconomicHealthOrSecurityInterests ∧
+  ((c.provincialInterestPrejudiced.isSome ∧
       c.prejudiceAffectsAnotherProvinceOrCountry) ∨
     c.provincialActionImpairsNationalEconomicPolicy)
 
