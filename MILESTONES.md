@@ -5567,3 +5567,10 @@ Chapter 13: 112 MODELLED / 0 PARTIAL. Aggregate: 742 MODELLED / 878 PARTIAL / 80
 - Section 131 passed exact-head workflow 9297 / run 52137195123: all 37 Lean targets and repository guards passed. Six numbered clauses are MODELLED, with the three-tier Acting Premier succession, Speaker endpoint, full powers and Schedule 2 oath/affirmation requirement.
 - Chapter 6 now stands at 178 MODELLED / 110 PARTIAL; numbered corpus 976 MODELLED / 603 PARTIAL; semantic register 1,017 MODELLED / 603 PARTIAL / 80 UNASSESSED. Classifications remain HISTORICAL_SOURCE_ONLY.
 - Section 132 is the next active provision. Review MEC headcount, member identity, Premier appointment/dismissal and individual allocation of powers/functions; then continue through Sections 133–138.
+
+
+## 27 December 2026 — Sections 132–138 verified; Section 139 active
+
+- Sections 132–138 passed exact-head workflow 9392 / run 52141081153: all 37 Lean targets and repository guards passed. Eighteen numbered clauses are closed and removed from the remediation queue.
+- Chapter 6 now stands at 196 MODELLED / 92 PARTIAL; numbered corpus 994 MODELLED / 585 PARTIAL; semantic register 1,035 MODELLED / 585 PARTIAL / 80 UNASSESSED. All classifications remain HISTORICAL_SOURCE_ONLY.
+- Section 139 is the next active provision, with current refinement focused on explicit executive-obligation sources, appropriate budget-intervention steps, and recipient-specific seven-day notice boundaries.
