@@ -5906,3 +5906,8 @@ Section 174's eleven numbered source records are provisionally MODELLED with dir
 ## 27 December 2026 — Section 174 close-out; Section 175 opened
 
 Section 174 passed exact-head workflow 9975 / run 52170304194 on commit `35b36d6b6880490d5f7f3c61717d835e154a4072`. All eleven numbered records are MODELLED; the full Lean build, clause-specific validator, amendment replay, canonical coverage, generated report and queue parity passed. Chapter 8 is 73 MODELLED / 51 PARTIAL. Section 175 is now the next constitutional source unit; its current text is the Seventeenth Amendment substitution in section 9.
+
+
+## 27 December 2026 — Section 175 formalisation underway
+
+Section 175 has been reconciled to the Seventeenth Amendment's section 9 substitution. The model distinguishes the President's permissive senior-court appointment power from subsection (2)'s mandatory appointment duty for other courts. The latter is triggered by the factual need for an acting appointment and requires the justice Cabinet member to appoint after consulting the senior judge. Isolated countermodels test missing recommendation, concurrence, ministerial authority and consultation. Both audit rows are provisionally MODELLED; exact-head CI remains pending.
