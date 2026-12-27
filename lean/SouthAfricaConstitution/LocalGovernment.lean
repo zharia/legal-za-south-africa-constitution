@@ -2210,6 +2210,53 @@ theorem section164_provincial_residual_legislation_requires_framework
   exact h.2.resolve_left hNotNational |>.2
 
 
+/-- Section 164 permits residual national legislation for a local-
+government matter not otherwise dealt with in the Constitution. -/
+def section164_national_residual_legislation : ResidualLocalGovernmentLegislation where
+  matterNotDealtWithInConstitution := True
+  prescribedByNationalLegislation := True
+  prescribedByProvincialLegislation := False
+  provincialLegislationWithinNationalFramework := False
+
+theorem section164_national_residual_legislation_is_authorised :
+    section164_national_residual_legislation.authorisedPrescription := by
+  simp [ResidualLocalGovernmentLegislation.authorisedPrescription,
+    section164_national_residual_legislation]
+
+/-- Provincial residual legislation is authorised only within the national
+legislative framework. -/
+def section164_provincial_residual_legislation_within_framework :
+    ResidualLocalGovernmentLegislation where
+  matterNotDealtWithInConstitution := True
+  prescribedByNationalLegislation := False
+  prescribedByProvincialLegislation := True
+  provincialLegislationWithinNationalFramework := True
+
+theorem section164_provincial_residual_legislation_within_framework_is_authorised :
+    section164_provincial_residual_legislation_within_framework.authorisedPrescription := by
+  simp [ResidualLocalGovernmentLegislation.authorisedPrescription,
+    section164_provincial_residual_legislation_within_framework]
+
+def section164_provincial_residual_legislation_outside_framework :=
+  { section164_provincial_residual_legislation_within_framework with
+    provincialLegislationWithinNationalFramework := False }
+
+theorem section164_provincial_residual_legislation_outside_framework_is_unauthorised :
+    ¬ section164_provincial_residual_legislation_outside_framework.authorisedPrescription := by
+  simp [ResidualLocalGovernmentLegislation.authorisedPrescription,
+    section164_provincial_residual_legislation_outside_framework,
+    section164_provincial_residual_legislation_within_framework]
+
+def section164_matter_already_dealt_with_in_constitution :=
+  { section164_national_residual_legislation with
+    matterNotDealtWithInConstitution := False }
+
+theorem section164_matter_already_dealt_with_in_constitution_is_unauthorised :
+    ¬ section164_matter_already_dealt_with_in_constitution.authorisedPrescription := by
+  simp [ResidualLocalGovernmentLegislation.authorisedPrescription,
+    section164_matter_already_dealt_with_in_constitution,
+    section164_national_residual_legislation]
+
 /-! ## Direct proof anchors for Sections 151–153 -/
 
 /-- Section 151(1): the municipal local-government sphere covers the whole
