@@ -10475,3 +10475,8 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 - Added an exhaustive closed catalogue for the three removal grounds and individual proof anchors for paragraphs (a), (b) and (c). Added an exact two-thirds positive removal witness, a valid serious-misconduct removal with both subsection (4) bars, an inability-ground removal where those bars do not apply, and countermodels for removal without an adopted resolution, retention of prohibited benefits/public office after serious misconduct, and below-threshold removal.
 - Added per-clause Section 130 proof requirements to the Chapter 6 validator. All seven audit rows remain PARTIAL until the strengthened model and validator pass CI; then promote them and reconcile queue, coverage, generator/report and global totals.
 - Workflow 9253 / run 52134175080 is running against the Section 130 semantic refinement. No Section 130 closure claim is made yet.
+
+
+### Section 130 Lean proof correction
+
+- Workflow 9253 / run 52134175080 found that `decide` could not synthesise a Decidable instance for the reducible exact-threshold proposition because the witness carried Prop-valued fields. Replaced it with an explicit simplification proof unfolding PremierRemovalResolution.valid and the witness in commit 9f23b54d98b4733ee5126e22780c99ab3049a3b9. A fresh exact-head build is required.
