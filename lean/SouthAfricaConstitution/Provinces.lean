@@ -404,7 +404,6 @@ structure PremierAssumptionOfOffice where
   daysAfterElection : Nat
   schedule2OathEvent : Schedule2OathEvent
   oathTakenBeforeAssumption : Prop
-  schedule2OathEvent : Option Schedule2OathEvent := none
 
 /-- Section 129 binds the Premier to the Premier/Acting Premier/Executive
 Council office category in Schedule 2 and requires the oath or affirmation
@@ -2202,6 +2201,7 @@ structure ActingPremierSuccession where
   hasPremierResponsibilitiesPowersAndFunctions : Prop
   assumesFunctions : Prop
   oathTakenBeforeAssumption : Prop
+  schedule2OathEvent : Option Schedule2OathEvent := none
 
 def ActingPremierSuccession.sourceValid
     (a : ActingPremierSuccession) : Prop :=
