@@ -119,8 +119,23 @@ def main() -> None:
             required = required_by_clause.get(row["clause_path"], set())
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: Section 184 clause {row['clause_path']} is missing its duties, power limits or annual information proof set")
+        elif row["section"] == "185":
+            if row["coverage_class"] != "MODELLED":
+                fail(f"line {line}: Section 185 must be MODELLED with the cultural-community commission's objects and powers")
+            required_by_clause = {
+                "1": {"CulturalReligiousLinguisticCommissionFunctions.compliant", "section185_three_primary_objects", "section185_respect_for_community_rights_is_primary_object", "section185_community_harmony_object_and_its_three_bases", "section185_council_recommendation_is_legislation_bounded", "section185_free_association_is_a_distinct_primary_basis"},
+                "1.1": {"section185_respect_for_community_rights_is_primary_object"},
+                "1.2": {"section185_community_harmony_object_and_its_three_bases", "section185_free_association_is_a_distinct_primary_basis"},
+                "1.3": {"section185_council_recommendation_is_legislation_bounded"},
+                "2": {"CulturalReligiousLinguisticCommissionFunctions.compliant", "section185_powers_need_not_be_exercised_in_every_matter", "section185_power_does_not_compel_exercise", "section185_powers_require_national_legislative_regulation", "section185_powers_must_be_necessary_for_primary_objects"},
+                "3": {"CulturalCommunityCommissionAdditionalPowers.valid", "section185_report_to_human_rights_commission_is_conditional", "section185_reporting_power_need_not_be_exercised", "section185_report_outside_commission_powers_is_invalid"},
+                "4": {"CulturalReligiousLinguisticCommissionFunctions.additionalPowersRule", "section185_additional_statutory_powers"},
+            }
+            required = required_by_clause.get(row["clause_path"], set())
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 185 clause {row['clause_path']} is missing its object, power or conditional referral proof set")
         elif row["coverage_class"] != "PARTIAL":
-            fail(f"line {line}: Chapter 9 records after Section 184 must remain PARTIAL until their own clause review")
+            fail(f"line {line}: Chapter 9 records after Section 185 must remain PARTIAL until their own clause review")
         if row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
             fail(f"line {line}: audit must not claim current-law currency")
         if not row["operative_rule_assessment"].strip() or not row["unresolved_gap"].strip():
@@ -134,7 +149,7 @@ def main() -> None:
 
     if seen != set(index_by_key):
         fail("audit does not cover the exact indexed Chapter 9 clause set")
-    print("Validated all 84 Chapter 9 clauses: 30 modelled, 54 partial; historical-source-only.")
+    print("Validated all 84 Chapter 9 clauses: 37 modelled, 47 partial; historical-source-only.")
 
 
 if __name__ == "__main__":
