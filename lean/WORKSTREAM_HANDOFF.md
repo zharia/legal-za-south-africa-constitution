@@ -2615,3 +2615,12 @@ This entry supersedes the earlier Section 130 pending-CI notes.
 - Canonical audit, remediation queue, source register and generator/checker baselines are synchronised. Current totals: Chapter 7 16 MODELLED / 87 PARTIAL; Chapter 6 288/0; numbered corpus 1,042 MODELLED / 537 PARTIAL; semantic register 1,143 MODELLED / 477 PARTIAL / 80 UNASSESSED; Chapters 5–13 retain 430 PARTIAL numbered clauses.
 - Exact-head CI is required before verified closure. Section 155 is next: formalise national establishment legislation, category thresholds, the independent municipal-boundary authority, B/C powers division, equitable/sustainable service provision, provincial establishment and provincial monitoring/capacity development as distinct duties.
 - Continue directly on `master`; no branches or PRs. Preserve `HISTORICAL_SOURCE_ONLY` and the Section 146 missing-heading defect.
+
+
+## 27 December 2026 — Section 155 close-out candidate; Section 156 next
+
+- Section 155's 15 numbered records are MODELLED. Category A/B/C definitions have individual positive witnesses and invalid countermodels. The national/provincial establishment framework has a positive witness and independent omission countermodels for its ten distinct requirements.
+- Section 155(3)(c) preserves the section 229 qualification and the permissive (not mandatory) character of differing B/C allocations. Section 155(7) preserves its permissive regulatory competence, Schedule 4/5 scope, effective-performance purpose, municipal executive-authority object and national section 44 qualification.
+- Chapter 7 now stands at 31 MODELLED / 72 PARTIAL. Chapter 6 remains 288/0. Global semantic totals: 1,158 MODELLED / 462 PARTIAL / 80 UNASSESSED; numbered corpus: 1,117 MODELLED / 462 PARTIAL. Chapters 5–13 retain 415 PARTIAL numbered clauses.
+- Exact-head CI is mandatory before verified closure. Section 156 is next: distinguish municipal competence bases, municipal by-law authority, conflict consequences, and the three cumulative conditions that trigger the national/provincial assignment duty and agreement.
+- Continue directly on `master`; no branches or PRs. Preserve `HISTORICAL_SOURCE_ONLY` and the Section 146 missing-heading defect.
