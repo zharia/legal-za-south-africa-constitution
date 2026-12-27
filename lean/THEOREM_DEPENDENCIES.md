@@ -3193,3 +3193,23 @@ judicial-remuneration protection. Section 176(2)'s statutory discharge
 reference is represented as a bounded dependency; the external Act is not
 researched in this workstream. The Sixth Amendment substitution is the
 current constitutional wording for section 176(1).
+
+
+## Section 177 — removal and suspension of judges
+
+- `section177_incapacity_ground_is_sufficient`
+- `section177_gross_incompetence_ground_is_sufficient`
+- `section177_gross_misconduct_ground_is_sufficient`
+- `section177_removal_without_any_jsc_ground_is_invalid`
+- `section177_two_thirds_boundary_is_sufficient`
+- `section177_below_two_thirds_is_insufficient`
+- `section177_president_must_remove_after_resolution`
+- `section177_resolution_without_presidential_removal_is_invalid`
+- `section177_suspension_requires_jsc_procedure_and_advice`
+- `section177_suspension_without_jsc_advice_is_invalid`
+- `section177_suspension_without_pending_procedure_is_invalid`
+
+The model distinguishes the three alternative JSC findings, the two-thirds
+vote of the full National Assembly membership, the President's mandatory
+removal duty after a qualifying resolution, and the separate discretionary
+suspension route requiring both a pending procedure and JSC advice.
