@@ -240,6 +240,19 @@ def main() -> None:
             required = required_by_clause.get(row["clause_path"], set())
             if not required.issubset(set(declarations)):
                 fail(f"Section 176 clause {row['clause_path']} is missing its term, statutory-discharge or non-reduction proof set")
+        elif row["section"] == "177":
+            if row["coverage_class"] != "MODELLED":
+                fail("Section 177 must carry JSC grounds, two-thirds threshold, mandatory removal and suspension proofs")
+            required_by_clause = {
+                "1": {"JudicialRemoval.valid", "section177_removal_requires_one_jsc_ground_and_two_thirds", "section177_president_cannot_remove_without_constitutional_predicates", "section177_removal_without_any_jsc_ground_is_invalid", "section177_president_must_remove_after_resolution", "section177_resolution_without_presidential_removal_is_invalid"},
+                "1.1": {"section177_incapacity_ground_is_sufficient", "section177_gross_incompetence_ground_is_sufficient", "section177_gross_misconduct_ground_is_sufficient", "section177_removal_without_any_jsc_ground_is_invalid"},
+                "1.2": {"section177_two_thirds_boundary_is_sufficient", "section177_below_two_thirds_is_insufficient", "section177_zero_member_assembly_removal_is_invalid"},
+                "2": {"section177_president_must_remove_after_resolution", "section177_resolution_without_presidential_removal_is_invalid"},
+                "3": {"section177_suspension_requires_jsc_procedure_and_advice", "section177_advice_does_not_compel_suspension", "section177_suspension_is_permitted_during_jsc_procedure", "section177_suspension_without_jsc_advice_is_invalid", "section177_suspension_without_pending_procedure_is_invalid"},
+            }
+            required = required_by_clause.get(row["clause_path"], set())
+            if not required.issubset(set(declarations)):
+                fail(f"Section 177 clause {row['clause_path']} is missing its removal-ground, vote-threshold or suspension proof set")
         elif row["coverage_class"] != "PARTIAL":
             fail("Later Chapter 8 records must remain PARTIAL until doctrinal review")
         if row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
