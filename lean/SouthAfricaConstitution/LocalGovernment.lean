@@ -1985,6 +1985,82 @@ theorem section163_requires_all_three_participation_procedures
       o.section221ProcessParticipationProcedureDetermined := by
   exact ⟨h.2.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2⟩
 
+/-- A compliant section 163 national Act is enacted under section 76,
+recognises both levels of organised local government, and determines all
+three constitutionally listed participation procedures. -/
+def section163_compliant_organised_local_government :
+    OrganisedLocalGovernment where
+  nationalActEnacted := True
+  section76ProcedureFollowed := True
+  nationalAndProvincialMunicipalOrganisationsRecognised := True
+  consultationProcedureDetermined := True
+  ncopRepresentativeDesignationProcedureDetermined := True
+  section221ProcessParticipationProcedureDetermined := True
+
+theorem section163_compliant_organised_local_government_is_valid :
+    section163_compliant_organised_local_government.valid := by
+  simp [OrganisedLocalGovernment.valid,
+    section163_compliant_organised_local_government]
+
+def section163_no_national_act :=
+  { section163_compliant_organised_local_government with
+    nationalActEnacted := False }
+
+theorem section163_no_national_act_is_invalid :
+    ¬ section163_no_national_act.valid := by
+  simp [OrganisedLocalGovernment.valid, section163_no_national_act,
+    section163_compliant_organised_local_government]
+
+def section163_act_not_enacted_under_section76 :=
+  { section163_compliant_organised_local_government with
+    section76ProcedureFollowed := False }
+
+theorem section163_act_not_enacted_under_section76_is_invalid :
+    ¬ section163_act_not_enacted_under_section76.valid := by
+  simp [OrganisedLocalGovernment.valid,
+    section163_act_not_enacted_under_section76,
+    section163_compliant_organised_local_government]
+
+def section163_organisations_not_recognised :=
+  { section163_compliant_organised_local_government with
+    nationalAndProvincialMunicipalOrganisationsRecognised := False }
+
+theorem section163_organisations_not_recognised_is_invalid :
+    ¬ section163_organisations_not_recognised.valid := by
+  simp [OrganisedLocalGovernment.valid,
+    section163_organisations_not_recognised,
+    section163_compliant_organised_local_government]
+
+def section163_consultation_procedure_omitted :=
+  { section163_compliant_organised_local_government with
+    consultationProcedureDetermined := False }
+
+theorem section163_consultation_procedure_omitted_is_invalid :
+    ¬ section163_consultation_procedure_omitted.valid := by
+  simp [OrganisedLocalGovernment.valid,
+    section163_consultation_procedure_omitted,
+    section163_compliant_organised_local_government]
+
+def section163_ncop_designation_procedure_omitted :=
+  { section163_compliant_organised_local_government with
+    ncopRepresentativeDesignationProcedureDetermined := False }
+
+theorem section163_ncop_designation_procedure_omitted_is_invalid :
+    ¬ section163_ncop_designation_procedure_omitted.valid := by
+  simp [OrganisedLocalGovernment.valid,
+    section163_ncop_designation_procedure_omitted,
+    section163_compliant_organised_local_government]
+
+def section163_section221_procedure_omitted :=
+  { section163_compliant_organised_local_government with
+    section221ProcessParticipationProcedureDetermined := False }
+
+theorem section163_section221_procedure_omitted_is_invalid :
+    ¬ section163_section221_procedure_omitted.valid := by
+  simp [OrganisedLocalGovernment.valid,
+    section163_section221_procedure_omitted,
+    section163_compliant_organised_local_government]
+
 /-- Section 161 is permissive at constitutional level. Read with
 section 28 of the Local Government: Municipal Structures Act 117 of 1998,
 however, provincial legislation must provide at least the statutory minimum
