@@ -367,6 +367,7 @@ def main() -> None:
             required = {"section135_each_mec_must_take_oath_before_performing_functions",
                         "section135_each_started_mec_has_a_valid_office_matched_schedule2_event",
                         "section135_valid_mec_schedule2_oath_event_is_valid",
+                        "section135_valid_mec_schedule2_affirmation_event_is_valid",
                         "section135_mec_not_yet_started_functions_is_valid",
                         "section135_mec_begins_without_oath_is_invalid",
                         "section135_mec_oath_event_wrong_authority_is_invalid",
