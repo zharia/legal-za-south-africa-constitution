@@ -5760,12 +5760,6 @@ theorem twelfth_amendment_preserves_split_commencement
     c.section103Subsection3EffectiveDate = 20051223 ∧
     c.remainderOfActEffectiveDate = 20060301 := h
 
-/-- Section 106(1): eligibility begins with citizenship and qualification
-to vote for the National Assembly (not qualification to be an Assembly
-member). Each exclusion is represented separately, including both limbs of
-the paid-state-service trigger, its two exceptions, the three incompatible
-memberships, and the temporal and procedural elements of the criminal
-disqualification. -/
 /--
 A source-faithful refinement of the criminal disqualification in
 Constitution section 106(1)(e). The numeric sentence length is kept explicit
@@ -5841,6 +5835,12 @@ theorem section106_five_year_boundary_ends_disqualification :
     section106_disqualification_ends_at_five_years,
     section106_criminal_record_base]
 
+/-- Section 106(1): eligibility begins with citizenship and qualification
+to vote for the National Assembly (not qualification to be an Assembly
+member). Each exclusion is represented separately, including both limbs of
+the paid-state-service trigger, its two exceptions, the three incompatible
+memberships, and the temporal and procedural elements of the criminal
+disqualification. -/
 structure ProvincialLegislatureMembership where
   citizenAndQualifiedToVoteForNationalAssembly : Prop
   appointedByState : Prop
