@@ -11141,3 +11141,9 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 - The model includes constitutional-matter and non-constitutional positive witnesses; countermodels for direct Constitutional Court agreement, similar-status statutory assignment and other-matter assignment elsewhere; a complete Division witness with no deputy and a second with a deputy; and independent omission countermodels for each statutory Division requirement.
 - All 12 Section 169 canonical coverage records are MODELLED; all 12 remediation queue rows are removed. Provisional totals: Chapter 8 52 MODELLED / 72 PARTIAL; numbered corpus 1,241 MODELLED / 338 PARTIAL; semantic register 1,282 MODELLED / 338 PARTIAL / 80 UNASSESSED.
 - Integrated workflow 9886 compiled all 37 Lean targets and passed the Chapter 8 validator at 52/72. It failed only because COVERAGE_REPORT.md had not yet been regenerated. The exact generator output is now installed in commit 1217037b46763f46a8bf2472fc1f5e081d485090; a fresh exact-head run remains required.
+
+
+### Section 169 exact-head verification passed; Section 170 opened
+
+- Section 169 passed exact-head workflow 9891 / run 52166244297 on commit eb0e6c49227d474b6829ee5efc6f0730995a167d. All 37 Lean targets compiled; Chapter 8 validated 52 MODELLED / 72 PARTIAL; the generated register/report were reproducible; global totals were 1,282 MODELLED / 338 PARTIAL / 80 UNASSESSED; remediation queue parity passed at 338 PARTIAL.
+- Section 169 is closed at clause level. Section 170 is next, but is an unnumbered operative-text provision, not a numbered audit row. Its existing semantic coverage record is MODELLED; the next work is to strengthen its source-bounded proof witnesses and explicit evidence trace without inventing numbered subclauses.
