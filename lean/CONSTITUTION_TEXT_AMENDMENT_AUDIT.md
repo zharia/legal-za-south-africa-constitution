@@ -27,7 +27,7 @@ The repository has a substantial historical source and model foundation, but the
 - The corpus is deliberately immutable under its current manifest. It must not be silently rewritten to resemble a later consolidated text.
 - The source inventory records 243 section-heading records, 1,700 clause/text records, 124 unnumbered spans, and a separate 11-record Preamble audit. The Chapter 2 numbered-clause audit contains 239 records; the remediation queue is maintained at exact parity with its numbered audit.
 - Six source-heading defects remain explicitly recorded: section 36 is mislabelled as section 26; section 52 is labelled 53; and the headings for sections 95, 146 and 226 omit their numbers; section 192 is labelled 193. These are transcription/indexing defects, not amendment effects. The pinned source files remain unchanged.
-- The amendment replay contains 101 discrete effects across eighteen enacted Constitutional Amendment Acts. The replay is an event history; it is not, by itself, proof that every provision's final text has been reconstructed from the complete sequence of amendments.
+- The amendment replay contains 103 discrete effects across eighteen enacted Constitutional Amendment Acts. The replay is an event history; it is not, by itself, proof that every provision's final text has been reconstructed from the complete sequence of amendments.
 
 ## Eighteenth Amendment — source facts and open commencement record
 
@@ -67,7 +67,7 @@ The current register records eighteen enacted constitutional amendment instrumen
 - [ ] Determine the precise source status of every official-language version used by the project; do not assume that an English text file is a verified translation of every other version.
 
 ### B. Complete the chronological textual replay
-- [ ] For each of the 101 replay effects, verify the exact amending section and exact constitutional target (section, subsection, paragraph, schedule item or annexure); separate concordances cover A03/A12, A04/A05, A06–A11 and A18, and the A01–A12 declaration-reference pass is recorded in `AMENDMENT_A01_A12_LINEAGE_RECONCILIATION.md`.
+- [ ] For each of the 103 replay effects, verify the exact amending section and exact constitutional target (section, subsection, paragraph, schedule item or annexure); separate concordances cover A03/A12, A04/A05, A06–A11 and A18, and the A01–A12 declaration-reference pass is recorded in `AMENDMENT_A01_A12_LINEAGE_RECONCILIATION.md`.
 - [ ] Reconstruct each target's text in chronological order, including interactions where a later Act amends, deletes, renumbers or repeals an earlier amendment's target; the Third-to-Twelfth chain for ss 155 and 157 is documented.
 - [ ] Verify all commencement clauses and proclamations, including staggered dates and any provisions commencing on publication.
 - [ ] Extract and model express transitional, savings, validation, repeal and consequential provisions from each Amendment Act; the Sixth Amendment's Schedule 6 item 16(7) and Eighth Amendment Schedule 6A item 7 are now identified as separate transition records.
