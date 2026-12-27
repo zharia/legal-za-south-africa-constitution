@@ -983,6 +983,7 @@ structure Section91Cabinet where
   presidentIsCabinetHead : Prop
   presidentIsCabinetMember : Prop
   deputyPresidentIsCabinetMember : Prop
+  ministersAreCabinetMembers : Prop
   presidentAppointsDeputyPresident : Prop
   presidentAppointsMinisters : Prop
   presidentAssignsDeputyPresidentPowersAndFunctions : Prop
@@ -990,16 +991,18 @@ structure Section91Cabinet where
   presidentMayDismissDeputyPresident : Prop
   presidentMayDismissMinisters : Prop
   deputyPresidentSelectedFromAssembly : Prop
+  presidentAppointsLeaderOfGovernmentBusiness : Prop
+  leaderOfGovernmentBusinessIsCabinetMember : Prop
+  deputyPresidentAssistsPresidentInGovernmentFunctions : Prop
   totalMinistersAppointed : Nat
   ministersSelectedFromAssembly : Nat
   ministersSelectedFromOutsideAssembly : Nat
-  leaderOfGovernmentBusinessIsCabinetMember : Prop
-  deputyPresidentAssistsPresidentInGovernmentFunctions : Prop
 
 def Section91Cabinet.valid (c : Section91Cabinet) : Prop :=
   c.presidentIsCabinetHead ∧
   c.presidentIsCabinetMember ∧
   c.deputyPresidentIsCabinetMember ∧
+  c.ministersAreCabinetMembers ∧
   c.presidentAppointsDeputyPresident ∧
   c.presidentAppointsMinisters ∧
   c.presidentAssignsDeputyPresidentPowersAndFunctions ∧
@@ -1007,19 +1010,25 @@ def Section91Cabinet.valid (c : Section91Cabinet) : Prop :=
   c.presidentMayDismissDeputyPresident ∧
   c.presidentMayDismissMinisters ∧
   c.deputyPresidentSelectedFromAssembly ∧
+  c.presidentAppointsLeaderOfGovernmentBusiness ∧
   c.leaderOfGovernmentBusinessIsCabinetMember ∧
   c.deputyPresidentAssistsPresidentInGovernmentFunctions ∧
   c.totalMinistersAppointed =
     c.ministersSelectedFromAssembly + c.ministersSelectedFromOutsideAssembly ∧
   c.ministersSelectedFromOutsideAssembly ≤ 2
 
-/-- The Cabinet includes the President and Deputy President independently
-of the Minister count. -/
+/-- The Cabinet consists of the President, Deputy President and Ministers;
+membership of each category is represented explicitly. -/
 theorem section91_cabinet_membership_is_explicit
     (c : Section91Cabinet) (h : c.valid) :
     c.presidentIsCabinetHead ∧ c.presidentIsCabinetMember ∧
-      c.deputyPresidentIsCabinetMember :=
-  ⟨h.1, h.2.1, h.2.2.1⟩
+      c.deputyPresidentIsCabinetMember ∧ c.ministersAreCabinetMembers := by
+  rcases h with ⟨hHead, hPresident, hDeputy, hMinisters, ..⟩
+  exact ⟨hHead, hPresident, hDeputy, hMinisters⟩
+
+theorem section91_ministers_are_cabinet_members
+    (c : Section91Cabinet) (h : c.valid) :
+    c.ministersAreCabinetMembers := h.2.2.2.2
 
 /-- Appointment and assignment of powers/functions are distinct
 constitutional acts and are each represented explicitly. -/
@@ -1028,19 +1037,20 @@ theorem section91_presidential_appointment_and_assignment_are_distinct
     c.presidentAppointsDeputyPresident ∧
       c.presidentAppointsMinisters ∧
       c.presidentAssignsDeputyPresidentPowersAndFunctions ∧
-      c.presidentAssignsMinisterPowersAndFunctions :=
-  ⟨h.2.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2.1,
-    h.2.2.2.2.2.2.1⟩
+      c.presidentAssignsMinisterPowersAndFunctions := by
+  rcases h with ⟨_, _, _, _, hDeputyAppointment, hMinisterAppointment,
+    hDeputyAssignment, hMinisterAssignment, ..⟩
+  exact ⟨hDeputyAppointment, hMinisterAppointment,
+    hDeputyAssignment, hMinisterAssignment⟩
 
 /-- The Deputy President's Assembly-membership condition is a separate
 predicate; no corresponding Assembly-membership condition is imposed on
 Ministers selected from outside the Assembly. -/
 theorem section91_deputy_president_eligibility_is_separate
     (c : Section91Cabinet) (h : c.valid) :
-    c.deputyPresidentSelectedFromAssembly :=
-  by
-    rcases h with ⟨_, _, _, _, _, _, _, _, _, hEligible, _, _, _, _⟩
-    exact hEligible
+    c.deputyPresidentSelectedFromAssembly := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, hEligible, ..⟩
+  exact hEligible
 
 /-- The Constitution supplies no numerical ceiling for Ministers selected
 from the Assembly: for every natural number n there is a valid model with
@@ -1050,6 +1060,7 @@ def section91_unbounded_assembly_minister_witness
   presidentIsCabinetHead := True
   presidentIsCabinetMember := True
   deputyPresidentIsCabinetMember := True
+  ministersAreCabinetMembers := True
   presidentAppointsDeputyPresident := True
   presidentAppointsMinisters := True
   presidentAssignsDeputyPresidentPowersAndFunctions := True
@@ -1057,11 +1068,12 @@ def section91_unbounded_assembly_minister_witness
   presidentMayDismissDeputyPresident := True
   presidentMayDismissMinisters := True
   deputyPresidentSelectedFromAssembly := True
+  presidentAppointsLeaderOfGovernmentBusiness := True
+  leaderOfGovernmentBusinessIsCabinetMember := True
+  deputyPresidentAssistsPresidentInGovernmentFunctions := True
   totalMinistersAppointed := n
   ministersSelectedFromAssembly := n
   ministersSelectedFromOutsideAssembly := 0
-  leaderOfGovernmentBusinessIsCabinetMember := True
-  deputyPresidentAssistsPresidentInGovernmentFunctions := True
 
 theorem section91_any_assembly_minister_count_is_permitted
     (n : Nat) :
@@ -1100,7 +1112,7 @@ theorem section91_minister_count_is_partitioned
     (c : Section91Cabinet) (h : c.valid) :
     c.totalMinistersAppointed =
       c.ministersSelectedFromAssembly + c.ministersSelectedFromOutsideAssembly := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, hCount, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, hCount, _⟩
   exact hCount
 
 /-- Presidential authority to dismiss the Deputy President and Ministers
@@ -1108,18 +1120,50 @@ is represented independently from appointment and assignment. -/
 theorem section91_presidential_dismissal_authority_is_explicit
     (c : Section91Cabinet) (h : c.valid) :
     c.presidentMayDismissDeputyPresident ∧ c.presidentMayDismissMinisters := by
-  rcases h with ⟨_, _, _, _, _, _, _, hDeputy, hMinisters, _, _, _, _, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, hDeputy, hMinisters, ..⟩
   exact ⟨hDeputy, hMinisters⟩
 
+/-- The President must appoint the leader of government business, and that
+appointee must be a member of Cabinet. -/
+theorem section91_leader_of_government_business_is_presidentially_appointed_cabinet_member
+    (c : Section91Cabinet) (h : c.valid) :
+    c.presidentAppointsLeaderOfGovernmentBusiness ∧
+      c.leaderOfGovernmentBusinessIsCabinetMember := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, hAppointment, hMember, ..⟩
+  exact ⟨hAppointment, hMember⟩
+
+theorem section91_president_appoints_leader_of_government_business
+    (c : Section91Cabinet) (h : c.valid) :
+    c.presidentAppointsLeaderOfGovernmentBusiness := h.2.2.2.2.2.2.2.2.2.2.2.1
+
 /-- Appointment of the leader of government business is constrained to a
-Cabinet member; the predicate does not incorrectly require the appointee
-to be a Minister rather than the Deputy President or another Cabinet member. -/
+Cabinet member; it need not be a Minister rather than the Deputy President
+or another Cabinet member. -/
 theorem section91_leader_of_government_business_is_cabinet_member
     (c : Section91Cabinet) (h : c.valid) :
-    c.leaderOfGovernmentBusinessIsCabinetMember :=
-  by
-    rcases h with ⟨_, _, _, _, _, _, _, _, _, _, hLeader, _, _, _⟩
-    exact hLeader
+    c.leaderOfGovernmentBusinessIsCabinetMember := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, hMember, ..⟩
+  exact hMember
+
+def section91_ministers_not_in_cabinet_countermodel : Section91Cabinet :=
+  { section91_unbounded_assembly_minister_witness 0 with
+    ministersAreCabinetMembers := False }
+
+theorem section91_ministers_must_be_cabinet_members :
+    ¬ section91_ministers_not_in_cabinet_countermodel.valid := by
+  simp [Section91Cabinet.valid,
+    section91_ministers_not_in_cabinet_countermodel,
+    section91_unbounded_assembly_minister_witness]
+
+def section91_leader_not_presidentially_appointed_countermodel : Section91Cabinet :=
+  { section91_unbounded_assembly_minister_witness 0 with
+    presidentAppointsLeaderOfGovernmentBusiness := False }
+
+theorem section91_leader_must_be_appointed_by_president :
+    ¬ section91_leader_not_presidentially_appointed_countermodel.valid := by
+  simp [Section91Cabinet.valid,
+    section91_leader_not_presidentially_appointed_countermodel,
+    section91_unbounded_assembly_minister_witness]
 
 /-- Section 92: assignments, Cabinet accountability, constitutional
 conduct and full/regular reporting are represented as distinct obligations. -/
