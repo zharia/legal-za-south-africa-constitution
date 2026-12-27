@@ -9957,3 +9957,11 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - Promoted both numbered Section 224 clauses to MODELLED and synchronised the Chapter 13 audit, remediation queue, canonical coverage register, coverage generator and generated report. The records remain HISTORICAL_SOURCE_ONLY; the model does not prescribe monetary-policy instruments, quantify growth or establish actual practice.
 - Chapter 13 now has 76 MODELLED / 36 PARTIAL numbered clauses. Aggregate coverage is 706 MODELLED / 914 PARTIAL / 80 UNASSESSED across 1,700 canonical records; 665 of 1,579 numbered clauses are MODELLED.
 - Next canonical target: Section 225 (Reserve Bank powers and functions). Exact-head CI remains pending.
+
+## 27 December 2026 — Section 225 Reserve Bank powers and functions
+
+- Strengthened the Section 225 model so it expressly covers both the powers and the functions of the South African Reserve Bank, rather than describing only the exercise of powers.
+- The model keeps three cumulative requirements distinct: powers/functions are determined by an Act of Parliament; they are those customarily exercised and performed by central banks; and their exercise/performance is subject to conditions prescribed under that Act.
+- Added a positive witness, a theorem projecting all three requirements, and separate countermodels for missing parliamentary determination, non-customary scope, and unconditioned exercise/performance.
+- Updated unnumbered-source reconciliation U103 with the complete theorem inventory. This is source-bounded model completion only; statutory content, later amendment currency, interpretation of customary central-bank functions and factual practice remain external.
+- Next canonical target: Section 226 (Provincial Revenue Funds). Sections 223–225 now have explicit source-bounded models; Section 226's current model and clause audit remain PARTIAL and require clause-by-clause work. Exact-head CI is pending.
