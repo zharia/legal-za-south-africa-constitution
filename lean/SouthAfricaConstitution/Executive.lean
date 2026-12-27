@@ -5284,6 +5284,141 @@ theorem section101_inaccessible_existing_subordinate_instrument_is_invalid :
   simp [PresidentialDecisionForm.compliant,
     section101_inaccessible_existing_subordinate_instrument]
 
+/-- Positive witness: a presidential decision satisfying both writing
+triggers and the assigned-function countersignature condition, together
+with a publicly accessible subordinate instrument that meets enacted
+tabling and approval requirements. -/
+def section101_compliant_presidential_decision :
+    PresidentialDecisionForm where
+  takenUnderLegislation := True
+  hasLegalConsequences := True
+  decisionInWriting := True
+  concernsFunctionAssignedToOtherCabinetMember := True
+  countersignedByAssignedCabinetMember := True
+  subordinateInstrumentsExist := True
+  subordinateInstrumentsPubliclyAccessible := True
+  legislationSpecifiesTablingRequirements := True
+  subordinateInstrumentsTabledAsRequired := True
+  legislationSpecifiesApprovalRequirements := True
+  subordinateInstrumentsApprovedAsRequired := True
+
+theorem section101_compliant_presidential_decision_is_compliant :
+    section101_compliant_presidential_decision.compliant := by
+  simp [PresidentialDecisionForm.compliant,
+    section101_compliant_presidential_decision]
+
+/-- Countermodel: a decision taken in terms of legislation cannot be
+unwritten, even if it has no other trigger. -/
+def section101_unwritten_statutory_decision :
+    PresidentialDecisionForm :=
+  { section101_compliant_presidential_decision with
+    hasLegalConsequences := False
+    decisionInWriting := False }
+
+theorem section101_unwritten_statutory_decision_is_invalid :
+    ¬ section101_unwritten_statutory_decision.compliant := by
+  simp [PresidentialDecisionForm.compliant,
+    section101_unwritten_statutory_decision,
+    section101_compliant_presidential_decision]
+
+/-- Countermodel: a decision with legal consequences must be written
+even when it is not taken in terms of legislation. -/
+def section101_unwritten_legal_consequence_decision :
+    PresidentialDecisionForm :=
+  { section101_compliant_presidential_decision with
+    takenUnderLegislation := False
+    decisionInWriting := False }
+
+theorem section101_unwritten_legal_consequence_decision_is_invalid :
+    ¬ section101_unwritten_legal_consequence_decision.compliant := by
+  simp [PresidentialDecisionForm.compliant,
+    section101_unwritten_legal_consequence_decision,
+    section101_compliant_presidential_decision]
+
+/-- Countermodel: a decision concerning a function assigned to another
+Cabinet member requires that member's countersignature. -/
+def section101_assigned_function_without_countersignature :
+    PresidentialDecisionForm :=
+  { section101_compliant_presidential_decision with
+    countersignedByAssignedCabinetMember := False }
+
+theorem section101_assigned_function_without_countersignature_is_invalid :
+    ¬ section101_assigned_function_without_countersignature.compliant := by
+  simp [PresidentialDecisionForm.compliant,
+    section101_assigned_function_without_countersignature,
+    section101_compliant_presidential_decision]
+
+/-- Countermodel: an existing subordinate instrument must be tabled
+where national legislation specifies a tabling requirement. -/
+def section101_instrument_not_tabled_when_required :
+    PresidentialDecisionForm :=
+  { section101_compliant_presidential_decision with
+    subordinateInstrumentsTabledAsRequired := False }
+
+theorem section101_instrument_not_tabled_when_required_is_invalid :
+    ¬ section101_instrument_not_tabled_when_required.compliant := by
+  simp [PresidentialDecisionForm.compliant,
+    section101_instrument_not_tabled_when_required,
+    section101_compliant_presidential_decision]
+
+/-- Countermodel: an existing subordinate instrument must be approved
+where national legislation specifies an approval requirement. -/
+def section101_instrument_not_approved_when_required :
+    PresidentialDecisionForm :=
+  { section101_compliant_presidential_decision with
+    subordinateInstrumentsApprovedAsRequired := False }
+
+theorem section101_instrument_not_approved_when_required_is_invalid :
+    ¬ section101_instrument_not_approved_when_required.compliant := by
+  simp [PresidentialDecisionForm.compliant,
+    section101_instrument_not_approved_when_required,
+    section101_compliant_presidential_decision]
+
+/-- Where national legislation has specified neither tabling nor
+approval requirements, section 101(4) imposes neither conditional duty. -/
+def section101_no_optional_tabulation_or_approval_rules :
+    PresidentialDecisionForm :=
+  { section101_compliant_presidential_decision with
+    legislationSpecifiesTablingRequirements := False
+    subordinateInstrumentsTabledAsRequired := False
+    legislationSpecifiesApprovalRequirements := False
+    subordinateInstrumentsApprovedAsRequired := False }
+
+theorem section101_no_optional_tabulation_or_approval_rules_is_compliant :
+    section101_no_optional_tabulation_or_approval_rules.compliant := by
+  simp [PresidentialDecisionForm.compliant,
+    section101_no_optional_tabulation_or_approval_rules,
+    section101_compliant_presidential_decision]
+
+/-- The writing duty does not arise where neither statutory basis nor
+legal consequences is present. -/
+def section101_decision_without_either_writing_trigger :
+    PresidentialDecisionForm :=
+  { section101_compliant_presidential_decision with
+    takenUnderLegislation := False
+    hasLegalConsequences := False
+    decisionInWriting := False }
+
+theorem section101_decision_without_either_writing_trigger_is_compliant :
+    section101_decision_without_either_writing_trigger.compliant := by
+  simp [PresidentialDecisionForm.compliant,
+    section101_decision_without_either_writing_trigger,
+    section101_compliant_presidential_decision]
+
+/-- The countersignature condition is not triggered for a decision that
+does not concern a function assigned to another Cabinet member. -/
+def section101_unassigned_function_decision_without_countersignature :
+    PresidentialDecisionForm :=
+  { section101_compliant_presidential_decision with
+    concernsFunctionAssignedToOtherCabinetMember := False
+    countersignedByAssignedCabinetMember := False }
+
+theorem section101_unassigned_function_decision_without_countersignature_is_compliant :
+    section101_unassigned_function_decision_without_countersignature.compliant := by
+  simp [PresidentialDecisionForm.compliant,
+    section101_unassigned_function_decision_without_countersignature,
+    section101_compliant_presidential_decision]
+
 /-- Section 102: the supporting vote cannot exceed the Assembly membership and must exceed one half of all members. -/
 theorem section102_no_confidence_requires_bounded_absolute_majority
     (m : NationalExecutiveNoConfidence) (h : m.valid) :
