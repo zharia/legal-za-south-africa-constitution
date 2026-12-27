@@ -2000,3 +2000,11 @@ The six audit records, remediation entries and canonical source-index rows are s
 Current aggregate: 720 MODELLED, 900 PARTIAL and 80 UNASSESSED across 1,700 clause/text records. Of 1,579 numbered clauses, 679 are MODELLED and 900 PARTIAL. Chapter 13 is 90 MODELLED / 22 PARTIAL. The coverage generator's expected counts, generated report, formalisation status and golden-path summary have been updated. Next sequential target: Section 228.
 
 The Revenue Fund withdrawal correction in Sections 213 and 226 is also in Finance.lean: withdrawal-route constraints are conditional on an actual withdrawal. Exact-head integrated CI for the current documentation/coverage head is pending; do not claim verification until it passes.
+
+## 27 December 2026 — Section 228 close-out and current frontier
+
+Section 228's six numbered clauses are now MODELLED at source-bounded textual scope. The model separates provincial own-tax exclusions from surcharge-base exclusions; conditions surcharge eligibility on a nationally imposed base; makes actual exercise optional; separates all three prejudice restrictions; and models the mandatory national Act framework with conditional prior consideration of FFC recommendations. Positive and negative witnesses cover each boundary, including universal rejection of all enumerated prohibited categories.
+
+The six audit rows, remediation entries and canonical source-index rows are synchronised. All six remain HISTORICAL_SOURCE_ONLY and remediation remains OPEN for the operative Act, FFC recommendations, economic evidence, current-law review and independent legal review.
+
+Current aggregate: 726 MODELLED, 894 PARTIAL and 80 UNASSESSED across 1,700 clause/text records. Of 1,579 numbered clauses, 685 are MODELLED and 894 PARTIAL. Chapter 13 is 96 MODELLED / 16 PARTIAL. The generated coverage report and chapter generator have been updated; the exact-head integrated workflow for the latest documentation head is still required. Next sequential target: Section 229.
