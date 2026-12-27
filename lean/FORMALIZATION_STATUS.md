@@ -14,14 +14,14 @@ Out of scope: every other Act, regulation, proclamation, notice, erratum, subord
 
 ## Latest verified baseline
 
-Section 180 has been provisionally modelled and the Chapter 8 validator confirms 124/124 MODELLED records. Exact-head acceptance of the updated global coverage report remains pending.
+Sections 165–180 are closed at Chapter 8 numbered-clause level. Chapter 9 Sections 181–194 now have 84/84 numbered records provisionally MODELLED, with the four unnumbered operative provisions (Sections 183, 189, 191 and 192) reconciled separately. Exact-head CI for the latest Section 193 proof repairs and complete Chapter 9 guard set is pending.
 
-- Canonical semantic inventory: **1,700 records — 1,354 MODELLED, 266 PARTIAL, 80 UNASSESSED**.
-- Numbered clause inventory: **1,579 records — 1,313 MODELLED, 266 PARTIAL**.
+- Canonical semantic inventory: **1,700 records — 1,438 MODELLED, 182 PARTIAL, 80 UNASSESSED**.
+- Numbered clause inventory: **1,579 records — 1,352 MODELLED, 227 PARTIAL**.
 - Unnumbered source register: 124 source spans, comprising 44 source-to-model reconciled spans (three overlap numbered audit spans), 78 amendment/commencement notes, one structural caption and one superseded placeholder.
 - Chapter 6: **288/288 numbered clauses MODELLED**.
 - Chapter 7: **103/103 source-audit records MODELLED**.
-- Chapter 8: **124 MODELLED / 0 PARTIAL**. Sections 165–180 are provisionally closed at numbered-clause level. Section 173 remains separately reconciled as unnumbered operative-text record U077. Section 181 is next.
+- Chapter 8: **124 MODELLED / 0 PARTIAL**. Sections 165–180 are provisionally closed at numbered-clause level. Section 173 remains separately reconciled as unnumbered operative-text record U077. Section 195 is next.
 - Amendment replay: **101 recorded effects across eighteen enacted constitutional amendment Acts**. Only constitutional amendment text is in scope; separate commencement instruments and other external materials are excluded. Exhaustive provision-by-provision final-text concordance remains outstanding.
 - Six known source-heading defects remain explicit in the pinned corpus. They are not silently corrected from the Lean model or a later transcription.
 
@@ -95,3 +95,14 @@ A provision is not complete merely because a Lean declaration exists or a build 
 - Chapter 9 is provisionally 53 MODELLED / 31 PARTIAL. The global semantic inventory is 1,407 MODELLED / 213 PARTIAL / 80 UNASSESSED; numbered clause records are 1,321 MODELLED / 258 PARTIAL. These totals are source-classification counts, not a claim of legal currency.
 - Reconciled a generator defect: standalone unnumbered records must derive semantic status from the unnumbered source register, while overlapping numbered spans retain their clause-audit status. The report generator now computes the same effective totals as the independent coverage checker.
 - Exact-head Lean and repository-guard validation is pending. Next source unit: Section 189, then the remaining Chapter 9 provisions in constitutional order.
+
+
+### Chapter 9 close-out — 28 December 2026
+
+- Sections 187–188 were expanded from section-level linkage into clause-specific formalisation. Section 187 now has a complete positive witness, separate countermodels for both mandatory objects and all seven enumerated powers, proofs for statutory regulation and functional necessity, and a conditional additional-powers rule. Section 188 now has a complete mandatory audit/report witness, class-specific omissions, both alternative discretionary-audit gateways, the legislative qualification, reporting/publication and conditional additional-authority submission.
+- Section 190 now separately proves election management, free/fair quality, the prescribed result period, its reasonably-short condition and observance, all integrated with the Electoral Commission's declaration duty. Additional powers remain conditional on national legislation.
+- Section 193 now represents the baseline citizenship/fitness requirements, conditional additional qualifications, broad race/gender considerations without inventing quotas, Auditor-General specialist due regard, the five named presidential appointment targets, proportional committee nomination, the 60% and majority thresholds, and optional civil-society involvement.
+- Section 194 now has positive witnesses for all three removal grounds and office-specific vote thresholds, with countermodels for missing/mismatched committee findings, threshold failures, invalid presidential removal and suspension before proceedings begin.
+- The Chapter 9 audit, proof-enforcing validator, canonical coverage register, remediation queue, coverage checker, report generator and generated report have been advanced together. Chapter 9: 84 MODELLED / 0 PARTIAL. Global semantic inventory: 1,438 MODELLED / 182 PARTIAL / 80 UNASSESSED; numbered records: 1,352 MODELLED / 227 PARTIAL.
+- Sections 183, 189, 191 and 192 remain separately reconciled unnumbered provisions; the pinned source's misnumbered Broadcasting Authority heading is preserved as a source defect, not silently corrected.
+- Latest exact-head CI is pending. Do not treat the new Section 187–194 proof sets as verified until Lean and all repository guards pass. Next in constitutional order: Chapter 10, Section 195.
