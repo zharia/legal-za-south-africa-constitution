@@ -5850,3 +5850,8 @@ Chapter 13: 112 MODELLED / 0 PARTIAL. Aggregate: 742 MODELLED / 878 PARTIAL / 80
 
 - Section 168 passed exact-head workflow 9875 / run 52165702377. Chapter 8 40 MODELLED / 84 PARTIAL; global semantic totals 1,270 MODELLED / 350 PARTIAL / 80 UNASSESSED.
 - Section 169 is active. Strengthened High Court jurisdiction and Division structure witnesses, preserving the enacted Seventeenth Amendment text and the explicit pinned-source discrepancy. Its 12 records remain PARTIAL pending proof-set enforcement and exact-head CI.
+
+
+### Section 169 formalisation increment
+
+- All 12 Section 169 records provisionally MODELLED with jurisdiction and Division-structure positive/negative witnesses. Chapter 8 52 MODELLED / 72 PARTIAL; global semantic totals 1,282 MODELLED / 338 PARTIAL / 80 UNASSESSED. Exact-head CI pending after generated-report reconciliation.
