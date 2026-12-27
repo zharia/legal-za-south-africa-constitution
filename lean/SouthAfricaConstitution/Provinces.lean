@@ -5962,6 +5962,168 @@ theorem section106_vacancy_must_be_filled_under_national_legislation
     (hVacancy : m.vacancyExists) :
     m.vacancyFilledUnderNationalLegislation := h hVacancy
 
+/-- A compliant witness for the ordinary eligibility route: the person
+is a qualified citizen and none of the listed disqualifying statuses applies. -/
+def section106_ordinary_eligible_witness :
+    ProvincialLegislatureMembership where
+  citizenAndQualifiedToVoteForNationalAssembly := True
+  appointedByState := False
+  inServiceOfState := False
+  remuneratedForStateAppointmentOrService := False
+  premierOrExecutiveCouncilMember := False
+  compatibleOfficeFunctions := False
+  compatibleOfficeDeclaredByNationalLegislation := False
+  nationalAssemblyMember := False
+  permanentNCOPDelegate := False
+  municipalCouncillor := False
+  unrehabilitatedInsolvent := False
+  declaredOfUnsoundMindByCourtOfRepublic := False
+  convictedAfterSectionTookEffect := False
+  sentenceExceeds12Months := False
+  sentenceWithoutOptionOfFine := False
+  offenceCommittedInRepublicOrEquivalentForeignConduct := False
+  appealOrAppealPeriodConcluded := False
+  sentenceCompleted := False
+  yearsSinceSentenceCompleted := 0
+  candidateSatisfiesNationalLegislativeLimitsAndConditions := True
+  ceasesToBeEligible := False
+  absentWithoutPermission := False
+  legislatureRulesPrescribeLossForAbsence := False
+  ceasesMembershipOfNominatingParty := False
+  membershipLost := False
+  vacancyExists := False
+  vacancyFilledUnderNationalLegislation := True
+
+theorem section106_ordinary_eligible_witness_is_eligible :
+    section106_ordinary_eligible_witness.eligible := by
+  simp [ProvincialLegislatureMembership.eligible,
+    ProvincialLegislatureMembership.criminalDisqualificationDoesNotApply,
+    section106_ordinary_eligible_witness]
+
+/-- Countermodel: paid State employment without either constitutional
+exception disqualifies an otherwise qualified citizen. -/
+def section106_paid_state_service_without_exception :
+    ProvincialLegislatureMembership :=
+  { section106_ordinary_eligible_witness with
+    appointedByState := True
+    remuneratedForStateAppointmentOrService := True }
+
+theorem section106_paid_state_service_without_exception_is_invalid :
+    ¬ section106_paid_state_service_without_exception.eligible := by
+  simp [ProvincialLegislatureMembership.eligible,
+    ProvincialLegislatureMembership.criminalDisqualificationDoesNotApply,
+    section106_paid_state_service_without_exception,
+    section106_ordinary_eligible_witness]
+
+/-- The candidacy exception permits a person disqualified only by the
+paid-State-service limb to stand, subject to national-law conditions. -/
+theorem section106_paid_state_service_candidate_exception_is_permitted :
+    section106_paid_state_service_without_exception.mayStandAsCandidate := by
+  simp [ProvincialLegislatureMembership.mayStandAsCandidate,
+    section106_paid_state_service_without_exception_is_invalid,
+    section106_paid_state_service_without_exception,
+    section106_ordinary_eligible_witness,
+    ProvincialLegislatureMembership.eligible,
+    ProvincialLegislatureMembership.criminalDisqualificationDoesNotApply]
+
+/-- The candidacy exception does not cure an independent insolvency
+disqualification under subsection (1)(c). -/
+def section106_insolvent_candidate_countermodel :
+    ProvincialLegislatureMembership :=
+  { section106_ordinary_eligible_witness with
+    unrehabilitatedInsolvent := True }
+
+theorem section106_unrehabilitated_insolvent_cannot_use_candidate_exception :
+    ¬ section106_insolvent_candidate_countermodel.mayStandAsCandidate := by
+  simp [ProvincialLegislatureMembership.mayStandAsCandidate,
+    ProvincialLegislatureMembership.eligible,
+    ProvincialLegislatureMembership.criminalDisqualificationDoesNotApply,
+    section106_insolvent_candidate_countermodel,
+    section106_ordinary_eligible_witness]
+
+/-- Active criminal disqualification: all offence/sentence triggers are
+present, appeal finality has occurred, and fewer than five years have passed
+since completion of the sentence. -/
+def section106_active_criminal_disqualification :
+    ProvincialLegislatureMembership :=
+  { section106_ordinary_eligible_witness with
+    convictedAfterSectionTookEffect := True
+    sentenceExceeds12Months := True
+    sentenceWithoutOptionOfFine := True
+    offenceCommittedInRepublicOrEquivalentForeignConduct := True
+    appealOrAppealPeriodConcluded := True
+    sentenceCompleted := True
+    yearsSinceSentenceCompleted := 4 }
+
+theorem section106_active_criminal_disqualification_is_excluded :
+    ¬ section106_active_criminal_disqualification.eligible := by
+  simp [ProvincialLegislatureMembership.eligible,
+    ProvincialLegislatureMembership.criminalDisqualificationDoesNotApply,
+    section106_active_criminal_disqualification,
+    section106_ordinary_eligible_witness]
+
+/-- At the five-year boundary after sentence completion, the subsection
+(1)(e) disqualification has ended. -/
+def section106_criminal_disqualification_expired_at_five_years :
+    ProvincialLegislatureMembership :=
+  { section106_active_criminal_disqualification with
+    yearsSinceSentenceCompleted := 5 }
+
+theorem section106_criminal_disqualification_expires_at_five_years :
+    section106_criminal_disqualification_expired_at_five_years.eligible := by
+  simp [ProvincialLegislatureMembership.eligible,
+    ProvincialLegislatureMembership.criminalDisqualificationDoesNotApply,
+    section106_criminal_disqualification_expired_at_five_years,
+    section106_active_criminal_disqualification,
+    section106_ordinary_eligible_witness]
+
+/-- Each named subsection (3) ground independently belongs to the
+membership-loss disjunction. -/
+theorem section106_ceasing_eligibility_is_loss_ground
+    (m : ProvincialLegislatureMembership) (h : m.ceasesToBeEligible) :
+    m.lossGrounds := Or.inl h
+
+theorem section106_absence_with_prescribed_rule_is_loss_ground
+    (m : ProvincialLegislatureMembership)
+    (hAbsent : m.absentWithoutPermission)
+    (hRule : m.legislatureRulesPrescribeLossForAbsence) :
+    m.lossGrounds := Or.inr (Or.inl ⟨hAbsent, hRule⟩)
+
+theorem section106_leaving_nominating_party_is_loss_ground
+    (m : ProvincialLegislatureMembership)
+    (hParty : m.ceasesMembershipOfNominatingParty) :
+    m.lossGrounds := Or.inr (Or.inr hParty)
+
+/-- Positive witness: unauthorised absence causes membership loss only
+where the legislature's rules prescribe that consequence. -/
+def section106_absence_loss_with_prescribed_rule :
+    ProvincialLegislatureMembership :=
+  { section106_ordinary_eligible_witness with
+    absentWithoutPermission := True
+    legislatureRulesPrescribeLossForAbsence := True
+    membershipLost := True }
+
+theorem section106_absence_loss_with_rule_is_valid :
+    section106_absence_loss_with_prescribed_rule.lossRuleValid := by
+  simp [ProvincialLegislatureMembership.lossRuleValid,
+    ProvincialLegislatureMembership.lossGrounds,
+    section106_absence_loss_with_prescribed_rule,
+    section106_ordinary_eligible_witness]
+
+/-- A vacancy without the required national-legislation filling route
+violates subsection (4). -/
+def section106_vacancy_without_national_legislation :
+    ProvincialLegislatureMembership :=
+  { section106_ordinary_eligible_witness with
+    vacancyExists := True
+    vacancyFilledUnderNationalLegislation := False }
+
+theorem section106_vacancy_without_national_legislation_is_invalid :
+    ¬ section106_vacancy_without_national_legislation.vacancyRuleValid := by
+  simp [ProvincialLegislatureMembership.vacancyRuleValid,
+    section106_vacancy_without_national_legislation,
+    section106_ordinary_eligible_witness]
+
 /-- Section 107: a provincial legislator may begin legislative
 functions only after completing the Schedule 2 oath or solemn affirmation.
 The event is bound to Schedule 2's legislative-member office category, its
