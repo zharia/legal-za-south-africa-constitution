@@ -10515,3 +10515,11 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 - All seven Section 130 audit rows are now MODELLED with clause-specific validator requirements. The seven remediation entries were removed; canonical coverage and the generated report were synchronised.
 - Updated totals: Chapter 6 172 MODELLED / 116 PARTIAL; numbered corpus 970 MODELLED / 609 PARTIAL; semantic register 1,011 MODELLED / 609 PARTIAL / 80 UNASSESSED.
 - A local cross-file reconciliation confirms all Section 130 audit declarations exist, no Section 130 records remain in the remediation queue, and the generated Chapter 6 narrative exactly matches the report. Exact-head CI remains the final gate; do not claim Section 130 verified until it passes.
+
+
+## 27 December 2026 — Section 130 verified; Section 131 next
+
+- Section 130 passed exact-head workflow 9273 / run 52135556673 on commit 717d00595598e2f98a3a141e14882f6d1d57f34f. All 37 Lean targets built; Chapter 6 audit, source/amendment/schedule guards, generated clause register and report, global semantic coverage and remediation-queue parity passed.
+- Section 130 is closed at clause level. Term start/end, two-term maximum and vacancy-period exclusion are represented; removal requires an adopted provincial-legislature resolution and at least two-thirds support; the three grounds are a closed exhaustive catalogue; subsection (4) consequences are directly linked to the same removal resolution. The model distinguishes serious violation/misconduct bars from the inability ground, and tests exact two-thirds, below-threshold, no-resolution, barred-benefit and paragraph (c) cases.
+- Chapter 6: 172 MODELLED / 116 PARTIAL. Numbered corpus: 970 MODELLED / 609 PARTIAL. Semantic register: 1,011 MODELLED / 609 PARTIAL / 80 UNASSESSED. All remain HISTORICAL_SOURCE_ONLY.
+- Section 131 (Acting Premier) is next. Its existing model appears to cover the trigger, strictly ordered succession tiers, Executive Council membership/designation, Speaker fallback and Schedule 2 oath-before-assumption. Review each subclause, prove both oath and solemn-affirmation routes, add proof-set enforcement and close only after exact-head CI.
