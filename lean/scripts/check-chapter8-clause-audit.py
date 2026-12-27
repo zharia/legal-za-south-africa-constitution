@@ -200,6 +200,25 @@ def main() -> None:
             required = required_by_clause.get(row["clause_path"], set())
             if not required.issubset(set(declarations)):
                 fail("Section 172 clause is missing its invalidity, remedial-discretion, confirmation or referral proof set")
+        elif row["section"] == "174":
+            if row["coverage_class"] != "MODELLED":
+                fail("Section 174 must carry clause-specific judicial-appointment and Schedule 2 oath proofs")
+            required_by_clause = {
+                "1": {"DetailedJudicialAppointment.valid", "section174_every_appointment_requires_qualification_and_fitness", "section174_constitutional_court_leadership_requires_citizenship", "section174_citizen_constitutional_court_leadership_is_eligible", "section174_other_constitutional_court_judge_requires_citizenship", "section174_non_citizen_other_constitutional_court_appointment_is_invalid"},
+                "2": {"section174_every_appointment_requires_composition_consideration"},
+                "3": {"SeniorJudicialAppointmentConsultation.compliant", "section174_senior_appointments_follow_consultation_routes", "section174_sca_route_does_not_require_party_leader_consultation", "section174_chief_justice_route_requires_party_leader_consultation", "section174_chief_justice_route_with_required_consultations_is_valid", "section174_sca_route_without_jsc_consultation_is_invalid"},
+                "4": {"DetailedJudicialAppointment.valid", "section174_constitutional_court_appointment_list_process", "section174_rejection_with_remaining_appointment_requires_supplement", "section174_cc_other_judge_rejection_with_supplement_is_valid", "section174_cc_rejection_without_reasons_is_invalid", "section174_cc_rejection_without_jsc_supplement_is_invalid", "section174_cc_remaining_appointment_not_from_supplement_is_invalid"},
+                "4.1": {"ConstitutionalCourtNomineeList.compliant", "section174_initial_nominee_list_has_exactly_three_extra_names", "section174_three_extra_names_suffice_for_every_count", "section174_two_extra_names_are_insufficient", "section174_four_extra_names_do_not_meet_exact_list_rule"},
+                "4.2": {"section174_constitutional_court_appointment_list_process", "section174_cc_other_judge_rejection_with_supplement_is_valid", "section174_cc_rejection_without_reasons_is_invalid"},
+                "4.3": {"section174_constitutional_court_appointment_list_process", "section174_cc_other_judge_rejection_with_supplement_is_valid", "section174_cc_rejection_without_jsc_supplement_is_invalid", "section174_cc_remaining_appointment_not_from_supplement_is_invalid"},
+                "5": {"ConstitutionalCourtPriorJudicialService.valid", "section174_four_constitutional_court_members_were_judges", "section174_four_judge_minimum_is_continuous_not_snapshot_only", "section174_four_prior_judges_at_all_times_is_valid", "section174_only_three_prior_judges_is_invalid_proof"},
+                "6": {"section174_other_court_judges_appointed_on_jsc_advice", "section174_other_court_judge_with_jsc_advice_is_valid", "section174_other_court_judge_without_jsc_advice_is_invalid"},
+                "7": {"section174_other_judicial_officers_act_and_fair_process", "section174_other_judicial_officer_fair_process_is_valid", "section174_other_judicial_officer_without_act_is_invalid", "section174_other_judicial_officer_unfair_appointment_is_invalid", "section174_other_judicial_officer_unfair_promotion_is_invalid", "section174_other_judicial_officer_unfair_transfer_is_invalid", "section174_other_judicial_officer_unfair_dismissal_is_invalid", "section174_other_judicial_officer_unfair_disciplinary_step_is_invalid"},
+                "8": {"Section174JudicialOathSequence.valid", "section174_schedule2_oath_event_is_required", "section174_oath_or_affirmation_must_precede_functions", "section174_judge_oath_before_functions_is_valid", "section174_other_officer_oath_before_functions_is_valid", "section174_judicial_functions_before_oath_is_invalid", "SouthAfricaConstitution.Schedules.Schedule2OathEvent.valid"},
+            }
+            required = required_by_clause.get(row["clause_path"], set())
+            if not required.issubset(set(declarations)):
+                fail(f"Section 174 clause {row['clause_path']} is missing its appointment, amendment or Schedule 2 proof set")
         elif row["coverage_class"] != "PARTIAL":
             fail("Later Chapter 8 records must remain PARTIAL until doctrinal review")
         if row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
