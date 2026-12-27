@@ -16,13 +16,13 @@ The active scope excludes ordinary Acts, subordinate legislation, case law, judi
 
 ## Current baseline
 
-The latest verified baseline is exact-head workflow [9924](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52168021992), which passed all 37 Lean targets and repository guards on commit `ae0aa2b5256f1a7372f6cd41f0e754b451cba74a`.
+The latest verified source/model baseline is exact-head workflow [9940](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52168714923), which passed all 37 Lean targets and repository guards on commit `08492cb62c98ed5e88198e06364c86354cf10e45`.
 
 - Canonical inventory: **1,700 clause/text records**, comprising 1,579 numbered clauses and 121 unique unnumbered records (the raw register has 124 spans, including three overlaps).
 - Semantic totals: **1,292 MODELLED / 328 PARTIAL / 80 UNASSESSED**.
 - Chapter 6: **288 MODELLED / 0 PARTIAL**.
 - Chapter 7: **103 source-audit records MODELLED**.
-- Chapter 8: **62 MODELLED / 62 PARTIAL**. Sections 165–172 are verified and closed; Section 173 is the active unnumbered-text unit.
+- Chapter 8: **62 MODELLED / 62 PARTIAL**. Sections 165–172 are verified and closed; Section 173 is now verified as unnumbered record U077; Section 174 is next.
 - Amendment replay: **101 recorded effects across eighteen enacted constitutional amendment Acts**. This is an instrument-level replay; exhaustive provision-by-provision lineage remains outstanding.
 - Schedules and annexures remain a major unfinished workstream. Schedule coverage and amendment effects must be reconciled to the actual constitutional text, not to ordinary implementing laws.
 
