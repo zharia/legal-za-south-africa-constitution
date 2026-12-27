@@ -11107,3 +11107,10 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 ### Section 166 integrated-CI reconciliation
 
 - Workflow 9835 / run 52163294890 built all 37 Lean targets and passed the Chapter 8 clause validator (12 MODELLED / 112 PARTIAL). It then exposed a stale Chapter 14-era aggregate-count assertion in the coverage-report generator: expected 1,230 MODELLED / 390 PARTIAL, while the Section 166 promotion correctly produces 1,242 / 378. Updated the generator's semantic baseline in commit 10a381f702a09c89589d79836ebff78b9f14dd7a. Fresh integrated exact-head CI is required.
+
+
+### Section 166 exact-head verification passed
+
+- Exact-head workflow 9844 / run 52164466473 passed on commit 95e7cf83e3730c2e414e4771c3ac9eb13bcd984e. All 37 Lean targets compiled; all chapter audits and amendment/source guards passed; Chapter 8 validated 12 MODELLED / 112 PARTIAL; the generated clause register and coverage report were reproducible; global totals were 1,242 MODELLED / 378 PARTIAL / 80 UNASSESSED; remediation queue parity passed at 378 PARTIAL.
+- Section 166 is now verified and closed at clause level. Section 167 is active. Existing models for composition, minimum panel, jurisdiction, exclusive jurisdiction, invalidity-order confirmation, direct access/appeal and the inclusive constitutional-matter definition are under proof-strengthening review. Added concrete positive and negative witnesses for the jurisdiction branches, both direct routes and their separate leave/interests conditions, mandatory rules, exclusive jurisdiction, confirmation and the non-exhaustive 'includes' definition in commit 51a5b7cac4dce409270ac2a04911112058ca8952.
+- Section 167 remains PARTIAL until its 17 audit rows have clause-specific proof requirements, coverage/queue/report reconciliation and exact-head CI.
