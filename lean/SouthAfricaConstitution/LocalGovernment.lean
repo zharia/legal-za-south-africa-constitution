@@ -875,6 +875,14 @@ theorem municipal_participation_requires_council_and_committee_entitlement
       p.membersEntitledToParticipateInCommitteeProceedings :=
   ⟨h.1, h.2.1⟩
 
+theorem section160_participation_requires_fair_representation
+    (p : MunicipalCouncilParticipation) (h : p.compliant) :
+    p.partiesAndInterestsFairlyRepresented := h.2.2.1
+
+theorem section160_participation_requires_democratic_consistency
+    (p : MunicipalCouncilParticipation) (h : p.compliant) :
+    p.participationConsistentWithDemocracy := h.2.2.2
+
 /-- Ontology: `ZA-CONST:Power`, `ZA-CONST:Competence` and
 `ZA-CONST:FormalModel`. Section 160(8)(c) permits national legislation to
 regulate participation in Council and committee proceedings. This records
