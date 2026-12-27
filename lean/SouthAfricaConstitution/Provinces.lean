@@ -6174,7 +6174,9 @@ theorem section106_paid_state_service_candidate_exception_is_permitted :
     section106_paid_state_service_without_exception,
     section106_ordinary_eligible_witness,
     ProvincialLegislatureMembership.eligible,
-    ProvincialLegislatureMembership.criminalDisqualificationDoesNotApply]
+    ProvincialLegislatureMembership.criminalDisqualificationDoesNotApply,
+    ProvincialLegislatureMembership.criminalRecord,
+    Section106CriminalRecord.disqualified]
 
 /-- The candidacy exception does not cure an independent insolvency
 disqualification under subsection (1)(c). -/
