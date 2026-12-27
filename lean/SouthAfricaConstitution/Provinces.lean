@@ -4064,7 +4064,8 @@ def section139_no_intervention : ProvincialLocalGovernmentIntervention where
 theorem section139_no_intervention_is_valid :
     section139_no_intervention.valid := by
   simp [ProvincialLocalGovernmentIntervention.valid,
-    section139_no_intervention, ProvincialInterventionContinuation.valid]
+    section139_no_intervention, ProvincialInterventionContinuation.valid,
+    Section139RecoveryPlanTrigger]
 
 /-- Section 139(4): the provincial executive must secure approval
 of the budget or necessary revenue measures, but dissolution is one
@@ -4089,7 +4090,8 @@ theorem section139_budget_failure_without_dissolution_is_valid :
     section139_budget_failure_without_dissolution.valid := by
   simp [ProvincialLocalGovernmentIntervention.valid,
     section139_budget_failure_without_dissolution,
-    section139_no_intervention, ProvincialInterventionContinuation.valid]
+    section139_no_intervention, ProvincialInterventionContinuation.valid,
+    Section139RecoveryPlanTrigger]
 
 theorem section139_4_budget_intervention_without_dissolution :
     ¬ section139_budget_failure_without_dissolution.budgetInterventionDissolvesCouncil := by
@@ -4125,7 +4127,8 @@ theorem section139_dissolution_set_aside_within_14_days_is_valid :
     section139_dissolution_set_aside_within_14_days.valid := by
   simp [ProvincialLocalGovernmentIntervention.valid,
     section139_dissolution_set_aside_within_14_days,
-    section139_no_intervention, ProvincialInterventionContinuation.valid]
+    section139_no_intervention, ProvincialInterventionContinuation.valid,
+    Section139RecoveryPlanTrigger]
 
 /-- If the dissolution is not set aside, it takes effect after 14 days. -/
 def section139_dissolution_not_set_aside :
@@ -4149,7 +4152,8 @@ theorem section139_dissolution_not_set_aside_is_valid :
     section139_dissolution_not_set_aside.valid := by
   simp [ProvincialLocalGovernmentIntervention.valid,
     section139_dissolution_not_set_aside,
-    section139_no_intervention, ProvincialInterventionContinuation.valid]
+    section139_no_intervention, ProvincialInterventionContinuation.valid,
+    Section139RecoveryPlanTrigger]
 
 /-- Dissolution cannot take effect before the full 14 days have elapsed
 from Municipal Council receipt. -/
@@ -4657,7 +4661,8 @@ theorem section139_2_notice_exactly_fourteen_days_is_valid :
     section139_2_notice_exactly_fourteen_days.valid := by
   simp [ProvincialLocalGovernmentIntervention.valid,
     section139_2_notice_exactly_fourteen_days,
-    section139_no_intervention, ProvincialInterventionContinuation.valid]
+    section139_no_intervention, ProvincialInterventionContinuation.valid,
+    Section139RecoveryPlanTrigger]
 
 /-- A single recipient notified on day 15 breaches subsection (2)'s
 14-day deadline even when the other recipients are notified on time. -/
@@ -4747,12 +4752,12 @@ theorem section139_3_dissolution_clock_runs_from_municipal_council_receipt
     (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
     (hDissolve : i.dissolvesCouncilUnderExceptionalCircumstances)
     (hNotSetAside : ¬ i.dissolutionSetAsideWithin14Days) :
-    i.daysFromMunicipalCouncilReceiptUntilDissolutionEffective = 14 :=
+    i.daysFromMunicipalCouncilReceiptUntilDissolutionEffective = 14 := by
   have hDissolution :=
     section139_dissolution_requires_immediate_notice_and_conditional_14_day_effect
       i h hDissolve
   rcases hDissolution with ⟨_, _, _, _, _, _, _, _, hEffect⟩
-  (hEffect hNotSetAside).2
+  exact (hEffect hNotSetAside).2
 
 /-- A set-aside is effective only when made by one of the two actors
 identified in section 139(3)(b). -/
@@ -4990,7 +4995,8 @@ theorem section139_subsection4or5_notice_exactly_seven_days_is_valid :
     section139_subsection4or5_notice_exactly_seven_days.valid := by
   simp [ProvincialLocalGovernmentIntervention.valid,
     section139_subsection4or5_notice_exactly_seven_days,
-    section139_no_intervention, ProvincialInterventionContinuation.valid]
+    section139_no_intervention, ProvincialInterventionContinuation.valid,
+    Section139RecoveryPlanTrigger]
 
 /-- An eight-day notice to any one of the three recipients breaches the
 Section 139(6) deadline even if the other recipients are notified on time. -/
@@ -5004,7 +5010,8 @@ theorem section139_subsection4or5_notice_eight_days_to_ncop_is_invalid :
   simp [ProvincialLocalGovernmentIntervention.valid,
     section139_subsection4or5_notice_eight_days_to_ncop,
     section139_subsection4or5_notice_exactly_seven_days,
-    section139_no_intervention, ProvincialInterventionContinuation.valid]
+    section139_no_intervention, ProvincialInterventionContinuation.valid,
+    Section139RecoveryPlanTrigger]
 
 theorem section139_national_executive_must_intervene_if_province_fails
     (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
