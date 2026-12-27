@@ -5806,3 +5806,11 @@ Chapter 13: 112 MODELLED / 0 PARTIAL. Aggregate: 742 MODELLED / 878 PARTIAL / 80
 - Chapter 7's 103 source-audit records are all MODELLED; no PARTIAL numbered records remain. The validator retains 112 detailed audit rows.
 - Section 164 (U064) has positive witnesses for national and provincial-within-framework residual legislation, plus countermodels for provincial legislation outside the national framework and a matter already dealt with by the Constitution. The unnumbered register and canonical checker now require these proofs.
 - Global semantic totals: 1,230 MODELLED / 390 PARTIAL / 80 UNASSESSED. Sections 162–163 and Section 164 await integrated exact-head CI. Chapter 8 Section 165 is next.
+
+
+## 27 December 2026 — Section 165 formalised; Chapter 7 validator cardinality corrected
+
+- Section 165's six records are MODELLED. Added a fully compliant judicial-authority witness and negative witnesses for missing court vesting, independence, legal subjection, impartiality, non-interference, both State-support means, each distinct support end, court-order binding force and Chief Justice leadership/monitoring.
+- Chapter 8 validator now enforces the Section 165 proof set while leaving Sections 166–180 PARTIAL pending their own review. Chapter 8: 6 MODELLED / 118 PARTIAL.
+- The first integrated Sections 162–164 CI attempt built all 37 Lean targets but failed on a stale Chapter 7 row count. The correct audit set has 103 records; Section 161 and 164 are unnumbered and separately guarded. Validator and generator constants corrected.
+- Global semantic totals: 1,236 MODELLED / 384 PARTIAL / 80 UNASSESSED. Fresh exact-head CI pending; Section 166 next.
