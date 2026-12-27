@@ -64,8 +64,28 @@ def main() -> None:
             fail(f"line {line}: source range outside en/09.md")
         if row["source_file"] != "en/09.md":
             fail(f"line {line}: unexpected source file")
-        if row["coverage_class"] != "PARTIAL":
-            fail(f"line {line}: Chapter 9 records must remain PARTIAL until doctrinal review")
+        declarations = [d.strip() for d in row["lean_declarations"].split(";") if d.strip()]
+        if row["section"] == "181":
+            if row["coverage_class"] != "MODELLED":
+                fail(f"line {line}: Section 181 must be MODELLED with institution enumeration and universal guarantee proofs")
+            required_by_clause = {
+                "1": {"section181_establishes_six_institutions", "section181_six_institutions_are_distinct", "section181_public_protector_is_named_institution", "section181_human_rights_commission_is_named_institution", "section181_cultural_religious_linguistic_commission_is_named_institution", "section181_gender_equality_commission_is_named_institution", "section181_auditor_general_is_named_institution", "section181_electoral_commission_is_named_institution"},
+                "1.1": {"section181_public_protector_is_named_institution"},
+                "1.2": {"section181_human_rights_commission_is_named_institution"},
+                "1.3": {"section181_cultural_religious_linguistic_commission_is_named_institution"},
+                "1.4": {"section181_gender_equality_commission_is_named_institution"},
+                "1.5": {"section181_auditor_general_is_named_institution"},
+                "1.6": {"section181_electoral_commission_is_named_institution"},
+                "2": {"InstitutionalIndependence.compliant", "AllInstitutionalIndependence.compliant", "section181_common_institutional_guarantees", "section181_common_guarantees_apply_to_each_institution", "section181_independence_and_impartiality_guarantees", "section181_all_six_guarantees_have_a_consistent_witness"},
+                "3": {"InstitutionalIndependence.compliant", "AllInstitutionalIndependence.compliant", "section181_common_guarantees_apply_to_each_institution", "section181_assistance_and_protection_measures", "section181_effectiveness_is_a_distinct_protection_end"},
+                "4": {"InstitutionalIndependence.compliant", "AllInstitutionalIndependence.compliant", "section181_common_guarantees_apply_to_each_institution", "section181_noninterference_prohibitions", "section181_person_interference_is_separately_prohibited", "section181_organ_interference_is_separately_prohibited"},
+                "5": {"InstitutionalIndependence.compliant", "AllInstitutionalIndependence.compliant", "section181_common_guarantees_apply_to_each_institution", "section181_accountability_and_annual_reporting"},
+            }
+            required = required_by_clause.get(row["clause_path"], set())
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: Section 181 clause {row['clause_path']} is missing its exact institution or guarantee proof set")
+        elif row["coverage_class"] != "PARTIAL":
+            fail(f"line {line}: Chapter 9 records after Section 181 must remain PARTIAL until their own clause review")
         if row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
             fail(f"line {line}: audit must not claim current-law currency")
         if not row["operative_rule_assessment"].strip() or not row["unresolved_gap"].strip():
@@ -79,7 +99,7 @@ def main() -> None:
 
     if seen != set(index_by_key):
         fail("audit does not cover the exact indexed Chapter 9 clause set")
-    print("Validated all 84 Chapter 9 clauses: 84 partial; historical-source-only.")
+    print("Validated all 84 Chapter 9 clauses: 11 modelled, 73 partial; historical-source-only.")
 
 
 if __name__ == "__main__":
