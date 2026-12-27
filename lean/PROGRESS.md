@@ -11031,3 +11031,14 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 - All three Section 159 numbered records are promoted to MODELLED, removed from the remediation queue, synchronised in canonical coverage, and enforced by the Chapter 7 validator.
 - Updated totals: Chapter 7 63 MODELLED / 40 PARTIAL; numbered corpus 1,149 MODELLED / 430 PARTIAL; semantic register 1,190 MODELLED / 430 PARTIAL / 80 UNASSESSED; Chapters 5–13 retain 383 PARTIAL numbered clauses.
 - Section 159 is pending exact-head CI. Section 160 is next: keep Council decision authority, non-delegable functions, quorum, voting thresholds, by-law notice/publication, open proceedings and participation rights separate; do not infer that non-delegability changes the voting threshold.
+
+
+## 27 December 2026 — Section 159 verified; Section 160 formalised
+
+- Section 159 passed exact-head Lean workflow 9751 / run 52159668674: all 37 Lean targets built; all 103 Chapter 7 audit rows passed; coverage-report reproducibility, source/amendment guards, global semantic totals and remediation-queue parity passed.
+- Section 159's three numbered records are verified MODELLED. The five-year term and 90-day election boundaries are inclusive; six years and day 91 are rejected. Continuity applies after dissolution/expiry until successor declaration, excluding section 139 intervention; positive and negative witnesses guard each boundary.
+- Section 160 now has 29 clause-level records marked MODELLED. Added a positive governance witness and countermodels for omission of mandatory Council decisions/chairperson election and overreach on committee election/personnel employment. The four non-delegable functions are exhaustively enumerated and delegation is false for each.
+- Voting semantics keep majority quorum, majority of votes cast for ordinary questions, majority of all members for subsection (2) matters/by-laws, ballot bounds, alternative voting rules, and by-law notice/publication distinct. Added a valid by-law vote and separate notice/publication countermodels; the non-delegable budget-vote witness preserves the distinction between non-delegability and the by-law threshold.
+- Added exhaustive criteria/by-law subject catalogues, open/closed proceedings witnesses, and participation witnesses covering Council and committee entitlements, fair representation, democratic consistency and national regulatory scope.
+- Updated totals: Chapter 7 92 MODELLED / 11 PARTIAL; numbered corpus 1,178 MODELLED / 401 PARTIAL; semantic register 1,219 MODELLED / 401 PARTIAL / 80 UNASSESSED; Chapters 5–13 retain 354 PARTIAL numbered clauses.
+- Section 160 is pending exact-head CI. Section 161 is next: preserve provincial privileges/immunities as a permissive power within national legislation, not a compulsory grant.
