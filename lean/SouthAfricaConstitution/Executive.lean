@@ -2095,6 +2095,21 @@ theorem section100_unsatisfied_selected_ground_is_invalid
       NationalProvincialIntervention.groundSatisfied,
       section100_selected_intervention_ground_not_satisfied]
 
+/-- Countermodel: even with a listed ground satisfied, the national
+executive may not assume responsibility beyond the extent necessary. -/
+def section100_assumption_beyond_necessary_extent :
+    NationalProvincialIntervention :=
+  { section100_valid_intervention_for_ground
+      .essentialNationalOrMinimumServiceStandards with
+    responsibilityAssumedOnlyToNecessaryExtent := False }
+
+theorem section100_assumption_beyond_necessary_extent_is_invalid :
+    ¬ section100_assumption_beyond_necessary_extent.procedurallyValid := by
+  simp [NationalProvincialIntervention.procedurallyValid,
+    NationalProvincialIntervention.groundSatisfied,
+    section100_assumption_beyond_necessary_extent,
+    section100_valid_intervention_for_ground]
+
 /-- The 14-day notice boundary is inclusive. -/
 theorem section100_notice_on_day_fourteen_is_valid :
     (section100_valid_intervention_for_ground
