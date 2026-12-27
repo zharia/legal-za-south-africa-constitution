@@ -11082,3 +11082,12 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 - Section 162–163 formalisation is pending integrated exact-head CI. Section 160/161 previously passed workflow 9767 / run 52160311771.
 - Updated totals: Chapter 7 103 MODELLED / 0 PARTIAL; numbered corpus 1,189 MODELLED / 390 PARTIAL; semantic register 1,230 MODELLED / 390 PARTIAL / 80 UNASSESSED; Chapters 5–13 retain 343 PARTIAL numbered clauses.
 - Chapter 8 Section 165 is now the next sequential target. Begin with source-to-model reconnaissance and retain HISTORICAL_SOURCE_ONLY until current-law and amendment reconciliation is complete.
+
+
+## 27 December 2026 — Section 165 formalised; Chapter 7 audit cardinality corrected
+
+- Section 165 now has a fully compliant JudicialAuthority witness and clause-specific negative witnesses for court vesting, judicial independence, subjection only to law, impartiality, interference by persons and state organs, both means and all five ends of the State's positive assistance/protection duty, binding force for persons and organs of state, and the Chief Justice's head/monitoring functions.
+- All six Section 165 numbered records are MODELLED. The Chapter 8 validator now enforces Section 165's positive/negative proof sets while keeping Sections 166–180 PARTIAL until their own doctrinal review.
+- Chapter 8 totals are now 6 MODELLED / 118 PARTIAL. Global semantic totals: 1,236 MODELLED / 384 PARTIAL / 80 UNASSESSED; numbered corpus: 1,195 MODELLED / 384 PARTIAL; Chapters 5–13 retain 337 PARTIAL numbered clauses.
+- CI workflow 9811 / run 52161247797 built all 37 Lean targets successfully and passed the Chapter 1–6 guards, but stopped at the Chapter 7 validator's stale cardinality constant (expected 112, actual 103). Reconciled the correct count: 103 records comprise Sections 151–160 and 162–163; Section 161 and Section 164 are unnumbered and separately guarded in U062/U064. The Chapter 7 validator and coverage generator now expect 103.
+- Section 162–164 and Section 165 remain pending a fresh integrated exact-head CI pass. Section 166 is next: model the five constitutional court classes, including the statutory high-court-of-appeal qualification and other statutory/recognised courts.
