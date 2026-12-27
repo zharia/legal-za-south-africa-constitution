@@ -5530,3 +5530,11 @@ Chapter 13: 112 MODELLED / 0 PARTIAL. Aggregate: 742 MODELLED / 878 PARTIAL / 80
 - Section 127's exact-head workflow 52132037862 passed on `3ec28c6640ac76728fdc52d5cdf9f9d85ec533e5`: all 37 Lean targets and all source, audit, amendment, schedule, dependency, generated-report and remediation guards passed. Chapter 6 is 161 MODELLED / 127 PARTIAL; global semantic coverage is 1,000 MODELLED / 620 PARTIAL / 80 UNASSESSED.
 - Section 128 reconnaissance found that the preliminary PremierElection structure did not preserve the source's express candidate category. Added the independent woman-or-man predicate, a validity projection and a countermodel demonstrating that membership in the provincial legislature alone is insufficient. Code commit `e0fcc8cbe8d2076eb0c6f0480e6f02eb001e3bc4`; audit update `2a0e3ba19debc19d5772cf82f1b8fcef69555f9e`.
 - Section 128 remains PARTIAL. Complete all three clause records, strengthen the Chapter 6 proof-set guard, synchronise coverage and queue records, and pass exact-head CI before moving to Section 129.
+
+
+## 27 December 2026 — Section 128 clause-level model and audit candidate
+
+- The Section 128 model now preserves the explicit candidate category separately from membership in the provincial legislature, the two distinct election occasions, Chief Justice date determination and 30-day limit, designated-judge presiding, and the provincial Schedule 3 Part A procedure.
+- Independent countermodels cover the wrong electing actor, non-member candidate, non-textual candidate category, invalid election occasion, wrong Schedule 3 forum, absent designated judge, day 31 and absent Chief Justice date.
+- All three clause records are marked MODELLED, with clause-specific proof requirements enforced by the Chapter 6 validator. The remediation queue and canonical coverage register are synchronised. Chapter 6 is 164 MODELLED / 124 PARTIAL; the numbered corpus is 962 MODELLED / 617 PARTIAL; the semantic register is 1,003 MODELLED / 617 PARTIAL / 80 UNASSESSED.
+- Exact-head workflow 9225 (52132689836) is queued. Section 128 is not verified until the current head passes every Lean and repository guard.
