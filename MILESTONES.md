@@ -5574,3 +5574,10 @@ Chapter 13: 112 MODELLED / 0 PARTIAL. Aggregate: 742 MODELLED / 878 PARTIAL / 80
 - Sections 132–138 passed exact-head workflow 9392 / run 52141081153: all 37 Lean targets and repository guards passed. Eighteen numbered clauses are closed and removed from the remediation queue.
 - Chapter 6 now stands at 196 MODELLED / 92 PARTIAL; numbered corpus 994 MODELLED / 585 PARTIAL; semantic register 1,035 MODELLED / 585 PARTIAL / 80 UNASSESSED. All classifications remain HISTORICAL_SOURCE_ONLY.
 - Section 139 is the next active provision, with current refinement focused on explicit executive-obligation sources, appropriate budget-intervention steps, and recipient-specific seven-day notice boundaries.
+
+
+## 27 December 2026 — Section 139 source-fidelity refinement
+
+- Corrected the dissolution-effect clock to measure 14 days from Municipal Council receipt; receipt is now a required event, and set-aside is tied to the responsible Cabinet member or Municipal Council.
+- Decomposed the Section 139(5) recovery-plan trigger into its financial-crisis/breach/scope conjunction and a separate, subject-scoped admission-of-inability route. Added positive and negative witnesses.
+- Added day-14/day-15 Section 139(2) notice boundaries and a day-180 NCOP approval witness. Audit, validator and remediation-queue traces have been extended. Section 139 remains PARTIAL pending exact-head CI and clause-by-clause review.
