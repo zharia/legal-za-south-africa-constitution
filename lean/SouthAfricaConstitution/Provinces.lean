@@ -9918,7 +9918,7 @@ def section146_unreferred_law_after_thirty_days :
   necessaryToPromoteEqualOpportunityOrServiceAccess := False
   necessaryToProtectEnvironment := False
   aimedAtPreventingUnreasonableProvincialAction := False
-  provincialInterestPrejudiced := False
+  provincialInterestPrejudiced := none
   prejudiceAffectsAnotherProvinceOrCountry := False
   provincialActionImpairsNationalEconomicPolicy := False
   isDelegatedLegislationMadeUnderActOfParliamentOrProvincialAct := True
@@ -9928,6 +9928,7 @@ def section146_unreferred_law_after_thirty_days :
   daysAfterFirstSittingFollowingReferral := 30
   ncopDecisionRejected := False
   rejectionReasonsForwarded := False
+  rejectionReasonsForwardedToReferringAuthority := False
   daysToForwardReasonsAfterRejection := 0
   necessityDisputeConcernsSubsection2cPurpose := False
   necessityDisputeComesBeforeCourt := False
