@@ -280,6 +280,44 @@ def main() -> None:
             required = required_by_clause.get(row["clause_path"], set())
             if not required.issubset(set(declarations)):
                 fail(f"Section 178 clause {row['clause_path']} is missing its JSC composition, appointment, tenure, procedure or alternate proof set")
+        elif row["section"] == "179":
+            if row["coverage_class"] != "MODELLED":
+                fail("Section 179 must carry clause-specific constitutional prosecution proofs")
+            required_by_clause = {
+                "1": {"NationalProsecutingAuthority.compliant", "section179_single_national_authority_and_legislative_structure"},
+                "1.1": {"NationalDirectorAppointment.valid", "section179_ndpp_appointment_requires_presidential_executive_capacity", "section179_ndpp_appointment_by_president_as_head_is_valid", "section179_ndpp_appointment_without_executive_capacity_is_invalid", "section179_ndpp_heads_authority_and_is_executively_appointed"},
+                "1.2": {"section179_directors_and_prosecutors_are_legislatively_provided"},
+                "2": {"section179_prosecution_power_and_incidental_functions"},
+                "3": {"section179_directors_qualification_and_jurisdiction"},
+                "3.1": {"section179_directors_qualification_and_jurisdiction"},
+                "3.2": {"section179_directors_qualification_and_jurisdiction"},
+                "4": {"section179_prosecutorial_independence"},
+                "5": {"NationalDirectorProsecutionPowers.valid", "ProsecutionProcessCompliance.valid", "ProsecutionDirectiveIntervention.valid", "section179_policy_and_directive_duties", "section179_prosecution_process_must_observe_policy_and_directives", "section179_intervention_power_is_conditional", "section179_intervention_is_discretionary", "section179_national_director_policy_intervention_and_review", "section179_review_requires_consultation_and_representations"},
+                "5.1": {"section179_policy_and_directive_duties"},
+                "5.2": {"section179_policy_and_directive_duties", "section179_prosecution_process_must_observe_policy_and_directives"},
+                "5.3": {"section179_intervention_power_is_conditional", "section179_intervention_is_discretionary", "section179_intervention_is_permitted_on_noncompliance"},
+                "5.4": {"section179_review_requires_consultation_and_representations", "section179_review_power_does_not_compel_review", "section179_review_must_take_relevant_party_representations"},
+                "5.4.1": {"section179_review_requires_accused_representations", "section179_review_representations_within_specified_period"},
+                "5.4.2": {"section179_review_requires_complainant_representations", "section179_review_representations_within_specified_period"},
+                "5.4.3": {"section179_review_requires_relevant_other_party_representations", "section179_review_representations_within_specified_period"},
+                "6": {"section179_ministerial_final_responsibility"},
+                "7": {"section179_other_matters_reserved_to_national_legislation"},
+            }
+            required = required_by_clause.get(row["clause_path"], set())
+            if not required.issubset(set(declarations)):
+                fail(f"Section 179 clause {row['clause_path']} is missing its constitutional prosecution-power or procedural proof set")
+        elif row["section"] == "180":
+            if row["coverage_class"] != "MODELLED":
+                fail("Section 180 must carry the residual competence gate and each listed subject proof")
+            required_by_clause = {
+                "1": {"OtherAdministrationOfJusticeMatters.permitted", "section180_residual_legislation_requires_unaddressed_matter", "section180_permission_requires_administration_of_justice", "section180_residual_legislative_permission_does_not_compel_enactment", "section180_residual_power_unavailable_for_matter_already_dealt_with", "section180_residual_power_requires_justice_matter"},
+                "1.1": {"section180_judicial_training_is_a_listed_permissive_subject"},
+                "1.2": {"section180_judicial_complaints_are_a_listed_permissive_subject"},
+                "1.3": {"section180_nonjudicial_participation_is_a_listed_permissive_subject"},
+            }
+            required = required_by_clause.get(row["clause_path"], set())
+            if not required.issubset(set(declarations)):
+                fail(f"Section 180 clause {row['clause_path']} is missing its residual-competence or listed-subject proof set")
         elif row["coverage_class"] != "PARTIAL":
             fail("Later Chapter 8 records must remain PARTIAL until doctrinal review")
         if row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
