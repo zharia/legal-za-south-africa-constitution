@@ -11010,3 +11010,14 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 - Promoted 12 Section 157 records to MODELLED. The blank subsection (4) parent and deleted paragraph (b) placeholder remain PARTIAL and explicitly historical; they are not invented operative requirements.
 - Updated totals: Chapter 7 52 MODELLED / 51 PARTIAL; numbered corpus 1,138 MODELLED / 441 PARTIAL; semantic register 1,179 MODELLED / 441 PARTIAL / 80 UNASSESSED; Chapters 5–13 retain 394 PARTIAL numbered clauses.
 - Section 157 is pending exact-head CI. Section 158 is next: preserve membership eligibility, each disqualification and exception, candidacy permissions, and the separate national-legislation vacancy-filling rule. All records remain HISTORICAL_SOURCE_ONLY.
+
+
+## 27 December 2026 — Section 158 membership and vacancy formalisation
+
+- Added a baseline eligible member witness and clause-specific countermodels for the five membership-incompatibility classes: remunerated municipal service without exemption; remunerated other-sphere service disqualified by national legislation; National Assembly voting/section 47 disqualifications; incompatible legislative membership subject to the local-government NCOP exception; and membership of another Council subject to the different-category representative exception.
+- Added positive exception witnesses for exempted municipal employees, other-sphere employees not disqualified by national law, the local-government NCOP representative, and a member representing another Council in a different category.
+- Section 158(2) now has a positive candidacy witness for a specified incompatibility permitted by national legislation, while preserving the distinction between candidacy and eligibility for membership. The section 47 disqualification remains outside the candidacy exception.
+- Section 158(3) now has a positive vacancy-filling witness, a countermodel for a vacancy without the national-law procedure, and a no-vacancy boundary witness.
+- Promoted all eight Section 158 numbered records to MODELLED, removed their remediation queue entries, updated canonical coverage, and added clause-specific validator proof requirements.
+- Updated totals: Chapter 7 60 MODELLED / 43 PARTIAL; numbered corpus 1,146 MODELLED / 433 PARTIAL; semantic register 1,187 MODELLED / 433 PARTIAL / 80 UNASSESSED; Chapters 5–13 retain 386 PARTIAL numbered clauses.
+- Sections 156–158 are pending exact-head CI. Section 159 is next: preserve the five-year Council term ceiling, 90-day election trigger, and caretaker continuity rule with its section 139 intervention exception and successor-declaration endpoint.
