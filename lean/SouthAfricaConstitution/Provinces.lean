@@ -6700,7 +6700,7 @@ theorem section146_subsection2b_requires_uniformity_and_national_instrument
     (hSchedule4 : c.schedule4FunctionalArea)
     (h : c.subsection2GroundApplies)
     (hGround : c.nationalUniformityRequired)
-    (hInstrument : c.uniformityProvidedByNormsStandardsFrameworksOrPolicies) :
+    (hInstrument : c.uniformityInstrument.isSome) :
     c.precedenceGroundApplies := by
   exact ⟨hSchedule4,
     Or.inl ⟨h.1, Or.inr (Or.inl ⟨hGround, hInstrument⟩)⟩⟩
@@ -9798,7 +9798,7 @@ def section146_unreferred_law_after_thirty_days :
   nationalLawAppliesUniformlyCountrywide := True
   provincialIndividualRegulationIneffective := True
   nationalUniformityRequired := False
-  uniformityProvidedByNormsStandardsFrameworksOrPolicies := False
+  uniformityInstrument := none
   necessaryForNationalSecurity := False
   necessaryForEconomicUnity := False
   necessaryToProtectCommonMarketMobility := False
