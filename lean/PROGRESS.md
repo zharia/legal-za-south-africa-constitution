@@ -10900,3 +10900,12 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 - Promoted all four Section 144 audit rows to MODELLED, removed their queue entries, added per-clause proof-set enforcement and synchronised canonical coverage and global baselines.
 - Expected totals: Chapter 6 255 MODELLED / 33 PARTIAL; numbered corpus 1,053 MODELLED / 526 PARTIAL; semantic register 1,094 MODELLED / 526 PARTIAL / 80 UNASSESSED; Chapters 5–13 retain 479 PARTIAL numbered records.
 - Section 144 remains pending exact-head CI. Section 145 is next: keep Premier assent/signature, Gazette publication, commencement date, conclusive evidentiary status and post-publication custody as distinct requirements.
+
+
+## 27 December 2026 — Section 145 signing, publication and custody formalisation
+
+- Added negative witnesses for missing Premier assent/signature, publication without the required commencement condition, a later specified commencement date preceding publication, non-conclusive signed text, and failure to entrust the published text to the Constitutional Court.
+- Preserved publication-day commencement and a later specified commencement date as distinct valid routes, with exact effective-date equality and the publication-before-later-commencement ordering condition. Existing nonpublication and wrong-effective-date countermodels remain.
+- Promoted all three Section 145 audit records to MODELLED, removed their queue entries, added per-clause validator requirements and reconciled canonical coverage and generated-report baselines.
+- Expected totals: Chapter 6 258 MODELLED / 30 PARTIAL; numbered corpus 1,056 MODELLED / 523 PARTIAL; semantic register 1,097 MODELLED / 523 PARTIAL / 80 UNASSESSED; Chapters 5–13 retain 476 PARTIAL numbered records.
+- Section 145 remains pending exact-head CI. Section 146 is next; its heading is absent from the pinned English source. Continue with the numbered operative text and retain the heading defect explicitly—do not invent or reconstruct a heading.
