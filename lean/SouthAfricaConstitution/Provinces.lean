@@ -2508,6 +2508,7 @@ theorem section131_valid_first_tier_acting_premier_is_valid :
     section131_valid_first_tier_acting_premier.valid := by
   simp [ActingPremierSuccession.valid, ActingPremierSuccession.sourceValid,
     section131_valid_first_tier_acting_premier,
+    section129_valid_premier_schedule2_oath_event,
     section129_valid_premier_schedule2_oath_event_is_valid]
 
 /-- The solemn-affirmation alternative is also valid for an Acting
@@ -2522,6 +2523,8 @@ theorem section131_valid_first_tier_acting_premier_by_affirmation_is_valid :
   simp [ActingPremierSuccession.valid, ActingPremierSuccession.sourceValid,
     section131_valid_first_tier_acting_premier_by_affirmation,
     section131_valid_first_tier_acting_premier,
+    section129_valid_premier_schedule2_affirmation_event,
+    section129_valid_premier_schedule2_oath_event,
     section129_valid_premier_schedule2_affirmation_event_is_valid]
 
 /-- Assuming the Premier's functions without a Schedule 2 event is
