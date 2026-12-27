@@ -941,3 +941,11 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 - Chapter 6 now stands at 134 MODELLED / 154 PARTIAL of 288 numbered records. Numbered-clause inventory: 932 MODELLED / 647 PARTIAL of 1,579. Semantic register: 973 MODELLED / 647 PARTIAL / 80 UNASSESSED of 1,700.
 - Section 120 remains HISTORICAL_SOURCE_ONLY. Classification of a real Bill's provisions, whether a matter is legally incidental, and the detailed content/compliance of a provincial amendment procedure remain external legal determinations.
 - Next target: Section 125 onward, beginning with the provincial executive and legislative accountability provisions; continue clause-by-clause and do not promote section-level placeholders to MODELLED status.
+
+
+## 27 December 2026 — sequential continuation status
+
+- Sections 125, 126 and 127 are closed at clause level. Section 127 passed exact-head workflow 52132037862: all 37 Lean targets and repository guards passed.
+- Chapter 6: 161 MODELLED / 127 PARTIAL of 288 numbered clauses. Canonical numbered corpus: 959 MODELLED / 620 PARTIAL of 1,579. Semantic register: 1,000 MODELLED / 620 PARTIAL / 80 UNASSESSED of 1,700.
+- Section 128 is the active provision. Its model now explicitly includes the source's candidate-category requirement (woman or man) as distinct from election from among provincial legislature members. The three Section 128 audit records remain PARTIAL until clause-specific proof coverage, audit/queue parity and exact-head CI are complete.
+- All classifications remain HISTORICAL_SOURCE_ONLY. Current-law, amendment/commencement, evidential application, interpretation and independent legal review remain separate gates.
