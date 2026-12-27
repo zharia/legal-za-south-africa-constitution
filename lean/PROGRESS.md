@@ -10759,3 +10759,10 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 - Added the Municipal Council receipt event as an explicit precondition for the subsection (3)(b) clock. The 14-day period is now measured from that event; the model rejects effect after 13 days and after 15 days, and rejects a set-aside flag unsupported by either authorised actor.
 - Added an inclusive day-14 subsection (2) notice witness and day-15 NCOP countermodel; added the inclusive day-180 NCOP approval witness. The corresponding clause audit and validator proof sets now require these cases.
 - The first CI attempt exposed simplifier omissions after introducing the Section 139(5) trigger type, plus a tactic-mode syntax error in the new clock projection. Added the trigger definition to the affected validity proofs, made the two trigger countermodels explicit, repaired the tactic proof, and reconciled audit/queue/validator coverage. The latest exact-head workflow is required before these changes can be treated as verified.
+
+
+### Section 139 intervention-route witnesses expanded
+
+- Added a positive Municipal Council set-aside witness alongside the responsible Cabinet member route, and an invalid dissolution countermodel without exceptional circumstances.
+- Added positive witnesses for the subsection (4) budget-intervention dissolution package, subsection (5)(b) recovery-plan dissolution plus administrator/temporary measures, subsection (5)(c) limited provincial assumption of recovery-plan implementation, and subsection (7) national substitution following provincial failure.
+- Added the new declarations to the relevant clause audit rows, per-clause validator proof sets and ten corresponding remediation-queue records. All 36 Section 139 audit rows still remain PARTIAL; no closure is claimed until exact-head CI and the full clause review pass.
