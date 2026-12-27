@@ -2495,3 +2495,9 @@ This entry supersedes the earlier Section 130 pending-CI notes.
 
 - Workflow 9495 / run 52150223035 passed exact-head CI after canonical coverage/report reconciliation. It built all 37 Lean targets, validated Chapter 6 at 232 MODELLED / 56 PARTIAL, reproduced all 1,943 clause-register records, validated 243 section records and 1,700 clause/text records, confirmed semantic totals 1,071/549/80, and passed exact remediation-queue parity and report reproducibility.
 - Section 139 is fully closed at clause level (36/36 MODELLED). Section 140 is the active task; continue by correcting any semantic overreach before promoting its eight audit records.
+
+
+### Section 140 active refinement
+
+- Source check of `en/06.md` confirmed subsection (2) countersignature attaches to a *written* Premier decision concerning another MEC's assigned function. Corrected the model's predicate from `assigned → countersigned` to `(written ∧ assigned) → countersigned`.
+- Added positive witnesses for both subsection (1) writing triggers, a countersigned assigned-function decision, and an unwritten/untriggered assigned-function boundary. The Section 140 audit, validator and all eight queue records are aligned. Exact-head CI is pending; if it passes, promote the eight clauses and advance to Section 141.
