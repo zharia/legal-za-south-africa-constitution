@@ -10628,3 +10628,8 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 ### Section 136(2)(a) audit proof-set correction
 
 - Workflow 9333 / run 52138465459 compiled all Lean targets but the clause guard found the Section 136(2)(a) audit row omitted the generic prohibition theorem `section136_members_may_not_undertake_other_paid_work`, although it contained the member-level countermodel. Added the theorem reference and reconciled the queue row in commits `961744ca0c457739b215e5eec891f3d26d149705` and `84c80791786eaf88b1cfff69b3e8e559fbc0d44a`. Exact-head CI required.
+
+
+### Section 139 declaration-order syntax correction
+
+- Workflow 9341 / run 52138728212 caught adjacent Lean documentation comments after introducing the typed municipal-obligation source: the Section 139 structure's existing doc comment was left immediately before the new inductive's doc comment. Moved each comment to its intended declaration in commit `fe987f8b13af9495aea932c70020dc057411d096`. No semantic change; exact-head CI required.
