@@ -2024,7 +2024,7 @@ Section 230(1)–(2) is MODELLED at source-bounded textual scope. The provincial
 
 The Chapter 13 audit records 112 MODELLED / 0 PARTIAL. The canonical coverage baseline is 742 MODELLED / 878 PARTIAL / 80 UNASSESSED (1,700 records); numbered clauses are 701 MODELLED / 878 PARTIAL. The remediation queue contains 878 rows and no Section 230 entries.
 
-The exact-head workflow for `3ef4d6a4bace6dd85311b168f25cc0cb4ba1df9d` compiled all 37 Lean targets and passed the source, ontology, chapter-audit, amendment, theorem-dependency and schedule guards. It failed at the coverage-report generator's stale Chapter 13 and aggregate expected counts (110/2 and 740/880/80). The generator and generated report have now been synchronised; the subsequent audit refinements and documentation updates require their own exact-head verification. Check the current `master` workflow before making any further claim of integrated success.
+Exact-head CI for commit 874b2e9d39caa0418293ea316a5700fb58a1b9fe passed all 37 Lean targets and the source, ontology, chapter-audit, amendment, theorem-dependency, schedule, coverage and generated-report guards. The Section 230 and Section 230A work is included in this green build; no separate branch or pull request was used.
 
 All remaining PARTIAL constitutional clauses still require semantic work, beginning with the earliest outstanding item in canonical source order. Schedule/annexure semantics, amendment provision concordance, current-law and commencement verification, external authority integration and independent review remain outstanding. Do not describe the Constitution as complete until every Golden Path gate is evidenced.
 
@@ -2039,10 +2039,10 @@ Chapter 13: 112 MODELLED / 0 PARTIAL. Aggregate: 742 MODELLED / 878 PARTIAL / 80
 
 Current branch: master. No branch or pull request has been created.
 
-Section 83(1)(a)–(c) is MODELLED at source-bounded textual scope. Its two constitutional titles and five duties are separately represented, with a positive witness and independent omission countermodels. EFF v Speaker is integrated as a bounded interpretation: binding Public Protector remedial action must be obeyed where binding and issued under section 182(1)(c), read with section 181(3); the section 83(c) guideposts remain non-exhaustive and case-specific, with no general trigger test.
+Section 83(1)(a)–(c) is MODELLED at source-bounded textual scope. Its two constitutional titles and five duties are separately represented, with a positive witness and independent omission countermodels. The detailed role is proved equivalent to the earlier PresidentialOffice abstraction, and the projection exposes all seven components. EFF v Speaker is integrated as a bounded interpretation: binding Public Protector remedial action must be obeyed where binding and issued under section 182(1)(c), read with section 181(3); the section 83(c) guideposts remain non-exhaustive and case-specific, with no general trigger test.
 
 The four Section 83 audit rows and canonical register entries are MODELLED / HISTORICAL_SOURCE_ONLY. The four PARTIAL queue rows have been removed. Chapter 5 now has 4 MODELLED / 93 PARTIAL; aggregate coverage is 746 MODELLED / 874 PARTIAL / 80 UNASSESSED (1,700 records), with 705 MODELLED / 874 PARTIAL numbered clauses.
 
-The Chapter 5 audit and queue were advanced before the matching validator/report baseline. The exact-head Lean workflow must be rerun after synchronising the Chapter 5 validator, aggregate coverage guard and report generator; do not claim integrated success until that run is green.
+The Chapter 5 audit, canonical register, remediation queue, validator and report generator are synchronized. Exact-head CI for commit 874b2e9d39caa0418293ea316a5700fb58a1b9fe passed all 37 Lean targets and the source, ontology, chapter-audit, amendment, theorem-dependency, schedule, coverage and generated-report guards.
 
 Next target: Section 84. All legal-currency statuses remain HISTORICAL_SOURCE_ONLY. Open-textured duties, actual conduct, current-law reconciliation, binding precedent beyond the targeted EFF propositions, schedules and annexures, and independent legal review remain open.
