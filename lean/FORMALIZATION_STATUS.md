@@ -745,3 +745,9 @@ The overall project is not yet a complete formalisation of the Constitution. The
 Sections 83–96 are MODELLED at source-bounded textual scope. Section 96's subject scope, statutory ethics-code requirement and independent prohibitions are represented, including all four uses of position/entrusted information to enrich oneself or improperly benefit another. Chapter 5 stands at 67 MODELLED / 30 PARTIAL. The next canonical target is Section 97.
 
 The overall project is not yet a complete formalisation of the Constitution. The remaining partial/unassessed clause inventory, historical-source-only limitation, amendment and commencement reconciliation, current-law verification, schedules/annexures, applicable legislation, precedent coverage and independent legal review remain open. The formal model does not determine factual compliance or legal outcomes in particular disputes.
+
+## Chapter 5 sequential close-out position — 27 December 2026
+
+Sections 83–97 are MODELLED at source-bounded textual scope. Section 97's two transfer routes, source/recipient conditions, proclamation requirement and permissive non-exercise boundary are represented explicitly. Chapter 5 stands at 70 MODELLED / 27 PARTIAL. The next canonical target is Section 98.
+
+The overall project is not yet a complete formalisation of the Constitution. The remaining partial/unassessed clause inventory, historical-source-only limitation, amendment and commencement reconciliation, current-law verification, schedules/annexures, applicable legislation, precedent coverage and independent legal review remain open. The formal model does not determine factual compliance or legal outcomes in particular disputes.

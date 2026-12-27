@@ -194,3 +194,7 @@ Sections 83–95 are now MODELLED at source-bounded textual scope. Section 95 li
 ## 27 December 2026 — Chapter 5 sequential formalisation position
 
 Sections 83–96 are now MODELLED at source-bounded textual scope. Section 96 distinguishes the statutory ethics-code requirement, paid-work prohibition, inconsistent-conduct prohibition, conflict-risk prohibition, and all four uses of office/information to enrich oneself or improperly benefit another person. Its subject domain is explicit. Chapter 5 stands at 67 MODELLED / 30 PARTIAL. The next canonical target is Section 97. Detailed ethics-code content, applicable legislation, current-law status, binding precedent and independent legal review remain open.
+
+## 27 December 2026 — Chapter 5 sequential formalisation position
+
+Sections 83–97 are now MODELLED at source-bounded textual scope. Section 97 formalises the two distinct presidential transfer routes and preserves the permissive nature of the power: non-exercise remains valid, while an actual transfer requires the appropriate source entrustment, Cabinet-member recipient and presidential proclamation. Chapter 5 stands at 70 MODELLED / 27 PARTIAL. The next canonical target is Section 98. Applicable legislation, proclamation facts, current-law analysis, binding precedent and independent legal review remain open.

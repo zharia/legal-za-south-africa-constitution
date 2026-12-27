@@ -10162,3 +10162,13 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - Five remediation entries have been closed. Chapter 5 validator, coverage register, report generator, generated report and aggregate guards are synchronised.
 - Chapter 5: 67 MODELLED / 30 PARTIAL. Aggregate: 809 MODELLED / 811 PARTIAL / 80 UNASSESSED (1,700 records); numbered clauses: 768 MODELLED / 811 PARTIAL. Legal-currency classifications remain HISTORICAL_SOURCE_ONLY.
 - Next canonical target: Section 97. Exact-head CI for the synchronised Section 96 head is pending.
+
+
+## 27 December 2026 — Section 97 transfer formalisation close-out
+
+- Section 97's three source-audit records are now MODELLED / HISTORICAL_SOURCE_ONLY. The two transfer routes remain distinct: administration of legislation entrusted to another Cabinet member, and a statutory power/function entrusted by legislation to another member.
+- Added a typed authority wrapper so proclamation/source/recipient constraints apply only when the President exercises the permissive transfer power. Non-exercise is explicitly valid; the model does not turn "may transfer" into a duty.
+- Positive witnesses cover both routes. Countermodels reject missing source entrustment on either route and absence of the required presidential proclamation.
+- Three remediation entries have been closed. Chapter 5 validator, canonical coverage register, report generator, generated report and aggregate guards are synchronised.
+- Chapter 5: 70 MODELLED / 27 PARTIAL. Aggregate: 812 MODELLED / 808 PARTIAL / 80 UNASSESSED (1,700 records); numbered clauses: 771 MODELLED / 808 PARTIAL. Legal-currency classifications remain HISTORICAL_SOURCE_ONLY.
+- Next canonical target: Section 98. Exact-head CI for the synchronised Section 97 head is pending.

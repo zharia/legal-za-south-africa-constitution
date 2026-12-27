@@ -2165,3 +2165,11 @@ Section 96 is MODELLED at source-bounded textual scope. The subject domain cover
 All five Section 96 audit rows are MODELLED and the five remediation entries have been removed. The Chapter 5 validator, canonical coverage register, report generator, generated report and aggregate guards are synchronised. Chapter 5: 67 MODELLED / 30 PARTIAL. Aggregate: 809 MODELLED / 811 PARTIAL / 80 UNASSESSED (1,700 records); numbered clauses: 768 MODELLED / 811 PARTIAL. All remain HISTORICAL_SOURCE_ONLY. Exact-head CI is pending.
 
 Next canonical target: Section 97. The detailed content and current legal status of the national ethics code, as well as factual compliance, remain external.
+
+## 27 December 2026 — Section 97 close-out and current handoff
+
+Section 97 is MODELLED at source-bounded textual scope. The administration-of-legislation and statutory-power/function transfer routes are separately typed and require their matching entrustment to another Cabinet member plus presidential proclamation. A separate authority wrapper preserves the permissive modality: non-exercise is valid, and constraints apply only to an actual transfer. Positive route witnesses and countermodels for missing entrustment/proclamation are recorded.
+
+All three Section 97 audit rows are MODELLED and the three remediation entries have been removed. The Chapter 5 validator, canonical coverage register, report generator, generated report and aggregate guards are synchronised. Chapter 5: 70 MODELLED / 27 PARTIAL. Aggregate: 812 MODELLED / 808 PARTIAL / 80 UNASSESSED (1,700 records); numbered clauses: 771 MODELLED / 808 PARTIAL. All remain HISTORICAL_SOURCE_ONLY. Exact-head CI is pending.
+
+Next canonical target: Section 98. The model does not identify the underlying legislation or validate a particular proclamation's legal scope, wording, publication or commencement.
