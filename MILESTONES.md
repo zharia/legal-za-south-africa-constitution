@@ -5560,3 +5560,10 @@ Chapter 13: 112 MODELLED / 0 PARTIAL. Aggregate: 742 MODELLED / 878 PARTIAL / 80
 - Section 130 is closed at clause level: two-term limit and vacancy-period exclusion; adopted resolution and two-thirds threshold; exhaustive three-ground catalogue; subsection (4) consequences directly linked to the same resolution and differentiated by ground.
 - Chapter 6: 172 MODELLED / 116 PARTIAL. Numbered corpus: 970 MODELLED / 609 PARTIAL. Semantic register: 1,011 MODELLED / 609 PARTIAL / 80 UNASSESSED.
 - Section 131 is the next active provision. Review succession ordering, Speaker fallback, Acting Premier's full powers and both Schedule 2 oath/affirmation forms before closure.
+
+
+## 27 December 2026 — Section 131 verified; Section 132 opened
+
+- Section 131 passed exact-head workflow 9297 / run 52137195123: all 37 Lean targets and repository guards passed. Six numbered clauses are MODELLED, with the three-tier Acting Premier succession, Speaker endpoint, full powers and Schedule 2 oath/affirmation requirement.
+- Chapter 6 now stands at 178 MODELLED / 110 PARTIAL; numbered corpus 976 MODELLED / 603 PARTIAL; semantic register 1,017 MODELLED / 603 PARTIAL / 80 UNASSESSED. Classifications remain HISTORICAL_SOURCE_ONLY.
+- Section 132 is the next active provision. Review MEC headcount, member identity, Premier appointment/dismissal and individual allocation of powers/functions; then continue through Sections 133–138.
