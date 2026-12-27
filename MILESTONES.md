@@ -5884,3 +5884,10 @@ Chapter 13: 112 MODELLED / 0 PARTIAL. Aggregate: 742 MODELLED / 878 PARTIAL / 80
 
 - Section 172 passed exact-head workflow 9924 / run 52168021992. Chapter 8 62 MODELLED / 62 PARTIAL; global semantic totals 1,292 MODELLED / 328 PARTIAL / 80 UNASSESSED.
 - Section 173 is an unnumbered operative-text record already MODELLED; add explicit court-category, power and interests-of-justice witnesses without fabricating clause numbering.
+
+
+## 27 December 2026 — Constitution-only scope and Section 173 active
+
+- The controlling workstream is limited to the Constitution, enacted constitutional amendments and their directly relevant commencement, savings and transitional records. Ordinary Acts, subordinate legislation, unrelated instruments and case law are excluded.
+- Latest verified baseline: Section 172 closed by exact-head workflow 9924 / run 52168021992; all 37 Lean targets and repository guards passed. Chapter 6 is 288/288 MODELLED; Chapter 7 has 103/103 source-audit records MODELLED; Chapter 8 is 62 MODELLED / 62 PARTIAL; global semantic totals are 1,292 MODELLED / 328 PARTIAL / 80 UNASSESSED. Amendment replay records 101 effects across eighteen enacted amendment Acts.
+- Section 173 is the current unnumbered text task. Its three named courts, two inherent powers, and interests-of-justice condition now have explicit Lean declarations, positive witnesses and negative witnesses. U077 and the unnumbered-register validator have been updated. Exact-head CI is pending; Section 174 is next only after verification.
