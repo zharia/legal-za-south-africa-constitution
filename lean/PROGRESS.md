@@ -10672,3 +10672,8 @@ A clause-by-clause recount found that Section 114 contains eight audited records
 
 - Added the exact-half invalid and minimum-strict-majority valid witnesses to both Section 141 audit rows, preserving the rule that the threshold is a majority of all provincial legislature members, not a majority of votes cast.
 - Added clause-level guard requirements for non-empty/bounded membership, strict-majority threshold, exactly one constitutional target, the distinct Council-only reconstitution and Premier-plus-Council resignation consequences, and no-target/both-target countermodels. The two queue rows are synchronised. Exact-head CI pending.
+
+
+### Section 140(1)(b) projection trace
+
+- Workflow 9362 / run 52139637056 found that the Section 140(1)(b) row contained its independent countermodel but omitted the specific theorem projecting the legal-consequences writing trigger. Added `section140_decisions_with_legal_consequences_must_be_written` and reconciled the queue entry in commits `99184a6e94cb60fc284666262cf519eeef11fabd` and `e87f0adb8ca01a750a4373729c981f16d2e894ac`. Exact-head CI required.
