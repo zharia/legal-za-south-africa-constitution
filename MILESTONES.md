@@ -5921,3 +5921,8 @@ Section 175 passed exact-head workflow 9999 / run 52171231188 on commit `6edf9d4
 ## 27 December 2026 — Section 176 close-out; Section 177 opened
 
 Section 176 passed exact-head workflow 10016 / run 52171769009 on commit `f8398bdd088c78ec971d99d7974b41d7ca934cf1`. All three clauses are MODELLED, with the Constitutional Court term, statutory discharge and remuneration protection kept distinct. Chapter 8 is 78 MODELLED / 46 PARTIAL. Section 177 is next.
+
+
+## 27 December 2026 — Section 177 close-out; Section 178 opened
+
+Section 177 passed exact-head workflow 10037 / run 52172386233 on commit `a85191cf65789683f8f10b825a0e379d686d8d42`. All five records are MODELLED; Chapter 8 is 83 MODELLED / 41 PARTIAL. Section 178 is the next source unit, with its Second, Sixth and Seventeenth Amendment lineage to be reconciled.
