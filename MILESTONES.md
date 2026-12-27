@@ -5688,3 +5688,10 @@ Chapter 13: 112 MODELLED / 0 PARTIAL. Aggregate: 742 MODELLED / 878 PARTIAL / 80
 - Added exact 29/30/31-day boundaries and negative witnesses for missing referral, missing approval, wrong recipient, local-only prejudice, missing national uniformity, and out-of-scope Schedule 4 conflicts.
 - All 22 numbered Section 146 records are MODELLED, queue-cleared and proof-guarded. The absent source heading remains an explicit provenance defect. Exact-head CI pending.
 - Expected Chapter 6 totals: 280 MODELLED / 8 PARTIAL. Section 147 is next.
+
+
+## 27 December 2026 — Section 147 model completed
+
+- Formalised the separate national-priority routes for provincial-constitution conflicts and Schedule 5 provincial-legislation conflicts, with the Schedule 4 Section 146 cross-reference retained as a mandatory gate.
+- All five Section 147 numbered records are MODELLED, queue-cleared and proof-guarded. Exact-head CI pending.
+- Expected Chapter 6 totals: 285 MODELLED / 3 PARTIAL. Section 148 is next.
