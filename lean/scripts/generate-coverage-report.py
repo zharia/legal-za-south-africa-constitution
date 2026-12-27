@@ -192,7 +192,7 @@ def render() -> str:
     if len(chapter11_audit) != 72:
         raise SystemExit(f"Expected 72 Chapter 11 clause audit rows, found {len(chapter11_audit)}")
     chapter11_classes = Counter(r["coverage_class"] for r in chapter11_audit)
-    if chapter11_classes != Counter({"PARTIAL": 72}):
+    if chapter11_classes != Counter({"MODELLED": 15, "PARTIAL": 57}):
         raise SystemExit(f"Unexpected Chapter 11 clause audit classification: {chapter11_classes}")
     if len(chapter13_audit) != 112:
         raise SystemExit(f"Expected 112 Chapter 13 clause audit rows, found {len(chapter13_audit)}")
@@ -223,7 +223,7 @@ def render() -> str:
         raise SystemExit("Section index contains duplicate or missing section numbers")
     if any(r["semantic_assessment"] != "UNASSESSED" for r in sections):
         raise SystemExit("Section heading records must remain UNASSESSED")
-    if Counter(effective_statuses) != Counter({"MODELLED": 1501, "PARTIAL": 119, "UNASSESSED": 80}):
+    if Counter(effective_statuses) != Counter({"MODELLED": 1516, "PARTIAL": 104, "UNASSESSED": 80}):
         raise SystemExit(f"Clause assessment counts differ from the audited baseline: {Counter(effective_statuses)}")
 
     by_source = Counter(r["source_file"] for r in clauses)
@@ -397,7 +397,7 @@ def render() -> str:
         "|---|---:|",
         f"| Partially modelled | {chapter11_classes['PARTIAL']} |",
         "",
-        "Chapter 11 sections 198–210 are linked to the SecurityServices model, covering national-security principles, the defence force, police service, civilian secretariats, provincial policing responsibilities, intelligence services and oversight. All 72 numbered records remain PARTIAL and HISTORICAL_SOURCE_ONLY; the audit does not establish exhaustive security-law doctrine, statutory implementation, operational facts, precedent or current-law currency. Section 204 remains unnumbered source text and is not treated as a numbered clause.",
+        "Chapter 11 sections 198–210 are linked to the SecurityServices model, covering national-security principles, the defence force, police service, civilian secretariats, provincial policing responsibilities, intelligence services and oversight. Sections 198–199 have 15 clause-specific source proofs and are MODELLED; the remaining 57 numbered records are PARTIAL pending their own clause-specific proof sets. All records remain HISTORICAL_SOURCE_ONLY; no factual application or external implementing instrument is inferred. Section 204 remains unnumbered source text and is not treated as a numbered clause.",
         "",
         "## Chapter 12 clause audit",
         "",
