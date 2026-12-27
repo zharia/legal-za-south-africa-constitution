@@ -6259,6 +6259,14 @@ theorem section143_alternative_content_requires_section1_values
   rcases h with ⟨_, _, _, hContent, _, _, _, _, _, _, _, _, _⟩
   exact (hContent hAlternative).1
 
+theorem section143_alternative_content_requires_chapter3
+    (p : ProvincialConstitutionProcedure) (h : p.valid)
+    (hAlternative : p.mayVaryProvincialStructuresAndProcedures ∨
+      p.mayProvideForTraditionalMonarch) :
+    p.chapter3Respected := by
+  rcases h with ⟨_, _, _, hContent, _, _, _, _, _, _, _, _, _⟩
+  exact (hContent hAlternative).2.1
+
 theorem section143_alternative_content_requires_schedules4_and5_competence
     (p : ProvincialConstitutionProcedure) (h : p.valid)
     (hAlternative : p.mayVaryProvincialStructuresAndProcedures ∨
@@ -6373,7 +6381,7 @@ theorem section142_empty_legislature_procedure_is_invalid :
 theorem section143_provincial_constitution_must_be_consistent_with_national_constitution
     (p : ProvincialConstitutionProcedure) (h : p.valid) :
     p.consistentWithNationalConstitution := by
-  rcases h with ⟨_, _, hConsistent, _, _, _, _, _, _, _⟩
+  rcases h with ⟨_, _, hConsistent, _, _, _, _, _, _, _, _, _, _⟩
   exact hConsistent
 
 theorem section143_permitted_alternative_content_must_respect_values_and_competence
@@ -6384,13 +6392,13 @@ theorem section143_permitted_alternative_content_must_respect_values_and_compete
       p.chapter3Respected ∧
       p.withinSchedules4And5Competence ∧
       p.withinOtherConstitutionalPowers := by
-  rcases h with ⟨_, _, _, hContent, _, _, _, _, _, _, _⟩
+  rcases h with ⟨_, _, _, hContent, _, _, _, _, _, _, _, _, _⟩
   exact hContent hIncluded
 
 theorem section144_speaker_must_submit_text_for_certification
     (p : ProvincialConstitutionProcedure) (h : p.valid) :
     p.textSubmittedBySpeakerToConstitutionalCourt := by
-  rcases h with ⟨_, hSubmitted, _, _, _, _, _, _, _, _⟩
+  rcases h with ⟨_, hSubmitted, _, _, _, _, _, _, _, _, _, _, _⟩
   exact hSubmitted
 
 theorem section144_certification_requires_section142_procedure
