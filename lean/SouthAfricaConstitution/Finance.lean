@@ -911,7 +911,7 @@ def section229_invalid_prohibited_income_tax : MunicipalFiscalPower where
   otherTaxImposed := True
   otherTaxAuthorisedByNationalLegislation := True
   otherTaxAppropriateToLocalGovernmentOrMunicipalCategory := True
-  prohibitedTax := some MunicipalProhibitedTax.incomeTax
+  prohibitedTax := some MunicipalProhibitedTax.personalOrCorporateIncomeTax
   doesNotMateriallyAndUnreasonablyPrejudiceNationalEconomicPolicyOrCrossBoundaryMobility := True
   nationalLegislationMayRegulateMunicipalFiscalPower := True
 
