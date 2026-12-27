@@ -2004,6 +2004,28 @@ theorem section227_local_government_may_receive_unconditional_allocations :
     section227_invalid_missing_local_unconditional_allocations,
     section227_valid_funding_framework]
 
+def section227_invalid_provincial_share_purpose :
+    ProvincialAndLocalGovernmentFunding :=
+  { section227_valid_funding_framework with
+    provincialShareEnablesBasicServicesAndAllocatedFunctions := False }
+
+theorem section227_provincial_share_serves_basic_services_and_allocated_functions :
+    ¬ section227_invalid_provincial_share_purpose.valid := by
+  simp [ProvincialAndLocalGovernmentFunding.valid,
+    section227_invalid_provincial_share_purpose,
+    section227_valid_funding_framework]
+
+def section227_invalid_local_government_share_purpose :
+    ProvincialAndLocalGovernmentFunding :=
+  { section227_valid_funding_framework with
+    localGovernmentShareEnablesBasicServicesAndAllocatedFunctions := False }
+
+theorem section227_local_government_share_serves_basic_services_and_allocated_functions :
+    ¬ section227_invalid_local_government_share_purpose.valid := by
+  simp [ProvincialAndLocalGovernmentFunding.valid,
+    section227_invalid_local_government_share_purpose,
+    section227_valid_funding_framework]
+
 def section227_invalid_compensation_duty_for_undercollecting_province :
     ProvincialAndLocalGovernmentFunding :=
   { section227_valid_funding_framework with
