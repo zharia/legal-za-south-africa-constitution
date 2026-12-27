@@ -5652,3 +5652,10 @@ Chapter 13: 112 MODELLED / 0 PARTIAL. Aggregate: 742 MODELLED / 878 PARTIAL / 80
 - Added both Section 141 no-confidence branches to clause-level MODELLED coverage: Council-excluding-Premier motion and Premier-targeted motion, each with a minimum strict-majority witness and target-specific consequence. The Premier-targeted countermodel rejects Council reconstitution as a substitute for the required resignation of the Premier and all other MECs.
 - Expected Chapter 6 count: 242 MODELLED / 46 PARTIAL. Expected global semantic count: 1,081 MODELLED / 539 PARTIAL / 80 UNASSESSED. Exact-head CI is pending.
 - Section 142 is the next sequential target. Sections 142–145 already have a shared preliminary Lean structure, but their separate clause audits and proof sets require review before any closure.
+
+
+## 27 December 2026 — Section 142 adoption model completed
+
+- Formalised both Section 142 instrument forms: a new provincial constitution and an amendment. The two-thirds threshold is measured against all members, with a non-empty membership denominator and bounded votes; exact-boundary positive witnesses cover both forms, and below-threshold/empty-membership countermodels reject invalid adoption.
+- Promoted the single Section 142 numbered clause to MODELLED and reconciled the proof validator, remediation queue, canonical coverage and generated report. Exact-head CI pending.
+- Expected Chapter 6 totals: 243 MODELLED / 45 PARTIAL. Section 143 is the next unit.
