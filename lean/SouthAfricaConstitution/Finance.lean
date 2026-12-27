@@ -934,6 +934,32 @@ theorem section229_actual_exercise_must_respect_prejudice_limit :
     ¬ section229_invalid_prejudicial_tax_exercise.valid := by
   simp [MunicipalFiscalPower.valid, section229_invalid_prejudicial_tax_exercise]
 
+/-- The prejudice restriction is triggered by an actual exercise;
+a municipality that imposes no tax does not violate it merely because the
+economic-prejudice predicate is not established. -/
+def section229_no_exercise_no_prejudice_finding : MunicipalFiscalPower where
+  taxActuallyImposed := False
+  propertyRatesImposed := False
+  surchargeOnMunicipalServiceFeeImposed := False
+  otherTaxImposed := False
+  otherTaxAuthorisedByNationalLegislation := False
+  otherTaxAppropriateToLocalGovernmentOrMunicipalCategory := False
+  prohibitedTax := none
+  doesNotMateriallyAndUnreasonablyPrejudiceNationalEconomicPolicyOrCrossBoundaryMobility := False
+  nationalLegislationMayRegulateMunicipalFiscalPower := True
+
+theorem section229_prejudice_limit_applies_to_actual_exercise :
+    section229_no_exercise_no_prejudice_finding.valid := by
+  simp [MunicipalFiscalPower.valid, section229_no_exercise_no_prejudice_finding]
+
+theorem section229_any_prohibited_tax_is_excluded
+    (m : MunicipalFiscalPower) (h : m.valid)
+    (hImposed : m.taxActuallyImposed) (tax : MunicipalProhibitedTax)
+    (hTax : m.prohibitedTax = some tax) : False := by
+  rcases h with ⟨_, hProhibited, _⟩
+  rw [hTax] at hProhibited
+  cases hProhibited
+
 /-- Section 230: a province may raise capital or current-expenditure
 loans under national legislation. Current-expenditure loans are restricted to
 fiscal-year bridging, and the enabling national legislation follows
@@ -2351,7 +2377,9 @@ structure MunicipalFiscalPowerDivision where
   equityConsidered : Prop
   municipalitiesMayShareRevenue : Prop
   organisedLocalGovernmentConsulted : Prop
-  FFCConsultedAndRecommendationsConsidered : Prop
+  FFCConsulted : Prop
+  FFCRecommendationsMade : Prop
+  FFCRecommendationsConsidered : Prop
   nationalLegislationDoesNotPrecludeMunicipalRevenueSharing : Prop
 
 def MunicipalFiscalPowerDivision.valid
@@ -2365,8 +2393,10 @@ def MunicipalFiscalPowerDivision.valid
     d.equityConsidered) ∧
   (d.nationalLegislationEnacted →
     d.organisedLocalGovernmentConsulted ∧
-    d.FFCConsultedAndRecommendationsConsidered) ∧
-  d.nationalLegislationDoesNotPrecludeMunicipalRevenueSharing
+    d.FFCConsulted ∧
+    (d.FFCRecommendationsMade → d.FFCRecommendationsConsidered)) ∧
+  d.nationalLegislationDoesNotPrecludeMunicipalRevenueSharing ∧
+  d.municipalitiesMayShareRevenue
 
 /-- Sections 230 and 230A: provincial and municipal current-expenditure
 borrowing is confined to fiscal-year bridging; municipalities may bind
@@ -2715,14 +2745,20 @@ theorem section229_national_legislation_consultation
     (d : MunicipalFiscalPowerDivision) (h : d.valid)
     (hEnacted : d.nationalLegislationEnacted) :
     d.organisedLocalGovernmentConsulted ∧
-    d.FFCConsultedAndRecommendationsConsidered := h.2.1 hEnacted
+    d.FFCConsulted ∧
+    (d.FFCRecommendationsMade → d.FFCRecommendationsConsidered) := h.2.1 hEnacted
 
 /-- Section 229(4): the constitutional scheme does not preclude sharing
 revenue raised by municipalities with fiscal powers in the same area. -/
 theorem section229_municipal_revenue_sharing_is_not_precluded
     (d : MunicipalFiscalPowerDivision) (h : d.valid) :
     d.nationalLegislationDoesNotPrecludeMunicipalRevenueSharing :=
-  h.2.2
+  h.2.2.1
+
+theorem section229_municipalities_may_share_revenue
+    (d : MunicipalFiscalPowerDivision) (h : d.valid) :
+    d.municipalitiesMayShareRevenue :=
+  h.2.2.2
 
 /-- Section 217(1): procurement systems observe all five constitutional
 principles cumulatively. -/
