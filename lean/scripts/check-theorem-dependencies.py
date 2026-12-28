@@ -70,6 +70,13 @@ CHAIN_ANCHORS = {
         "first_amendment_schedule6_amnesty_cutoff_reads_11_may_1994",
     ],
     "SouthAfricaConstitution/Rights.lean": [
+        "section12_1_includes_five_enumerated_entitlements",
+        "section12_2_includes_three_enumerated_entitlements",
+        "section13_no_slavery_servitude_or_forced_labour",
+        "section15_2_observances_have_three_cumulative_conditions",
+        "section15_3b_recognition_is_constitutionally_constrained",
+        "section16_1_expression_includes_four_freedoms",
+        "section16_2_three_constitutional_exclusions",
         "completeSection7MatrixHasExactly108UniqueAssessments",
         "section7_no_compliance_if_applicable_duty_undischarged",
         "section7_respect_uses_its_own_textual_criterion",
