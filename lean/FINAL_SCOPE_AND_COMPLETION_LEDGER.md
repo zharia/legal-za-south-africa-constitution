@@ -57,3 +57,8 @@ No further clause expansion is queued. Future work is limited to an identified c
 ## 28 December 2026 — documentation reconciliation verification record
 
 The README, maintenance handoff, Golden Path, progress ledger and milestone history were reconciled after the source-to-model completion checkpoint. These edits change documentation only; they do not alter Lean declarations, source manifests, amendment effects or validator logic. The last recorded exact-head Lean workflow before this documentation-only pass is workflow [10552](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52277675806), successful on commit `905945f9631dc435058d68e8ace639ff6b147e7f`. The source-model verification remains workflow [10544](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52268546497), which passed all 33 build jobs on `9392909cd963240d6163d4382d39e13a0a1bbd0e`. The subsequent documentation commits do not claim a new Lean verification until a workflow is observed on their exact head.
+
+
+## 28 December 2026 — final maintenance-document CI verification
+
+Lean workflow [10559](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52278708832) completed successfully on commit `7d11ae22241d8c0ebf2f4da910550ca8e1eed363`. A commit comparison from that verified head to the later documentation head `ea62be6bdb32c34a21f3211241006d927001aa58` shows seven subsequent commits touching only `README.md` and Markdown documentation records; no Lean source, source manifest, amendment replay or validator code changed. The final documentation head therefore contains the same Lean implementation and validation logic as the successful workflow head.
