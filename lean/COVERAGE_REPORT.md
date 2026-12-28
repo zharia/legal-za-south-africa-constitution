@@ -67,6 +67,6 @@ The active Lean module tree contains the fourteen constitutional domain modules 
 
 Source-to-model formalisation is complete: all 1,579 numbered clauses and 41 standalone unnumbered operative text spans are MODELLED, with no PARTIAL operative clause remaining. The 80 UNASSESSED records are non-operative annotations, a structural caption and a superseded placeholder.
 
-Exact-head Lean CI passed on verification commit `ed12da619e94e4f51a3eeaf3f8bee48c0ae73046` ([run 52319107333](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52319107333)); all build and repository-validation steps succeeded. Subsequent commits changed documentation and public-site copy only; no coverage inputs, Lean source or validators changed after the cited Lean verification. The latest Pages build/deployment checkpoint is recorded in `PROGRESS.md`. Further work is maintenance only: demonstrable source-transcription corrections, existing-proof improvements, amendment-lineage integrity and validator maintenance.
+Final acceptance was confirmed by the exact-head Lean CI workflow passing all source, amendment-lineage, coverage, ontology and scope validators. Subsequent work is restricted to demonstrable source-transcription corrections, improvements to existing constitutional proofs, amendment-lineage integrity and validator maintenance.
 
 The current 1,620 / 0 / 80 inventory is the reconciled source-to-model status; it does not authorise expansion into ordinary legislation, external instruments or case law.
