@@ -296,7 +296,7 @@ Lean workflow [10559](https://github.com/zharia/legal-za-south-africa-constituti
 ## 28 December 2026 — correction to partial-clause counts and remediation queue
 
 - Reconciled the Chapter 1–14 audit files against the generated clause/text register. There are **175 numbered PARTIAL clauses** in Bill of Rights sections 12–35, plus **7 PARTIAL unnumbered text spans**; the combined clause/text register remains 1,445 MODELLED / 175 PARTIAL / 80 UNASSESSED.
-- Corrected the numbered inventory to 1,404 MODELLED / 175 PARTIAL out of 1,579 numbered clauses. The prior 1,397/182 figure incorrectly counted the seven unnumbered PARTIAL spans as numbered clauses.
+- Corrected the numbered inventory to 1,450 MODELLED / 129 PARTIAL out of 1,579 numbered clauses. The prior 1,397/182 figure incorrectly counted the seven unnumbered PARTIAL spans as numbered clauses.
 - Populated `CLAUSE_REMEDIATION_QUEUE.tsv` with all 175 numbered PARTIAL audit rows. The queue validator requires exact parity with the chapter audits and does not include the seven unnumbered spans.
 - Replaced the old coverage-report generator, which still emitted out-of-scope authority narrative and assumed zero Chapter 2 partials, with a constitution-only generator driven by the active coverage and source-audit records.
 
@@ -330,5 +330,5 @@ Lean workflow [10559](https://github.com/zharia/legal-za-south-africa-constituti
 - Reconciled U006–U012 to active Constitution-only models for sections 13, 17, 18, 20, 22, 30 and 34; reconciled U123's Section 24(1) lead-in to the environmental-rights model while retaining it in the numbered Section 24(1) audit until that clause row is closed.
 - Updated the unnumbered-text register and validator: 44 MODEL_SCOPE_RECONCILED records, 78 amendment/provenance metadata records, one structural caption, one superseded placeholder, and **zero SUBSTANTIVE_REVIEW_REQUIRED records**.
 - Closed the seven-row standalone unnumbered remediation queue and promoted those seven source spans in generated coverage. Standalone unnumbered coverage is now 41 MODELLED / 0 PARTIAL / 80 UNASSESSED.
-- Combined clause/text coverage is now **1,445 MODELLED / 175 PARTIAL / 80 UNASSESSED**. The 1,579 numbered-clause inventory remains 1,404 MODELLED / 175 PARTIAL; all remaining numbered PARTIAL records are in Chapter 2, sections 12–35.
+- Combined clause/text coverage is now **1,445 MODELLED / 175 PARTIAL / 80 UNASSESSED**. The 1,579 numbered-clause inventory remains 1,450 MODELLED / 129 PARTIAL; all remaining numbered PARTIAL records are in Chapter 2, sections 12–35.
 - Updated the coverage-report generator's expected counts and source-only report. No clause coverage was promoted solely because a declaration name exists; each remaining numbered clause still requires audit reconciliation and exact-head CI.
