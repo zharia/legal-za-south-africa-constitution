@@ -42,7 +42,7 @@ seo_image_alt: "Union Buildings in Pretoria"
       <button type="button" data-atlas-view="chord" aria-pressed="false">Chapter chords</button>
     </nav>
     <div class="atlas-layout">
-      <main class="atlas-main-panel">
+      <div class="atlas-main-panel">
         <div id="atlas-chart-panel">
           <div class="atlas-chart-heading">
             <div><h3>Interactive constitutional visualisation</h3><p>Select any node, segment, event or matrix cell to inspect its source context.</p></div>
@@ -60,7 +60,7 @@ seo_image_alt: "Union Buildings in Pretoria"
           <h3 id="atlas-reader-heading">Read the provision</h3>
           <div id="atlas-reader-text">Select a section to read its complete source span.</div>
         </section>
-      </main>
+      </div>
       <aside id="atlas-inspector" class="atlas-inspector" aria-live="polite" aria-label="Selected constitutional item">
         <span class="kicker">Source inspector</span>
         <h3 id="atlas-selection-title">Constitutional Atlas</h3>
