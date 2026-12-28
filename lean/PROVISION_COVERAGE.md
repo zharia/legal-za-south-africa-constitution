@@ -1,6 +1,6 @@
 # Section-level source and model coverage index
 
-This index accounts for sections 1–243 against the supplied English Markdown corpus and identifies the corresponding Lean module. It is a traceability index, **not a claim that every section has been semantically formalised**. Module coverage is currently partial and must be verified clause by clause. The source numbering defects are called out explicitly.
+This index accounts for canonical sections 1–243 against the pinned English Markdown corpus and identifies the corresponding Lean module. It is a traceability index; clause-level acceptance is recorded in the chapter audits and [coverage report](COVERAGE_REPORT.md). The accepted inventory is 1,579/1,579 numbered clauses MODELLED, with zero PARTIAL. Source numbering defects remain called out explicitly.
 
 | Section | Constitutional title | Source | Lean module | Source/index note |
 |---:|---|---|---|---|
