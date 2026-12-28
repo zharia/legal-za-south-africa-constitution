@@ -1091,7 +1091,7 @@ This section is updated at the end of each sprint with commit, changed files, CI
 |---|---|---|---|---|
 | S1 — Contract lock | Implemented; verification pending | Data contract and architecture committed | Exact-head CI pending | Independent contract review |
 | S2 — Hierarchy and fragments | Implemented; verification pending | 244 source-spanned sections and safe whole-section fragments | Generator/test CI pending | Subsection parsing remains intentionally conservative |
-| S3 — Relationships and amendments | Implemented; verification pending | 125 explicit references; 193 defined-term occurrences; 18 Acts; 101 effects; 97 unresolved commencement records | Evidence/test CI pending | Broader syntax audit remains a follow-on hardening task |
+| S3 — Relationships and amendments | Implemented; verification pending | 125 explicit references; 192 defined-term occurrences; 18 Acts; 101 effects; 97 unresolved commencement records | Evidence/test CI pending | Broader syntax audit remains a follow-on hardening task |
 | S4 — Atlas graph and state | Implemented; verification pending | ECharts relationship graph and URL-synchronised selection | Browser journey checks pending | Browser-level interaction review |
 | S5 — Reader and structure | Implemented; verification pending | Source reader, semantic index and sunburst | Browser/accessibility checks pending | Browser-level source fidelity review |
 | S6 — Timeline, matrix and chord | Implemented; verification pending | Amendment timeline, 14×14 matrix and directed circular chord-style graph | Aggregate parity and browser checks pending | Confirm chart interactions and direction cues |
