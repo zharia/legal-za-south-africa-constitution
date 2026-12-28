@@ -40,7 +40,7 @@ def fail(message: str) -> None:
 
 def read_tsv(path: Path) -> list[dict[str, str]]:
     with path.open(encoding="utf-8", newline="") as stream:
-        return list(csv.DictReader(stream, delimiter="\\t"))
+        return list(csv.DictReader(stream, delimiter="\t"))
 
 
 def main() -> None:
@@ -63,8 +63,8 @@ def main() -> None:
     actual_ids = [row["instrument_id"] for row in replay]
     if actual_ids != EXPECTED_IDS:
         fail(f"expected the ordered {len(EXPECTED_IDS)} constitutional amendment effects")
-    lean_sources = "\\n".join(p.read_text(encoding="utf-8") for p in (ROOT / "SouthAfricaConstitution").glob("*.lean"))
-    lean_sources += "\\n" + (ROOT / "SouthAfricaConstitution.lean").read_text(encoding="utf-8")
+    lean_sources = "\n".join(p.read_text(encoding="utf-8") for p in (ROOT / "SouthAfricaConstitution").glob("*.lean"))
+    lean_sources += "\n" + (ROOT / "SouthAfricaConstitution.lean").read_text(encoding="utf-8")
     for row in replay:
         act_id = row["instrument_id"].split("-")[0]
         if row["primary_source"] != by_act[act_id]["official_primary_source_url"]:
