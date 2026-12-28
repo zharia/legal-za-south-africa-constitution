@@ -340,3 +340,12 @@ Lean workflow [10559](https://github.com/zharia/legal-za-south-africa-constituti
 - Updated the Chapter 2 validator to distinguish these reconciled sections from the still-pending sections, and updated the clause remediation queue to preserve exact parity with the remaining PARTIAL rows.
 - Updated generated clause coverage and semantic-count guards. Numbered coverage is now **1,450 MODELLED / 129 PARTIAL**; the seven standalone unnumbered spans remain reconciled, and the Section 24(1) lead-in remains linked to its model while counted in its numbered PARTIAL row pending closure.
 - Combined clause/text coverage is now **1,491 MODELLED / 129 PARTIAL / 80 UNASSESSED**. The 129 remaining PARTIAL numbered clauses are confined to the remaining Bill of Rights clause rows; exact-head CI is the next acceptance gate.
+
+
+## 28 December 2026 — all operative constitutional clauses reconciled
+
+- Rebuilt the remaining Bill of Rights source models and reconciled every Chapter 2 audit row. The chapter audit now contains **239 MODELLED / 0 PARTIAL** rows.
+- Promoted the final 129 numbered clauses across sections 23–35 using active Constitution-only model structures and proof anchors; the previous 129-row remediation queue is now empty. The earlier 46-clause tranche (sections 12, 14, 15, 16, 19 and 21) remains separately recorded in the history above.
+- Added and checked direct proof projections for employer organisations, community rights, Section 35(1)(f), Section 35(2)(d), and the understood-language rule. Corrected source-sensitive qualifications including Section 16(2)'s conjunctive hatred/incitement exclusion, Section 25's person-or-community standing, Section 28's best-interests separation exception, Section 27's conditional social assistance, and Section 35's same-offence rule and conditional release.
+- Reconciled the clause review log, chapter audit, generated coverage, semantic count validators and both remediation queues. Current totals: **1,620 MODELLED / 0 PARTIAL / 80 UNASSESSED**; all 1,579 numbered clauses and 41 standalone unnumbered operative text spans are MODELLED.
+- Exact-head Lean CI is the remaining acceptance gate. No success claim is made until the complete workflow passes. Scope remains the Constitution and enacted constitutional amendments only.
