@@ -49,6 +49,9 @@ for section in sections:
     start, end = section["source"]["startLine"], section["source"]["endLine"]
     require(start >= 1 and end >= start and end <= len(lines),
             f"Invalid source span for section {section['number']}")
+    require(bool(section["text"].strip()), f"Empty source span for section {section['number']}")
+    require(section["source"]["headingResolution"] == "ordered-title-match",
+            f"Unexpected heading-resolution strategy for section {section['number']}")
     require("\n".join(lines[start - 1:end]) == section["text"],
             f"Source text mismatch for section {section['number']}")
     require(section["source"]["blobSha"], f"Missing source blob hash for {section['number']}")
