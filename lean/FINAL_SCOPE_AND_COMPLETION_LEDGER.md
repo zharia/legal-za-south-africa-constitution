@@ -27,3 +27,8 @@ No ordinary legislation, regulations, proclamations, separate commencement instr
 - Coverage counts and CI have not yet been reconciled to a constitution-only model.
 
 Do not use the former 1,579/0-PARTIAL count as a completion claim until the active model and every required validator have passed the source-scope gates.
+
+
+## 28 December 2026 — current source-only inventory after scope remediation
+
+The previous completion counters are historical. The reconciled clause/text register now records 1,438 MODELLED, 182 PARTIAL and 80 UNASSESSED records. The numbered-clause inventory is 1,397 MODELLED and 182 PARTIAL. All 182 numbered PARTIAL records fall within Bill of Rights sections 12–35, whose detailed-rights module and external legal research dependencies have been quarantined. The active source tree and ontology no longer include the archived external modules/registers. Completion remains suspended until these clauses are rebuilt from the Constitution and enacted constitutional amendments alone and exact-head CI passes.
