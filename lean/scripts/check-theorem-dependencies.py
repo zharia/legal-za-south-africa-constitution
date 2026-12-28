@@ -350,7 +350,7 @@ def main() -> None:
         "section36_no_justification_without_law_of_general_application",
         "section36_no_justification_when_a_relevant_factor_is_omitted",
         "section36_irrelevant_listed_factor_need_not_be_taken_into_account",
-        "section38_appropriate_relief_must_protect_and_enforce",
+        "section38_appropriate_relief_requires_alleged_infringement_or_threat",
         "section82_requires_constitutional_court_custody",
         "section204_secretariat_functions_under_responsible_cabinet_member",
         "section221_oneA_requires_both_list_compilation_participation_routes",
