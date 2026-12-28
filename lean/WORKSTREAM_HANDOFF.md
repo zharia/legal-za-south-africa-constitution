@@ -35,3 +35,6 @@ Sections 12–35 of the Bill of Rights are explicitly PARTIAL pending source-onl
 
 
 The remediation work is tracked explicitly in `CLAUSE_REMEDIATION_QUEUE.tsv` (175 numbered clauses) and `UNNUMBERED_TEXT_REMEDIATION_QUEUE.tsv` (7 unnumbered text spans). Their exact-parity validators are part of the active CI workflow; no PARTIAL clause or text span may disappear from the queue without a source-traceable completion record.
+
+
+The unnumbered-text register now records eight substantive spans requiring source-only model work (U006–U012 and U123). Seven are standalone unnumbered PARTIAL text records and have their own queue; U123 is the Section 24(1) lead-in and overlaps a numbered PARTIAL clause, so it is tracked in the numbered queue and not double-counted in coverage.
