@@ -193,3 +193,14 @@ Exact-head workflow 10499 passed all 33 build jobs on commit `dd1db768508ca9be64
 - Reconciled the A08-06 lineage record to the Amendment Act's own Schedule 6A item 7: a fifteen-day initial transition measured from commencement. Removed the stale UDM/court-order-dependent lineage label and anchors; the replay already points to the Amendment Act text model and leaves calendar commencement unresolved.
 - The historical transition is now represented without judicial source material. This is a source-lineage correction, not a change to the constitutional clause inventory.
 - Exact-head workflow [10538](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52268159352) is running on commit `67305d5d69d5a3f0147ae1588a378a12796a2367`.
+
+
+## 28 December 2026 — constitutional formalisation close-out
+
+- Exact-head Lean workflow [10538](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52268159352) passed on commit `67305d5d69d5a3f0147ae1588a378a12796a2367`. All 33 build jobs completed successfully.
+- All fourteen chapter audits passed: 1,579 numbered clauses, 1,579 MODELLED, zero PARTIAL. The canonical semantic inventory validated at 1,620 MODELLED / 0 PARTIAL / 80 UNASSESSED across 1,700 clause/text records.
+- All ten schedules and four annexures passed source-to-model coverage validation. The amendment source validator passed all eighteen constitutional Amendment Act sources and all 101 source-to-Lean effect records. The amendment replay contains four Act-text commencement records and 97 unresolved commencement dates; the latter remain unresolved because the Amendment Act texts alone do not establish them.
+- The 124 unnumbered source spans, 243 canonical section records, all fourteen chapter validators, the reproducible coverage report, amendment replay, source manifests and zero-PARTIAL remediation queue passed.
+- Section 231, Sections 72, 84–85 and 118 audit/validator boundaries were reconciled to the Constitution's own wording; the Eighth Amendment Schedule 6A item 7 lineage is text-only and no longer depends on a court-order model.
+- Formalisation is complete at the constitutional clause and schedule/annexure source-to-model level. Remaining limitations are explicit rather than hidden: 97 commencement dates are unresolved within the permitted source boundary; six pinned English source-heading defects remain recorded; and 80 non-operative semantic annotations/caption/superseded-placeholder records remain UNASSESSED. These do not represent missing operative constitutional clauses.
+- Scope remains exclusively the Constitution and its eighteen enacted constitutional Amendment Acts. No ordinary Act, separate proclamation/notice, regulation, judicial decision, case law, policy or administrative practice was used to complete the model.
