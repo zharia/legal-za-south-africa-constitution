@@ -1,7 +1,7 @@
 # Constitutional formalisation coverage report
 
 **Updated:** 28 December 2026  
-**Status:** SOURCE-TO-MODEL COMPLETE — all operative constitutional clauses and amendment effects are represented; exact-head CI is the acceptance gate.
+**Status:** VERIFIED — source-to-model formalisation complete; exact-head Lean CI passed.
 
 ## Exclusive source boundary
 
@@ -67,6 +67,6 @@ The active Lean module tree contains the fourteen constitutional domain modules 
 
 Source-to-model formalisation is complete: all 1,579 numbered clauses and 41 standalone unnumbered operative text spans are MODELLED, with no PARTIAL operative clause remaining. The 80 UNASSESSED records are non-operative annotations, a structural caption and a superseded placeholder.
 
-Final acceptance requires the exact-head Lean CI workflow to pass all source, amendment-lineage, coverage, ontology and scope validators. Subsequent work is restricted to demonstrable source-transcription corrections, improvements to existing constitutional proofs, amendment-lineage integrity and validator maintenance.
+Final acceptance was confirmed by the exact-head Lean CI workflow passing all source, amendment-lineage, coverage, ontology and scope validators. Subsequent work is restricted to demonstrable source-transcription corrections, improvements to existing constitutional proofs, amendment-lineage integrity and validator maintenance.
 
 The current 1,620 / 0 / 80 inventory is the reconciled source-to-model status; it does not authorise expansion into ordinary legislation, external instruments or case law.
