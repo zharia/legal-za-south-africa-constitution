@@ -124,9 +124,9 @@ def main() -> None:
 
     expected_counts = {
         "SOURCE_METADATA_CLASSIFIED": 78,
-        "SUBSTANTIVE_REVIEW_REQUIRED": 0,
+        "SUBSTANTIVE_REVIEW_REQUIRED": 8,
         "SOURCE_STRUCTURE_LINKED": 1,
-        "MODEL_SCOPE_RECONCILED": 44,
+        "MODEL_SCOPE_RECONCILED": 36,
         "HISTORICAL_SUPERSEDED": 1,
     }
     if counts != expected_counts:
@@ -142,13 +142,6 @@ def main() -> None:
         "RepublicFoundingStatus",
         "foundingValueGroups",
         "section1_founding_value_count",
-    ])
-    require("SouthAfricaConstitution/Rights/Detailed.lean", [
-        "Section24UniversalEnvironmentalEntitlement",
-        "section24_everyone_has_right_to_environment_not_harmful_to_health_or_wellbeing",
-        "section24_everyone_has_right_to_environment_protected_for_present_and_future_generations",
-        "section24_environmental_measure_catalogue_is_duplicate_free",
-        "section24_every_environmental_measure_is_listed",
     ])
     require("SouthAfricaConstitution/Rights.lean", [
         "Section38GroundedEnforcementClaim",
@@ -167,15 +160,8 @@ def main() -> None:
         "section54_every_eligible_nonmember_executive_may_participate_without_vote",
         "section54_cabinet_vote_is_not_compliant",
     ])
-    require("SouthAfricaConstitution/Rights/Detailed.lean", [
-        "section30_language_claim_does_not_require_cultural_participation",
-        "section30_cultural_claim_does_not_require_language_use",
-        "section13_every_included_prohibition_is_universal",
-        "section13_prohibition_catalogue_is_duplicate_free",
-    ])
-    detailed_rights = (ROOT / "SouthAfricaConstitution/Rights/Detailed.lean").read_text(encoding="utf-8")
-    if "section13_no_one_is_protected_from_" in detailed_rights:
-        raise SystemExit("Section 13 prohibition theorem names must not invert the protected person's position")
+    if any("Rights/Detailed.lean" in row["lean_module"] or "Rights/Detailed.lean" in row["model_reference"] for row in rows):
+        raise SystemExit("Unnumbered-text register must not reference the quarantined detailed-rights module")
     require("SouthAfricaConstitution/SecurityServices.lean", [
         "structure DefenceCivilianSecretariat",
         "establishedByNationalLegislation",
