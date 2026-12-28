@@ -3323,3 +3323,24 @@ their own-administration and uniform-norms conditions. Earlier broad fields
 that imported ability/objectivity/fairness or a general non-discrimination
 standard have been removed from this Section 197 model because those words
 are not stated in section 197 itself.
+
+
+## Historical First Amendment Schedule 2 state
+
+- `FirstAmendmentSchedule2Administrator`
+- `FirstAmendmentSchedule2Item1`
+- `first_amendment_schedule2_historical_item1_covers_acting_president`
+
+The historical President of the Constitutional Court / designated-judge
+route is distinct from the Sixth Amendment's replacement Schedule 2 and its
+Chief Justice route.
+
+## Twelfth Amendment section 103(3) timing boundary
+
+- `section103_advance_implementing_act_is_permitted`
+- `section103_transfer_before_amendment_effect_is_invalid`
+- `section103_all_transfers_after_amendment_are_valid`
+
+The model permits advance enactment and implementation of the consequential
+Act but requires the constitutional amendment to have taken effect before
+any listed provincial transfer.
