@@ -49,8 +49,10 @@ def main() -> None:
             raise SystemExit(f"{row['record_id']} lacks a source span")
         if not row["audit_note"]:
             raise SystemExit(f"{row['record_id']} lacks an audit note")
-        if status in {"SUBSTANTIVE_REVIEW_REQUIRED", "MODEL_SCOPE_RECONCILED"} and not row["model_reference"]:
-            raise SystemExit(f"{row['record_id']} has substantive text but no linked model declaration")
+        if status == "MODEL_SCOPE_RECONCILED" and not row["model_reference"]:
+            raise SystemExit(f"{row['record_id']} has reconciled text but no linked model declaration")
+        if status == "SUBSTANTIVE_REVIEW_REQUIRED" and row["model_reference"]:
+            raise SystemExit(f"{row['record_id']} claims a model reference while substantive source-only review is still required")
         if status == "HISTORICAL_SUPERSEDED" and row["record_id"] != "U054":
             raise SystemExit(f"Unexpected superseded record: {row['record_id']}")
         if status == "SOURCE_STRUCTURE_LINKED" and row["record_id"] != "U013":
@@ -208,7 +210,7 @@ def main() -> None:
     print(
         "Validated 124 unnumbered source spans: "
         f"{counts['SOURCE_METADATA_CLASSIFIED']} amendment/commencement notes classified, "
-        f"{counts['SUBSTANTIVE_REVIEW_REQUIRED']} substantive records linked to model declarations "
+        f"{counts['SUBSTANTIVE_REVIEW_REQUIRED']} substantive records awaiting source-only model work "
         f"but still requiring semantic/legal review, "
         f"{counts['MODEL_SCOPE_RECONCILED']} source-to-model rules reconciled within stated scope, "
         f"{counts['SOURCE_STRUCTURE_LINKED']} structural caption linked, and "
