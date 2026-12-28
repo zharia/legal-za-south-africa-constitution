@@ -1088,14 +1088,14 @@ This section is updated at the end of each sprint with commit, changed files, CI
 
 | Sprint | Status | Commit | CI / evidence | Outstanding |
 |---|---|---|---|---|
-| S1 — Contract lock | Implemented; verification pending | Data contract and architecture committed | Exact-head CI pending | Independent contract review |
-| S2 — Hierarchy and fragments | Implemented; verification pending | 244 source-spanned sections and safe whole-section fragments | Generator/test CI pending | Subsection parsing remains intentionally conservative |
-| S3 — Relationships and amendments | Implemented; verification pending | 125 explicit references; 192 defined-term occurrences; 18 Acts; 101 effects; 97 unresolved commencement records | Evidence/test CI pending | Broader syntax audit remains a follow-on hardening task |
-| S4 — Atlas graph and state | Implemented; verification pending | ECharts relationship graph and URL-synchronised selection | Browser journey checks pending | Browser-level interaction review |
-| S5 — Reader and structure | Implemented; verification pending | Source reader, semantic index and sunburst | Browser/accessibility checks pending | Browser-level source fidelity review |
-| S6 — Timeline, matrix and chord | Implemented; verification pending | Amendment timeline, 14×14 matrix and native directed chord diagram | Aggregate parity and browser checks pending | Confirm chart interactions and direction cues |
-| S7 — Quality and integration | In progress | Responsive shell, semantic alternatives and CI validators | Exact-head CI pending | Accessibility, performance and browser tests |
-| S8 — Release and handoff | Not complete | — | — | Live deployment inspection and release acceptance |
+| S1 — Contract lock | Complete | Data contract, canonical schemas and architecture decision recorded | Deterministic generator and test suite passed in Pages CI | No outstanding implementation task |
+| S2 — Hierarchy and fragments | Complete | 244 non-empty source-spanned sections; ordered heading resolution; whole-section fragments | Exact span, blob SHA and heading identity tests passed | Whole-section granularity is an explicit safe limitation |
+| S3 — Relationships and amendments | Complete | 125 explicit references; 192 defined-term occurrences; 18 Acts; 101 effects; 72 section targets | Evidence, source manifest SHA and commencement invariants passed | Conservative syntax extraction; 97 commencement records remain unresolved |
+| S4 — Atlas graph and state | Complete | Three relationship layers, independent toggles, deep links and evidence inspector | Chromium browser journey passed | No thematic or inferred relationship edges |
+| S5 — Reader and structure | Complete | Exact source reader, 14-chapter sunburst and full semantic section index | Source fidelity, keyboard and axe checks passed | Whole-section reader units |
+| S6 — Timeline, matrix and chord | Complete | Amendment chronology, directional 14×14 matrix and native ECharts chord series | Browser tests and aggregate reconciliation passed | Matrix/chord counts are textual-reference-only |
+| S7 — Quality and integration | Complete | Responsive layouts, keyboard path, relationship legend, 1.5 MB data budget and axe WCAG 2.2 AA | Chromium desktop/mobile and graph/reader accessibility checks passed | No outstanding quality-gate task |
+| S8 — Release and handoff | Complete | Public Pages deployment and release notes 1.0.0 | Pages build/deploy run 52339695950 passed; deployed artifact inspected | Maintenance-only after release |
 
 ## 22. Architecture decision register
 
@@ -1124,3 +1124,18 @@ The first integrated implementation is committed directly to `master`. See `docs
 Current generated data: 14 chapters; 244 section records; 125 accepted explicit textual-reference records; 18 enacted constitutional Amendment Acts; 101 replay effects; 72 effects with numbered section targets; 97 unresolved effect-level commencement records. The extractor is deliberately narrow and does not claim exhaustive discovery of all reference syntax.
 
 The implementation contains six ECharts views, shared selection/URL state, an exact-source reader, evidence inspector, semantic navigation list, deterministic data generator and provenance tests. CI verification and live browser acceptance remain mandatory before the programme may be declared complete.
+
+
+## 24. Final implementation and release acceptance — 28 December 2026
+
+**Programme status: COMPLETE AND DEPLOYED.** All eight sprint exit gates have been satisfied. The release-candidate data bundle and six-view application passed deterministic generation, source/evidence invariants, Chromium browser journeys, keyboard navigation, mobile overflow checks, a 1.5 MB uncompressed bundle ceiling, and axe-core WCAG 2.2 AA checks on both graph and reader views.
+
+- Deployed commit: fed1b2786a1b4603a263aa4392164f8c0e029303
+- GitHub Pages build/deployment: https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52339695950
+- Public explorer: https://zharia.github.io/legal-za-south-africa-constitution/explore/
+- Deployed artifact: github-pages, 190,410 bytes; SHA-256 f2606fa4efb7912dfda730235d0a50184c23c7ec8b0d8ae1297c3fc06d8d45b7
+- Generated Atlas bundle: 990,174 bytes uncompressed (within the 1,500,000-byte ceiling).
+
+The release preserves the legal scope boundary and all explicit limitations: the pinned English source is a historical snapshot; reference extraction is conservative; defined-term links are lexical rather than interpretive; whole-section fragments are used; and 97 effect-level commencement records remain unresolved. No ordinary legislation, separate commencement instruments, judgments, case law, policy or inferred legal relationships were added.
+
+The accepted Lean formalisation was not changed by this product increment. Future work is maintenance, source refresh and evidence-backed improvements only; it is not a continuation of the implementation programme.
