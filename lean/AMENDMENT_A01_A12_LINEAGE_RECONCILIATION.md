@@ -96,3 +96,10 @@ The primary Gazette text has now been reviewed against the operative-effect summ
 The TSV ledger now has a dedicated `gazette_source_review` column. Its statuses describe the level of source review, not semantic certification. All replay anchors remain marked `REFERENCE_PRESENT_NOT_SEMANTICALLY_VALIDATED`; that status is deliberately not promoted by source-text review.
 
 The next gate is independent PDF extraction and literal comparison against the replay and authored Lean source payloads, followed by provision-level semantic review. The 1,555 PARTIAL constitutional clause records remain open.
+
+
+## Follow-up: First Amendment Schedule 2 historical state
+
+The First Amendment's Schedule 2 item 1 is now modelled as a distinct historical text state in `Executive.lean`. `FirstAmendmentSchedule2Administrator` preserves the original alternatives—the President of the Constitutional Court, or a judge designated by that President—and `FirstAmendmentSchedule2Item1` expressly includes the Acting President. The witness theorem `first_amendment_schedule2_historical_item1_covers_acting_president` proves the historical officeholder and administrator route. This is deliberately separate from the Sixth Amendment's complete replacement of Schedule 2, whose current six numbered items and Chief Justice-based administration route are represented separately. The replay's A01-02 anchor has been corrected accordingly.
+
+This closes the previously recorded Schedule 2 historical-state gap at the level of the constitutional text changes made by the First and Sixth Amendments. It does not infer commencement from any separate instrument.
