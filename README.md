@@ -16,11 +16,11 @@
 
 ---
 
-> **Formalisation continuation:** the current state, verified baseline, ordered remaining work and explicit next task are maintained in the [workstream handoff](lean/WORKSTREAM_HANDOFF.md), the authoritative restart point. Chapters 6–10 are closed at numbered-clause level; Chapter 8 has 124/124, Chapter 9 has 84/84 and Chapter 10 has 63/63 MODELLED. Chapter 11 is now 72/72 MODELLED across Sections 198–210. Verified semantic totals: 1,594 MODELLED / 26 PARTIAL / 80 UNASSESSED across 1,700 records. The remaining numbered partial records are confined to Chapter 2 and Chapter 4; Section 37 is next. Scope is confined to the Constitution and the provisions of its enacted constitutional amendments that alter it; every other Act, instrument, case, commentary and external source is excluded.
+> **Formalisation continuation:** the [workstream handoff](lean/WORKSTREAM_HANDOFF.md) is the authoritative restart point. All fourteen chapter audits now classify all 1,579 numbered clauses as MODELLED. The 41 operative unnumbered source records are also represented; 80 remaining indexed records are source annotations, structural metadata or superseded placeholders, not operative clauses. The current semantic inventory is 1,620 MODELLED / 0 PARTIAL / 80 UNASSESSED across 1,700 records. The schedules and annexures remain the active completion workstream; Schedule 1A's nine provincial map-reference groups have now been promoted to constitutional-text-level MODELLED coverage, subject to exact-head CI. Scope is strictly the Constitution and its enacted constitutional amendments; all other Acts and instruments are bounded references only and are not researched or formalised.
 
 ## Welcome
 
-**The project's primary objective is to formalise the Constitution of the Republic of South Africa, 1996—not to construct a new interpretation of it.** The enacted constitutional text is the canonical object. Our work is to account for its complete structure, represent its express provisions faithfully, preserve provenance and amendment history, and use Lean 4 to check the formal properties and deductions that follow from those explicit premises. Judicial authority is recorded where needed to establish an accepted legal rule, but commentary, contested doctrine and our own inferences must never silently become constitutional text or canonical meaning.
+**The project's primary objective is to formalise the Constitution of the Republic of South Africa, 1996—not to construct a new interpretation of it.** The enacted constitutional text is the canonical object. Our work is to account for its complete structure, represent its express provisions faithfully, preserve provenance and amendment history, and use Lean 4 to check the formal properties and deductions that follow from those explicit premises. No judicial authority, ordinary Act, subordinate instrument, commentary, administrative practice or policy is independently researched or formalised. Constitutional cross-references to such material remain bounded dependencies; they do not enlarge the project scope.
 
 A constitution is more than a document kept on a government website or invoked in a courtroom. It is the framework that establishes public authority, distributes power, protects rights, defines institutions and sets limits on what the state may do.
 
@@ -34,27 +34,23 @@ The ambition is straightforward, but substantial: make the Constitution not only
 
 ## Formalisation status — 28 December 2026
 
-The latest exact-head Lean workflow [10245](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52187840929) passed all 37 targets and repository guards on commit `ad6f7e106ec7db06c8b96cf225fd189acdbc767d`. The current Section 198–199 proof and audit integration is being verified separately.
+All fourteen chapter audits now classify **1,579/1,579 numbered clauses as MODELLED**. The latest exact-head workflow compiled all 37 Lean targets and passed the fourteen chapter validators, amendment replay and source-annotation checks; it then exposed generated-report drift, which was corrected. Schedule 1A has since been advanced to constitutional-reference-level MODELLED coverage; exact-head verification of that work is pending.
 
-- **Chapter 6:** 288/288 numbered clauses MODELLED.
-- **Chapter 7:** all 103 source-audit records MODELLED.
-- **Chapter 8:** 124/124 numbered clauses MODELLED; Sections 165–180 closed, including the Section 179 prosecuting authority and Section 180 residual legislative competence.
-- **Chapter 9:** 84/84 numbered clauses MODELLED; Sections 183, 189, 191 and 192 remain separately reconciled as unnumbered operative text.
-- **Chapter 10:** 63/63 numbered clauses MODELLED across Sections 195–197.
-- **Global semantic inventory:** 1,581 MODELLED / 39 PARTIAL / 80 UNASSESSED across 1,700 records.
-- **Numbered clause inventory:** 1,553 MODELLED / 26 PARTIAL across 1,579 numbered records.
-- **Amendment replay:** 101 recorded effects across all eighteen enacted constitutional amendment Acts. Full provision-by-provision amendment-to-final-text concordance remains open.
-- **Next numbered source unit:** Sections 195–197 are closed at numbered-clause level; Section 200 is next. Schedules, annexures, remaining provisions and amendment-to-provision concordance remain open.
+- **Chapters 1–14:** 1,579/1,579 numbered clauses MODELLED.
+- **Unnumbered operative text:** all 41 standalone operative records are represented; three further markers overlap numbered clause spans and are reconciled there.
+- **Global semantic inventory:** 1,620 MODELLED / 0 PARTIAL / 80 UNASSESSED across 1,700 indexed records. The 80 unassessed records are amendment/commencement annotations, a structural caption and a superseded placeholder—not operative constitutional clauses.
+- **Preamble:** 11/11 source records MODELLED.
+- **Amendment replay:** 101 recorded effects across all eighteen enacted constitutional amendment Acts. Exact provision-to-final-text concordance and unresolved commencement questions remain open.
+- **Schedules:** Schedule 1A now has nine MODELLED provincial map-reference groups and 52 distinct map identifiers. Schedule 3, Schedules 4–5, Schedule 6 Annexures A–D, repealed Schedule 6A/6B lifecycle records and Schedule 7 remain to be completed at constitutional-text scope. Schedule 1's text model is complete; the illustration is not independently interpreted.
+- **Next task:** complete Schedule 3's thirteen constitutional election-procedure items, preserving its exact thresholds, exceptions and conditional rules.
 
 ### Active scope — Constitution and constitutional amendments only
 
-The workstream formalises the Constitution of the Republic of South Africa, 1996, and its enacted constitutional amendments. It covers the Constitution's own provisions, schedules, annexures and express transitional text, together with the amendment instructions, commencement evidence and express savings/repeal/consequential provisions that alter or qualify that constitutional text.
+The workstream formalises the Constitution of the Republic of South Africa, 1996, and the provisions of its eighteen enacted constitutional amendment Acts that alter it. It includes the Preamble, chapters, sections, unnumbered operative text, schedules, annexures and express transitional provisions.
 
-Ordinary Acts of Parliament, subordinate legislation, unrelated Gazette notices, case law, judicial commentary, administrative practice and policy are not research targets. A constitutional cross-reference to another law is recorded as a dependency only; it does not authorise a separate audit of that law. Proposed amendment Bills are not operative amendments and are excluded from the enacted amendment replay.
+Every other Act, regulation, proclamation, notice, erratum, subordinate instrument, judicial decision, case-law interpretation, legal commentary, administrative practice, policy and factual-compliance inquiry is out of scope. A constitutional or amendment-text reference to another law or instrument is recorded only as a bounded dependency; its contents and operation are not retrieved, researched or formalised. Separate commencement instruments are excluded. Where the constitutional amendment text itself makes commencement dependent on a separate instrument, the dependency remains unresolved without analysis of that instrument.
 
 ### Current execution
-
-Section 173 is an unnumbered operative provision retained in the unnumbered source register (U077). Its model represents the three named courts, both distinct inherent powers and the interests-of-justice condition on exercise. It passed the full Lean build and repository guards in workflow [9940](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52168714923). Section 174 is next in constitutional order.
 
 The [workstream handoff](lean/WORKSTREAM_HANDOFF.md) is the authoritative restart point. The [Golden Path](lean/GOLDEN_PATH.md) controls the ordered completion gates; the [progress ledger](lean/PROGRESS.md) and [milestones](MILESTONES.md) record execution. A green Lean build is necessary but does not, by itself, establish semantic completeness or source reconciliation.
 
