@@ -224,10 +224,10 @@ def build() -> dict:
                 ),
             })
 
-        affected = sorted({effect["targetSectionNumber"] for effect in effects
-                           if effect["targetSectionNumber"]})
-        dates = sorted({effect["effectiveDate"] for effect in effects
-                        if effect["effectiveDate"]})
+        affected = list(dict.fromkeys(effect["targetSectionNumber"] for effect in effects
+                                      if effect["targetSectionNumber"]))
+        dates = list(dict.fromkeys(effect["effectiveDate"] for effect in effects
+                                   if effect["effectiveDate"]))
         unresolved = any(not effect["effectiveDate"] for effect in effects)
         year_match = re.search(r"\b(?:19|20)\d{2}\b", first["act"])
         amendments.append({
