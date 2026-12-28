@@ -45,7 +45,7 @@ The active model preserves express holders, enumerated rights, conditions, excep
 
 ## Accepted verification
 
-Exact-head Lean workflow [52322097286](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52322097286) passed on verification commit `20d5960ed3297771e915520ebeaaf5ff6c3beb0b`. All Lean build and repository-validation steps succeeded. Subsequent repository commits changed documentation and public-site copy only; the Lean inputs, source manifests, audit data and validators remained unchanged. The current public-site build and deployment passed on site-content commit `3aaad878977fc59f3908c0540fce08c042973255` ([Pages workflow 52322550669](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52322550669)).
+Exact-head Lean workflow [52322097286](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52322097286) passed on verification commit `20d5960ed3297771e915520ebeaaf5ff6c3beb0b`. All Lean build and repository-validation steps succeeded. Subsequent repository commits changed documentation and public navigation data/workflow only; the Lean inputs, source manifests, audit data and validators remained unchanged. The latest public-site build and deployment passed on site-content commit `ead378008bd3c351f72c3b7b42f23868b94c70a0` ([Pages workflow 52323984429](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52323984429)).
 
 After acceptance, work is restricted to demonstrable source-transcription corrections, improvements to existing constitutional proofs, amendment-lineage integrity and validator maintenance. No expansion into ordinary legislation, external instruments or case law is permitted.
 

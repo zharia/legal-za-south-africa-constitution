@@ -397,3 +397,12 @@ Lean workflow [10559](https://github.com/zharia/legal-za-south-africa-constituti
 - Public Pages deployment [52322550669](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52322550669) passed on site-content commit `3aaad878977fc59f3908c0540fce08c042973255`. Jekyll build, rendered asset/menu checks, artifact upload and deployment all succeeded.
 - No constitutional Lean model, source manifest, amendment replay, clause audit or validator logic was changed during release reconciliation. The six pinned heading anomalies, three amendment-text discrepancies, 97 commencement dates not established by Amendment Act text, and 80 non-operative UNASSESSED records remain disclosed source qualifications—not outstanding operative-clause tasks.
 - Release verification is complete. Future work is maintenance only and remains confined to the Constitution and enacted constitutional Amendment Acts.
+
+
+## 28 December 2026 — final explorer-index correction and deployment
+
+- Reconciled the explorer against the canonical provision register: corrected section 52 from the duplicated 53 label; assigned canonical numbers 146 and 226 to headings whose source headings omit numbers; corrected section 192 from the duplicated 193 label; and removed a Chapter 9 subheading that was not a provision. The pinned English text itself remains untouched.
+- The final explorer map contains 244 unique entries: sections 1–243 plus the separately indexed suffix-preserving section 230A. The Pages workflow now asserts the exact set, all 14 chapters, uniqueness, corrected titles and absence of non-section headings.
+- Pages workflow [52323984429](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52323984429) passed on `ead378008bd3c351f72c3b7b42f23868b94c70a0`; both Jekyll build and deployment succeeded, including the new explorer-index regression test.
+- Inspected the actual deployed artifact: seven rendered pages, 364 local links/assets with zero missing targets, valid map JSON, 14 chapters and 244 unique section entries. The source note now explains canonical navigation and the historical nature of the pinned source snapshot.
+- This was a website navigation/data correction only. No constitutional source text, Lean formalisation, amendment replay or formalisation validator was changed.

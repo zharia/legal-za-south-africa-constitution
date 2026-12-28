@@ -6,7 +6,7 @@ This directory contains the source-bounded Lean 4 formalisation of the Constitut
 
 **SOURCE-TO-MODEL FORMALISATION COMPLETE; EXACT-HEAD CI PASSED.**
 
-The latest exact-head Lean verification is commit `20d5960ed3297771e915520ebeaaf5ff6c3beb0b` ([workflow 52322097286](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52322097286)); all build and repository-validation steps passed. Subsequent commits reconciled Markdown documentation and public-site copy only; they did not alter Lean sources, formalisation data or validators. The latest public-site build and deployment passed on `3aaad878977fc59f3908c0540fce08c042973255` ([Pages workflow 52322550669](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52322550669)).
+The latest exact-head Lean verification is commit `20d5960ed3297771e915520ebeaaf5ff6c3beb0b` ([workflow 52322097286](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52322097286)); all build and repository-validation steps passed. Subsequent commits reconciled Markdown documentation and the public navigation index/workflow only; they did not alter Lean sources, formalisation data or validators. The latest public-site build and deployment passed on `ead378008bd3c351f72c3b7b42f23868b94c70a0` ([Pages workflow 52323984429](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52323984429)). The explorer now has 244 unique section entries and a regression validator.
 
 - 1,579/1,579 numbered constitutional clauses MODELLED; zero PARTIAL.
 - 41 standalone unnumbered operative text spans MODELLED; zero PARTIAL.

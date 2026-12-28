@@ -29,7 +29,7 @@ Chapter 2 has 239 MODELLED / 0 PARTIAL audit rows. The clause review log, chapte
 
 ## Acceptance
 
-The source-to-model audit is complete. Exact-head Lean workflow [52322097286](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52322097286) passed on verification commit `20d5960ed3297771e915520ebeaaf5ff6c3beb0b`. All build and repository-validation steps succeeded. Subsequent repository commits changed documentation and public-site copy only; the Lean model, source manifests, audits and validators were unchanged. The public-site build and deployment passed on site-content commit `3aaad878977fc59f3908c0540fce08c042973255` ([Pages workflow 52322550669](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52322550669)). No formalisation acceptance gate remains open.
+The source-to-model audit is complete. Exact-head Lean workflow [52322097286](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52322097286) passed on verification commit `20d5960ed3297771e915520ebeaaf5ff6c3beb0b`. All build and repository-validation steps succeeded. Subsequent repository commits changed documentation and public navigation data/workflow only; the Lean model, source manifests, audits and validators were unchanged. The public-site build and deployment passed on site-content commit `ead378008bd3c351f72c3b7b42f23868b94c70a0` ([Pages workflow 52323984429](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52323984429)). No formalisation acceptance gate remains open.
 
 Maintenance is limited to demonstrable source-transcription corrections, improvements to existing constitutional proofs, amendment-lineage integrity, validator maintenance and documentation consistency.
 
