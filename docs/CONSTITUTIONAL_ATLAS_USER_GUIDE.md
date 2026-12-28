@@ -26,11 +26,12 @@ The Constitutional Atlas is a source-traceable interface for exploring the Const
 The Atlas distinguishes only the following production relationship types:
 
 - **Explicit textual reference:** a constitutional provision expressly names another section or sections. The inspector displays the exact source line and links to it.
+- **Defined-term occurrence:** an exact lexical occurrence of one of the three express terms defined in section 239 is linked to its occurrence section. The inspector links both the occurrence and the definition source line.
 - **Enacted amendment effect:** an effect record from the constitutional Amendment Act replay is linked to its section target where the target is a numbered constitutional section.
 
 A relationship is not a conclusion about legal meaning, hierarchy, dependency, conflict or interpretation. The graph is directional: the source provision is the provision containing the reference, and the target is the provision named by that reference. Incoming and outgoing references are displayed separately.
 
-The chapter matrix and chapter chord view aggregate explicit textual references only. Amendment effects are shown in the amendment timeline and inspector, not mixed into textual-reference counts.
+The relationship graph can show or hide defined-term occurrence edges. The chapter matrix and native chapter chord view aggregate explicit textual references only; defined-term occurrences and amendment effects are not mixed into those counts. Amendment effects are shown in the amendment timeline and inspector, not mixed into textual-reference counts.
 
 ## Source fidelity and limitations
 
