@@ -4335,6 +4335,123 @@ theorem schedule6_annexure_d_former_force_devolution_is_source_bounded
     d.devolutionFollowsMinisterOfDefenceDirections ∧
     d.assetsRightsDutiesAndLiabilitiesDevolveToNationalDefenceForce := h
 
+
+/-! ## Integrated source-text models for Schedule 6 Annexures A–D
+
+These aggregates bind the existing item-level structures into one validity
+gate per annexure. Referenced legislation, historical election datasets,
+appointments and asset-transfer facts remain explicit inputs or bounded
+constitutional dependencies; they are not independently formalised here. -/
+
+structure Schedule6AnnexureACompleteTextModel where
+  core : Schedule6AnnexureA
+  partyList : Schedule6AnnexureAPartyList
+  seatSplit : Schedule6AnnexureASeatSplit
+  regionalQuota : Schedule6AnnexureARegionalQuota
+  regionalSurplusAward : Schedule6AnnexureARegionalSurplusAward
+  regionalAllocation : Schedule6AnnexureARegionalAllocation
+  regionalRecalculation : Schedule6AnnexureARegionalRecalculation
+  nationalQuota : Schedule6AnnexureAQuota
+  provincialList : Schedule6AnnexureAProvincialList
+  representativeDesignation : Schedule6AnnexureARepresentativeDesignation
+  continuity : Schedule6AnnexureAContinuity
+  editorialAmendments : Schedule6AnnexureAEditorialAmendments
+
+def Schedule6AnnexureACompleteTextModel.valid
+    (m : Schedule6AnnexureACompleteTextModel) : Prop :=
+  m.core.valid ∧ m.partyList.valid ∧ m.seatSplit.valid ∧
+  m.regionalQuota.valid ∧ m.regionalSurplusAward.valid ∧
+  m.regionalAllocation.valid ∧ m.regionalRecalculation.valid ∧
+  m.nationalQuota.valid ∧ m.provincialList.valid ∧
+  m.representativeDesignation.valid ∧ m.continuity.valid ∧
+  m.editorialAmendments.valid
+
+theorem schedule6_annexure_a_complete_textual_model_projects_all_components
+    (m : Schedule6AnnexureACompleteTextModel)
+    (h : m.valid) :
+    m.core.valid ∧ m.partyList.valid ∧ m.seatSplit.valid ∧
+    m.regionalQuota.valid ∧ m.regionalSurplusAward.valid ∧
+    m.regionalAllocation.valid ∧ m.regionalRecalculation.valid ∧
+    m.nationalQuota.valid ∧ m.provincialList.valid ∧
+    m.representativeDesignation.valid ∧ m.continuity.valid ∧
+    m.editorialAmendments.valid := h
+
+structure Schedule6AnnexureBCompleteTextModel where
+  core : Schedule6AnnexureB
+  consultation : Schedule6AnnexureBConsultation
+  deputyPresident : Schedule6AnnexureBDeputyPresident
+  cabinetComposition : Schedule6AnnexureBCabinetComposition
+  portfolioAllocation : UnityGovernmentPortfolioAllocation
+  portfolioSurplusAward : UnityGovernmentPortfolioSurplusAward
+  portfolioGovernance : Schedule6AnnexureBPortfolioGovernance
+  deputyMinistersAndAccountability : Schedule6AnnexureBDeputyMinistersAndAccountability
+
+def Schedule6AnnexureBCompleteTextModel.valid
+    (m : Schedule6AnnexureBCompleteTextModel) : Prop :=
+  m.core.valid ∧ m.consultation.valid ∧ m.deputyPresident.valid ∧
+  m.cabinetComposition.valid ∧ m.portfolioAllocation.valid ∧
+  m.portfolioSurplusAward.valid ∧ m.portfolioGovernance.valid ∧
+  m.deputyMinistersAndAccountability.valid
+
+theorem schedule6_annexure_b_complete_textual_model_projects_all_components
+    (m : Schedule6AnnexureBCompleteTextModel)
+    (h : m.valid) :
+    m.core.valid ∧ m.consultation.valid ∧ m.deputyPresident.valid ∧
+    m.cabinetComposition.valid ∧ m.portfolioAllocation.valid ∧
+    m.portfolioSurplusAward.valid ∧ m.portfolioGovernance.valid ∧
+    m.deputyMinistersAndAccountability.valid := h
+
+structure Schedule6AnnexureCCompleteTextModel where
+  core : Schedule6AnnexureC
+  executiveCouncilGovernance : Schedule6AnnexureCExecutiveCouncilGovernance
+  portfolioAllocation : UnityGovernmentPortfolioAllocation
+  portfolioSurplusAward : UnityGovernmentPortfolioSurplusAward
+  consensusAndCouncilOperation : Schedule6AnnexureCConsensusAndCouncilOperation
+  accountability : Schedule6AnnexureCAccountability
+
+def Schedule6AnnexureCCompleteTextModel.valid
+    (m : Schedule6AnnexureCCompleteTextModel) : Prop :=
+  m.core.valid ∧ m.executiveCouncilGovernance.valid ∧
+  m.portfolioAllocation.valid ∧ m.portfolioSurplusAward.valid ∧
+  m.consensusAndCouncilOperation.valid ∧ m.accountability.valid
+
+theorem schedule6_annexure_c_complete_textual_model_projects_all_components
+    (m : Schedule6AnnexureCCompleteTextModel)
+    (h : m.valid) :
+    m.core.valid ∧ m.executiveCouncilGovernance.valid ∧
+    m.portfolioAllocation.valid ∧ m.portfolioSurplusAward.valid ∧
+    m.consensusAndCouncilOperation.valid ∧ m.accountability.valid := h
+
+structure Schedule6AnnexureDCompleteTextModel where
+  core : Schedule6AnnexureD
+  amendedSections : List PreviousConstitutionSectionAmendedByAnnexureD
+  nationalPolicing : Schedule6AnnexureDNationalPolicing
+  provincialPolicing : Schedule6AnnexureDProvincialPolicing
+  formerForceIntegration : Schedule6AnnexureDFormerForceIntegration
+  defenceAndPublicServiceContinuity : Schedule6AnnexureDDefenceAndPublicServiceContinuity
+  historicalReviewCommission : Schedule6AnnexureDHistoricalReviewCommission
+  rationalisation : Schedule6AnnexureDRationalisation
+  formerForceDevolution : Schedule6AnnexureDFormerForceDevolution
+
+def Schedule6AnnexureDCompleteTextModel.valid
+    (m : Schedule6AnnexureDCompleteTextModel) : Prop :=
+  m.core.valid ∧ m.amendedSections = annexureDPreviousConstitutionSections ∧
+  m.nationalPolicing.valid ∧ m.provincialPolicing.valid ∧
+  m.formerForceIntegration.valid ∧
+  m.defenceAndPublicServiceContinuity.valid ∧
+  m.historicalReviewCommission.valid ∧ m.rationalisation.valid ∧
+  m.formerForceDevolution.valid
+
+theorem schedule6_annexure_d_complete_textual_model_projects_all_components
+    (m : Schedule6AnnexureDCompleteTextModel)
+    (h : m.valid) :
+    m.core.valid ∧ m.amendedSections = annexureDPreviousConstitutionSections ∧
+    m.nationalPolicing.valid ∧ m.provincialPolicing.valid ∧
+    m.formerForceIntegration.valid ∧
+    m.defenceAndPublicServiceContinuity.valid ∧
+    m.historicalReviewCommission.valid ∧ m.rationalisation.valid ∧
+    m.formerForceDevolution.valid := h
+
 end SouthAfricaConstitution.Schedules
 
 
