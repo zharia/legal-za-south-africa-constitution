@@ -22,7 +22,7 @@ seo_image_alt: "Union Buildings in Pretoria"
     <div class="atlas-intro">
       <span class="kicker">A constitutional instrument, made navigable</span>
       <h2>Structure. Relationships. Text. Change.</h2>
-      <p>The Atlas is a source-traceable exploration tool. Its relationship graph displays explicit constitutional section references and exact occurrences of the three terms defined in section 239. Amendment effects are shown separately. The visualisations do not infer legal meaning or replace the constitutional text.</p>
+      <p>The Atlas is a source-traceable exploration tool. The Chapters & provisions view is a navigable hierarchy of all fourteen chapters and their provisions. The Relationships view separately displays explicit constitutional section references and exact occurrences of the three terms defined in section 239; amendment effects are shown separately. Select a provision to read its formatted text inside the Atlas. These views do not infer legal meaning or replace the constitutional text.</p>
     </div>
     <div class="atlas-toolbar" role="search" aria-label="Search constitutional provisions">
       <label class="sr-only" for="atlas-search">Search section numbers, titles and exact source text</label>
@@ -35,7 +35,7 @@ seo_image_alt: "Union Buildings in Pretoria"
     <p id="atlas-status" class="atlas-status" role="status" aria-live="polite">Loading the constitutional data bundle…</p>
     <nav class="atlas-tabs" aria-label="Constitutional Atlas views">
       <button type="button" data-atlas-view="atlas" aria-pressed="true">Relationships</button>
-      <button type="button" data-atlas-view="structure" aria-pressed="false">Structure</button>
+      <button type="button" data-atlas-view="structure" aria-pressed="false">Chapters &amp; provisions</button>
       <button type="button" data-atlas-view="read" aria-pressed="false">Read the text</button>
       <button type="button" data-atlas-view="amendments" aria-pressed="false">Amendments</button>
       <button type="button" data-atlas-view="matrix" aria-pressed="false">Chapter matrix</button>
