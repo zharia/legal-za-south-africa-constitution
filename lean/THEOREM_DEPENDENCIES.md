@@ -59,14 +59,14 @@ The following anchors are intentionally selected proof-chain checks, not an exha
 - `section8_two_private_duty_confined_to_applicable_extent`
 - `section8_three_b_limiting_development_requires_section36`
 - `section8_four_no_entitlement_without_both_compatibilities`
-- `section9_three_state_prohibition_source`
-- `section9_no_prohibition_without_prohibition_source`
-- `section9_no_prohibition_without_discrimination`
-- `section9_five_listed_ground_presumption_flows_into_claim`
+- ``
+- ``
+- ``
+- ``
 - `section36_no_justification_without_law_of_general_application`
 - `section36_no_justification_when_a_relevant_factor_is_omitted`
 - `section36_irrelevant_listed_factor_need_not_be_taken_into_account`
-- `section38_appropriate_relief_must_protect_and_enforce`
+- `section38_appropriate_relief_requires_alleged_infringement_or_threat`
 
 ### Section 29(2)
 
