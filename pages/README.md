@@ -28,3 +28,10 @@ Responsive editorial layout with page-specific hero photography, prominent local
 ## Interactive constitutional explorer
 
 The public site includes a searchable chapter/section explorer at `/explore/`. Its source index is `assets/data/constitution-map.json`, generated from the repository's English contents file. Apache ECharts renders the chapter/section network; the same index is exposed as a keyboard-operable, searchable chapter and section list. Gold network links are editorial thematic pathways for discovery, not exhaustive or authoritative legal cross-references. Keep the source provenance and historical-corpus caveat visible when extending the graph. ECharts is loaded from the pinned jsDelivr 5.5.1 distribution.
+
+
+## Constitutional Atlas programme
+
+The next planned evolution of the explorer is specified in [docs/CONSTITUTIONAL_ATLAS_PROGRAM_INCREMENT.md](../docs/CONSTITUTIONAL_ATLAS_PROGRAM_INCREMENT.md). It defines the six-view experience (relationship Atlas, structural sunburst, section reader, amendment timeline, chapter matrix and chapter chord), shared data contracts, evidence rules, navigation state, accessibility, responsive behaviour, performance budgets, CI gates and eight two-week implementation sprints.
+
+The current explorer remains the deployed baseline until the new data bundle and views pass the programme's acceptance gates. Do not treat existing gold editorial pathways as authoritative legal cross-references. The new production relationship graph must use only evidence-backed constitutional text references, verified Constitution-defined terms and enacted constitutional amendment effects. The Constitution and its enacted constitutional Amendment Acts remain the exclusive legal source boundary.
