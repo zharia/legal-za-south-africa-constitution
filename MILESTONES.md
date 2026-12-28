@@ -40,3 +40,8 @@ Implementation qualification: the chapter chord view uses the native ECharts cho
 - Atlas bundle: 990,174 bytes; 244 sections; 125 explicit references; 192 defined-term occurrences; 18 Amendment Acts; 101 replay effects; 97 unresolved commencement records.
 
 The build, deterministic generator, source/evidence tests, Chromium six-view journeys, keyboard path, mobile overflow, 1.5 MB bundle budget, axe-core WCAG 2.2 AA graph/reader checks and GitHub Pages deployment all passed. The deployed artifact was downloaded and inspected. The programme is closed; subsequent work is maintenance-only.
+
+
+## 28 December 2026 — Main navigation scrolling defect corrected
+
+The main menu's chapter/provision list now receives a definite viewport-constrained scrollport on desktop. On narrow/short screens, the project-navigation column and constitutional content column remain independently reachable, including the schedules and annexures. The menu heading/footer remain in place, and the page behind the open menu remains locked. Chromium regression coverage now checks desktop 1440×800 and short mobile 390×640, including access to the final chapter/appendix entries and the close control. See the maintenance entry in docs/CONSTITUTIONAL_ATLAS_EXECUTION_LOG.md. The Pages workflow is the acceptance gate.
