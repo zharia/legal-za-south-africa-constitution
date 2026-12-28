@@ -5122,35 +5122,40 @@ theorem section25_5_land_access_duty_retains_both_qualifications
 /-- Section 25(6)–(7): tenure insecurity and qualifying dispossession remain
 separate source routes, with the expressly stated statutory-extent qualifier
 treated as opaque rather than importing the referenced Act. -/
-structure Section25RedressRoutes (Person Property : Type) where
-  tenureLegallyInsecureDueToPastRacialDiscrimination : Person → Prop
-  legallySecureTenureToExtentProvidedByParliamentaryAct : Person → Prop
-  comparableRedressToExtentProvidedByParliamentaryAct : Person → Prop
-  dispossessedAfter19June1913DueToPastRacialDiscrimination : Person → Property → Prop
-  restitutionToExtentProvidedByParliamentaryAct : Person → Property → Prop
-  equitableRedressToExtentProvidedByParliamentaryAct : Person → Property → Prop
+structure Section25RedressRoutes (PersonOrCommunity Property : Type) where
+  qualifyingPersonOrCommunity : PersonOrCommunity → Prop
+  tenureLegallyInsecureDueToPastRacialDiscrimination : PersonOrCommunity → Prop
+  legallySecureTenureToExtentProvidedByParliamentaryAct : PersonOrCommunity → Prop
+  comparableRedressToExtentProvidedByParliamentaryAct : PersonOrCommunity → Prop
+  dispossessedAfter19June1913DueToPastRacialDiscrimination : PersonOrCommunity → Property → Prop
+  restitutionToExtentProvidedByParliamentaryAct : PersonOrCommunity → Property → Prop
+  equitableRedressToExtentProvidedByParliamentaryAct : PersonOrCommunity → Property → Prop
   qualifyingTenureInsecurityHasRemedy : ∀ p,
+    qualifyingPersonOrCommunity p →
     tenureLegallyInsecureDueToPastRacialDiscrimination p →
     legallySecureTenureToExtentProvidedByParliamentaryAct p ∨
     comparableRedressToExtentProvidedByParliamentaryAct p
   qualifyingDispossessionHasRemedy : ∀ p property,
+    qualifyingPersonOrCommunity p →
     dispossessedAfter19June1913DueToPastRacialDiscrimination p property →
     restitutionToExtentProvidedByParliamentaryAct p property ∨
     equitableRedressToExtentProvidedByParliamentaryAct p property
 
 theorem section25_6_qualifying_tenure_insecurity_has_either_textual_remedy
     {P R : Type} (r : Section25RedressRoutes P R) (p : P)
+    (holder : r.qualifyingPersonOrCommunity p)
     (h : r.tenureLegallyInsecureDueToPastRacialDiscrimination p) :
     r.legallySecureTenureToExtentProvidedByParliamentaryAct p ∨
     r.comparableRedressToExtentProvidedByParliamentaryAct p :=
-  r.qualifyingTenureInsecurityHasRemedy p h
+  r.qualifyingTenureInsecurityHasRemedy p holder h
 
 theorem section25_7_qualifying_dispossession_has_either_textual_remedy
     {P R : Type} (r : Section25RedressRoutes P R) (p : P) (property : R)
+    (holder : r.qualifyingPersonOrCommunity p)
     (h : r.dispossessedAfter19June1913DueToPastRacialDiscrimination p property) :
     r.restitutionToExtentProvidedByParliamentaryAct p property ∨
     r.equitableRedressToExtentProvidedByParliamentaryAct p property :=
-  r.qualifyingDispossessionHasRemedy p property h
+  r.qualifyingDispossessionHasRemedy p property holder h
 
 /-- Section 25(8)–(9): reform measures and the express parliamentary
 enactment duty are modelled without importing the content of any Act. -/
@@ -5661,6 +5666,7 @@ separate mandatory enactment duty for subsection (6). -/
 structure Section25ReformEnactment where
   stateTakesLandWaterAndRelatedReformMeasures : Prop
   measuresRedressPastRacialDiscrimination : Prop
+  section25DoesNotImpedeSuchReformMeasures : Prop
   departureFromSection25 : Prop
   departureCompliesWithSection36_1 : Prop
   departureRequiresSection36Compliance :
