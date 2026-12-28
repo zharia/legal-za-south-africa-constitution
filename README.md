@@ -16,7 +16,7 @@
 
 ---
 
-> **Formalisation continuation:** the current state, verified baseline, ordered remaining work and explicit next task are maintained in the [workstream handoff](lean/WORKSTREAM_HANDOFF.md), the authoritative restart point. Chapters 6–10 are closed at numbered-clause level; Chapter 8 has 124/124, Chapter 9 has 84/84 and Chapter 10 has 63/63 MODELLED. Chapter 11 now has 28/72 MODELLED, through Section 201. Verified semantic totals: 1,529 MODELLED / 91 PARTIAL / 80 UNASSESSED across 1,700 records. Section 202 is next. Scope is confined to the Constitution and the provisions of its enacted constitutional amendments that alter it; every other Act, instrument, case, commentary and external source is excluded.
+> **Formalisation continuation:** the current state, verified baseline, ordered remaining work and explicit next task are maintained in the [workstream handoff](lean/WORKSTREAM_HANDOFF.md), the authoritative restart point. Chapters 6–10 are closed at numbered-clause level; Chapter 8 has 124/124, Chapter 9 has 84/84 and Chapter 10 has 63/63 MODELLED. Chapter 11 now has 36/72 MODELLED, through Section 203. Verified semantic totals: 1,537 MODELLED / 83 PARTIAL / 80 UNASSESSED across 1,700 records. Section 205 is next. Scope is confined to the Constitution and the provisions of its enacted constitutional amendments that alter it; every other Act, instrument, case, commentary and external source is excluded.
 
 ## Welcome
 
@@ -42,7 +42,7 @@ The latest exact-head Lean workflow [10245](https://github.com/zharia/legal-za-s
 - **Chapter 9:** 84/84 numbered clauses MODELLED; Sections 183, 189, 191 and 192 remain separately reconciled as unnumbered operative text.
 - **Chapter 10:** 63/63 numbered clauses MODELLED across Sections 195–197.
 - **Global semantic inventory:** 1,516 MODELLED / 104 PARTIAL / 80 UNASSESSED across 1,700 records.
-- **Numbered clause inventory:** 1,488 MODELLED / 91 PARTIAL across 1,579 numbered records.
+- **Numbered clause inventory:** 1,496 MODELLED / 83 PARTIAL across 1,579 numbered records.
 - **Amendment replay:** 101 recorded effects across all eighteen enacted constitutional amendment Acts. Full provision-by-provision amendment-to-final-text concordance remains open.
 - **Next numbered source unit:** Sections 195–197 are closed at numbered-clause level; Section 200 is next. Schedules, annexures, remaining provisions and amendment-to-provision concordance remain open.
 
