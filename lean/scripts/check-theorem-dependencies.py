@@ -43,7 +43,6 @@ ROOT_IMPORTS = [
     "import SouthAfricaConstitution.TraditionalLeadership",
     "import SouthAfricaConstitution.Finance",
     "import SouthAfricaConstitution.GeneralProvisions",
-    "import SouthAfricaConstitution.Schedules",
 ]
 CHAIN_ANCHORS = {
     "SouthAfricaConstitution.lean": [
