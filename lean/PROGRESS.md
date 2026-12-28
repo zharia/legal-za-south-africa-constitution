@@ -1,4 +1,12 @@
-[object Object]
+## 28 December 2026 — unnumbered constitutional text and provenance audit tightened
+
+- Reconciled the 124-record unnumbered-text register: 44 operative spans are MODEL_SCOPE_RECONCILED; 78 amendment/provenance annotations are SOURCE_METADATA_CLASSIFIED; one table caption is SOURCE_STRUCTURE_LINKED; and one deleted Section 155(6A) placeholder is HISTORICAL_SUPERSEDED. No record remains SUBSTANTIVE_REVIEW_REQUIRED.
+- Rewrote all 78 provenance notes so that amendment attribution is bounded to the corresponding enacted constitutional Amendment Act and its replay record. Removed the generic direction to consult a separate Gazette instrument.
+- Removed the remaining case-law pointer from the Section 10 unnumbered-text model reference. Extended the register validator to reject case-law references and provenance notes that introduce separate instruments, ordinary Acts, regulations or policies.
+- The 80 UNASSESSED semantic entries remain exactly the 78 provenance annotations, one structural caption and one superseded placeholder; they are not operative constitutional clauses awaiting substantive modelling. The 44 operative unnumbered spans remain source-to-model reconciled.
+- The amendment replay contains 101 effects across the eighteen constitutional Amendment Acts. The validator confirms all replay anchors resolve within the fourteen canonical-root modules. Ninety-seven commencement dates remain unresolved where the Amendment Act text itself does not establish them; no separate commencement source is used.
+- Chapter 8 Sections 179–180 are closed (22/22 MODELLED). The schedule inventory records all ten schedules and four annexures as MODELLED, including the distinct historical Schedule 6A and Schedule 6B lineages.
+- Exact-head Lean CI is pending after the strengthened unnumbered-text guards. Next: inspect the exact-head result, complete the imported-module premise audit, then perform final amendment-effect/source-payload reconciliation and publish the residual boundary ledger.
 
 ## 28 December 2026 — Sections 202–203 formalised; Section 204 reconciled
 
