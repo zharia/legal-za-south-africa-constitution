@@ -349,3 +349,12 @@ Lean workflow [10559](https://github.com/zharia/legal-za-south-africa-constituti
 - Added and checked direct proof projections for employer organisations, community rights, Section 35(1)(f), Section 35(2)(d), and the understood-language rule. Corrected source-sensitive qualifications including Section 16(2)'s conjunctive hatred/incitement exclusion, Section 25's person-or-community standing, Section 28's best-interests separation exception, Section 27's conditional social assistance, and Section 35's same-offence rule and conditional release.
 - Reconciled the clause review log, chapter audit, generated coverage, semantic count validators and both remediation queues. Current totals: **1,620 MODELLED / 0 PARTIAL / 80 UNASSESSED**; all 1,579 numbered clauses and 41 standalone unnumbered operative text spans are MODELLED.
 - Exact-head Lean CI is the remaining acceptance gate. No success claim is made until the complete workflow passes. Scope remains the Constitution and enacted constitutional amendments only.
+
+
+## 28 December 2026 — final Section 35 proof repair and exact-head verification
+
+- Re-ran the full Lean formalisation workflow against the current `master` head. The preceding build exposed a malformed Section 35(1)(f) arrested-person record: its conditional release predicate and proof projection referenced undeclared/unqualified fields.
+- Repaired the active Constitution-only `Rights.lean` structure by declaring the interests-of-justice release condition, the reasonable-conditions release result, and the implication connecting them. The existing Section 35(1)(f) theorem now projects the explicit condition from that record; the model does not make release unconditional.
+- The previous run also exposed and prompted correction of the Section 25 public-purpose predicate's type: public purpose/public interest is represented at the expropriation-event level, while compensation remains property-specific.
+- The active remediation queues are empty and the Chapter 2 audit reports 239 MODELLED / 0 PARTIAL. The consolidated inventory reports 1,620 MODELLED / 0 PARTIAL / 80 UNASSESSED. These are source-to-model classifications, not proof of CI acceptance.
+- Exact-head CI for commit `927e354dc32b1e2230f7f0c27d1784d00d2921fc` is still running at the time of this entry. Completion is not declared until that exact-head workflow passes. Any subsequent failures will be repaired against the Constitution and enacted constitutional amendments only.
