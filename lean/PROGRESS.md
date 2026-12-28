@@ -306,3 +306,11 @@ Lean workflow [10559](https://github.com/zharia/legal-za-south-africa-constituti
 - Removed every active `Rights/Detailed.lean` reference from `UNNUMBERED_TEXT_REGISTER.tsv`. Eight substantive spans (U006–U012 and U123) are now explicitly pending source-only models with no declaration claims; 36 other model-scope reconciliations remain linked to active modules.
 - Seven of those spans are standalone unnumbered PARTIAL text records and remain in `UNNUMBERED_TEXT_REMEDIATION_QUEUE.tsv`. U123 is the Section 24(1) lead-in and overlaps a numbered PARTIAL clause, so it is tracked in `CLAUSE_REMEDIATION_QUEUE.tsv` and is not counted twice.
 - Updated the unnumbered-text validator to require the new 78/8/1/36/1 classification counts and prohibit archived detailed-module references.
+
+
+## 28 December 2026 — first source-only Bill of Rights formalisation tranche
+
+- Added Lean structures and theorem projections in `SouthAfricaConstitution/Rights.lean` for sections 12(1) and 12(2), preserving the five freedom-and-security inclusions, the three bodily/psychological-integrity inclusions, and the informed-consent condition.
+- Added a universal prohibition model for section 13's three separately named forms; section 14's four privacy interests; section 15(1)'s five freedoms, section 15(2)'s three cumulative conditions and section 15(3)(a)–(b)'s two recognition categories and constitutional-consistency condition; and section 16(1)'s four expression inclusions and section 16(2)'s three exclusions with the listed-ground/harm-incitement conjunction.
+- Lean compilation completed successfully for all 33 targets. The first full CI attempt then stopped at a stale theorem-dependency anchor, `StateDuty.polarity`, which was removed from the source model in the prior scope correction. The dependency guard is being reconciled to the current Constitution-only model; no proof guard was weakened.
+- Coverage has deliberately **not** yet been promoted: Chapter 2 still reports 175 PARTIAL numbered clauses, and the audit/review/coverage ledgers must be reconciled only after the source-to-model rows and validator logic are verified. The seven unnumbered partial text spans remain separately tracked.
