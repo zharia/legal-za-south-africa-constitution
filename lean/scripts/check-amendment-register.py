@@ -9,6 +9,7 @@ audited or used to establish commencement.
 from __future__ import annotations
 
 import csv
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -74,8 +75,11 @@ def main() -> None:
                 fail(f"{row['instrument_id']} lacks {field}")
         anchors = [x.strip().split(":")[-1].strip() for x in row["lean_anchor"].split(";")]
         for anchor in anchors:
-            if anchor and anchor not in lean_sources:
-                fail(f"{row['instrument_id']} references missing Lean declaration {anchor}")
+            if anchor and re.search(
+                rf"(?<![A-Za-z0-9_']){re.escape(anchor)}(?![A-Za-z0-9_'])",
+                lean_sources,
+            ) is None:
+                fail(f"{row['instrument_id']} references missing Lean identifier {anchor}")
         if "UNRESOLVED" in row["effective_date"] or "not established" in row["effective_date"].lower():
             if "commencement" not in row["effective_date"].lower():
                 fail(f"{row['instrument_id']} leaves the commencement status unexplained in its effective_date field")
