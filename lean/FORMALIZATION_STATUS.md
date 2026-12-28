@@ -25,20 +25,20 @@ See [SCOPE_AUDIT.md](SCOPE_AUDIT.md) for exact file-level findings and remaining
 
 ## Coverage status
 
-The previous 1,579/0-PARTIAL inventory is historical only. The current reconciled clause/text register contains 1,445 MODELLED, 175 PARTIAL and 80 UNASSESSED records. Of the 1,579 numbered clauses, 1,450 are MODELLED and 129 are PARTIAL; no standalone unnumbered text span remains PARTIAL; the U123 Section 24(1) lead-in is reconciled to the source-only model but remains counted within its numbered clause's PARTIAL audit until that row is formally reconciled; all PARTIAL numbered clauses are in Bill of Rights sections 12–35, whose former detailed module has been quarantined. These clauses must be rebuilt from constitutional text and enacted amendments only.
+The previous 1,579/0-PARTIAL inventory is historical only. The current reconciled clause/text register contains 1,491 MODELLED, 129 PARTIAL and 80 UNASSESSED records. Of the 1,579 numbered clauses, 1,450 are MODELLED and 129 are PARTIAL; no standalone unnumbered text span remains PARTIAL; the U123 Section 24(1) lead-in is reconciled to the source-only model but remains counted within its numbered clause's PARTIAL audit until that row is formally reconciled; all PARTIAL numbered clauses are in Bill of Rights sections 12–35, whose former detailed module has been quarantined. These clauses must be rebuilt from constitutional text and enacted amendments only.
 
 ## Build verification
 
-Earlier exact-head runs demonstrated successful Lean compilation but failed subsequent validators due stale review records and dependent Section 9 structures. The latest workflow is being checked on the current remediation head. A passing build will not restore completion while the 175 PARTIAL numbered clauses remain. No passing CI claim is made until the full workflow succeeds.
+Earlier exact-head runs demonstrated successful Lean compilation but failed subsequent validators due stale review records and dependent Section 9 structures. The latest workflow is being checked on the current remediation head. A passing build will not restore completion while the 129 PARTIAL numbered clauses remain. No passing CI claim is made until the full workflow succeeds.
 
 ## Completion criteria
 
 Completion requires every active declaration and proof premise to trace exclusively to the Constitution or an enacted constitutional Amendment Act; no external legal model in the active dependency graph; constitution-only ontology and CI; complete and honest source coverage; amendment lineage with unresolved commencement left unresolved; and successful exact-head CI.
 
 
-The remediation work is tracked explicitly in `CLAUSE_REMEDIATION_QUEUE.tsv` (175 numbered clauses) and `UNNUMBERED_TEXT_REMEDIATION_QUEUE.tsv` (7 unnumbered text spans). Their exact-parity validators are part of the active CI workflow; no PARTIAL clause or text span may disappear from the queue without a source-traceable completion record.
+The remediation work is tracked explicitly in `CLAUSE_REMEDIATION_QUEUE.tsv` (129 numbered clauses) and `UNNUMBERED_TEXT_REMEDIATION_QUEUE.tsv` (0 remaining partial unnumbered text spans). Their exact-parity validators are part of the active CI workflow; no PARTIAL clause or text span may disappear from the queue without a source-traceable completion record.
 
 
 ## Current implementation tranche
 
-Source-only Lean model candidates have now been added for Bill of Rights sections 12–16 and 23–35 in `SouthAfricaConstitution/Rights.lean`. Their existence does not itself change the audit classifications: the Chapter 2 audit remains at 175 numbered PARTIAL clauses until each clause row is reconciled against the source, model and proof, the seven unnumbered PARTIAL spans are separately resolved, generated coverage is refreshed, and exact-head CI passes. The active work remains confined to the Constitution and enacted constitutional amendments.
+Source-only Lean model candidates have now been added for Bill of Rights sections 12–16 and 23–35 in `SouthAfricaConstitution/Rights.lean`. Their existence does not itself change the audit classifications: the Chapter 2 audit remains at 129 numbered PARTIAL clauses until each clause row is reconciled against the source, model and proof, the seven unnumbered PARTIAL spans are separately resolved, generated coverage is refreshed, and exact-head CI passes. The active work remains confined to the Constitution and enacted constitutional amendments.
