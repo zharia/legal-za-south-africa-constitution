@@ -1699,6 +1699,155 @@ theorem section210_intelligence_oversight
     i.inspectorVotesFor ≤ i.totalAssemblyMembers ∧
     i.inspectorVotesFor * 3 ≥ i.totalAssemblyMembers * 2 := h
 
+
+/-! ## Clause-level source proofs: Sections 207–210 -/
+
+/-- Section 207(1): the National Commissioner is appointed by the President,
+is a woman or a man, and controls and manages the police service. -/
+theorem section11_clause_207_1_source_proof
+    (p : PoliceCommissionerAppointment) (h : p.compliant) :
+    (p.nationalCommissionerDescription = .woman ∨
+      p.nationalCommissionerDescription = .man) ∧
+    p.nationalCommissionerAppointedByPresident ∧
+    p.nationalCommissionerControlsAndManagesService := by
+  constructor
+  · cases p.nationalCommissionerDescription <;> simp
+  · exact ⟨h.1, h.2.1⟩
+
+/-- Section 207(2): the National Commissioner's control and management must
+be consistent with national policing policy and the responsible Cabinet
+member's directions. -/
+theorem section11_clause_207_2_source_proof
+    (p : PoliceCommissionerAppointment) (h : p.compliant) :
+    p.controlConsistentWithNationalPolicyAndMinisterialDirections := h.2.2.1
+
+/-- Section 207(3): provincial appointment requires provincial-executive
+concurrence; if the National Commissioner and province cannot agree, the
+responsible Cabinet member mediates. -/
+theorem section11_clause_207_3_source_proof
+    (p : PoliceCommissionerAppointment) (h : p.compliant) :
+    (p.provincialCommissionerDescription = .woman ∨
+      p.provincialCommissionerDescription = .man) ∧
+    p.provincialCommissionerAppointedByNationalCommissionerWithProvincialExecutiveConcurrence ∧
+    (p.nationalCommissionerAndProvinceInitiallyUnableToAgreeOnAppointment →
+      p.ministerMediatesIfNationalCommissionerAndProvinceCannotAgree) := by
+  constructor
+  · cases p.provincialCommissionerDescription <;> simp
+  · exact ⟨h.2.2.2.1, h.2.2.2.2.1⟩
+
+/-- Section 207(4): the provincial commissioner is responsible for policing
+in the province, with responsibilities prescribed by national legislation
+and subject to the National Commissioner's control. -/
+theorem section11_clause_207_4_source_proof
+    (p : PoliceCommissionerAppointment) (h : p.compliant) :
+    p.provincialCommissionerResponsibleForProvincialPolicing ∧
+    p.provincialResponsibilitiesPrescribedByNationalLegislation ∧
+    p.provincialCommissionerSubjectToNationalCommissionerControl := by
+  rcases h with ⟨_, _, _, _, _, hResponsible, hPrescribed, hControl, _, _, _, _⟩
+  exact ⟨hResponsible, hPrescribed, hControl⟩
+
+theorem section11_clause_207_4_1_source_proof
+    (p : PoliceCommissionerAppointment) (h : p.compliant) :
+    p.provincialResponsibilitiesPrescribedByNationalLegislation := by
+  rcases h with ⟨_, _, _, _, _, _, hPrescribed, _, _, _, _, _⟩
+  exact hPrescribed
+
+theorem section11_clause_207_4_2_source_proof
+    (p : PoliceCommissionerAppointment) (h : p.compliant) :
+    p.provincialCommissionerSubjectToNationalCommissionerControl := by
+  rcases h with ⟨_, _, _, _, _, _, _, hControl, _, _, _, _⟩
+  exact hControl
+
+/-- Section 207(5): each provincial commissioner must report annually to the
+provincial legislature and send a copy to the National Commissioner. -/
+theorem section11_clause_207_5_source_proof
+    (p : PoliceCommissionerAppointment) (h : p.compliant) :
+    p.annualProvincialReportToLegislature ∧
+    p.reportCopySentToNationalCommissioner := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, hReport, hCopy, _, _⟩
+  exact ⟨hReport, hCopy⟩
+
+/-- Section 207(6): loss of confidence permits appropriate proceedings;
+where proceedings are instituted, they must follow national legislation. -/
+theorem section11_clause_207_6_source_proof
+    (p : PoliceCommissionerAppointment) (h : p.compliant) :
+    (p.provincialExecutiveHasLostConfidence →
+      p.lossOfConfidenceProceedingsMayBeInstituted) ∧
+    (p.lossOfConfidenceProceedingsActuallyInstituted →
+      p.provincialExecutiveHasLostConfidence ∧
+      p.lossOfConfidenceProceedingsMayBeInstituted ∧
+      p.institutedProceedingsFollowNationalLegislation) := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, hMay, hInstituted⟩
+  exact ⟨hMay, hInstituted⟩
+
+/-- Section 208: the civilian police secretariat is established by national
+legislation and functions under the responsible Cabinet member. -/
+theorem section11_clause_208_1_source_proof
+    (p : PoliceSecretariat) (h : p.compliant) :
+    p.civilianSecretariatEstablishedByNationalLegislation ∧
+    p.functionsUnderCabinetMemberResponsibleForPolicing := h
+
+/-- Section 209(1): only a standalone intelligence service outside the
+defence-force and police-service intelligence divisions follows the
+presidential establishment route under national legislation. -/
+theorem section11_clause_209_1_source_proof
+    (i : IntelligenceServiceEstablishment) (h : i.valid) :
+    i.notDefenceOrPoliceIntelligenceDivision →
+      i.establishedByPresident ∧
+      i.establishedInTermsOfNationalLegislation := by
+  intro hStandalone
+  have hAll := section209_intelligence_establishment i h hStandalone
+  exact ⟨hAll.1, hAll.2.1⟩
+
+/-- Section 209(2): the President appoints the head; political responsibility
+for control and direction rests either with the President or with a
+designated Cabinet member, but not both. -/
+theorem section11_clause_209_2_source_proof
+    (i : IntelligenceServiceEstablishment) (h : i.valid) :
+    i.notDefenceOrPoliceIntelligenceDivision →
+      i.headAppointedByPresident ∧
+      ((i.presidentAssumesPoliticalResponsibilityForControlAndDirection ∧
+        ¬ i.cabinetMemberDesignatedPoliticalResponsibilityForControlAndDirection) ∨
+       (i.cabinetMemberDesignatedPoliticalResponsibilityForControlAndDirection ∧
+        ¬ i.presidentAssumesPoliticalResponsibilityForControlAndDirection)) := by
+  intro hStandalone
+  have hAll := section209_intelligence_establishment i h hStandalone
+  exact ⟨hAll.2.2.1, hAll.2.2.2⟩
+
+/-- Section 210(1): national legislation regulates intelligence-service
+objects, powers and functions, includes defence/police intelligence
+divisions, provides for coordination and civilian monitoring. -/
+theorem section11_clause_210_1_source_proof
+    (i : IntelligenceOversight) (h : i.compliant) :
+    i.nationalLegislationRegulatesObjectsPowersAndFunctions ∧
+    i.nationalLegislationIncludesDefenceAndPoliceIntelligenceDivisions ∧
+    i.nationalLegislationProvidesForCoordinationOfAllIntelligenceServices ∧
+    i.nationalLegislationProvidesForCivilianMonitoring :=
+  ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1⟩
+
+/-- Section 210(1)(a): national legislation must provide for coordination
+of all intelligence services. -/
+theorem section11_clause_210_1_1_source_proof
+    (i : IntelligenceOversight) (h : i.compliant) :
+    i.nationalLegislationProvidesForCoordinationOfAllIntelligenceServices ∧
+    i.servicesCoordinated :=
+  ⟨h.2.2.1, h.2.2.2.2.1⟩
+
+/-- Section 210(1)(b): civilian monitoring is carried out by an inspector
+appointed by the President and approved by a two-thirds National Assembly
+resolution. -/
+theorem section11_clause_210_1_2_source_proof
+    (i : IntelligenceOversight) (h : i.compliant) :
+    i.nationalLegislationProvidesForCivilianMonitoring ∧
+    i.civilianInspectorAppointedByPresident ∧
+    i.inspectorApprovedByNationalAssemblyResolution ∧
+    0 < i.totalAssemblyMembers ∧
+    i.inspectorVotesFor ≤ i.totalAssemblyMembers ∧
+    i.inspectorVotesFor * 3 ≥ i.totalAssemblyMembers * 2 :=
+  ⟨h.2.2.2.1, h.2.2.2.2.2.1, h.2.2.2.2.2.2.1,
+    h.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.1,
+    h.2.2.2.2.2.2.2.2.2⟩
+
 def section210_valid_inspector_approval :
     IntelligenceOversight where
   nationalLegislationRegulatesObjectsPowersAndFunctions := True
