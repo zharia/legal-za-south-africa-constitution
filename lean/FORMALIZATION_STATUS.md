@@ -182,3 +182,10 @@ Section 205 now has a clause-specific model. Subsection (1) preserves the condit
 - Added a positive Eighteenth Amendment Section 6 change-set witness. The exact amendment payload preserves the former separate sign-language limb as a printed omission; the witness proves that limb's removal while South African Sign Language appears in the amended twelve-language list. The historical commencement-date discrepancy remains explicit and is not silently resolved.
 - Updated the Chapter 1 validator, canonical coverage, remediation queue, global coverage checker, generator and generated report. Chapter 1 now has 24 MODELLED / 0 PARTIAL.
 - Global semantic inventory: 1,581 MODELLED / 39 PARTIAL / 80 UNASSESSED; numbered clauses: 1,540 MODELLED / 39 PARTIAL. Remaining partial numbered records are in Chapter 2 (13) and Chapter 4 (26). Next source unit: Section 37. Exact-head CI pending.
+
+
+### 28 December 2026 — Chapter 2 closed; Section 37 complete
+
+- Promoted all thirteen Section 37 partial records to MODELLED. The clause set now includes prospective operation and extension limits; strict necessity; the three cumulative safeguards for derogation legislation; the three subsection (5) prohibitions; all eight emergency-detention safeguards; and prior court good cause before same-ground re-detention after release.
+- Added exact proof-set gates for the thirteen records to the Chapter 2 validator, promoted canonical coverage, removed the remediation entries, and advanced the coverage generator/checker/report. No external statute, international instrument, case law or other non-constitutional source has been formalised; constitutional references remain bounded predicates.
+- Chapter 2 now has 239 MODELLED / 0 PARTIAL. Global semantic inventory: 1,594 MODELLED / 26 PARTIAL / 80 UNASSESSED; numbered records: 1,553 MODELLED / 26 PARTIAL. All remaining numbered PARTIAL records are in Chapter 4. Exact-head CI pending.
