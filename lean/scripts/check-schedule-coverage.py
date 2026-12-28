@@ -224,8 +224,11 @@ def main() -> None:
         audit = next((row for row in schedule1a_rows if row["clause_path"] == f"1A.{index + 1}"), None)
         if audit is None or audit["source_file"] != "en/schedule-1a.md" or (int(audit["source_line_start"]), int(audit["source_line_end"])) != (start_line, end_line):
             fail(f"Schedule 1A province group {index + 1} has an incorrect source span")
-        if audit["coverage_class"] != "PARTIAL" or audit["legal_currency_status"] != "NOT_A_CURRENT_LAW_AUDIT":
-            fail(f"Schedule 1A province group {index + 1} overstates its status")
+        if audit["coverage_class"] != "MODELLED" or audit["legal_currency_status"] != "NOT_A_CURRENT_LAW_AUDIT":
+            fail(f"Schedule 1A province group {index + 1} must be modelled at constitutional-reference level")
+        required_map_proofs = {"schedule1A_map_reference_count", "schedule1A_map_references_are_distinct", "schedule1A_all_nine_provinces_are_distinct", "schedule1A_every_province_has_a_map_reference", "schedule1A_map_reference_sets_cover_all_nine_provinces", "schedule1A_exact_provincial_map_sets"}
+        if not required_map_proofs.issubset(set(audit["lean_declarations"].split("; "))):
+            fail(f"Schedule 1A province group {index + 1} lacks exact constitutional map-reference proofs")
         for declaration in audit["lean_declarations"].split("; "):
             if declaration not in schedules_source:
                 fail(f"Schedule 1A province group {index + 1} references a missing Lean declaration: {declaration}")
