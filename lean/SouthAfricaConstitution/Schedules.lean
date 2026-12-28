@@ -1137,7 +1137,7 @@ theorem schedule3_national_assembly_nomination_uses_two_members
     n.signedByTwoNationalAssemblyMembers ∧
       n.nationalAssemblySignatoriesAreMembers := by
   rcases h with ⟨_, hRoute, _⟩
-  subst hForum
+  cases hForum
   simpa [Schedule3NominationFormalities.signatureRouteValid] using hRoute
 
 theorem schedule3_ncop_nomination_uses_two_delegations
@@ -1146,7 +1146,7 @@ theorem schedule3_ncop_nomination_uses_two_delegations
     n.signedOnBehalfOfTwoProvincialDelegations ∧
       n.ncopSignatoriesAuthorisedByProvincialDelegations := by
   rcases h with ⟨_, hRoute, _⟩
-  subst hForum
+  cases hForum
   simpa [Schedule3NominationFormalities.signatureRouteValid] using hRoute
 
 theorem schedule3_provincial_nomination_uses_two_members
@@ -1155,7 +1155,7 @@ theorem schedule3_provincial_nomination_uses_two_members
     n.signedByTwoRelevantProvincialLegislatureMembers ∧
       n.provincialLegislatureSignatoriesAreMembers := by
   rcases h with ⟨_, hRoute, _⟩
-  subst hForum
+  cases hForum
   simpa [Schedule3NominationFormalities.signatureRouteValid] using hRoute
 
 theorem schedule3_nomination_call_and_announcement_without_debate
@@ -1430,7 +1430,7 @@ theorem schedule3_partB_total_ten_delegate_allocation
 transition well-founded. Each valid elimination strictly decreases this
 natural-number measure; no infinite elimination chain is possible. -/
 theorem schedule3_candidate_elimination_measure_is_well_founded :
-    WellFounded (fun next current : Nat => next < current) := Nat.lt_wf
+    WellFounded (fun next current : Nat => next < current) := WellFoundedRelation.wf
 
 theorem schedule3_elimination_preserves_at_least_one_candidate
     (e : ConstitutionalOfficeElection) (h : e.valid)
@@ -1469,11 +1469,10 @@ theorem schedule3_partB_each_residual_award_obeys_priority
   have hValid := h.2.1 party hParty
   rcases hValid with
     ⟨_, _, _, _, _, hAvailable, hUnavailable, hPriority⟩
-  have hIsAvailable : party.residualDelegateAvailable := by
-    by_contra hNotAvailable
-    have hZero := hUnavailable hNotAvailable
+  by_cases hAvailable : party.residualDelegateAvailable
+  · exact hPriority hAvailable
+  · have hZero := hUnavailable hAvailable
     exact (Nat.ne_of_gt hAwarded) hZero
-  exact hPriority hIsAvailable
 
 theorem schedule3_partB_aggregate_requires_complete_party_set
     (a : NCOPProvincialDelegationAllocation) (h : a.valid) :
@@ -1483,6 +1482,49 @@ theorem schedule3_partB_aggregate_requires_complete_party_set
 theorem schedule3_fourteenth_amendment_tie_break_is_valid
     (t : FourteenthAmendmentNCOPResidualDelegateTieBreak)
     (h : t.valid) : t.valid := h
+
+
+theorem schedule3_partB_each_party_uses_formula_and_remainder
+    (a : NCOPResidualDelegateAllocation) (h : a.valid) :
+    a.baseDelegatesAllocated =
+      (a.partySeats * 10) / (a.totalProvincialSeats + 1) ∧
+    a.surplus =
+      (a.partySeats * 10) % (a.totalProvincialSeats + 1) := by
+  have hExact := schedule3_partB_base_entitlement_and_surplus_are_exact a h
+  simpa [ncopPartyDelegateEntitlement, ncopPartyDelegateSurplus] using hExact
+
+theorem schedule3_partB_every_residual_award_obeys_global_priority
+    (a : NCOPProvincialDelegationAllocation) (h : a.valid)
+    (party : NCOPResidualDelegateAllocation)
+    (hParty : party ∈ a.partyAllocations)
+    (hAwarded : party.residualDelegatesAllocated > 0) :
+    party.partyHasHighestCompetingSurplus ∨
+      (party.competingSurplusTied ∧
+        (party.partyHasMoreVotesThanOtherTiedParties ∨
+          (party.tiedPartiesHaveSameVotes ∧
+            party.provincialLegislatureAllocatesConsistentlyWithDemocracy))) :=
+  schedule3_partB_each_residual_award_obeys_priority a h party hParty hAwarded
+
+theorem schedule3_fourteenth_amendment_equal_surplus_exception_is_preserved
+    (t : FourteenthAmendmentNCOPResidualDelegateTieBreak) (h : t.valid)
+    (hEqualSurplus : t.competingSurplusesEqual)
+    (hUndistributed : t.undistributedDelegatesRemain)
+    (hNewParty : t.qualifyingNewPartyFromMembershipChangeOrSubdivision)
+    (hNoElection : t.qualifyingNewPartyDidNotContestLastElection) :
+    t.allocationConsistentWithDemocracy :=
+  fourteenth_amendment_schedule3_item3_preserves_new_party_democratic_exception
+    t h hEqualSurplus hUndistributed hNewParty hNoElection
+
+theorem schedule3_fourteenth_amendment_equal_vote_exception_is_preserved
+    (t : FourteenthAmendmentNCOPResidualDelegateTieBreak) (h : t.valid)
+    (hEqualSurplus : t.competingSurplusesEqual)
+    (hUndistributed : t.undistributedDelegatesRemain)
+    (hNotNewParty : ¬ (t.qualifyingNewPartyFromMembershipChangeOrSubdivision ∧
+      t.qualifyingNewPartyDidNotContestLastElection))
+    (hSameVotes : t.tiedPartiesRecordedSameVotes) :
+    t.allocationConsistentWithDemocracy :=
+  fourteenth_amendment_schedule3_item4_equal_vote_tie_requires_democratic_allocation
+    t h hEqualSurplus hUndistributed hNotNewParty hSameVotes
 
 
 /-! ## Schedule 1A: provincial boundary map references -/
@@ -1497,7 +1539,7 @@ inductive Schedule1AProvince where
   | northernCape
   | northWest
   | westernCape
-  deriving DecidableEq, Repr
+  deriving DecidableEq, Fintype, Repr
 
 structure ProvinceBoundaryMapSet where
   province : Schedule1AProvince
