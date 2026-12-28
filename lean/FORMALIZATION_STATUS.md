@@ -34,3 +34,6 @@ Earlier exact-head runs demonstrated successful Lean compilation but failed subs
 ## Completion criteria
 
 Completion requires every active declaration and proof premise to trace exclusively to the Constitution or an enacted constitutional Amendment Act; no external legal model in the active dependency graph; constitution-only ontology and CI; complete and honest source coverage; amendment lineage with unresolved commencement left unresolved; and successful exact-head CI.
+
+
+The remediation work is tracked explicitly in `CLAUSE_REMEDIATION_QUEUE.tsv` (175 numbered clauses) and `UNNUMBERED_TEXT_REMEDIATION_QUEUE.tsv` (7 unnumbered text spans). Their exact-parity validators are part of the active CI workflow; no PARTIAL clause or text span may disappear from the queue without a source-traceable completion record.
