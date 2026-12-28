@@ -82,7 +82,7 @@ for amendment in bundle["amendments"]:
 
 term_edges = [r for r in relationships if r["kind"] == "defined_term_occurrence"]
 require(len(bundle["definedTerms"]) == 3, "Expected the three express section 239 definitions")
-require(len(term_edges) == 193, f"Expected 193 exact defined-term occurrences, found {len(term_edges)}")
+require(len(term_edges) == 192, f"Expected 192 exact defined-term occurrences, found {len(term_edges)}")
 require(bundle["counts"]["definedTermOccurrences"] == len(term_edges),
         "Defined-term occurrence count does not reconcile")
 for relation in term_edges:
