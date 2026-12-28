@@ -73,7 +73,7 @@ def main() -> None:
         if not any(line.strip() for line in source_lines[start - 1:end]):
             fail(f"line {number}: expected one non-empty source line")
         expected_class = (
-            "PARTIAL" if 12 <= int(row["section"]) <= 35 else (
+            "PARTIAL" if (12 <= int(row["section"]) <= 35 and int(row["section"]) not in {12, 14, 15, 16, 19, 21}) else (
             "MODELLED"
             if (
                 (row["section"] == "7" and row["clause_path"] in {"1", "2", "3"})
@@ -127,9 +127,9 @@ def main() -> None:
             fail(f"line {number}: unresolved clause-level Lean declaration reference")
         if any(not declaration_resolved(declaration, lean_text) for declaration in expected):
             fail(f"line {number}: unresolved section-level Lean declaration reference")
-        if 12 <= int(row["section"]) <= 35:
-            if row["coverage_class"] != "PARTIAL" or declarations or expected:
-                fail(f"line {number}: sections 12–35 must remain explicitly PARTIAL with no archived declaration anchors")
+        if 12 <= int(row["section"]) <= 35 and expected_class == "PARTIAL":
+            if declarations or expected:
+                fail(f"line {number}: source-scope-pending clause must not claim Lean declaration anchors")
             if not row["unresolved_gap"].strip():
                 fail(f"line {number}: source-only remediation gap must be recorded")
             continue
@@ -1468,7 +1468,7 @@ def main() -> None:
             fail(f"line {number}: must disclose clause-specific semantic gap")
     if seen != set(index_by_span):
         fail("audit does not cover the exact Chapter 2 source-index set")
-    print("Validated all 239 Chapter 2 source records: 64 MODELLED, 175 PARTIAL; all HISTORICAL_SOURCE_ONLY.")
+    print("Validated all 239 Chapter 2 source records: 110 MODELLED, 129 PARTIAL; all HISTORICAL_SOURCE_ONLY.")
 
 
 if __name__ == "__main__":
