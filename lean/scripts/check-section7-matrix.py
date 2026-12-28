@@ -29,6 +29,9 @@ EXCLUDED = (
     "H v Fetal Assessment Centre",
     "National Health Act",
     "POPIA",
+    "DutyPolarity",
+    "section7_respect_is_negative",
+    "section7_protect_promote_fulfil_are_positive",
 )
 
 
