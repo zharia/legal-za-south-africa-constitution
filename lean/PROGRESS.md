@@ -63,3 +63,13 @@ Exact-head CI is pending for the schedule work. Next: Schedules 4 and 5, then Sc
 - Promoted all 83 Schedule 4/5 audit rows to MODELLED at exact catalogue-and-qualification scope. The audit descriptions explicitly do not decide the full scope of a concrete functional area; no external Act, case law or dispute doctrine is imported.
 - Updated the Schedule 4/5 proof-enforcing validator and the schedule coverage inventory. Exact-head CI is pending.
 - Next: Schedule 6 Annexures A–D, followed by Schedule 7 and the lifecycle records for repealed Schedules 6A/6B.
+
+
+## 28 December 2026 — Section 179/180 close-out and Schedule 7 catalogue
+
+- Section 179 has been represented across all eighteen numbered audit records. Its model distinguishes the single national prosecuting authority and NDPP appointment, prosecutorial powers, DPP qualification/jurisdiction requirements, independence, mandatory prosecution-policy and directive functions, discretionary intervention/review, consultation and representations, final ministerial responsibility and the residual national-legislation reservation. The audit, canonical coverage and proof-enforcing validator were advanced; exact-head CI remains pending.
+- Section 180's four numbered records are already MODELLED. The positive witness and countermodels preserve the two cumulative threshold conditions and the permissive character of the residual legislative competence; the three listed subjects remain examples, not compulsory enactments.
+- Schedule 3's latest CI failures were traced to proof ordering, forum-dependent simplification and a contradiction-elimination target. The proofs were corrected without weakening the schedule validator. Exact-head verification is pending.
+- Schedule 7 now has eleven exact catalogue membership witnesses, an exact count, uniqueness proofs for both entries and identifiers, and a proof of the enacted title sequence. The audit and schedule inventory have been promoted provisionally to MODELLED at catalogue scope. The model no longer contains the Interpretation Act section 12 external-law model; the listed enactments themselves are not analysed.
+- Remaining schedule work is now concentrated on the full historical text of Schedules 6A and 6B, the Schedule 7 exact-head verification, and final schedule/amendment-state concordance. The 6A/6B source pages currently contain only lifecycle annotations; their historical content must be reconstructed only from the relevant constitutional amendment text and linked to the existing amendment models.
+- Current exact-head CI is pending after the Schedule 3 and Schedule 7 updates.
