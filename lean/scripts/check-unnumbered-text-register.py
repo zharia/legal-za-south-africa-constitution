@@ -53,8 +53,13 @@ def main() -> None:
             raise SystemExit(f"Unexpected superseded record: {row['record_id']}")
         if status == "SOURCE_STRUCTURE_LINKED" and row["record_id"] != "U013":
             raise SystemExit(f"Unexpected structural-only record: {row['record_id']}")
-        if status == "SOURCE_METADATA_CLASSIFIED" and row["record_kind"] != "AMENDMENT_OR_COMMENCEMENT_PROVENANCE_NOTE":
-            raise SystemExit(f"{row['record_id']} metadata classification does not match its record kind")
+        if status == "SOURCE_METADATA_CLASSIFIED":
+            if row["record_kind"] != "AMENDMENT_OR_COMMENCEMENT_PROVENANCE_NOTE":
+                raise SystemExit(f"{row['record_id']} metadata classification does not match its record kind")
+            if "corresponding enacted constitutional Amendment Act" not in row["audit_note"]:
+                raise SystemExit(f"{row['record_id']} provenance note must remain bounded to the constitutional Amendment Act")
+            if any(term in row["audit_note"].lower() for term in ("gazette instrument", "ordinary act", "case law", "regulation", "policy")):
+                raise SystemExit(f"{row['record_id']} provenance note introduces an out-of-scope source")
 
     def model_refs(row: dict[str, str]) -> set[str]:
         # Strip the leading module path before splitting the semicolon-delimited
