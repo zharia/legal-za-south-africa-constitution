@@ -15,10 +15,10 @@ REQUIRED = (
     "structure Section7DutyFramework",
     "theorem section7_framework_derives_only_contextually_engaged_supported_duties",
     "def Section7DutyContent.dischargeCriterion",
-    "theorem section7_respect_requires_noninterference_record",
-    "theorem section7_protect_requires_protective_measures_record",
-    "theorem section7_promote_requires_awareness_measures_record",
-    "theorem section7_fulfil_requires_positive_measures_record",
+    "theorem section7_respect_uses_its_own_textual_criterion",
+    "theorem section7_protect_uses_its_own_textual_criterion",
+    "theorem section7_promote_uses_its_own_textual_criterion",
+    "theorem section7_fulfil_uses_its_own_textual_criterion",
 )
 
 EXCLUDED = (
