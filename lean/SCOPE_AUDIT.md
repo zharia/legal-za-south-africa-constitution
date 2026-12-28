@@ -16,6 +16,7 @@ Only the Constitution of the Republic of South Africa, 1996, and the provisions 
 | Bill of Rights Section 8 | Removed the isolated Pridwin judgment-derived overlay. The constitutional horizontal-application text remains represented without that judgment. |
 | Bill of Rights Section 9 | Replaced Van Heerden, Harksen, National Coalition, Mahlangu, Daniels, Pillay, Equality Act and King-derived tests with a text-only model of subsections (1)–(5). Listed grounds, direct/indirect modes, separate State/person routes, the listed-ground presumption and the national-legislation command are represented. Fairness and qualification of unlisted grounds remain explicit inputs. |
 | Bill of Rights Section 38 | Removed the Fose-derived necessity/tailoring test and named judicial remedy catalogue. The model now represents only the constitutional standing trigger and the open-textured appropriate-relief power, including declaration of rights. |
+| Executive Section 83 | Removed EFF v Speaker-derived Public Protector compliance and interpretive guidepost overlays. Section 83 duties remain represented from the enacted constitutional wording only. |
 | Chapter 2 audit | Reconciled Section 9 clause rows and section-level review record to the text-only model. Removed obsolete case-law declaration references. |
 | Theorem dependency guard | Removed the retired Section 9 case-law wrapper checks and replaced them with text-only Section 9 and Section 38 proof anchors. |
 | Detailed rights and interpretation modules | Moved `Rights/Detailed.lean` and `Interpretation.lean` out of the active Lean module tree into `archive/excluded-legal-research/`; their contents are preserved as disabled historical artefacts. |
@@ -24,7 +25,7 @@ Only the Constitution of the Republic of South Africa, 1996, and the provisions 
 
 ## Historical records and counters
 
-The earlier 1,579 numbered-clause / zero-PARTIAL count is retained only as a historical inventory. It is not a completion claim. The Chapter 2 audit still requires a full review to ensure every remaining MODELLED row is supported by the Constitution or enacted amendment text alone. No external statute, case law or separate instrument may be used to fill a gap.
+The earlier 1,579 numbered-clause / zero-PARTIAL count is retained only as a historical inventory. It is not a completion claim. The Chapter 2 and Chapter 5 audits still require a full review to ensure every remaining MODELLED row is supported by the Constitution or enacted amendment text alone. No external statute, case law or separate instrument may be used to fill a gap.
 
 ## Remaining acceptance gates
 
