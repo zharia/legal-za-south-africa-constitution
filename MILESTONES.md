@@ -14,7 +14,7 @@ No branch or pull request is part of this programme baseline. Delivery is planne
 
 ## 28 December 2026 — Constitutional Atlas implementation commenced
 
-Implementation is underway directly on `master`. The first integrated data and application increment now includes:
+Implementation was completed directly on `master`. The released increment includes:
 
 - Deterministic source-spanned bundle for all 14 chapters and 244 canonical section entries (1–243 plus 230A).
 - 125 extracted explicit section-reference records with source line evidence; zero unresolved targets in this extraction pass. The three terms expressly defined in section 239 have 192 exact occurrence records with definition and occurrence evidence. The three terms expressly defined in section 239 have 192 exact occurrence records, each with definition and occurrence evidence. This is a conservative syntactic baseline, not a claim of exhaustive reference discovery.
@@ -23,6 +23,20 @@ Implementation is underway directly on `master`. The first integrated data and a
 - Shared section/chapter/amendment selection, query-string state, source inspector, exact evidence links and semantic section navigation.
 - Deterministic generator, provenance/inventory test suite, user guide, data-model specification and implementation execution log.
 
-The generated bundle and application are committed. The Pages workflow now checks deterministic regeneration, section/evidence/amendment invariants, JavaScript syntax, six-view Chromium browser journeys, mobile overflow and axe-core WCAG 2.2 AA. This milestone remains **in verification** until exact-head CI passes and the deployed application is inspected. See [the execution log](docs/CONSTITUTIONAL_ATLAS_EXECUTION_LOG.md).
+The generated bundle and application are deployed. Pages run 52339695950 passed all build, deterministic data, browser, mobile, accessibility and deployment gates. The uploaded artifact was downloaded and inspected; see [the final execution log](docs/CONSTITUTIONAL_ATLAS_EXECUTION_LOG.md). See [the execution log](docs/CONSTITUTIONAL_ATLAS_EXECUTION_LOG.md).
 
 Implementation qualification: the chapter chord view uses the native ECharts chord series in the 6.1.0 pin. The source reader deliberately uses whole-section fragments where subsection boundaries cannot be parsed deterministically. No thematic or inferred relationship edges are introduced.
+
+
+## 28 December 2026 — Constitutional Atlas 1.0.0 released
+
+**Status: COMPLETE AND DEPLOYED.** Eight sprints / sixteen-week programme completed in one implementation cycle.
+
+- Release commit for deployed site assets: fed1b2786a1b4603a263aa4392164f8c0e029303
+- Final documentation head follows on master.
+- Pages build/deployment and browser acceptance: [run 52339695950](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52339695950)
+- Public explorer: https://zharia.github.io/legal-za-south-africa-constitution/explore/
+- Deployed artifact: 190,410 bytes; SHA-256 f2606fa4efb7912dfda730235d0a50184c23c7ec8b0d8ae1297c3fc06d8d45b7.
+- Atlas bundle: 990,174 bytes; 244 sections; 125 explicit references; 192 defined-term occurrences; 18 Amendment Acts; 101 replay effects; 97 unresolved commencement records.
+
+The build, deterministic generator, source/evidence tests, Chromium six-view journeys, keyboard path, mobile overflow, 1.5 MB bundle budget, axe-core WCAG 2.2 AA graph/reader checks and GitHub Pages deployment all passed. The deployed artifact was downloaded and inspected. The programme is closed; subsequent work is maintenance-only.
