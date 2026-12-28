@@ -6,7 +6,7 @@ This directory contains the source-bounded Lean 4 formalisation of the Constitut
 
 **SOURCE-TO-MODEL FORMALISATION COMPLETE; EXACT-HEAD CI PASSED.**
 
-The current `master` head is `b09d8bbd6fc74b7d0d9e5b3c41a761e5a2b53315`. Exact-head workflow [52315153875](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52315153875) passed. It is the acceptance evidence for the current head.
+The accepted source-to-model baseline is commit `b09d8bbd6fc74b7d0d9e5b3c41a761e5a2b53315`. Subsequent review commits update documentation and the public site, not the accepted Lean model. Exact-head workflow [52315153875](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52315153875) passed. It is the acceptance evidence for the current head.
 
 - 1,579/1,579 numbered constitutional clauses MODELLED; zero PARTIAL.
 - 41 standalone unnumbered operative text spans MODELLED; zero PARTIAL.
