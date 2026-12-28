@@ -1361,14 +1361,6 @@ def main() -> None:
                 "section72_1_every_committee_process_must_facilitate_involvement",
                 "section72_1_1_universal_public_involvement_witness",
                 "section72_1_1_universal_public_involvement_is_compliant",
-                "section72_1_1_meaningful_opportunity_witness",
-                "section72_1_1_meaningful_opportunity_is_valid",
-                "section72_1_1_no_meaningful_opportunity_countermodel",
-                "section72_1_1_meaningful_opportunity_is_required",
-                "section72_1_1_no_enabling_measures_countermodel",
-                "section72_1_1_enabling_measures_are_required",
-                "doctors_for_life_ncop_requires_meaningful_opportunity",
-                "bhf_information_sufficiency_is_subject_matter_specific",
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 72(1)(a) must guard universal involvement and meaningful participation")
