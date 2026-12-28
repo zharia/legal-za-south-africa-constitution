@@ -85,3 +85,5 @@ The mappings remain incomplete rather than exhaustive. The section 160 mapping i
 - `pages/assets/js/constitution-atlas.js` and `pages/assets/css/constitutional-atlas.css` — six-view public application.
 
 - `scripts/test-constitutional-atlas-browser.js` — Chromium journeys across all six views, search/deep links, relationship toggles, mobile layout and WCAG checks.
+
+- `docs/CONSTITUTIONAL_ATLAS_RELEASE_NOTES.md` — released 1.0.0 feature inventory, source limitations and acceptance evidence.
