@@ -68,12 +68,12 @@ def main() -> None:
     root_modules = re.findall(
         r"^import SouthAfricaConstitution\.(.+)$", root_source, re.MULTILINE
     )
-    lean_sources = "\\n".join(
+    lean_sources = "\n".join(
         (ROOT / "SouthAfricaConstitution" / (module.replace(".", "/") + ".lean"))
         .read_text(encoding="utf-8")
         for module in root_modules
     )
-    lean_sources += "\\n" + root_source
+    lean_sources += "\n" + root_source
     for row in replay:
         act_id = row["instrument_id"].split("-")[0]
         if row["primary_source"] != by_act[act_id]["official_primary_source_url"]:
