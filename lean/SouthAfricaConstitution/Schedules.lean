@@ -1063,6 +1063,106 @@ theorem schedule3_process_candidate_branches_exclusive
   exact ⟨hNoContested, hNoSingle⟩
 
 
+theorem schedule3_exact_election_forum_mapping :
+    schedule3CoveredElections.map Schedule3CoveredElection.forum =
+      [ .nationalAssembly, .nationalAssembly, .nationalAssembly,
+        .ncop, .ncop, .provincialLegislature,
+        .provincialLegislature, .provincialLegislature ] := by
+  rfl
+
+theorem schedule3_nomination_requires_prescribed_form_and_acceptance
+    (n : Schedule3NominationFormalities) (h : n.valid) :
+    n.nominationFormPrescribedByChiefJusticeRules ∧
+      n.signatureRouteValid ∧ n.candidateAcceptsInWriting := h
+
+theorem schedule3_national_assembly_nomination_uses_two_members
+    (n : Schedule3NominationFormalities) (h : n.valid)
+    (hForum : n.forum = .nationalAssembly) :
+    n.signedByTwoNationalAssemblyMembers ∧
+      n.nationalAssemblySignatoriesAreMembers := by
+  rcases h with ⟨_, hRoute, _⟩
+  subst hForum
+  simpa [Schedule3NominationFormalities.signatureRouteValid] using hRoute
+
+theorem schedule3_ncop_nomination_uses_two_delegations
+    (n : Schedule3NominationFormalities) (h : n.valid)
+    (hForum : n.forum = .ncop) :
+    n.signedOnBehalfOfTwoProvincialDelegations ∧
+      n.ncopSignatoriesAuthorisedByProvincialDelegations := by
+  rcases h with ⟨_, hRoute, _⟩
+  subst hForum
+  simpa [Schedule3NominationFormalities.signatureRouteValid] using hRoute
+
+theorem schedule3_provincial_nomination_uses_two_members
+    (n : Schedule3NominationFormalities) (h : n.valid)
+    (hForum : n.forum = .provincialLegislature) :
+    n.signedByTwoRelevantProvincialLegislatureMembers ∧
+      n.provincialLegislatureSignatoriesAreMembers := by
+  rcases h with ⟨_, hRoute, _⟩
+  subst hForum
+  simpa [Schedule3NominationFormalities.signatureRouteValid] using hRoute
+
+theorem schedule3_nomination_call_and_announcement_without_debate
+    (n : ElectionNomination) (h : n.valid) :
+    n.nominationsCalledAtMeeting ∧
+      n.candidateNamesAnnouncedWithoutDebate := by
+  exact ⟨h.1, h.2.2.2⟩
+
+theorem schedule3_single_candidate_must_be_declared_elected
+    (e : Schedule3SingleCandidateElection) (h : e.valid) :
+    e.candidateCount = 1 ∧ e.presidingPersonDeclaresCandidateElected := h
+
+theorem schedule3_rulemaking_covers_all_four_subjects_and_publication
+    (r : Schedule3Rulemaking) (h : r.valid) :
+    r.chiefJusticePrescribesMeetingProcedure ∧
+      r.chiefJusticePrescribesPresidingAndAssistanceDuties ∧
+      r.chiefJusticePrescribesNominationForm ∧
+      r.chiefJusticePrescribesVotingMethod ∧
+      r.rulesMadeKnownAsChiefJusticeDetermines := h
+
+theorem schedule3_partB_each_party_uses_formula_and_remainder
+    (a : NCOPResidualDelegateAllocation) (h : a.valid) :
+    a.baseDelegatesAllocated =
+      (a.partySeats * 10) / (a.totalProvincialSeats + 1) ∧
+    a.surplus =
+      (a.partySeats * 10) % (a.totalProvincialSeats + 1) := by
+  have hExact := schedule3_partB_base_entitlement_and_surplus_are_exact a h
+  simpa [ncopPartyDelegateEntitlement, ncopPartyDelegateSurplus] using hExact
+
+theorem schedule3_partB_every_residual_award_obeys_global_priority
+    (a : NCOPProvincialDelegationAllocation) (h : a.valid)
+    (party : NCOPResidualDelegateAllocation)
+    (hParty : party ∈ a.partyAllocations)
+    (hAwarded : party.residualDelegatesAllocated > 0) :
+    party.partyHasHighestCompetingSurplus ∨
+      (party.competingSurplusTied ∧
+        (party.partyHasMoreVotesThanOtherTiedParties ∨
+          (party.tiedPartiesHaveSameVotes ∧
+            party.provincialLegislatureAllocatesConsistentlyWithDemocracy))) :=
+  schedule3_partB_each_residual_award_obeys_priority a h party hParty hAwarded
+
+theorem schedule3_fourteenth_amendment_equal_surplus_exception_is_preserved
+    (t : FourteenthAmendmentNCOPResidualDelegateTieBreak) (h : t.valid)
+    (hEqualSurplus : t.competingSurplusesEqual)
+    (hUndistributed : t.undistributedDelegatesRemain)
+    (hNewParty : t.qualifyingNewPartyFromMembershipChangeOrSubdivision)
+    (hNoElection : t.qualifyingNewPartyDidNotContestLastElection) :
+    t.allocationConsistentWithDemocracy :=
+  fourteenth_amendment_schedule3_item3_preserves_new_party_democratic_exception
+    t h hEqualSurplus hUndistributed hNewParty hNoElection
+
+theorem schedule3_fourteenth_amendment_equal_vote_exception_is_preserved
+    (t : FourteenthAmendmentNCOPResidualDelegateTieBreak) (h : t.valid)
+    (hEqualSurplus : t.competingSurplusesEqual)
+    (hUndistributed : t.undistributedDelegatesRemain)
+    (hNotNewParty : ¬ (t.qualifyingNewPartyFromMembershipChangeOrSubdivision ∧
+      t.qualifyingNewPartyDidNotContestLastElection))
+    (hSameVotes : t.tiedPartiesRecordedSameVotes) :
+    t.allocationConsistentWithDemocracy :=
+  fourteenth_amendment_schedule3_item4_equal_vote_tie_requires_democratic_allocation
+    t h hEqualSurplus hUndistributed hNotNewParty hSameVotes
+
+
 theorem schedule3_no_majority_requires_lowest_candidate_elimination
     (e : ConstitutionalOfficeElection) (h : e.valid)
     (hNoMajority : ¬ e.winnerReceivesMajority)
