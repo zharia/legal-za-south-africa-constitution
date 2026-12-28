@@ -245,3 +245,13 @@ Scope is confined to the Constitution and its eighteen enacted constitutional Am
 ## 28 December 2026 — final maintenance-document CI verification
 
 Lean workflow [10559](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52278708832) completed successfully on commit `7d11ae22241d8c0ebf2f4da910550ca8e1eed363`. A commit comparison from that verified head to the later documentation head `ea62be6bdb32c34a21f3211241006d927001aa58` shows seven subsequent commits touching only `README.md` and Markdown documentation records; no Lean source, source manifest, amendment replay or validator code changed. The final documentation head therefore contains the same Lean implementation and validation logic as the successful workflow head.
+
+
+## 28 December 2026 — source-scope audit found completion declaration premature
+
+- Audited the actual Lean dependency/source files rather than relying on the completion ledger. Found that the Eighteenth Amendment commencement model imported dates and propositions from a separate proclamation and external index; removed that block, preserving the enacted replacement text and unresolved commencement status.
+- Found and removed the isolated Pridwin private-school overlay derived from a Constitutional Court judgment.
+- Confirmed remaining out-of-scope models: judgment-derived Section 9 overlays in `Rights.lean`; ordinary statutory/regulatory models in `Rights/Detailed.lean`; ontology requirements for case-law/current-law registers; and stale external-law research in the old Lean README.
+- Replaced the Lean README and updated the status/ledger/handoff/Golden Path to withdraw the premature completion declaration. Added `SCOPE_AUDIT.md` with exact findings and acceptance gates.
+- The historical 1,579/0-PARTIAL inventory is no longer presented as proof of completion. It must be regenerated after scope cleanup.
+- Lean workflow triggered for `09103648923489a4f3d4c49d4c013dc5e005a124`; its result is being checked. A green build alone will not close the remaining scope breaches.
