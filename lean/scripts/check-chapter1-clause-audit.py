@@ -191,10 +191,11 @@ def main() -> None:
                 "section6_1_amendment_increases_catalogue_by_one",
                 "section6_1_amendment_adds_south_african_sign_language",
                 "eighteenth_amendment_section6_1_exact_source_text",
-                "EighteenthAmendmentCommencementEvidence.valid",
             }
             if not required.issubset(set(declarations)):
-                fail("section 6(1) must preserve the historical list, amendment delta and unresolved commencement evidence")
+                fail("section 6(1) must preserve the historical list, amendment delta and exact amendment payload")
+            if "commencement remains unresolved" not in row["unresolved_gap"].lower() or "no separate commencement instrument is consulted" not in row["unresolved_gap"].lower():
+                fail("section 6(1) must leave commencement unresolved without separate-instrument evidence")
         if key == ("6", "50"):
             required = {
                 "Section6_3Branch",
