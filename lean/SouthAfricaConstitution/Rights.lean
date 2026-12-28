@@ -4731,3 +4731,185 @@ theorem section29_2_everyone_has_language_choice_right_when_reasonably_practicab
     (hPracticable : r.languageEducationReasonablyPracticable institution language) :
     r.hasRightToReceiveEducationInChosenOfficialLanguage person institution language :=
   r.everyoneHasQualifiedLanguageRight person institution language hOfficial hPublic hChoice hPracticable
+
+
+/-! ## Sections 12–16: text-only rights models
+
+These records preserve the express holders, enumerated entitlements,
+prohibitions, conditions and exceptions in the Constitution. Interpretive
+meaning and factual application remain open; no external doctrine is imported.
+-/
+
+/-- Section 12(1): the five freedom-and-security entitlements. -/
+structure Section12FreedomAndSecurity (Person : Type) where
+  right : Person → Prop
+  noArbitraryOrUnjustifiedDeprivation : Person → Prop
+  noDetentionWithoutTrial : Person → Prop
+  freedomFromPublicOrPrivateViolence : Person → Prop
+  noTorture : Person → Prop
+  noCruelInhumanOrDegradingTreatmentOrPunishment : Person → Prop
+  everyoneHasRight : ∀ p, right p
+  includesFive : ∀ p, right p →
+    noArbitraryOrUnjustifiedDeprivation p ∧ noDetentionWithoutTrial p ∧
+    freedomFromPublicOrPrivateViolence p ∧ noTorture p ∧
+    noCruelInhumanOrDegradingTreatmentOrPunishment p
+
+theorem section12_1_everyone_has_freedom_and_security
+    {P : Type} (r : Section12FreedomAndSecurity P) (p : P) : r.right p :=
+  r.everyoneHasRight p
+
+theorem section12_1_includes_five_enumerated_entitlements
+    {P : Type} (r : Section12FreedomAndSecurity P) (p : P) (h : r.right p) :
+    r.noArbitraryOrUnjustifiedDeprivation p ∧ r.noDetentionWithoutTrial p ∧
+    r.freedomFromPublicOrPrivateViolence p ∧ r.noTorture p ∧
+    r.noCruelInhumanOrDegradingTreatmentOrPunishment p := r.includesFive p h
+
+/-- Section 12(2): bodily and psychological integrity's three inclusions. -/
+structure Section12Integrity (Person : Type) where
+  right : Person → Prop
+  decisionsConcerningReproduction : Person → Prop
+  securityInAndControlOverBody : Person → Prop
+  noMedicalOrScientificExperimentWithoutInformedConsent : Person → Prop
+  everyoneHasRight : ∀ p, right p
+  includesThree : ∀ p, right p →
+    decisionsConcerningReproduction p ∧ securityInAndControlOverBody p ∧
+    noMedicalOrScientificExperimentWithoutInformedConsent p
+
+theorem section12_2_everyone_has_integrity_right
+    {P : Type} (r : Section12Integrity P) (p : P) : r.right p := r.everyoneHasRight p
+
+theorem section12_2_includes_three_enumerated_entitlements
+    {P : Type} (r : Section12Integrity P) (p : P) (h : r.right p) :
+    r.decisionsConcerningReproduction p ∧ r.securityInAndControlOverBody p ∧
+    r.noMedicalOrScientificExperimentWithoutInformedConsent p := r.includesThree p h
+
+/-- Section 13: no person may be subjected to any of the three listed forms. -/
+structure Section13Prohibition (Person : Type) where
+  slavery : Person → Prop
+  servitude : Person → Prop
+  forcedLabour : Person → Prop
+  universalProhibition : ∀ p, ¬ slavery p ∧ ¬ servitude p ∧ ¬ forcedLabour p
+
+theorem section13_no_slavery_servitude_or_forced_labour
+    {P : Type} (r : Section13Prohibition P) (p : P) :
+    ¬ r.slavery p ∧ ¬ r.servitude p ∧ ¬ r.forcedLabour p :=
+  r.universalProhibition p
+
+/-- Section 14: privacy's four enumerated protections. -/
+structure Section14Privacy (Person : Type) where
+  right : Person → Prop
+  personOrHomeSearch : Person → Prop
+  propertySearch : Person → Prop
+  seizureOfPossessions : Person → Prop
+  communicationsPrivacyInfringement : Person → Prop
+  everyoneHasRight : ∀ p, right p
+  includesFour : ∀ p, right p →
+    ¬ personOrHomeSearch p ∧ ¬ propertySearch p ∧
+    ¬ seizureOfPossessions p ∧ ¬ communicationsPrivacyInfringement p
+
+theorem section14_everyone_has_privacy_right
+    {P : Type} (r : Section14Privacy P) (p : P) : r.right p := r.everyoneHasRight p
+
+theorem section14_privacy_includes_four_protections
+    {P : Type} (r : Section14Privacy P) (p : P) (h : r.right p) :
+    ¬ r.personOrHomeSearch p ∧ ¬ r.propertySearch p ∧
+    ¬ r.seizureOfPossessions p ∧ ¬ r.communicationsPrivacyInfringement p :=
+  r.includesFour p h
+
+/-- Section 15(1): all five named freedoms are separately retained. -/
+structure Section15Freedoms (Person : Type) where
+  conscience : Person → Prop
+  religion : Person → Prop
+  thought : Person → Prop
+  belief : Person → Prop
+  opinion : Person → Prop
+  everyoneHasAllFive : ∀ p, conscience p ∧ religion p ∧ thought p ∧ belief p ∧ opinion p
+
+theorem section15_1_everyone_has_five_named_freedoms
+    {P : Type} (r : Section15Freedoms P) (p : P) :
+    r.conscience p ∧ r.religion p ∧ r.thought p ∧ r.belief p ∧ r.opinion p :=
+  r.everyoneHasAllFive p
+
+/-- Section 15(2): the three cumulative conditions for observances at State
+or State-aided institutions. -/
+structure Section15Observances (Institution : Type) where
+  stateOrStateAided : Institution → Prop
+  observanceConducted : Institution → Prop
+  followsAppropriatePublicAuthorityRules : Institution → Prop
+  equitableBasis : Institution → Prop
+  attendanceFreeAndVoluntary : Institution → Prop
+  conditions : ∀ i, stateOrStateAided i → observanceConducted i →
+    followsAppropriatePublicAuthorityRules i ∧ equitableBasis i ∧ attendanceFreeAndVoluntary i
+
+theorem section15_2_observances_have_three_cumulative_conditions
+    {I : Type} (r : Section15Observances I) (i : I)
+    (hI : r.stateOrStateAided i) (hO : r.observanceConducted i) :
+    r.followsAppropriatePublicAuthorityRules i ∧ r.equitableBasis i ∧
+    r.attendanceFreeAndVoluntary i := r.conditions i hI hO
+
+inductive Section15RecognitionCategory where
+  | marriagesUnderTraditionOrReligiousPersonalOrFamilyLaw
+  | personalOrFamilyLawSystemsUnderTraditionOrReligion
+  deriving DecidableEq, Repr
+
+def section15RecognitionCategories : List Section15RecognitionCategory :=
+  [.marriagesUnderTraditionOrReligiousPersonalOrFamilyLaw,
+   .personalOrFamilyLawSystemsUnderTraditionOrReligion]
+
+theorem section15_3a_two_recognition_categories_are_distinct :
+    section15RecognitionCategories.length = 2 ∧ section15RecognitionCategories.Nodup := by
+  exact ⟨by rfl, by decide⟩
+
+/-- Section 15(3)(b): constitutional consistency is required of recognition
+under paragraph (a); the contents of any legislation remain outside scope. -/
+structure Section15RecognitionConsistency (Recognition : Type) where
+  recognisedUnderParagraphA : Recognition → Prop
+  consistentWithSection15 : Recognition → Prop
+  consistentWithOtherConstitutionalProvisions : Recognition → Prop
+  consistency : ∀ x, recognisedUnderParagraphA x →
+    consistentWithSection15 x ∧ consistentWithOtherConstitutionalProvisions x
+
+theorem section15_3b_recognition_is_constitutionally_constrained
+    {R : Type} (r : Section15RecognitionConsistency R) (x : R)
+    (h : r.recognisedUnderParagraphA x) :
+    r.consistentWithSection15 x ∧ r.consistentWithOtherConstitutionalProvisions x :=
+  r.consistency x h
+
+/-- Section 16(1): the four express inclusions within freedom of expression. -/
+structure Section16Expression (Person : Type) where
+  right : Person → Prop
+  pressAndOtherMedia : Person → Prop
+  receiveOrImpartInformationOrIdeas : Person → Prop
+  artisticCreativity : Person → Prop
+  academicFreedomAndScientificResearch : Person → Prop
+  everyoneHasRight : ∀ p, right p
+  includesFour : ∀ p, right p →
+    pressAndOtherMedia p ∧ receiveOrImpartInformationOrIdeas p ∧
+    artisticCreativity p ∧ academicFreedomAndScientificResearch p
+
+theorem section16_1_everyone_has_expression_right
+    {P : Type} (r : Section16Expression P) (p : P) : r.right p := r.everyoneHasRight p
+
+theorem section16_1_expression_includes_four_freedoms
+    {P : Type} (r : Section16Expression P) (p : P) (h : r.right p) :
+    r.pressAndOtherMedia p ∧ r.receiveOrImpartInformationOrIdeas p ∧
+    r.artisticCreativity p ∧ r.academicFreedomAndScientificResearch p :=
+  r.includesFour p h
+
+/-- Section 16(2): the right does not extend to propaganda for war,
+incitement of imminent violence, or advocacy of hatred on the listed grounds
+that constitutes incitement to cause harm. -/
+structure Section16Exclusions (Expression : Type) where
+  propagandaForWar : Expression → Prop
+  incitementOfImminentViolence : Expression → Prop
+  advocacyOfHatredOnListedGrounds : Expression → Prop
+  constitutesIncitementToCauseHarm : Expression → Prop
+  excludedFromSection16_1Right : ∀ e,
+    ¬ propagandaForWar e ∧ ¬ incitementOfImminentViolence e ∧
+    ¬ (advocacyOfHatredOnListedGrounds e → constitutesIncitementToCauseHarm e)
+
+theorem section16_2_three_constitutional_exclusions
+    {E : Type} (r : Section16Exclusions E) (e : E) :
+    ¬ r.propagandaForWar e ∧ ¬ r.incitementOfImminentViolence e ∧
+    ¬ (r.advocacyOfHatredOnListedGrounds e → r.constitutesIncitementToCauseHarm e) :=
+  r.excludedFromSection16_1Right e
