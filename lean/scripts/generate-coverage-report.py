@@ -51,7 +51,7 @@ def render() -> str:
     semantic = Counter(r["semantic_assessment"] for r in clauses)
     if len(clauses) != 1700 or len(sections) != 243:
         raise SystemExit(f"Unexpected canonical coverage inventory: {len(clauses)} clauses/text, {len(sections)} sections")
-    if semantic != Counter({"MODELLED": 1491, "PARTIAL": 129, "UNASSESSED": 80}):
+    if semantic != Counter({"MODELLED": 1620, "PARTIAL": 0, "UNASSESSED": 80}:
         raise SystemExit(f"Unexpected semantic coverage: {semantic}")
 
     chapter_rows: list[tuple[int, Counter[str]]] = []
@@ -66,7 +66,7 @@ def render() -> str:
 
     numbered_modelled = sum(c["MODELLED"] for _, c in chapter_rows)
     numbered_partial = sum(c["PARTIAL"] for _, c in chapter_rows)
-    if numbered_modelled != 1450 or numbered_partial != 129:
+    if numbered_modelled != 1579 or numbered_partial != 0:
         raise SystemExit(f"Unexpected numbered-clause coverage: {numbered_modelled} MODELLED, {numbered_partial} PARTIAL")
     unnumbered_modelled = semantic["MODELLED"] - numbered_modelled
     unnumbered_partial = semantic["PARTIAL"] - numbered_partial
