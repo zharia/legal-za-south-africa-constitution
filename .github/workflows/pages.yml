@@ -39,6 +39,36 @@ jobs:
           grep -F 'src="/legal-za-south-africa-constitution/assets/js/site.js"' ./_site/index.html
           grep -F 'data-index-url="/legal-za-south-africa-constitution/assets/data/constitution-map.json"' ./_site/index.html
           if grep -q '{{' ./_site/assets/js/site.js; then echo 'Unrendered Liquid found in external JavaScript'; exit 1; fi
+      - name: Validate constitutional explorer section index
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          data = json.loads(Path("./_site/assets/data/constitution-map.json").read_text())
+          chapters = data.get("chapters", [])
+          sections = [section for chapter in chapters for section in chapter.get("sections", [])]
+          numbers = [str(section.get("number", "")) for section in sections]
+          expected = {str(number) for number in range(1, 244)} | {"230A"}
+          if len(chapters) != 14:
+              raise SystemExit(f"Expected 14 chapters, found {len(chapters)}")
+          if len(sections) != 244 or len(set(numbers)) != 244 or set(numbers) != expected:
+              raise SystemExit("Explorer index must contain each constitutional section exactly once (1–243 and 230A)")
+          if any(section.get("sourceHeading") for section in sections):
+              raise SystemExit("Non-section source heading was included as a constitutional section")
+          expected_titles = {
+              "52": "Speaker and Deputy Speaker",
+              "146": "Conflicts between national and provincial legislation",
+              "192": "Broadcasting Authority",
+              "193": "Appointments",
+              "226": "Provincial Revenue Funds",
+          }
+          by_number = {str(section["number"]): section for section in sections}
+          for number, title in expected_titles.items():
+              if by_number[number].get("title") != title:
+                  raise SystemExit(f"Incorrect explorer entry for section {number}")
+          print("Validated 244 unique constitutional section entries across 14 chapters.")
+          PY
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
   deploy:
