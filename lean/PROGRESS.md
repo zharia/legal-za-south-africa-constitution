@@ -41,3 +41,16 @@ Chapter 2 now stands 239 MODELLED / 0 PARTIAL. Global semantic inventory: 1,594 
 ## 28 December 2026 — Chapter 4 aggregate proof-reference correction
 
 The exact-head workflow compiled all 37 Lean targets, then the Chapter 4 source-proof guard rejected the aggregate Section 62(3) audit row. The parent row contained the paragraph (a) term-expiry proof but omitted the paragraph (b) source-omission proof references already present in the Lean model and child audit row. Restored both declarations to the aggregate row; this is an audit-reference reconciliation, not a change to the constitutional model. Exact-head verification is pending.
+
+
+## 28 December 2026 — Chapters 1–14 closed; Schedules 1A and 3 advanced
+
+All fourteen chapter clause audits now classify 1,579/1,579 numbered clauses as MODELLED. The current canonical semantic inventory is 1,620 MODELLED / 0 PARTIAL / 80 UNASSESSED across 1,700 clause/text records; the 80 remaining unassessed entries are source annotations, a structural caption and a superseded placeholder, not operative clauses.
+
+Schedule 1A now has nine MODELLED provincial map-reference groups. Added Lean proofs for the exact provincial map-reference set, nine distinct provinces, 52 distinct map identifiers and the Thirteenth/Sixteenth Amendment reference substitutions. The external map sheets and their geometry are explicitly outside scope. The Schedule 1A audit, schedule coverage row and proof-enforcing validator were updated.
+
+Schedule 3's thirteen Part A and Part B items are now provisionally MODELLED. Added exact office/forum mapping; three forum-specific nomination signature routes; nomination, written acceptance and no-debate conditions; exclusive single/contested branches; majority declaration; lowest-candidate elimination with a well-founded finite candidate-count measure; final-two tie and seven-day further meeting; all four Chief Justice rulemaking subjects; the exact ten-delegate quotient/remainder; residual award priority and complete ten-delegate aggregation; and the Fourteenth Amendment's qualifying-new-party and equal-vote tie-break branches. The audit, schedule coverage record and validator were advanced.
+
+A source discrepancy is recorded: the pinned consolidated Markdown transcription omits the qualifying-new-party democratic exception printed in section 5(a) of the Fourteenth Amendment. The model retains the amendment text; the discrepancy is not silently repaired in the pinned source. No ordinary Act, separate commencement instrument, notice, case or external legal material is being formalised.
+
+Exact-head CI is pending for the schedule work. Next: Schedules 4 and 5, then Schedule 6 Annexures A–D, Schedule 7 and the remaining schedule/amendment concordance work.
