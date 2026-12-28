@@ -5289,7 +5289,7 @@ theorem section28_every_child_holds_each_listed_right
     r.detentionOnlyAsLastResort c ∧ r.shortestAppropriateDetentionPeriod c ∧
     r.separatedFromDetainedPersonsOver18 c ∧ r.detentionTreatmentAndConditionsTakeAccountOfAge c ∧
     (r.substantialInjusticeWouldOtherwiseResultInCivilProceedings c →
-      r.assignedLegalPractitionerInQualifyingCivilProceedings c) ∧
+      r.assignedByStateAtStateExpenseLegalPractitionerInQualifyingCivilProceedings c) ∧
     r.notUsedDirectlyInArmedConflict c ∧ r.protectedInTimesOfArmedConflict c :=
   r.everyChildHasAllListedRights c h
 
