@@ -118,8 +118,27 @@ def main() -> None:
         item = audit["clause_path"]
         if audit["source_file"] != "en/schedule-3.md" or (int(audit["source_line_start"]), int(audit["source_line_end"])) != expected_schedule3_spans[item]:
             fail(f"Schedule 3 item {item} has an incorrect source span")
-        if audit["coverage_class"] != "PARTIAL" or audit["legal_currency_status"] != "NOT_A_CURRENT_LAW_AUDIT":
-            fail(f"Schedule 3 item {item} overstates its status")
+        if audit["coverage_class"] != "MODELLED" or audit["legal_currency_status"] != "NOT_A_CURRENT_LAW_AUDIT":
+            fail(f"Schedule 3 item {item} must be modelled at constitutional-text scope")
+        declarations = set(audit["lean_declarations"].split("; "))
+        required_by_item = {
+            "A.1": {"schedule3_has_eight_covered_election_types", "schedule3_exact_election_forum_mapping", "schedule3_process_forum_and_meeting_binding"},
+            "A.2": {"schedule3_process_nomination_chain", "schedule3_nomination_call_and_announcement_without_debate"},
+            "A.3": {"schedule3_nomination_requires_prescribed_form_and_acceptance", "schedule3_national_assembly_nomination_uses_two_members", "schedule3_ncop_nomination_uses_two_delegations", "schedule3_provincial_nomination_uses_two_members"},
+            "A.4": {"schedule3_nomination_call_and_announcement_without_debate"},
+            "A.5": {"schedule3_process_single_candidate_branch", "schedule3_process_candidate_branches_exclusive", "schedule3_single_candidate_must_be_declared_elected"},
+            "A.6": {"schedule3_process_contested_candidate_branch", "schedule3_majority_winner_must_be_declared"},
+            "A.7": {"schedule3_elimination_strictly_decreases_candidate_count", "schedule3_candidate_elimination_measure_is_well_founded", "schedule3_elimination_preserves_at_least_one_candidate"},
+            "A.8": {"schedule3_final_two_candidate_tie_requires_meeting_within_seven_days"},
+            "A.9": {"schedule3_rulemaking_covers_all_four_subjects_and_publication"},
+            "B.1": {"schedule3_partB_party_quota_bounds", "schedule3_partB_each_party_uses_formula_and_remainder"},
+            "B.2": {"schedule3_partB_total_ten_delegate_allocation", "schedule3_partB_aggregate_requires_complete_party_set", "schedule3_partB_each_residual_award_obeys_priority"},
+            "B.3": {"fourteenth_amendment_schedule3_item3_complete_branch_partition", "schedule3_fourteenth_amendment_equal_surplus_exception_is_preserved"},
+            "B.4": {"fourteenth_amendment_schedule3_item4_equal_vote_tie_requires_democratic_allocation", "schedule3_fourteenth_amendment_equal_vote_exception_is_preserved"},
+        }
+        missing = required_by_item[item] - declarations
+        if missing:
+            fail(f"Schedule 3 item {item} lacks exact constitutional proof declarations: {sorted(missing)}")
         for declaration in audit["lean_declarations"].split("; "):
             if declaration not in schedules_source:
                 fail(f"Schedule 3 item {item} references a missing Lean declaration: {declaration}")
