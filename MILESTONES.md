@@ -7,6 +7,22 @@ The next public-product workstream is the Constitutional Atlas: an integrated EC
 
 The programme is planned as eight two-week sprints (16 weeks): S1 contract and design lock; S2 canonical hierarchy and text fragments; S3 verified relationships and amendment data; S4 Atlas graph and application state; S5 section reader and structural explorer; S6 amendment timeline, chapter matrix and chord; S7 integration, accessibility, responsive behaviour and performance; S8 release, public acceptance and handoff.
 
-**Status: PLANNED — implementation has not commenced.** The specification explicitly preserves the existing constitutional scope and accepted Lean formalisation. Production relationships must be evidence-backed and limited to explicit constitutional cross-references, verified constitutional defined-term occurrences and enacted constitutional amendment effects. Existing editorial pathways remain separate and excluded from legal relationship counts. The 97 unresolved commencement dates remain unresolved. The current ECharts 5.5.1 pin is retained pending the Sprint 1 chord compatibility decision.
+**Status: IMPLEMENTING — the generated data foundation, deterministic generator, provenance tests and six-view ECharts application have been committed; exact-head CI and public acceptance are pending.** The specification explicitly preserves the existing constitutional scope and accepted Lean formalisation. Production relationships must be evidence-backed and limited to explicit constitutional cross-references, verified constitutional defined-term occurrences and enacted constitutional amendment effects. Existing editorial pathways remain separate and excluded from legal relationship counts. The 97 unresolved commencement dates remain unresolved. The current ECharts 5.5.1 pin is retained pending the Sprint 1 chord compatibility decision.
 
 No branch or pull request is part of this programme baseline. Delivery is planned directly on `master`, consistent with repository operating instructions. Each sprint must update the execution log in the programme document and this chronology with commit and CI evidence.
+
+
+## 28 December 2026 — Constitutional Atlas implementation commenced
+
+Implementation is underway directly on `master`. The first integrated data and application increment now includes:
+
+- Deterministic source-spanned bundle for all 14 chapters and 244 canonical section entries (1–243 plus 230A).
+- 125 extracted explicit section-reference records with source line evidence; zero unresolved targets in this extraction pass. This is a conservative syntactic baseline, not a claim of exhaustive reference discovery.
+- All 18 enacted constitutional Amendment Acts and 101 replay effects; 72 effects have a numbered section target; 97 effect-level commencement records remain unresolved.
+- Six ECharts views: relationship neighbourhood graph, structural sunburst, exact-source reader, amendment chronology, chapter matrix and directed chapter chord-style graph.
+- Shared section/chapter/amendment selection, query-string state, source inspector, exact evidence links and semantic section navigation.
+- Deterministic generator, provenance/inventory test suite, user guide, data-model specification and implementation execution log.
+
+The generated bundle and application are committed. The Pages workflow now checks deterministic regeneration, section/evidence/amendment invariants and JavaScript syntax. This milestone remains **in verification** until exact-head CI passes and the deployed application is inspected. See [the execution log](docs/CONSTITUTIONAL_ATLAS_EXECUTION_LOG.md).
+
+Implementation qualification: the chapter chord view is an ECharts circular graph with directional weighted edges; it is not represented as a native ECharts chord series. The source reader deliberately uses whole-section fragments where subsection boundaries cannot be parsed deterministically. No defined-term, thematic or inferred relationship edges are introduced.
