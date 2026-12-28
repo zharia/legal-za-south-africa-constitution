@@ -97,9 +97,12 @@ def main() -> None:
                 f"Missing Lean file(s) at review-log line {line_number}: {missing_paths}"
             )
         lean_content = "\n".join(path.read_text(encoding="utf-8") for path in lean_paths)
-        declaration_names = [name.strip() for name in row["declarations"].split(";")]
-        if any(not name or name not in lean_content for name in declaration_names):
-            raise SystemExit(f"Unresolved Lean declaration mapping at review-log line {line_number}")
+        declaration_names = [name.strip() for name in row["declarations"].split(";") if name.strip()]
+        if row["review_status"] == "TARGETED_MODEL_REVIEWED":
+            if not declaration_names or any(name not in lean_content for name in declaration_names):
+                raise SystemExit(f"Unresolved Lean declaration mapping at review-log line {line_number}")
+        elif declaration_names:
+            raise SystemExit(f"Scope-pending section must not claim Lean declaration mappings at review-log line {line_number}")
         for field in ("review_scope", "remaining_limitations"):
             if not row[field].strip():
                 raise SystemExit(f"Empty {field} at review-log line {line_number}")
