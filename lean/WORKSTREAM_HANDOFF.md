@@ -3003,3 +3003,10 @@ All eight Section 6(5) records are MODELLED. The amendment-aware model preserves
 All thirteen Section 37 records previously marked PARTIAL are now MODELLED with exact clause proof requirements. The model covers every numbered constitutional requirement in the affected subsections while leaving open-textured standards as explicit predicates and refusing to expand references to external legislation, international instruments or case law. Audit, canonical coverage, remediation queue, validator, generator, coverage checker and report have been updated together.
 
 Chapter 2: 239 MODELLED / 0 PARTIAL. Global semantic inventory: 1,594 MODELLED / 26 PARTIAL / 80 UNASSESSED. Numbered clauses: 1,553 MODELLED / 26 PARTIAL. Remaining numbered PARTIAL records are all in Chapter 4; the two explicit source-omission records in Sections 61 and 62 remain identified as source gaps rather than reconstructed text. Exact-head CI pending.
+
+
+## 28 December 2026 — Section 179/180 and Schedule 7 catalogue
+
+Section 179 is provisionally closed at all eighteen numbered audit records; Section 180 remains closed at four of four. Schedule 7 is provisionally closed at catalogue scope: eleven entries, exact Act identifiers, distinctness and exact title order. Its audit is limited to what the Constitution itself lists and its internal relationship with sections 242–243 and Schedule 6. The previously included Interpretation Act savings model was removed as out of scope.
+
+Schedule 3 proof corrections are committed; exact-head CI remains pending. The next active source unit is the historical Schedule 6A/6B material inserted by the Eighth and Tenth constitutional amendments. The consolidated source files currently preserve only lifecycle annotations, so recover and formalise the constitutional amendment text itself, bind it to the existing historical Lean models, and preserve the separate municipal and national/provincial lineages. No ordinary Acts, regulations, proclamations, notices, case law or external legal instruments are to be researched or modelled.
