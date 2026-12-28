@@ -233,3 +233,10 @@ Scope is confined to the Constitution and its eighteen enacted constitutional Am
 - Recorded the final exact-head verification after the documentation updates: Lean workflow 10552 succeeded on commit `905945f9631dc435058d68e8ace639ff6b147e7f`. The earlier workflow 10544 had passed all 33 build jobs on its exact head.
 - Preserved the 97 unresolved commencement dates, six pinned English heading defects and 80 non-operative UNASSESSED records. None is misrepresented as an unfinished operative constitutional provision.
 - No ordinary legislation, external instrument or case law was consulted or imported. No constitutional model or proof was weakened to manufacture a passing build.
+
+
+## 28 December 2026 — pinned text-to-amendment discrepancies retained as explicit residuals
+
+- Rechecked the three known discrepancies listed in `SOURCE_BASELINE.md`: section 6 against the Eighteenth Amendment substitution; section 169(2) against the Seventeenth Amendment replacement; and Schedule 3 Part B item 3 against the Fourteenth Amendment's qualifying-new-party democratic exception.
+- Confirmed the amendment replay retains the corresponding enacted amendment effects and Lean anchors. The historical pinned English transcription remains unchanged; the differences are visible source-reconciliation records, not missing operative clause models.
+- Added these three source-snapshot residuals explicitly to the completion ledger, formalisation status, maintenance handoff and README so that the completion statement does not conceal known transcription discrepancies.
