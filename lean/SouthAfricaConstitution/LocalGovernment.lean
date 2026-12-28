@@ -3807,13 +3807,6 @@ theorem eighth_amendment_party_reorganisation_requires_ten_percent
   intro hSubdivision
   exact (hThreshold hSubdivision).2.1
 
-theorem eighth_amendment_initial_window_follows_constitutional_court_order
-    (t : EighthAmendmentCourtOrderedTransition)
-    (h : t.valid) :
-    t.initialWindowDeemedToCommence8October2002 := by
-  rcases h with ⟨_, _, _, _, hInitial, _, _⟩
-  exact hInitial
-
 theorem eighth_amendment_schedule_is_historical_not_current
     (s : EighthAmendmentScheduleLineage)
     (h : s.valid) :
