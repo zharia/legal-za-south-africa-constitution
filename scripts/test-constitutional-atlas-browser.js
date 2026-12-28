@@ -79,6 +79,7 @@ const axePath = require.resolve("axe-core/axe.min.js");
     assert.ok(!graphLinks.some(link => link.kind === "defined_term_occurrence"), "defined-term toggle must remove those edges");
     await page.locator("#atlas-defined-terms").check();
     await page.locator("#atlas-reset").click();
+    await page.locator("#atlas-chapter-filter").selectOption("1");
     await page.locator("#atlas-chapter-filter").selectOption("all");
     let graphOption = await page.evaluate(() => window.echarts.getInstanceByDom(document.querySelector("#atlas-chart")).getOption().series[0]);
     assert.ok(graphOption.links.some(link => link.kind === "amendment_effect"), "overview graph should include amendment-effect edges");
