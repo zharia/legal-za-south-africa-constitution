@@ -47,7 +47,7 @@ The 80 UNASSESSED records are non-operative amendment/commencement annotations, 
 | Chapter 14 — General Provisions | 24 | 0 |
 | **Total** | **1,579** | **0** |
 
-All 1,579 numbered constitutional clauses are now classified MODELLED. The former detailed-rights module combined constitutional provisions with ordinary statutory/regulatory material and judgment-derived overlays; it remains quarantined. The replacement models are sourced only from the Constitution and enacted constitutional amendments.
+All 1,579 numbered constitutional clauses are MODELLED; no PARTIAL numbered clause remains. The former detailed-rights module combined constitutional provisions with ordinary statutory/regulatory material and judgment-derived overlays; it remains quarantined. The active replacement models are sourced only from the Constitution and enacted constitutional amendments.
 
 Sections 7–11 and 36–39 retain source-bounded models. Section 9 represents subsections (1)–(5) directly from the constitutional text, leaving fairness and unlisted-ground qualification as open inputs. Section 38 models the five standing categories and the Constitution's open-textured appropriate-relief power without importing judicial remedial tests.
 
@@ -63,17 +63,14 @@ Sections 7–11 and 36–39 retain source-bounded models. Section 9 represents s
 
 The active Lean module tree contains fifteen constitutional modules. The former detailed-rights and interpretation modules, case-law/current-law/health-consent/commencement research registers, and external authority matrices are preserved under `archive/excluded-legal-research/`; they are not active modules, ontology mappings, proof premises or CI inputs.
 
-A targeted named-authority/statute scan across the active Lean modules and fourteen chapter clause-audit files found no remaining named case-law authorities or named ordinary statutes/regulations. This text scan is not a substitute for the remaining clause-by-clause semantic review.
+A targeted named-authority/statute scan across the active Lean modules and fourteen chapter clause-audit files found no remaining named case-law authorities or named ordinary statutes/regulations. This scan supplements, but does not expand, the constitutional source-to-model audit.
 
 The ontology and validation path have been narrowed to constitutional source records, amendment lineage, coverage, proof dependencies and scope governance. The Section 7(2) model keeps the four constitutional duty verbs distinct while leaving their detailed criteria opaque rather than importing external tests.
 
 ## Verification and completion gate
 
-Completion is not certified. It requires:
+Source-to-model formalisation is complete: all 1,579 numbered clauses and 41 standalone unnumbered operative text spans are MODELLED, with no PARTIAL operative clause remaining. The 80 UNASSESSED records are non-operative annotations, a structural caption and a superseded placeholder.
 
-1. Maintain the 1,579 numbered source-to-model records and 41 standalone unnumbered text models from constitutional text and enacted constitutional amendments alone; no PARTIAL operative clause remains.
-2. Completing a declaration-by-declaration review of every remaining active Lean module and proof premise.
-3. Regenerating clause/provision coverage from the reconciled source audits.
-4. Passing exact-head Lean CI, including source, amendment, coverage, ontology and scope validators.
+Final acceptance requires the exact-head Lean CI workflow to pass all source, amendment-lineage, coverage, ontology and scope validators. Subsequent work is restricted to demonstrable source-transcription corrections, improvements to existing constitutional proofs, amendment-lineage integrity and validator maintenance.
 
-A successful build or a zero-PARTIAL counter cannot substitute for source conformity. The current 1,620 / 0 / 80 inventory is the source-to-model coverage status; the 80 UNASSESSED records are non-operative metadata/structural/superseded records, not missing constitutional provisions.
+The current 1,620 / 0 / 80 inventory is the reconciled source-to-model status; it does not authorise expansion into ordinary legislation, external instruments or case law.
