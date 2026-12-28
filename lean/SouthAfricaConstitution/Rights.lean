@@ -100,35 +100,17 @@ theorem section7_duty_catalogue_preserves_source_order :
       [.respect, .protect, .promote, .fulfil] := by
   rfl
 
-/-- The broad doctrinal polarity of a section 7(2) obligation. -/
-inductive DutyPolarity where
-  | negative
-  | positive
-  deriving DecidableEq, Repr
-
-def StateDuty.polarity : StateDuty → DutyPolarity
-  | .respect => .negative
-  | .protect => .positive
-  | .promote => .positive
-  | .fulfil => .positive
-
-theorem section7_respect_is_negative :
-    StateDuty.polarity .respect = .negative := by rfl
-
-theorem section7_protect_promote_fulfil_are_positive :
-    StateDuty.polarity .protect = .positive ∧
-    StateDuty.polarity .promote = .positive ∧
-    StateDuty.polarity .fulfil = .positive := by
-  exact ⟨rfl, rfl, rfl⟩
-
+/-- Section 7(2) enumerates four distinct duty verbs. The model preserves
+their separate identity and source order without assigning additional
+positive/negative classifications not stated in the constitutional text. -/
 
 /-! ## Section 7(2): duty-specific discharge criteria -/
 
 /--
 The four section 7(2) duties require distinct inquiries. These fields are
 deliberately propositions rather than pre-filled conclusions: an assessment
-must establish the relevant proposition from the right's content, applicable
-law, context and evidence. The record does not presume that all four duties
+must establish the relevant proposition from the constitutional text, context
+and evidence. The record does not presume that all four duties
 are engaged for every right.
 -/
 structure Section7DutyContent where
