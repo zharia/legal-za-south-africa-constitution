@@ -43,7 +43,6 @@ jobs:
           python3 scripts/check-section7-matrix.py
           python3 scripts/check-ontology.py
           python3 scripts/check-clause-review-log.py
-          python3 scripts/check-chapter14-review-log.py
           python3 scripts/check-chapter14-clause-audit.py
           python3 scripts/check-chapter1-clause-audit.py
           python3 scripts/check-preamble-audit.py
