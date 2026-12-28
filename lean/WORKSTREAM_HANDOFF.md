@@ -31,4 +31,4 @@ Continue directly on `master`; do not create branches or pull requests. Never we
 
 ## Current coverage reset
 
-Sections 12–35 of the Bill of Rights are explicitly PARTIAL pending source-only re-formalisation. The former detailed module and external research registers are archived. The current clause/text register is 1,438 MODELLED / 182 PARTIAL / 80 UNASSESSED; numbered clauses are 1,397 MODELLED / 182 PARTIAL. Do not claim completion until those 182 PARTIAL clauses have source-only models, all other active modules have completed premise review, and exact-head CI passes.
+Sections 12–35 of the Bill of Rights are explicitly PARTIAL pending source-only re-formalisation. The former detailed module and external research registers are archived. The current clause/text register is 1,438 MODELLED / 182 PARTIAL / 80 UNASSESSED; numbered clauses are 1,404 MODELLED / 175 PARTIAL, with 7 additional unnumbered text spans PARTIAL. Do not claim completion until those 175 numbered and 7 unnumbered PARTIAL spans have source-only models, all other active modules have completed premise review, and exact-head CI passes.
