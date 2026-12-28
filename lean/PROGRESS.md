@@ -186,3 +186,10 @@ Exact-head workflow 10499 passed all 33 build jobs on commit `dd1db768508ca9be64
 - Removed the Doctors for Life meaningful-opportunity overlay and stale openness-structure reference from all six Section 118 audit records. The audit and validator now require the Constitution's own facilitation duty, open-business/public-sitting rules, reasonable access/security measures and the express committee-exclusion condition.
 - This preserves all six Section 118 clause records as MODELLED while removing judicially added tests from the constitutional source-to-model acceptance criteria.
 - Exact-head workflow [10536](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52267658643) is running on commit `ecce86189d3eb7b3586c17f7545e8c6009472828`.
+
+
+## 28 December 2026 — Eighth Amendment item 7 lineage made text-only
+
+- Reconciled the A08-06 lineage record to the Amendment Act's own Schedule 6A item 7: a fifteen-day initial transition measured from commencement. Removed the stale UDM/court-order-dependent lineage label and anchors; the replay already points to the Amendment Act text model and leaves calendar commencement unresolved.
+- The historical transition is now represented without judicial source material. This is a source-lineage correction, not a change to the constitutional clause inventory.
+- Exact-head workflow [10538](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52268159352) is running on commit `67305d5d69d5a3f0147ae1588a378a12796a2367`.
