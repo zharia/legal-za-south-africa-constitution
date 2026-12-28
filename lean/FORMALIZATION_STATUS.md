@@ -14,14 +14,15 @@ Out of scope: every other Act, regulation, proclamation, notice, erratum, subord
 
 ## Current execution checkpoint — 28 December 2026
 
-- All fourteen chapter audits classify all **1,579 numbered constitutional clauses as MODELLED**. The canonical semantic inventory is **1,620 MODELLED / 0 PARTIAL / 80 UNASSESSED** across 1,700 indexed clause/text records. The 80 unassessed records are amendment/commencement annotations, one structural caption and one superseded placeholder—not operative constitutional clauses.
+- All fourteen chapter audits classify all **1,579 numbered constitutional clauses as MODELLED**. The canonical semantic inventory is **1,620 MODELLED / 0 PARTIAL / 80 UNASSESSED** across 1,700 clause/text records. The 80 unassessed records are amendment/commencement annotations, one structural caption and one superseded placeholder—not operative constitutional clauses.
 - The Preamble's eleven source records are MODELLED. The unnumbered operative-text register has 44 source-to-model reconciliations, three of which overlap numbered clause spans.
-- Schedule 1A is MODELLED at constitutional-reference level: nine provincial groups, 52 distinct map identifiers, and the Thirteenth/Sixteenth Amendment reference substitutions. The referenced map sheets and their geometry are external and excluded.
-- Schedule 3's thirteen Part A/Part B items are MODELLED: eight office/forum routes; nomination, acceptance and signature conditions; single/contested branches; majority declaration; finite lowest-candidate elimination; final-two seven-day meeting; all four Chief Justice rulemaking subjects; exact ten-delegate formula; residual allocation priority; and the Fourteenth Amendment's new-party/equal-vote tie-breaks.
-- Schedules 4 and 5 are now MODELLED at exact catalogue-and-qualification level: all 48 Schedule 4 and 35 Schedule 5 functional areas are enumerated, complete, duplicate-free and bounded by the express constitutional exclusions. The scope of a concrete functional area remains an input; no external legislation or case law is used to enlarge the model.
-- A source discrepancy is recorded: the pinned consolidated Markdown transcription of Schedule 3 Part B item 3 omits the qualifying-new-party democratic exception printed in section 5(a) of the Fourteenth Amendment. The model retains the enacted amendment text and does not silently rewrite the pinned source.
-- Exact-head CI for the Schedule 1A, Schedule 3 and Schedule 4–5 changes is pending. The previous exact-head run compiled all 37 Lean targets and passed the fourteen chapter validators, amendment replay and source-annotation checks; it then failed only because the generated coverage report was stale. That report was corrected; the current schedule changes are being verified.
-- **Next task:** complete Schedule 6 Annexures A–D at source-text level, then Schedule 7 and the lifecycle records for repealed Schedules 6A/6B. Schedule 1's remaining visual/text boundary and amendment-to-final-text concordance follow.
+- **All fourteen schedule/annexure source units are now MODELLED.** Schedule 1 has a concrete witness for every textual flag constraint: 3:2 flag ratio, 1:5 Y-band, 1:15 edging, 1:3 horizontal bands, line geometry and named colours. The illustration is treated as explanatory; pixel-for-pixel raster equivalence is not claimed.
+- Schedule 1A has nine provincial groups and 52 distinct map identifiers. Schedules 2–7 and Annexures A–D have item-level or integrated text models. Historical Schedules 6A/6B preserve the separate municipal and national/provincial constitutional amendment lineages.
+- All fourteen chapter audits and schedule audits are source-bounded. Chapter 8 is 124/124 MODELLED; Sections 179 and 180 are closed. The amendment replay contains 101 effect records across the eighteen enacted constitutional Amendment Acts.
+- The pinned source discrepancies remain explicit, including the Schedule 3 Part B item 3 omission, the section 6 language-list change and the section 169(2) replacement wording. The model does not silently rewrite the pinned corpus.
+- Amendment source records now contain only the eighteen Amendment Act PDFs. Where the Amendment Act text does not itself establish commencement, the date remains unresolved; separate proclamations, notices, errata, ordinary Acts and judicial decisions are not consulted.
+- Exact-head CI for the current amendment validator, Schedule 1 witness and documentation changes is pending.
+- **Next task:** finish the 101-record amendment-to-Lean concordance audit, verify every declaration anchor against the imported Lean modules, and reconcile the resulting final constitutional text without importing any external legal source.
 
 ### 28 December 2026 — Sections 198–199 clause close-out (integration pending)
 
@@ -88,14 +89,12 @@ The Second, Sixth and Seventeenth Amendment effects are reconciled as distinct h
 
 ## Remaining work — ordered
 
-1. Continue the sequential source-to-model pass from Section 175 through Section 243, including every unnumbered operative span.
-2. Reconcile the full constitutional schedules and annexures at item/paragraph level, preserving historical schedules and transitional effects as historical states.
-3. Complete the provision-by-provision concordance for all 101 amendment replay effects, including interactions between successive amendments to the same target.
-4. Reconcile all amendment commencement clauses and directly relevant proclamations/errata. Preserve the Eighteenth Amendment commencement-date source discrepancy as unresolved until the constitutional amendment records themselves establish a determinate date.
-5. Reconcile the pinned historical English corpus, the enacted amendment wording and the resulting constitutional text without silently rewriting the pinned corpus.
-6. Close every remaining source-to-model gap with clause/item-specific declarations and positive/negative proofs where the text supplies meaningful boundaries.
-7. Run the complete Lean build and every source, amendment, schedule, clause, unnumbered-text, coverage and dependency validator. Keep generated reports reproducible and audit/queue parity exact.
-8. Publish a final report distinguishing source coverage, amendment lineage, semantic representation, kernel-checked proofs and unresolved textual conflicts.
+1. Complete the 101-record amendment-to-Lean concordance audit, including every affected target, amendment sequence and final textual state.
+2. Audit the unnumbered-text register: distinguish operative unnumbered constitutional text from amendment notes, structural captions, superseded placeholders and overlaps with numbered clause spans.
+3. Reconcile the known pinned-source discrepancies against the exact wording printed in the relevant constitutional Amendment Acts. Preserve the historical source snapshot and record corrections as explicit transformations, never silent edits.
+4. Review the theorem dependency map and every imported module for assumptions not entailed by constitutional text; remove any external-law or judicial premise that has entered a proof.
+5. Run the exact-head Lean build and all Constitution-only source, chapter, schedule, amendment, unnumbered-text, coverage and dependency validators. Keep generated reports reproducible and audit/queue parity exact.
+6. Publish a final report distinguishing source coverage, amendment lineage, semantic representation, kernel-checked proofs and unresolved commencement or transcription questions.
 
 ## Completion rule
 
@@ -207,3 +206,13 @@ Section 179's eighteen numbered records are provisionally MODELLED with proof se
 Schedule 7's eleven entries now have exact identifier membership witnesses, count and uniqueness proofs, and an exact title-sequence proof. Its audit and coverage inventory are provisionally MODELLED at constitutional catalogue scope only. No listed Act's contents or operation are formalised, and the external Interpretation Act savings model has been removed. Exact-head CI is pending.
 
 Schedule 3 CI corrections address the three forum-dependent nomination proofs, declaration ordering, and the residual-allocation contradiction proof. Next active task: reconstruct the full historical Schedule 6A/6B texts from the Eighth and Tenth constitutional amendment texts, reconcile them against existing LocalGovernment Lean models and amendment replay, and enforce their clause-level proof sets. Do not formalise any non-constitutional instrument or the contents of any ordinary Act.
+
+
+### 28 December 2026 — constitutional scope reset and complete schedule inventory
+
+- Replaced the active amendment source inventory with the eighteen constitutional Amendment Act PDFs only. Removed the separate commencement/erratum hash inventory and rewrote the amendment validator to require the 101 amendment-effect records to cite only their own Amendment Act and link to existing Lean declarations.
+- Changed amendment effective-date fields to unresolved wherever the Amendment Act text alone does not establish the date. The replay retains textual effects and later amendment relationships without importing a proclamation, general commencement statute or judicial decision.
+- Removed case-law, provincial-enactment and health-consent/ordinary-legislation checks from the active CI workflow. The CI summary now describes only constitutional text, Amendment Acts and their Lean formalisation.
+- Added a concrete Schedule 1 flag-geometry witness with exact 3:2, 1:5, 1:15 and 1:3 ratios and all textual orientation/colour conditions. Promoted Schedule 1 to MODELLED at constitutional-text scope; pixel-level image matching is not claimed.
+- Section 179/180 remain fully audited; the amendment replay's Second Amendment Section 159 row has been reconciled to the existing term, election-deadline and continuity proofs rather than stale declaration names.
+- Exact-head CI is pending after these integrated changes. The next active task is the complete amendment-effect/Lean-anchor concordance audit, followed by an imported-module premise audit.
