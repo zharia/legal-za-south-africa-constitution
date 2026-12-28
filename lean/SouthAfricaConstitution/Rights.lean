@@ -5686,3 +5686,46 @@ theorem section28_3_child_definition_is_under_eighteen
     {P : Type} (r : Section28BestInterestsAndDefinition P) (p : P) :
     r.isChild p ↔ r.under18 p :=
   r.childMeansPersonUnder18 p
+
+
+/-! ## Additional direct projections for clauses with multi-part holders -/
+
+theorem section23_every_employers_organisation_has_three_organisational_rights
+    {P U O F : Type} (r : Section23LabourRelations P U O F) (o : O)
+    (h : r.isEmployersOrganisation o) :
+    r.determineOrganisationAdministrationProgrammesActivities o ∧
+    r.organiseEmployersOrganisation o ∧
+    (∃ f, r.formOrJoinOrganisationFederation o f) :=
+  r.everyEmployersOrganisationHasThreeRights o h
+
+theorem section31_every_community_member_has_three_cultural_religious_linguistic_rights
+    {P C A : Type} (r : Section31CommunityRights P C A) (p : P) (c : C)
+    (h : r.belongsToCommunity p c) :
+    r.enjoyCultureWithCommunity p c ∧
+    r.practiseReligionWithCommunity p c ∧
+    r.useLanguageWithCommunity p c :=
+  r.everyCommunityMemberHasCulturalReligiousLinguisticRights p c h
+
+theorem section31_every_community_member_may_form_join_or_maintain_association
+    {P C A : Type} (r : Section31CommunityRights P C A) (p : P) (c : C)
+    (a : A) (h : r.belongsToCommunity p c) :
+    r.formJoinMaintainCommunityAssociation p c a :=
+  r.everyCommunityMemberMayAssociate p c a h
+
+theorem section31_every_community_member_may_form_join_or_maintain_other_civil_society_organ
+    {P C A : Type} (r : Section31CommunityRights P C A) (p : P) (c : C)
+    (a : A) (h : r.belongsToCommunity p c) :
+    r.formJoinMaintainOtherCivilSocietyOrgan p c a :=
+  r.everyCommunityMemberMayFormJoinMaintainOtherCivilSocietyOrgan p c a h
+
+theorem section31_no_exercise_inconsistent_with_bill_of_rights
+    {P C A : Type} (r : Section31CommunityRights P C A) (p : P) :
+    ¬ r.exerciseInconsistentWithBillOfRights p :=
+  r.noInconsistentExercise p
+
+theorem section35_4_information_is_given_in_a_language_understood
+    {P L : Type} (r : Section35InformationLanguage P L) (p : P)
+    (h : r.informationRequiredBySection35 p) :
+    ∃ language, r.understandsLanguage p language ∧
+      r.informationGivenInLanguage p language :=
+  r.requiredInformationGivenInUnderstoodLanguage p h
