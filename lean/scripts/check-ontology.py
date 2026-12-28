@@ -98,6 +98,8 @@ def main() -> None:
         "lean/PROVISION_COVERAGE.tsv",
         "lean/CLAUSE_COVERAGE.tsv",
         "lean/UNNUMBERED_TEXT_REGISTER.tsv",
+        "lean/CLAUSE_REMEDIATION_QUEUE.tsv",
+        "lean/UNNUMBERED_TEXT_REMEDIATION_QUEUE.tsv",
         "lean/AMENDMENT_REGISTER.md",
         "lean/THEOREM_DEPENDENCIES.md",
         "lean/FORMALIZATION_STATUS.md",
