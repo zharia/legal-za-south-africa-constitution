@@ -46,7 +46,7 @@ An unresolved record has a null normalized date and the explicit status unresolv
 
 ## Aggregate semantics
 
-The 14×14 matrix is computed from accepted textual-reference edges only. Matrix row = source chapter; matrix column = target chapter. Diagonal cells represent references within the same chapter. The chapter chord view uses only off-diagonal counts and preserves source-to-target direction.
+The 14×14 matrix is computed from accepted textual-reference edges only. Matrix row = source chapter; matrix column = target chapter. Diagonal cells represent references within the same chapter. The chapter chord view uses the native ECharts chord series, off-diagonal counts and source-to-target direction.
 
 ## Validation
 
