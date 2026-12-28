@@ -235,7 +235,6 @@ The following documents are the authoritative working records for the formalisat
 - [Schedule 1A legal map-sheet register (52 operative references)](lean/SCHEDULE_1A_MAP_REGISTER.md)
 - [Schedule 1A map-reference data](lean/SCHEDULE_1A_MAP_REGISTER.tsv)
 - [Section 7(2) duty-assessment method](lean/SECTION7_METHOD.md)
-- [Constitutional Court authority register](lean/CASE_LAW_REGISTER.tsv)
 - [Interpretation register](lean/INTERPRETATION_REGISTER.md)
 - [Build, proof trust and reproducibility](lean/BUILD_AND_TRUST.md)
 
@@ -248,7 +247,6 @@ Contributions are welcome from constitutional lawyers, legal academics, students
 Useful contributions include:
 
 - verifying source wording, amendment status and commencement dates;
-- identifying and documenting relevant Constitutional Court and other binding judgments;
 - reviewing the legal semantics of formal definitions;
 - improving Lean models, proofs and negative tests;
 - checking source-to-model traceability and coverage;
