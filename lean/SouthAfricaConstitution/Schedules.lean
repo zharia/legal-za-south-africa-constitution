@@ -496,6 +496,45 @@ theorem schedule1_item6_horizontal_band_specification
     hContinue, hBlack, hGreen, hRed, hBlue, hWhite, hGold⟩
   exact ⟨hBandDen, hBandHeight, hRed, hBlue⟩
 
+/-- A concrete witness satisfying every textual Schedule 1 flag condition.
+The ratios are represented exactly as 3:2, 1:5, 1:15 and 1:3; no raster
+pixel measurements or colour-space assumptions are introduced. -/
+def schedule1_textual_flag_geometry : FlagGeometry where
+  flagIsRectangular := True
+  lengthNumerator := 3
+  lengthDenominator := 2
+  greenYBandWidthNumerator := 1
+  greenYBandWidthDenominator := 5
+  edgingWidthNumerator := 1
+  edgingWidthDenominator := 15
+  upperAndLowerBandHeightNumerator := 1
+  upperAndLowerBandHeightDenominator := 3
+  yBandCentreLinesStartAtHoistAdjacentCorners := True
+  yBandCentreLinesConvergeAtFlagCentre := True
+  yBandContinuesToMiddleOfFreeEdge := True
+  blackTriangleAtFlagPost := True
+  greenYBandIsGreen := True
+  upperBandChilliRed := True
+  lowerBandBlue := True
+  whiteEdgingAboveAndBelowGreen := True
+  goldEdgingTowardsFlagPost := True
+
+theorem schedule1_textual_flag_geometry_is_valid :
+    schedule1_textual_flag_geometry.valid := by
+  norm_num [FlagGeometry.valid, schedule1_textual_flag_geometry]
+
+theorem schedule1_textual_flag_geometry_has_exact_ratios :
+    schedule1_textual_flag_geometry.lengthNumerator * 2 =
+        schedule1_textual_flag_geometry.lengthDenominator * 3 ∧
+      schedule1_textual_flag_geometry.greenYBandWidthNumerator * 5 =
+        schedule1_textual_flag_geometry.greenYBandWidthDenominator ∧
+      schedule1_textual_flag_geometry.edgingWidthNumerator * 15 =
+        schedule1_textual_flag_geometry.edgingWidthDenominator ∧
+      schedule1_textual_flag_geometry.upperAndLowerBandHeightNumerator * 3 =
+        schedule1_textual_flag_geometry.upperAndLowerBandHeightDenominator := by
+  norm_num [schedule1_textual_flag_geometry]
+
+
 /-! ## Schedule 2: Oaths and solemn affirmations -/
 
 /-- Ontology: `ZA-CONST:Provision` and `ZA-CONST:Procedure`. The six
