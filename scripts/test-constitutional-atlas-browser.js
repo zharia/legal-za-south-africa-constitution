@@ -16,7 +16,7 @@ const { chromium } = require("playwright");
   });
 
   try {
-    await page.goto(base, { waitUntil: "networkidle", timeout: 60000 });
+    await page.goto(base, { waitUntil: "domcontentloaded", timeout: 60000 });
     await page.waitForFunction(
       () => document.querySelector("#atlas-status")?.textContent.includes("244 sections"),
       { timeout: 45000 }
@@ -47,7 +47,7 @@ const { chromium } = require("playwright");
     await page.locator("#atlas-search").fill("Constitutional Court");
     await page.waitForSelector(".atlas-search-result");
     await page.locator(".atlas-search-result").first().click();
-    await page.waitForFunction(() => new URL(location.href).searchParams.has("section"));
+    await page.waitForFunction(() => new URL(location.href).searchParams.get("section") !== "9");
     assert.match(await page.locator("#atlas-reader-view pre").innerText(), /Constitutional Court/i);
 
     await page.locator('[data-atlas-view="amendments"]').click();
