@@ -17,7 +17,7 @@ No branch or pull request is part of this programme baseline. Delivery is planne
 Implementation is underway directly on `master`. The first integrated data and application increment now includes:
 
 - Deterministic source-spanned bundle for all 14 chapters and 244 canonical section entries (1–243 plus 230A).
-- 125 extracted explicit section-reference records with source line evidence; zero unresolved targets in this extraction pass. The three terms expressly defined in section 239 have 193 exact occurrence records, each with definition and occurrence evidence. This is a conservative syntactic baseline, not a claim of exhaustive reference discovery.
+- 125 extracted explicit section-reference records with source line evidence; zero unresolved targets in this extraction pass. The three terms expressly defined in section 239 have 192 exact occurrence records, each with definition and occurrence evidence. This is a conservative syntactic baseline, not a claim of exhaustive reference discovery.
 - All 18 enacted constitutional Amendment Acts and 101 replay effects; 72 effects have a numbered section target; 97 effect-level commencement records remain unresolved.
 - Six ECharts views: relationship neighbourhood graph, structural sunburst, exact-source reader, amendment chronology, chapter matrix and directed chapter chord-style graph.
 - Shared section/chapter/amendment selection, query-string state, source inspector, exact evidence links and semantic section navigation.
