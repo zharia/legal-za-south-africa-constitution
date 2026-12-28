@@ -77,8 +77,8 @@ def main() -> None:
             if anchor and anchor not in lean_sources:
                 fail(f"{row['instrument_id']} references missing Lean declaration {anchor}")
         if "UNRESOLVED" in row["effective_date"] or "not established" in row["effective_date"].lower():
-            if "commencement" not in row["remaining_work"].lower() and "commencement" not in row["subsequent_history"].lower():
-                fail(f"{row['instrument_id']} leaves commencement unresolved without documenting the boundary")
+            if "commencement" not in row["effective_date"].lower():
+                fail(f"{row['instrument_id']} leaves the commencement status unexplained in its effective_date field")
 
     if len(replay) != 101:
         fail(f"expected 101 constitutional amendment effects, found {len(replay)}")
