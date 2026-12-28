@@ -5053,26 +5053,35 @@ theorem section25_2_expropriation_requires_purpose_and_compensation_route
   obtain ⟨hcomp, hroute⟩ := r.expropriationHasCompensationRoute e p h
   exact ⟨hlaw, hpurpose, hcomp, hroute⟩
 
-/-- Section 25(3): the five express compensation circumstances are retained
-alongside the open-ended relevant-circumstances input. -/
+/-- Section 25(3): the five named compensation circumstances are an
+exact source-ordered catalogue. Other relevant circumstances remain
+representable; the Constitution does not require every named factor to be
+decisive in every case. -/
+inductive Section25CompensationCircumstance where
+  | currentUse
+  | acquisitionAndUseHistory
+  | marketValue
+  | directStateInvestmentAndSubsidy
+  | purposeOfExpropriation
+  deriving DecidableEq, Repr
+
+def section25CompensationCircumstances : List Section25CompensationCircumstance :=
+  [.currentUse, .acquisitionAndUseHistory, .marketValue,
+   .directStateInvestmentAndSubsidy, .purposeOfExpropriation]
+
+theorem section25_3_five_compensation_circumstances_are_distinct_and_source_ordered :
+    section25CompensationCircumstances.length = 5 ∧
+    section25CompensationCircumstances.Nodup := by
+  exact ⟨by rfl, by decide⟩
+
 structure Section25CompensationAssessment (Property : Type) where
-  currentUse : Property → Prop
-  acquisitionAndUseHistory : Property → Prop
-  marketValue : Property → Prop
-  directStateInvestmentAndSubsidy : Property → Prop
-  purposeOfExpropriation : Property → Prop
-  otherRelevantCircumstances : Property → Prop
+  relevantCircumstance : Property → Section25CompensationCircumstance → Prop
+  consideredCircumstance : Property → Section25CompensationCircumstance → Prop
+  otherRelevantCircumstancesRemainRepresentable : Property → Prop
   justAndEquitable : Property → Prop
   equitableBalanceBetweenPublicAndAffectedInterests : Property → Prop
-  allFiveNamedCircumstancesAreRepresentable : ∀ p,
-    currentUse p ∧ acquisitionAndUseHistory p ∧ marketValue p ∧
-    directStateInvestmentAndSubsidy p ∧ purposeOfExpropriation p
-
-theorem section25_3_five_compensation_circumstances_are_distinct_inputs
-    {P : Type} (r : Section25CompensationAssessment P) (p : P) :
-    r.currentUse p ∧ r.acquisitionAndUseHistory p ∧ r.marketValue p ∧
-    r.directStateInvestmentAndSubsidy p ∧ r.purposeOfExpropriation p :=
-  r.allFiveNamedCircumstancesAreRepresentable p
+  everyRelevantNamedCircumstanceIsConsidered : ∀ p c,
+    relevantCircumstance p c → consideredCircumstance p c
 
 /-- Section 25(4): the Constitution's own explanations of public interest
 and property are kept as separate propositions. -/
@@ -5421,6 +5430,11 @@ structure Section35DetainedPersonRights (Person Court Practitioner Visitor : Typ
   promptlyInformedOfLegalConsultationRight : Person → Prop
   stateAssignsPractitionerIfSubstantialInjusticeOtherwise : Person → Practitioner → Prop
   promptlyInformedOfAssignedPractitionerRight : Person → Prop
+  substantialInjusticeWouldOtherwiseResult : Person → Prop
+  assignmentIsAvailableWhenSubstantialInjusticeWouldOtherwiseResult :
+    ∀ p, detainedIncludingSentencedPrisoner p →
+      substantialInjusticeWouldOtherwiseResult p →
+      ∃ practitioner, stateAssignsPractitionerIfSubstantialInjusticeOtherwise p practitioner
   mayChallengeLawfulnessInPersonBeforeCourt : Person → Court → Prop
   unlawfulDetentionRequiresRelease : Person → Prop
   detentionConditionsConsistentWithHumanDignity : Person → Prop
@@ -5430,25 +5444,37 @@ structure Section35DetainedPersonRights (Person Court Practitioner Visitor : Typ
   readingMaterialAtStateExpense : Person → Prop
   medicalTreatmentAtStateExpense : Person → Prop
   mayCommunicateWithAndBeVisitedBy : Person → Visitor → Prop
+  spouseOrPartner : Person → Prop
+  nextOfKin : Person → Prop
+  chosenReligiousCounsellor : Person → Prop
+  chosenMedicalPractitioner : Person → Prop
   everyDetainedPersonHasCoreRights : ∀ p, detainedIncludingSentencedPrisoner p →
     promptlyInformedOfReasonForDetention p ∧
+    (∃ practitioner, mayChooseAndConsultLegalPractitioner p practitioner) ∧
     promptlyInformedOfLegalConsultationRight p ∧
     promptlyInformedOfAssignedPractitionerRight p ∧
+    (∀ court, mayChallengeLawfulnessInPersonBeforeCourt p court →
+      unlawfulDetentionRequiresRelease p) ∧
     detentionConditionsConsistentWithHumanDignity p ∧
     adequateExerciseAtStateExpense p ∧ adequateAccommodationAtStateExpense p ∧
     adequateNutritionAtStateExpense p ∧ readingMaterialAtStateExpense p ∧
-    medicalTreatmentAtStateExpense p
+    medicalTreatmentAtStateExpense p ∧ spouseOrPartner p ∧ nextOfKin p ∧
+    chosenReligiousCounsellor p ∧ chosenMedicalPractitioner p
 
 theorem section35_2_every_detained_person_has_core_conditions_and_information
     {P C L V : Type} (r : Section35DetainedPersonRights P C L V) (p : P)
     (h : r.detainedIncludingSentencedPrisoner p) :
     r.promptlyInformedOfReasonForDetention p ∧
+    (∃ practitioner, r.mayChooseAndConsultLegalPractitioner p practitioner) ∧
     r.promptlyInformedOfLegalConsultationRight p ∧
     r.promptlyInformedOfAssignedPractitionerRight p ∧
+    (∀ court, r.mayChallengeLawfulnessInPersonBeforeCourt p court →
+      r.unlawfulDetentionRequiresRelease p) ∧
     r.detentionConditionsConsistentWithHumanDignity p ∧
     r.adequateExerciseAtStateExpense p ∧ r.adequateAccommodationAtStateExpense p ∧
     r.adequateNutritionAtStateExpense p ∧ r.readingMaterialAtStateExpense p ∧
-    r.medicalTreatmentAtStateExpense p :=
+    r.medicalTreatmentAtStateExpense p ∧ r.spouseOrPartner p ∧ r.nextOfKin p ∧
+    r.chosenReligiousCounsellor p ∧ r.chosenMedicalPractitioner p :=
   r.everyDetainedPersonHasCoreRights p h
 
 /-- Section 35(3): the fair-trial right and its fourteen express inclusions. -/
@@ -5462,6 +5488,8 @@ structure Section35FairTrialRights (Person Court Practitioner Language : Type) w
   presentAtTrial : Person → Prop
   mayChooseAndBeRepresentedByPractitioner : Person → Practitioner → Prop
   practitionerAssignedIfSubstantialInjusticeOtherwise : Person → Practitioner → Prop
+  substantialInjusticeWouldOtherwiseResult : Person → Prop
+  promptlyInformedOfPractitionerRight : Person → Prop
   presumedInnocentRemainSilentAndNotTestify : Person → Prop
   mayAdduceAndChallengeEvidence : Person → Prop
   notCompelledToGiveSelfIncriminatingEvidence : Person → Prop
@@ -5474,11 +5502,17 @@ structure Section35FairTrialRights (Person Court Practitioner Language : Type) w
     rightToFairTrial p ∧ informedOfChargeWithSufficientDetail p ∧
     adequateTimeAndFacilitiesForDefence p ∧ publicTrialBeforeOrdinaryCourt p ∧
     trialWithoutUnreasonableDelay p ∧ presentAtTrial p ∧
+    (∃ practitioner, mayChooseAndBeRepresentedByPractitioner p practitioner) ∧
+    (substantialInjusticeWouldOtherwiseResult p →
+      ∃ practitioner, practitionerAssignedIfSubstantialInjusticeOtherwise p practitioner) ∧
+    promptlyInformedOfPractitionerRight p ∧
     presumedInnocentRemainSilentAndNotTestify p ∧ mayAdduceAndChallengeEvidence p ∧
     notCompelledToGiveSelfIncriminatingEvidence p ∧
+    (∃ language, trialInUnderstoodLanguageOrInterpreted p language) ∧
     noRetrospectiveOffenceAbsentNationalOrInternationalOffence p ∧
     noSecondTrialAfterAcquittalOrConvictionForSameAct p ∧
-    leastSeverePunishmentIfPrescribedPunishmentChanged p
+    leastSeverePunishmentIfPrescribedPunishmentChanged p ∧
+    (∃ court, appealOrReviewByHigherCourt p court)
 
 theorem section35_3_every_accused_person_has_fair_trial_core
     {P C L G : Type} (r : Section35FairTrialRights P C L G) (p : P)
@@ -5486,12 +5520,18 @@ theorem section35_3_every_accused_person_has_fair_trial_core
     r.rightToFairTrial p ∧ r.informedOfChargeWithSufficientDetail p ∧
     r.adequateTimeAndFacilitiesForDefence p ∧ r.publicTrialBeforeOrdinaryCourt p ∧
     r.trialWithoutUnreasonableDelay p ∧ r.presentAtTrial p ∧
+    (∃ practitioner, r.mayChooseAndBeRepresentedByPractitioner p practitioner) ∧
+    (r.substantialInjusticeWouldOtherwiseResult p →
+      ∃ practitioner, r.practitionerAssignedIfSubstantialInjusticeOtherwise p practitioner) ∧
+    r.promptlyInformedOfPractitionerRight p ∧
     r.presumedInnocentRemainSilentAndNotTestify p ∧
     r.mayAdduceAndChallengeEvidence p ∧
     r.notCompelledToGiveSelfIncriminatingEvidence p ∧
+    (∃ language, r.trialInUnderstoodLanguageOrInterpreted p language) ∧
     r.noRetrospectiveOffenceAbsentNationalOrInternationalOffence p ∧
     r.noSecondTrialAfterAcquittalOrConvictionForSameAct p ∧
-    r.leastSeverePunishmentIfPrescribedPunishmentChanged p :=
+    r.leastSeverePunishmentIfPrescribedPunishmentChanged p ∧
+    (∃ court, r.appealOrReviewByHigherCourt p court) :=
   r.fairTrialIncludesAllListedRights p h
 
 /-- Section 35(4): information required by section 35 must be given in a
