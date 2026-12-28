@@ -23,3 +23,10 @@ Section 6(5)'s eight records have been promoted to MODELLED. The model separatel
 ## 28 December 2026 — Chapter 2/Section 37 close-out
 
 The thirteen remaining Section 37 records have been promoted to MODELLED with exact source-proof gates. This closes Chapter 2 at 239/239 numbered records. The model captures the complete text of Section 37(2), (4), (4)(b), (5), (6)(a)–(h) and (7), while leaving undefined constitutional standards as predicates. No implementing Acts, international instruments or case law have been formalised. Global semantic totals: 1,594 MODELLED / 26 PARTIAL / 80 UNASSESSED; numbered totals: 1,553 MODELLED / 26 PARTIAL. Remaining numbered PARTIAL records are confined to Chapter 4.
+
+
+## 28 December 2026 — scope boundary and current exact-head CI
+
+The active scope is the Constitution and the text of its eighteen enacted constitutional Amendment Acts only. All 1,579 numbered clauses are classified MODELLED; all 14 schedule/annexure units are covered; the amendment replay has 101 effect records. The 80 remaining unassessed semantic records are non-operative annotations/caption/superseded placeholder, not operative clauses. Ninety-seven commencement dates remain unresolved where the Amendment Act itself does not establish them.
+
+Removed judicial-overlay proof references from the Section 231 and Section 72 audits and aligned the Section 231 review log with the surviving constitutional model. Exact-head workflow 10514 is running on commit `f4913f4d4106442b0339a4d9472846573aa910c1`; success is not yet asserted. Remaining final audit: amendment payload concordance, imported-module premise review and boundary ledger.
