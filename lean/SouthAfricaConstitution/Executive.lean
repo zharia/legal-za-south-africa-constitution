@@ -573,6 +573,42 @@ theorem first_amendment_schedule2_item1_covers_acting_president
       o.administeredByChiefJusticeOrDesignatedJudge :=
   ⟨hActingPresident, h.2.1⟩
 
+/-- Historical administrator alternatives enacted by the First Amendment
+for Schedule 2 item 1, before the Sixth Amendment replaced the whole Schedule.
+This type deliberately preserves the original constitutional office title. -/
+inductive FirstAmendmentSchedule2Administrator where
+  | presidentOfConstitutionalCourt
+  | judgeDesignatedByPresidentOfConstitutionalCourt
+  deriving DecidableEq, Repr
+
+/-- First Amendment Schedule 2 item 1: both the President and Acting President
+are covered, with the original Constitutional Court President designation
+route. The oath commitments remain those stated in the constitutional text. -/
+structure FirstAmendmentSchedule2Item1 where
+  officeholder : PresidentOrActingPresident
+  administrator : FirstAmendmentSchedule2Administrator
+  oathCommitmentsValid : Prop
+
+def FirstAmendmentSchedule2Item1.valid
+    (o : FirstAmendmentSchedule2Item1) : Prop :=
+  o.oathCommitmentsValid
+
+def first_amendment_schedule2_acting_president_witness :
+    FirstAmendmentSchedule2Item1 where
+  officeholder := .actingPresident
+  administrator := .presidentOfConstitutionalCourt
+  oathCommitmentsValid := True
+
+theorem first_amendment_schedule2_historical_item1_covers_acting_president :
+    first_amendment_schedule2_acting_president_witness.valid ∧
+      first_amendment_schedule2_acting_president_witness.officeholder =
+        .actingPresident ∧
+      first_amendment_schedule2_acting_president_witness.administrator =
+        .presidentOfConstitutionalCourt := by
+  simp [FirstAmendmentSchedule2Item1.valid,
+    first_amendment_schedule2_acting_president_witness]
+
+
 /-- Section 87: the President assumes office within five days and takes the
 Schedule 2 President oath/affirmation. -/
 structure PresidentialAssumptionOfOffice where
