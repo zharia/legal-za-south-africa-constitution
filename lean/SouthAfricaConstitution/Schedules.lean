@@ -1447,6 +1447,22 @@ theorem schedule1A_map_reference_sets_cover_all_nine_provinces :
     schedule1A_map_references_are_distinct⟩
 
 
+theorem schedule1A_exact_provincial_map_sets :
+    schedule1ABoundaryMapSets.map (fun entry =>
+      (entry.province, entry.notice1998Schedule1MapNumber,
+        entry.notice1998Schedule2MapNumbers, entry.notice1490Of2008SpecialMap)) =
+      [ (.easternCape, some 3, [6, 7, 8, 9, 10, 11], none)
+      , (.freeState, none, [12, 13, 14, 15, 16], none)
+      , (.gauteng, some 4, [17, 18, 19, 20, 21], some 4)
+      , (.kwaZuluNatal, none, [22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32], none)
+      , (.limpopo, none, [33, 34, 35, 36, 37], none)
+      , (.mpumalanga, none, [38, 39, 40], none)
+      , (.northernCape, none, [41, 42, 43, 44, 45], none)
+      , (.northWest, some 5, [46, 47, 48], some 5)
+      , (.westernCape, none, [49, 50, 51, 52, 53, 54], none) ] := by
+  rfl
+
+
 
 /-! ## Schedule 6: transitional arrangements -/
 
