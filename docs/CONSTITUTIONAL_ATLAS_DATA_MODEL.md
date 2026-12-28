@@ -1,0 +1,55 @@
+# Constitutional Atlas — Data Model and Evidence Rules
+
+## Bundle
+
+The browser consumes one deterministic JSON artifact:
+
+**pages/assets/data/atlas/atlas-bundle.json**
+
+The generator is **scripts/build-constitutional-atlas.py**. It reads:
+
+- **pages/assets/data/constitution-map.json** — canonical navigation index (14 chapters; 243 numbered sections plus 230A).
+- **lean/PROVISION_COVERAGE.tsv** — section-to-source/model mapping.
+- **en/*.md** — pinned English constitutional text.
+- **lean/AMENDMENT_REPLAY.tsv** — 101 enacted amendment effect records.
+
+No browser-side parsing of source Markdown or legal instruments occurs.
+
+## Canonical section record
+
+Each section has a stable identifier **section-{number-lowercase}**, including **section-230a**. It records its canonical number, title, chapter identity, source path, one-based start/end line, Git blob SHA, coverage module, coverage note, source URL, exact source text and fragment fallback mode.
+
+The present pinned source representation supports whole-section fragments. The generator does not fabricate subsection or paragraph identifiers where the source Markdown does not provide deterministic boundaries. The whole-section fragment is the mandatory fallback.
+
+## Relationship record
+
+A textual-reference relationship contains:
+
+- stable relationship ID;
+- kind = textual_reference;
+- source section and source chapter;
+- target section and target chapter;
+- target number and exact reference phrase;
+- evidence path, one-based source line, exact source line text and source blob SHA.
+
+The extractor recognises explicit section-reference syntax in constitutional provision text. It excludes Markdown headings, blockquoted editorial amendment notes, source-note markers and commencement annotation lines. References whose target does not exist in the canonical section inventory are rejected into the audit record and never rendered as accepted graph edges.
+
+The current extraction rule is intentionally narrow. It does not infer relationships from shared subject matter, common vocabulary, institutional similarity, presumed legal dependency, or external sources. It does not claim that every possible cross-reference syntax has been detected; improvements require fixtures and source review.
+
+Amendment-effect relationships are separately typed. They link a replay effect to a constitutional section target when the effect's target field names a section. They do not masquerade as section-to-section textual references and are excluded from matrix/chord counts.
+
+## Amendment records
+
+Each Amendment Act event groups replay rows by the amendment identifier prefix. It retains Gazette date, source URL, title, all replay effect fields, target section where determinable, the raw commencement field, and a normalized commencement date only when the replay record itself contains a date.
+
+An unresolved record has a null normalized date and the explicit status unresolved_from_in_scope_source. The generator preserves all 97 unresolved effect-level commencement records.
+
+## Aggregate semantics
+
+The 14×14 matrix is computed from accepted textual-reference edges only. Matrix row = source chapter; matrix column = target chapter. Diagonal cells represent references within the same chapter. The chapter chord view uses only off-diagonal counts and preserves source-to-target direction.
+
+## Validation
+
+The generator's check mode compares the committed bundle byte-for-byte with a fresh deterministic build. The test suite checks section inventory, exact source spans, source hashes, relationship endpoints and evidence-line fidelity, amendment coverage, unresolved-date preservation, and matrix reconciliation.
+
+Schema changes require a schema version increment, a documented migration, updated fixtures, and a corresponding update to the user guide and CI validators.
