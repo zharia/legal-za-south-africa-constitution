@@ -5467,7 +5467,6 @@ structure Section35DetainedPersonRights (Person Court Practitioner Visitor : Typ
   everyDetainedPersonMayChallengeInPerson : ∀ p,
     detainedIncludingSentencedPrisoner p →
     ∃ court, mayChallengeLawfulnessInPersonBeforeCourt p court
-  mustReleaseIfDetentionUnlawful : Person → Prop
   unlawfulDetentionRequiresRelease : ∀ p, unlawfulDetention p →
     releaseRequiredForUnlawfulDetention p
   everyDetainedPersonHasCoreRights : ∀ p, detainedIncludingSentencedPrisoner p →
