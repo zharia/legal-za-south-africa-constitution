@@ -183,6 +183,61 @@ def build() -> dict:
                             "rejection": "target_not_in_canonical_constitution_section_inventory",
                         })
 
+    definition_section = next(section for section in section_records if section["number"] == "239")
+    definition_pattern = re.compile(r"“([^”]+)”\s+(means|includes)", re.IGNORECASE)
+    defined_terms: list[dict] = []
+    for match in definition_pattern.finditer(definition_section["text"]):
+        line_offset = definition_section["text"][:match.start()].count("\n")
+        definition_line = definition_section["text"].split("\n")[line_offset]
+        term = match.group(1)
+        slug = re.sub(r"[^a-z0-9]+", "-", term.lower()).strip("-")
+        defined_terms.append({
+            "id": f"term-{slug}",
+            "term": term,
+            "definitionSectionId": definition_section["id"],
+            "definitionType": match.group(2).lower(),
+            "definitionEvidence": {
+                "path": definition_section["source"]["path"],
+                "line": definition_section["source"]["startLine"] + line_offset,
+                "text": definition_line.strip(),
+                "sourceBlobSha": definition_section["source"]["blobSha"],
+            },
+        })
+
+    defined_term_edges: list[dict] = []
+    for term in defined_terms:
+        occurrence_pattern = re.compile(r"\b" + re.escape(term["term"]) + r"\b", re.IGNORECASE)
+        for section in section_records:
+            if section["id"] == definition_section["id"]:
+                continue
+            for offset, line in enumerate(section["text"].split("\n")):
+                trimmed = line.strip()
+                for match in occurrence_pattern.finditer(line):
+                    defined_term_edges.append({
+                        "id": (
+                            f"term-occ-{term['id']}-{section['number']}-"
+                            f"{section['source']['startLine'] + offset}-{match.start()}"
+                        ),
+                        "kind": "defined_term_occurrence",
+                        "sourceSectionId": term["definitionSectionId"],
+                        "sourceChapter": definition_section["chapter"],
+                        "targetSectionId": section["id"],
+                        "targetChapter": section["chapter"],
+                        "targetNumber": section["number"],
+                        "definedTermId": term["id"],
+                        "definedTerm": term["term"],
+                        "referenceText": match.group(0),
+                        "evidence": {
+                            "path": section["source"]["path"],
+                            "line": section["source"]["startLine"] + offset,
+                            "text": trimmed,
+                            "startColumn": match.start(),
+                            "endColumn": match.end(),
+                            "sourceBlobSha": section["source"]["blobSha"],
+                        },
+                        "definitionEvidence": term["definitionEvidence"],
+                    })
+
     grouped: dict[str, list[dict[str, str]]] = {}
     for row in replay_rows:
         instrument_id = row["instrument_id"].split("-")[0]
@@ -327,6 +382,8 @@ def build() -> dict:
             "amendmentEffects": effect_count,
             "amendmentEffectsWithSectionTarget": len(amendment_edges),
             "unresolvedCommencementEffects": unresolved_effect_count,
+            "definedTerms": len(defined_terms),
+            "definedTermOccurrences": len(defined_term_edges),
         },
         "chapters": [
             {
@@ -355,13 +412,14 @@ def build() -> dict:
             }
             for section in section_records
         ],
-        "relationships": textual + amendment_edges,
+        "relationships": textual + defined_term_edges + amendment_edges,
         "audit": {
             "acceptedTextualReferences": len(textual),
             "rejectedCandidates": len(rejected),
             "rejected": rejected,
+            "acceptedDefinedTermOccurrences": len(defined_term_edges),
         },
-        "relationshipTypes": ["textual_reference", "amendment_effect"],
+        "relationshipTypes": ["textual_reference", "defined_term_occurrence", "amendment_effect"],
         "amendments": amendments,
         "amendmentTotals": {
             "acts": len(amendments),
@@ -382,6 +440,7 @@ def build() -> dict:
             },
             "chapterLinks": chapter_links,
         },
+        "definedTerms": defined_terms,
     }
 
 
