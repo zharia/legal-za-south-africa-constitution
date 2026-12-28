@@ -66,7 +66,7 @@ def main() -> None:
         fail(f"expected the ordered {len(EXPECTED_IDS)} constitutional amendment effects")
     root_source = (ROOT / "SouthAfricaConstitution.lean").read_text(encoding="utf-8")
     root_modules = re.findall(
-        r"^import SouthAfricaConstitution\\.(.+)$", root_source, re.MULTILINE
+        r"^import SouthAfricaConstitution\.(.+)$", root_source, re.MULTILINE
     )
     lean_sources = "\\n".join(
         (ROOT / "SouthAfricaConstitution" / (module.replace(".", "/") + ".lean"))
