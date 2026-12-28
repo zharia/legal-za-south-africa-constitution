@@ -25,7 +25,7 @@
 - Search spans section number, title and exact pinned source text.
 - Relationship inspector shows incoming/outgoing references with exact line evidence.
 - Amendment inspector exposes each effect and its primary Amendment Act source.
-- The graph distinguishes explicit textual references from 193 exact defined-term occurrences; the user can toggle defined-term edges. The matrix and native chord aggregates are derived from textual-reference records only; amendment effects remain separate.
+- The graph distinguishes explicit textual references from 192 exact defined-term occurrences; the user can toggle defined-term edges. The matrix and native chord aggregates are derived from textual-reference records only; amendment effects remain separate.
 - A semantic section list and whole-section reader provide non-chart navigation.
 
 ## Verification state
