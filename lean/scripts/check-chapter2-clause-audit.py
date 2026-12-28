@@ -216,9 +216,10 @@ def main() -> None:
         if row["section"] == "19":
             required = {
                 "Section19PoliticalRights",
-                "section19_political_choices_are_four_distinct_source_ordered_rights",
                 "section19_adult_citizen_status_entails_citizenship",
             }
+            if row["clause_path"] == "1":
+                required |= {"section19_political_choices_are_four_distinct_source_ordered_rights"}
             if row["clause_path"] == "1.2":
                 required |= {
                     "section19_every_citizen_may_participate_in_party_activities",
