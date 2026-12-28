@@ -269,6 +269,8 @@ The operative constitutional clause model is complete at inventory level: 1,579/
 **Complete at constitutional clause and schedule/annexure formalisation level.** Exact-head workflow 10538 passed all 33 build jobs on commit `67305d5d69d5a3f0147ae1588a378a12796a2367`. All 1,579 numbered clauses are MODELLED, zero PARTIAL; all ten schedules and four annexures are MODELLED; all eighteen enacted constitutional Amendment Act sources and 101 amendment-effect records passed source-to-Lean validation. Semantic inventory: 1,620 MODELLED / 0 PARTIAL / 80 UNASSESSED, where the 80 are non-operative annotations/caption/superseded placeholder. The 97 commencement dates not established by the Amendment Act texts remain explicitly unresolved. Six pinned source-heading defects remain documented. No external legal sources were used.
 
 
+The definitive residual-boundary and maintenance record is [the final scope and completion ledger](lean/FINAL_SCOPE_AND_COMPLETION_LEDGER.md).
+
 ## 28 December 2026 — exact-head completion verification (superseding checkpoint)
 
 Exact-head Lean workflow [10544](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52268546497) passed on `master`, commit `9392909cd963240d6163d4382d39e13a0a1bbd0e`. The workflow's `head_sha` is identical to the current master commit. All 33 build jobs succeeded.
