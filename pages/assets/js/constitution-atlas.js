@@ -108,8 +108,8 @@ function renderProvisionText(sourceText){
   if(/^\{%/.test(line)){if(/\{%\s*if\b/.test(line))inLiquid=true;if(/\{%\s*endif\s*%\}/.test(line))inLiquid=false;continue;}
   if(inLiquid||!line||/^\{\{/.test(line)||/^\{:\./.test(line)){if(!line)flushParagraph();continue;}
   if(/^#{1,6}\s+\d+[A-Z]?\.\s+/.test(line)){flushParagraph();closeLists();continue;}
-  if(line.startsWith("|")&&line.endsWith("|")){
-   flushParagraph();closeLists();const rows=[];while(i<lines.length&&lines[i].trim().startsWith("|")&&lines[i].trim().endsWith("|")){rows.push(parseTableRow(lines[i]));i++;}i--;
+  if(line.startsWith("|")){
+   flushParagraph();closeLists();const rows=[];while(i<lines.length&&lines[i].trim().startsWith("|")){rows.push(parseTableRow(lines[i]));i++;}i--;
    const table=document.createElement("table");table.className="atlas-provision-table";if(rows.length){const thead=document.createElement("thead"),tr=document.createElement("tr");rows[0].forEach(cell=>appendCell(cell,"th",tr));thead.appendChild(tr);table.appendChild(thead);const tbody=document.createElement("tbody");rows.slice(1).filter(row=>!row.every(cell=>/^[-:]+$/.test(cell))).forEach(row=>{const tr=document.createElement("tr");row.forEach(cell=>appendCell(cell,"td",tr));tbody.appendChild(tr);});table.appendChild(tbody);}const wrap=document.createElement("div");wrap.className="atlas-provision-table-wrap";wrap.appendChild(table);fragment.appendChild(wrap);continue;
   }
   const quote=line.match(/^>\s?(.*)$/);if(quote){flushParagraph();closeLists();const block=document.createElement("blockquote");appendProvisionInline(block,quote[1]);fragment.appendChild(block);continue;}
