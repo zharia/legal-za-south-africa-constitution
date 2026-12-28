@@ -5254,3 +5254,268 @@ theorem section28_every_child_holds_each_listed_right
     r.assignedLegalPractitionerInQualifyingCivilProceedings c ∧
     r.notUsedDirectlyInArmedConflict c ∧ r.protectedInTimesOfArmedConflict c :=
   r.everyChildHasAllListedRights c h
+
+
+/-! ## Sections 30–35: language, community, information, administration,
+courts and criminal-process rights
+
+The following records encode the Constitution's express right-holders,
+conditions and procedural safeguards. They do not define external legislation,
+criminal offences, court jurisdiction or evidentiary doctrine.
+-/
+
+/-- Section 30: universal language-use and cultural-participation rights,
+subject to consistency with the Bill of Rights. -/
+structure Section30LanguageAndCulture (Person Language Culture : Type) where
+  mayUseLanguage : Person → Language → Prop
+  mayParticipateInCulturalLife : Person → Culture → Prop
+  exerciseConsistentWithBillOfRights : Person → Prop
+  everyoneMayUseChosenLanguage : ∀ p l, mayUseLanguage p l
+  everyoneMayParticipateInChosenCulturalLife : ∀ p c, mayParticipateInCulturalLife p c
+  exerciseMustRemainConstitutionallyConsistent : ∀ p,
+    mayUseLanguage p (Classical.choice (Classical.propComplete _)) → exerciseConsistentWithBillOfRights p
+
+/-- Section 31(1): community-member rights to enjoy/practise/use and to
+form/join/maintain associations and other civil-society organs. -/
+structure Section31CommunityRights (Person Community Association : Type) where
+  belongsToCommunity : Person → Community → Prop
+  enjoyCultureWithCommunity : Person → Community → Prop
+  practiseReligionWithCommunity : Person → Community → Prop
+  useLanguageWithCommunity : Person → Community → Prop
+  formJoinMaintainCommunityAssociation : Person → Community → Association → Prop
+  everyCommunityMemberHasCulturalReligiousLinguisticRights : ∀ p c,
+    belongsToCommunity p c →
+    enjoyCultureWithCommunity p c ∧ practiseReligionWithCommunity p c ∧
+    useLanguageWithCommunity p c
+  everyCommunityMemberMayAssociate : ∀ p c a,
+    belongsToCommunity p c → formJoinMaintainCommunityAssociation p c a
+  exerciseConsistentWithBillOfRights : Person → Prop
+  subsectionOneRightsExercisedConsistently : ∀ p,
+    (∀ c, belongsToCommunity p c →
+      enjoyCultureWithCommunity p c ∧ practiseReligionWithCommunity p c ∧ useLanguageWithCommunity p c) →
+    exerciseConsistentWithBillOfRights p
+
+/-- Section 32: access to State-held information and rights-related
+information held by another person are separate routes. -/
+structure Section32AccessToInformation (Person Holder Information Right : Type) where
+  heldByState : Information → Prop
+  heldByAnotherPerson : Holder → Information → Prop
+  requiredForExerciseOrProtectionOfRight : Information → Right → Prop
+  hasAccess : Person → Information → Prop
+  everyoneHasAccessToStateInformation : ∀ p i, heldByState i → hasAccess p i
+  everyoneHasAccessToRightsRelatedPrivateInformation : ∀ p h i r,
+    heldByAnotherPerson h i → requiredForExerciseOrProtectionOfRight i r → hasAccess p i
+  nationalLegislationMustGiveEffectToRight : Prop
+  nationalLegislationMayAlleviateAdministrativeAndFinancialBurden : Prop
+
+theorem section32_everyone_has_access_to_state_held_information
+    {P H I R : Type} (r : Section32AccessToInformation P H I R)
+    (p : P) (i : I) (h : r.heldByState i) : r.hasAccess p i :=
+  r.everyoneHasAccessToStateInformation p i h
+
+theorem section32_rights_related_information_has_separate_access_route
+    {P H I R : Type} (r : Section32AccessToInformation P H I R)
+    (p : P) (h : H) (i : I) (right : R)
+    (hh : r.heldByAnotherPerson h i)
+    (hr : r.requiredForExerciseOrProtectionOfRight i right) :
+    r.hasAccess p i :=
+  r.everyoneHasAccessToRightsRelatedPrivateInformation p h i right hh hr
+
+/-- Section 33: lawful, reasonable and procedurally fair administrative
+action; written reasons for adversely affected rights; and three distinct
+legislative implementation requirements. -/
+structure Section33JustAdministrativeAction (Person : Type) where
+  administrativeActionLawful : Person → Prop
+  administrativeActionReasonable : Person → Prop
+  administrativeActionProcedurallyFair : Person → Prop
+  rightsAdverselyAffectedByAdministrativeAction : Person → Prop
+  writtenReasonsGiven : Person → Prop
+  everyoneHasRightToLawfulReasonableAndFairAction : ∀ p,
+    administrativeActionLawful p ∧ administrativeActionReasonable p ∧
+    administrativeActionProcedurallyFair p
+  adverselyAffectedPersonHasWrittenReasons : ∀ p,
+    rightsAdverselyAffectedByAdministrativeAction p → writtenReasonsGiven p
+  nationalLegislationMustGiveEffectToBothRights : Prop
+  legislationProvidesCourtOrAppropriateTribunalReview : Prop
+  legislationImposesStateDutyToGiveEffectToSubsectionsOneAndTwo : Prop
+  legislationPromotesEfficientAdministration : Prop
+
+theorem section33_everyone_has_three_administrative_action_guarantees
+    {P : Type} (r : Section33JustAdministrativeAction P) (p : P) :
+    r.administrativeActionLawful p ∧ r.administrativeActionReasonable p ∧
+    r.administrativeActionProcedurallyFair p :=
+  r.everyoneHasRightToLawfulReasonableAndFairAction p
+
+theorem section33_adversely_affected_rights_require_written_reasons
+    {P : Type} (r : Section33JustAdministrativeAction P) (p : P)
+    (h : r.rightsAdverselyAffectedByAdministrativeAction p) :
+    r.writtenReasonsGiven p :=
+  r.adverselyAffectedPersonHasWrittenReasons p h
+
+/-- Section 34: a law-resolvable dispute is decided in a fair public hearing
+before a court or, where appropriate, another independent and impartial
+tribunal or forum. -/
+structure Section34AccessToCourts (Person Dispute Forum : Type) where
+  resolvableByApplicationOfLaw : Dispute → Prop
+  fairPublicHearingBeforeCourt : Person → Dispute → Prop
+  otherForumIsAppropriate : Forum → Prop
+  otherForumIndependentAndImpartial : Forum → Prop
+  fairPublicHearingBeforeOtherForum : Person → Dispute → Forum → Prop
+  everyLawResolvableDisputeHasCourtHearing : ∀ p d,
+    resolvableByApplicationOfLaw d → fairPublicHearingBeforeCourt p d
+  everyOtherForumRouteRequiresAppropriatenessAndIndependence : ∀ p d f,
+    resolvableByApplicationOfLaw d →
+    otherForumIsAppropriate f →
+    otherForumIndependentAndImpartial f →
+    fairPublicHearingBeforeOtherForum p d f
+
+theorem section34_every_law_resolvable_dispute_has_fair_public_court_hearing
+    {P D F : Type} (r : Section34AccessToCourts P D F) (p : P) (d : D)
+    (h : r.resolvableByApplicationOfLaw d) :
+    r.fairPublicHearingBeforeCourt p d :=
+  r.everyLawResolvableDisputeHasCourtHearing p d h
+
+/-- Section 35(1): the six rights of everyone arrested for allegedly
+committing an offence, with the alternative court-presentation deadline
+represented without importing court calendars or procedural rules. -/
+structure Section35ArrestedPersonRights (Person Court : Type) where
+  arrestedForAllegedOffence : Person → Prop
+  remainSilent : Person → Prop
+  promptlyInformedOfRightToSilence : Person → Prop
+  promptlyInformedOfConsequencesOfSilence : Person → Prop
+  notCompelledToMakeUsableConfessionOrAdmission : Person → Prop
+  broughtBeforeCourtWithin48HoursOrFirstCourtDayAfterExpiry : Person → Court → Prop
+  firstAppearanceChargedOrReasonGivenOrReleased : Person → Court → Prop
+  releasedIfInterestsOfJusticePermitSubjectToReasonableConditions : Person → Prop
+  everyArrestedPersonHasAllSixRights : ∀ p,
+    arrestedForAllegedOffence p →
+    remainSilent p ∧ promptlyInformedOfRightToSilence p ∧
+    promptlyInformedOfConsequencesOfSilence p ∧
+    notCompelledToMakeUsableConfessionOrAdmission p ∧
+    (∃ c, broughtBeforeCourtWithin48HoursOrFirstCourtDayAfterExpiry p c) ∧
+    (∃ c, firstAppearanceChargedOrReasonGivenOrReleased p c) ∧
+    releasedIfInterestsOfJusticePermitSubjectToReasonableConditions p
+
+theorem section35_1_every_arrested_person_has_six_right_groups
+    {P C : Type} (r : Section35ArrestedPersonRights P C) (p : P)
+    (h : r.arrestedForAllegedOffence p) :
+    r.remainSilent p ∧ r.promptlyInformedOfRightToSilence p ∧
+    r.promptlyInformedOfConsequencesOfSilence p ∧
+    r.notCompelledToMakeUsableConfessionOrAdmission p ∧
+    (∃ c, r.broughtBeforeCourtWithin48HoursOrFirstCourtDayAfterExpiry p c) ∧
+    (∃ c, r.firstAppearanceChargedOrReasonGivenOrReleased p c) ∧
+    r.releasedIfInterestsOfJusticePermitSubjectToReasonableConditions p :=
+  r.everyArrestedPersonHasAllSixRights p h
+
+/-- Section 35(2): the rights of every detained person, including a
+sentenced prisoner. -/
+structure Section35DetainedPersonRights (Person Court Practitioner Visitor : Type) where
+  detainedIncludingSentencedPrisoner : Person → Prop
+  promptlyInformedOfReasonForDetention : Person → Prop
+  mayChooseAndConsultLegalPractitioner : Person → Practitioner → Prop
+  promptlyInformedOfLegalConsultationRight : Person → Prop
+  stateAssignsPractitionerIfSubstantialInjusticeOtherwise : Person → Practitioner → Prop
+  promptlyInformedOfAssignedPractitionerRight : Person → Prop
+  mayChallengeLawfulnessInPersonBeforeCourt : Person → Court → Prop
+  unlawfulDetentionRequiresRelease : Person → Prop
+  detentionConditionsConsistentWithHumanDignity : Person → Prop
+  adequateExerciseAtStateExpense : Person → Prop
+  adequateAccommodationAtStateExpense : Person → Prop
+  adequateNutritionAtStateExpense : Person → Prop
+  readingMaterialAtStateExpense : Person → Prop
+  medicalTreatmentAtStateExpense : Person → Prop
+  mayCommunicateWithAndBeVisitedBy : Person → Visitor → Prop
+  everyDetainedPersonHasCoreRights : ∀ p, detainedIncludingSentencedPrisoner p →
+    promptlyInformedOfReasonForDetention p ∧
+    promptlyInformedOfLegalConsultationRight p ∧
+    promptlyInformedOfAssignedPractitionerRight p ∧
+    detentionConditionsConsistentWithHumanDignity p ∧
+    adequateExerciseAtStateExpense p ∧ adequateAccommodationAtStateExpense p ∧
+    adequateNutritionAtStateExpense p ∧ readingMaterialAtStateExpense p ∧
+    medicalTreatmentAtStateExpense p
+
+theorem section35_2_every_detained_person_has_core_conditions_and_information
+    {P C L V : Type} (r : Section35DetainedPersonRights P C L V) (p : P)
+    (h : r.detainedIncludingSentencedPrisoner p) :
+    r.promptlyInformedOfReasonForDetention p ∧
+    r.promptlyInformedOfLegalConsultationRight p ∧
+    r.promptlyInformedOfAssignedPractitionerRight p ∧
+    r.detentionConditionsConsistentWithHumanDignity p ∧
+    r.adequateExerciseAtStateExpense p ∧ r.adequateAccommodationAtStateExpense p ∧
+    r.adequateNutritionAtStateExpense p ∧ r.readingMaterialAtStateExpense p ∧
+    r.medicalTreatmentAtStateExpense p :=
+  r.everyDetainedPersonHasCoreRights p h
+
+/-- Section 35(3): the fair-trial right and its fourteen express inclusions. -/
+structure Section35FairTrialRights (Person Court Practitioner Language : Type) where
+  accusedPerson : Person → Prop
+  rightToFairTrial : Person → Prop
+  informedOfChargeWithSufficientDetail : Person → Prop
+  adequateTimeAndFacilitiesForDefence : Person → Prop
+  publicTrialBeforeOrdinaryCourt : Person → Prop
+  trialWithoutUnreasonableDelay : Person → Prop
+  presentAtTrial : Person → Prop
+  mayChooseAndBeRepresentedByPractitioner : Person → Practitioner → Prop
+  practitionerAssignedIfSubstantialInjusticeOtherwise : Person → Practitioner → Prop
+  presumedInnocentRemainSilentAndNotTestify : Person → Prop
+  mayAdduceAndChallengeEvidence : Person → Prop
+  notCompelledToGiveSelfIncriminatingEvidence : Person → Prop
+  trialInUnderstoodLanguageOrInterpreted : Person → Language → Prop
+  noRetrospectiveOffenceAbsentNationalOrInternationalOffence : Person → Prop
+  noSecondTrialAfterAcquittalOrConvictionForSameAct : Person → Prop
+  leastSeverePunishmentIfPrescribedPunishmentChanged : Person → Prop
+  appealOrReviewByHigherCourt : Person → Court → Prop
+  fairTrialIncludesAllListedRights : ∀ p, accusedPerson p →
+    rightToFairTrial p ∧ informedOfChargeWithSufficientDetail p ∧
+    adequateTimeAndFacilitiesForDefence p ∧ publicTrialBeforeOrdinaryCourt p ∧
+    trialWithoutUnreasonableDelay p ∧ presentAtTrial p ∧
+    presumedInnocentRemainSilentAndNotTestify p ∧ mayAdduceAndChallengeEvidence p ∧
+    notCompelledToGiveSelfIncriminatingEvidence p ∧
+    noRetrospectiveOffenceAbsentNationalOrInternationalOffence p ∧
+    noSecondTrialAfterAcquittalOrConvictionForSameAct p ∧
+    leastSeverePunishmentIfPrescribedPunishmentChanged p
+
+theorem section35_3_every_accused_person_has_fair_trial_core
+    {P C L G : Type} (r : Section35FairTrialRights P C L G) (p : P)
+    (h : r.accusedPerson p) :
+    r.rightToFairTrial p ∧ r.informedOfChargeWithSufficientDetail p ∧
+    r.adequateTimeAndFacilitiesForDefence p ∧ r.publicTrialBeforeOrdinaryCourt p ∧
+    r.trialWithoutUnreasonableDelay p ∧ r.presentAtTrial p ∧
+    r.presumedInnocentRemainSilentAndNotTestify p ∧
+    r.mayAdduceAndChallengeEvidence p ∧
+    r.notCompelledToGiveSelfIncriminatingEvidence p ∧
+    r.noRetrospectiveOffenceAbsentNationalOrInternationalOffence p ∧
+    r.noSecondTrialAfterAcquittalOrConvictionForSameAct p ∧
+    r.leastSeverePunishmentIfPrescribedPunishmentChanged p :=
+  r.fairTrialIncludesAllListedRights p h
+
+/-- Section 35(4): information required by section 35 must be given in a
+language understood by the recipient. -/
+structure Section35InformationLanguage (Person Language : Type) where
+  informationRequiredBySection35 : Person → Prop
+  understandsLanguage : Person → Language → Prop
+  informationGivenInLanguage : Person → Language → Prop
+  requiredInformationGivenInUnderstoodLanguage : ∀ p,
+    informationRequiredBySection35 p →
+    ∃ language, understandsLanguage p language ∧ informationGivenInLanguage p language
+
+/-- Section 35(5): rights-violating evidence is excluded when admission
+would make the trial unfair or otherwise harm the administration of justice. -/
+structure Section35EvidenceExclusion (Evidence : Type) where
+  obtainedInViolationOfBillOfRights : Evidence → Prop
+  admissionWouldRenderTrialUnfair : Evidence → Prop
+  admissionWouldBeDetrimentalToAdministrationOfJustice : Evidence → Prop
+  mustBeExcluded : Evidence → Prop
+  exclusionWhenEitherConstitutionalConditionHolds : ∀ e,
+    obtainedInViolationOfBillOfRights e →
+    (admissionWouldRenderTrialUnfair e ∨
+     admissionWouldBeDetrimentalToAdministrationOfJustice e) →
+    mustBeExcluded e
+
+theorem section35_5_violative_evidence_is_excluded_when_either_condition_holds
+    {E : Type} (r : Section35EvidenceExclusion E) (e : E)
+    (hViolation : r.obtainedInViolationOfBillOfRights e)
+    (hCondition : r.admissionWouldRenderTrialUnfair e ∨
+      r.admissionWouldBeDetrimentalToAdministrationOfJustice e) :
+    r.mustBeExcluded e :=
+  r.exclusionWhenEitherConstitutionalConditionHolds e hViolation hCondition
