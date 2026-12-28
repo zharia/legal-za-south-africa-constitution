@@ -51,7 +51,7 @@ def render() -> str:
     semantic = Counter(r["semantic_assessment"] for r in clauses)
     if len(clauses) != 1700 or len(sections) != 243:
         raise SystemExit(f"Unexpected canonical coverage inventory: {len(clauses)} clauses/text, {len(sections)} sections")
-    if semantic != Counter({"MODELLED": 1438, "PARTIAL": 182, "UNASSESSED": 80}):
+    if semantic != Counter({"MODELLED": 1445, "PARTIAL": 175, "UNASSESSED": 80}):
         raise SystemExit(f"Unexpected semantic coverage: {semantic}")
 
     chapter_rows: list[tuple[int, Counter[str]]] = []
@@ -71,7 +71,7 @@ def render() -> str:
     unnumbered_modelled = semantic["MODELLED"] - numbered_modelled
     unnumbered_partial = semantic["PARTIAL"] - numbered_partial
     unnumbered_unassessed = semantic["UNASSESSED"]
-    if (unnumbered_modelled, unnumbered_partial, unnumbered_unassessed) != (34, 7, 80):
+    if (unnumbered_modelled, unnumbered_partial, unnumbered_unassessed) != (41, 0, 80):
         raise SystemExit("Unexpected unnumbered text semantic inventory")
 
     unnumbered_spans = read_tsv(UNNUMBERED)
