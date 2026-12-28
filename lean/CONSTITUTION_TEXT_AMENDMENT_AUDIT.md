@@ -13,3 +13,8 @@ Section 205 has been supplied with its three clause-level Lean source proofs. Th
 ## 28 December 2026 — Chapter 11 closure and next constitutional source unit
 
 Chapter 11 is now 72/72 MODELLED at numbered-clause level. The 14 formerly partial records in Sections 207–210 already had clause-specific source proofs; the audit validator now requires them and the canonical coverage/remediation/reporting infrastructure has been reconciled. Section 205's conditional local-sphere treatment and all three subsection requirements are also represented and tested. Global semantic totals: 1,573 MODELLED / 47 PARTIAL / 80 UNASSESSED; numbered totals: 1,532 MODELLED / 47 PARTIAL. Remaining partial numbered clauses are in Chapters 1, 2 and 4. Next task: Section 6(5).
+
+
+## 28 December 2026 — Section 6(5) and Eighteenth Amendment reconciliation
+
+Section 6(5)'s eight records have been promoted to MODELLED. The model separately captures the Board's establishment, both subsections' full language domains and distinct duties, and the Eighteenth Amendment's deletion of the former separate sign-language limb. A concrete change-set witness now proves the amended section 6(1)/6(5)(a) state. The commencement evidence remains represented without resolving the date discrepancy. Chapter 1: 24/24 MODELLED. Chapter 11: 72/72 MODELLED. Global: 1,581 MODELLED / 39 PARTIAL / 80 UNASSESSED; numbered: 1,540 MODELLED / 39 PARTIAL. Remaining partials are in Chapter 2 (13) and Chapter 4 (26). Next: Section 37.
