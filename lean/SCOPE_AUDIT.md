@@ -1,7 +1,7 @@
 # Constitutional source-scope audit
 
 **Audit date:** 28 December 2026  
-**Result:** source-to-model scope reconciled; exact-head CI verification pending.
+**Result:** Constitution-only source-to-model scope reconciled; exact-head CI passed.
 
 ## Controlling boundary
 
@@ -29,9 +29,9 @@ Chapter 2 has 239 MODELLED / 0 PARTIAL audit rows. The clause review log, chapte
 
 ## Acceptance
 
-The source-to-model audit is complete. The remaining gate is exact-head Lean CI, including source, amendment-lineage, coverage, ontology and scope validators. A failing validator must be repaired against the actual constitutional source/model relationship; proof requirements must not be weakened to manufacture a passing build.
+The source-to-model audit is complete. Exact-head Lean workflow [52315153875](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52315153875) passed on current master commit `b09d8bbd6fc74b7d0d9e5b3c41a761e5a2b53315`, including source, amendment-lineage, coverage, ontology, chapter, schedule/annexure and scope validators. No acceptance gate remains open.
 
-After exact-head acceptance, maintenance is limited to demonstrable source-transcription corrections, improvements to existing constitutional proofs, amendment-lineage integrity and validator maintenance.
+Maintenance is limited to demonstrable source-transcription corrections, improvements to existing constitutional proofs, amendment-lineage integrity, validator maintenance and documentation consistency.
 
 
 ## Final acceptance status — 28 December 2026
