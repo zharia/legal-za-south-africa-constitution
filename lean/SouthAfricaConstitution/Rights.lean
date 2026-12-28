@@ -6052,3 +6052,63 @@ theorem section22_every_citizen_may_choose_any_vocation_freely
     (hCitizen : r.isCitizen person) :
     r.mayChooseFreely person vocation :=
   r.everyCitizenMayChooseFreely person vocation hCitizen
+
+
+/-! ## Section 29(2): language of instruction and reasonable alternatives
+
+This is confined to the Constitution's own language-choice entitlement and
+the express State inquiry. It does not import the content of education
+legislation, policy or case-law doctrine.
+-/
+
+/-- The State's section 29(2) inquiry includes all reasonable educational
+alternatives, single-medium institutions, equitable access, practicability
+and the need to redress past racial discrimination. -/
+structure Section29ReasonableAlternativesAssessment where
+  allReasonableEducationalAlternativesConsidered : Prop
+  singleMediumInstitutionsIncluded : Prop
+  equitableAccessConsidered : Prop
+  practicabilityConsidered : Prop
+  needToRedressPastRacialDiscriminationConsidered : Prop
+
+def Section29ReasonableAlternativesAssessment.constitutionallyComplete
+    (a : Section29ReasonableAlternativesAssessment) : Prop :=
+  a.allReasonableEducationalAlternativesConsidered ∧
+  a.singleMediumInstitutionsIncluded ∧
+  a.equitableAccessConsidered ∧
+  a.practicabilityConsidered ∧
+  a.needToRedressPastRacialDiscriminationConsidered
+
+/-- Person-indexed language entitlement under section 29(2), conditional on
+an official-language choice at a public educational institution where
+education in that language is reasonably practicable. -/
+structure Section29UniversalPublicEducationLanguageEntitlement
+    (Person Institution Language : Type) where
+  isOfficialLanguage : Language → Prop
+  isPublicEducationalInstitution : Institution → Prop
+  choosesOfficialLanguage : Person → Language → Prop
+  languageEducationReasonablyPracticable : Institution → Language → Prop
+  hasRightToReceiveEducationInChosenOfficialLanguage :
+    Person → Institution → Language → Prop
+  alternativesAssessment : Institution → Section29ReasonableAlternativesAssessment
+  everyoneHasQualifiedLanguageRight :
+    ∀ person institution language,
+      isOfficialLanguage language →
+      isPublicEducationalInstitution institution →
+      choosesOfficialLanguage person language →
+      languageEducationReasonablyPracticable institution language →
+      hasRightToReceiveEducationInChosenOfficialLanguage person institution language
+  stateConsidersAllReasonableAlternatives :
+    ∀ institution, isPublicEducationalInstitution institution →
+      (alternativesAssessment institution).constitutionallyComplete
+
+theorem section29_2_everyone_has_language_choice_right_when_reasonably_practicable
+    {Person Institution Language : Type}
+    (r : Section29UniversalPublicEducationLanguageEntitlement Person Institution Language)
+    (person : Person) (institution : Institution) (language : Language)
+    (hOfficial : r.isOfficialLanguage language)
+    (hPublic : r.isPublicEducationalInstitution institution)
+    (hChoice : r.choosesOfficialLanguage person language)
+    (hPracticable : r.languageEducationReasonablyPracticable institution language) :
+    r.hasRightToReceiveEducationInChosenOfficialLanguage person institution language :=
+  r.everyoneHasQualifiedLanguageRight person institution language hOfficial hPublic hChoice hPracticable
