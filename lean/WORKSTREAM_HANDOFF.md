@@ -2981,3 +2981,8 @@ Sections 195–197 have all 63 numbered audit records classified MODELLED with c
 - Section 203's six numbered records now have dedicated proofs for presidential declaration and parliamentary notification, each of the three required report particulars, the conditional extraordinary sitting within seven days, and lapse unless approved within seven days.
 - Section 204 remains unnumbered operative text U091. Its source register now points to a dedicated `DefenceCivilianSecretariat` type and proof; it is no longer folded into the Section 200 mandate.
 - Chapter 11: 36 MODELLED / 36 PARTIAL. Global semantic inventory: 1,537 MODELLED / 83 PARTIAL / 80 UNASSESSED. Exact-head integration CI pending; next numbered source unit Section 205.
+
+
+## 28 December 2026 — Section 205 formalisation checkpoint
+
+Section 205(1)–(3) now has explicit Lean source proofs. The model preserves the conditional local-sphere requirement; the three separate requirements governing national legislation; and the exact four-object police-service list. Added positive/negative witnesses for the structural and legislative conditions. No implementing legislation or other external instrument is in scope. Exact-head CI pending.
