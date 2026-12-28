@@ -325,8 +325,8 @@ def main() -> None:
             if row["semantic_status"] != "MODELLED" or row["model_mapping_status"] != "CLAUSE_AUDIT_MODELLED":
                 fail("Schedule 2 must remain MODELLED with its six-item clause audit linked")
         elif row["source_file"] == "en/schedule-3.md":
-            if row["semantic_status"] != "PARTIAL" or row["model_mapping_status"] != "CLAUSE_AUDIT_PARTIAL":
-                fail("Schedule 3 must remain PARTIAL with its thirteen-item clause audit linked")
+            if row["semantic_status"] != "MODELLED" or row["model_mapping_status"] != "CLAUSE_AUDIT_MODELLED":
+                fail("Schedule 3 must be MODELLED with its thirteen-item clause audit linked")
         elif row["source_file"] in {"en/schedule-4.md", "en/schedule-5.md"}:
             if row["semantic_status"] != "PARTIAL" or row["model_mapping_status"] != "CLAUSE_AUDIT_PARTIAL":
                 fail(f"{row['source_file']} must remain PARTIAL with its functional-area audit linked")
@@ -336,9 +336,12 @@ def main() -> None:
         elif row["source_file"].startswith("en/z-annexure-"):
             if row["semantic_status"] != "PARTIAL" or row["model_mapping_status"] != "TARGETED_HISTORICAL_MODEL":
                 fail(f"{row['source_file']} must remain PARTIAL with its Schedule 6 annexure model linked")
-        elif row["source_file"] == "en/schedule-1a.md" or row["source_file"] == "en/schedule-7.md":
+        elif row["source_file"] == "en/schedule-1a.md":
+            if row["semantic_status"] != "MODELLED" or row["model_mapping_status"] != "CLAUSE_AUDIT_MODELLED":
+                fail("Schedule 1A must be MODELLED at constitutional map-reference level")
+        elif row["source_file"] == "en/schedule-7.md":
             if row["semantic_status"] != "PARTIAL" or row["model_mapping_status"] != "CLAUSE_AUDIT_PARTIAL":
-                fail(f"{row['source_file']} must remain PARTIAL with its source audit linked")
+                fail("Schedule 7 must remain PARTIAL until its text-level repeal catalogue is closed")
         elif row["source_file"] in {"en/schedule-6a.md", "en/schedule-6b.md"}:
             if row["semantic_status"] != "PARTIAL" or row["model_mapping_status"] != "TARGETED_HISTORICAL_MODEL":
                 fail(f"{row['source_file']} must remain PARTIAL with its repeal lifecycle audit linked")
@@ -362,7 +365,7 @@ def main() -> None:
     print(
         f"Validated {len(rows)} schedule/annexure source files "
         f"({schedule_count} schedules, {annexure_count} annexures); "
-        "Schedules 1 and 2 have six MODELLED items each; Schedule 3 has thirteen PARTIAL items; Schedules 4 and 5 have 48 and 35 PARTIAL functional areas. All fourteen schedule and annexure source files have bounded audits. Schedule 6 has twenty-eight MODELLED items and no PARTIAL item-level entries, with no UNASSESSED item-level entries; Schedules 6A/6B are lifecycle-only because their substantive text is absent."
+        "Schedules 1 and 2 have six MODELLED items each; Schedule 1A has nine MODELLED map-reference groups; Schedule 3 has thirteen MODELLED items; Schedules 4 and 5 retain 48 and 35 PARTIAL catalogue entries. All fourteen schedule and annexure source files have bounded audits. Schedule 6 has twenty-eight MODELLED items and no PARTIAL item-level entries, with no UNASSESSED item-level entries; Schedules 6A/6B are lifecycle-only because their substantive text is absent."
     )
 
 
