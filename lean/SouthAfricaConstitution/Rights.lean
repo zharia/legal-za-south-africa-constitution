@@ -4132,7 +4132,7 @@ theorem section8_two_nonapplicable_context_is_compliant :
   cases extent <;> simp [section8_two_nonapplicable_context]
 
 
--- Ground-scoped Section 9(5) presumption is specified below the Harksen model.
+-- Section 9(5)'s listed-ground presumption is represented from the constitutional text below.
 
 /-! ## Section 9: subsection architecture and cross-subsection boundaries -/
 
