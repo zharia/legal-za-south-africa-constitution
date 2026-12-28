@@ -71,3 +71,8 @@
 
 .atlas-reader .kicker{color:#805a10}
 .atlas-semantic-grid button{overflow-wrap:anywhere}
+
+.atlas-page .callout{color:#263b4a;background:#fff}
+.atlas-page .callout a{color:#15547c}
+.atlas-page .page-links a{color:#a9d8f3}
+.atlas-page .page-links a:hover{color:#edbd61}
