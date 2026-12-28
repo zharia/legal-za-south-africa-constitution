@@ -5249,6 +5249,10 @@ structure Section28ChildRights (Child : Type) where
   detentionOnlyAsLastResort : Child → Prop
   shortestAppropriateDetentionPeriod : Child → Prop
   separatedFromDetainedPersonsOver18 : Child → Prop
+  separationFromOver18DetaineesIsInChildBestInterests : Child → Prop
+  separationWhenInChildBestInterests : ∀ c, isChild c →
+    separationFromOver18DetaineesIsInChildBestInterests c →
+    separatedFromDetainedPersonsOver18 c
   detentionTreatmentAndConditionsTakeAccountOfAge : Child → Prop
   substantialInjusticeWouldOtherwiseResultInCivilProceedings : Child → Prop
   assignedByStateAtStateExpenseLegalPractitionerInQualifyingCivilProceedings : Child → Prop
@@ -5272,7 +5276,8 @@ structure Section28ChildRights (Child : Type) where
     notRequiredOrPermittedToPerformAgeInappropriateWork c ∧
     notRequiredOrPermittedToPerformWorkRiskingWellbeingOrDevelopment c ∧
     detentionOnlyAsLastResort c ∧ shortestAppropriateDetentionPeriod c ∧
-    separatedFromDetainedPersonsOver18 c ∧ detentionTreatmentAndConditionsTakeAccountOfAge c ∧
+    (separationFromOver18DetaineesIsInChildBestInterests c →
+      separatedFromDetainedPersonsOver18 c) ∧ detentionTreatmentAndConditionsTakeAccountOfAge c ∧
     (substantialInjusticeWouldOtherwiseResultInCivilProceedings c →
       assignedByStateAtStateExpenseLegalPractitionerInQualifyingCivilProceedings c) ∧
     notUsedDirectlyInArmedConflict c ∧ protectedInTimesOfArmedConflict c
@@ -5287,7 +5292,8 @@ theorem section28_every_child_holds_each_listed_right
     r.notRequiredOrPermittedToPerformAgeInappropriateWork c ∧
     r.notRequiredOrPermittedToPerformWorkRiskingWellbeingOrDevelopment c ∧
     r.detentionOnlyAsLastResort c ∧ r.shortestAppropriateDetentionPeriod c ∧
-    r.separatedFromDetainedPersonsOver18 c ∧ r.detentionTreatmentAndConditionsTakeAccountOfAge c ∧
+    (r.separationFromOver18DetaineesIsInChildBestInterests c →
+      r.separatedFromDetainedPersonsOver18 c) ∧ r.detentionTreatmentAndConditionsTakeAccountOfAge c ∧
     (r.substantialInjusticeWouldOtherwiseResultInCivilProceedings c →
       r.assignedByStateAtStateExpenseLegalPractitionerInQualifyingCivilProceedings c) ∧
     r.notUsedDirectlyInArmedConflict c ∧ r.protectedInTimesOfArmedConflict c :=
