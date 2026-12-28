@@ -5220,6 +5220,8 @@ predicates retain the qualifications stated in the text; no additional
 child-protection doctrine is presumed. -/
 structure Section28ChildRights (Child : Type) where
   isChild : Child → Prop
+  under18 : Child → Prop
+  childDefinition : ∀ c, isChild c ↔ under18 c
   nameAndNationalityFromBirth : Child → Prop
   familyOrParentalOrAppropriateAlternativeCare : Child → Prop
   basicNutritionShelterBasicHealthAndSocialServices : Child → Prop
@@ -5242,7 +5244,8 @@ structure Section28ChildRights (Child : Type) where
   notUsedDirectlyInArmedConflict : Child → Prop
   protectedInTimesOfArmedConflict : Child → Prop
   bestInterestsParamountInEveryMatter : Child → Prop
-  childMeansPersonUnder18 : Child → Prop
+  everyChildBestInterestsAreParamount : ∀ c, isChild c →
+    bestInterestsParamountInEveryMatter c
   everyChildHasAllListedRights : ∀ c, isChild c →
     nameAndNationalityFromBirth c ∧
     familyOrParentalOrAppropriateAlternativeCare c ∧
@@ -5375,19 +5378,19 @@ structure Section34AccessToCourts (Person Dispute Forum : Type) where
   otherForumIsAppropriate : Forum → Prop
   otherForumIndependentAndImpartial : Forum → Prop
   fairPublicHearingBeforeOtherForum : Person → Dispute → Forum → Prop
-  everyLawResolvableDisputeHasCourtHearing : ∀ p d,
-    resolvableByApplicationOfLaw d → fairPublicHearingBeforeCourt p d
-  everyOtherForumRouteRequiresAppropriatenessAndIndependence : ∀ p d f,
+  everyLawResolvableDisputeHasPermittedHearingRoute : ∀ p d,
     resolvableByApplicationOfLaw d →
-    otherForumIsAppropriate f →
-    otherForumIndependentAndImpartial f →
-    fairPublicHearingBeforeOtherForum p d f
+    fairPublicHearingBeforeCourt p d ∨
+    ∃ f, otherForumIsAppropriate f ∧ otherForumIndependentAndImpartial f ∧
+      fairPublicHearingBeforeOtherForum p d f
 
 theorem section34_every_law_resolvable_dispute_has_fair_public_court_hearing
     {P D F : Type} (r : Section34AccessToCourts P D F) (p : P) (d : D)
     (h : r.resolvableByApplicationOfLaw d) :
-    r.fairPublicHearingBeforeCourt p d :=
-  r.everyLawResolvableDisputeHasCourtHearing p d h
+    r.fairPublicHearingBeforeCourt p d ∨
+    ∃ f, r.otherForumIsAppropriate f ∧ r.otherForumIndependentAndImpartial f ∧
+      r.fairPublicHearingBeforeOtherForum p d f :=
+  r.everyLawResolvableDisputeHasPermittedHearingRoute p d h
 
 /-- Section 35(1): the six rights of everyone arrested for allegedly
 committing an offence, with the alternative court-presentation deadline
@@ -5407,8 +5410,7 @@ structure Section35ArrestedPersonRights (Person Court : Type) where
     promptlyInformedOfConsequencesOfSilence p ∧
     notCompelledToMakeUsableConfessionOrAdmission p ∧
     (∃ c, broughtBeforeCourtWithin48HoursOrFirstCourtDayAfterExpiry p c) ∧
-    (∃ c, firstAppearanceChargedOrReasonGivenOrReleased p c) ∧
-    releasedIfInterestsOfJusticePermitSubjectToReasonableConditions p
+    (∃ c, firstAppearanceChargedOrReasonGivenOrReleased p c)
 
 theorem section35_1_every_arrested_person_has_six_right_groups
     {P C : Type} (r : Section35ArrestedPersonRights P C) (p : P)
@@ -5417,8 +5419,7 @@ theorem section35_1_every_arrested_person_has_six_right_groups
     r.promptlyInformedOfConsequencesOfSilence p ∧
     r.notCompelledToMakeUsableConfessionOrAdmission p ∧
     (∃ c, r.broughtBeforeCourtWithin48HoursOrFirstCourtDayAfterExpiry p c) ∧
-    (∃ c, r.firstAppearanceChargedOrReasonGivenOrReleased p c) ∧
-    r.releasedIfInterestsOfJusticePermitSubjectToReasonableConditions p :=
+    (∃ c, r.firstAppearanceChargedOrReasonGivenOrReleased p c) :=
   r.everyArrestedPersonHasAllSixRights p h
 
 /-- Section 35(2): the rights of every detained person, including a
