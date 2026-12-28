@@ -5575,7 +5575,9 @@ institution conditions and the non-preclusion of State subsidies.
 -/
 structure Section29EducationRights (Person Institution : Type) where
   basicEducationIncludingAdultBasicEducation : Person → Prop
+  everyoneHasBasicAndAdultBasicEducationRight : ∀ p, basicEducationIncludingAdultBasicEducation p
   furtherEducation : Person → Prop
+  everyoneHasFurtherEducationRight : ∀ p, furtherEducation p
   reasonableMeasuresForFurtherEducation : Prop
   furtherEducationProgressivelyAvailableAndAccessible : Prop
   measuresMakeFurtherEducationProgressivelyAvailableAndAccessible :
@@ -5583,6 +5585,7 @@ structure Section29EducationRights (Person Institution : Type) where
     furtherEducationProgressivelyAvailableAndAccessible
   mayEstablishIndependentInstitutionAtOwnExpense : Person → Institution → Prop
   mayMaintainIndependentInstitutionAtOwnExpense : Person → Institution → Prop
+  rightToEstablishAndMaintainQualifyingInstitution : Person → Institution → Prop
   institutionDoesNotDiscriminateOnRace : Institution → Prop
   institutionRegisteredWithState : Institution → Prop
   institutionStandardsNotInferiorToComparablePublicInstitution : Institution → Prop
@@ -5591,12 +5594,17 @@ structure Section29EducationRights (Person Institution : Type) where
     mayMaintainIndependentInstitutionAtOwnExpense p i →
     institutionDoesNotDiscriminateOnRace i ∧ institutionRegisteredWithState i ∧
     institutionStandardsNotInferiorToComparablePublicInstitution i
+  qualifyingInstitutionCarriesEstablishAndMaintainRight : ∀ p i,
+    institutionDoesNotDiscriminateOnRace i →
+    institutionRegisteredWithState i →
+    institutionStandardsNotInferiorToComparablePublicInstitution i →
+    rightToEstablishAndMaintainQualifyingInstitution p i
   StateSubsidyForIndependentInstitutionNotPrecluded : Institution → Prop
 
 theorem section29_1_everyone_has_basic_and_adult_basic_education
     {P I : Type} (r : Section29EducationRights P I) (p : P) :
     r.basicEducationIncludingAdultBasicEducation p :=
-  r.basicEducationIncludingAdultBasicEducation p
+  r.everyoneHasBasicAndAdultBasicEducationRight p
 
 theorem section29_1_further_education_is_progressively_available_and_accessible
     {P I : Type} (r : Section29EducationRights P I)
