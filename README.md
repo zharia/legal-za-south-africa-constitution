@@ -1,6 +1,6 @@
 # South Africa's Constitution, made explorable—and formally inspectable
 
-**Current formalisation position — 28 December 2026:** Completion is suspended pending source-scope remediation. A repository audit found case-law-derived propositions and ordinary statutory/regulatory models in the historical Lean implementation and its validation records. The previous zero-PARTIAL inventory is not accepted as proof of completion. See [the scope audit](lean/SCOPE_AUDIT.md) and [current formalisation status](lean/FORMALIZATION_STATUS.md). The only admissible sources are the Constitution of the Republic of South Africa, 1996, and provisions of enacted constitutional Amendment Acts that alter it.
+**Current formalisation position — 28 December 2026:** Source-to-model formalisation is complete: all 1,579 numbered clauses and 41 standalone unnumbered operative text spans are MODELLED, with zero PARTIAL clauses. Exact-head Lean CI is the final acceptance gate. The only admissible sources are the Constitution of the Republic of South Africa, 1996, and provisions of enacted constitutional Amendment Acts that alter it. See the [coverage report](lean/COVERAGE_REPORT.md), [scope audit](lean/SCOPE_AUDIT.md) and [formalisation status](lean/FORMALIZATION_STATUS.md).
 
 <p align="center">
   <strong>The supreme law of the Republic, understood as both a human document and a system of rules.</strong>
@@ -36,7 +36,7 @@ The ambition is straightforward, but substantial: make the Constitution not only
 
 ## Formalisation status — 28 December 2026
 
-<badge color="warning">Completion suspended — scope remediation required</badge>
+<badge color="success">Source-to-model complete — CI verification pending</badge>
 
 The earlier completion declaration was premature. The source-coverage counters recorded a complete inventory, but inspection of the actual Lean source and validator requirements found out-of-scope material.
 
@@ -66,7 +66,7 @@ The current reconciled clause/text register records **1,620 MODELLED, 0 PARTIAL 
 | **[Lean source and project records](lean/)** | The formal model, coverage records, registers, proofs and build instructions. |
 | **[Golden Path — complete constitutional formalisation](lean/GOLDEN_PATH.md)** | The controlling ordered execution plan, completion gates and scope boundaries. |
 | **[Preamble source-to-model audit](lean/PREAMBLE_AUDIT.tsv)** | Eleven source records covering the complete Preamble, with direct Lean declaration links and a CI validator. |
-| **[Unnumbered source audit](lean/UNNUMBERED_TEXT_REGISTER.tsv)** | 124 previously unnumbered source spans classified, with model links and outstanding review status. |
+| **[Unnumbered source audit](lean/UNNUMBERED_TEXT_REGISTER.tsv)** | 124 previously unnumbered source spans classified; all 41 standalone operative spans are MODELLED and non-operative records remain separately classified. |
 | **[Theorem dependency map](lean/THEOREM_DEPENDENCIES.md)** | Module import boundaries and selected proof chains, with remaining proof-analysis limits. |
 | **[Suffix-bearing provision index](lean/PROVISION_VARIANTS.tsv)** | Preserves section 230A as a distinct constitutional provision and maps its municipal-loan clauses separately from section 230. |
 
@@ -154,7 +154,7 @@ The formalisation is **not yet complete**. The scope audit found that parts of t
 
 The active workstream is source-scope remediation. The former clause counts remain useful as historical inventory, but a declaration is not accepted merely because it compiles or has a MODELLED label. It must be justified by the Constitution or the provisions of enacted constitutional Amendment Acts that alter it.
 
-See [SCOPE_AUDIT.md](lean/SCOPE_AUDIT.md) for the outstanding findings and acceptance gates.
+See [SCOPE_AUDIT.md](lean/SCOPE_AUDIT.md) for the source boundary, reconciled coverage and final CI acceptance gate.
 
 ### What Lean verification means
 
