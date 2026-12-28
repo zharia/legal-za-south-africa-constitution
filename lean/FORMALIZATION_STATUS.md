@@ -55,6 +55,10 @@ Ordinary Acts, subordinate legislation, regulations, proclamations, notices, err
 3. **Semantic metadata:** 80 non-operative annotation/structure/history records remain UNASSESSED. They are not unfinished operative clauses.
 4. **Section 7(2) contextual application:** the 108-cell contextual matrix is not a source-to-model completion gate. Do not import judicial doctrine or invent factual applicability/discharge outcomes.
 
+## Pinned source discrepancies
+
+Three text-to-amendment discrepancies remain recorded in `SOURCE_BASELINE.md`: section 6's pinned language list versus the Eighteenth Amendment substitution; section 169(2)'s pinned wording versus the Seventeenth Amendment replacement; and Schedule 3 Part B item 3's omission of the qualifying-new-party democratic exception supplied by the Fourteenth Amendment. The amendment payloads are represented separately in the lineage/model. These source-snapshot defects are not missing operative constitutional provisions, and the pinned historical source is not silently altered.
+
 ## Permitted maintenance only
 
 No further clause expansion is queued. Future changes are restricted to:
