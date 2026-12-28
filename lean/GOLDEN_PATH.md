@@ -57,3 +57,8 @@ For every maintenance change:
 ## Stop condition
 
 Do not create work merely to keep the project active. If no concrete source transcription, proof, amendment-lineage or validator defect is demonstrated, the formalisation remains complete and no further change is warranted.
+
+
+## 28 December 2026 — final maintenance-document CI verification
+
+Lean workflow [10559](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52278708832) completed successfully on commit `7d11ae22241d8c0ebf2f4da910550ca8e1eed363`. A commit comparison from that verified head to the later documentation head `ea62be6bdb32c34a21f3211241006d927001aa58` shows seven subsequent commits touching only `README.md` and Markdown documentation records; no Lean source, source manifest, amendment replay or validator code changed. The final documentation head therefore contains the same Lean implementation and validation logic as the successful workflow head.
