@@ -22,6 +22,33 @@ EXPECTED = {
 def main() -> None:
     with PATH.open(encoding="utf-8", newline="") as handle:
         rows = list(csv.DictReader(handle, delimiter="\t"))
+    audit_path = ROOT / "SCHEDULE1A_CLAUSE_AUDIT.tsv"
+    model_path = ROOT / "SouthAfricaConstitution" / "Schedules.lean"
+    with audit_path.open(encoding="utf-8", newline="") as handle:
+        audit_rows = list(csv.DictReader(handle, delimiter="\\t"))
+    model_text = model_path.read_text(encoding="utf-8")
+    if len(audit_rows) != 9 or {row["clause_path"] for row in audit_rows} != {
+        f"1A.{index}" for index in range(1, 10)
+    }:
+        raise SystemExit("Schedule 1A audit must cover all nine provincial entries exactly once")
+    required_proofs = {
+        "schedule1A_map_reference_count",
+        "schedule1A_map_references_are_distinct",
+        "schedule1A_all_nine_provinces_are_distinct",
+        "schedule1A_every_province_has_a_map_reference",
+        "schedule1A_map_reference_sets_cover_all_nine_provinces",
+        "schedule1A_exact_provincial_map_sets",
+    }
+    for audit in audit_rows:
+        if audit["coverage_class"] != "MODELLED":
+            raise SystemExit(f"Schedule 1A {audit['clause_path']} is not modelled at constitutional-reference level")
+        declarations = {item.strip() for item in audit["lean_declarations"].split(";") if item.strip()}
+        missing = required_proofs - declarations
+        if missing:
+            raise SystemExit(f"Schedule 1A {audit['clause_path']} lacks exact map-reference proofs: {sorted(missing)}")
+        for declaration in declarations:
+            if declaration not in model_text:
+                raise SystemExit(f"Schedule 1A {audit['clause_path']} references missing Lean declaration: {declaration}")
     if len(rows) != 52:
         raise SystemExit(f"Schedule 1A register must contain 52 operative map references; found {len(rows)}")
     seen: set[tuple[str, int]] = set()
@@ -48,7 +75,7 @@ def main() -> None:
         row = next(r for r in rows if r["province"] == province and int(r["map_number"]) == number)
         if row["operative_source"] != "Notice 1490 of 2008":
             raise SystemExit(f"{province} map {number} must use the Sixteenth Amendment replacement reference")
-    print("Validated 52 operative Schedule 1A map references across all nine provinces; raster sources indexed, vector geometry not certified.")
+    print("Validated all nine Schedule 1A constitutional map-reference entries and 52 distinct map identifiers; external map contents and geometry remain outside scope.")
 
 if __name__ == "__main__":
     main()
