@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import difflib
 import hashlib
 import json
 import re
@@ -513,7 +514,16 @@ def main() -> int:
             return 1
         current = OUTPUT.read_text(encoding="utf-8")
         if current != generated:
-            print("Constitutional Atlas bundle is stale; run the generator.", file=sys.stderr)
+            print("Constitutional Atlas bundle is stale; first generated differences follow:", file=sys.stderr)
+            diff = difflib.unified_diff(
+                current.splitlines(), generated.splitlines(),
+                fromfile="committed bundle", tofile="generated bundle", n=2
+            )
+            for index, line in enumerate(diff):
+                if index >= 100:
+                    print("... diff truncated ...", file=sys.stderr)
+                    break
+                print(line, file=sys.stderr)
             return 1
         print("Constitutional Atlas bundle is deterministic and current.")
         return 0
