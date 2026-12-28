@@ -8,3 +8,8 @@ Section 202's two numbered records and Section 203's six numbered records now ha
 ## 28 December 2026 — Section 205 source-to-model update
 
 Section 205 has been supplied with its three clause-level Lean source proofs. The model covers multi-sphere structure, conditional local operation, the national-legislation mandate and its effectiveness/provincial requirements, and the exact four enumerated police-service objects. No external legislation or instrument has been expanded or audited. Exact-head verification is pending.
+
+
+## 28 December 2026 — Chapter 11 closure and next constitutional source unit
+
+Chapter 11 is now 72/72 MODELLED at numbered-clause level. The 14 formerly partial records in Sections 207–210 already had clause-specific source proofs; the audit validator now requires them and the canonical coverage/remediation/reporting infrastructure has been reconciled. Section 205's conditional local-sphere treatment and all three subsection requirements are also represented and tested. Global semantic totals: 1,573 MODELLED / 47 PARTIAL / 80 UNASSESSED; numbered totals: 1,532 MODELLED / 47 PARTIAL. Remaining partial numbered clauses are in Chapters 1, 2 and 4. Next task: Section 6(5).
