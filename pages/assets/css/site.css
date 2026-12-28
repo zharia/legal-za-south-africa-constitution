@@ -221,3 +221,70 @@ body.menu-open{overflow:hidden}
 .menu-appendix-links a{padding:.35rem .25rem;color:#526a7b;font-size:.68rem;line-height:1.35;text-decoration:none;border-radius:3px}
 .menu-appendix-links a:hover{background:#eaf0f3;color:#0b456e}
 @media(max-width:700px){.menu-appendix-links{grid-template-columns:1fr 1fr}.menu-appendix-links a{font-size:.7rem}}
+
+
+/* Viewport-bounded main menu: keep the frame fixed and scroll the content columns. */
+.mega-menu{
+  display:flex;
+  flex-direction:column;
+  height:calc(100vh - 102px);
+  height:calc(100dvh - 102px);
+  max-height:none;
+  overflow:hidden;
+}
+.mega-menu-heading,.mega-menu-footer{flex:0 0 auto}
+.mega-menu-grid{
+  grid-template-rows:minmax(0,1fr);
+  flex:1 1 0;
+  min-height:0;
+  max-height:none;
+  overflow:hidden;
+}
+.menu-primary,.menu-reference{
+  min-height:0;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+}
+.menu-constitution{min-height:0;overflow:hidden}
+.menu-chapters{
+  flex:1 1 0;
+  min-height:0;
+  max-height:none;
+  overflow-x:hidden;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-gutter:stable;
+}
+@media(max-width:700px){
+  .mega-menu{
+    height:calc(100vh - 70px);
+    height:calc(100dvh - 70px);
+    max-height:none;
+  }
+  .mega-menu-grid{
+    flex:1 1 0;
+    min-height:0;
+    max-height:none;
+    overflow:hidden;
+  }
+  .menu-primary{
+    flex:0 1 auto;
+    min-height:0;
+    max-height:28vh;
+    max-height:28dvh;
+    overflow-x:hidden;
+    overflow-y:auto;
+    overscroll-behavior:contain;
+    -webkit-overflow-scrolling:touch;
+  }
+  .menu-constitution{
+    flex:1 1 0;
+    min-height:0;
+    overflow-x:hidden;
+    overflow-y:auto;
+    overscroll-behavior:contain;
+    -webkit-overflow-scrolling:touch;
+  }
+  .menu-chapters{flex:0 0 auto;min-height:auto;overflow:visible;max-height:none}
+}
