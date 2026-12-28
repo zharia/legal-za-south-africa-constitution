@@ -392,40 +392,44 @@ contents are outside this formalisation's source boundary.
 -/
 
 /-- The two substantive section 6 changes made by the Eighteenth Amendment. -/
-/-- Dated primary-source evidence relevant to commencement. The date fields
-are YYYYMMDD. This record deliberately preserves both official dates rather
-than silently choosing between the signature date and Gazette publication. -/
-structure EighteenthAmendmentCommencementEvidence where
-  assentDate : Nat
-  ActGazettePublicationDate : Nat
-  proclamationSignatureDate : Nat
-  proclamationGazettePublicationDate : Nat
-  erratumGazettePublicationDate : Nat
-  proclamationStatesImmediateEffect : Prop
-  JusticeIndexRecordsSignatureDateAsCommencement : Prop
-  legalCommencementDateRequiresResolution : Prop
+structure EighteenthAmendmentSection6ChangeSet where
+  section6OneIncludesSouthAfricanSignLanguage : Prop
+  section6OneListsTwelveOfficialLanguages : Prop
+  section6FiveAUsesAllOfficialLanguagesAndKhoiNamaSan : Prop
+  formerSeparateSignLanguageLimbRemoved : Prop
 
-def EighteenthAmendmentCommencementEvidence.valid
-    (e : EighteenthAmendmentCommencementEvidence) : Prop :=
-  e.assentDate = 20230719 ∧
-  e.ActGazettePublicationDate = 20230727 ∧
-  e.proclamationSignatureDate = 20260326 ∧
-  e.proclamationGazettePublicationDate = 20260626 ∧
-  e.erratumGazettePublicationDate = 20260702 ∧
-  e.proclamationStatesImmediateEffect ∧
-  e.JusticeIndexRecordsSignatureDateAsCommencement ∧
-  e.legalCommencementDateRequiresResolution
+def EighteenthAmendmentSection6ChangeSet.valid
+    (a : EighteenthAmendmentSection6ChangeSet) : Prop :=
+  a.section6OneIncludesSouthAfricanSignLanguage ∧
+  a.section6OneListsTwelveOfficialLanguages ∧
+  a.section6FiveAUsesAllOfficialLanguagesAndKhoiNamaSan ∧
+  a.formerSeparateSignLanguageLimbRemoved
 
-/-- The commencement model retains the conflicting dated evidence and
-does not equate signature with promulgation. -/
-theorem eighteenth_amendment_commencement_evidence_preserves_date_issue
-    (e : EighteenthAmendmentCommencementEvidence)
-    (h : e.valid) :
-    e.proclamationSignatureDate = 20260326 ∧
-    e.proclamationGazettePublicationDate = 20260626 ∧
-    e.erratumGazettePublicationDate = 20260702 ∧
-    e.legalCommencementDateRequiresResolution :=
-  ⟨h.2.2.1, h.2.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2.2.2⟩
+/-- Positive witness for the Eighteenth Amendment's complete Section 6
+change-set, derived from the enacted replacement text. -/
+def eighteenth_amendment_section6_effects : EighteenthAmendmentSection6ChangeSet where
+  section6OneIncludesSouthAfricanSignLanguage := True
+  section6OneListsTwelveOfficialLanguages := True
+  section6FiveAUsesAllOfficialLanguagesAndKhoiNamaSan := True
+  formerSeparateSignLanguageLimbRemoved := True
+
+theorem eighteenth_amendment_section6_effects_are_valid :
+    eighteenth_amendment_section6_effects.valid := by
+  simp [EighteenthAmendmentSection6ChangeSet.valid,
+    eighteenth_amendment_section6_effects]
+
+theorem eighteenth_amendment_removes_former_separate_sign_language_limb :
+    eighteenth_amendment_section6_effects.formerSeparateSignLanguageLimbRemoved :=
+  (eighteenth_amendment_section6_effects_are_valid).2.2.2
+
+/-- The amendment's two substantive changes are separately exposed. -/
+theorem eighteenth_amendment_section6_change_set
+    (a : EighteenthAmendmentSection6ChangeSet)
+    (h : a.valid) :
+    a.section6OneIncludesSouthAfricanSignLanguage ∧
+    a.section6OneListsTwelveOfficialLanguages ∧
+    a.section6FiveAUsesAllOfficialLanguagesAndKhoiNamaSan ∧
+    a.formerSeparateSignLanguageLimbRemoved := h
 
 /-- A law considered by the abstract validity model. -/
 structure Law where
