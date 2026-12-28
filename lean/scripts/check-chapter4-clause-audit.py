@@ -1483,8 +1483,8 @@ def main() -> None:
                 fail(f"line {line}: section 61(1) must preserve represented-party entitlement and the Schedule 3 Part B dependency")
         if row["section"] == "61" and row["clause_path"] == "2":
             required = {"Section61ParagraphBSourceRecord", "Section61ParagraphBSourceRecord.valid", "section61_2b_pinned_source_records_omission"}
-            if row["coverage_class"] != "PARTIAL" or not required.issubset(set(declarations)):
-                fail(f"line {line}: section 61(2) must retain the omitted paragraph (b) as a source gap")
+            if row["coverage_class"] != "MODELLED" or not required.issubset(set(declarations)):
+                fail(f"line {line}: section 61(2) must model paragraph (a) and the Fourteenth Amendment omission of paragraph (b)")
         if row["section"] == "61" and row["clause_path"] == "2.1":
             required = {"Section61PostElectionAllocation", "Section61PostElectionAllocation.valid", "section61_2a_allocation_is_due_within_30_days", "section61_2a_30_day_boundary_witness", "section61_2a_30_day_boundary_is_valid", "section61_2a_31_day_countermodel", "section61_2a_31_day_countermodel_is_invalid", "section61_2a_no_declaration_witness", "section61_2a_no_declaration_does_not_trigger_duties"}
             if not required.issubset(set(declarations)):
@@ -1499,8 +1499,8 @@ def main() -> None:
                 fail(f"line {line}: section 61(2)(a)(ii) must bind appointments to party nominations")
         if row["section"] == "61" and row["clause_path"] == "2.2":
             required = {"Section61ParagraphBSourceRecord", "Section61ParagraphBSourceRecord.valid", "section61_2b_pinned_source_records_omission"}
-            if row["coverage_class"] != "PARTIAL" or not required.issubset(set(declarations)):
-                fail(f"line {line}: section 61(2)(b) must remain an explicit source omission")
+            if row["coverage_class"] != "MODELLED" or not required.issubset(set(declarations)):
+                fail(f"line {line}: section 61(2)(b) must preserve the Fourteenth Amendment omission as historical text")
         if row["section"] == "61" and row["clause_path"] == "4":
             required = {"Section61SpecialDelegateDesignation", "Section61SpecialDelegateDesignation.valid", "section61_4_special_delegate_designation_requires_concurrence", "section61_4_special_delegate_designation_witness", "section61_4_special_delegate_designation_witness_is_valid", "section61_4_no_designation_required_witness", "section61_4_no_designation_required_is_valid", "section61_4_missing_party_leader_concurrence_countermodel", "section61_4_missing_party_leader_concurrence_is_invalid"}
             if not required.issubset(set(declarations)):
