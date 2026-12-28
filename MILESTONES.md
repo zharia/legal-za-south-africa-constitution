@@ -45,3 +45,8 @@ The build, deterministic generator, source/evidence tests, Chromium six-view jou
 ## 28 December 2026 — Main navigation scrolling defect corrected
 
 The main menu's chapter/provision list now receives a definite viewport-constrained scrollport on desktop. On narrow/short screens, the project-navigation column and constitutional content column remain independently reachable, including the schedules and annexures. The menu heading/footer remain in place, and the page behind the open menu remains locked. Chromium regression coverage now checks desktop 1440×800 and short mobile 390×640, including access to the final chapter/appendix entries and the close control. See the maintenance entry in docs/CONSTITUTIONAL_ATLAS_EXECUTION_LOG.md. The Pages workflow is the acceptance gate.
+
+
+## 28 December 2026 — Constitutional Atlas structure and reader redesign
+
+Replaced the cluttered all-provision sunburst with a navigable fourteen-chapter index and provision directory. Provision selection now opens the exact section in the in-app reader, preserving `view` and `section` URL state. The reader renders source material as structured constitutional prose, nested lists and tables rather than raw Markdown, and retains exact source provenance separately. Chromium acceptance now covers deep-linked section 28, nested paragraph rendering, exact source lines and the section 37 table. See `docs/CONSTITUTIONAL_ATLAS_EXECUTION_LOG.md` for implementation and acceptance details.
