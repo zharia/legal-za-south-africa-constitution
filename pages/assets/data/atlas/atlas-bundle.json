@@ -20,7 +20,7 @@
     "amendmentEffectsWithSectionTarget": 72,
     "unresolvedCommencementEffects": 97,
     "definedTerms": 3,
-    "definedTermOccurrences": 193
+    "definedTermOccurrences": 192
   },
   "chapters": [
     {
@@ -14488,32 +14488,6 @@
       }
     },
     {
-      "id": "term-occ-term-provincial-legislation-146-450-35",
-      "kind": "defined_term_occurrence",
-      "sourceSectionId": "section-239",
-      "sourceChapter": 14,
-      "targetSectionId": "section-146",
-      "targetChapter": 6,
-      "targetNumber": "146",
-      "definedTermId": "term-provincial-legislation",
-      "definedTerm": "provincial legislation",
-      "referenceText": "provincial legislation",
-      "evidence": {
-        "path": "en/06.md",
-        "line": 450,
-        "text": "### Conflicts between national and provincial legislation",
-        "startColumn": 35,
-        "endColumn": 57,
-        "sourceBlobSha": "4e9869ab165dcd274757933e3b8f357f5e500032"
-      },
-      "definitionEvidence": {
-        "path": "en/14.md",
-        "line": 64,
-        "text": "“provincial legislation” includes—",
-        "sourceBlobSha": "27f454b0cf57e58b984584fc1e6daaa71d7cd966"
-      }
-    },
-    {
       "id": "term-occ-term-provincial-legislation-146-452-71",
       "kind": "defined_term_occurrence",
       "sourceSectionId": "section-239",
@@ -16138,7 +16112,7 @@
     "acceptedTextualReferences": 125,
     "rejectedCandidates": 0,
     "rejected": [],
-    "acceptedDefinedTermOccurrences": 193
+    "acceptedDefinedTermOccurrences": 192
   },
   "relationshipTypes": [
     "textual_reference",
