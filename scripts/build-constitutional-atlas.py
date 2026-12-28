@@ -217,7 +217,9 @@ def build() -> dict:
                     or trimmed.startswith("#")
                     or trimmed.startswith(">")
                     or trimmed.startswith("{:")
-                    or re.search(r"\[Sub-s\\.|\[S\\.|\[Date of commencement", trimmed, re.IGNORECASE)
+                    or trimmed.startswith("[Sub-s.")
+                    or trimmed.startswith("[S.")
+                    or trimmed.startswith("[Date of commencement")
                 ):
                     continue
                 for match in occurrence_pattern.finditer(line):
