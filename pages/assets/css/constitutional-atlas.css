@@ -76,3 +76,10 @@
 .atlas-page .callout a{color:#15547c}
 .atlas-page .page-links a{color:#a9d8f3}
 .atlas-page .page-links a:hover{color:#edbd61}
+
+.atlas-legend{display:flex;flex-wrap:wrap;gap:.85rem;margin:.5rem 0 0;color:#a9bdca;font-size:.68rem;line-height:1.4}
+.atlas-legend span{display:inline-flex;align-items:center;gap:.35rem}
+.atlas-legend i{display:inline-block;width:20px;border-top:2px solid}
+.atlas-legend-textual{border-color:#8fb8cf}
+.atlas-legend-defined{border-color:#64c6cf;border-top-style:dotted}
+.atlas-legend-amendment{border-color:#edbd61}
