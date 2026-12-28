@@ -83,3 +83,5 @@ The mappings remain incomplete rather than exhaustive. The section 160 mapping i
 - `scripts/test-constitutional-atlas.py` — inventory, source-span, evidence, amendment and aggregate tests.
 - `pages/assets/data/atlas/atlas-bundle.json` — generated Atlas data.
 - `pages/assets/js/constitution-atlas.js` and `pages/assets/css/constitutional-atlas.css` — six-view public application.
+
+- `scripts/test-constitutional-atlas-browser.js` — Chromium journeys across all six views, search/deep links, relationship toggles, mobile layout and WCAG checks.
