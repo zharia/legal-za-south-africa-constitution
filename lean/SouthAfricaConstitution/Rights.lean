@@ -4905,13 +4905,13 @@ structure Section16Exclusions (Expression : Type) where
   advocacyOfHatredOnListedGrounds : Expression → Prop
   constitutesIncitementToCauseHarm : Expression → Prop
   excludedFromSection16_1Right : ∀ e,
-    ¬ propagandaForWar e ∧ ¬ incitementOfImminentViolence e ∧
-    ¬ (advocacyOfHatredOnListedGrounds e → constitutesIncitementToCauseHarm e)
+    propagandaForWar e ∨ incitementOfImminentViolence e ∨
+    (advocacyOfHatredOnListedGrounds e ∧ constitutesIncitementToCauseHarm e)
 
 theorem section16_2_three_constitutional_exclusions
     {E : Type} (r : Section16Exclusions E) (e : E) :
-    ¬ r.propagandaForWar e ∧ ¬ r.incitementOfImminentViolence e ∧
-    ¬ (r.advocacyOfHatredOnListedGrounds e → r.constitutesIncitementToCauseHarm e) :=
+    r.propagandaForWar e ∨ r.incitementOfImminentViolence e ∨
+    (r.advocacyOfHatredOnListedGrounds e ∧ r.constitutesIncitementToCauseHarm e) :=
   r.excludedFromSection16_1Right e
 
 
