@@ -132,38 +132,38 @@ law, context and evidence. The record does not presume that all four duties
 are engaged for every right.
 -/
 structure Section7DutyContent where
-  noUnjustifiedStateInterference : Prop
-  reasonableProtectionAgainstPrivateInterference : Prop
-  rightsAwarenessAndEducationMeasures : Prop
-  positiveMeasuresToRealiseTheRight : Prop
+  respectCriterion : Prop
+  protectCriterion : Prop
+  promoteCriterion : Prop
+  fulfilCriterion : Prop
 
-/-- The duty-specific criterion that must be addressed for a given duty. -/
+/-- The corresponding criterion is an opaque input; the Constitution names the four duties but does not define their detailed tests. -/
 def Section7DutyContent.dischargeCriterion
     (c : Section7DutyContent) : StateDuty → Prop
-  | .respect => c.noUnjustifiedStateInterference
-  | .protect => c.reasonableProtectionAgainstPrivateInterference
-  | .promote => c.rightsAwarenessAndEducationMeasures
-  | .fulfil => c.positiveMeasuresToRealiseTheRight
+  | .respect => c.respectCriterion
+  | .protect => c.protectCriterion
+  | .promote => c.promoteCriterion
+  | .fulfil => c.fulfilCriterion
 
-theorem section7_respect_requires_noninterference_record
+theorem section7_respect_uses_its_own_textual_criterion
     (c : Section7DutyContent) :
     c.dischargeCriterion .respect =
-      c.noUnjustifiedStateInterference := by rfl
+      c.respectCriterion := by rfl
 
-theorem section7_protect_requires_protective_measures_record
+theorem section7_protect_uses_its_own_textual_criterion
     (c : Section7DutyContent) :
     c.dischargeCriterion .protect =
-      c.reasonableProtectionAgainstPrivateInterference := by rfl
+      c.protectCriterion := by rfl
 
-theorem section7_promote_requires_awareness_measures_record
+theorem section7_promote_uses_its_own_textual_criterion
     (c : Section7DutyContent) :
     c.dischargeCriterion .promote =
-      c.rightsAwarenessAndEducationMeasures := by rfl
+      c.promoteCriterion := by rfl
 
-theorem section7_fulfil_requires_positive_measures_record
+theorem section7_fulfil_uses_its_own_textual_criterion
     (c : Section7DutyContent) :
     c.dischargeCriterion .fulfil =
-      c.positiveMeasuresToRealiseTheRight := by rfl
+      c.fulfilCriterion := by rfl
 
 
 
@@ -483,10 +483,10 @@ def section7_evidence_without_contextual_engagement : Section7DutyEvidenceAssess
   right := .equality
   duty := .respect
   content :=
-    { noUnjustifiedStateInterference := False
-      reasonableProtectionAgainstPrivateInterference := False
-      rightsAwarenessAndEducationMeasures := False
-      positiveMeasuresToRealiseTheRight := False }
+    { respectCriterion := False
+      protectCriterion := False
+      promoteCriterion := False
+      fulfilCriterion := False }
   contextualDutyEngaged := False
   evidenceSupportsCriterion := True
   evidenceEntailsDutyCriterion := by
