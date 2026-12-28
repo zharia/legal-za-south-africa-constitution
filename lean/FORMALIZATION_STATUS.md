@@ -221,3 +221,12 @@ Schedule 3 CI corrections address the three forum-dependent nomination proofs, d
 ### First Amendment Schedule 2 historical lineage closed — 28 December 2026
 
 The First Amendment's Schedule 2 item 1 is now represented as its own historical text state, preserving the original President of the Constitutional Court / designated judge administration alternatives and express Acting President coverage. The Sixth Amendment's complete replacement of Schedule 2 remains a separate current-text state with six numbered items and the Chief Justice route. The A01-02 replay anchor and A01–A12 lineage ledger now point to the historical proof rather than conflating it with current wording. No separate commencement source was consulted.
+
+
+## 28 December 2026 — canonical root boundary and amendment concordance
+
+The canonical Lean root now imports fourteen Constitution-text domain modules. The separate detailed-rights and judicial-interpretation modules are excluded from the root import graph; the Section 29(2) text model has been moved into `Rights.lean` so no constitutional clause depends on the detailed-rights module. The theorem dependency map and guard now enforce constitutional-text proof chains only.
+
+The amendment-register validator now scans only the canonical root's imported modules and requires exact identifier-token matches. All 101 amendment replay rows were checked against the fourteen imported modules; no anchor token was missing. This is a reference-presence check, not a claim that every historical wording transition has been semantically certified. Ninety-seven commencement dates remain explicitly unresolved where the Amendment Act text alone does not establish them.
+
+Exact-head CI is pending. Next: reconstruct the full historical Schedule 6A/6B text from the Eighth and Tenth constitutional Amendment Acts, reconcile those historical states to the amendment replay, then complete the source-to-model review of all 124 unnumbered text-register spans.
