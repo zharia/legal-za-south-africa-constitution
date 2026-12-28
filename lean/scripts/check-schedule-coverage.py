@@ -71,12 +71,27 @@ def main() -> None:
         fail("Schedule 1 clause audit must cover its six numbered items exactly once")
     schedules_source = (ROOT / "lean" / "SouthAfricaConstitution" / "Schedules.lean").read_text(encoding="utf-8")
     root_source = (ROOT / "lean" / "SouthAfricaConstitution.lean").read_text(encoding="utf-8")
+    required_schedule1_by_item = {
+        "1": {"FlagGeometry.valid", "schedule1_item1_rectangularity_and_proportion"},
+        "2": {"schedule1_has_six_named_flag_colours", "schedule1_flag_colours_are_distinct"},
+        "3": {"FlagGeometry.valid", "schedule1_item3_y_band_geometry"},
+        "4": {"FlagGeometry.valid", "schedule1_item4_edging_specification"},
+        "5": {"FlagGeometry.valid", "schedule1_item5_black_hoist_triangle"},
+        "6": {"FlagGeometry.valid", "schedule1_item6_horizontal_band_specification"},
+    }
     for audit in audit_rows:
         item = int(audit["clause_path"])
         if audit["source_file"] != "en/schedule-1.md" or audit["source_line_start"] != str(item + 6) or audit["source_line_end"] != str(item + 6):
             fail(f"Schedule 1 item {item} has an incorrect source span")
         if audit["coverage_class"] != "MODELLED" or audit["legal_currency_status"] != "NOT_A_CURRENT_LAW_AUDIT":
             fail(f"Schedule 1 item {item} overstates its status")
+        declarations = set(audit["lean_declarations"].split("; "))
+        required = required_schedule1_by_item[audit["clause_path"]] | {
+            "schedule1_textual_flag_geometry_is_valid",
+            "schedule1_textual_flag_geometry_has_exact_ratios",
+        }
+        if not required.issubset(declarations):
+            fail(f"Schedule 1 item {item} lacks its exact textual flag-geometry proof set")
         for declaration in audit["lean_declarations"].split("; "):
             if declaration not in schedules_source and declaration not in root_source:
                 fail(f"Schedule 1 item {item} references a missing Lean declaration: {declaration}")
