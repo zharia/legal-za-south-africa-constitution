@@ -81,6 +81,9 @@ for relation in amendment_edges:
     require(relation["targetSectionId"] in by_id, "Amendment effect has invalid section target")
 
 for amendment in bundle["amendments"]:
+    require(bool(re.fullmatch(r"[0-9a-f]{64}", amendment["sourceSha256"])),
+            f"Missing or malformed primary-source SHA-256 for {amendment['id']}")
+    require(amendment["sourceVerification"], f"Missing source verification status for {amendment['id']}")
     require(amendment["effectCount"] == len(amendment["effects"]),
             f"Effect count mismatch for {amendment['id']}")
     for effect in amendment["effects"]:
