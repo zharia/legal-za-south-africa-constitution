@@ -54,7 +54,7 @@ These are inventory counts for the pinned repository source corpus and its exist
 
 ## Accessibility and responsive behaviour
 
-The release candidate includes native HTML controls, URL-addressable selections, a semantic section index, reduced-motion support, responsive layouts, a mobile horizontal-overflow check and axe-core WCAG 2.2 AA checks in Chromium.
+The release candidate includes native HTML controls, URL-addressable selections, a semantic section index, reduced-motion support, responsive layouts, a mobile horizontal-overflow check, a 1.5 MB uncompressed bundle budget and axe-core WCAG 2.2 AA checks on both graph and reader views in Chromium.
 
 ## Known limitations
 
