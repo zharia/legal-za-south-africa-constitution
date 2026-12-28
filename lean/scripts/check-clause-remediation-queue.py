@@ -43,9 +43,11 @@ def main() -> None:
             expected[key] = (chapter, row)
     if not QUEUE.is_file():
         raise ValueError("missing CLAUSE_REMEDIATION_QUEUE.tsv")
-    rows = read(QUEUE)
-    if not rows or not REQUIRED.issubset(rows[0].keys()):
-        raise ValueError("queue schema is incomplete")
+    with QUEUE.open(encoding="utf-8", newline="") as stream:
+        reader = csv.DictReader(stream, delimiter="\\t")
+        if reader.fieldnames is None or not REQUIRED.issubset(reader.fieldnames):
+            raise ValueError("queue schema is incomplete")
+        rows = list(reader)
     actual = {}
     for row in rows:
         key = tuple(row[k] for k in KEYS)
