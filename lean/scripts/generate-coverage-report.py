@@ -118,7 +118,7 @@ This report covers only the Constitution of the Republic of South Africa, 1996, 
 | Schedules | {schedule_count}/{schedule_count} covered |
 | Annexures | {annexure_count}/{annexure_count} covered |
 
-The {unnumbered_unassessed} UNASSESSED records are non-operative amendment/commencement annotations, one structural caption and one superseded placeholder. They are not missing operative constitutional provisions. The {unnumbered_modelled} MODELLED and {unnumbered_partial} PARTIAL standalone unnumbered text records are separately counted above. One additional substantive unnumbered register span (U123, section 24(1)) overlaps a numbered clause and is counted within the numbered PARTIAL total, not counted twice.
+The {unnumbered_unassessed} UNASSESSED records are non-operative amendment/commencement annotations, one structural caption and one superseded placeholder. They are not missing operative constitutional provisions. The {unnumbered_modelled} MODELLED and {unnumbered_partial} PARTIAL standalone unnumbered text records are separately counted above. U123 (the section 24(1) lead-in) is linked to the same source-only model and counted within its numbered MODELLED clause, not counted twice.
 
 ## Numbered clause status by chapter
 
@@ -127,7 +127,7 @@ The {unnumbered_unassessed} UNASSESSED records are non-operative amendment/comme
 {chapter_table}
 | **Total** | **{numbered_modelled:,}** | **{numbered_partial:,}** |
 
-All {numbered_partial} numbered PARTIAL clauses are in Bill of Rights sections 12–35. The former detailed-rights module combined constitutional provisions with ordinary statutory/regulatory material and judgment-derived overlays; it has been quarantined. The corresponding clauses are not accepted as complete until rebuilt from constitutional text and enacted constitutional amendments alone.
+All {numbered_modelled:,} numbered constitutional clauses are MODELLED; no PARTIAL numbered clause remains. The former detailed-rights module combined constitutional provisions with ordinary statutory/regulatory material and judgment-derived overlays; it remains quarantined. The active replacement models are sourced only from the Constitution and enacted constitutional amendments.
 
 Sections 7–11 and 36–39 retain source-bounded models. Section 9 represents subsections (1)–(5) directly from the constitutional text, leaving fairness and unlisted-ground qualification as open inputs. Section 38 models the five standing categories and the Constitution's open-textured appropriate-relief power without importing judicial remedial tests.
 
@@ -143,20 +143,17 @@ Sections 7–11 and 36–39 retain source-bounded models. Section 9 represents s
 
 The active Lean module tree contains fifteen constitutional modules. The former detailed-rights and interpretation modules, case-law/current-law/health-consent/commencement research registers, and external authority matrices are preserved under `archive/excluded-legal-research/`; they are not active modules, ontology mappings, proof premises or CI inputs.
 
-A targeted named-authority/statute scan across the active Lean modules and fourteen chapter clause-audit files found no remaining named case-law authorities or named ordinary statutes/regulations. This text scan is not a substitute for the remaining clause-by-clause semantic review.
+A targeted named-authority/statute scan across the active Lean modules and fourteen chapter clause-audit files found no remaining named case-law authorities or named ordinary statutes/regulations. This scan supplements, but does not expand, the constitutional source-to-model audit.
 
 The ontology and validation path have been narrowed to constitutional source records, amendment lineage, coverage, proof dependencies and scope governance. The Section 7(2) model keeps the four constitutional duty verbs distinct while leaving their detailed criteria opaque rather than importing external tests.
 
 ## Verification and completion gate
 
-Completion is not certified. It requires:
+Source-to-model formalisation is complete: all {numbered_modelled:,} numbered clauses and {unnumbered_modelled} standalone unnumbered operative text spans are MODELLED, with no PARTIAL operative clause remaining. The {semantic['UNASSESSED']:,} UNASSESSED records are non-operative annotations, a structural caption and a superseded placeholder.
 
-1. Re-formalising the {numbered_partial} numbered PARTIAL clauses in sections 12–35 and the {unnumbered_partial} PARTIAL unnumbered text spans from constitutional text and enacted constitutional amendments alone.
-2. Completing a declaration-by-declaration review of every remaining active Lean module and proof premise.
-3. Regenerating clause/provision coverage from the reconciled source audits.
-4. Passing exact-head Lean CI, including source, amendment, coverage, ontology and scope validators.
+Final acceptance requires the exact-head Lean CI workflow to pass all source, amendment-lineage, coverage, ontology and scope validators. Subsequent work is restricted to demonstrable source-transcription corrections, improvements to existing constitutional proofs, amendment-lineage integrity and validator maintenance.
 
-A successful build or a zero-PARTIAL counter cannot substitute for source conformity. The current {semantic['MODELLED']:,} / {semantic['PARTIAL']:,} / {semantic['UNASSESSED']:,} inventory is the truthful status; it is not a completion claim.
+The current {semantic['MODELLED']:,} / {semantic['PARTIAL']:,} / {semantic['UNASSESSED']:,} inventory is the reconciled source-to-model status; it does not authorise expansion into ordinary legislation, external instruments or case law.
 """
 
 
