@@ -234,8 +234,11 @@ def main() -> None:
         source_count = len(source_path.read_text(encoding="utf-8").splitlines())
         if audit is None or audit["source_file"] != source_file or (int(audit["source_line_start"]), int(audit["source_line_end"])) != (1, source_count):
             fail(f"Schedule 6 Annexure {letter} has an incorrect or missing source span")
-        if audit["coverage_class"] != "PARTIAL" or audit["legal_currency_status"] != "HISTORICAL_TRANSITIONAL_SOURCE":
-            fail(f"Schedule 6 Annexure {letter} overstates its status")
+        if audit["coverage_class"] != "MODELLED" or audit["legal_currency_status"] != "HISTORICAL_TRANSITIONAL_SOURCE":
+            fail(f"Schedule 6 Annexure {letter} must be MODELLED at constitutional source-text scope")
+        complete_model = f"Schedule6Annexure{letter}CompleteTextModel.valid"
+        if complete_model not in audit["lean_declarations"].split("; "):
+            fail(f"Schedule 6 Annexure {letter} lacks its integrated complete text model")
         for declaration in audit["lean_declarations"].split("; "):
             if declaration not in schedules_source:
                 fail(f"Schedule 6 Annexure {letter} references a missing Lean declaration: {declaration}")
@@ -347,11 +350,11 @@ def main() -> None:
             if row["semantic_status"] != "MODELLED" or row["model_mapping_status"] != "CLAUSE_AUDIT_MODELLED":
                 fail(f"{row['source_file']} must be MODELLED with its exhaustive catalogue audit linked")
         elif row["source_file"] == "en/schedule-6.md":
-            if row["semantic_status"] != "PARTIAL" or row["model_mapping_status"] != "TARGETED_HISTORICAL_MODEL":
-                fail("Schedule 6 must remain PARTIAL with its item-level historical model audit linked")
+            if row["semantic_status"] != "MODELLED" or row["model_mapping_status"] != "CLAUSE_AUDIT_MODELLED":
+                fail("Schedule 6 must be MODELLED with its 28-item clause audit linked")
         elif row["source_file"].startswith("en/z-annexure-"):
-            if row["semantic_status"] != "PARTIAL" or row["model_mapping_status"] != "TARGETED_HISTORICAL_MODEL":
-                fail(f"{row['source_file']} must remain PARTIAL with its Schedule 6 annexure model linked")
+            if row["semantic_status"] != "MODELLED" or row["model_mapping_status"] != "CLAUSE_AUDIT_MODELLED":
+                fail(f"{row['source_file']} must be MODELLED with its integrated Schedule 6 annexure model linked")
         elif row["source_file"] == "en/schedule-1a.md":
             if row["semantic_status"] != "MODELLED" or row["model_mapping_status"] != "CLAUSE_AUDIT_MODELLED":
                 fail("Schedule 1A must be MODELLED at constitutional map-reference level")
@@ -381,7 +384,7 @@ def main() -> None:
     print(
         f"Validated {len(rows)} schedule/annexure source files "
         f"({schedule_count} schedules, {annexure_count} annexures); "
-        "Schedules 1 and 2 have six MODELLED items each; Schedule 1A has nine MODELLED map-reference groups; Schedule 3 has thirteen MODELLED items; Schedules 4 and 5 have 48 and 35 MODELLED catalogue entries respectively. All fourteen schedule and annexure source files have bounded audits. Schedule 6 has twenty-eight MODELLED items and no PARTIAL item-level entries, with no UNASSESSED item-level entries; Schedules 6A/6B are lifecycle-only because their substantive text is absent."
+        "Schedules 1 and 2 have six MODELLED items each; Schedule 1A has nine MODELLED map-reference groups; Schedule 3 has thirteen MODELLED items; Schedules 4 and 5 have 48 and 35 MODELLED catalogue entries respectively. All fourteen schedule and annexure source files have bounded audits. Schedule 6 has 28 MODELLED items and Annexures A–D have four MODELLED integrated text models; Schedules 6A/6B are lifecycle-only because their substantive text is absent."
     )
 
 
