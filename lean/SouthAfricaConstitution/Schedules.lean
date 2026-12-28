@@ -1429,7 +1429,8 @@ theorem schedule3_partB_each_residual_award_obeys_priority
   by_cases hAvailable : party.residualDelegateAvailable
   · exact hPriority hAvailable
   · have hZero := hUnavailable hAvailable
-    exact (Nat.ne_of_gt hAwarded) hZero
+    have hFalse : False := (Nat.ne_of_gt hAwarded) hZero
+    exact False.elim hFalse
 
 theorem schedule3_partB_aggregate_requires_complete_party_set
     (a : NCOPProvincialDelegationAllocation) (h : a.valid) :
