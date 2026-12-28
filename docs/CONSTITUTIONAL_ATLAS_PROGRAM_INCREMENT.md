@@ -313,7 +313,7 @@ Evidence record fields: sourcePath, startLine, endLine, exactText, sourceHash, e
 | structural-containment | A section, subsection or paragraph is structurally contained by its parent in the constitutional text. | Directed parent-to-child. | Neutral thin line; normally represented by hierarchy rather than relationship graph. |
 | editorial-pathway | Existing human-authored thematic navigation link, not a legal relationship. | Undirected or directed as recorded. | Separate optional layer, violet/neutral, off by default, explicitly labelled editorial. |
 
-The production Atlas relationship graph defaults to the first three classes. Structural containment is available through the Structure view and may be toggled in the Atlas. Editorial pathways are not included in default counts, matrix counts or chord weights.
+The production Atlas relationship graph defaults to the first three classes. Structural containment is represented by the Structure view; editorial pathways remain excluded. Editorial pathways are not included in default counts, matrix counts or chord weights.
 
 No class named implied, related, dependent, interprets, limits, supports, implements or equivalent may be introduced in this programme.
 
