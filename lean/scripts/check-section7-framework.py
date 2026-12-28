@@ -6,20 +6,23 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 RIGHTS = ROOT / "SouthAfricaConstitution" / "Rights.lean"
 REQUIRED = (
-    "inductive StateDuty",
-    "respect",
-    "protect",
-    "promote",
-    "fulfil",
-    "structure Section7DutyContent",
-    "respectCriterion",
-    "protectCriterion",
-    "promoteCriterion",
-    "fulfilCriterion",
+    "inductive StateDuty where",
+    "| respect",
+    "| protect",
+    "| promote",
+    "| fulfil",
+    "structure Section7DutyContent where",
+    "respectCriterion : Prop",
+    "protectCriterion : Prop",
+    "promoteCriterion : Prop",
+    "fulfilCriterion : Prop",
     "def Section7DutyContent.dischargeCriterion",
-    "theorem section7_four_duties_are_exact_and_distinct",
-    "theorem section7_duty_catalogue_preserves_source_order",
-    "theorem section7_duty_content_keeps_each_criterion_opaque",
+    "section7_four_duties_are_exact_and_distinct",
+    "section7_duty_catalogue_preserves_source_order",
+    "section7_respect_uses_its_own_textual_criterion",
+    "section7_protect_uses_its_own_textual_criterion",
+    "section7_promote_uses_its_own_textual_criterion",
+    "section7_fulfil_uses_its_own_textual_criterion",
 )
 EXCLUDED = (
     "Carmichele",
@@ -29,6 +32,9 @@ EXCLUDED = (
     "Treatment Action Campaign",
     "National Health Act",
     "POPIA",
+    "DutyPolarity",
+    "section7_respect_is_negative",
+    "section7_protect_promote_fulfil_are_positive",
 )
 
 
@@ -39,8 +45,8 @@ def main() -> None:
         raise SystemExit(f"Section 7(2) text model missing anchors: {missing}")
     found = [term for term in EXCLUDED if term in source]
     if found:
-        raise SystemExit(f"External authority/statute found in Section 7(2) model: {found}")
-    print("Section 7(2) models the four constitutional duty verbs as distinct, with detailed content left opaque.")
+        raise SystemExit(f"Non-textual duty classification or external authority/statute found: {found}")
+    print("Section 7(2) models the four constitutional duty verbs as distinct, source-ordered and semantically opaque.")
 
 
 if __name__ == "__main__":
