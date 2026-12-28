@@ -126,8 +126,6 @@ def check_chronological_replay_matrix() -> None:
         "eighth_amendment_party_reorganisation_requires_ten_percent",
         "EighthAmendmentCouncilWindow.valid",
         "EighthAmendmentCouncilPostWindowTransition.valid",
-        "EighthAmendmentCourtOrderedTransition.valid",
-        "eighth_amendment_initial_window_follows_constitutional_court_order",
         "EighthAmendmentHistoricalVacancyRule.valid",
         "EighthAmendmentScheduleAmendmentRoute.valid",
         "EighthAmendmentScheduleLineage.valid",
@@ -140,8 +138,10 @@ def check_chronological_replay_matrix() -> None:
             row["gazette_date"] != "2002-06-20" or row["effective_date"] != "2002-06-20"
         ):
             raise SystemExit(f"{row['instrument_id']} must record 20 June 2002 publication/commencement")
-    if "8 October 2002" not in by_id["A08-06"]["operative_effect"]:
-        raise SystemExit("A08-06 must preserve the Constitutional Court's deemed initial-window date")
+    if "first 15 days immediately following commencement" not in by_id["A08-06"]["operative_effect"]:
+        raise SystemExit("A08-06 must preserve its text-defined fifteen-day initial transition")
+    if "court order" in by_id["A08-06"]["operative_effect"].lower():
+        raise SystemExit("A08-06 must not import a judicial overlay into the constitutional text model")
     if "Fifteenth Amendment" not in by_id["A08-07"]["subsequent_history"]:
         raise SystemExit("A08-07 must preserve the Schedule 6B repeal lineage")
 
