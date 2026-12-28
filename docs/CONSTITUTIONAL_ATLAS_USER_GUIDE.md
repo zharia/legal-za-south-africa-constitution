@@ -33,6 +33,8 @@ A relationship is not a conclusion about legal meaning, hierarchy, dependency, c
 
 The relationship graph defaults to all three relationship classes and provides independent toggles for defined-term and amendment-effect edges. The chapter matrix and native chapter chord view aggregate explicit textual references only; defined-term occurrences and amendment effects are not mixed into those counts. Amendment effects are shown in the amendment timeline and inspector, not mixed into textual-reference counts.
 
+The chapter matrix uses discrete, high-contrast density bands rather than a linear gradient so low but non-zero counts remain distinguishable. Each cell displays its exact reference count; zero-reference cells use a subdued dot. The legend identifies the count bands, and the row/column labels state source and target direction.
+
 ## Source fidelity and limitations
 
 - Section text is taken from the repository's pinned English source files and displayed without paraphrase.
