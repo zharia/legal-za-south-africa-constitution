@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PATH = ROOT / "CLAUSE_REVIEW_LOG.tsv"
 EXPECTED_SECTIONS = set(range(7, 40))
-ALLOWED_REVIEW = {"TARGETED_MODEL_REVIEWED"}
+ALLOWED_REVIEW = {"TARGETED_MODEL_REVIEWED", "SCOPE_REMEDIATION_PENDING"}
 ALLOWED_CURRENCY = {"HISTORICAL_SOURCE_ONLY"}
 
 
@@ -100,9 +100,13 @@ def main() -> None:
         declaration_names = [name.strip() for name in row["declarations"].split(";")]
         if any(not name or name not in lean_content for name in declaration_names):
             raise SystemExit(f"Unresolved Lean declaration mapping at review-log line {line_number}")
-        for field in ("declarations", "review_scope", "remaining_limitations"):
+        for field in ("review_scope", "remaining_limitations"):
             if not row[field].strip():
                 raise SystemExit(f"Empty {field} at review-log line {line_number}")
+        if row["review_status"] == "TARGETED_MODEL_REVIEWED" and not row["declarations"].strip():
+            raise SystemExit(f"Reviewed section has no declaration anchors at review-log line {line_number}")
+        if row["review_status"] == "SCOPE_REMEDIATION_PENDING" and row["declarations"].strip():
+            raise SystemExit(f"Scope-pending section must not claim active model declarations at review-log line {line_number}")
         if row["review_status"] not in ALLOWED_REVIEW:
             raise SystemExit(f"Unknown review status at review-log line {line_number}")
         if row["legal_currency_status"] not in ALLOWED_CURRENCY:
