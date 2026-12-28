@@ -380,7 +380,16 @@ def ProvincialPoliceOversight.compliant
   (p.provincialLegislatureActuallyRequiresCommissionerToAppear →
     p.provincialLegislatureMayRequireCommissionerToAppear)
 
+/-- Section 207(1) and (3) expressly describe each commissioner as
+"a woman or a man". Keep the two constitutional descriptions distinct. -/
+inductive WomanOrMan where
+  | woman
+  | man
+  deriving DecidableEq, Repr
+
 structure PoliceCommissionerAppointment where
+  nationalCommissionerDescription : WomanOrMan
+  provincialCommissionerDescription : WomanOrMan
   nationalCommissionerAppointedByPresident : Prop
   nationalCommissionerControlsAndManagesService : Prop
   controlConsistentWithNationalPolicyAndMinisterialDirections : Prop
@@ -421,6 +430,8 @@ def PoliceCommissionerAppointment.compliant
 but the provincial executive may refrain from instituting proceedings. -/
 def section207_loss_of_confidence_without_proceedings :
     PoliceCommissionerAppointment where
+  nationalCommissionerDescription := .woman
+  provincialCommissionerDescription := .man
   nationalCommissionerAppointedByPresident := True
   nationalCommissionerControlsAndManagesService := True
   controlConsistentWithNationalPolicyAndMinisterialDirections := True
@@ -450,6 +461,8 @@ the eventual concurrence required for appointment: the Cabinet member must
 mediate after the initial disagreement. -/
 def section207_mediated_provincial_appointment :
     PoliceCommissionerAppointment where
+  nationalCommissionerDescription := .man
+  provincialCommissionerDescription := .woman
   nationalCommissionerAppointedByPresident := True
   nationalCommissionerControlsAndManagesService := True
   controlConsistentWithNationalPolicyAndMinisterialDirections := True
