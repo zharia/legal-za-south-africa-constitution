@@ -22,7 +22,7 @@ seo_image_alt: "Union Buildings in Pretoria"
     <div class="atlas-intro">
       <span class="kicker">A constitutional instrument, made navigable</span>
       <h2>Structure. Relationships. Text. Change.</h2>
-      <p>The Atlas is a source-traceable exploration tool. Its graphs display only explicit constitutional section references and recorded effects of enacted constitutional Amendment Acts. The visualisations do not infer legal meaning or replace the constitutional text.</p>
+      <p>The Atlas is a source-traceable exploration tool. Its relationship graph displays explicit constitutional section references and exact occurrences of the three terms defined in section 239. Amendment effects are shown separately. The visualisations do not infer legal meaning or replace the constitutional text.</p>
     </div>
     <div class="atlas-toolbar" role="search" aria-label="Search constitutional provisions">
       <label class="sr-only" for="atlas-search">Search section numbers, titles and exact source text</label>
@@ -46,6 +46,7 @@ seo_image_alt: "Union Buildings in Pretoria"
         <div id="atlas-chart-panel">
           <div class="atlas-chart-heading">
             <div><h3>Interactive constitutional visualisation</h3><p>Select any node, segment, event or matrix cell to inspect its source context.</p></div>
+            <label for="atlas-defined-terms"><input id="atlas-defined-terms" type="checkbox" checked> Include defined-term links</label>
             <label for="atlas-depth">Relationship depth
               <select id="atlas-depth"><option value="1">Direct links</option><option value="2">Two steps</option></select>
             </label>
@@ -68,7 +69,7 @@ seo_image_alt: "Union Buildings in Pretoria"
       </aside>
     </div>
     <div class="callout explorer-note">
-      <strong>Source and scope:</strong> The section index contains the 243 canonical section numbers plus separately indexed section 230A. The pinned English text is a historical source snapshot, not a verified consolidated statement of current law. The amendment view uses the repository's 18 enacted constitutional Amendment Act records and 101 recorded effects. Ninety-seven effect-level commencement records remain unresolved from the in-scope sources and are not assigned inferred dates. No ordinary legislation, separate commencement instruments, judgments, case law, commentary or policy are included.
+      <strong>Source and scope:</strong> The section index contains the 243 canonical section numbers plus separately indexed section 230A. The pinned English text is a historical source snapshot, not a verified consolidated statement of current law. The relationship graph includes exact occurrences of the three express definitions in section 239. The amendment view uses the repository's 18 enacted constitutional Amendment Act records and 101 recorded effects. Ninety-seven effect-level commencement records remain unresolved from the in-scope sources and are not assigned inferred dates. No ordinary legislation, separate commencement instruments, judgments, case law, commentary or policy are included.
     </div>
     <div class="page-links">
       <a href="https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/0-3-contents.md">Open constitutional source contents ↗</a>
