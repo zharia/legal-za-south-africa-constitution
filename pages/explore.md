@@ -45,7 +45,7 @@ seo_image_alt: "Union Buildings in Pretoria"
       <div class="atlas-main-panel">
         <div id="atlas-chart-panel">
           <div class="atlas-chart-heading">
-            <div><h3>Interactive constitutional visualisation</h3><p>Select any node, segment, event or matrix cell to inspect its source context.</p></div>
+            <div><h3>Interactive constitutional visualisation</h3><p>Select any node, segment, event or matrix cell to inspect its source context.</p><p class="atlas-legend" aria-label="Relationship legend"><span><i class="atlas-legend-textual"></i> Section reference</span><span><i class="atlas-legend-defined"></i> Defined term</span><span><i class="atlas-legend-amendment"></i> Amendment effect</span></p></div>
             <label for="atlas-defined-terms"><input id="atlas-defined-terms" type="checkbox" checked> Defined terms</label>
             <label for="atlas-amendment-effects"><input id="atlas-amendment-effects" type="checkbox" checked> Amendment effects</label>
             <label for="atlas-depth">Relationship depth
