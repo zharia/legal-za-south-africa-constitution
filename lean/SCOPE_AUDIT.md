@@ -50,7 +50,7 @@ The earlier 1,579 numbered-clause / zero-PARTIAL count is retained only as a his
 - Removed the CCT 269/25 majority/minority NCOP process overlay from `Parliament.lean`; the constitutional voting, quorum and participation provisions remain textually modelled. Reconciled the Chapter 5 Section 83 audit after removing the EFF overlays.
 - Quarantined the detailed-rights and interpretation modules and external legal research registers. Removed their ontology mappings and CI required-path expectations. The Section 7(2) validator now checks the 108-pair constitutional domain and four textual duty criteria in Lean rather than an authority-bearing external matrix.
 - Downgraded every numbered clause in sections 12–35 to PARTIAL pending a clean constitutional-text-only rebuild. The section-level review log now marks these 24 sections `SCOPE_REMEDIATION_PENDING`; their archived declaration links have been removed. Sections 7–11 and 36–39 retain their text-only model links.
-- Reconciled provision and clause coverage module paths to the active Rights module and updated the generated coverage register/report: 1,445 MODELLED, 175 PARTIAL and 80 UNASSESSED clause/text records. The numbered-clause inventory now has 1,404 MODELLED and 175 PARTIAL.
+- Reconciled provision and clause coverage module paths to the active Rights module and updated the generated coverage register/report: 1,445 MODELLED, 175 PARTIAL and 80 UNASSESSED clause/text records. The numbered-clause inventory now has 1,450 MODELLED and 129 PARTIAL.
 
 
 
