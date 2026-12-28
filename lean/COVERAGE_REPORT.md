@@ -14,8 +14,8 @@ This report covers only the Constitution of the Republic of South Africa, 1996, 
 | Numbered constitutional clauses | 1,579 |
 | Numbered clauses MODELLED | 1,404 |
 | Numbered clauses PARTIAL | 175 |
-| Clause/text records MODELLED | 1,438 |
-| Clause/text records PARTIAL | 182 |
+| Clause/text records MODELLED | 1,445 |
+| Clause/text records PARTIAL | 175 |
 | Clause/text records UNASSESSED | 80 |
 | Canonical section records | 243 |
 | Canonical clause/text records | 1,700 |
@@ -25,7 +25,7 @@ This report covers only the Constitution of the Republic of South Africa, 1996, 
 | Schedules | 10/10 covered |
 | Annexures | 4/4 covered |
 
-The 80 UNASSESSED records are non-operative amendment/commencement annotations, one structural caption and one superseded placeholder. They are not missing operative constitutional provisions. The 34 MODELLED and 7 PARTIAL standalone unnumbered text records are separately counted above. One additional substantive unnumbered register span (U123, section 24(1)) overlaps a numbered clause and is counted within the numbered PARTIAL total, not counted twice.
+The 80 UNASSESSED records are non-operative amendment/commencement annotations, one structural caption and one superseded placeholder. They are not missing operative constitutional provisions. The 41 MODELLED and 0 PARTIAL standalone unnumbered text records are separately counted above. One additional substantive unnumbered register span (U123, section 24(1)) overlaps a numbered clause and is counted within the numbered PARTIAL total, not counted twice.
 
 ## Numbered clause status by chapter
 
@@ -71,7 +71,7 @@ The ontology and validation path have been narrowed to constitutional source rec
 
 Completion is not certified. It requires:
 
-1. Re-formalising the 175 numbered PARTIAL clauses in sections 12–35 and the 7 PARTIAL unnumbered text spans from constitutional text and enacted constitutional amendments alone.
+1. Re-formalising the 175 numbered PARTIAL clauses in sections 12–35 and the 0 PARTIAL unnumbered text spans from constitutional text and enacted constitutional amendments alone.
 2. Completing a declaration-by-declaration review of every remaining active Lean module and proof premise.
 3. Regenerating clause/provision coverage from the reconciled source audits.
 4. Passing exact-head Lean CI, including source, amendment, coverage, ontology and scope validators.
