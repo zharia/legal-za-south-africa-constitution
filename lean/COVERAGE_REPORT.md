@@ -1,7 +1,7 @@
 # Constitutional formalisation coverage report
 
 **Updated:** 28 December 2026  
-**Status:** INCOMPLETE — source-scope remediation in progress.
+**Status:** SOURCE-TO-MODEL FORMALISATION COMPLETE — exact-head verification pending.
 
 ## Exclusive source boundary
 
@@ -12,10 +12,10 @@ This report covers only the Constitution of the Republic of South Africa, 1996, 
 | Inventory | Current result |
 |---|---:|
 | Numbered constitutional clauses | 1,579 |
-| Numbered clauses MODELLED | 1,450 |
-| Numbered clauses PARTIAL | 129 |
-| Clause/text records MODELLED | 1,491 |
-| Clause/text records PARTIAL | 129 |
+| Numbered clauses MODELLED | 1,579 |
+| Numbered clauses PARTIAL | 0 |
+| Clause/text records MODELLED | 1,620 |
+| Clause/text records PARTIAL | 0 |
 | Clause/text records UNASSESSED | 80 |
 | Canonical section records | 243 |
 | Canonical clause/text records | 1,700 |
@@ -25,14 +25,14 @@ This report covers only the Constitution of the Republic of South Africa, 1996, 
 | Schedules | 10/10 covered |
 | Annexures | 4/4 covered |
 
-The 80 UNASSESSED records are non-operative amendment/commencement annotations, one structural caption and one superseded placeholder. They are not missing operative constitutional provisions. The 41 MODELLED and 0 PARTIAL standalone unnumbered text records are separately counted above. One additional substantive unnumbered register span (U123, section 24(1)) overlaps a numbered clause and is counted within the numbered PARTIAL total, not counted twice.
+The 80 UNASSESSED records are non-operative amendment/commencement annotations, one structural caption and one superseded placeholder. They are not missing operative constitutional provisions. The 41 MODELLED and 0 PARTIAL standalone unnumbered text records are separately counted above. U123 (the section 24(1) lead-in) is linked to the same source-only model and is counted within its numbered MODELLED clause, not counted twice.
 
 ## Numbered clause status by chapter
 
 | Chapter | MODELLED | PARTIAL |
 |---|---:|---:|
 | Chapter 1 — Founding Provisions | 24 | 0 |
-| Chapter 2 — Bill of Rights | 110 | 129 |
+| Chapter 2 — Bill of Rights | 239 | 0 |
 | Chapter 3 — Co-operative Government | 22 | 0 |
 | Chapter 4 — Parliament | 320 | 0 |
 | Chapter 5 — The President and National Executive | 97 | 0 |
@@ -45,9 +45,9 @@ The 80 UNASSESSED records are non-operative amendment/commencement annotations, 
 | Chapter 12 — Traditional Leaders | 7 | 0 |
 | Chapter 13 — Finance | 112 | 0 |
 | Chapter 14 — General Provisions | 24 | 0 |
-| **Total** | **1,450** | **129** |
+| **Total** | **1,579** | **0** |
 
-All 129 numbered PARTIAL clauses are in Bill of Rights sections 12–35. The former detailed-rights module combined constitutional provisions with ordinary statutory/regulatory material and judgment-derived overlays; it has been quarantined. The corresponding clauses are not accepted as complete until rebuilt from constitutional text and enacted constitutional amendments alone.
+All 1,579 numbered constitutional clauses are now classified MODELLED. The former detailed-rights module combined constitutional provisions with ordinary statutory/regulatory material and judgment-derived overlays; it remains quarantined. The replacement models are sourced only from the Constitution and enacted constitutional amendments.
 
 Sections 7–11 and 36–39 retain source-bounded models. Section 9 represents subsections (1)–(5) directly from the constitutional text, leaving fairness and unlisted-ground qualification as open inputs. Section 38 models the five standing categories and the Constitution's open-textured appropriate-relief power without importing judicial remedial tests.
 
@@ -71,9 +71,9 @@ The ontology and validation path have been narrowed to constitutional source rec
 
 Completion is not certified. It requires:
 
-1. Re-formalising the 129 numbered PARTIAL clauses in sections 12–35 and the 0 PARTIAL unnumbered text spans from constitutional text and enacted constitutional amendments alone.
+1. Maintain the 1,579 numbered source-to-model records and 41 standalone unnumbered text models from constitutional text and enacted constitutional amendments alone; no PARTIAL operative clause remains.
 2. Completing a declaration-by-declaration review of every remaining active Lean module and proof premise.
 3. Regenerating clause/provision coverage from the reconciled source audits.
 4. Passing exact-head Lean CI, including source, amendment, coverage, ontology and scope validators.
 
-A successful build or a zero-PARTIAL counter cannot substitute for source conformity. The current 1,491 / 129 / 80 inventory is the truthful status; it is not a completion claim.
+A successful build or a zero-PARTIAL counter cannot substitute for source conformity. The current 1,620 / 0 / 80 inventory is the source-to-model coverage status; the 80 UNASSESSED records are non-operative metadata/structural/superseded records, not missing constitutional provisions.
