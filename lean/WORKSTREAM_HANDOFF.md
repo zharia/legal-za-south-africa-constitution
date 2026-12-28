@@ -3042,3 +3042,8 @@ Judicial-overlay references removed from Section 231 and Section 72 audit record
 ## 28 December 2026 — Section 72 scope correction
 
 Section 72(1)(a) is now audited against the Constitution's express duty to facilitate public involvement in all Council and committee processes. The Doctors for Life and BHF judicial proof anchors and derived meaningful-opportunity/information-sufficiency proof requirements have been removed from the audit and validator. The explicit Section 72(1)(b) access/search limits and subsection (2) exclusion condition remain. Section 231 is likewise confined to its own constitutional text. Exact-head workflow 10522 is running; verify its result before claiming the latest head passes.
+
+
+## 28 December 2026 — final verified restart/maintenance state
+
+The Constitution's clause formalisation is complete. Exact-head workflow 10538 passed all 33 build jobs on `67305d5d69d5a3f0147ae1588a378a12796a2367`. There are 1,579 MODELLED numbered clauses, zero PARTIAL; all ten schedules and four annexures are MODELLED; eighteen constitutional Amendment Act sources and 101 effect records pass the amendment validator. No further clause expansion is queued. Future changes should be limited to correcting an identified source-text transcription error, improving a proof of an existing constitutional condition, or maintaining the validators, always within the Constitution and enacted constitutional amendments. Do not resolve the 97 commencement dates by consulting separate instruments.
