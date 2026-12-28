@@ -4226,10 +4226,9 @@ def section9FourSeparationWitness :
           { discriminator := discriminator
             target := target
             grounds := [.listed .race]
-            atLeastOneGround := by simp
             mode := .direct
             discriminationOccurred := True
-            unfair := True }
+            unfairDiscrimination := True }
         claimPartiesMatch := by
           intro discriminator target
           exact ⟨rfl, rfl⟩ }
@@ -4241,7 +4240,7 @@ theorem section9_four_person_prohibition_does_not_entail_legislative_component :
     (section9FourSeparationWitness.prohibition.claimBetween () ()).prohibited ∧
     ¬ section9FourSeparationWitness.legislativeComponent := by
   constructor
-  · exact ⟨True.intro, True.intro⟩
+  · simp [Section9FourPersonClaim.prohibited, section9FourSeparationWitness, Section9FourPersonRule.claimBetween]
   · intro h
     exact h.1
 
