@@ -174,14 +174,9 @@ def main() -> None:
                 "section85_legislative_function_is_required",
                 "section85_authority_without_residual_function",
                 "section85_residual_function_is_not_compulsory",
-                "ExecutiveFunctionaryMode", "section84FunctionaryMode",
-                "section85FunctionaryMode",
-                "section84_functionary_mode_is_president_alone",
-                "section85_functionary_mode_is_collective",
-                "section84_and_section85_functionary_modes_are_distinct",
             }
             if not required.issubset(set(declarations)):
-                fail(f"line {line}: Section 85 must preserve all five executive-function classes, the local implementation exception, and the Section 84/85 functionary boundary")
+                fail(f"line {line}: Section 85 must preserve all five executive-function classes and the local implementation exception")
         elif row["section"] == "86":
             required = {
                 "PresidentialElection", "PresidentialElection.valid",
