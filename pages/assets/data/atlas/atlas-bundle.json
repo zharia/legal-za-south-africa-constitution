@@ -15212,9 +15212,9 @@
       "effectId": "A01-01",
       "evidence": {
         "sourceUrl": "https://justice.gov.za/legislation/acts/1997-035.pdf",
+        "sourceSha256": "895a3d9bff6e7af1cbab432a3eeaee8c057cf52a9b1974c3be7de8422121d281",
         "replayDisposition": "TEXT_MODELLED_ACT_TEXT_DATE",
-        "operativeEffect": "A person who has already sworn or affirmed faithfulness as Acting President need not repeat the procedure for any subsequent Acting President term during the period ending when the person next elected President assumes office.",
-        "sourceSha256": "895a3d9bff6e7af1cbab432a3eeaee8c057cf52a9b1974c3be7de8422121d281"
+        "operativeEffect": "A person who has already sworn or affirmed faithfulness as Acting President need not repeat the procedure for any subsequent Acting President term during the period ending when the person next elected President assumes office."
       }
     },
     {
@@ -15229,9 +15229,9 @@
       "effectId": "A02-01",
       "evidence": {
         "sourceUrl": "https://justice.gov.za/legislation/acts/1998-065.pdf",
+        "sourceSha256": "e5fce0fd428e11228469378ce0c5be770524acacb227ca839415d12803ca6365",
         "replayDisposition": "TEXT_MODELLED_COMMENCEMENT_UNRESOLVED",
-        "operativeEffect": "Section 159(1) caps a Municipal Council term at five years; subsection (2) requires an election within 90 days after dissolution under national legislation or expiry of the term; subsection (3) preserves ordinary Council competence until the successor is declared elected, except following a section 139 intervention.",
-        "sourceSha256": "e5fce0fd428e11228469378ce0c5be770524acacb227ca839415d12803ca6365"
+        "operativeEffect": "Section 159(1) caps a Municipal Council term at five years; subsection (2) requires an election within 90 days after dissolution under national legislation or expiry of the term; subsection (3) preserves ordinary Council competence until the successor is declared elected, except following a section 139 intervention."
       }
     },
     {
@@ -15246,9 +15246,9 @@
       "effectId": "A02-02",
       "evidence": {
         "sourceUrl": "https://justice.gov.za/legislation/acts/1998-065.pdf",
+        "sourceSha256": "e5fce0fd428e11228469378ce0c5be770524acacb227ca839415d12803ca6365",
         "replayDisposition": "TEXT_MODELLED_COMMENCEMENT_UNRESOLVED",
-        "operativeEffect": "For matters specifically relating to a provincial or local division of the High Court, the Division Judge President and provincial Premier, or alternates designated by each, participate in the JSC.",
-        "sourceSha256": "e5fce0fd428e11228469378ce0c5be770524acacb227ca839415d12803ca6365"
+        "operativeEffect": "For matters specifically relating to a provincial or local division of the High Court, the Division Judge President and provincial Premier, or alternates designated by each, participate in the JSC."
       }
     },
     {
@@ -15263,9 +15263,9 @@
       "effectId": "A02-03",
       "evidence": {
         "sourceUrl": "https://justice.gov.za/legislation/acts/1998-065.pdf",
+        "sourceSha256": "e5fce0fd428e11228469378ce0c5be770524acacb227ca839415d12803ca6365",
         "replayDisposition": "TEXT_MODELLED_COMMENCEMENT_UNRESOLVED",
-        "operativeEffect": "If the Chief Justice or the President of the Constitutional Court is temporarily unable to serve on the Commission, the Deputy Chief Justice or the Deputy President of the Constitutional Court, as the case may be, acts as the corresponding alternate.",
-        "sourceSha256": "e5fce0fd428e11228469378ce0c5be770524acacb227ca839415d12803ca6365"
+        "operativeEffect": "If the Chief Justice or the President of the Constitutional Court is temporarily unable to serve on the Commission, the Deputy Chief Justice or the Deputy President of the Constitutional Court, as the case may be, acts as the corresponding alternate."
       }
     },
     {
@@ -15280,9 +15280,9 @@
       "effectId": "A02-04",
       "evidence": {
         "sourceUrl": "https://justice.gov.za/legislation/acts/1998-065.pdf",
+        "sourceSha256": "e5fce0fd428e11228469378ce0c5be770524acacb227ca839415d12803ca6365",
         "replayDisposition": "TEXT_MODELLED_COMMENCEMENT_UNRESOLVED",
-        "operativeEffect": "The President and the authorities appointing, nominating or designating members under section 178(1)(c), (e), (f) and (g) may appoint, nominate or designate alternates in the same manner for temporary inability caused by incapacity, absence from the Republic or another sufficient reason. The covered categories are the President's appointees, practising advocates, practising attorneys and law teachers.",
-        "sourceSha256": "e5fce0fd428e11228469378ce0c5be770524acacb227ca839415d12803ca6365"
+        "operativeEffect": "The President and the authorities appointing, nominating or designating members under section 178(1)(c), (e), (f) and (g) may appoint, nominate or designate alternates in the same manner for temporary inability caused by incapacity, absence from the Republic or another sufficient reason. The covered categories are the President's appointees, practising advocates, practising attorneys and law teachers."
       }
     },
     {
@@ -15297,9 +15297,9 @@
       "effectId": "A02-05",
       "evidence": {
         "sourceUrl": "https://justice.gov.za/legislation/acts/1998-065.pdf",
+        "sourceSha256": "e5fce0fd428e11228469378ce0c5be770524acacb227ca839415d12803ca6365",
         "replayDisposition": "TEXT_MODELLED_COMMENCEMENT_UNRESOLVED",
-        "operativeEffect": "Adds the Public Service Commission's function to exercise or perform additional powers or functions prescribed by an Act of Parliament.",
-        "sourceSha256": "e5fce0fd428e11228469378ce0c5be770524acacb227ca839415d12803ca6365"
+        "operativeEffect": "Adds the Public Service Commission's function to exercise or perform additional powers or functions prescribed by an Act of Parliament."
       }
     },
     {
@@ -15314,9 +15314,9 @@
       "effectId": "A03-01",
       "evidence": {
         "sourceUrl": "https://justice.gov.za/legislation/acts/1998-087.pdf",
+        "sourceSha256": "69dc549dba6292702b25386f76d6ae2520d81fce922c95e51ac695aa1c887377",
         "replayDisposition": "TEXT_MODELLED_COMMENCEMENT_UNRESOLVED",
-        "operativeEffect": "Permits a municipal boundary to cross a provincial boundary only if s 155(3)(b) criteria cannot otherwise be fulfilled, the provinces concur, and national legislation authorises the provincial executives and provides the required framework.",
-        "sourceSha256": "69dc549dba6292702b25386f76d6ae2520d81fce922c95e51ac695aa1c887377"
+        "operativeEffect": "Permits a municipal boundary to cross a provincial boundary only if s 155(3)(b) criteria cannot otherwise be fulfilled, the provinces concur, and national legislation authorises the provincial executives and provides the required framework."
       }
     },
     {
@@ -15331,9 +15331,9 @@
       "effectId": "A03-02",
       "evidence": {
         "sourceUrl": "https://justice.gov.za/legislation/acts/1998-087.pdf",
+        "sourceSha256": "69dc549dba6292702b25386f76d6ae2520d81fce922c95e51ac695aa1c887377",
         "replayDisposition": "TEXT_MODELLED_COMMENCEMENT_UNRESOLVED",
-        "operativeEffect": "Where the electoral system includes ward representation, ward delimitation must be by an independent authority appointed under procedures and criteria prescribed by national legislation.",
-        "sourceSha256": "69dc549dba6292702b25386f76d6ae2520d81fce922c95e51ac695aa1c887377"
+        "operativeEffect": "Where the electoral system includes ward representation, ward delimitation must be by an independent authority appointed under procedures and criteria prescribed by national legislation."
       }
     },
     {
@@ -15348,9 +15348,9 @@
       "effectId": "A03-03",
       "evidence": {
         "sourceUrl": "https://justice.gov.za/legislation/acts/1998-087.pdf",
+        "sourceSha256": "69dc549dba6292702b25386f76d6ae2520d81fce922c95e51ac695aa1c887377",
         "replayDisposition": "TEXT_MODELLED_COMMENCEMENT_UNRESOLVED",
-        "operativeEffect": "A ward within a municipality established under s 155(6A) could not extend across the provincial boundary concerned.",
-        "sourceSha256": "69dc549dba6292702b25386f76d6ae2520d81fce922c95e51ac695aa1c887377"
+        "operativeEffect": "A ward within a municipality established under s 155(6A) could not extend across the provincial boundary concerned."
       }
     },
     {
@@ -15365,9 +15365,9 @@
       "effectId": "A04-01",
       "evidence": {
         "sourceUrl": "https://www.gov.za/sites/default/files/a3-99.pdf",
+        "sourceSha256": "053bfff0c080a2425b47b1b0e1d3acb9ad18ffab318698450e6c40ca7970cc78",
         "replayDisposition": "TEXT_MODELLED_COMMENCEMENT_UNRESOLVED",
-        "operativeEffect": "The Premier must call/set a provincial election within 90 days after dissolution/expiry; the proclamation may issue before or after term expiry.",
-        "sourceSha256": "053bfff0c080a2425b47b1b0e1d3acb9ad18ffab318698450e6c40ca7970cc78"
+        "operativeEffect": "The Premier must call/set a provincial election within 90 days after dissolution/expiry; the proclamation may issue before or after term expiry."
       }
     },
     {
@@ -15382,9 +15382,9 @@
       "effectId": "A05-01",
       "evidence": {
         "sourceUrl": "https://www.gov.za/sites/default/files/a2-99.pdf",
+        "sourceSha256": "2291838febfb30c46afd38e22df57ca1e8fdb1314b3f9a5b6e1387c54945ec1e",
         "replayDisposition": "TEXT_MODELLED_COMMENCEMENT_UNRESOLVED",
-        "operativeEffect": "The President must call/set a National Assembly election within 90 days after dissolution/expiry; the proclamation may issue before or after term expiry.",
-        "sourceSha256": "2291838febfb30c46afd38e22df57ca1e8fdb1314b3f9a5b6e1387c54945ec1e"
+        "operativeEffect": "The President must call/set a National Assembly election within 90 days after dissolution/expiry; the proclamation may issue before or after term expiry."
       }
     },
     {
@@ -15399,9 +15399,9 @@
       "effectId": "A05-02",
       "evidence": {
         "sourceUrl": "https://www.gov.za/sites/default/files/a2-99.pdf",
+        "sourceSha256": "2291838febfb30c46afd38e22df57ca1e8fdb1314b3f9a5b6e1387c54945ec1e",
         "replayDisposition": "TEXT_MODELLED_COMMENCEMENT_UNRESOLVED",
-        "operativeEffect": "Removes the requirement that the Financial and Fiscal Commission chairperson and deputy chairperson be full-time members.",
-        "sourceSha256": "2291838febfb30c46afd38e22df57ca1e8fdb1314b3f9a5b6e1387c54945ec1e"
+        "operativeEffect": "Removes the requirement that the Financial and Fiscal Commission chairperson and deputy chairperson be full-time members."
       }
     },
     {
@@ -15416,9 +15416,9 @@
       "effectId": "A06-01",
       "evidence": {
         "sourceUrl": "https://justice.gov.za/legislation/acts/const6th-2001gg.pdf",
+        "sourceSha256": "e0a2d07fce9df19d872882aecac1989c196058c705c0943a1a882f0cd1552db6",
         "replayDisposition": "TEXT_MODELLED_COMMENCEMENT_UNRESOLVED",
-        "operativeEffect": "The Chief Justice, replacing the President of the Constitutional Court, determines the time and date of the first sitting of the National Assembly; that sitting must occur no more than 14 days after declaration of the election result.",
-        "sourceSha256": "e0a2d07fce9df19d872882aecac1989c196058c705c0943a1a882f0cd1552db6"
+        "operativeEffect": "The Chief Justice, replacing the President of the Constitutional Court, determines the time and date of the first sitting of the National Assembly; that sitting must occur no more than 14 days after declaration of the election result."
       }
     },
     {
@@ -15433,9 +15433,9 @@
       "effectId": "A06-02",
       "evidence": {
         "sourceUrl": "https://justice.gov.za/legislation/acts/const6th-2001gg.pdf",
+        "sourceSha256": "e0a2d07fce9df19d872882aecac1989c196058c705c0943a1a882f0cd1552db6",
         "replayDisposition": "TEXT_MODELLED_COMMENCEMENT_UNRESOLVED",
-        "operativeEffect": "The Chief Justice must preside over the election of the Speaker or designate another judge; the Speaker presides over the election of a Deputy Speaker.",
-        "sourceSha256": "e0a2d07fce9df19d872882aecac1989c196058c705c0943a1a882f0cd1552db6"
+        "operativeEffect": "The Chief Justice must preside over the election of the Speaker or designate another judge; the Speaker presides over the election of a Deputy Speaker."
       }
     },
     {
@@ -15450,9 +15450,9 @@
       "effectId": "A06-03",
       "evidence": {
         "sourceUrl": "https://justice.gov.za/legislation/acts/const6th-2001gg.pdf",
+        "sourceSha256": "e0a2d07fce9df19d872882aecac1989c196058c705c0943a1a882f0cd1552db6",
         "replayDisposition": "TEXT_MODELLED_COMMENCEMENT_UNRESOLVED",
-        "operativeEffect": "The President, Cabinet members and Deputy Ministers who are not Assembly members may attend and speak in the National Assembly subject to its rules and orders, but may not vote.",
-        "sourceSha256": "e0a2d07fce9df19d872882aecac1989c196058c705c0943a1a882f0cd1552db6"
+        "operativeEffect": "The President, Cabinet members and Deputy Ministers who are not Assembly members may attend and speak in the National Assembly subject to its rules and orders, but may not vote."
       }
     },
     {
@@ -15467,9 +15467,9 @@
       "effectId": "A06-04",
       "evidence": {
         "sourceUrl": "https://justice.gov.za/legislation/acts/const6th-2001gg.pdf",
+        "sourceSha256": "e0a2d07fce9df19d872882aecac1989c196058c705c0943a1a882f0cd1552db6",
         "replayDisposition": "TEXT_MODELLED_COMMENCEMENT_UNRESOLVED",
-        "operativeEffect": "Expressly includes Deputy Ministers in the introductory scope of the National Assembly's freedom-of-speech and privilege protections.",
-        "sourceSha256": "e0a2d07fce9df19d872882aecac1989c196058c705c0943a1a882f0cd1552db6"
+        "operativeEffect": "Expressly includes Deputy Ministers in the introductory scope of the National Assembly's freedom-of-speech and privilege protections."
       }
     },
     {
@@ -15484,9 +15484,9 @@
       "effectId": "A06-05",
       "evidence": {
         "sourceUrl": "https://justice.gov.za/legislation/acts/const6th-2001gg.pdf",
+        "sourceSha256": "e0a2d07fce9df19d872882aecac1989c196058c705c0943a1a882f0cd1552db6",
         "replayDisposition": "TEXT_MODELLED_COMMENCEMENT_UNRESOLVED",
-        "operativeEffect": "The Chief Justice must preside over the election of the NCOP Chairperson or designate another judge; the Chairperson presides over election of Deputy Chairpersons.",
-        "sourceSha256": "e0a2d07fce9df19d872882aecac1989c196058c705c0943a1a882f0cd1552db6"
+        "operativeEffect": "The Chief Justice must preside over the election of the NCOP Chairperson or designate another judge; the Chairperson presides over election of Deputy Chairpersons."
       }
     },
     {
@@ -15501,9 +15501,9 @@
       "effectId": "A06-06",
       "evidence": {
         "sourceUrl": "https://justice.gov.za/legislation/acts/const6th-2001gg.pdf",
+        "sourceSha256": "e0a2d07fce9df19d872882aecac1989c196058c705c0943a1a882f0cd1552db6",
         "replayDisposition": "TEXT_MODELLED_COMMENCEMENT_UNRESOLVED",
-        "operativeEffect": "The Chief Justice or designated judge presides over election of the President; a vacancy election is scheduled by the Chief Justice and held no more than 30 days after the vacancy occurs.",
-        "sourceSha256": "e0a2d07fce9df19d872882aecac1989c196058c705c0943a1a882f0cd1552db6"
+        "operativeEffect": "The Chief Justice or designated judge presides over election of the President; a vacancy election is scheduled by the Chief Justice and held no more than 30 days after the vacancy occurs."
       }
     },
     {
@@ -15518,9 +15518,9 @@
       "effectId": "A06-07",
       "evidence": {
         "sourceUrl": "https://justice.gov.za/legislation/acts/const6th-2001gg.pdf",
+        "sourceSha256": "e0a2d07fce9df19d872882aecac1989c196058c705c0943a1a882f0cd1552db6",
         "replayDisposition": "TEXT_MODELLED_COMMENCEMENT_UNRESOLVED",
-        "operativeEffect": "The President may appoint any number of Deputy Ministers from among Assembly members and no more than two from outside the Assembly; outside appointees are accountable to Parliament.",
-        "sourceSha256": "e0a2d07fce9df19d872882aecac1989c196058c705c0943a1a882f0cd1552db6"
+        "operativeEffect": "The President may appoint any number of Deputy Ministers from among Assembly members and no more than two from outside the Assembly; outside appointees are accountable to Parliament."
       }
     },
     {
@@ -15535,9 +15535,9 @@
       "effectId": "A06-08",
       "evidence": {
         "sourceUrl": "https://justice.gov.za/legislation/acts/const6th-2001gg.pdf",
+        "sourceSha256": "e0a2d07fce9df19d872882aecac1989c196058c705c0943a1a882f0cd1552db6",
         "replayDisposition": "TEXT_MODELLED_COMMENCEMENT_UNRESOLVED",
-        "operativeEffect": "A provincial legislature's first sitting is set by a judge designated by the Chief Justice and must occur no more than 14 days after the election result is declared.",
-        "sourceSha256": "e0a2d07fce9df19d872882aecac1989c196058c705c0943a1a882f0cd1552db6"
+        "operativeEffect": "A provincial legislature's first sitting is set by a judge designated by the Chief Justice and must occur no more than 14 days after the election result is declared."
       }
     },
     {
@@ -15552,9 +15552,9 @@
       "effectId": "A06-09",
       "evidence": {
         "sourceUrl": "https://justice.gov.za/legislation/acts/const6th-2001gg.pdf",
+        "sourceSha256": "e0a2d07fce9df19d872882aecac1989c196058c705c0943a1a882f0cd1552db6",
         "replayDisposition": "TEXT_MODELLED_COMMENCEMENT_UNRESOLVED",
-        "operativeEffect": "A judge designated by the Chief Justice presides over the election of a provincial legislature's Speaker; the Speaker presides over the Deputy Speaker election.",
-        "sourceSha256": "e0a2d07fce9df19d872882aecac1989c196058c705c0943a1a882f0cd1552db6"
+        "operativeEffect": "A judge designated by the Chief Justice presides over the election of a provincial legislature's Speaker; the Speaker presides over the Deputy Speaker election."
       }
     },
     {
@@ -15569,9 +15569,9 @@
       "effectId": "A06-10",
       "evidence": {
         "sourceUrl": "https://justice.gov.za/legislation/acts/const6th-2001gg.pdf",
+        "sourceSha256": "e0a2d07fce9df19d872882aecac1989c196058c705c0943a1a882f0cd1552db6",
         "replayDisposition": "TEXT_MODELLED_COMMENCEMENT_UNRESOLVED",
-        "operativeEffect": "A judge designated by the Chief Justice presides over election of a Premier; a vacancy election date is determined by the Chief Justice and the election must occur within 30 days.",
-        "sourceSha256": "e0a2d07fce9df19d872882aecac1989c196058c705c0943a1a882f0cd1552db6"
+        "operativeEffect": "A judge designated by the Chief Justice presides over election of a Premier; a vacancy election date is determined by the Chief Justice and the election must occur within 30 days."
       }
     },
     {
@@ -15586,9 +15586,9 @@
       "effectId": "A06-11",
       "evidence": {
         "sourceUrl": "https://justice.gov.za/legislation/acts/const6th-2001gg.pdf",
+        "sourceSha256": "e0a2d07fce9df19d872882aecac1989c196058c705c0943a1a882f0cd1552db6",
         "replayDisposition": "TEXT_MODELLED_COMMENCEMENT_UNRESOLVED",
-        "operativeEffect": "The Constitutional Court consists of the Chief Justice of South Africa, the Deputy Chief Justice and nine other judges, replacing the President and Deputy President of the Constitutional Court nomenclature.",
-        "sourceSha256": "e0a2d07fce9df19d872882aecac1989c196058c705c0943a1a882f0cd1552db6"
+        "operativeEffect": "The Constitutional Court consists of the Chief Justice of South Africa, the Deputy Chief Justice and nine other judges, replacing the President and Deputy President of the Constitutional Court nomenclature."
       }
     },
     {
@@ -15603,9 +15603,9 @@
       "effectId": "A06-12",
       "evidence": {
         "sourceUrl": "https://justice.gov.za/legislation/acts/const6th-2001gg.pdf",
+        "sourceSha256": "e0a2d07fce9df19d872882aecac1989c196058c705c0943a1a882f0cd1552db6",
         "replayDisposition": "TEXT_MODELLED_COMMENCEMENT_UNRESOLVED",
-        "operativeEffect": "The Supreme Court of Appeal consists of a President, Deputy President and judges of appeal determined under an Act of Parliament; the number of judges deciding a matter is likewise statutorily determined.",
-        "sourceSha256": "e0a2d07fce9df19d872882aecac1989c196058c705c0943a1a882f0cd1552db6"
+        "operativeEffect": "The Supreme Court of Appeal consists of a President, Deputy President and judges of appeal determined under an Act of Parliament; the number of judges deciding a matter is likewise statutorily determined."
       }
     },
     {
@@ -15620,9 +15620,9 @@
       "effectId": "A06-13",
       "evidence": {
         "sourceUrl": "https://justice.gov.za/legislation/acts/const6th-2001gg.pdf",
+        "sourceSha256": "e0a2d07fce9df19d872882aecac1989c196058c705c0943a1a882f0cd1552db6",
         "replayDisposition": "TEXT_MODELLED_COMMENCEMENT_UNRESOLVED",
-        "operativeEffect": "The President appoints the Chief Justice and Deputy Chief Justice after consulting the JSC and party leaders in the Assembly; appoints the SCA President and Deputy President after consulting the JSC; and appoints other Constitutional Court judges through the JSC list process.",
-        "sourceSha256": "e0a2d07fce9df19d872882aecac1989c196058c705c0943a1a882f0cd1552db6"
+        "operativeEffect": "The President appoints the Chief Justice and Deputy Chief Justice after consulting the JSC and party leaders in the Assembly; appoints the SCA President and Deputy President after consulting the JSC; and appoints other Constitutional Court judges through the JSC list process."
       }
     },
     {
@@ -15637,9 +15637,9 @@
       "effectId": "A06-14",
       "evidence": {
         "sourceUrl": "https://justice.gov.za/legislation/acts/const6th-2001gg.pdf",
+        "sourceSha256": "e0a2d07fce9df19d872882aecac1989c196058c705c0943a1a882f0cd1552db6",
         "replayDisposition": "TEXT_MODELLED_COMMENCEMENT_UNRESOLVED",
-        "operativeEffect": "An acting Constitutional Court judge may be appointed for a vacancy or absence on the recommendation of the Justice portfolio Cabinet member acting with the Chief Justice's concurrence.",
-        "sourceSha256": "e0a2d07fce9df19d872882aecac1989c196058c705c0943a1a882f0cd1552db6"
+        "operativeEffect": "An acting Constitutional Court judge may be appointed for a vacancy or absence on the recommendation of the Justice portfolio Cabinet member acting with the Chief Justice's concurrence."
       }
     },
     {
@@ -15654,9 +15654,9 @@
       "effectId": "A06-15",
       "evidence": {
         "sourceUrl": "https://justice.gov.za/legislation/acts/const6th-2001gg.pdf",
+        "sourceSha256": "e0a2d07fce9df19d872882aecac1989c196058c705c0943a1a882f0cd1552db6",
         "replayDisposition": "TEXT_MODELLED_COMMENCEMENT_UNRESOLVED",
-        "operativeEffect": "A Constitutional Court judge holds office for a non-renewable 12-year term or until attaining age 70, whichever occurs first, subject to an Act of Parliament extending the term.",
-        "sourceSha256": "e0a2d07fce9df19d872882aecac1989c196058c705c0943a1a882f0cd1552db6"
+        "operativeEffect": "A Constitutional Court judge holds office for a non-renewable 12-year term or until attaining age 70, whichever occurs first, subject to an Act of Parliament extending the term."
       }
     },
     {
@@ -15671,9 +15671,9 @@
       "effectId": "A06-16",
       "evidence": {
         "sourceUrl": "https://justice.gov.za/legislation/acts/const6th-2001gg.pdf",
+        "sourceSha256": "e0a2d07fce9df19d872882aecac1989c196058c705c0943a1a882f0cd1552db6",
         "replayDisposition": "TEXT_MODELLED_COMMENCEMENT_UNRESOLVED",
-        "operativeEffect": "Changes the JSC membership seat from the President of the Constitutional Court to the President of the SCA; narrows the provincial/local division trigger to matters relating to a specific High Court; and updates the automatic deputy alternate offices to Chief Justice/Deputy Chief Justice and SCA President/Deputy President.",
-        "sourceSha256": "e0a2d07fce9df19d872882aecac1989c196058c705c0943a1a882f0cd1552db6"
+        "operativeEffect": "Changes the JSC membership seat from the President of the Constitutional Court to the President of the SCA; narrows the provincial/local division trigger to matters relating to a specific High Court; and updates the automatic deputy alternate offices to Chief Justice/Deputy Chief Justice and SCA President/Deputy President."
       }
     },
     {
@@ -15688,9 +15688,9 @@
       "effectId": "A06-17",
       "evidence": {
         "sourceUrl": "https://justice.gov.za/legislation/acts/const6th-2001gg.pdf",
+        "sourceSha256": "e0a2d07fce9df19d872882aecac1989c196058c705c0943a1a882f0cd1552db6",
         "replayDisposition": "TEXT_MODELLED_COMMENCEMENT_UNRESOLVED",
-        "operativeEffect": "Creates a constitutional municipal borrowing power under national legislation: capital or current expenditure loans, with current-expenditure loans limited to fiscal-year bridging necessity; a Council may bind itself and a future Council to secure municipal loans or investments; relevant national legislation may be enacted only after considering FFC recommendations.",
-        "sourceSha256": "e0a2d07fce9df19d872882aecac1989c196058c705c0943a1a882f0cd1552db6"
+        "operativeEffect": "Creates a constitutional municipal borrowing power under national legislation: capital or current expenditure loans, with current-expenditure loans limited to fiscal-year bridging necessity; a Council may bind itself and a future Council to secure municipal loans or investments; relevant national legislation may be enacted only after considering FFC recommendations."
       }
     },
     {
@@ -15705,9 +15705,9 @@
       "effectId": "A07-01",
       "evidence": {
         "sourceUrl": "https://justice.gov.za/legislation/acts/const7th-2001gg.pdf",
+        "sourceSha256": "d4f7412d8ba31ab80bdf686b8dbd8ef0fd477b55da9f8741038e65b293c3908c",
         "replayDisposition": "TEXT_MODELLED_COMMENCEMENT_UNRESOLVED",
-        "operativeEffect": "Reserves introduction in the National Assembly of money Bills and Bills providing for s 214 legislation to the Cabinet member responsible for national financial matters; adjusts the corresponding NCOP introduction exclusion.",
-        "sourceSha256": "d4f7412d8ba31ab80bdf686b8dbd8ef0fd477b55da9f8741038e65b293c3908c"
+        "operativeEffect": "Reserves introduction in the National Assembly of money Bills and Bills providing for s 214 legislation to the Cabinet member responsible for national financial matters; adjusts the corresponding NCOP introduction exclusion."
       }
     },
     {
@@ -15722,9 +15722,9 @@
       "effectId": "A07-02",
       "evidence": {
         "sourceUrl": "https://justice.gov.za/legislation/acts/const7th-2001gg.pdf",
+        "sourceSha256": "d4f7412d8ba31ab80bdf686b8dbd8ef0fd477b55da9f8741038e65b293c3908c",
         "replayDisposition": "TEXT_MODELLED_COMMENCEMENT_UNRESOLVED",
-        "operativeEffect": "Defines national money Bills to include appropriations; national taxes, levies, duties and surcharges; their abolition, reduction or exemptions; and direct charges against the National Revenue Fund subject to the s 214 exception. Restricts ancillary subject matter and requires the s 75 procedure plus an Act-provided amendment procedure.",
-        "sourceSha256": "d4f7412d8ba31ab80bdf686b8dbd8ef0fd477b55da9f8741038e65b293c3908c"
+        "operativeEffect": "Defines national money Bills to include appropriations; national taxes, levies, duties and surcharges; their abolition, reduction or exemptions; and direct charges against the National Revenue Fund subject to the s 214 exception. Restricts ancillary subject matter and requires the s 75 procedure plus an Act-provided amendment procedure."
       }
     },
     {
@@ -15739,9 +15739,9 @@
       "effectId": "A07-03",
       "evidence": {
         "sourceUrl": "https://justice.gov.za/legislation/acts/const7th-2001gg.pdf",
+        "sourceSha256": "d4f7412d8ba31ab80bdf686b8dbd8ef0fd477b55da9f8741038e65b293c3908c",
         "replayDisposition": "TEXT_MODELLED_COMMENCEMENT_UNRESOLVED",
-        "operativeEffect": "Defines provincial money Bills to include appropriations; provincial taxes, levies, duties and surcharges; their abolition, reduction or exemptions; and direct charges against a Provincial Revenue Fund. Restricts ancillary matters and requires provincial legislation to provide a money-Bill amendment procedure.",
-        "sourceSha256": "d4f7412d8ba31ab80bdf686b8dbd8ef0fd477b55da9f8741038e65b293c3908c"
+        "operativeEffect": "Defines provincial money Bills to include appropriations; provincial taxes, levies, duties and surcharges; their abolition, reduction or exemptions; and direct charges against a Provincial Revenue Fund. Restricts ancillary matters and requires provincial legislation to provide a money-Bill amendment procedure."
       }
     },
     {
@@ -15756,9 +15756,9 @@
       "effectId": "A07-04",
       "evidence": {
         "sourceUrl": "https://justice.gov.za/legislation/acts/const7th-2001gg.pdf",
+        "sourceSha256": "d4f7412d8ba31ab80bdf686b8dbd8ef0fd477b55da9f8741038e65b293c3908c",
         "replayDisposition": "TEXT_MODELLED_COMMENCEMENT_UNRESOLVED",
-        "operativeEffect": "Organised local government may determine procedures for consultation with national or provincial government, designation of representatives to participate in the NCOP, and participation in the process prescribed under s 221(1)(c), replacing the former nomination of persons to the FFC.",
-        "sourceSha256": "d4f7412d8ba31ab80bdf686b8dbd8ef0fd477b55da9f8741038e65b293c3908c"
+        "operativeEffect": "Organised local government may determine procedures for consultation with national or provincial government, designation of representatives to participate in the NCOP, and participation in the process prescribed under s 221(1)(c), replacing the former nomination of persons to the FFC."
       }
     },
     {
@@ -15773,9 +15773,9 @@
       "effectId": "A07-05",
       "evidence": {
         "sourceUrl": "https://justice.gov.za/legislation/acts/const7th-2001gg.pdf",
+        "sourceSha256": "d4f7412d8ba31ab80bdf686b8dbd8ef0fd477b55da9f8741038e65b293c3908c",
         "replayDisposition": "TEXT_MODELLED_COMMENCEMENT_UNRESOLVED",
-        "operativeEffect": "Requires the National Treasury to enforce compliance with s 216(1) measures and permits stopping transfers to an organ of state for a serious or persistent material breach; aligns the provincial transfer-stop condition with the subsection (2) grounds and parliamentary controls.",
-        "sourceSha256": "d4f7412d8ba31ab80bdf686b8dbd8ef0fd477b55da9f8741038e65b293c3908c"
+        "operativeEffect": "Requires the National Treasury to enforce compliance with s 216(1) measures and permits stopping transfers to an organ of state for a serious or persistent material breach; aligns the provincial transfer-stop condition with the subsection (2) grounds and parliamentary controls."
       }
     },
     {
@@ -15790,9 +15790,9 @@
       "effectId": "A07-06",
       "evidence": {
         "sourceUrl": "https://justice.gov.za/legislation/acts/const7th-2001gg.pdf",
+        "sourceSha256": "d4f7412d8ba31ab80bdf686b8dbd8ef0fd477b55da9f8741038e65b293c3908c",
         "replayDisposition": "TEXT_MODELLED_COMMENCEMENT_UNRESOLVED",
-        "operativeEffect": "Makes national legislation prescribing the framework for implementing preferential-procurement policy obligatory rather than permissive.",
-        "sourceSha256": "d4f7412d8ba31ab80bdf686b8dbd8ef0fd477b55da9f8741038e65b293c3908c"
+        "operativeEffect": "Makes national legislation prescribing the framework for implementing preferential-procurement policy obligatory rather than permissive."
       }
     },
     {
@@ -15807,9 +15807,9 @@
       "effectId": "A07-07",
       "evidence": {
         "sourceUrl": "https://justice.gov.za/legislation/acts/const7th-2001gg.pdf",
+        "sourceSha256": "d4f7412d8ba31ab80bdf686b8dbd8ef0fd477b55da9f8741038e65b293c3908c",
         "replayDisposition": "TEXT_MODELLED_COMMENCEMENT_UNRESOLVED",
-        "operativeEffect": "Reconstitutes the Financial and Fiscal Commission as nine presidential appointees: chairperson and deputy chairperson; three selected after consulting Premiers from a nationally prescribed list process; two selected after consulting organised local government from a prescribed list process; and two other persons. National legislation must provide for Premiers' and organised local government's participation in compiling the respective lists.",
-        "sourceSha256": "d4f7412d8ba31ab80bdf686b8dbd8ef0fd477b55da9f8741038e65b293c3908c"
+        "operativeEffect": "Reconstitutes the Financial and Fiscal Commission as nine presidential appointees: chairperson and deputy chairperson; three selected after consulting Premiers from a nationally prescribed list process; two selected after consulting organised local government from a prescribed list process; and two other persons. National legislation must provide for Premiers' and organised local government's participation in compiling the respective lists."
       }
     },
     {
@@ -15824,9 +15824,9 @@
       "effectId": "A07-08",
       "evidence": {
         "sourceUrl": "https://justice.gov.za/legislation/acts/const7th-2001gg.pdf",
+        "sourceSha256": "d4f7412d8ba31ab80bdf686b8dbd8ef0fd477b55da9f8741038e65b293c3908c",
         "replayDisposition": "TEXT_MODELLED_COMMENCEMENT_UNRESOLVED",
-        "operativeEffect": "Authorises national legislation to establish a framework for provincial-Act direct charges against a Provincial Revenue Fund and requires payments of revenue allocated through a province to local government to be paid to municipalities under that framework.",
-        "sourceSha256": "d4f7412d8ba31ab80bdf686b8dbd8ef0fd477b55da9f8741038e65b293c3908c"
+        "operativeEffect": "Authorises national legislation to establish a framework for provincial-Act direct charges against a Provincial Revenue Fund and requires payments of revenue allocated through a province to local government to be paid to municipalities under that framework."
       }
     },
     {
@@ -15841,9 +15841,9 @@
       "effectId": "A07-09",
       "evidence": {
         "sourceUrl": "https://justice.gov.za/legislation/acts/const7th-2001gg.pdf",
+        "sourceSha256": "d4f7412d8ba31ab80bdf686b8dbd8ef0fd477b55da9f8741038e65b293c3908c",
         "replayDisposition": "TEXT_MODELLED_COMMENCEMENT_UNRESOLVED",
-        "operativeEffect": "Allows provincial flat-rate surcharges on taxes, levies or duties imposed by national legislation, excluding corporate income tax, VAT, property rates and customs duties; removes the former reference to national tax bases.",
-        "sourceSha256": "d4f7412d8ba31ab80bdf686b8dbd8ef0fd477b55da9f8741038e65b293c3908c"
+        "operativeEffect": "Allows provincial flat-rate surcharges on taxes, levies or duties imposed by national legislation, excluding corporate income tax, VAT, property rates and customs duties; removes the former reference to national tax bases."
       }
     },
     {
@@ -15858,9 +15858,9 @@
       "effectId": "A07-10",
       "evidence": {
         "sourceUrl": "https://justice.gov.za/legislation/acts/const7th-2001gg.pdf",
+        "sourceSha256": "d4f7412d8ba31ab80bdf686b8dbd8ef0fd477b55da9f8741038e65b293c3908c",
         "replayDisposition": "TEXT_MODELLED_COMMENCEMENT_UNRESOLVED",
-        "operativeEffect": "Restricts provincial borrowing to capital or current expenditure under national legislation; current-expenditure loans may be raised only when necessary for bridging purposes during a fiscal year. Removes the former 12-month repayment requirement and removes municipalities from s 230 because municipal borrowing is separately governed by s 230A.",
-        "sourceSha256": "d4f7412d8ba31ab80bdf686b8dbd8ef0fd477b55da9f8741038e65b293c3908c"
+        "operativeEffect": "Restricts provincial borrowing to capital or current expenditure under national legislation; current-expenditure loans may be raised only when necessary for bridging purposes during a fiscal year. Removes the former 12-month repayment requirement and removes municipalities from s 230 because municipal borrowing is separately governed by s 230A."
       }
     },
     {
@@ -15875,9 +15875,9 @@
       "effectId": "A08-01",
       "evidence": {
         "sourceUrl": "https://justice.gov.za/legislation/acts/const8th-2002gg.pdf",
+        "sourceSha256": "4608158ff0c3c3d6dae8c8c811974f2dfe52e64f0e7fa99f87ca3925001aa548",
         "replayDisposition": "TEXT_MODELLED_COMMENCEMENT_UNRESOLVED",
-        "operativeEffect": "Makes municipal Council composition subject to the newly inserted Schedule 6A and confines elected membership references in subsection (1) to subsections (2) and (3), thereby linking Council composition to the temporary floor-crossing regime.",
-        "sourceSha256": "4608158ff0c3c3d6dae8c8c811974f2dfe52e64f0e7fa99f87ca3925001aa548"
+        "operativeEffect": "Makes municipal Council composition subject to the newly inserted Schedule 6A and confines elected membership references in subsection (1) to subsections (2) and (3), thereby linking Council composition to the temporary floor-crossing regime."
       }
     },
     {
@@ -15892,9 +15892,9 @@
       "effectId": "A08-02",
       "evidence": {
         "sourceUrl": "https://justice.gov.za/legislation/acts/const8th-2002gg.pdf",
+        "sourceSha256": "4608158ff0c3c3d6dae8c8c811974f2dfe52e64f0e7fa99f87ca3925001aa548",
         "replayDisposition": "TEXT_MODELLED_COMMENCEMENT_UNRESOLVED",
-        "operativeEffect": "Replaces the strict party-vote correspondence formula with the requirement that the municipal electoral system result, in general, in proportional representation.",
-        "sourceSha256": "4608158ff0c3c3d6dae8c8c811974f2dfe52e64f0e7fa99f87ca3925001aa548"
+        "operativeEffect": "Replaces the strict party-vote correspondence formula with the requirement that the municipal electoral system result, in general, in proportional representation."
       }
     },
     {
@@ -15909,9 +15909,9 @@
       "effectId": "A09-01",
       "evidence": {
         "sourceUrl": "https://justice.gov.za/legislation/acts/const9th-2002gg.pdf",
+        "sourceSha256": "97e63f2377f258b0ad29f7cb853987d2bdd1e91d2d4d9fcf82d4eac881d42d94",
         "replayDisposition": "TEXT_MODELLED_COMMENCEMENT_UNRESOLVED",
-        "operativeEffect": "When a provincial legislature's composition changed because of party-membership changes, party mergers, party subdivisions, or subdivision and merger, the legislature had to recalculate each party's permanent/special delegate split under national legislation and appoint permanent delegates on party nominations within 30 days after the change.",
-        "sourceSha256": "97e63f2377f258b0ad29f7cb853987d2bdd1e91d2d4d9fcf82d4eac881d42d94"
+        "operativeEffect": "When a provincial legislature's composition changed because of party-membership changes, party mergers, party subdivisions, or subdivision and merger, the legislature had to recalculate each party's permanent/special delegate split under national legislation and appoint permanent delegates on party nominations within 30 days after the change."
       }
     },
     {
@@ -15926,9 +15926,9 @@
       "effectId": "A09-02",
       "evidence": {
         "sourceUrl": "https://justice.gov.za/legislation/acts/const9th-2002gg.pdf",
+        "sourceSha256": "97e63f2377f258b0ad29f7cb853987d2bdd1e91d2d4d9fcf82d4eac881d42d94",
         "replayDisposition": "TEXT_MODELLED_COMMENCEMENT_UNRESOLVED",
-        "operativeEffect": "A permanent delegate's term also expired on the day before replacement permanent-delegate appointments under s 61(2)(b)(ii) took effect, synchronising the incumbent's term with a qualifying post-party-change reallocation.",
-        "sourceSha256": "97e63f2377f258b0ad29f7cb853987d2bdd1e91d2d4d9fcf82d4eac881d42d94"
+        "operativeEffect": "A permanent delegate's term also expired on the day before replacement permanent-delegate appointments under s 61(2)(b)(ii) took effect, synchronising the incumbent's term with a qualifying post-party-change reallocation."
       }
     },
     {
@@ -15943,9 +15943,9 @@
       "effectId": "A11-01",
       "evidence": {
         "sourceUrl": "https://justice.gov.za/legislation/acts/const11th-2003gg.pdf",
+        "sourceSha256": "d50b4c7732bace1c2faec5ff3cfd5d6ccaf91e1b5fd063923e06fe4ad2d6152e",
         "replayDisposition": "TEXT_MODELLED_COMMENCEMENT_UNRESOLVED",
-        "operativeEffect": "For Chapter 13 Bills, section 76(1) applies where the Bill includes any provision affecting the financial interests of the provincial sphere of government; the Money Bill exclusion remains.",
-        "sourceSha256": "d50b4c7732bace1c2faec5ff3cfd5d6ccaf91e1b5fd063923e06fe4ad2d6152e"
+        "operativeEffect": "For Chapter 13 Bills, section 76(1) applies where the Bill includes any provision affecting the financial interests of the provincial sphere of government; the Money Bill exclusion remains."
       }
     },
     {
@@ -15960,9 +15960,9 @@
       "effectId": "A11-02",
       "evidence": {
         "sourceUrl": "https://justice.gov.za/legislation/acts/const11th-2003gg.pdf",
+        "sourceSha256": "d50b4c7732bace1c2faec5ff3cfd5d6ccaf91e1b5fd063923e06fe4ad2d6152e",
         "replayDisposition": "TEXT_MODELLED_COMMENCEMENT_UNRESOLVED",
-        "operativeEffect": "Renames the provision as national intervention in provincial administration; clarifies that the trigger is failure to fulfil an executive obligation under the Constitution or legislation; requires written NCOP notice within 14 days for assumed-responsibility interventions; and requires termination if the NCOP disapproves within 180 days or has not approved by the end of that period, with regular review while the intervention continues.",
-        "sourceSha256": "d50b4c7732bace1c2faec5ff3cfd5d6ccaf91e1b5fd063923e06fe4ad2d6152e"
+        "operativeEffect": "Renames the provision as national intervention in provincial administration; clarifies that the trigger is failure to fulfil an executive obligation under the Constitution or legislation; requires written NCOP notice within 14 days for assumed-responsibility interventions; and requires termination if the NCOP disapproves within 180 days or has not approved by the end of that period, with regular review while the intervention continues."
       }
     },
     {
@@ -15977,9 +15977,9 @@
       "effectId": "A11-03",
       "evidence": {
         "sourceUrl": "https://justice.gov.za/legislation/acts/const11th-2003gg.pdf",
+        "sourceSha256": "d50b4c7732bace1c2faec5ff3cfd5d6ccaf91e1b5fd063923e06fe4ad2d6152e",
         "replayDisposition": "TEXT_MODELLED_COMMENCEMENT_UNRESOLVED",
-        "operativeEffect": "Replaces the provincial name “Northern Province” with “Limpopo”.",
-        "sourceSha256": "d50b4c7732bace1c2faec5ff3cfd5d6ccaf91e1b5fd063923e06fe4ad2d6152e"
+        "operativeEffect": "Replaces the provincial name “Northern Province” with “Limpopo”."
       }
     },
     {
@@ -15994,9 +15994,9 @@
       "effectId": "A11-04",
       "evidence": {
         "sourceUrl": "https://justice.gov.za/legislation/acts/const11th-2003gg.pdf",
+        "sourceSha256": "d50b4c7732bace1c2faec5ff3cfd5d6ccaf91e1b5fd063923e06fe4ad2d6152e",
         "replayDisposition": "TEXT_MODELLED_COMMENCEMENT_UNRESOLVED",
-        "operativeEffect": "Substitutes s 139(1)–(8): ordinary intervention and exceptional dissolution; 14-day notice to the responsible national Cabinet member, provincial legislature and NCOP; 28-day Cabinet-member and 180-day NCOP disapproval/approval controls; immediate dissolution notice and a 14-day effective period subject to being set aside; mandatory intervention for budget/revenue-approval failure; recovery plans for specified financial crises or admitted inability; dissolution under s 139(5)(b) only if the Council cannot or does not approve legislative measures necessary to give effect to the recovery plan; otherwise, provincial assumption of implementation only to the extent the municipality cannot or does not implement it; seven-day notice for subsections (4) and (5); and mandatory national intervention where the province fails to exercise the relevant powers.",
-        "sourceSha256": "d50b4c7732bace1c2faec5ff3cfd5d6ccaf91e1b5fd063923e06fe4ad2d6152e"
+        "operativeEffect": "Substitutes s 139(1)–(8): ordinary intervention and exceptional dissolution; 14-day notice to the responsible national Cabinet member, provincial legislature and NCOP; 28-day Cabinet-member and 180-day NCOP disapproval/approval controls; immediate dissolution notice and a 14-day effective period subject to being set aside; mandatory intervention for budget/revenue-approval failure; recovery plans for specified financial crises or admitted inability; dissolution under s 139(5)(b) only if the Council cannot or does not approve legislative measures necessary to give effect to the recovery plan; otherwise, provincial assumption of implementation only to the extent the municipality cannot or does not implement it; seven-day notice for subsections (4) and (5); and mandatory national intervention where the province fails to exercise the relevant powers."
       }
     },
     {
@@ -16011,9 +16011,9 @@
       "effectId": "A12-01",
       "evidence": {
         "sourceUrl": "https://justice.gov.za/legislation/acts/const12th-2005gg.pdf",
+        "sourceSha256": "9d90bdfa1ccfc42beadfa1342b27e0ce0eeb6df3728601c1b0223785159f051f",
         "replayDisposition": "TEXT_MODELLED_COMMENCEMENT_UNRESOLVED",
-        "operativeEffect": "Substitutes the nine-province list and replaces the former boundary basis with geographical areas comprising the sum of municipal-area map areas identified in Schedule 1A and the Notice listed there. The province list and map-based geographical-area rule commenced on 1 March 2006.",
-        "sourceSha256": "9d90bdfa1ccfc42beadfa1342b27e0ce0eeb6df3728601c1b0223785159f051f"
+        "operativeEffect": "Substitutes the nine-province list and replaces the former boundary basis with geographical areas comprising the sum of municipal-area map areas identified in Schedule 1A and the Notice listed there. The province list and map-based geographical-area rule commenced on 1 March 2006."
       }
     },
     {
@@ -16028,9 +16028,9 @@
       "effectId": "A12-02",
       "evidence": {
         "sourceUrl": "https://justice.gov.za/legislation/acts/const12th-2005gg.pdf",
+        "sourceSha256": "9d90bdfa1ccfc42beadfa1342b27e0ce0eeb6df3728601c1b0223785159f051f",
         "replayDisposition": "TEXT_MODELLED_ACT_TEXT_DATE",
-        "operativeEffect": "Authorises an Act of Parliament to regulate, within a reasonable time, legal, practical and other consequences of constitutional provincial-area redetermination. Such an Act may be enacted and implemented before the constitutional amendment takes effect, but transfers of provincial functions, assets, rights, obligations, duties or liabilities under it may occur only after the amendment takes effect. This subsection commenced on publication, independently of the 1 March 2006 commencement of the remainder of the Act.",
-        "sourceSha256": "9d90bdfa1ccfc42beadfa1342b27e0ce0eeb6df3728601c1b0223785159f051f"
+        "operativeEffect": "Authorises an Act of Parliament to regulate, within a reasonable time, legal, practical and other consequences of constitutional provincial-area redetermination. Such an Act may be enacted and implemented before the constitutional amendment takes effect, but transfers of provincial functions, assets, rights, obligations, duties or liabilities under it may occur only after the amendment takes effect. This subsection commenced on publication, independently of the 1 March 2006 commencement of the remainder of the Act."
       }
     },
     {
@@ -16045,9 +16045,9 @@
       "effectId": "A12-03",
       "evidence": {
         "sourceUrl": "https://justice.gov.za/legislation/acts/const12th-2005gg.pdf",
+        "sourceSha256": "9d90bdfa1ccfc42beadfa1342b27e0ce0eeb6df3728601c1b0223785159f051f",
         "replayDisposition": "TEXT_MODELLED_COMMENCEMENT_UNRESOLVED",
-        "operativeEffect": "Deletes the constitutional authority for a municipal boundary to extend across a provincial boundary, together with the related constitutional framework for such municipalities.",
-        "sourceSha256": "9d90bdfa1ccfc42beadfa1342b27e0ce0eeb6df3728601c1b0223785159f051f"
+        "operativeEffect": "Deletes the constitutional authority for a municipal boundary to extend across a provincial boundary, together with the related constitutional framework for such municipalities."
       }
     },
     {
@@ -16062,9 +16062,9 @@
       "effectId": "A12-04",
       "evidence": {
         "sourceUrl": "https://justice.gov.za/legislation/acts/const12th-2005gg.pdf",
+        "sourceSha256": "9d90bdfa1ccfc42beadfa1342b27e0ce0eeb6df3728601c1b0223785159f051f",
         "replayDisposition": "TEXT_MODELLED_COMMENCEMENT_UNRESOLVED",
-        "operativeEffect": "Deletes the rule that a ward delimited within a municipal boundary determined under former section 155(6A) could not extend across the provincial boundary concerned. The deletion is consequential to the removal of the section 155(6A) interprovincial municipal-boundary mechanism and commenced 1 March 2006.",
-        "sourceSha256": "9d90bdfa1ccfc42beadfa1342b27e0ce0eeb6df3728601c1b0223785159f051f"
+        "operativeEffect": "Deletes the rule that a ward delimited within a municipal boundary determined under former section 155(6A) could not extend across the provincial boundary concerned. The deletion is consequential to the removal of the section 155(6A) interprovincial municipal-boundary mechanism and commenced 1 March 2006."
       }
     },
     {
@@ -16079,9 +16079,9 @@
       "effectId": "A14-01",
       "evidence": {
         "sourceUrl": "https://justice.gov.za/legislation/acts/const14th_2008gg.pdf",
+        "sourceSha256": "810945e0925970ac8928d88d03ec85ca492220d6b12282593c6986ad99948daa",
         "replayDisposition": "TEXT_MODELLED_COMMENCEMENT_UNRESOLVED",
-        "operativeEffect": "Restores the post-election-only NCOP allocation procedure: within 30 days after a provincial election result is declared, the legislature determines the permanent/special delegate split under national legislation and appoints permanent delegates on party nominations. The former paragraph (b) party-composition-change recalculation route is deleted.",
-        "sourceSha256": "810945e0925970ac8928d88d03ec85ca492220d6b12282593c6986ad99948daa"
+        "operativeEffect": "Restores the post-election-only NCOP allocation procedure: within 30 days after a provincial election result is declared, the legislature determines the permanent/special delegate split under national legislation and appoints permanent delegates on party nominations. The former paragraph (b) party-composition-change recalculation route is deleted."
       }
     },
     {
@@ -16096,9 +16096,9 @@
       "effectId": "A14-02",
       "evidence": {
         "sourceUrl": "https://justice.gov.za/legislation/acts/const14th_2008gg.pdf",
+        "sourceSha256": "810945e0925970ac8928d88d03ec85ca492220d6b12282593c6986ad99948daa",
         "replayDisposition": "TEXT_MODELLED_COMMENCEMENT_UNRESOLVED",
-        "operativeEffect": "Removes the alternative expiry of a permanent NCOP delegate's term on the day before replacement appointments under former section 61(2)(b)(ii); the term now expires immediately before the first sitting of the provincial legislature after its next election.",
-        "sourceSha256": "810945e0925970ac8928d88d03ec85ca492220d6b12282593c6986ad99948daa"
+        "operativeEffect": "Removes the alternative expiry of a permanent NCOP delegate's term on the day before replacement appointments under former section 61(2)(b)(ii); the term now expires immediately before the first sitting of the provincial legislature after its next election."
       }
     },
     {
@@ -16113,9 +16113,9 @@
       "effectId": "A14-03",
       "evidence": {
         "sourceUrl": "https://justice.gov.za/legislation/acts/const14th_2008gg.pdf",
+        "sourceSha256": "810945e0925970ac8928d88d03ec85ca492220d6b12282593c6986ad99948daa",
         "replayDisposition": "TEXT_MODELLED_COMMENCEMENT_UNRESOLVED",
-        "operativeEffect": "Deletes the opening qualification 'Subject to Schedule 6A' from the provincial-legislature composition provision.",
-        "sourceSha256": "810945e0925970ac8928d88d03ec85ca492220d6b12282593c6986ad99948daa"
+        "operativeEffect": "Deletes the opening qualification 'Subject to Schedule 6A' from the provincial-legislature composition provision."
       }
     },
     {
@@ -16130,9 +16130,9 @@
       "effectId": "A14-04",
       "evidence": {
         "sourceUrl": "https://justice.gov.za/legislation/acts/const14th_2008gg.pdf",
+        "sourceSha256": "810945e0925970ac8928d88d03ec85ca492220d6b12282593c6986ad99948daa",
         "replayDisposition": "TEXT_MODELLED_COMMENCEMENT_UNRESOLVED",
-        "operativeEffect": "Removes the exception that a provincial legislator did not lose membership on ceasing to belong to the nominating party if the member had changed party in accordance with Schedule 6A.",
-        "sourceSha256": "810945e0925970ac8928d88d03ec85ca492220d6b12282593c6986ad99948daa"
+        "operativeEffect": "Removes the exception that a provincial legislator did not lose membership on ceasing to belong to the nominating party if the member had changed party in accordance with Schedule 6A."
       }
     },
     {
@@ -16147,9 +16147,9 @@
       "effectId": "A15-01",
       "evidence": {
         "sourceUrl": "https://justice.gov.za/legislation/acts/const15th_2008gg.pdf",
+        "sourceSha256": "20fbdcea953b2ba1fc30c5e06a64e6c4d1cd2b5d31e2be41a8480ffa7ebf9445",
         "replayDisposition": "TEXT_MODELLED_COMMENCEMENT_UNRESOLVED",
-        "operativeEffect": "Removes the opening qualification 'Subject to Schedule 6A' from the National Assembly composition provision. The national/provincial Schedule 6A had already been repealed by the Fourteenth Amendment, which commenced on the same date.",
-        "sourceSha256": "20fbdcea953b2ba1fc30c5e06a64e6c4d1cd2b5d31e2be41a8480ffa7ebf9445"
+        "operativeEffect": "Removes the opening qualification 'Subject to Schedule 6A' from the National Assembly composition provision. The national/provincial Schedule 6A had already been repealed by the Fourteenth Amendment, which commenced on the same date."
       }
     },
     {
@@ -16164,9 +16164,9 @@
       "effectId": "A15-02",
       "evidence": {
         "sourceUrl": "https://justice.gov.za/legislation/acts/const15th_2008gg.pdf",
+        "sourceSha256": "20fbdcea953b2ba1fc30c5e06a64e6c4d1cd2b5d31e2be41a8480ffa7ebf9445",
         "replayDisposition": "TEXT_MODELLED_COMMENCEMENT_UNRESOLVED",
-        "operativeEffect": "Removes the exception under which a National Assembly member who ceased to belong to the nominating party did not lose membership if the member had joined another party in accordance with Schedule 6A.",
-        "sourceSha256": "20fbdcea953b2ba1fc30c5e06a64e6c4d1cd2b5d31e2be41a8480ffa7ebf9445"
+        "operativeEffect": "Removes the exception under which a National Assembly member who ceased to belong to the nominating party did not lose membership if the member had joined another party in accordance with Schedule 6A."
       }
     },
     {
@@ -16181,9 +16181,9 @@
       "effectId": "A15-03",
       "evidence": {
         "sourceUrl": "https://justice.gov.za/legislation/acts/const15th_2008gg.pdf",
+        "sourceSha256": "20fbdcea953b2ba1fc30c5e06a64e6c4d1cd2b5d31e2be41a8480ffa7ebf9445",
         "replayDisposition": "TEXT_MODELLED_COMMENCEMENT_UNRESOLVED",
-        "operativeEffect": "Removes the opening qualification 'Subject to Schedule 6A' from the Municipal Council composition provision. The Act's enacted wording is retained exactly; the municipal schedule had been renumbered Schedule 6B by the Tenth Amendment.",
-        "sourceSha256": "20fbdcea953b2ba1fc30c5e06a64e6c4d1cd2b5d31e2be41a8480ffa7ebf9445"
+        "operativeEffect": "Removes the opening qualification 'Subject to Schedule 6A' from the Municipal Council composition provision. The Act's enacted wording is retained exactly; the municipal schedule had been renumbered Schedule 6B by the Tenth Amendment."
       }
     },
     {
@@ -16198,9 +16198,9 @@
       "effectId": "A15-04",
       "evidence": {
         "sourceUrl": "https://justice.gov.za/legislation/acts/const15th_2008gg.pdf",
+        "sourceSha256": "20fbdcea953b2ba1fc30c5e06a64e6c4d1cd2b5d31e2be41a8480ffa7ebf9445",
         "replayDisposition": "TEXT_MODELLED_COMMENCEMENT_UNRESOLVED",
-        "operativeEffect": "Adds the constitutional rule that vacancies in a Municipal Council must be filled in terms of national legislation.",
-        "sourceSha256": "20fbdcea953b2ba1fc30c5e06a64e6c4d1cd2b5d31e2be41a8480ffa7ebf9445"
+        "operativeEffect": "Adds the constitutional rule that vacancies in a Municipal Council must be filled in terms of national legislation."
       }
     },
     {
@@ -16215,9 +16215,9 @@
       "effectId": "A17-01",
       "evidence": {
         "sourceUrl": "https://justice.gov.za/legislation/acts/const17th_2013gg36128no72.pdf",
+        "sourceSha256": "efc498c4df4fdf1af200d96bcb0d72422c6c71068e3ff6ec7a90ece9edef52d1",
         "replayDisposition": "TEXT_MODELLED_COMMENCEMENT_UNRESOLVED",
-        "operativeEffect": "Makes the Chief Justice head of the judiciary, responsible for establishing and monitoring norms and standards for judicial functions of all courts.",
-        "sourceSha256": "efc498c4df4fdf1af200d96bcb0d72422c6c71068e3ff6ec7a90ece9edef52d1"
+        "operativeEffect": "Makes the Chief Justice head of the judiciary, responsible for establishing and monitoring norms and standards for judicial functions of all courts."
       }
     },
     {
@@ -16232,9 +16232,9 @@
       "effectId": "A17-02",
       "evidence": {
         "sourceUrl": "https://justice.gov.za/legislation/acts/const17th_2013gg36128no72.pdf",
+        "sourceSha256": "efc498c4df4fdf1af200d96bcb0d72422c6c71068e3ff6ec7a90ece9edef52d1",
         "replayDisposition": "TEXT_MODELLED_COMMENCEMENT_UNRESOLVED",
-        "operativeEffect": "Recasts the court-system references around the High Court of South Africa and permits a statutory high court of appeal for courts of similar status.",
-        "sourceSha256": "efc498c4df4fdf1af200d96bcb0d72422c6c71068e3ff6ec7a90ece9edef52d1"
+        "operativeEffect": "Recasts the court-system references around the High Court of South Africa and permits a statutory high court of appeal for courts of similar status."
       }
     },
     {
@@ -16249,9 +16249,9 @@
       "effectId": "A17-03",
       "evidence": {
         "sourceUrl": "https://justice.gov.za/legislation/acts/const17th_2013gg36128no72.pdf",
+        "sourceSha256": "efc498c4df4fdf1af200d96bcb0d72422c6c71068e3ff6ec7a90ece9edef52d1",
         "replayDisposition": "TEXT_MODELLED_COMMENCEMENT_UNRESOLVED",
-        "operativeEffect": "Makes the Constitutional Court the highest court of the Republic and permits it to decide constitutional matters and other matters on leave where an arguable point of law of general public importance warrants consideration.",
-        "sourceSha256": "efc498c4df4fdf1af200d96bcb0d72422c6c71068e3ff6ec7a90ece9edef52d1"
+        "operativeEffect": "Makes the Constitutional Court the highest court of the Republic and permits it to decide constitutional matters and other matters on leave where an arguable point of law of general public importance warrants consideration."
       }
     },
     {
@@ -16266,9 +16266,9 @@
       "effectId": "A17-04",
       "evidence": {
         "sourceUrl": "https://justice.gov.za/legislation/acts/const17th_2013gg36128no72.pdf",
+        "sourceSha256": "efc498c4df4fdf1af200d96bcb0d72422c6c71068e3ff6ec7a90ece9edef52d1",
         "replayDisposition": "TEXT_MODELLED_COMMENCEMENT_UNRESOLVED",
-        "operativeEffect": "Confirms the Constitutional Court's final decision on constitutional validity of Acts of Parliament, provincial Acts and presidential conduct, and requires its confirmation before specified invalidity orders take effect.",
-        "sourceSha256": "efc498c4df4fdf1af200d96bcb0d72422c6c71068e3ff6ec7a90ece9edef52d1"
+        "operativeEffect": "Confirms the Constitutional Court's final decision on constitutional validity of Acts of Parliament, provincial Acts and presidential conduct, and requires its confirmation before specified invalidity orders take effect."
       }
     },
     {
@@ -16283,9 +16283,9 @@
       "effectId": "A17-05",
       "evidence": {
         "sourceUrl": "https://justice.gov.za/legislation/acts/const17th_2013gg36128no72.pdf",
+        "sourceSha256": "efc498c4df4fdf1af200d96bcb0d72422c6c71068e3ff6ec7a90ece9edef52d1",
         "replayDisposition": "TEXT_MODELLED_COMMENCEMENT_UNRESOLVED",
-        "operativeEffect": "Reframes the Supreme Court of Appeal's jurisdiction around appeals from the High Court of South Africa or similar-status courts, subject to the statutory labour and competition qualification, and statutory referrals.",
-        "sourceSha256": "efc498c4df4fdf1af200d96bcb0d72422c6c71068e3ff6ec7a90ece9edef52d1"
+        "operativeEffect": "Reframes the Supreme Court of Appeal's jurisdiction around appeals from the High Court of South Africa or similar-status courts, subject to the statutory labour and competition qualification, and statutory referrals."
       }
     },
     {
@@ -16300,9 +16300,9 @@
       "effectId": "A17-06",
       "evidence": {
         "sourceUrl": "https://justice.gov.za/legislation/acts/const17th_2013gg36128no72.pdf",
+        "sourceSha256": "efc498c4df4fdf1af200d96bcb0d72422c6c71068e3ff6ec7a90ece9edef52d1",
         "replayDisposition": "TEXT_MODELLED_COMMENCEMENT_UNRESOLVED",
-        "operativeEffect": "Creates the single High Court of South Africa constitutional formulation, with Divisions, seats and jurisdictional allocation determined by national legislation.",
-        "sourceSha256": "efc498c4df4fdf1af200d96bcb0d72422c6c71068e3ff6ec7a90ece9edef52d1"
+        "operativeEffect": "Creates the single High Court of South Africa constitutional formulation, with Divisions, seats and jurisdictional allocation determined by national legislation."
       }
     },
     {
@@ -16317,9 +16317,9 @@
       "effectId": "A17-07",
       "evidence": {
         "sourceUrl": "https://justice.gov.za/legislation/acts/const17th_2013gg36128no72.pdf",
+        "sourceSha256": "efc498c4df4fdf1af200d96bcb0d72422c6c71068e3ff6ec7a90ece9edef52d1",
         "replayDisposition": "TEXT_MODELLED_COMMENCEMENT_UNRESOLVED",
-        "operativeEffect": "Provides that courts other than those in sections 167–169 may decide matters assigned by national legislation, while lower-status courts may not rule on legislative or presidential-conduct constitutionality.",
-        "sourceSha256": "efc498c4df4fdf1af200d96bcb0d72422c6c71068e3ff6ec7a90ece9edef52d1"
+        "operativeEffect": "Provides that courts other than those in sections 167–169 may decide matters assigned by national legislation, while lower-status courts may not rule on legislative or presidential-conduct constitutionality."
       }
     },
     {
@@ -16334,9 +16334,9 @@
       "effectId": "A17-08",
       "evidence": {
         "sourceUrl": "https://justice.gov.za/legislation/acts/const17th_2013gg36128no72.pdf",
+        "sourceSha256": "efc498c4df4fdf1af200d96bcb0d72422c6c71068e3ff6ec7a90ece9edef52d1",
         "replayDisposition": "TEXT_MODELLED_COMMENCEMENT_UNRESOLVED",
-        "operativeEffect": "Expressly includes the High Court of South Africa and similar-status courts among courts that may make specified constitutional-validity orders, which require Constitutional Court confirmation.",
-        "sourceSha256": "efc498c4df4fdf1af200d96bcb0d72422c6c71068e3ff6ec7a90ece9edef52d1"
+        "operativeEffect": "Expressly includes the High Court of South Africa and similar-status courts among courts that may make specified constitutional-validity orders, which require Constitutional Court confirmation."
       }
     },
     {
@@ -16351,9 +16351,9 @@
       "effectId": "A17-09",
       "evidence": {
         "sourceUrl": "https://justice.gov.za/legislation/acts/const17th_2013gg36128no72.pdf",
+        "sourceSha256": "efc498c4df4fdf1af200d96bcb0d72422c6c71068e3ff6ec7a90ece9edef52d1",
         "replayDisposition": "TEXT_MODELLED_COMMENCEMENT_UNRESOLVED",
-        "operativeEffect": "Confers inherent power to protect and regulate process and develop common law, in the interests of justice, on the Constitutional Court, Supreme Court of Appeal and High Court of South Africa.",
-        "sourceSha256": "efc498c4df4fdf1af200d96bcb0d72422c6c71068e3ff6ec7a90ece9edef52d1"
+        "operativeEffect": "Confers inherent power to protect and regulate process and develop common law, in the interests of justice, on the Constitutional Court, Supreme Court of Appeal and High Court of South Africa."
       }
     },
     {
@@ -16368,9 +16368,9 @@
       "effectId": "A17-10",
       "evidence": {
         "sourceUrl": "https://justice.gov.za/legislation/acts/const17th_2013gg36128no72.pdf",
+        "sourceSha256": "efc498c4df4fdf1af200d96bcb0d72422c6c71068e3ff6ec7a90ece9edef52d1",
         "replayDisposition": "TEXT_MODELLED_COMMENCEMENT_UNRESOLVED",
-        "operativeEffect": "Regulates acting appointments, including acting Deputy Chief Justice and Constitutional Court judges, requiring vacancy or absence and prescribed recommendation/concurrence; other acting judges are appointed by the justice Cabinet member after consultation with the court's senior judge.",
-        "sourceSha256": "efc498c4df4fdf1af200d96bcb0d72422c6c71068e3ff6ec7a90ece9edef52d1"
+        "operativeEffect": "Regulates acting appointments, including acting Deputy Chief Justice and Constitutional Court judges, requiring vacancy or absence and prescribed recommendation/concurrence; other acting judges are appointed by the justice Cabinet member after consultation with the court's senior judge."
       }
     },
     {
@@ -16385,9 +16385,9 @@
       "effectId": "A17-11",
       "evidence": {
         "sourceUrl": "https://justice.gov.za/legislation/acts/const17th_2013gg36128no72.pdf",
+        "sourceSha256": "efc498c4df4fdf1af200d96bcb0d72422c6c71068e3ff6ec7a90ece9edef52d1",
         "replayDisposition": "TEXT_MODELLED_COMMENCEMENT_UNRESOLVED",
-        "operativeEffect": "For Judicial Service Commission matters relating to a specific High Court Division, identifies that Division's Judge President and the Premier of the province concerned, or their designated alternates.",
-        "sourceSha256": "efc498c4df4fdf1af200d96bcb0d72422c6c71068e3ff6ec7a90ece9edef52d1"
+        "operativeEffect": "For Judicial Service Commission matters relating to a specific High Court Division, identifies that Division's Judge President and the Premier of the province concerned, or their designated alternates."
       }
     },
     {
@@ -16402,9 +16402,9 @@
       "effectId": "A18-01",
       "evidence": {
         "sourceUrl": "https://justice.gov.za/constitution/docs/2023-003-Constitution18thAmendment-gg49041-GoN3730-27Jul2023.pdf",
+        "sourceSha256": "01d0d7d9d04f23676b85aeab424824b0b337eac97015aa2744ea5118c7f24f44",
         "replayDisposition": "TEXT_MODELLED_COMMENCEMENT_UNRESOLVED",
-        "operativeEffect": "Substitutes the official-language list to include South African Sign Language as one of the Republic's twelve official languages.",
-        "sourceSha256": "01d0d7d9d04f23676b85aeab424824b0b337eac97015aa2744ea5118c7f24f44"
+        "operativeEffect": "Substitutes the official-language list to include South African Sign Language as one of the Republic's twelve official languages."
       }
     },
     {
@@ -16419,9 +16419,9 @@
       "effectId": "A18-02",
       "evidence": {
         "sourceUrl": "https://justice.gov.za/constitution/docs/2023-003-Constitution18thAmendment-gg49041-GoN3730-27Jul2023.pdf",
+        "sourceSha256": "01d0d7d9d04f23676b85aeab424824b0b337eac97015aa2744ea5118c7f24f44",
         "replayDisposition": "TEXT_MODELLED_COMMENCEMENT_UNRESOLVED",
-        "operativeEffect": "Substitutes section 6(5)(a): the Pan South African Language Board must promote and create conditions for development and use of all official languages and the Khoi, Nama and San languages; the former separate sign-language limb is removed because South African Sign Language is now included among official languages.",
-        "sourceSha256": "01d0d7d9d04f23676b85aeab424824b0b337eac97015aa2744ea5118c7f24f44"
+        "operativeEffect": "Substitutes section 6(5)(a): the Pan South African Language Board must promote and create conditions for development and use of all official languages and the Khoi, Nama and San languages; the former separate sign-language limb is removed because South African Sign Language is now included among official languages."
       }
     }
   ],
@@ -16441,9 +16441,16 @@
       "id": "A01",
       "instrumentId": "A01",
       "title": "Constitution First Amendment Act",
+      "actNumber": "35",
       "year": "1997",
+      "gazetteNumber": "18240",
       "gazetteDate": "1997-08-29",
       "sourceUrl": "https://justice.gov.za/legislation/acts/1997-035.pdf",
+      "sourceSha256": "895a3d9bff6e7af1cbab432a3eeaee8c057cf52a9b1974c3be7de8422121d281",
+      "sourceVerification": "OFFICIAL_DOJ_INDEX_LINK_AND_PDF_IDENTITY_CHECKED",
+      "shaStatus": "SHA256_VERIFIED_2026-12-23",
+      "commencementSource": null,
+      "manifestCommencementStatus": "ACT_TEXT_EXPLICIT_DEEMED_DATE",
       "commencementDate": "1997-02-04",
       "commencementStatus": "date_stated_or_deemed_in_replay",
       "affectedSections": [
@@ -16508,22 +16515,22 @@
           "effectiveDate": "1997-02-04",
           "commencementStatus": "date_recorded_in_amendment_replay"
         }
-      ],
-      "actNumber": "35",
-      "gazetteNumber": "18240",
-      "sourceSha256": "895a3d9bff6e7af1cbab432a3eeaee8c057cf52a9b1974c3be7de8422121d281",
-      "sourceVerification": "OFFICIAL_DOJ_INDEX_LINK_AND_PDF_IDENTITY_CHECKED",
-      "shaStatus": "SHA256_VERIFIED_2026-12-23",
-      "commencementSource": null,
-      "manifestCommencementStatus": "ACT_TEXT_EXPLICIT_DEEMED_DATE"
+      ]
     },
     {
       "id": "A02",
       "instrumentId": "A02",
       "title": "Constitution Second Amendment Act",
+      "actNumber": "65",
       "year": "1998",
+      "gazetteNumber": "19321",
       "gazetteDate": "1998-10-07",
       "sourceUrl": "https://justice.gov.za/legislation/acts/1998-065.pdf",
+      "sourceSha256": "e5fce0fd428e11228469378ce0c5be770524acacb227ca839415d12803ca6365",
+      "sourceVerification": "OFFICIAL_DOJ_INDEX_LINK_AND_PDF_IDENTITY_CHECKED",
+      "shaStatus": "SHA256_VERIFIED_2026-12-23",
+      "commencementSource": null,
+      "manifestCommencementStatus": "UNRESOLVED_NO_ACT_TEXT_DATE",
       "commencementDate": null,
       "commencementStatus": "unresolved_from_in_scope_source",
       "affectedSections": [
@@ -16666,22 +16673,22 @@
           "effectiveDate": null,
           "commencementStatus": "unresolved_from_in_scope_source"
         }
-      ],
-      "actNumber": "65",
-      "gazetteNumber": "19321",
-      "sourceSha256": "e5fce0fd428e11228469378ce0c5be770524acacb227ca839415d12803ca6365",
-      "sourceVerification": "OFFICIAL_DOJ_INDEX_LINK_AND_PDF_IDENTITY_CHECKED",
-      "shaStatus": "SHA256_VERIFIED_2026-12-23",
-      "commencementSource": null,
-      "manifestCommencementStatus": "UNRESOLVED_NO_ACT_TEXT_DATE"
+      ]
     },
     {
       "id": "A03",
       "instrumentId": "A03",
       "title": "Constitution Third Amendment Act",
+      "actNumber": "87",
       "year": "1998",
+      "gazetteNumber": "19411",
       "gazetteDate": "1998-10-30",
       "sourceUrl": "https://justice.gov.za/legislation/acts/1998-087.pdf",
+      "sourceSha256": "69dc549dba6292702b25386f76d6ae2520d81fce922c95e51ac695aa1c887377",
+      "sourceVerification": "OFFICIAL_DOJ_INDEX_LINK_AND_PDF_IDENTITY_CHECKED",
+      "shaStatus": "SHA256_VERIFIED_2026-12-23",
+      "commencementSource": null,
+      "manifestCommencementStatus": "UNRESOLVED_NO_ACT_TEXT_DATE",
       "commencementDate": null,
       "commencementStatus": "unresolved_from_in_scope_source",
       "affectedSections": [
@@ -16747,22 +16754,22 @@
           "effectiveDate": null,
           "commencementStatus": "unresolved_from_in_scope_source"
         }
-      ],
-      "actNumber": "87",
-      "gazetteNumber": "19411",
-      "sourceSha256": "69dc549dba6292702b25386f76d6ae2520d81fce922c95e51ac695aa1c887377",
-      "sourceVerification": "OFFICIAL_DOJ_INDEX_LINK_AND_PDF_IDENTITY_CHECKED",
-      "shaStatus": "SHA256_VERIFIED_2026-12-23",
-      "commencementSource": null,
-      "manifestCommencementStatus": "UNRESOLVED_NO_ACT_TEXT_DATE"
+      ]
     },
     {
       "id": "A04",
       "instrumentId": "A04",
       "title": "Constitution Fourth Amendment Act",
+      "actNumber": "3",
       "year": "1999",
+      "gazetteNumber": "19862",
       "gazetteDate": "1999-03-19",
       "sourceUrl": "https://www.gov.za/sites/default/files/a3-99.pdf",
+      "sourceSha256": "053bfff0c080a2425b47b1b0e1d3acb9ad18ffab318698450e6c40ca7970cc78",
+      "sourceVerification": "OFFICIAL_GOVZA_GAZETTE_PDF_OPENED_AND_DOCUMENT_IDENTITY_VERIFIED",
+      "shaStatus": "SHA256_VERIFIED_2026-12-23",
+      "commencementSource": null,
+      "manifestCommencementStatus": "UNRESOLVED_NO_ACT_TEXT_DATE",
       "commencementDate": null,
       "commencementStatus": "unresolved_from_in_scope_source",
       "affectedSections": [
@@ -16808,22 +16815,22 @@
           "effectiveDate": null,
           "commencementStatus": "unresolved_from_in_scope_source"
         }
-      ],
-      "actNumber": "3",
-      "gazetteNumber": "19862",
-      "sourceSha256": "053bfff0c080a2425b47b1b0e1d3acb9ad18ffab318698450e6c40ca7970cc78",
-      "sourceVerification": "OFFICIAL_GOVZA_GAZETTE_PDF_OPENED_AND_DOCUMENT_IDENTITY_VERIFIED",
-      "shaStatus": "SHA256_VERIFIED_2026-12-23",
-      "commencementSource": null,
-      "manifestCommencementStatus": "UNRESOLVED_NO_ACT_TEXT_DATE"
+      ]
     },
     {
       "id": "A05",
       "instrumentId": "A05",
       "title": "Constitution Fifth Amendment Act",
+      "actNumber": "2",
       "year": "1999",
+      "gazetteNumber": "19861",
       "gazetteDate": "1999-03-19",
       "sourceUrl": "https://www.gov.za/sites/default/files/a2-99.pdf",
+      "sourceSha256": "2291838febfb30c46afd38e22df57ca1e8fdb1314b3f9a5b6e1387c54945ec1e",
+      "sourceVerification": "OFFICIAL_GOVZA_GAZETTE_PDF_OPENED_AND_DOCUMENT_IDENTITY_VERIFIED",
+      "shaStatus": "SHA256_VERIFIED_2026-12-23",
+      "commencementSource": null,
+      "manifestCommencementStatus": "UNRESOLVED_NO_ACT_TEXT_DATE",
       "commencementDate": null,
       "commencementStatus": "unresolved_from_in_scope_source",
       "affectedSections": [
@@ -16870,22 +16877,22 @@
           "effectiveDate": null,
           "commencementStatus": "unresolved_from_in_scope_source"
         }
-      ],
-      "actNumber": "2",
-      "gazetteNumber": "19861",
-      "sourceSha256": "2291838febfb30c46afd38e22df57ca1e8fdb1314b3f9a5b6e1387c54945ec1e",
-      "sourceVerification": "OFFICIAL_GOVZA_GAZETTE_PDF_OPENED_AND_DOCUMENT_IDENTITY_VERIFIED",
-      "shaStatus": "SHA256_VERIFIED_2026-12-23",
-      "commencementSource": null,
-      "manifestCommencementStatus": "UNRESOLVED_NO_ACT_TEXT_DATE"
+      ]
     },
     {
       "id": "A06",
       "instrumentId": "A06",
       "title": "Constitution Sixth Amendment Act",
+      "actNumber": "34",
       "year": "2001",
+      "gazetteNumber": "22853",
       "gazetteDate": "2001-11-21",
       "sourceUrl": "https://justice.gov.za/legislation/acts/const6th-2001gg.pdf",
+      "sourceSha256": "e0a2d07fce9df19d872882aecac1989c196058c705c0943a1a882f0cd1552db6",
+      "sourceVerification": "OFFICIAL_DOJ_INDEX_LINK_AND_PDF_IDENTITY_CHECKED",
+      "shaStatus": "SHA256_VERIFIED_2026-12-23",
+      "commencementSource": null,
+      "manifestCommencementStatus": "UNRESOLVED_NO_ACT_TEXT_DATE",
       "commencementDate": null,
       "commencementStatus": "unresolved_from_in_scope_source",
       "affectedSections": [
@@ -17289,22 +17296,22 @@
           "effectiveDate": null,
           "commencementStatus": "unresolved_from_in_scope_source"
         }
-      ],
-      "actNumber": "34",
-      "gazetteNumber": "22853",
-      "sourceSha256": "e0a2d07fce9df19d872882aecac1989c196058c705c0943a1a882f0cd1552db6",
-      "sourceVerification": "OFFICIAL_DOJ_INDEX_LINK_AND_PDF_IDENTITY_CHECKED",
-      "shaStatus": "SHA256_VERIFIED_2026-12-23",
-      "commencementSource": null,
-      "manifestCommencementStatus": "UNRESOLVED_NO_ACT_TEXT_DATE"
+      ]
     },
     {
       "id": "A07",
       "instrumentId": "A07",
       "title": "Constitution Seventh Amendment Act",
+      "actNumber": "61",
       "year": "2001",
+      "gazetteNumber": "22932",
       "gazetteDate": "2001-12-14",
       "sourceUrl": "https://justice.gov.za/legislation/acts/const7th-2001gg.pdf",
+      "sourceSha256": "d4f7412d8ba31ab80bdf686b8dbd8ef0fd477b55da9f8741038e65b293c3908c",
+      "sourceVerification": "OFFICIAL_DOJ_INDEX_LINK_AND_PDF_IDENTITY_CHECKED",
+      "shaStatus": "SHA256_VERIFIED_2026-12-23",
+      "commencementSource": null,
+      "manifestCommencementStatus": "UNRESOLVED_EXTERNAL_COMMENCEMENT_EXCLUDED",
       "commencementDate": null,
       "commencementStatus": "unresolved_from_in_scope_source",
       "affectedSections": [
@@ -17511,22 +17518,22 @@
           "effectiveDate": null,
           "commencementStatus": "unresolved_from_in_scope_source"
         }
-      ],
-      "actNumber": "61",
-      "gazetteNumber": "22932",
-      "sourceSha256": "d4f7412d8ba31ab80bdf686b8dbd8ef0fd477b55da9f8741038e65b293c3908c",
-      "sourceVerification": "OFFICIAL_DOJ_INDEX_LINK_AND_PDF_IDENTITY_CHECKED",
-      "shaStatus": "SHA256_VERIFIED_2026-12-23",
-      "commencementSource": null,
-      "manifestCommencementStatus": "UNRESOLVED_EXTERNAL_COMMENCEMENT_EXCLUDED"
+      ]
     },
     {
       "id": "A08",
       "instrumentId": "A08",
       "title": "Constitution Eighth Amendment Act",
+      "actNumber": "18",
       "year": "2002",
+      "gazetteNumber": "23542",
       "gazetteDate": "2002-06-20",
       "sourceUrl": "https://justice.gov.za/legislation/acts/const8th-2002gg.pdf",
+      "sourceSha256": "4608158ff0c3c3d6dae8c8c811974f2dfe52e64f0e7fa99f87ca3925001aa548",
+      "sourceVerification": "OFFICIAL_DOJ_INDEX_LINK_AND_PDF_IDENTITY_CHECKED",
+      "shaStatus": "SHA256_VERIFIED_2026-12-23",
+      "commencementSource": null,
+      "manifestCommencementStatus": "UNRESOLVED_NO_ACT_TEXT_DATE",
       "commencementDate": null,
       "commencementStatus": "unresolved_from_in_scope_source",
       "affectedSections": [
@@ -17667,22 +17674,22 @@
           "effectiveDate": null,
           "commencementStatus": "unresolved_from_in_scope_source"
         }
-      ],
-      "actNumber": "18",
-      "gazetteNumber": "23542",
-      "sourceSha256": "4608158ff0c3c3d6dae8c8c811974f2dfe52e64f0e7fa99f87ca3925001aa548",
-      "sourceVerification": "OFFICIAL_DOJ_INDEX_LINK_AND_PDF_IDENTITY_CHECKED",
-      "shaStatus": "SHA256_VERIFIED_2026-12-23",
-      "commencementSource": null,
-      "manifestCommencementStatus": "UNRESOLVED_NO_ACT_TEXT_DATE"
+      ]
     },
     {
       "id": "A09",
       "instrumentId": "A09",
       "title": "Constitution Ninth Amendment Act",
+      "actNumber": "21",
       "year": "2002",
+      "gazetteNumber": "23544",
       "gazetteDate": "2002-06-20",
       "sourceUrl": "https://justice.gov.za/legislation/acts/const9th-2002gg.pdf",
+      "sourceSha256": "97e63f2377f258b0ad29f7cb853987d2bdd1e91d2d4d9fcf82d4eac881d42d94",
+      "sourceVerification": "OFFICIAL_DOJ_INDEX_LINK_AND_PDF_IDENTITY_CHECKED",
+      "shaStatus": "SHA256_VERIFIED_2026-12-23",
+      "commencementSource": null,
+      "manifestCommencementStatus": "UNRESOLVED_NO_ACT_TEXT_DATE",
       "commencementDate": null,
       "commencementStatus": "unresolved_from_in_scope_source",
       "affectedSections": [
@@ -17748,22 +17755,22 @@
           "effectiveDate": null,
           "commencementStatus": "unresolved_from_in_scope_source"
         }
-      ],
-      "actNumber": "21",
-      "gazetteNumber": "23544",
-      "sourceSha256": "97e63f2377f258b0ad29f7cb853987d2bdd1e91d2d4d9fcf82d4eac881d42d94",
-      "sourceVerification": "OFFICIAL_DOJ_INDEX_LINK_AND_PDF_IDENTITY_CHECKED",
-      "shaStatus": "SHA256_VERIFIED_2026-12-23",
-      "commencementSource": null,
-      "manifestCommencementStatus": "UNRESOLVED_NO_ACT_TEXT_DATE"
+      ]
     },
     {
       "id": "A10",
       "instrumentId": "A10",
       "title": "Constitution Tenth Amendment Act",
+      "actNumber": "2",
       "year": "2003",
+      "gazetteNumber": "24597",
       "gazetteDate": "2003-03-19",
       "sourceUrl": "https://justice.gov.za/legislation/acts/const10th-2003gg.pdf",
+      "sourceSha256": "7943619b9ef76c733aa94a4d6875dd486952c3d7046126b0c5784ac585a8ffc2",
+      "sourceVerification": "OFFICIAL_DOJ_INDEX_LINK_AND_PDF_IDENTITY_CHECKED",
+      "shaStatus": "SHA256_VERIFIED_2026-12-23",
+      "commencementSource": null,
+      "manifestCommencementStatus": "UNRESOLVED_EXTERNAL_COMMENCEMENT_EXCLUDED",
       "commencementDate": null,
       "commencementStatus": "unresolved_from_in_scope_source",
       "affectedSections": [],
@@ -17883,22 +17890,22 @@
           "effectiveDate": null,
           "commencementStatus": "unresolved_from_in_scope_source"
         }
-      ],
-      "actNumber": "2",
-      "gazetteNumber": "24597",
-      "sourceSha256": "7943619b9ef76c733aa94a4d6875dd486952c3d7046126b0c5784ac585a8ffc2",
-      "sourceVerification": "OFFICIAL_DOJ_INDEX_LINK_AND_PDF_IDENTITY_CHECKED",
-      "shaStatus": "SHA256_VERIFIED_2026-12-23",
-      "commencementSource": null,
-      "manifestCommencementStatus": "UNRESOLVED_EXTERNAL_COMMENCEMENT_EXCLUDED"
+      ]
     },
     {
       "id": "A11",
       "instrumentId": "A11",
       "title": "Constitution Eleventh Amendment Act",
+      "actNumber": "3",
       "year": "2003",
+      "gazetteNumber": "24744",
       "gazetteDate": "2003-04-11",
       "sourceUrl": "https://justice.gov.za/legislation/acts/const11th-2003gg.pdf",
+      "sourceSha256": "d50b4c7732bace1c2faec5ff3cfd5d6ccaf91e1b5fd063923e06fe4ad2d6152e",
+      "sourceVerification": "OFFICIAL_DOJ_INDEX_LINK_AND_PDF_IDENTITY_CHECKED",
+      "shaStatus": "SHA256_VERIFIED_2026-12-23",
+      "commencementSource": null,
+      "manifestCommencementStatus": "UNRESOLVED_EXTERNAL_COMMENCEMENT_EXCLUDED",
       "commencementDate": null,
       "commencementStatus": "unresolved_from_in_scope_source",
       "affectedSections": [
@@ -17985,22 +17992,22 @@
           "effectiveDate": null,
           "commencementStatus": "unresolved_from_in_scope_source"
         }
-      ],
-      "actNumber": "3",
-      "gazetteNumber": "24744",
-      "sourceSha256": "d50b4c7732bace1c2faec5ff3cfd5d6ccaf91e1b5fd063923e06fe4ad2d6152e",
-      "sourceVerification": "OFFICIAL_DOJ_INDEX_LINK_AND_PDF_IDENTITY_CHECKED",
-      "shaStatus": "SHA256_VERIFIED_2026-12-23",
-      "commencementSource": null,
-      "manifestCommencementStatus": "UNRESOLVED_EXTERNAL_COMMENCEMENT_EXCLUDED"
+      ]
     },
     {
       "id": "A12",
       "instrumentId": "A12",
       "title": "Constitution Twelfth Amendment Act",
+      "actNumber": "",
       "year": "2005",
+      "gazetteNumber": "28364",
       "gazetteDate": "2005-12-23",
       "sourceUrl": "https://justice.gov.za/legislation/acts/const12th-2005gg.pdf",
+      "sourceSha256": "9d90bdfa1ccfc42beadfa1342b27e0ce0eeb6df3728601c1b0223785159f051f",
+      "sourceVerification": "OFFICIAL_DOJ_INDEX_LINK_AND_PDF_IDENTITY_CHECKED",
+      "shaStatus": "SHA256_VERIFIED_2026-12-23",
+      "commencementSource": null,
+      "manifestCommencementStatus": "TEXTUAL_SPLIT; REMAINDER_UNRESOLVED",
       "commencementDate": null,
       "commencementStatus": "unresolved_from_in_scope_source",
       "affectedSections": [
@@ -18105,22 +18112,22 @@
           "effectiveDate": null,
           "commencementStatus": "unresolved_from_in_scope_source"
         }
-      ],
-      "actNumber": "",
-      "gazetteNumber": "28364",
-      "sourceSha256": "9d90bdfa1ccfc42beadfa1342b27e0ce0eeb6df3728601c1b0223785159f051f",
-      "sourceVerification": "OFFICIAL_DOJ_INDEX_LINK_AND_PDF_IDENTITY_CHECKED",
-      "shaStatus": "SHA256_VERIFIED_2026-12-23",
-      "commencementSource": null,
-      "manifestCommencementStatus": "TEXTUAL_SPLIT; REMAINDER_UNRESOLVED"
+      ]
     },
     {
       "id": "A13",
       "instrumentId": "A13",
       "title": "Constitution Thirteenth Amendment Act",
+      "actNumber": "23",
       "year": "2007",
+      "gazetteNumber": "30597",
       "gazetteDate": "2007-12-14",
       "sourceUrl": "https://justice.gov.za/legislation/acts/const13th-2007gg.pdf",
+      "sourceSha256": "22e42080a15ab2eb38d5139dae3ad6f8d72c3fb20834c5607f763637d9b8b72a",
+      "sourceVerification": "OFFICIAL_DOJ_INDEX_LINK_AND_PDF_IDENTITY_CHECKED",
+      "shaStatus": "SHA256_VERIFIED_2026-12-23",
+      "commencementSource": null,
+      "manifestCommencementStatus": "UNRESOLVED_NO_ACT_TEXT_DATE",
       "commencementDate": null,
       "commencementStatus": "unresolved_from_in_scope_source",
       "affectedSections": [],
@@ -18164,22 +18171,22 @@
           "effectiveDate": null,
           "commencementStatus": "unresolved_from_in_scope_source"
         }
-      ],
-      "actNumber": "23",
-      "gazetteNumber": "30597",
-      "sourceSha256": "22e42080a15ab2eb38d5139dae3ad6f8d72c3fb20834c5607f763637d9b8b72a",
-      "sourceVerification": "OFFICIAL_DOJ_INDEX_LINK_AND_PDF_IDENTITY_CHECKED",
-      "shaStatus": "SHA256_VERIFIED_2026-12-23",
-      "commencementSource": null,
-      "manifestCommencementStatus": "UNRESOLVED_NO_ACT_TEXT_DATE"
+      ]
     },
     {
       "id": "A14",
       "instrumentId": "A14",
       "title": "Constitution Fourteenth Amendment Act",
+      "actNumber": "",
       "year": "2008",
+      "gazetteNumber": "31791",
       "gazetteDate": "2009-01-09",
       "sourceUrl": "https://justice.gov.za/legislation/acts/const14th_2008gg.pdf",
+      "sourceSha256": "810945e0925970ac8928d88d03ec85ca492220d6b12282593c6986ad99948daa",
+      "sourceVerification": "OFFICIAL_DOJ_INDEX_LINK_AND_PDF_IDENTITY_CHECKED",
+      "shaStatus": "SHA256_VERIFIED_2026-12-23",
+      "commencementSource": null,
+      "manifestCommencementStatus": "UNRESOLVED_EXTERNAL_COMMENCEMENT_EXCLUDED",
       "commencementDate": null,
       "commencementStatus": "unresolved_from_in_scope_source",
       "affectedSections": [
@@ -18323,22 +18330,22 @@
           "effectiveDate": null,
           "commencementStatus": "unresolved_from_in_scope_source"
         }
-      ],
-      "actNumber": "",
-      "gazetteNumber": "31791",
-      "sourceSha256": "810945e0925970ac8928d88d03ec85ca492220d6b12282593c6986ad99948daa",
-      "sourceVerification": "OFFICIAL_DOJ_INDEX_LINK_AND_PDF_IDENTITY_CHECKED",
-      "shaStatus": "SHA256_VERIFIED_2026-12-23",
-      "commencementSource": null,
-      "manifestCommencementStatus": "UNRESOLVED_EXTERNAL_COMMENCEMENT_EXCLUDED"
+      ]
     },
     {
       "id": "A15",
       "instrumentId": "A15",
       "title": "Constitution Fifteenth Amendment Act",
+      "actNumber": "",
       "year": "2008",
+      "gazetteNumber": "31792",
       "gazetteDate": "2009-01-09",
       "sourceUrl": "https://justice.gov.za/legislation/acts/const15th_2008gg.pdf",
+      "sourceSha256": "20fbdcea953b2ba1fc30c5e06a64e6c4d1cd2b5d31e2be41a8480ffa7ebf9445",
+      "sourceVerification": "OFFICIAL_DOJ_INDEX_LINK_AND_PDF_IDENTITY_CHECKED",
+      "shaStatus": "SHA256_VERIFIED_2026-12-23",
+      "commencementSource": null,
+      "manifestCommencementStatus": "UNRESOLVED_EXTERNAL_COMMENCEMENT_EXCLUDED",
       "commencementDate": null,
       "commencementStatus": "unresolved_from_in_scope_source",
       "affectedSections": [
@@ -18444,22 +18451,22 @@
           "effectiveDate": null,
           "commencementStatus": "unresolved_from_in_scope_source"
         }
-      ],
-      "actNumber": "",
-      "gazetteNumber": "31792",
-      "sourceSha256": "20fbdcea953b2ba1fc30c5e06a64e6c4d1cd2b5d31e2be41a8480ffa7ebf9445",
-      "sourceVerification": "OFFICIAL_DOJ_INDEX_LINK_AND_PDF_IDENTITY_CHECKED",
-      "shaStatus": "SHA256_VERIFIED_2026-12-23",
-      "commencementSource": null,
-      "manifestCommencementStatus": "UNRESOLVED_EXTERNAL_COMMENCEMENT_EXCLUDED"
+      ]
     },
     {
       "id": "A16",
       "instrumentId": "A16",
       "title": "Constitution Sixteenth Amendment Act",
+      "actNumber": "",
       "year": "2009",
+      "gazetteNumber": "32065",
       "gazetteDate": "2009-03-26",
       "sourceUrl": "https://justice.gov.za/legislation/acts/const16th_2009gg.pdf",
+      "sourceSha256": "545993f2bdc4c2c307095ec3e1321a5ecd5b6f48b30c5970542f18790bf8fb69",
+      "sourceVerification": "OFFICIAL_DOJ_INDEX_LINK_AND_PDF_IDENTITY_CHECKED",
+      "shaStatus": "SHA256_VERIFIED_2026-12-23",
+      "commencementSource": null,
+      "manifestCommencementStatus": "UNRESOLVED_EXTERNAL_COMMENCEMENT_EXCLUDED",
       "commencementDate": null,
       "commencementStatus": "unresolved_from_in_scope_source",
       "affectedSections": [],
@@ -18503,22 +18510,22 @@
           "effectiveDate": null,
           "commencementStatus": "unresolved_from_in_scope_source"
         }
-      ],
-      "actNumber": "",
-      "gazetteNumber": "32065",
-      "sourceSha256": "545993f2bdc4c2c307095ec3e1321a5ecd5b6f48b30c5970542f18790bf8fb69",
-      "sourceVerification": "OFFICIAL_DOJ_INDEX_LINK_AND_PDF_IDENTITY_CHECKED",
-      "shaStatus": "SHA256_VERIFIED_2026-12-23",
-      "commencementSource": null,
-      "manifestCommencementStatus": "UNRESOLVED_EXTERNAL_COMMENCEMENT_EXCLUDED"
+      ]
     },
     {
       "id": "A17",
       "instrumentId": "A17",
       "title": "Constitution Seventeenth Amendment Act",
+      "actNumber": "",
       "year": "2012",
+      "gazetteNumber": "36128",
       "gazetteDate": "2013-02-01",
       "sourceUrl": "https://justice.gov.za/legislation/acts/const17th_2013gg36128no72.pdf",
+      "sourceSha256": "efc498c4df4fdf1af200d96bcb0d72422c6c71068e3ff6ec7a90ece9edef52d1",
+      "sourceVerification": "OFFICIAL_DOJ_INDEX_LINK_AND_PDF_IDENTITY_CHECKED",
+      "shaStatus": "SHA256_VERIFIED_2026-12-23",
+      "commencementSource": null,
+      "manifestCommencementStatus": "UNRESOLVED_EXTERNAL_COMMENCEMENT_EXCLUDED",
       "commencementDate": null,
       "commencementStatus": "unresolved_from_in_scope_source",
       "affectedSections": [
@@ -18744,22 +18751,22 @@
           "effectiveDate": null,
           "commencementStatus": "unresolved_from_in_scope_source"
         }
-      ],
-      "actNumber": "",
-      "gazetteNumber": "36128",
-      "sourceSha256": "efc498c4df4fdf1af200d96bcb0d72422c6c71068e3ff6ec7a90ece9edef52d1",
-      "sourceVerification": "OFFICIAL_DOJ_INDEX_LINK_AND_PDF_IDENTITY_CHECKED",
-      "shaStatus": "SHA256_VERIFIED_2026-12-23",
-      "commencementSource": null,
-      "manifestCommencementStatus": "UNRESOLVED_EXTERNAL_COMMENCEMENT_EXCLUDED"
+      ]
     },
     {
       "id": "A18",
       "instrumentId": "A18",
       "title": "Constitution Eighteenth Amendment Act",
+      "actNumber": "3",
       "year": "2023",
+      "gazetteNumber": "49041",
       "gazetteDate": "2023-07-27",
       "sourceUrl": "https://justice.gov.za/constitution/docs/2023-003-Constitution18thAmendment-gg49041-GoN3730-27Jul2023.pdf",
+      "sourceSha256": "01d0d7d9d04f23676b85aeab424824b0b337eac97015aa2744ea5118c7f24f44",
+      "sourceVerification": "OFFICIAL_DOJ_INDEX_LINK_AND_PDF_IDENTITY_CHECKED",
+      "shaStatus": "SHA256_VERIFIED_2026-12-23",
+      "commencementSource": null,
+      "manifestCommencementStatus": "UNRESOLVED_EXTERNAL_COMMENCEMENT_EXCLUDED",
       "commencementDate": null,
       "commencementStatus": "unresolved_from_in_scope_source",
       "affectedSections": [
@@ -18805,14 +18812,7 @@
           "effectiveDate": null,
           "commencementStatus": "unresolved_from_in_scope_source"
         }
-      ],
-      "actNumber": "3",
-      "gazetteNumber": "49041",
-      "sourceSha256": "01d0d7d9d04f23676b85aeab424824b0b337eac97015aa2744ea5118c7f24f44",
-      "sourceVerification": "OFFICIAL_DOJ_INDEX_LINK_AND_PDF_IDENTITY_CHECKED",
-      "shaStatus": "SHA256_VERIFIED_2026-12-23",
-      "commencementSource": null,
-      "manifestCommencementStatus": "UNRESOLVED_EXTERNAL_COMMENCEMENT_EXCLUDED"
+      ]
     }
   ],
   "amendmentTotals": {
