@@ -32,3 +32,8 @@ Chapter 2 has 239 MODELLED / 0 PARTIAL audit rows. The clause review log, chapte
 The source-to-model audit is complete. The remaining gate is exact-head Lean CI, including source, amendment-lineage, coverage, ontology and scope validators. A failing validator must be repaired against the actual constitutional source/model relationship; proof requirements must not be weakened to manufacture a passing build.
 
 After exact-head acceptance, maintenance is limited to demonstrable source-transcription corrections, improvements to existing constitutional proofs, amendment-lineage integrity and validator maintenance.
+
+
+## Final acceptance status — 28 December 2026
+
+The source-to-model inventory is recorded as 1,620 MODELLED / 0 PARTIAL / 80 UNASSESSED, with 239 Chapter 2 rows MODELLED and both remediation queues empty. This is not yet an accepted build: the final Section 35(1)(f) proof repair is committed and exact-head Lean CI is pending. Do not describe the formalisation as fully verified until the workflow for that exact commit succeeds. The permitted scope remains the Constitution and enacted constitutional amendments only.
