@@ -173,3 +173,9 @@ Exact-head workflow 10499 passed all 33 build jobs on commit `dd1db768508ca9be64
 - Removed the stale Chonco-derived functionary-mode anchors from all seven Section 85 clause records. The audit now states only the constitutional arrangement: executive authority vests in the President and is exercised with Cabinet, together with the enumerated executive functions, implementation duty and express exceptions.
 - This completes the Section 84/85 source-boundary correction across all 20 clause records in those two sections. Judicial decisions are not used to add conditions or interpretive doctrines to the constitutional model.
 - Exact-head workflow [10531](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52267047833) is running on commit `f7d87b5944ba0b9cb5fbf23fa291d0701a77771c`; result pending.
+
+
+## 28 December 2026 — Section 85 validator aligned with constitutional source boundary
+
+- Removed the final Section 84/85 functionary-boundary requirement from the Chapter 5 validator. Section 85's proof gate now checks its own text: vesting in the President, exercise with Cabinet, five executive-function classes, implementation duty and its local constitutional/statutory exception.
+- This corrects the validator itself rather than retaining a judicially sourced theorem as a prerequisite for constitutional formalisation. Exact-head workflow [10533](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52267325072) is running on commit `6ff0314a0f86fb309fcb70c927b85f59634972e6`.
