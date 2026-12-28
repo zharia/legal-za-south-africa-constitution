@@ -62,3 +62,10 @@ Scope is confined to the Constitution and its eighteen enacted constitutional Am
 ## 28 December 2026 — current-head repository acceptance
 
 The current `master` head `b09d8bbd6fc74b7d0d9e5b3c41a761e5a2b53315` passed exact-head Lean workflow [52315153875](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52315153875). All 33 Lean targets and the source, amendment-lineage, coverage, ontology, chapter, schedule/annexure and scope validators passed. The accepted source-to-model inventory remains 1,620 MODELLED / 0 PARTIAL / 80 UNASSESSED. No substantive formalisation gate remains open.
+
+
+## 28 December 2026 — final source-discrepancy disposition and explorer reconciliation
+
+The six pinned heading anomalies are now resolved for navigation: the explorer displays canonical sections 36, 52, 95, 146, 192 and 226, while preserving the original English source text and its source-manifest hashes. The Chapter 9 group heading is no longer misrepresented as a provision. The explorer contains 244 unique entries (canonical 1–243 plus separately indexed 230A), with a Pages CI regression test for the exact set and corrected titles.
+
+The three pinned text-to-amendment discrepancies (section 6 / Eighteenth Amendment; section 169(2) / Seventeenth Amendment; Schedule 3 Part B item 3 / Fourteenth Amendment) are reconciled in the active model through their enacted Amendment Act payloads and the validated 101-effect replay. They remain provenance notes about the historical transcription, not missing operative model content. The 97 commencement dates not established by Amendment Act text remain intentionally unresolved under the absolute source boundary. The 80 UNASSESSED records remain non-operative annotations/structure/superseded placeholders. No formalisation or release acceptance task remains open.

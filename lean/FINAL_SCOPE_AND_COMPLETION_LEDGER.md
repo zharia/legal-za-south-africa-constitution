@@ -32,7 +32,7 @@ The 80 UNASSESSED records are non-operative amendment/commencement annotations, 
 
 The former detailed-rights and interpretation modules, case-law/current-law/health-consent/commencement research registers, and external-authority matrices remain preserved under `archive/excluded-legal-research/`. They are not active imports, proof premises, ontology mappings or CI inputs. The active Bill of Rights model is derived from constitutional text and enacted constitutional amendments alone.
 
-The amendment replay contains 101 ordered effects across 18 enacted constitutional Amendment Acts. Four commencement records are established by Amendment Act text; 97 dates remain unresolved where the Amendment Act text does not establish them. No separate commencement instrument is consulted. Six pinned English source-heading defects and three pinned text-to-amendment discrepancies remain explicitly recorded rather than silently rewritten.
+The amendment replay contains 101 ordered effects across 18 enacted constitutional Amendment Acts. Four commencement records are established by Amendment Act text; 97 dates remain unresolved where the Amendment Act text does not establish them. No separate commencement instrument is consulted. The three text-to-amendment discrepancies are reconciled in the active model through the enacted amendment payloads; their historical transcription differences remain recorded. All six heading anomalies are normalized in the explorer without rewriting the pinned source. The explorer index contains 244 unique entries (1–243 plus 230A), enforced by Pages CI.
 
 ## Acceptance and subsequent work
 

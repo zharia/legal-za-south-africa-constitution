@@ -34,6 +34,8 @@ These are source-reconciliation issues between the pinned constitutional text co
 2. **Section 169(2):** the pinned Chapter 8 transcription differs from the replacement wording printed in the Seventeenth Amendment. The Lean model preserves the Amendment Act's replacement payload and records the transcription discrepancy rather than silently rewriting the pinned source.
 3. **Schedule 3 Part B item 3:** the pinned consolidated transcription omits the qualifying-new-party democratic exception contained in the Fourteenth Amendment's substituted text. The amendment text remains separately represented; the source discrepancy is not silently repaired.
 
+**Disposition:** all three discrepancies are reconciled in the active model through the enacted Amendment Act payloads and the 101-effect amendment replay. They remain recorded as historical source-provenance differences, not unmodelled operative constitutional text. The pinned English corpus is preserved unchanged.
+
 Any additional discrepancy must be tied to the exact constitutional provision and the exact provision of an enacted constitutional Amendment Act. Do not use a later consolidation, court decision, implementing Act or separate instrument to fill missing text.
 
 ## Known section-heading transcription defects
@@ -42,14 +44,14 @@ The pinned English Markdown corpus contains 243 canonical section records. Its s
 
 | Canonical section | Pinned source | Recorded defect | Treatment |
 |---|---|---|---|
-| 36 | `en/02.md` | Heading is numbered 26 | Canonical section 36 retained in the source index; heading defect flagged. |
-| 52 | `en/04.md` | Heading is numbered 53 | Canonical section 52 retained; heading defect flagged. |
-| 95 | `en/05.md` | Missing period after the section number | Matched by the source heading title; punctuation defect flagged. |
-| 146 | `en/06.md` | Heading omits its section number | Matched by the source heading title; omission flagged. |
-| 192 | `en/09.md` | Heading is numbered 193 | Canonical section 192 retained; heading defect flagged. |
-| 226 | `en/13.md` | Heading omits its section number | Matched by the source heading title; omission flagged. |
+| 36 | `en/02.md` | Heading is numbered 26 | Explorer displays canonical §36; raw source heading remains flagged. |
+| 52 | `en/04.md` | Heading is numbered 53 | Explorer displays canonical §52; raw source heading remains flagged. |
+| 95 | `en/05.md` | Missing period after the section number | Explorer displays canonical §95; punctuation defect remains flagged. |
+| 146 | `en/06.md` | Heading omits its section number | Explorer displays canonical §146; raw omission remains flagged. |
+| 192 | `en/09.md` | Heading is numbered 193 | Explorer displays canonical §192; raw source heading remains flagged. |
+| 226 | `en/13.md` | Heading omits its section number | Explorer displays canonical §226; raw omission remains flagged. |
 
-These are structural/transcription anomalies in the pinned English corpus. They are not repaired by importing a later consolidation or another instrument. The constitutional clause content is audited under the canonical section identifiers, and the six defects remain visible as source limitations.
+These are structural/transcription anomalies in the pinned English corpus. All six are now normalized in the public navigation layer without altering source text. The explorer contains 244 unique entries: canonical section numbers 1–243 plus the separately indexed suffix-preserving section 230A. Its Pages CI validator checks the exact number set, uniqueness, corrected titles and absence of non-section headings. The underlying pinned source limitations remain visible and auditable.
 
 ## Verification boundary
 
