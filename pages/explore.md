@@ -79,5 +79,5 @@ seo_image_alt: "Union Buildings in Pretoria"
   </div>
 </section>
 <link rel="stylesheet" href="{{ '/assets/css/constitutional-atlas.css' | relative_url }}">
-<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js" defer></script>
 <script src="{{ '/assets/js/constitution-atlas.js' | relative_url }}" defer></script>
