@@ -144,3 +144,11 @@ Exact-head workflow 10499 passed all 33 build jobs on commit `dd1db768508ca9be64
 - The first CI attempt after removing overlays exposed stale review-log references to deleted Section 231 case-law declarations. Reconciled the log to declarations that remain in the canonical constitutional module. A second attempt exposed the same kind of stale Section 72 audit references; removed both case-law-only anchors and retained the Constitution's own wording/conditions.
 - Current exact-head Lean workflow [10514](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52264655184) is running against commit `f4913f4d4106442b0339a4d9472846573aa910c1`. Do not claim this commit verified until the workflow concludes successfully.
 - Outstanding close-out is not clause modelling: it is the semantic amendment-effect/source-payload concordance, imported-module premise review and a final boundary ledger. Any remaining work must be tied to constitutional text or one of the eighteen enacted constitutional Amendment Acts; no expansion into external legal instruments.
+
+
+## 28 December 2026 — Section 72 constitutional-only audit correction
+
+- The Section 72(1)(a) clause audit and validator no longer require the Doctors for Life or BHF judicial tests, nor the derivative “meaningful opportunity”/information-sufficiency proof set. The clause-level model and acceptance gate now require the Constitution's express universal duty to facilitate public involvement in Council and committee processes, with positive and omission countermodels.
+- Section 72(1)(b), section 72(1)(c) and section 72(2) remain represented through their express constitutional conditions: reasonable access/search regulation, appropriateness of refusal/removal, and justified committee exclusion. No case-law interpretation is imported as a constitutional premise.
+- The Section 231 review and audit likewise now contain only section 231's constitutional text and its own model; removed access-to-justice judicial overlay anchors are not required.
+- Exact-head Lean workflow [10522](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52265850292) is running on commit `0a8a3c02889724a4e6142d3a9cad8acf264e112b`. Await completion before treating the correction as verified.
