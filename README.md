@@ -192,14 +192,11 @@ The following documents are the authoritative working records for the formalisat
 - [Chapter 3 clause-by-clause audit](lean/CHAPTER3_CLAUSE_AUDIT.tsv)
 - [Chapter 12 clause-by-clause audit](lean/CHAPTER12_CLAUSE_AUDIT.tsv)
 - [Chapter 14 clause-by-clause audit](lean/CHAPTER14_CLAUSE_AUDIT.tsv)
-- [Chapter 14 source/model review ledger](lean/CHAPTER14_REVIEW_LOG.tsv)
 - [Source baseline and known discrepancies](lean/SOURCE_BASELINE.md)
 - [Source manifest](lean/SOURCE_MANIFEST.tsv)
 - [Constitutional amendment register and eighteen-instrument audit](lean/AMENDMENT_REGISTER.md)
 - [Schedule 1A legal map-sheet register (52 operative references)](lean/SCHEDULE_1A_MAP_REGISTER.md)
 - [Schedule 1A map-reference data](lean/SCHEDULE_1A_MAP_REGISTER.tsv)
-- [Section 7(2) duty-assessment method](lean/SECTION7_METHOD.md)
-- [Interpretation register](lean/INTERPRETATION_REGISTER.md)
 - [Build, proof trust and reproducibility](lean/BUILD_AND_TRUST.md)
 
 These records are maintained alongside the implementation so that progress, limitations and unresolved work remain inspectable.
