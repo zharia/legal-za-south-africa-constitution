@@ -8,7 +8,7 @@
 
 ## Final status
 
-<badge>Complete and deployed</badge>
+**Status: COMPLETE AND DEPLOYED**
 
 All eight programme sprints are complete. The public six-view Atlas is deployed; the generated data is deterministic; source/evidence invariants pass; Chromium journeys pass; graph and reader views pass axe-core WCAG 2.2 AA checks; keyboard navigation and mobile overflow checks pass.
 
