@@ -47,7 +47,7 @@ const axePath = require.resolve("axe-core/axe.min.js");
     await page.waitForSelector("#atlas-reader-view .atlas-provision-content");
     const initialText = await page.locator("#atlas-reader-view .atlas-provision-content").innerText();
     assert.equal(await page.locator("#atlas-reader-heading").innerText(), "\u00a7 9 \u2014 Equality");
-    assert.equal(await page.locator("#atlas-reader-heading").innerText(), "\u00a7 9 \u2014 Equality");
+    assert.match(initialText, /Everyone is equal before the law/);
 
     await page.locator("#atlas-search").fill("Constitutional Court");
     await page.waitForSelector(".atlas-search-result");
