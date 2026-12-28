@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MAP_PATH = ROOT / "pages/assets/data/constitution-map.json"
 COVERAGE_PATH = ROOT / "lean/PROVISION_COVERAGE.tsv"
 REPLAY_PATH = ROOT / "lean/AMENDMENT_REPLAY.tsv"
+AMENDMENT_MANIFEST_PATH = ROOT / "lean/AMENDMENT_SOURCE_MANIFEST.tsv"
 OUTPUT = ROOT / "pages/assets/data/atlas/atlas-bundle.json"
 REPOSITORY = "zharia/legal-za-south-africa-constitution"
 
@@ -70,6 +71,8 @@ def build() -> dict:
     map_data = json.loads(MAP_PATH.read_text(encoding="utf-8"))
     coverage_rows = read_tsv(COVERAGE_PATH)
     replay_rows = read_tsv(REPLAY_PATH)
+    amendment_manifest_rows = read_tsv(AMENDMENT_MANIFEST_PATH)
+    amendment_manifest = {row["instrument_id"]: row for row in amendment_manifest_rows}
     coverage = {row["section"]: row for row in coverage_rows}
 
     all_map_sections = [
@@ -291,6 +294,7 @@ def build() -> dict:
     for instrument_id in sorted(grouped):
         rows = grouped[instrument_id]
         first = rows[0]
+        manifest_row = amendment_manifest[instrument_id]
         effects: list[dict] = []
         for row in rows:
             match = SECTION_TARGET.search(row["target"])
@@ -332,10 +336,17 @@ def build() -> dict:
         amendments.append({
             "id": instrument_id,
             "instrumentId": instrument_id,
-            "title": first["act"],
-            "year": year_match.group(0) if year_match else None,
-            "gazetteDate": first["gazette_date"],
-            "sourceUrl": first["primary_source"],
+            "title": manifest_row["act_title"],
+            "actNumber": manifest_row["act_number"],
+            "year": manifest_row["year"],
+            "gazetteNumber": manifest_row["gazette_number"],
+            "gazetteDate": manifest_row["gazette_date"],
+            "sourceUrl": manifest_row["official_primary_source_url"],
+            "sourceSha256": manifest_row["sha256"],
+            "sourceVerification": manifest_row["source_verification"],
+            "shaStatus": manifest_row["sha_status"],
+            "commencementSource": manifest_row["commencement_source"] or None,
+            "manifestCommencementStatus": manifest_row["commencement_status"],
             "commencementDate": (
                 dates[0] if not unresolved and len(dates) == 1 else None
             ),
@@ -366,7 +377,8 @@ def build() -> dict:
                 "instrumentId": amendment["id"],
                 "effectId": effect["id"],
                 "evidence": {
-                    "sourceUrl": effect["primarySource"],
+                    "sourceUrl": amendment["sourceUrl"],
+                    "sourceSha256": amendment["sourceSha256"],
                     "replayDisposition": effect["replayDisposition"],
                     "operativeEffect": effect["operativeEffect"],
                 },
@@ -406,6 +418,7 @@ def build() -> dict:
             "pages/assets/data/constitution-map.json",
             "lean/PROVISION_COVERAGE.tsv",
             "lean/AMENDMENT_REPLAY.tsv",
+            "lean/AMENDMENT_SOURCE_MANIFEST.tsv",
             "en/*.md",
         ],
         "scope": (
