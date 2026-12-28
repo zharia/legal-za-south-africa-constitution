@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the documented Lean module boundary and selected proof-chain anchors."""
+"""Check the Constitution-only Lean module boundary and selected text-proof anchors."""
 
 import ast
 from pathlib import Path
@@ -59,6 +59,7 @@ CHAIN_ANCHORS = {
         "section86_schedule3_process_is_bound_and_valid",
         "first_amendment_schedule2_historical_item1_covers_acting_president",
         "section90_four_previously_sworn_acting_president_does_not_repeat_oath",
+        "first_amendment_schedule2_historical_item1_covers_acting_president",
     ],
     "SouthAfricaConstitution/Schedules.lean": [
         "ncopPartyDelegateEntitlement",
@@ -78,6 +79,9 @@ CHAIN_ANCHORS = {
         "section7_promote_requires_awareness_measures_record",
         "section7_fulfil_requires_positive_measures_record",
         "section7_applicable_duty_evidence_supports_its_own_criterion",
+        "Section29ReasonableAlternativesAssessment",
+        "Section29UniversalPublicEducationLanguageEntitlement",
+        "section29_2_everyone_has_language_choice_right_when_reasonably_practicable",
         "section36_no_justification_without_law_of_general_application",
         "section36_no_justification_when_a_relevant_factor_is_omitted",
         "section36_irrelevant_listed_factor_need_not_be_taken_into_account",
@@ -232,12 +236,13 @@ CHAIN_ANCHORS = {
             "section35_arrested_and_detained_lists_are_disjoint",
             "section35_every_procedural_right_has_exactly_one_stage",
     ],
-    "SouthAfricaConstitution/Interpretation.lean": [
-    ],
     "SouthAfricaConstitution/Parliament.lean": [
         "section82_requires_constitutional_court_custody",
     ],
     "SouthAfricaConstitution/Provinces.lean": [
+        "section103_advance_implementing_act_is_permitted",
+        "section103_transfer_before_amendment_effect_is_invalid",
+        "section103_all_transfers_after_amendment_are_valid",
     ],
     "SouthAfricaConstitution/Judiciary.lean": [
         "section173_authority_is_limited_to_three_named_courts",
@@ -466,7 +471,7 @@ def main() -> None:
         if anchor not in documentation:
             raise SystemExit(f"THEOREM_DEPENDENCIES.md missing dependency-map anchor: {anchor}")
 
-    print("Validated 16 domain-module import boundaries, root aggregation and selected theorem dependency chains.")
+    print("Validated 14 constitutional domain-module import boundaries, root aggregation and selected constitutional-text proof chains.")
 
 
 if __name__ == "__main__":
