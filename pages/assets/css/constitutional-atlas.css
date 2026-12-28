@@ -87,8 +87,8 @@
 
 /* Structure is a navigable hierarchy, not a 244-node radial chart. */
 .atlas-chart-heading .atlas-legend{display:flex}
-.atlas-chart-panel.is-structure .atlas-chart-heading .atlas-legend,
-.atlas-chart-panel.is-structure .atlas-chart-heading>label{display:none}
+#atlas-chart-panel.is-structure .atlas-chart-heading .atlas-legend,
+#atlas-chart-panel.is-structure .atlas-chart-heading>label{display:none}
 .atlas-structure-browser{padding:.25rem .2rem .6rem}
 .atlas-structure-intro{padding:.4rem .35rem 1.15rem;border-bottom:1px solid #29485e}
 .atlas-structure-intro .kicker,.atlas-chapter-detail>.kicker{color:#edbd61;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase}
