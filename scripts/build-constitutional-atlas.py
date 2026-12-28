@@ -148,6 +148,7 @@ def build() -> dict:
                     "startLine": start,
                     "endLine": end,
                     "blobSha": blob_sha,
+                    "headingResolution": "ordered-title-match",
                     "coverageModule": coverage_row["lean_module"],
                     "coverageNote": (
                         "Section 230A is separately indexed; see clause coverage and provision variants."
