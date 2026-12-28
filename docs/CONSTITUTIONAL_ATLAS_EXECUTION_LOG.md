@@ -11,11 +11,11 @@
 
 - Added the first generated bundle at pages/assets/data/atlas/atlas-bundle.json.
 - Bundle inventory: 14 chapters; 244 canonical section entries (1–243 plus 230A).
-- Each section carries its exact pinned source span, line range, source blob SHA, coverage mapping and source URL.
+- Each section carries its exact pinned source span, line range, source blob SHA, coverage mapping and source URL. Heading spans are resolved by canonical title in section order, not by blindly trusting the older map line hint; this corrects repeated-title offsets (including sections 53 and 65) and yields zero empty spans.
 - Deterministic generator added at scripts/build-constitutional-atlas.py.
 - Structural/provenance test suite added at scripts/test-constitutional-atlas.py.
 - Whole-section fragments are used as the safe baseline; the generator does not invent subsection boundaries.
-- The initial explicit-reference extraction yields 125 accepted textual-reference records and zero unresolved targets. This is a deliberately narrow extraction result, not a claim that every possible reference syntax has been discovered.
+- The initial explicit-reference extraction yields 125 accepted textual-reference records and zero unresolved targets. This is a deliberately narrow extraction result, not a claim that every possible reference syntax has been discovered. Section 239 supplies three express defined terms; 192 exact occurrences are indexed with definition and occurrence evidence.
 - Amendment data includes all 18 enacted constitutional Amendment Acts and all 101 replay effects. Seventy-two effects have a numbered section target. Ninety-seven effect-level commencement records remain unresolved.
 
 ### Visual application — Sprint 4 to Sprint 6 implementation
@@ -25,7 +25,7 @@
 - Search spans section number, title and exact pinned source text.
 - Relationship inspector shows incoming/outgoing references with exact line evidence.
 - Amendment inspector exposes each effect and its primary Amendment Act source.
-- The graph distinguishes explicit textual references from 192 exact defined-term occurrences; the user can toggle defined-term edges. The matrix and native chord aggregates are derived from textual-reference records only; amendment effects remain separate.
+- The graph distinguishes explicit textual references from 192 exact defined-term occurrences; the user can toggle defined-term edges. The matrix and native chord aggregates are derived from textual-reference records only; defined-term occurrences and amendment effects remain separate.
 - A semantic section list and whole-section reader provide non-chart navigation.
 
 ## Verification state
@@ -48,6 +48,6 @@ This log distinguishes committed implementation from checks actually executed. N
 1. The current cross-reference extractor is conservative and syntactic. It records explicit section/sections/s./ss. references it recognises; it does not claim exhaustive detection of every possible reference form.
 2. Whole-section text is the deterministic reader unit. Subsection/paragraph fragmenting remains disabled unless the source structure can be parsed without ambiguity.
 3. The chapter chord view uses ECharts' circular graph layout with directed weighted edges. It is a chord-style chapter relationship view, not an unlabelled or directionless legal-dependency ribbon.
-4. No defined-term or thematic edges are generated. No inference is used to fill relationship gaps.
+4. Defined-term edges are limited to 192 exact lexical occurrences of the three express section 239 definitions. No thematic or inferred edges are generated.
 5. The 97 unresolved commencement records remain unresolved. No separate commencement instruments are consulted.
 6. The existing accepted Lean formalisation is unchanged by this product work.
