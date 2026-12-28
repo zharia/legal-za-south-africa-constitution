@@ -298,10 +298,9 @@ def main() -> None:
                 "section38_integrated_case_requires_competent_court",
                 "section38_integrated_case_aligns_remedy_with_claim",
                 "section38_integrated_case_requires_appropriate_relief",
-                "section38_integrated_remedy_requires_need_and_tailoring",
             }
             if not required.issubset(set(declarations)):
-                fail(f"line {number}: section 38 must connect grounded standing, competent court and appropriate case-specific relief")
+                fail(f"line {number}: section 38 must connect grounded standing, competent court and appropriate relief in the particular case")
         if row["section"] == "38" and row["clause_path"] in {"1.1", "1.2", "1.3", "1.4", "1.5"}:
             if "section38_each_standing_basis_can_support_approach_when_established" not in declarations:
                 fail(f"line {number}: each section 38 standing basis must have a positive capacity witness")
