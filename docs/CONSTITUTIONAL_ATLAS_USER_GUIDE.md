@@ -9,7 +9,7 @@ The Constitutional Atlas is a source-traceable interface for exploring the Const
 3. **Read the text** — the complete pinned source span for the selected section, with its exact repository line range.
 4. **Amendments** — the eighteen enacted constitutional Amendment Acts in Gazette publication order, with their 101 recorded textual effects.
 5. **Chapter matrix** — a fourteen-by-fourteen matrix showing counts of explicit section references from one chapter to another.
-6. **Chapter chords** — a directed circular chapter relationship view. Chord width reflects the number of explicit cross-chapter references; arrowheads preserve direction.
+6. **Chapter chords** — a native ECharts chord diagram with directed chapter relationships. Chord width reflects the number of explicit cross-chapter references; arrowheads preserve direction.
 
 ## How to explore
 
