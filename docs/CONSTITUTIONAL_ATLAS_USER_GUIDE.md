@@ -46,7 +46,7 @@ The relationship graph defaults to all three relationship classes and provides i
 
 ## Accessibility and fallback
 
-All charts are accompanied by a semantic section list or an inspectable text panel. The controls are native HTML buttons, selects and search inputs. Keyboard users can move between view controls and section links without manipulating the graph. Reduced-motion preferences suppress chart animation. If ECharts is unavailable, the searchable section list, source reader and repository links remain available.
+All charts are accompanied by a semantic section list or an inspectable text panel. The relationship legend identifies solid blue section references, dotted cyan defined-term occurrences and gold amendment effects. The inspector exposes all indexed relationships for a selected section; it does not truncate a section's relationship inventory. The controls are native HTML buttons, selects and search inputs. Keyboard users can move between view controls and section links without manipulating the graph. Reduced-motion preferences suppress chart animation. If ECharts is unavailable, the searchable section list, source reader and repository links remain available.
 
 ## Data refresh
 
