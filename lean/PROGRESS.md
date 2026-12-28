@@ -255,3 +255,13 @@ Lean workflow [10559](https://github.com/zharia/legal-za-south-africa-constituti
 - Replaced the Lean README and updated the status/ledger/handoff/Golden Path to withdraw the premature completion declaration. Added `SCOPE_AUDIT.md` with exact findings and acceptance gates.
 - The historical 1,579/0-PARTIAL inventory is no longer presented as proof of completion. It must be regenerated after scope cleanup.
 - Lean workflow triggered for `09103648923489a4f3d4c49d4c013dc5e005a124`; its result is being checked. A green build alone will not close the remaining scope breaches.
+
+
+## 28 December 2026 — source-scope remediation expanded to Bill of Rights and active research tree
+
+- Removed the Section 9 judgment-derived doctrine block (Van Heerden, Harksen, National Coalition, Mahlangu, Daniels, Pillay/Equality Act and King overlays) and replaced it with a constitutional-text-only representation of subsections (1)–(5). Open-textured fairness and unlisted-ground qualification remain inputs rather than invented judicial tests.
+- Removed the Fose-derived Section 38 necessity/tailoring test and named remedy catalogue; retained the Constitution's appropriate-relief formulation and existing standing structure.
+- Removed the separate commencement evidence block from the Eighteenth Amendment model and retained only the enacted section 6 change-set.
+- Quarantined the unimported detailed-rights and interpretation Lean modules, plus case-law/current-law/commencement/health-consent/section 7 doctrinal/Chapter 14 authority registers, under `archive/excluded-legal-research/`. These are no longer active Lean or ontology inputs.
+- Pruned ontology mappings and validator required paths for excluded external legal artefacts. Reconciled Section 8 and Section 9 clause review records and theorem dependency guards.
+- The old 1,579/0-PARTIAL count remains historical only. A full source-only review of every remaining clause audit and active proof premise, followed by regenerated coverage, remains necessary before completion can be certified.
