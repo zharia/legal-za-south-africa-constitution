@@ -1412,6 +1412,41 @@ theorem sixteenth_amendment_preserves_map_numbers_but_changes_notice_reference :
     sixteenthNorthWestSchedule1AReference]
 
 
+/-- The Schedule 1A map identifiers appearing in the constitutional text.
+The identifiers are represented exactly as references; the external map
+sheets and their cartographic geometry are not imported into this model. -/
+def schedule1AMapReferences : List Nat :=
+  schedule1ABoundaryMapSets.flatMap fun entry =>
+    entry.notice1998Schedule1MapNumber.toList ++
+      entry.notice1998Schedule2MapNumbers
+
+def schedule1AProvinceEntries : List Schedule1AProvince :=
+  schedule1ABoundaryMapSets.map ProvinceBoundaryMapSet.province
+
+theorem schedule1A_map_reference_count :
+    schedule1AMapReferences.length = 52 := by decide
+
+theorem schedule1A_map_references_are_distinct :
+    schedule1AMapReferences.Nodup := by decide
+
+theorem schedule1A_all_nine_provinces_are_distinct :
+    schedule1AProvinceEntries.Nodup := by decide
+
+theorem schedule1A_every_province_has_a_map_reference :
+    ∀ province : Schedule1AProvince,
+      province ∈ schedule1AProvinceEntries := by decide
+
+theorem schedule1A_map_reference_sets_cover_all_nine_provinces :
+    schedule1AProvinceEntries.length = 9 ∧
+      schedule1AMapReferences.length = 52 ∧
+      schedule1AProvinceEntries.Nodup ∧
+      schedule1AMapReferences.Nodup := by
+  exact ⟨schedule1A_has_nine_provincial_boundary_entries,
+    schedule1A_map_reference_count,
+    schedule1A_all_nine_provinces_are_distinct,
+    schedule1A_map_references_are_distinct⟩
+
+
 
 /-! ## Schedule 6: transitional arrangements -/
 
