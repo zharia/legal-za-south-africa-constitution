@@ -89,12 +89,11 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Run Constitutional Atlas browser journeys
         run: |
-          rm -rf /tmp/atlas-site
-          mkdir -p /tmp/atlas-site
+          rm -rf /tmp/atlas-site /tmp/atlas-root
+          mkdir -p /tmp/atlas-site /tmp/atlas-root/legal-za-south-africa-constitution
           cp -a ./_site/. /tmp/atlas-site/
-          mkdir -p ./_site/legal-za-south-africa-constitution
-          cp -a /tmp/atlas-site/. ./_site/legal-za-south-africa-constitution/
-          python3 -m http.server 4173 --directory ./_site > /tmp/atlas-http.log 2>&1 &
+          cp -a /tmp/atlas-site/. /tmp/atlas-root/legal-za-south-africa-constitution/
+          python3 -m http.server 4173 --directory /tmp/atlas-root > /tmp/atlas-http.log 2>&1 &
           SERVER_PID=$!
           trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
           for attempt in $(seq 1 30); do
