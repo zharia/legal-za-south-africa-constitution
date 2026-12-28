@@ -200,7 +200,7 @@ function matrixView(){
    {min:16,label:"16+",color:"#ef8846"}
   ]},
   tooltip:{...chartBase().tooltip,formatter:p=>"Chapter "+p.data[3]+" → Chapter "+p.data[4]+"<br><strong>"+p.data[2]+" explicit references</strong>"},
-  series:[{type:"heatmap",data,label:{show:true,fontSize:11,fontWeight:700,formatter:p=>p.data[2]===0?"·":String(p.data[2]),rich:{light:{color:"#f5f8fa",fontWeight:700},dark:{color:"#102536",fontWeight:800},muted:{color:"#71899a",fontWeight:600}}},itemStyle:{borderColor:"#071a2b",borderWidth:2,borderRadius:2},emphasis:{label:{show:true,fontSize:13,fontWeight:800},itemStyle:{borderColor:"#fff0c8",borderWidth:2,shadowBlur:12,shadowColor:"rgba(0,0,0,.55)"}}}]
+  series:[{type:"heatmap",data,label:{show:true,fontSize:11,fontWeight:700,formatter:p=>p.data[2]===0?"{muted|·}":(p.data[2]>=7?"{dark|"+p.data[2]+"}":"{light|"+p.data[2]+"}"),rich:{light:{color:"#f5f8fa",fontWeight:700},dark:{color:"#102536",fontWeight:800},muted:{color:"#71899a",fontWeight:600}}},itemStyle:{borderColor:"#071a2b",borderWidth:2,borderRadius:2},emphasis:{label:{show:true,fontSize:13,fontWeight:800},itemStyle:{borderColor:"#fff0c8",borderWidth:2,shadowBlur:12,shadowColor:"rgba(0,0,0,.55)"}}}]
  };
 }
 function chordView(){
