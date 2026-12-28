@@ -847,7 +847,7 @@ Work items:
 - S3.1 Implement candidate extraction for explicit constitutional section references.
 - S3.2 Create reviewable accepted/rejected candidate manifest with exact evidence.
 - S3.3 Validate reference resolution, ranges, suffixes, ambiguity and external-reference exclusions.
-- S3.4 Extract Constitution-defined term spans and exact occurrences under approved lexical rules.
+- S3.4 Extract the three express section 239 definitions and exact case-insensitive occurrences in other sections, preserving definition and occurrence evidence; do not infer contextual legal meaning.
 - S3.5 Convert existing enacted Amendment Act manifest and 101 effect records into amendment bundle.
 - S3.6 Preserve unresolved commencement dates as null with explicit status.
 - S3.7 Generate relationships.json and amendments.json.
@@ -1091,7 +1091,7 @@ This section is updated at the end of each sprint with commit, changed files, CI
 |---|---|---|---|---|
 | S1 — Contract lock | Implemented; verification pending | Data contract and architecture committed | Exact-head CI pending | Independent contract review |
 | S2 — Hierarchy and fragments | Implemented; verification pending | 244 source-spanned sections and safe whole-section fragments | Generator/test CI pending | Subsection parsing remains intentionally conservative |
-| S3 — Relationships and amendments | Implemented; verification pending | 125 explicit references; 18 Acts; 101 effects; 97 unresolved commencement records | Evidence/test CI pending | Broader syntax audit remains a follow-on hardening task |
+| S3 — Relationships and amendments | Implemented; verification pending | 125 explicit references; 193 defined-term occurrences; 18 Acts; 101 effects; 97 unresolved commencement records | Evidence/test CI pending | Broader syntax audit remains a follow-on hardening task |
 | S4 — Atlas graph and state | Implemented; verification pending | ECharts relationship graph and URL-synchronised selection | Browser journey checks pending | Browser-level interaction review |
 | S5 — Reader and structure | Implemented; verification pending | Source reader, semantic index and sunburst | Browser/accessibility checks pending | Browser-level source fidelity review |
 | S6 — Timeline, matrix and chord | Implemented; verification pending | Amendment timeline, 14×14 matrix and directed circular chord-style graph | Aggregate parity and browser checks pending | Confirm chart interactions and direction cues |
@@ -1104,7 +1104,7 @@ This section is updated at the end of each sprint with commit, changed files, CI
 |---|---|---|
 | ADR-ATLAS-001 | Static-site architecture | Retain Jekyll and GitHub Pages; no backend. |
 | ADR-ATLAS-002 | Visualisation library | Apache ECharts only; pin Apache ECharts 6.1.0; use native chord series (introduced in 6.0.0). |
-| ADR-ATLAS-003 | Relationship authority | Only explicit, evidence-backed constitutional references, verified defined terms and enacted amendment effects. |
+| ADR-ATLAS-003 | Relationship authority | Only explicit, evidence-backed constitutional references, exact occurrences of the three terms defined in section 239, and enacted amendment effects. |
 | ADR-ATLAS-004 | Canonical identity | Existing 14 chapters and 244 section entries; stable IDs preserve 230A. |
 | ADR-ATLAS-005 | Generated data | Deterministic checked-in JSON bundle; browser does not parse legal sources. |
 | ADR-ATLAS-006 | Application state | One canonical selection model synchronised to query-string deep links. |
