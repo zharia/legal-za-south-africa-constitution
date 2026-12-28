@@ -79,6 +79,26 @@ for amendment in bundle["amendments"]:
             require(effect["effectiveDate"] is None,
                     f"Unresolved commencement was assigned a date: {effect['id']}")
 
+
+term_edges = [r for r in relationships if r["kind"] == "defined_term_occurrence"]
+require(len(bundle["definedTerms"]) == 3, "Expected the three express section 239 definitions")
+require(len(term_edges) == 193, f"Expected 193 exact defined-term occurrences, found {len(term_edges)}")
+require(bundle["counts"]["definedTermOccurrences"] == len(term_edges),
+        "Defined-term occurrence count does not reconcile")
+for relation in term_edges:
+    require(relation["sourceSectionId"] == "section-239", "Defined-term edge must originate at section 239")
+    require(relation["targetSectionId"] in by_id, "Defined-term occurrence has invalid target")
+    evidence = relation["evidence"]
+    source_lines = (ROOT / evidence["path"]).read_text(encoding="utf-8").split("\n")
+    source_line = source_lines[evidence["line"] - 1]
+    require(source_line.strip() == evidence["text"], "Defined-term evidence line does not match source")
+    require(source_line[evidence["startColumn"]:evidence["endColumn"]].lower() == relation["definedTerm"].lower(),
+            "Defined-term evidence span does not match the defined phrase")
+    definition = relation["definitionEvidence"]
+    definition_lines = (ROOT / definition["path"]).read_text(encoding="utf-8").split("\n")
+    require(definition_lines[definition["line"] - 1].strip() == definition["text"],
+            "Defined-term definition evidence does not match section 239")
+
 matrix = bundle["aggregates"]["chapterMatrix"]["values"]
 require(len(matrix) == 14 and all(len(row) == 14 for row in matrix),
         "Chapter relationship matrix must be 14 by 14")
