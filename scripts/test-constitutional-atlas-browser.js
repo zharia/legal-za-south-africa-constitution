@@ -34,10 +34,14 @@ const axePath = require.resolve("axe-core/axe.min.js");
 
     await page.locator('[data-atlas-view="structure"]').click();
     assert.equal(await page.locator('[data-atlas-view="structure"]').getAttribute("aria-pressed"), "true");
-    const structureType = await page.evaluate(() =>
-      window.echarts.getInstanceByDom(document.querySelector("#atlas-chart")).getOption().series[0].type
-    );
-    assert.equal(structureType, "sunburst");
+    assert.equal(await page.locator("#atlas-structure-browser").isVisible(), true,
+      "structure view must show the navigable chapter index");
+    assert.equal(await page.locator(".atlas-chapter-card").count(), 14,
+      "structure view must expose all fourteen chapters");
+    assert.equal(await page.locator(".atlas-provision-link").count(), 33,
+      "selected Bill of Rights chapter must expose all 33 provisions");
+    assert.equal(await page.locator("#atlas-chart").isVisible(), false,
+      "the cluttered sunburst chart must not be rendered in structure view");
 
     await page.locator('[data-atlas-view="read"]').click();
     await page.waitForSelector("#atlas-reader-view pre");
@@ -149,6 +153,42 @@ const axePath = require.resolve("axe-core/axe.min.js");
       "appendix navigation must remain reachable after scrolling");
     await page.locator(".menu-close").click();
     assert.equal(await page.locator("#site-menu").isVisible(), false, "menu close control must still work");
+
+
+    // Deep-linked structure selection must lead to the exact provision in the in-app reader.
+    const section28Url = new URL(base);
+    section28Url.search = "?view=structure&section=28";
+    await page.goto(section28Url.href, { waitUntil: "domcontentloaded", timeout: 60000 });
+    await page.waitForSelector('.atlas-provision-link[data-section-id="section-28"]');
+    assert.equal(await page.locator('.atlas-provision-link[data-section-id="section-28"]').getAttribute("aria-current"), "true",
+      "deep-linked section 28 must be selected in its chapter");
+    assert.match(await page.locator("#atlas-selected-chapter-title").innerText(), /Chapter 2.*Bill of rights/i);
+    await page.locator('.atlas-provision-link[data-section-id="section-28"]').click();
+    await page.waitForFunction(() => new URL(location.href).searchParams.get("view") === "read");
+    assert.equal(new URL(page.url()).searchParams.get("section"), "28",
+      "reading navigation must preserve the exact section number in the URL");
+    assert.equal(await page.locator("#atlas-reader-heading").innerText(), "§ 28 — Children");
+    const section28Text = await page.locator("#atlas-reader-view .atlas-provision-content").innerText();
+    assert.match(section28Text, /Every child has the right/);
+    assert.match(section28Text, /A child's best interests are of paramount importance/);
+    assert.equal(await page.locator("#atlas-reader-view pre").count(), 0,
+      "reader must render constitutional prose and lists, not raw Markdown");
+    assert.ok(await page.locator("#atlas-reader-view .atlas-provision-content > ol").count() > 0,
+      "subsections must render as semantic ordered lists");
+    assert.ok(await page.locator("#atlas-reader-view .atlas-provision-content ol[type=a]").count() > 0,
+      "lettered paragraphs must render as nested alphabetic lists");
+    const section28SourceHref = await page.locator("#atlas-reader-view a").first().getAttribute("href");
+    assert.match(section28SourceHref, /en\/02\.md#L184-L202$/,
+      "source provenance must point to the exact pinned lines for section 28");
+
+    // Provisions containing tabular constitutional material must render an actual table.
+    const section37Url = new URL(base);
+    section37Url.search = "?view=read&section=37";
+    await page.goto(section37Url.href, { waitUntil: "domcontentloaded", timeout: 60000 });
+    await page.waitForSelector("#atlas-reader-view .atlas-provision-content");
+    assert.ok(await page.locator("#atlas-reader-view .atlas-provision-table").count() > 0,
+      "section 37's non-derogable-rights table must render as a semantic table");
+    assert.match(await page.locator("#atlas-reader-view .atlas-provision-table").innerText(), /Non-Derogable Rights|Section number/i);
 
     assert.equal(pageErrors.length, 0, "browser console/page errors: " + pageErrors.join(" | "));
 
