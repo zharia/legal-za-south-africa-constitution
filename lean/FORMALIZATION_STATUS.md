@@ -12,6 +12,17 @@ In scope:
 
 Out of scope: every other Act, regulation, proclamation, notice, erratum, subordinate instrument, judicial decision, case-law interpretation, legal commentary, administrative practice, policy and factual-compliance inquiry. A constitutional or amendment-text reference to another law or instrument is represented only as a bounded textual dependency; its contents and operation are not researched or formalised. If an amendment Act makes commencement depend on a separate instrument, record that dependency as unresolved without retrieving or analysing the instrument. Proposed amendment Bills are not operative constitutional amendments.
 
+## Current execution checkpoint — 28 December 2026
+
+- All fourteen chapter audits classify all **1,579 numbered constitutional clauses as MODELLED**. The current semantic inventory is **1,620 MODELLED / 0 PARTIAL / 80 UNASSESSED** across 1,700 indexed clause/text records. The 80 unassessed records are 78 amendment/commencement provenance annotations, one structural caption and one superseded placeholder; they are not operative constitutional rules.
+- The Preamble's eleven source records are MODELLED. The unnumbered operative-text register has 44 source-to-model reconciliations (three overlap numbered clause spans), plus the source metadata, structural and superseded classifications.
+- Schedule 1A has been advanced to MODELLED at constitutional-reference level: nine provinces, 52 distinct map identifiers, the Thirteenth Amendment substitutions for Eastern Cape/KwaZulu-Natal and Sixteenth Amendment reference substitutions for Gauteng/North West. The referenced map sheets and their geometry are excluded as external documents.
+- Schedule 3's thirteen Part A/Part B items have been advanced to MODELLED. Proofs cover all eight office/forum routes; nomination, acceptance and signature conditions; the single/contested election branches; majority declaration; lowest-candidate elimination and its well-founded finite measure; the final-two seven-day meeting; the Chief Justice's four rulemaking subjects; the exact ten-delegate quotient/remainder; residual-seat priority; and the Fourteenth Amendment's distinct new-party and equal-vote tie-breaks.
+- A source discrepancy is now explicit: the pinned consolidated Markdown transcription of Schedule 3 Part B item 3 omits the qualifying-new-party democratic exception printed in section 5(a) of the Fourteenth Amendment. The model retains the enacted amendment text and records the transcription discrepancy; it does not silently rewrite the pinned source.
+- Exact-head CI for the Schedule 1A and Schedule 3 changes is pending. The previous exact-head run compiled all 37 Lean targets and passed every Chapter 1–14 clause validator, amendment replay and source-annotation validation; it then failed only because the generated coverage report was stale. The report was corrected and the new schedule work is being verified.
+- **Next task:** complete Schedules 4 and 5 at exact catalogue-and-qualification level, without importing external statutory scope or dispute doctrine. Then proceed through Schedule 6 Annexures A–D, Schedule 7, Schedule 1's remaining visual/text boundary, and amendment-to-final-text concordance.
+
+
 
 
 ### 28 December 2026 — Sections 198–199 clause close-out (integration pending)
