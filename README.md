@@ -1,263 +1,66 @@
-# South Africa's Constitution, made explorable—and formally inspectable
+# South Africa's Constitution — made explorable and formally inspectable
 
-**Current formalisation position — 28 December 2026:** Source-to-model formalisation is complete: all 1,579 numbered clauses and 41 standalone unnumbered operative text spans are MODELLED, with zero PARTIAL clauses. Exact-head Lean CI is the final acceptance gate. The only admissible sources are the Constitution of the Republic of South Africa, 1996, and provisions of enacted constitutional Amendment Acts that alter it. See the [coverage report](lean/COVERAGE_REPORT.md), [scope audit](lean/SCOPE_AUDIT.md) and [formalisation status](lean/FORMALIZATION_STATUS.md).
+**Status — 28 December 2026:** Constitution-only source-to-model formalisation is complete and exact-head Lean CI passed on the current `master` head, `b09d8bbd6fc74b7d0d9e5b3c41a761e5a2b53315` (workflow run [52315153875](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52315153875)).
 
-<p align="center">
-  <strong>The supreme law of the Republic, understood as both a human document and a system of rules.</strong>
-</p>
+The project covers only the Constitution of the Republic of South Africa, 1996, and provisions of enacted constitutional Amendment Acts that alter it. Ordinary legislation, subordinate instruments, separate commencement instruments, judgments, case law, policy and commentary are excluded. A reference in the Constitution to external law remains an opaque textual dependency; its contents are not modelled.
 
-<p align="center">
-  <a href="https://zharia.github.io/south-africa-constitution/"><img alt="Explore the project" src="https://img.shields.io/badge/Explore-the%20project-0b4587?style=for-the-badge"></a>
-  <a href="https://zharia.github.io/south-africa-constitution/explore/"><img alt="Constitution explorer" src="https://img.shields.io/badge/Constitution-interactive%20map-084386?style=for-the-badge"></a>
-  <a href="https://github.com/zharia/south-africa-constitution/tree/master/lean"><img alt="Lean 4 formalisation" src="https://img.shields.io/badge/Formalisation-Lean%204-64a6f7?style=for-the-badge"></a>
-</p>
+## Project
 
-<p align="center">
-  <em>Read it. Navigate it. Examine its structure. Test what follows from its rules.</em>
-</p>
+This repository brings together the constitutional source corpus, a public-facing explainer and explorer, and a Lean 4 formalisation. Its purpose is to make constitutional structure traceable and inspectable—not to replace legal interpretation, official publications or professional advice.
 
----
+- **[Public website](https://zharia.github.io/legal-za-south-africa-constitution/)**
+- **[Interactive constitutional explorer](https://zharia.github.io/legal-za-south-africa-constitution/explore/)**
+- **[Lean formalisation](lean/)**
+- **[Formalisation coverage report](lean/COVERAGE_REPORT.md)**
+- **[Formalisation status](lean/FORMALIZATION_STATUS.md)**
+- **[Scope audit](lean/SCOPE_AUDIT.md)**
+- **[Progress chronology](lean/PROGRESS.md)**
+- **[Milestones chronology](MILESTONES.md)**
 
-> **Formalisation continuation:** the previous completion declaration has been withdrawn. Work is confined to removing external legal premises and aligning the active Lean model, ontology, validators, CI and documentation with the Constitution and its enacted amendments only. No ordinary Acts, external instruments or case law are in scope.
+## Accepted formalisation inventory
 
-## Welcome
+| Inventory | Accepted result |
+|---|---:|
+| Numbered constitutional clauses | 1,579 MODELLED / 0 PARTIAL |
+| Standalone unnumbered operative text spans | 41 MODELLED / 0 PARTIAL |
+| Combined clause/text records | 1,620 MODELLED / 0 PARTIAL / 80 UNASSESSED |
+| Canonical sections | 243 |
+| Canonical clause/text records | 1,700 |
+| Chapter 2 audit rows | 239 MODELLED / 0 PARTIAL |
+| Constitutional Amendment Acts | 18 source-validated |
+| Amendment effects | 101 linked to Lean declarations |
+| Schedules | 10/10 covered |
+| Annexures | 4/4 covered |
+| Lean build targets | 33 passed in the accepted workflow |
 
-**The project's primary objective is to formalise the Constitution of the Republic of South Africa, 1996—not to construct a new interpretation of it.** The enacted constitutional text is the canonical object. Our work is to account for its complete structure, represent its express provisions faithfully, preserve provenance and amendment history, and use Lean 4 to check the formal properties and deductions that follow from those explicit premises. No judicial authority, ordinary Act, subordinate instrument, commentary, administrative practice or policy is independently researched or formalised. Constitutional cross-references to such material remain bounded dependencies; they do not enlarge the project scope.
+The 80 UNASSESSED records are non-operative amendment/commencement annotations, one structural caption and one superseded placeholder. They are not missing operative constitutional provisions. Of 124 unnumbered source spans, 41 standalone operative spans are modelled; the remaining records are classified as source metadata, structure or superseded material.
 
-A constitution is more than a document kept on a government website or invoked in a courtroom. It is the framework that establishes public authority, distributes power, protects rights, defines institutions and sets limits on what the state may do.
+The latest exact-head workflow passed on `b09d8bbd6fc74b7d0d9e5b3c41a761e5a2b53315`, after the final source-to-model reconciliation. The immediately preceding accepted source-to-model run is also recorded in the progress history. The current-head result—not an earlier successful run—is the acceptance evidence.
 
-South Africa's Constitution is the foundational legal compact of the Republic. It emerged from a difficult transition and an unusually participatory constitutional process. Its promises—human dignity, equality, freedom, accountable government and the rule of law—are consequential precisely because they are expressed as law, not merely aspiration.
+## Source and amendment qualifications
 
-This repository makes that constitutional architecture easier to read, explore and interrogate. It brings together constitutional source material, a public-facing website and an evolving formalisation in **Lean 4**, a proof assistant that can check whether a conclusion follows from explicitly stated definitions and premises.
+- Four commencement records are established by the text of the relevant Amendment Acts. Ninety-seven commencement dates remain unresolved because the Amendment Act texts themselves do not establish them. No separate commencement instrument is consulted.
+- Six pinned English source-heading defects and three pinned text-to-amendment discrepancies remain registered. The enacted amendment payloads are represented separately; the historical pinned transcription is not silently rewritten.
+- The model preserves open-textured constitutional standards as explicit inputs rather than importing external legal tests.
+- The source corpus is a pinned research snapshot, not a representation that this repository is the official or fully current consolidated publication.
 
-The ambition is straightforward, but substantial: make the Constitution not only accessible to human readers, but sufficiently structured that its provisions, dependencies, conditions and implications can be examined with computational precision.
+For legal use, consult the [official Constitution portal](https://www.gov.za/constitution) and the [official constitutional text](https://www.gov.za/documents/constitution-republic-south-africa-1996).
 
-> **A constitutional rule should be possible to trace from its source, through its interpretation and assumptions, to the conclusions claimed on its authority.**
+## What Lean verification establishes
 
-## Formalisation status — 28 December 2026
+A successful Lean build establishes that the checked declarations and proofs are accepted by Lean's kernel under the configured toolchain and stated assumptions. It does not establish that every legal interpretation is correct, that factual premises are true, or that the model is authoritative law. Source coverage, model fidelity and proof validity are distinct questions; the reports preserve those distinctions.
 
-<badge color="success">Source-to-model complete — CI verification pending</badge>
+## Build
 
-The earlier completion declaration was premature. The source-coverage counters recorded a complete inventory, but inspection of the actual Lean source and validator requirements found out-of-scope material.
+With the pinned toolchain installed:
 
-The [scope audit](lean/SCOPE_AUDIT.md) records the findings and corrective commits. In brief:
-
-- The Eighteenth Amendment commencement model contained information from a separate proclamation and external index; that evidence has been removed. The amendment's own replacement text remains and commencement is unresolved.
-- An isolated case-law-derived private-school overlay has been removed.
-- Other judgment-derived Section 9 propositions remain in the active Rights module.
-- A detailed-rights source file contains models based on ordinary statutes and regulations.
-- The ontology and validation path still require case-law/current-law artefacts.
-
-The historical inventory—1,579 numbered clauses, ten schedules, four annexures, eighteen constitutional Amendment Acts and 101 amendment effects—is retained as historical coverage data only. It is not a completion claim until every active model premise and validator is source-conformant.
-
-The current reconciled clause/text register records **1,620 MODELLED, 0 PARTIAL and 80 UNASSESSED** records. All 1,579 numbered constitutional clauses are MODELLED; the 41 standalone unnumbered operative text spans are also MODELLED. The 80 UNASSESSED records are non-operative metadata, structural and superseded records. The detailed-rights module and external legal research registers remain quarantined.
-
-**Completion acceptance:** every active declaration must trace to constitutional text or an enacted constitutional amendment; external legal models must be absent from the active dependency graph; ontology and CI must be constitution-only; source coverage must be regenerated; and exact-head CI must pass.
-
-## Start exploring
-
-| Resource | What you'll find |
-| --- | --- |
-| **[Project website](https://zharia.github.io/south-africa-constitution/)** | An introduction to the constitutional order and this project. |
-| **[Explore the Constitution](https://zharia.github.io/south-africa-constitution/explore/)** | Searchable chapter and section index, selected thematic pathways and an interactive network map. |
-| **[Formalisation](https://zharia.github.io/south-africa-constitution/formalisation/)** | How Lean, formal logic and machine-checked proofs fit into constitutional research. |
-| **[What becomes possible](https://zharia.github.io/south-africa-constitution/possibilities/)** | Potential applications in research, civic technology, legislative analysis and public accountability. |
-| **[Project scope and principles](https://zharia.github.io/south-africa-constitution/project/)** | Source provenance, limitations, methodology and contribution guidance. |
-| **[Lean source and project records](lean/)** | The formal model, coverage records, registers, proofs and build instructions. |
-| **[Golden Path — complete constitutional formalisation](lean/GOLDEN_PATH.md)** | The controlling ordered execution plan, completion gates and scope boundaries. |
-| **[Preamble source-to-model audit](lean/PREAMBLE_AUDIT.tsv)** | Eleven source records covering the complete Preamble, with direct Lean declaration links and a CI validator. |
-| **[Unnumbered source audit](lean/UNNUMBERED_TEXT_REGISTER.tsv)** | 124 previously unnumbered source spans classified; all 41 standalone operative spans are MODELLED and non-operative records remain separately classified. |
-| **[Theorem dependency map](lean/THEOREM_DEPENDENCIES.md)** | Module import boundaries and selected proof chains, with remaining proof-analysis limits. |
-| **[Suffix-bearing provision index](lean/PROVISION_VARIANTS.tsv)** | Preserves section 230A as a distinct constitutional provision and maps its municipal-loan clauses separately from section 230. |
-
-## Why the Constitution matters
-
-South Africa's constitutional order did not appear fully formed. It was negotiated in the wake of apartheid, amid the immense political and institutional task of establishing a democratic state in which public power would be constrained by law.
-
-The first democratic elections took place in April 1994. The Constitutional Assembly then undertook the drafting of a final Constitution, drawing on political negotiation and an extensive public participation process. The text was adopted on **8 May 1996**. The Constitutional Court initially declined to certify it in September 1996 because aspects did not comply with the constitutional principles in the interim Constitution. The Assembly revised the text; the Court certified the amended version on **4 December 1996**. Nelson Mandela signed it into law at Sharpeville on **10 December 1996**, and it came into operation on **4 February 1997**.
-
-That sequence matters. The Constitution was not simply announced by a victorious political movement and imposed as an administrative instrument. Its legitimacy was deliberately subjected to negotiation, public participation and judicial certification. The process embedded the idea that even the making of the supreme law must itself be constrained by agreed constitutional principles.
-
-The Constitution is important because it:
-
-- **Establishes the Republic's legal foundation.** It defines the state and the values on which the constitutional order rests.
-- **Places public power under law.** Government authority is allocated, limited and made answerable; no branch of government is above the Constitution.
-- **Protects fundamental rights.** The Bill of Rights gives legal form to protections that individuals may invoke, subject to the Constitution's own provisions and limitations.
-- **Structures democratic institutions.** It establishes the legislature, executive, judiciary, provincial and local government, and institutions supporting constitutional democracy.
-- **Provides mechanisms for accountability and redress.** It creates duties, procedures, oversight institutions and access to courts through which unlawful exercises of power may be challenged.
-- **Sets a common framework for disagreement.** In a diverse society, constitutional rules provide a shared legal grammar within which profound political, cultural and social differences can be contested.
-
-A constitution does not enforce itself. Its effectiveness depends on institutions, public conduct, informed citizens, independent scrutiny and the willingness to hold power to its legal limits. Understanding its structure is therefore not an academic luxury. It is part of understanding how the Republic is supposed to work—and how its institutions can be called to account.
-
-For the official account of the constitutional text and its status, see the [South African Government's Constitution portal](https://www.gov.za/constitution), the [Constitutional Court's account of the certification process](https://www.concourt.org.za/index.php/about-us/the-constitution/the-certification-process), and the [Department of Justice amendment register](https://www.justice.gov.za/constitution/amendments.html).
-
-## Why a formalised Constitution is a major advantage
-
-The published Constitution is written for people. That is indispensable, but prose is not always the most convenient form for systematic analysis. A provision may contain several actors, duties, permissions, exceptions, thresholds, cross-references and temporal conditions in a single paragraph. Its operation may depend on other provisions, legislation, evidence and judicial interpretation.
-
-A **formalised representation** makes selected aspects of that structure explicit in a language with precise rules. In this repository, Lean 4 is used to define constitutional concepts, express relationships and conditions, and construct proofs that Lean's kernel can check.
-
-This changes what can be done with the text.
-
-A conventional document can be searched and read. A structured, versioned and formally modelled body of constitutional rules can also be queried, compared, checked and used as the foundation for other tools.
-
-### What this can potentially be used for
-
-| Capability | Potential value |
-| --- | --- |
-| **Source traceability** | Link a formal rule to the precise provision, source version, amendment history, interpretive authority and review record from which it derives. |
-| **Consistency analysis** | Detect contradictions, missing conditions, incompatible states or unintended implications within a defined model. |
-| **Amendment impact analysis** | Identify definitions, proofs, references and dependent analyses that may need revision when a provision changes. |
-| **Institutional and competence mapping** | Explore which institution holds a power, under what conditions, subject to which constraints and with what oversight. |
-| **Rights and duties analysis** | Represent the relationships between rights, corresponding duties, limitations, remedies and institutional responsibilities. |
-| **Legislative and policy research** | Support preliminary analysis of constitutional procedures, powers and constraints—highlighting questions for expert review rather than issuing automated legal verdicts. |
-| **Civic education and public navigation** | Build explainers, searchable indexes, relationship maps and accessible learning tools that reveal how provisions fit together. |
-| **Research interoperability** | Provide reusable structured data for universities, legal researchers, civil-society organisations and civic-technology projects. |
-| **Reproducible argumentation** | Make the assumptions behind a conclusion visible, so that a disagreement can focus on the source, interpretation, evidence or inference actually in dispute. |
-
-The deepest advantage may be epistemic. Formalisation forces a distinction between **what the text says**, **what a human interpreter understands it to mean**, **what facts are assumed**, and **what follows logically from those premises**. That distinction makes hidden assumptions harder to smuggle into an argument.
-
-A proof assistant can establish that a conclusion follows from a formal model. It cannot, by itself, establish that the model captures the correct legal interpretation. The value lies in making the reasoning inspectable and the assumptions explicit—not in pretending that law has been reduced to arithmetic.
-
-## What is in this repository
-
-### 1. Constitutional source material
-
-The repository contains an English-language constitutional text corpus and language-organised source material. The English corpus used by the formalisation is pinned as a historical source snapshot. It is preserved as source material rather than silently rewritten to resemble a current consolidated text.
-
-That distinction is deliberate. A historical source transcription, an enacted constitutional amendment and the resulting amendment state are related but not interchangeable. The repository preserves the historical source snapshot, records each amendment effect separately, and leaves commencement unresolved wherever the Amendment Act text itself does not establish a date. No separate commencement instrument is used.
-
-### 2. An explorable constitutional structure
-
-The website provides a searchable index and an interactive network view of chapters, sections and selected thematic pathways. It is designed to make the Constitution easier to navigate and to reveal relationships that are difficult to see when reading a long document linearly.
-
-The network's thematic links are editorial navigation aids. They are not exhaustive legal cross-references, judicial findings or assertions that one provision legally entails another.
-
-### 3. A Lean 4 formalisation
-
-The `lean/` directory contains a growing formal model spanning the Constitution's chapters, with more detailed work on selected rights and institutional provisions. It includes:
-
-- shared constitutional vocabulary and founding-value structures;
-- models of rights, duties, limitations, standing and remedies;
-- structures for the national, provincial and local spheres of government;
-- models of Parliament, the executive, courts and Chapter 9 institutions;
-- public administration, security services, traditional leadership and public finance;
-- schedules and functional-area inventories;
-- source manifests, amendment and interpretation registers;
-- section and clause coverage records, review logs and automated integrity checks.
-
-The project is not complete. The existence of a declaration, index entry or data structure does not mean that the relevant law has been exhaustively formalised or independently validated. The status records distinguish structural coverage from semantic assessment and proof.
-
-## Current state and intellectual honesty
-
-The formalisation is **not yet complete**. The scope audit found that parts of the active implementation and validation path depend on case law and ordinary statutory/regulatory material. These sources are expressly excluded by the current project boundary.
-
-The active workstream is source-scope remediation. The former clause counts remain useful as historical inventory, but a declaration is not accepted merely because it compiles or has a MODELLED label. It must be justified by the Constitution or the provisions of enacted constitutional Amendment Acts that alter it.
-
-See [SCOPE_AUDIT.md](lean/SCOPE_AUDIT.md) for the source boundary, reconciled coverage and final CI acceptance gate.
-
-### What Lean verification means
-
-A successful Lean build means that the declarations and proofs in the checked project are accepted by Lean's kernel under the stated environment and assumptions. It does not prove:
-
-- that every relevant provision has been included;
-- that a formal definition is the correct interpretation of South African law;
-- that all amendments, judgments or commencement dates have been captured;
-- that evidence or factual premises supplied to a model are true;
-- that a theorem has legal authority or that the model is a substitute for a court.
-
-The governing principle is **precision without false certainty**. Where the source is incomplete, the law is unsettled, the facts are unknown or an interpretation is contestable, that uncertainty must remain visible.
-
-For the authoritative legal text, consult the [official Constitution publication](https://www.gov.za/documents/constitution-republic-south-africa-1996) and the enacted constitutional amendment texts linked from the amendment register. This repository is an independent research project.
-
-## Build the formalisation
-
-The Lean project pins its toolchain in `lean/lean-toolchain`. With that toolchain installed:
-
-```bash
+```sh
 cd lean
 lake build
 ```
 
-The build and source-integrity checks are also run through [GitHub Actions](.github/workflows/lean.yml). See [BUILD_AND_TRUST.md](lean/BUILD_AND_TRUST.md) for the proof trust boundary and reproducibility limitations.
+The [Lean GitHub Actions workflow](.github/workflows/lean.yml) runs the build and repository validators. The [Pages workflow](.github/workflows/pages.yml) builds the standalone public site from `pages/`.
 
-## Project records
+## Maintenance boundary
 
-The following documents are the authoritative working records for the formalisation:
-
-- [Formalisation progress and outstanding work](lean/PROGRESS.md)
-- [Formalisation status](lean/FORMALIZATION_STATUS.md)
-- [Section-level provision coverage](lean/PROVISION_COVERAGE.md)
-- [Clause coverage report](lean/COVERAGE_REPORT.md)
-- [Chapter 1 clause-by-clause audit](lean/CHAPTER1_CLAUSE_AUDIT.tsv)
-- [Chapter 2 clause source-to-model audit](lean/CHAPTER2_CLAUSE_AUDIT.tsv)
-- [Chapter 3 clause-by-clause audit](lean/CHAPTER3_CLAUSE_AUDIT.tsv)
-- [Chapter 12 clause-by-clause audit](lean/CHAPTER12_CLAUSE_AUDIT.tsv)
-- [Chapter 14 clause-by-clause audit](lean/CHAPTER14_CLAUSE_AUDIT.tsv)
-- [Source baseline and known discrepancies](lean/SOURCE_BASELINE.md)
-- [Source manifest](lean/SOURCE_MANIFEST.tsv)
-- [Constitutional amendment register and eighteen-instrument audit](lean/AMENDMENT_REGISTER.md)
-- [Schedule 1A legal map-sheet register (52 operative references)](lean/SCHEDULE_1A_MAP_REGISTER.md)
-- [Schedule 1A map-reference data](lean/SCHEDULE_1A_MAP_REGISTER.tsv)
-- [Build, proof trust and reproducibility](lean/BUILD_AND_TRUST.md)
-
-These records are maintained alongside the implementation so that progress, limitations and unresolved work remain inspectable.
-
-## Contributing
-
-Contributions are welcome from constitutional lawyers, legal academics, students, researchers, Lean developers, software engineers, translators and anyone with a serious interest in making the constitutional order more intelligible.
-
-Useful contributions include:
-
-- verifying source wording, amendment status and commencement dates;
-- reviewing the legal semantics of formal definitions;
-- improving Lean models, proofs and negative tests;
-- checking source-to-model traceability and coverage;
-- improving the website, visualisations, accessibility and documentation.
-
-A useful contribution should identify its source, state the claim being made, explain the reasoning, distinguish fact from interpretation, record uncertainty and be reproducible.
-
-Please open an [issue](https://github.com/zharia/south-africa-constitution/issues) to discuss a substantial change before undertaking a large piece of work.
-
-## Further reading and authoritative sources
-
-- [The Constitution of the Republic of South Africa, 1996 — South African Government](https://www.gov.za/constitution)
-- [Department of Justice: Constitutional amendments](https://www.justice.gov.za/constitution/amendments.html)
-- [Lean 4 documentation](https://lean-lang.org/)
-
----
-
-<p align="center">
-  <strong>Make the law legible. Make the reasoning explicit. Keep the source open to scrutiny.</strong>
-</p>
-
-## Core legal ontology
-
-The repository uses a shared [core ontology](ontology/CORE_ONTOLOGY.md) to keep its legal vocabulary and conceptual relationships consistent across source records, constitutional provisions, legal norms, rights, duties, powers, institutions, authorities, evidence, interpretations, assessments and Lean models. Its [machine-readable term index](ontology/TERMS.tsv) provides stable identifiers for reuse, and the [ontology mapping register](ontology/MAPPING_REGISTER.tsv) identifies where concepts are applied and where mapping remains incomplete.
-
-The ontology is the canonical conceptual reference, not a source of law. It expressly separates historical source text, operative legal status, legal interpretation, factual premises, formal representation and machine-checked proof. Existing Lean declarations are mapped to these concepts; the ontology does not imply that every concept is already fully implemented or semantically complete.
-
-## Project governance and milestones
-
-The repository operating rules are in [AGENTS.md](AGENTS.md). The current maintenance boundary is defined by the [Golden Path](lean/GOLDEN_PATH.md) and [workstream handoff](lean/WORKSTREAM_HANDOFF.md). The definitive completion inventory is [FINAL_SCOPE_AND_COMPLETION_LEDGER.md](lean/FINAL_SCOPE_AND_COMPLETION_LEDGER.md); execution history is preserved in [PROGRESS.md](lean/PROGRESS.md) and [MILESTONES.md](MILESTONES.md).
-
-The constitutional source and amendment records are:
-
-- [Pinned constitutional source manifest](lean/SOURCE_MANIFEST.tsv)
-- [Constitutional source baseline and known transcription discrepancies](lean/SOURCE_BASELINE.md)
-- [Preamble source-to-model audit](lean/PREAMBLE_AUDIT.tsv)
-- [Unnumbered constitutional text register](lean/UNNUMBERED_TEXT_REGISTER.tsv)
-- [Enacted constitutional amendment register](lean/AMENDMENT_REGISTER.md)
-- [Enacted amendment source manifest and hashes](lean/AMENDMENT_SOURCE_MANIFEST.tsv)
-- [Chronological constitutional amendment replay](lean/AMENDMENT_REPLAY.tsv)
-- [Final scope and completion ledger](lean/FINAL_SCOPE_AND_COMPLETION_LEDGER.md)
-- [Schedule coverage](lean/SCHEDULE_COVERAGE.tsv)
-- [Theorem dependency map](lean/THEOREM_DEPENDENCIES.md)
-- [Build, proof trust and reproducibility](lean/BUILD_AND_TRUST.md)
-
-The current source scope is exclusively the Constitution of the Republic of South Africa, 1996, and the provisions of enacted constitutional Amendment Acts that alter it. Earlier progress entries are an archival record of work as it occurred; superseded task lists and broader historical research notes do not override the current scope, completion status or maintenance boundary.
-
-## Latest verification
-
-The source-to-model completion checkpoint passed exact-head Lean workflow [10544](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52268546497) with all 33 build jobs successful on commit `9392909cd963240d6163d4382d39e13a0a1bbd0e`. Exact-head workflow [10552](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52277675806) succeeded on commit `905945f9631dc435058d68e8ace639ff6b147e7f`; workflow [10559](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52278708832) then succeeded on commit `7d11ae22241d8c0ebf2f4da910550ca8e1eed363`. A comparison confirms the seven subsequent commits through `ea62be6bdb32c34a21f3211241006d927001aa58` changed only README/Markdown documentation, not Lean source, source manifests, amendment replay or validator code.
-
+Formalisation acceptance is complete. Further work is limited to demonstrable corrections to the constitutional source transcription, improvements to existing constitutional proofs, amendment-lineage integrity, and validator/documentation maintenance. Do not expand the project into ordinary Acts, separate commencement instruments, regulations, proclamations, notices, judgments, case law, policies or administrative practice.
