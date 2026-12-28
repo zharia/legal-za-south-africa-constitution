@@ -442,3 +442,15 @@ Sections 195, 196 and 197 now have 63/63 numbered records MODELLED. Section 197'
 - Exact-head CI for the Schedule 1A, Schedule 3 and Schedule 4–5 changes is pending. The previous exact-head run compiled all 37 Lean targets and passed the fourteen chapter validators, amendment replay and source-annotation checks; it then failed only because the generated coverage report was stale. That report was corrected; the current schedule changes are being verified.
 - **Next task:** complete Schedule 6 Annexures A–D at source-text level, then Schedule 7 and the lifecycle records for repealed Schedules 6A/6B. Schedule 1's remaining visual/text boundary and amendment-to-final-text concordance follow.
 
+
+
+## Current execution position — 28 December 2026
+
+- Section 179: 18/18 numbered records provisionally MODELLED; exact-head CI pending.
+- Section 180: 4/4 numbered records MODELLED.
+- Schedule 7: 11/11 entries provisionally MODELLED at exact constitutional catalogue scope; no listed Act's contents are modelled.
+- Schedule 3: proof corrections committed after CI exposed forward-reference and dependent-proof defects; exact-head verification pending.
+- Schedule 6 Annexures A–D: integrated text models are present and audited. Schedule 6: 28 numbered items are represented, with the audit retaining the two identified PARTIAL items rather than claiming complete coverage.
+- Schedule 6A and 6B: lifecycle lineage is recorded, but the consolidated Markdown contains no substantive historical text. Recover only the schedule text printed in the Eighth and Tenth constitutional amendment Acts, then reconcile against the existing historical Lean models and the constitutional amendment replay.
+
+**Next task:** complete the historical Schedule 6A/6B source-to-model concordance and proof-enforcing audit. After that, reconcile Schedule 7, all schedule histories and amendment effects against the current consolidated constitutional text. Keep the entire workstream limited to the Constitution and its enacted constitutional amendments.
