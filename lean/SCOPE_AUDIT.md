@@ -52,3 +52,13 @@ The earlier 1,579 numbered-clause / zero-PARTIAL count is retained only as a his
 - Downgraded every numbered clause in sections 12–35 to PARTIAL pending a clean constitutional-text-only rebuild. The section-level review log now marks these 24 sections `SCOPE_REMEDIATION_PENDING`; their archived declaration links have been removed. Sections 7–11 and 36–39 retain their text-only model links.
 - Reconciled provision and clause coverage module paths to the active Rights module and updated the generated coverage register/report: 1,438 MODELLED, 182 PARTIAL and 80 UNASSESSED clause/text records. The numbered-clause inventory now has 1,397 MODELLED and 182 PARTIAL.
 
+
+
+## 28 December 2026 — final named-authority sweep and textual-duty tightening
+
+- Removed the EFF v Speaker overlays from Chapter 5 and the CCT 269/25 majority/minority NCOP process overlay from Chapter 4. The corresponding constitutional clauses remain represented by their enacted text; no case-specific reasonableness standard is imported.
+- Removed Fose-derived necessity/tailoring content from the Section 38 review record and removed Dawood/Carmichele authority pointers from the Section 10/11 review records. Their substantive rights remain open-textured constitutional questions.
+- Tightened Section 7(2): the Constitution names respect, protect, promote and fulfil, but the active model no longer assigns imported detailed tests to those verbs. Each duty has its own opaque textual criterion input; no ordinary-law or judicial content is inferred.
+- Removed the stale Schedule 6 historical-source ontology mapping. The archived Interim Constitution note is not an active source.
+- Re-ran a targeted named-authority/statute scan across all fifteen active Lean modules and fourteen chapter clause-audit files. No named case-law authority or named ordinary statute/regulation was found in those active source/audit files. A separate review-log scan identified and removed the remaining Dawood and Carmichele pointers.
+- The active module scan is a targeted text audit, not a proof-premise theorem. The 182 PARTIAL clauses in sections 12–35 remain outstanding and prevent completion.
