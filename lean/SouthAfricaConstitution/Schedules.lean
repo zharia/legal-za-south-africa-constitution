@@ -269,6 +269,13 @@ theorem schedule45_express_boundary_count :
 theorem schedule45_express_boundaries_are_distinct :
     schedule45ExpressBoundaries.Nodup := by decide
 
+
+theorem schedule45_express_boundary_catalogue_is_complete :
+    schedule45ExpressBoundaries.length = 11 ∧
+      schedule45ExpressBoundaries.Nodup := by
+  exact ⟨schedule45_express_boundary_count,
+    schedule45_express_boundaries_are_distinct⟩
+
 /-- A scope assessment distinguishes a positive schedule competence from
 an express textual exclusion. The proposition fields are supplied by the
 legal analysis of a concrete matter; the validity rule prevents an excluded
