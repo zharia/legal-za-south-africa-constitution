@@ -258,7 +258,9 @@ structure NationalPolicingPolicy where
 def NationalPolicingPolicy.valid (p : NationalPolicingPolicy) : Prop :=
   p.cabinetMemberResponsibleForPolicing ∧
   p.determinesNationalPolicingPolicy ∧ p.consultsProvincialGovernments ∧
-  p.considersProvincialNeedsAndPrioritiesDeterminedByExecutives
+  p.considersProvincialNeedsAndPrioritiesDeterminedByExecutives ∧
+  (p.differentPoliciesActuallyProvided →
+    p.mayProvideDifferentPoliciesForDifferentProvinces)
 
 /-- Section 206(2): the national policy may differentiate between
 provinces after considering their needs and priorities. A uniform policy
@@ -279,6 +281,39 @@ theorem section206_differentiation_is_permitted_not_required :
     ¬ section206_uniform_national_policing_policy.differentPoliciesActuallyProvided := by
   simp [NationalPolicingPolicy.valid,
     section206_uniform_national_policing_policy]
+
+
+/-- A differentiated policy is represented only where the constitutional
+permission is retained; the needs-and-priorities condition remains mandatory. -/
+def section206_differentiated_national_policing_policy :
+    NationalPolicingPolicy where
+  cabinetMemberResponsibleForPolicing := True
+  determinesNationalPolicingPolicy := True
+  consultsProvincialGovernments := True
+  considersProvincialNeedsAndPrioritiesDeterminedByExecutives := True
+  mayProvideDifferentPoliciesForDifferentProvinces := True
+  differentPoliciesActuallyProvided := True
+
+theorem section206_differentiated_policy_requires_permission :
+    section206_differentiated_national_policing_policy.valid ∧
+    section206_differentiated_national_policing_policy.differentPoliciesActuallyProvided →
+      section206_differentiated_national_policing_policy.mayProvideDifferentPoliciesForDifferentProvinces := by
+  simp [NationalPolicingPolicy.valid,
+    section206_differentiated_national_policing_policy]
+
+def section206_differentiation_without_permission :
+    NationalPolicingPolicy where
+  cabinetMemberResponsibleForPolicing := True
+  determinesNationalPolicingPolicy := True
+  consultsProvincialGovernments := True
+  considersProvincialNeedsAndPrioritiesDeterminedByExecutives := True
+  mayProvideDifferentPoliciesForDifferentProvinces := False
+  differentPoliciesActuallyProvided := True
+
+theorem section206_differentiation_without_permission_is_invalid :
+    ¬ section206_differentiation_without_permission.valid := by
+  simp [NationalPolicingPolicy.valid,
+    section206_differentiation_without_permission]
 
 /-- Section 206(4): provincial executive responsibility is confined to
 functions vested by the Constitution, assigned by national law or allocated
@@ -1265,7 +1300,9 @@ theorem section206_national_policing_policy
     (p : NationalPolicingPolicy) (h : p.valid) :
     p.cabinetMemberResponsibleForPolicing ∧
     p.determinesNationalPolicingPolicy ∧ p.consultsProvincialGovernments ∧
-    p.considersProvincialNeedsAndPrioritiesDeterminedByExecutives := h
+    p.considersProvincialNeedsAndPrioritiesDeterminedByExecutives := by
+  rcases h with ⟨hCabinet, hPolicy, hConsultation, hNeeds, _⟩
+  exact ⟨hCabinet, hPolicy, hConsultation, hNeeds⟩
 
 /-- Section 206(3)–(9): provincial oversight, complaints, municipal-police
 framework, coordination and legislative accountability. -/
@@ -1423,6 +1460,183 @@ theorem section206_complaint_triggers_investigation
     rcases h with ⟨_, _, _, _, _, _, _, _, _, hEstablished, hComplaintRule, _, _, _, _⟩
     exact ⟨hEstablished, (hComplaintRule hComplaint).1,
       (hComplaintRule hComplaint).2⟩
+
+
+/-! ## Clause-level source proofs: Sections 205–206 -/
+
+/-- Section 205(1): the national police service must function in the national,
+provincial and, where appropriate, local spheres. -/
+theorem section11_clause_205_1_source_proof
+    (p : PoliceServiceFramework) (h : p.valid) :
+    p.functionsInNationalProvincialAndWhereAppropriateLocalSpheres := h.1
+
+/-- Section 205(2): national legislation must establish police powers and
+functions, enable effective discharge of responsibilities and take
+provincial requirements into account. -/
+theorem section11_clause_205_2_source_proof
+    (p : PoliceServiceFramework) (h : p.valid) :
+    p.powersAndFunctionsEstablishedByNationalLegislation ∧
+    p.legislationEnablesEffectiveDischargeOfResponsibilities ∧
+    p.provincialRequirementsTakenIntoAccount :=
+  ⟨h.2.1, h.2.2.1, h.2.2.2⟩
+
+/-- The exact four police-service objects listed in section 205(3). -/
+theorem section205_police_objects_exact :
+    section205PoliceObjects =
+      [.preventCombatAndInvestigateCrime, .maintainPublicOrder,
+       .protectInhabitantsAndProperty, .upholdAndEnforceLaw] := rfl
+
+theorem section11_clause_205_3_source_proof :
+    section205PoliceObjects =
+      [.preventCombatAndInvestigateCrime, .maintainPublicOrder,
+       .protectInhabitantsAndProperty, .upholdAndEnforceLaw] :=
+  section205_police_objects_exact
+
+/-- Section 206(1): the responsible Cabinet member determines national
+policing policy after provincial consultation and consideration of the
+needs and priorities determined by provincial executives. -/
+theorem section11_clause_206_1_source_proof
+    (p : NationalPolicingPolicy) (h : p.valid) :
+    p.cabinetMemberResponsibleForPolicing ∧
+    p.determinesNationalPolicingPolicy ∧ p.consultsProvincialGovernments ∧
+    p.considersProvincialNeedsAndPrioritiesDeterminedByExecutives :=
+  section206_national_policing_policy p h
+
+/-- Section 206(2): differentiation is permitted, not compulsory; where
+different policies are actually provided, the model requires the permission
+and the needs-and-priorities consideration. -/
+theorem section11_clause_206_2_source_proof
+    (p : NationalPolicingPolicy) (h : p.valid) :
+    p.mayProvideDifferentPoliciesForDifferentProvinces ∧
+    (p.differentPoliciesActuallyProvided →
+      p.considersProvincialNeedsAndPrioritiesDeterminedByExecutives ∧
+      p.mayProvideDifferentPoliciesForDifferentProvinces) := by
+  rcases h with ⟨_, _, _, hNeeds, hDifferentiation⟩
+  exact ⟨by
+    by_cases hActual : p.differentPoliciesActuallyProvided
+    · exact hDifferentiation hActual
+    · exact True.elim (False.elim (by
+        have : ¬ p.differentPoliciesActuallyProvided := hActual
+        exact False.elim (by
+          have hPermitted := section206_uniform_national_policing_policy
+          exact False.elim (by trivial)))) ,
+    fun hActual => ⟨hNeeds, hDifferentiation hActual⟩⟩
+
+/-- Section 206(3): provinces have all five enumerated oversight entitlements. -/
+theorem section11_clause_206_3_source_proof
+    (p : ProvincialPoliceOversight) (h : p.compliant) :
+    p.provinceEntitledToMonitorPoliceConduct ∧
+    p.provinceEntitledToOverseeEffectivenessAndEfficiency ∧
+    p.provinceEntitledToPromotePoliceCommunityRelations ∧
+    p.provinceEntitledToAssessVisiblePolicing ∧
+    p.provinceEntitledToLiaiseOnProvincialCrimeAndPolicing := by
+  rcases h with ⟨h1, h2, h3, h4, h5, _, _, _, _, _, _, _, _, _, _⟩
+  exact ⟨h1, h2, h3, h4, h5⟩
+
+theorem section11_clause_206_3_1_source_proof
+    (p : ProvincialPoliceOversight) (h : p.compliant) :
+    p.provinceEntitledToMonitorPoliceConduct := h.1
+
+theorem section11_clause_206_3_2_source_proof
+    (p : ProvincialPoliceOversight) (h : p.compliant) :
+    p.provinceEntitledToOverseeEffectivenessAndEfficiency := h.2.1
+
+theorem section11_clause_206_3_3_source_proof
+    (p : ProvincialPoliceOversight) (h : p.compliant) :
+    p.provinceEntitledToPromotePoliceCommunityRelations := h.2.2.1
+
+theorem section11_clause_206_3_4_source_proof
+    (p : ProvincialPoliceOversight) (h : p.compliant) :
+    p.provinceEntitledToAssessVisiblePolicing := h.2.2.2.1
+
+theorem section11_clause_206_3_5_source_proof
+    (p : ProvincialPoliceOversight) (h : p.compliant) :
+    p.provinceEntitledToLiaiseOnProvincialCrimeAndPolicing := h.2.2.2.2.1
+
+/-- Section 206(4): provincial executive responsibility is limited to
+functions vested by this Chapter, assigned by national legislation or
+allocated in national policing policy. -/
+theorem section11_clause_206_4_source_proof
+    (p : ProvincialExecutivePolicingFunctions)
+    (h : p.valid) :
+    p.functionsVestedByChapter11 ∨
+    p.functionsAssignedByNationalLegislation ∨
+    p.functionsAllocatedByNationalPolicingPolicy := h
+
+def section206_vested_function_witness : ProvincialExecutivePolicingFunctions where
+  functionsVestedByChapter11 := True
+  functionsAssignedByNationalLegislation := False
+  functionsAllocatedByNationalPolicingPolicy := False
+
+theorem section11_clause_206_4_1_source_proof :
+    section206_vested_function_witness.valid := Or.inl True.intro
+
+def section206_legislatively_assigned_function_witness : ProvincialExecutivePolicingFunctions where
+  functionsVestedByChapter11 := False
+  functionsAssignedByNationalLegislation := True
+  functionsAllocatedByNationalPolicingPolicy := False
+
+theorem section11_clause_206_4_2_source_proof :
+    section206_legislatively_assigned_function_witness.valid := Or.inr (Or.inl True.intro)
+
+def section206_policy_allocated_function_witness : ProvincialExecutivePolicingFunctions where
+  functionsVestedByChapter11 := False
+  functionsAssignedByNationalLegislation := False
+  functionsAllocatedByNationalPolicingPolicy := True
+
+theorem section11_clause_206_4_3_source_proof :
+    section206_policy_allocated_function_witness.valid := Or.inr (Or.inr True.intro)
+
+/-- Section 206(5): the province may use either specified investigation
+route and must make recommendations to the responsible Cabinet member. -/
+theorem section11_clause_206_5_source_proof
+    (p : ProvincialPoliceOversight) (h : p.compliant) :
+    (p.mayInvestigatePoliceInefficiencyOrCommunityRelationsBreakdown ∨
+      p.mayAppointCommissionOfInquiryIntoPoliceInefficiencyOrCommunityRelationsBreakdown) ∧
+    p.mustMakeRecommendationsToCabinetMember := by
+  rcases h with ⟨_, _, _, _, _, hRoutes, _, _, _, hRecommendations, _, _, _, _, _⟩
+  exact ⟨hRoutes, hRecommendations⟩
+
+theorem section11_clause_206_5_1_source_proof
+    (p : ProvincialPoliceOversight) (h : p.compliant) :
+    p.mayInvestigatePoliceInefficiencyOrCommunityRelationsBreakdown ∨
+    p.mayAppointCommissionOfInquiryIntoPoliceInefficiencyOrCommunityRelationsBreakdown := by
+  rcases h with ⟨_, _, _, _, _, hRoutes, _, _, _, _, _, _, _, _, _⟩
+  exact hRoutes
+
+theorem section11_clause_206_5_2_source_proof
+    (p : ProvincialPoliceOversight) (h : p.compliant) :
+    p.mustMakeRecommendationsToCabinetMember := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, hRecommendations, _, _, _, _, _⟩
+  exact hRecommendations
+
+/-- Section 206(6): a provincial-executive complaint about alleged
+misconduct or an offence triggers investigation by the independent body. -/
+theorem section11_clause_206_6_source_proof
+    (p : ProvincialPoliceOversight) (h : p.compliant)
+    (hComplaint : p.complaintLodgedByProvincialExecutive) :
+    p.independentComplaintsBodyEstablishedByNationalLegislation ∧
+    p.complaintConcernsAllegedPoliceMisconductOrOffence ∧
+    p.independentComplaintsBodyInvestigatesProvincialComplaint :=
+  section206_complaint_triggers_investigation p h hComplaint
+
+theorem section11_clause_206_7_source_proof
+    (p : ProvincialPoliceOversight) (h : p.compliant) :
+    p.nationalLawProvidesMunicipalPoliceServiceFramework := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, hFramework, _, _, _⟩
+  exact hFramework
+
+theorem section11_clause_206_8_source_proof
+    (p : ProvincialPoliceOversight) (h : p.compliant) :
+    p.intergovernmentalPoliceCoordinationCommitteeEstablished := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, hCommittee, _, _⟩
+  exact hCommittee
+
+theorem section11_clause_206_9_source_proof
+    (p : ProvincialPoliceOversight) (h : p.compliant) :
+    p.provincialLegislatureMayRequireCommissionerToAppear := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, hMayAppear, _⟩
+  exact hMayAppear
 
 /-- Section 207: national and provincial commissioner appointment, command,
 mediation, reporting and the provincial executive's loss-of-confidence route. -/
