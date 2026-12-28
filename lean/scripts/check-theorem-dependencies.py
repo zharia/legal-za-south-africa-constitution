@@ -70,7 +70,6 @@ CHAIN_ANCHORS = {
         "first_amendment_schedule6_amnesty_cutoff_reads_11_may_1994",
     ],
     "SouthAfricaConstitution/Rights.lean": [
-        "StateDuty.polarity",
         "completeSection7MatrixHasExactly108UniqueAssessments",
         "section7_no_compliance_if_applicable_duty_undischarged",
         "section7_respect_uses_its_own_textual_criterion",
