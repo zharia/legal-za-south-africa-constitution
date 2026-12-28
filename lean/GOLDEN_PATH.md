@@ -22,3 +22,8 @@ See [SCOPE_AUDIT.md](SCOPE_AUDIT.md). In particular, remove remaining judgment-d
 ## Stop condition
 
 Do not claim completion on the strength of compilation or historical coverage counters alone. If any active model premise depends on an excluded source, formalisation remains incomplete.
+
+
+## Current coverage stop condition
+
+The current audit records 182 PARTIAL numbered clauses in Bill of Rights sections 12–35. These cannot be upgraded by re-importing the archived detailed-rights module or external law. Each must be rebuilt from constitutional text and enacted constitutional amendment provisions alone. The 1,438/182/80 clause/text counts are the current inventory; they do not constitute completion.
