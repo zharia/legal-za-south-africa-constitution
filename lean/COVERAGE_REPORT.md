@@ -25,7 +25,7 @@ This report covers only the Constitution of the Republic of South Africa, 1996, 
 | Schedules | 10/10 covered |
 | Annexures | 4/4 covered |
 
-The 80 UNASSESSED records are non-operative amendment/commencement annotations, one structural caption and one superseded placeholder. They are not missing operative constitutional provisions. The 34 MODELLED and 7 PARTIAL unnumbered text records are separately counted above.
+The 80 UNASSESSED records are non-operative amendment/commencement annotations, one structural caption and one superseded placeholder. They are not missing operative constitutional provisions. The 34 MODELLED and 7 PARTIAL standalone unnumbered text records are separately counted above. One additional substantive unnumbered register span (U123, section 24(1)) overlaps a numbered clause and is counted within the numbered PARTIAL total, not counted twice.
 
 ## Numbered clause status by chapter
 
