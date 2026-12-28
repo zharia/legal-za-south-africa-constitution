@@ -265,3 +265,10 @@ Lean workflow [10559](https://github.com/zharia/legal-za-south-africa-constituti
 - Quarantined the unimported detailed-rights and interpretation Lean modules, plus case-law/current-law/commencement/health-consent/section 7 doctrinal/Chapter 14 authority registers, under `archive/excluded-legal-research/`. These are no longer active Lean or ontology inputs.
 - Pruned ontology mappings and validator required paths for excluded external legal artefacts. Reconciled Section 8 and Section 9 clause review records and theorem dependency guards.
 - The old 1,579/0-PARTIAL count remains historical only. A full source-only review of every remaining clause audit and active proof premise, followed by regenerated coverage, remains necessary before completion can be certified.
+
+
+## 28 December 2026 — Executive Section 83 scope cleanup
+
+- A further full-source scan found EFF v Speaker-derived Section 83(b) and 83(c) overlays in `Executive.lean`. Removed the Public Protector remedial-action rule and judicial interpretive guideposts; retained the constitutional text model of the President's titles and five express duties.
+- Reconciled the four Section 83 clause-audit rows to remove deleted judicial declarations and describe the remaining text-only model and open-textured limits.
+- Updated the scope audit and completion status. The active module scan must continue; historical authority material remains quarantined.
