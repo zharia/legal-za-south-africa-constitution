@@ -76,4 +76,4 @@ Completion is not certified. It requires:
 3. Regenerating clause/provision coverage from the reconciled source audits.
 4. Passing exact-head Lean CI, including source, amendment, coverage, ontology and scope validators.
 
-A successful build or a zero-PARTIAL counter cannot substitute for source conformity. The current 1,438 / 182 / 80 inventory is the truthful status; it is not a completion claim.
+A successful build or a zero-PARTIAL counter cannot substitute for source conformity. The current 1,445 / 175 / 80 inventory is the truthful status; it is not a completion claim.
