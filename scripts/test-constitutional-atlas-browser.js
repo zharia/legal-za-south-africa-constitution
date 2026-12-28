@@ -1,6 +1,7 @@
 "use strict";
 const assert = require("node:assert/strict");
 const { chromium } = require("playwright");
+const axePath = require.resolve("axe-core/axe.min.js");
 
 (async () => {
   const base = process.env.ATLAS_BASE_URL ||
@@ -68,9 +69,23 @@ const { chromium } = require("playwright");
     );
     assert.equal(chordType, "chord", "chapter relationship view must use native ECharts chord series");
 
+    await page.locator("#atlas-search").fill("Definitions");
+    await page.locator(".atlas-search-result").first().click();
     await page.locator('[data-atlas-view="atlas"]').click();
+    let graphLinks = await page.evaluate(() => window.echarts.getInstanceByDom(document.querySelector("#atlas-chart")).getOption().series[0].links);
+    assert.ok(graphLinks.some(link => link.kind === "defined_term_occurrence"), "section 239 should expose defined-term occurrence links");
     await page.locator("#atlas-defined-terms").uncheck();
+    graphLinks = await page.evaluate(() => window.echarts.getInstanceByDom(document.querySelector("#atlas-chart")).getOption().series[0].links);
+    assert.ok(!graphLinks.some(link => link.kind === "defined_term_occurrence"), "defined-term toggle must remove those edges");
     await page.locator("#atlas-defined-terms").check();
+    await page.locator("#atlas-reset").click();
+    await page.locator("#atlas-chapter-filter").selectOption("all");
+    let graphOption = await page.evaluate(() => window.echarts.getInstanceByDom(document.querySelector("#atlas-chart")).getOption().series[0]);
+    assert.ok(graphOption.links.some(link => link.kind === "amendment_effect"), "overview graph should include amendment-effect edges");
+    await page.locator("#atlas-amendment-effects").uncheck();
+    graphOption = await page.evaluate(() => window.echarts.getInstanceByDom(document.querySelector("#atlas-chart")).getOption().series[0]);
+    assert.ok(!graphOption.links.some(link => link.kind === "amendment_effect"), "amendment-effect toggle must remove those edges");
+    await page.locator("#atlas-amendment-effects").check();
     await page.locator("#atlas-depth").selectOption("2");
 
     await page.setViewportSize({ width: 390, height: 844 });
@@ -84,6 +99,9 @@ const { chromium } = require("playwright");
 
     await page.locator('[data-atlas-view="read"]').click();
     assert.equal(await page.locator("#atlas-reader-view").isVisible(), true);
+    await page.addScriptTag({ path: axePath });
+    const accessibility = await page.evaluate(async () => axe.run(document.querySelector(".atlas-page"), { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] } }));
+    assert.equal(accessibility.violations.length, 0, "Atlas accessibility violations: " + JSON.stringify(accessibility.violations.map(v => ({ id: v.id, impact: v.impact, nodes: v.nodes.length }))));
     assert.equal(pageErrors.length, 0, "browser console/page errors: " + pageErrors.join(" | "));
 
     console.log("Atlas browser journeys passed: source search, reader, six views, native chord, defined-term toggle, URL state and mobile layout.");
