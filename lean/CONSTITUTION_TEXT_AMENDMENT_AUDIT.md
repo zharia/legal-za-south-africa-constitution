@@ -54,3 +54,8 @@ The completed source-to-model inventory is:
 **Completion boundary:** this closes formalisation of the Constitution's operative clause content, schedules, annexures and enacted constitutional amendment effects at source-to-model level. It does not claim factual implementation, legal currency beyond the pinned constitutional sources, or case-specific application. The separate 108-cell Section 7(2) contextual duty-assessment matrix remains an application/evidence work queue, not a missing constitutional clause: all 108 contextual applicability/discharge outcomes remain unassessed and are not prerequisites for this source-to-model completion gate.
 
 Scope is confined to the Constitution and its eighteen enacted constitutional Amendment Acts. Ordinary Acts, separate commencement instruments, regulations, proclamations/notices, case law, policies and administrative practice are excluded. No future work should expand into those sources to resolve the expressly recorded limitations.
+
+
+## 28 December 2026 — current-head repository acceptance
+
+The current `master` head `b09d8bbd6fc74b7d0d9e5b3c41a761e5a2b53315` passed exact-head Lean workflow [52315153875](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52315153875). All 33 Lean targets and the source, amendment-lineage, coverage, ontology, chapter, schedule/annexure and scope validators passed. The accepted source-to-model inventory remains 1,620 MODELLED / 0 PARTIAL / 80 UNASSESSED. No substantive formalisation gate remains open.
