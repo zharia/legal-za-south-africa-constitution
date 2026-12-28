@@ -409,6 +409,25 @@ def EighteenthAmendmentSection6ChangeSet.valid
   a.section6FiveAUsesAllOfficialLanguagesAndKhoiNamaSan ∧
   a.formerSeparateSignLanguageLimbRemoved
 
+/-- Positive witness for the Eighteenth Amendment's complete Section 6
+change-set: South African Sign Language joins the twelve-language catalogue,
+the development duty covers all official languages and the Khoi/Nama/San
+languages, and the former separate sign-language limb is removed. -/
+def eighteenth_amendment_section6_effects : EighteenthAmendmentSection6ChangeSet where
+  section6OneIncludesSouthAfricanSignLanguage := True
+  section6OneListsTwelveOfficialLanguages := True
+  section6FiveAUsesAllOfficialLanguagesAndKhoiNamaSan := True
+  formerSeparateSignLanguageLimbRemoved := True
+
+theorem eighteenth_amendment_section6_effects_are_valid :
+    eighteenth_amendment_section6_effects.valid := by
+  simp [EighteenthAmendmentSection6ChangeSet.valid,
+    eighteenth_amendment_section6_effects]
+
+theorem eighteenth_amendment_removes_former_separate_sign_language_limb :
+    eighteenth_amendment_section6_effects.formerSeparateSignLanguageLimbRemoved :=
+  (eighteenth_amendment_section6_effects_are_valid).2.2.2
+
 /-- The amendment's two substantive changes are separately exposed. -/
 theorem eighteenth_amendment_section6_change_set
     (a : EighteenthAmendmentSection6ChangeSet)
