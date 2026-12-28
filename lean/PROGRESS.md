@@ -98,3 +98,13 @@ Exact-head CI is pending for the schedule work. Next: Schedules 4 and 5, then Sc
 - Added the positive advance-implementation witness and pre-effect transfer countermodel to the A12-02 amendment replay anchors.
 - The formal model proves the consequential Act may be enacted and implemented before the constitutional amendment takes effect, but no listed provincial function, asset, right, obligation, duty or liability may transfer until the amendment takes effect. The model does not formalise the contents of that implementing Act.
 - Updated the A01–A12 lineage ledger and theorem dependency map. No non-constitutional instrument was consulted.
+
+
+## 28 December 2026 — canonical constitutional root and amendment-anchor boundary
+
+- Moved the section 29(2) language-choice and reasonable-alternatives model into `Rights.lean`, preserving only the Constitution's express conditions and duties.
+- Removed `Rights.Detailed` and `Interpretation` from the canonical `SouthAfricaConstitution.lean` root. The root now imports fourteen Constitution-text domain modules, with no duplicate Schedule import. The separate detailed-rights and judicial-interpretation modules are not part of the canonical root proof graph.
+- Replaced the mixed-source dependency map with a Constitution-only map. The active theorem-dependency guard no longer requires case-law proof anchors; its selected anchors concern constitutional text and enacted amendment effects.
+- Tightened the amendment-register checker: it now resolves only modules imported by the canonical root and checks exact identifier-token boundaries. A separate source pass checked all 101 replay rows against those fourteen modules; zero anchor tokens were missing.
+- The 97 unresolved commencement dates remain unresolved because their dates are not established by the Amendment Act texts. No separate commencement instrument, other Act or judicial source was consulted.
+- Exact-head CI is pending after these root-boundary and validator changes. Next: complete historical Schedule 6A/6B text reconstruction from the Eighth and Tenth constitutional Amendment Acts, reconcile the resulting historical states to the 101-effect replay, then audit the 124 unnumbered text-register spans.
