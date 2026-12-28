@@ -58,65 +58,65 @@ clause	10	text	en/02.md	32	32	SouthAfricaConstitution/Rights.lean	MODEL_SCOPE_RE
 section	11		en/02.md	34	37	SouthAfricaConstitution/Rights.lean	HEADING_LOCATED_UNASSESSED	UNASSESSED	NOT_A_CURRENT_LAW_AUDIT	NO_NOTE_DETECTED; Life	11
 clause	11	text	en/02.md	36	36	SouthAfricaConstitution/Rights.lean	MODEL_SCOPE_RECONCILED	MODELLED	NOT_A_CURRENT_LAW_AUDIT	Everyone has the right to life.	11
 section	12		en/02.md	38	50	SouthAfricaConstitution/Rights.lean	HEADING_LOCATED_UNASSESSED	UNASSESSED	NOT_A_CURRENT_LAW_AUDIT	NO_NOTE_DETECTED; Freedom and security of the person.	12
-clause	12	1	en/02.md	40	40	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	Everyone has the right to freedom and security of the person, which includes the right–	12
-clause	12	1.1	en/02.md	41	41	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	not to be deprived of freedom arbitrarily or without just cause;	12
-clause	12	1.2	en/02.md	42	42	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	not to be detained without trial;	12
-clause	12	1.3	en/02.md	43	43	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	to be free from all forms of violence from either public or private sources;	12
-clause	12	1.4	en/02.md	44	44	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	not to be tortured in any way; and	12
-clause	12	1.5	en/02.md	45	45	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	not to be treated or punished in a cruel, inhuman or degrading way.	12
-clause	12	2	en/02.md	46	46	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	Everyone has the right to bodily and psychological integrity, which includes the right–	12
-clause	12	2.1	en/02.md	47	47	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	to make decisions concerning reproduction;	12
-clause	12	2.2	en/02.md	48	48	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	to security in and control over their body; and	12
-clause	12	2.3	en/02.md	49	49	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	not to be subjected to medical or scientific experiments without their informed consent.	12
+clause	12	1	en/02.md	40	40	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	Everyone has the right to freedom and security of the person, which includes the right–	12
+clause	12	1.1	en/02.md	41	41	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	not to be deprived of freedom arbitrarily or without just cause;	12
+clause	12	1.2	en/02.md	42	42	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	not to be detained without trial;	12
+clause	12	1.3	en/02.md	43	43	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	to be free from all forms of violence from either public or private sources;	12
+clause	12	1.4	en/02.md	44	44	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	not to be tortured in any way; and	12
+clause	12	1.5	en/02.md	45	45	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	not to be treated or punished in a cruel, inhuman or degrading way.	12
+clause	12	2	en/02.md	46	46	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	Everyone has the right to bodily and psychological integrity, which includes the right–	12
+clause	12	2.1	en/02.md	47	47	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	to make decisions concerning reproduction;	12
+clause	12	2.2	en/02.md	48	48	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	to security in and control over their body; and	12
+clause	12	2.3	en/02.md	49	49	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	not to be subjected to medical or scientific experiments without their informed consent.	12
 section	13		en/02.md	51	54	SouthAfricaConstitution/Rights.lean	HEADING_LOCATED_UNASSESSED	UNASSESSED	NOT_A_CURRENT_LAW_AUDIT	NO_NOTE_DETECTED; Slavery, servitude and forced labour	13
 clause	13	text	en/02.md	53	53	SouthAfricaConstitution/Rights.lean	MODEL_SCOPE_RECONCILED	MODELLED	NOT_A_CURRENT_LAW_AUDIT	No one may be subjected to slavery, servitude or forced labour.	13
 section	14		en/02.md	55	62	SouthAfricaConstitution/Rights.lean	HEADING_LOCATED_UNASSESSED	UNASSESSED	NOT_A_CURRENT_LAW_AUDIT	NO_NOTE_DETECTED; Privacy	14
-clause	14	1	en/02.md	57	57	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	Everyone has the right to privacy, which includes the right not to have–	14
-clause	14	1.1	en/02.md	58	58	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	their person or home searched;	14
-clause	14	1.2	en/02.md	59	59	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	their property searched;	14
-clause	14	1.3	en/02.md	60	60	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	their possessions seized; or	14
-clause	14	1.4	en/02.md	61	61	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	the privacy of their communications infringed.	14
+clause	14	1	en/02.md	57	57	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	Everyone has the right to privacy, which includes the right not to have–	14
+clause	14	1.1	en/02.md	58	58	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	their person or home searched;	14
+clause	14	1.2	en/02.md	59	59	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	their property searched;	14
+clause	14	1.3	en/02.md	60	60	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	their possessions seized; or	14
+clause	14	1.4	en/02.md	61	61	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	the privacy of their communications infringed.	14
 section	15		en/02.md	63	75	SouthAfricaConstitution/Rights.lean	HEADING_LOCATED_UNASSESSED	UNASSESSED	NOT_A_CURRENT_LAW_AUDIT	NO_NOTE_DETECTED; Freedom of religion, belief and opinion	15
-clause	15	1	en/02.md	65	65	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	Everyone has the right to freedom of conscience, religion, thought, belief and opinion.	15
-clause	15	2	en/02.md	66	66	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	Religious observances may be conducted at state or state-aided institutions, provided that–	15
-clause	15	2.1	en/02.md	67	67	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	those observances follow rules made by the appropriate public authorities;	15
-clause	15	2.2	en/02.md	68	68	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	they are conducted on an equitable basis; and	15
-clause	15	2.3	en/02.md	69	69	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	attendance at them is free and voluntary.	15
-clause	15	3	en/02.md	70	70	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY		15
-clause	15	3.1	en/02.md	71	71	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	This section does not prevent legislation recognising–	15
-clause	15	3.1.1	en/02.md	72	72	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	marriages concluded under any tradition, or a system of religious, personal or family law; or	15
-clause	15	3.1.2	en/02.md	73	73	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	systems of personal and family law under any tradition, or adhered to by persons professing a particular religion.	15
-clause	15	3.2	en/02.md	74	74	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	Recognition in terms of paragraph (a) must be consistent with this section and the other provisions of the Constitution.	15
+clause	15	1	en/02.md	65	65	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	Everyone has the right to freedom of conscience, religion, thought, belief and opinion.	15
+clause	15	2	en/02.md	66	66	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	Religious observances may be conducted at state or state-aided institutions, provided that–	15
+clause	15	2.1	en/02.md	67	67	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	those observances follow rules made by the appropriate public authorities;	15
+clause	15	2.2	en/02.md	68	68	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	they are conducted on an equitable basis; and	15
+clause	15	2.3	en/02.md	69	69	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	attendance at them is free and voluntary.	15
+clause	15	3	en/02.md	70	70	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY		15
+clause	15	3.1	en/02.md	71	71	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	This section does not prevent legislation recognising–	15
+clause	15	3.1.1	en/02.md	72	72	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	marriages concluded under any tradition, or a system of religious, personal or family law; or	15
+clause	15	3.1.2	en/02.md	73	73	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	systems of personal and family law under any tradition, or adhered to by persons professing a particular religion.	15
+clause	15	3.2	en/02.md	74	74	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	Recognition in terms of paragraph (a) must be consistent with this section and the other provisions of the Constitution.	15
 section	16		en/02.md	76	87	SouthAfricaConstitution/Rights.lean	HEADING_LOCATED_UNASSESSED	UNASSESSED	NOT_A_CURRENT_LAW_AUDIT	NO_NOTE_DETECTED; Freedom of expression	16
-clause	16	1	en/02.md	78	78	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	Everyone has the right to freedom of expression, which includes–	16
-clause	16	1.1	en/02.md	79	79	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	freedom of the press and other media;	16
-clause	16	1.2	en/02.md	80	80	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	freedom to receive or impart information or ideas;	16
-clause	16	1.3	en/02.md	81	81	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	freedom of artistic creativity; and	16
-clause	16	1.4	en/02.md	82	82	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	academic freedom and freedom of scientific research.	16
-clause	16	2	en/02.md	83	83	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	The right in subsection (1) does not extend to–	16
-clause	16	2.1	en/02.md	84	84	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	propaganda for war;	16
-clause	16	2.2	en/02.md	85	85	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	incitement of imminent violence; or	16
-clause	16	2.3	en/02.md	86	86	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	advocacy of hatred that is based on race, ethnicity, gender or religion, and that constitutes incitement to cause harm.	16
+clause	16	1	en/02.md	78	78	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	Everyone has the right to freedom of expression, which includes–	16
+clause	16	1.1	en/02.md	79	79	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	freedom of the press and other media;	16
+clause	16	1.2	en/02.md	80	80	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	freedom to receive or impart information or ideas;	16
+clause	16	1.3	en/02.md	81	81	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	freedom of artistic creativity; and	16
+clause	16	1.4	en/02.md	82	82	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	academic freedom and freedom of scientific research.	16
+clause	16	2	en/02.md	83	83	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	The right in subsection (1) does not extend to–	16
+clause	16	2.1	en/02.md	84	84	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	propaganda for war;	16
+clause	16	2.2	en/02.md	85	85	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	incitement of imminent violence; or	16
+clause	16	2.3	en/02.md	86	86	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	advocacy of hatred that is based on race, ethnicity, gender or religion, and that constitutes incitement to cause harm.	16
 section	17		en/02.md	88	91	SouthAfricaConstitution/Rights.lean	HEADING_LOCATED_UNASSESSED	UNASSESSED	NOT_A_CURRENT_LAW_AUDIT	NO_NOTE_DETECTED; Assembly, demonstration, picket and petition	17
 clause	17	text	en/02.md	90	90	SouthAfricaConstitution/Rights.lean	MODEL_SCOPE_RECONCILED	MODELLED	NOT_A_CURRENT_LAW_AUDIT	Everyone has the right, peacefully and unarmed, to assemble, to demonstrate, to picket and to present petitions.	17
 section	18		en/02.md	92	95	SouthAfricaConstitution/Rights.lean	HEADING_LOCATED_UNASSESSED	UNASSESSED	NOT_A_CURRENT_LAW_AUDIT	NO_NOTE_DETECTED; Freedom of association	18
 clause	18	text	en/02.md	94	94	SouthAfricaConstitution/Rights.lean	MODEL_SCOPE_RECONCILED	MODELLED	NOT_A_CURRENT_LAW_AUDIT	Everyone has the right to freedom of association.	18
 section	19		en/02.md	96	106	SouthAfricaConstitution/Rights.lean	HEADING_LOCATED_UNASSESSED	UNASSESSED	NOT_A_CURRENT_LAW_AUDIT	NO_NOTE_DETECTED; Political rights	19
-clause	19	1	en/02.md	98	98	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	Every citizen is free to make political choices, which includes the right–	19
-clause	19	1.1	en/02.md	99	99	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	to form a political party;	19
-clause	19	1.2	en/02.md	100	100	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	to participate in the activities of, or recruit members for, a political party; and	19
-clause	19	1.3	en/02.md	101	101	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	to campaign for a political party or cause.	19
-clause	19	2	en/02.md	102	102	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	Every citizen has the right to free, fair and regular elections for any legislative body established in terms of the Constitution.	19
-clause	19	3	en/02.md	103	103	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	Every adult citizen has the right–	19
-clause	19	3.1	en/02.md	104	104	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	to vote in elections for any legislative body established in terms of the Constitution, and to do so in secret; and	19
-clause	19	3.2	en/02.md	105	105	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	to stand for public office and, if elected, to hold office.	19
+clause	19	1	en/02.md	98	98	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	Every citizen is free to make political choices, which includes the right–	19
+clause	19	1.1	en/02.md	99	99	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	to form a political party;	19
+clause	19	1.2	en/02.md	100	100	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	to participate in the activities of, or recruit members for, a political party; and	19
+clause	19	1.3	en/02.md	101	101	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	to campaign for a political party or cause.	19
+clause	19	2	en/02.md	102	102	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	Every citizen has the right to free, fair and regular elections for any legislative body established in terms of the Constitution.	19
+clause	19	3	en/02.md	103	103	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	Every adult citizen has the right–	19
+clause	19	3.1	en/02.md	104	104	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	to vote in elections for any legislative body established in terms of the Constitution, and to do so in secret; and	19
+clause	19	3.2	en/02.md	105	105	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	to stand for public office and, if elected, to hold office.	19
 section	20		en/02.md	107	110	SouthAfricaConstitution/Rights.lean	HEADING_LOCATED_UNASSESSED	UNASSESSED	NOT_A_CURRENT_LAW_AUDIT	NO_NOTE_DETECTED; Citizenship	20
 clause	20	text	en/02.md	109	109	SouthAfricaConstitution/Rights.lean	MODEL_SCOPE_RECONCILED	MODELLED	NOT_A_CURRENT_LAW_AUDIT	No citizen may be deprived of citizenship.	20
 section	21		en/02.md	111	117	SouthAfricaConstitution/Rights.lean	HEADING_LOCATED_UNASSESSED	UNASSESSED	NOT_A_CURRENT_LAW_AUDIT	NO_NOTE_DETECTED; Freedom of movement and residence	21
-clause	21	1	en/02.md	113	113	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	Everyone has the right to freedom of movement.	21
-clause	21	2	en/02.md	114	114	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	Everyone has the right to leave the Republic.	21
-clause	21	3	en/02.md	115	115	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	Every citizen has the right to enter, to remain in and to reside anywhere in, the Republic.	21
-clause	21	4	en/02.md	116	116	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	Every citizen has the right to a passport.	21
+clause	21	1	en/02.md	113	113	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	Everyone has the right to freedom of movement.	21
+clause	21	2	en/02.md	114	114	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	Everyone has the right to leave the Republic.	21
+clause	21	3	en/02.md	115	115	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	Every citizen has the right to enter, to remain in and to reside anywhere in, the Republic.	21
+clause	21	4	en/02.md	116	116	SouthAfricaConstitution/Rights.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	Every citizen has the right to a passport.	21
 section	22		en/02.md	118	121	SouthAfricaConstitution/Rights.lean	HEADING_LOCATED_UNASSESSED	UNASSESSED	NOT_A_CURRENT_LAW_AUDIT	NO_NOTE_DETECTED; Freedom of trade, occupation and profession	22
 clause	22	text	en/02.md	120	120	SouthAfricaConstitution/Rights.lean	MODEL_SCOPE_RECONCILED	MODELLED	NOT_A_CURRENT_LAW_AUDIT	Every citizen has the right to choose their trade, occupation or profession freely. The practice of a trade, occupation or profession may be regulated by law.	22
 section	23		en/02.md	122	138	SouthAfricaConstitution/Rights.lean	HEADING_LOCATED_UNASSESSED	UNASSESSED	NOT_A_CURRENT_LAW_AUDIT	NO_NOTE_DETECTED; Labour relations	23
