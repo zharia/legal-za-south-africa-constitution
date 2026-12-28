@@ -41,7 +41,7 @@ function renderInspector(){
  const outgoing=related.filter(r=>r.sourceSectionId===section.id),incoming=related.filter(r=>r.targetSectionId===section.id);
  const heading=document.createElement("h4");heading.textContent="Indexed relationships · "+outgoing.length+" outgoing · "+incoming.length+" incoming";relationsEl.appendChild(heading);
  if(!related.length){const empty=document.createElement("p");empty.className="atlas-muted";empty.textContent="No indexed relationships are recorded for this provision.";relationsEl.appendChild(empty);}
- related.slice(0,80).forEach(r=>{
+ related.forEach(r=>{
   const item=document.createElement("article");item.className="atlas-evidence";
   if(r.kind==="amendment_effect"){
    const act=state.data.amendments.find(a=>a.id===r.instrumentId);if(!act)return;
@@ -122,7 +122,7 @@ function inspectChapterPair(from,to){
  titleEl.textContent="Chapter "+from+" → Chapter "+to;metaEl.textContent=pair.length+" explicit textual-reference records · source chapter "+from+" · target chapter "+to;
  textEl.textContent="This cell aggregates only explicit references found in constitutional provision text. Select a record to inspect the exact source provision and line.";
  relationsEl.replaceChildren();
- pair.slice(0,100).forEach(r=>{const source=sectionById().get(r.sourceSectionId),target=sectionById().get(r.targetSectionId);const item=document.createElement("article");item.className="atlas-evidence";const strong=document.createElement("strong");strong.textContent="§ "+source.number+" "+source.title+" → § "+target.number+" "+target.title;const quote=document.createElement("p");quote.textContent="“"+r.evidence.text+"”";const evidence=document.createElement("a");evidence.href=SOURCE_BASE+r.evidence.path+"#L"+r.evidence.line;evidence.target="_blank";evidence.rel="noopener noreferrer";evidence.textContent="Evidence · "+r.evidence.path+":"+r.evidence.line+" ↗";const open=document.createElement("button");open.type="button";open.textContent="Read source section";open.addEventListener("click",()=>{switchView("read");selectSection(source.id);});item.append(strong,quote,evidence,open);relationsEl.appendChild(item);});
+ pair.forEach(r=>{const source=sectionById().get(r.sourceSectionId),target=sectionById().get(r.targetSectionId);const item=document.createElement("article");item.className="atlas-evidence";const strong=document.createElement("strong");strong.textContent="§ "+source.number+" "+source.title+" → § "+target.number+" "+target.title;const quote=document.createElement("p");quote.textContent="“"+r.evidence.text+"”";const evidence=document.createElement("a");evidence.href=SOURCE_BASE+r.evidence.path+"#L"+r.evidence.line;evidence.target="_blank";evidence.rel="noopener noreferrer";evidence.textContent="Evidence · "+r.evidence.path+":"+r.evidence.line+" ↗";const open=document.createElement("button");open.type="button";open.textContent="Read source section";open.addEventListener("click",()=>{switchView("read");selectSection(source.id);});item.append(strong,quote,evidence,open);relationsEl.appendChild(item);});
  if(!pair.length){const empty=document.createElement("p");empty.className="atlas-muted";empty.textContent="No explicit section references are recorded for this chapter pair.";relationsEl.appendChild(empty);}
  renderSemanticList();updateUrl();
 }
