@@ -2998,3 +2998,10 @@ The canonical semantic inventory now stands at 1,573 MODELLED / 47 PARTIAL / 80 
 ## 28 December 2026 — Section 6(5) closed; Section 37 next
 
 All eight Section 6(5) records are MODELLED. The amendment-aware model preserves the exact Eighteenth Amendment replacement payload and proves removal of the historical separate sign-language limb, while the amended official-language catalogue includes South African Sign Language. The commencement evidence remains explicitly unresolved; no date is selected by inference. Chapter 1 now stands 24/24 MODELLED. Chapter 11 stands 72/72 MODELLED. Global semantic inventory: 1,581 MODELLED / 39 PARTIAL / 80 UNASSESSED; numbered records: 1,540 MODELLED / 39 PARTIAL. Remaining partial numbered records are confined to Section 37 and Chapter 4. Next task: Section 37.
+
+
+## 28 December 2026 — Chapter 2 closed; Chapter 4 is the sole remaining partial chapter
+
+All thirteen Section 37 records previously marked PARTIAL are now MODELLED with exact clause proof requirements. The model covers every numbered constitutional requirement in the affected subsections while leaving open-textured standards as explicit predicates and refusing to expand references to external legislation, international instruments or case law. Audit, canonical coverage, remediation queue, validator, generator, coverage checker and report have been updated together.
+
+Chapter 2: 239 MODELLED / 0 PARTIAL. Global semantic inventory: 1,594 MODELLED / 26 PARTIAL / 80 UNASSESSED. Numbered clauses: 1,553 MODELLED / 26 PARTIAL. Remaining numbered PARTIAL records are all in Chapter 4; the two explicit source-omission records in Sections 61 and 62 remain identified as source gaps rather than reconstructed text. Exact-head CI pending.
