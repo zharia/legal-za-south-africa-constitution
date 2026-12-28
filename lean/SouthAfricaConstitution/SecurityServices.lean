@@ -266,12 +266,6 @@ def section205_local_sphere_not_appropriate : PoliceServiceSpheres where
   localSphereAppropriate := False
   functionsInLocalSphere := False
 
-theorem section11_clause_205_1_source_proof
-    (s : PoliceServiceSpheres) (h : s.valid) :
-    s.functionsInNationalSphere ∧
-    s.functionsInProvincialSphere ∧
-    (s.localSphereAppropriate → s.functionsInLocalSphere) := h
-
 theorem section205_local_sphere_is_conditional :
     section205_local_sphere_not_appropriate.valid ∧
     ¬ section205_local_sphere_not_appropriate.functionsInLocalSphere := by
@@ -283,9 +277,6 @@ theorem section205_national_and_provincial_spheres_required :
     section205_valid_police_service_spheres.functionsInProvincialSphere := by
   simp [PoliceServiceSpheres.valid, section205_valid_police_service_spheres]
 
-/-- Section 205(2): the three constitutional requirements imposed on the
-national legislative framework are kept distinct. This records the
-constitutional mandate, not the contents of an implementing Act. -/
 /-- Section 205: the police service's multi-sphere structure and statutory
 powers must account for provincial requirements. -/
 structure PoliceServiceFramework where
@@ -300,13 +291,6 @@ def PoliceServiceFramework.valid
   p.powersAndFunctionsEstablishedByNationalLegislation ∧
   p.legislationEnablesEffectiveDischargeOfResponsibilities ∧
   p.provincialRequirementsTakenIntoAccount
-
-theorem section11_clause_205_2_source_proof
-    (p : PoliceServiceFramework) (h : p.valid) :
-    p.powersAndFunctionsEstablishedByNationalLegislation ∧
-    p.legislationEnablesEffectiveDischargeOfResponsibilities ∧
-    p.provincialRequirementsTakenIntoAccount :=
-  ⟨h.2.1, h.2.2.1, h.2.2.2⟩
 
 def section205_valid_police_service_framework : PoliceServiceFramework where
   functionsInNationalProvincialAndWhereAppropriateLocalSpheres := True
@@ -350,14 +334,6 @@ theorem section205_framework_requires_effective_discharge :
     ¬ section205_framework_without_effective_discharge.valid := by
   simp [PoliceServiceFramework.valid,
     section205_framework_without_effective_discharge]
-
-/-- Section 205(3): the four objects are a closed enumeration of the
-objects expressly listed in the constitutional text. -/
-theorem section11_clause_205_3_source_proof :
-    section205PoliceObjects =
-      [ .preventCombatAndInvestigateCrime, .maintainPublicOrder
-      , .protectInhabitantsAndProperty, .upholdAndEnforceLaw ] :=
-  section205_police_object_catalogue_is_exact
 
 /-- Section 206(1)–(2): national policing policy follows provincial
 consultation and may differentiate among provinces. -/
