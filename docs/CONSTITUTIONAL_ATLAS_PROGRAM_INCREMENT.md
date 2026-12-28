@@ -1089,14 +1089,14 @@ This section is updated at the end of each sprint with commit, changed files, CI
 
 | Sprint | Status | Commit | CI / evidence | Outstanding |
 |---|---|---|---|---|
-| S1 — Contract lock | Planned | — | — | All S1 work |
-| S2 — Hierarchy and fragments | Planned | — | — | All S2 work |
-| S3 — Relationships and amendments | Planned | — | — | All S3 work |
-| S4 — Atlas graph and state | Planned | — | — | All S4 work |
-| S5 — Reader and structure | Planned | — | — | All S5 work |
-| S6 — Timeline, matrix and chord | Planned | — | — | All S6 work |
-| S7 — Quality and integration | Planned | — | — | All S7 work |
-| S8 — Release and handoff | Planned | — | — | All S8 work |
+| S1 — Contract lock | Implemented; verification pending | Data contract and architecture committed | Exact-head CI pending | Independent contract review |
+| S2 — Hierarchy and fragments | Implemented; verification pending | 244 source-spanned sections and safe whole-section fragments | Generator/test CI pending | Subsection parsing remains intentionally conservative |
+| S3 — Relationships and amendments | Implemented; verification pending | 125 explicit references; 18 Acts; 101 effects; 97 unresolved commencement records | Evidence/test CI pending | Broader syntax audit remains a follow-on hardening task |
+| S4 — Atlas graph and state | Implemented; verification pending | ECharts relationship graph and URL-synchronised selection | Browser journey checks pending | Browser-level interaction review |
+| S5 — Reader and structure | Implemented; verification pending | Source reader, semantic index and sunburst | Browser/accessibility checks pending | Browser-level source fidelity review |
+| S6 — Timeline, matrix and chord | Implemented; verification pending | Amendment timeline, 14×14 matrix and directed circular chord-style graph | Aggregate parity and browser checks pending | Confirm chart interactions and direction cues |
+| S7 — Quality and integration | In progress | Responsive shell, semantic alternatives and CI validators | Exact-head CI pending | Accessibility, performance and browser tests |
+| S8 — Release and handoff | Not complete | — | — | Live deployment inspection and release acceptance |
 
 ## 22. Architecture decision register
 
@@ -1116,3 +1116,12 @@ This section is updated at the end of each sprint with commit, changed files, CI
 ---
 
 **End of programme specification.** Any deviation from this specification must be recorded as an explicit decision with rationale, affected acceptance criteria, data/schema impact and approval before implementation.
+
+
+## 23. Implementation commencement record — 28 December 2026
+
+The first integrated implementation is committed directly to `master`. See `docs/CONSTITUTIONAL_ATLAS_EXECUTION_LOG.md` for the detailed work record and verification distinctions.
+
+Current generated data: 14 chapters; 244 section records; 125 accepted explicit textual-reference records; 18 enacted constitutional Amendment Acts; 101 replay effects; 72 effects with numbered section targets; 97 unresolved effect-level commencement records. The extractor is deliberately narrow and does not claim exhaustive discovery of all reference syntax.
+
+The implementation contains six ECharts views, shared selection/URL state, an exact-source reader, evidence inspector, semantic navigation list, deterministic data generator and provenance tests. CI verification and live browser acceptance remain mandatory before the programme may be declared complete.
