@@ -2986,3 +2986,10 @@ Sections 195–197 have all 63 numbered audit records classified MODELLED with c
 ## 28 December 2026 — Section 205 formalisation checkpoint
 
 Section 205(1)–(3) now has explicit Lean source proofs. The model preserves the conditional local-sphere requirement; the three separate requirements governing national legislation; and the exact four-object police-service list. Added positive/negative witnesses for the structural and legislative conditions. No implementing legislation or other external instrument is in scope. Exact-head CI pending.
+
+
+## 28 December 2026 — Chapter 11 complete at clause level
+
+The 72 numbered Chapter 11 records (Sections 198–210) are now MODELLED. Section 205's model expressly preserves the conditional local-sphere qualifier and all three objects of subsection (2)'s national-legislation mandate; the four subsection (3) objects are exact and duplicate-free. Sections 207–210's existing clause-specific source proofs are now enforced by the audit validator, their audit and coverage rows are MODELLED, and their fourteen remediation entries have been removed. Section 204 remains separately classified as unnumbered operative text U091.
+
+The canonical semantic inventory now stands at 1,573 MODELLED / 47 PARTIAL / 80 UNASSESSED; the numbered inventory stands at 1,532 MODELLED / 47 PARTIAL. Remaining numbered PARTIAL records occur only in Chapters 1, 2 and 4. Next: Section 6(5). The formalisation remains strictly limited to constitutional text and enacted constitutional amendments.
