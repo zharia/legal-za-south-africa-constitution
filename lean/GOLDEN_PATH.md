@@ -16,15 +16,12 @@ The active scope is limited to the Constitution and the eighteen enacted constit
 
 ## Current baseline
 
-Sections 179–180 are closed at clause level. Chapter 10 Sections 195–197 now have 63/63 numbered records MODELLED. Workflow [10237](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52187197311) completed all 37 Lean targets and all Chapter 8–10 clause validators; the corrected generated-report summary is awaiting exact-head verification.
-
-- Canonical inventory: **1,700 clause/text records**, comprising 1,579 numbered clauses and 121 unique unnumbered records (the raw register has 124 spans, including three overlaps).
-- Semantic totals: **1,501 MODELLED / 119 PARTIAL / 80 UNASSESSED**.
-- Chapter 6: **288 MODELLED / 0 PARTIAL**.
-- Chapter 7: **103 source-audit records MODELLED**.
-- Chapter 8: **124 MODELLED / 0 PARTIAL**. Sections 165–180 are closed at numbered-clause level; Section 173 remains separately reconciled as unnumbered record U077; Section 198 is the next unfinished numbered section.
-- Amendment replay: **101 recorded effects across eighteen enacted constitutional amendment Acts**. This is an instrument-level replay; exhaustive provision-by-provision lineage remains outstanding.
-- Schedules and annexures remain a major unfinished workstream. Schedule coverage and amendment effects must be reconciled to the actual constitutional text, not to ordinary implementing laws.
+- All fourteen chapter audits classify **1,579/1,579 numbered clauses MODELLED**.
+- Canonical semantic inventory: **1,620 MODELLED / 0 PARTIAL / 80 UNASSESSED** across 1,700 clause/text records. The unassessed records are amendment/commencement notes, a structural caption and a superseded placeholder, not operative numbered clauses.
+- All fourteen schedule/annexure source units are MODELLED, including Schedule 1's exact textual flag geometry and the historical Schedule 6A/6B lineages.
+- Chapter 8: **124/124 MODELLED**; Sections 179–180 are closed. The other thirteen chapter audits are likewise fully modelled at numbered-clause level.
+- Amendment replay: **101 effects across eighteen constitutional Amendment Acts**, each linked to its Amendment Act source. Commencement remains unresolved whenever the Amendment Act text itself does not establish it.
+- The current exact-head CI is pending after the amendment-source scope reset, amendment-validator replacement, Schedule 1 witness and audit/documentation changes. The last verified baseline compiled all 37 Lean targets before the final integration edits.
 
 The source inventory, clause audits, unnumbered register, amendment replay and their validators are the evidence for all status changes. Importing a module or passing CI does not establish semantic completeness.
 
@@ -63,14 +60,14 @@ This is the principal outstanding work and the immediate priority.
 
 - Start from the pinned enacted source baseline and replay all eighteen enacted constitutional amendment instruments chronologically.
 - For every affected provision, represent insertion, substitution, deletion, repeal, commencement, delayed commencement, savings and transitional effects.
-- Reconcile the final model against the best available authoritative current text and official amendment/commencement instruments.
+- Reconcile the final model against the pinned constitutional text and the enacted Amendment Act text only. If commencement depends on a separate instrument, leave the date unresolved.
 - Keep pending amendment Bills separate from enacted law; do not change operative models merely because a Bill proposes a change.
-- Resolve the Eighteenth Amendment commencement construction from authoritative instruments and legal analysis, or preserve it as a named unresolved legal question without obscuring the operative amended text.
+- Preserve any commencement condition delegated by an Amendment Act to a separate instrument as unresolved; do not retrieve or analyse that instrument.
 - **Exit condition:** every amendment effect has a provision-level concordance to the affected Lean declarations and current text; no amendment is treated as operative solely from assent or a stale consolidated PDF.
 
 ### Gate 5 — resolve constitutional internal references and textual dependencies
 
-- Reconcile every cross-reference between constitutional sections, schedules, annexures and transitional provisions.
+- Reconcile every cross-reference between constitutional sections, schedules, annexures and transitional provisions. References to other laws remain bounded textual dependencies; their contents are not examined.
 - Represent references to ordinary legislation or external facts only as typed, bounded dependencies where the Constitution expressly uses them; do not research or model the external law or facts.
 - Keep unresolved wording, source conflicts, missing amendment records and ambiguous temporal effects explicit. Do not resolve them by importing judicial doctrine, commentary or statutory interpretation.
 - **Exit condition:** every internal constitutional cross-reference used by a model resolves to the correct constitutional provision or schedule; every external reference is bounded and does not become an independent workstream; all unresolved source questions are visible.
@@ -454,3 +451,12 @@ Sections 195, 196 and 197 now have 63/63 numbered records MODELLED. Section 197'
 - Schedule 6A and 6B: lifecycle lineage is recorded, but the consolidated Markdown contains no substantive historical text. Recover only the schedule text printed in the Eighth and Tenth constitutional amendment Acts, then reconcile against the existing historical Lean models and the constitutional amendment replay.
 
 **Next task:** complete the historical Schedule 6A/6B source-to-model concordance and proof-enforcing audit. After that, reconcile Schedule 7, all schedule histories and amendment effects against the current consolidated constitutional text. Keep the entire workstream limited to the Constitution and its enacted constitutional amendments.
+
+
+## Final acceptance sequence
+
+1. Verify all 101 amendment replay rows against the exact Amendment Act text and the corresponding Lean declarations.
+2. Audit every unnumbered source record and all source-to-model overlaps.
+3. Review imported Lean modules for premises not supported by constitutional text; no judicial, ordinary-legislation or separate-instrument premise may be used.
+4. Pass exact-head CI with reproducible generated coverage and no unproven placeholders.
+5. Publish the final source-to-model concordance and a precise list of unresolved text/commencement boundaries.
