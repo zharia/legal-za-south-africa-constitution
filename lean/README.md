@@ -17,7 +17,7 @@ See [SCOPE_AUDIT.md](SCOPE_AUDIT.md) for the exact findings and acceptance gates
 ## Active model architecture
 
 - `SouthAfricaConstitution.lean`: constitutional foundation, Preamble and general provisions.
-- `SouthAfricaConstitution/Rights.lean`: Bill of Rights structural model; judgment-derived overlays are under scope remediation.
+- `SouthAfricaConstitution/Rights.lean`: Bill of Rights text model, including source-only Section 8, Section 9 and Section 38 representations.
 - `SouthAfricaConstitution/Government.lean`: Chapter 3.
 - `SouthAfricaConstitution/Parliament.lean`: Chapter 4.
 - `SouthAfricaConstitution/Executive.lean`: Chapter 5.
@@ -32,7 +32,7 @@ See [SCOPE_AUDIT.md](SCOPE_AUDIT.md) for the exact findings and acceptance gates
 - `SouthAfricaConstitution/GeneralProvisions.lean`: Chapter 14.
 - `SouthAfricaConstitution/Schedules.lean`: constitutional schedules and annexures.
 
-These module descriptions identify subject matter only; they do not certify every declaration as source-conformant. The detailed-rights file and historical legal-research artefacts are not accepted as constitutional sources.
+These module descriptions identify subject matter only; they do not certify every declaration as source-conformant. The former detailed-rights and interpretation modules, and historical legal-research artefacts, have been moved to `../archive/excluded-legal-research/`. They are not active Lean modules or admissible sources.
 
 ## Source and amendment integrity
 
