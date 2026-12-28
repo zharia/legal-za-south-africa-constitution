@@ -545,10 +545,9 @@ Visual:
 - The legend explains what ribbon width means and what it does not mean.
 
 Implementation constraint:
-- The current site pins ECharts 5.5.1. Before implementation, run a compatibility spike to determine whether a supported ECharts chord series exists in the chosen version or whether an upgrade is required.
-- Do not assume a native chord series exists in the currently pinned version.
-- If ECharts is upgraded, pin an exact version, test all existing charts, verify licence/distribution integrity and update CI.
-- If a native supported chord series is unavailable or unsuitable, implement the chord geometry using ECharts custom series with deterministic layout and keyboard/table equivalents. Do not add a second charting library.
+- Pin Apache ECharts 6.1.0. The native chord series was introduced in ECharts 6.0.0 and is used for this view.
+- Keep the version exact; verify the CDN artifact, chart regressions, native chord interactions and browser compatibility in CI.
+- Do not add a second charting library or custom chord geometry when the native series satisfies the direction, weighting and interaction requirements.
 
 ## 9. Global search and discovery
 
@@ -572,7 +571,7 @@ Search behaviour:
 
 - Jekyll static site in pages/.
 - GitHub Pages Actions deployment.
-- Apache ECharts currently loaded from pinned jsDelivr 5.5.1.
+- Apache ECharts is loaded from the pinned jsDelivr 6.1.0 distribution.
 - Existing constitution-map.json remains the legacy explorer source until the generated Atlas bundle passes parity checks.
 - No server-side runtime.
 
@@ -626,7 +625,7 @@ No legal text parsing, amendment replay, reference inference or source reconcili
 
 ### 10.5 Dependency and version policy
 
-- Keep ECharts at 5.5.1 unless the chord compatibility spike demonstrates a concrete requirement for a later version.
+- Pin Apache ECharts 6.1.0; the native chord series is a concrete version requirement. Any later upgrade requires full visual and functional regression.
 - Any upgrade must pin an exact version, document the reason, run all visual regression and functional tests, and update the Pages workflow checks.
 - Do not introduce D3, Highcharts, Chart.js or another visualisation library.
 - Do not introduce a frontend framework solely for this increment.
@@ -807,7 +806,7 @@ Work items:
 Acceptance:
 - All source paths and generator inputs are identified.
 - Existing 244-entry section index parity is proven.
-- Current 5.5.1 ECharts compatibility is recorded; chord implementation choice is evidence-based.
+- Apache ECharts 6.1.0 is pinned and the native chord series is used; chart regression and browser acceptance remain mandatory.
 - No unresolved product decision remains for data identity, relationship meaning, URL state or visual semantics.
 - Prototype demonstrates all six views and reader synchronisation without requiring complete data.
 
@@ -916,8 +915,8 @@ Work items:
 - S6.3 Implement before/after comparison where exact text states are available.
 - S6.4 Implement 14 × 14 chapter matrix and underlying relationship detail.
 - S6.5 Implement chapter chord with explicit direction and evidence drill-through.
-- S6.6 Verify native chord compatibility or implement ECharts custom series; upgrade ECharts only if justified.
-- S6.7 Add type toggles and recomputation/selection parity across graph, matrix and chord.
+- S6.6 Use the native ECharts 6.1.0 chord series and verify direction, weighting and drill-through.
+- S6.7 Add defined-term visibility toggle and preserve textual-reference-only matrix/chord aggregation.
 - S6.8 Add tests for unknown commencement display and count parity.
 
 Acceptance:
@@ -1094,7 +1093,7 @@ This section is updated at the end of each sprint with commit, changed files, CI
 | S3 — Relationships and amendments | Implemented; verification pending | 125 explicit references; 192 defined-term occurrences; 18 Acts; 101 effects; 97 unresolved commencement records | Evidence/test CI pending | Broader syntax audit remains a follow-on hardening task |
 | S4 — Atlas graph and state | Implemented; verification pending | ECharts relationship graph and URL-synchronised selection | Browser journey checks pending | Browser-level interaction review |
 | S5 — Reader and structure | Implemented; verification pending | Source reader, semantic index and sunburst | Browser/accessibility checks pending | Browser-level source fidelity review |
-| S6 — Timeline, matrix and chord | Implemented; verification pending | Amendment timeline, 14×14 matrix and directed circular chord-style graph | Aggregate parity and browser checks pending | Confirm chart interactions and direction cues |
+| S6 — Timeline, matrix and chord | Implemented; verification pending | Amendment timeline, 14×14 matrix and native directed chord diagram | Aggregate parity and browser checks pending | Confirm chart interactions and direction cues |
 | S7 — Quality and integration | In progress | Responsive shell, semantic alternatives and CI validators | Exact-head CI pending | Accessibility, performance and browser tests |
 | S8 — Release and handoff | Not complete | — | — | Live deployment inspection and release acceptance |
 
