@@ -25,7 +25,7 @@ def main() -> None:
     audit_path = ROOT / "SCHEDULE1A_CLAUSE_AUDIT.tsv"
     model_path = ROOT / "SouthAfricaConstitution" / "Schedules.lean"
     with audit_path.open(encoding="utf-8", newline="") as handle:
-        audit_rows = list(csv.DictReader(handle, delimiter="\\t"))
+        audit_rows = list(csv.DictReader(handle, delimiter="\t"))
     model_text = model_path.read_text(encoding="utf-8")
     if len(audit_rows) != 9 or {row["clause_path"] for row in audit_rows} != {
         f"1A.{index}" for index in range(1, 10)
