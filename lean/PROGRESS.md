@@ -6,3 +6,12 @@
 - Corrected the cross-section model boundary: Section 204's civilian defence secretariat has its own `DefenceCivilianSecretariat` structure, compliance predicate and dedicated theorem. Unnumbered source record U091 now references this dedicated model rather than the former Section 200 `DefenceForceMandate` structure.
 - Promoted eight Section 202–203 audit/coverage records and removed eight remediation entries. Chapter 11 now has 36 MODELLED / 36 PARTIAL. Global inventory: 1,537 MODELLED / 83 PARTIAL / 80 UNASSESSED; numbered records: 1,496 MODELLED / 83 PARTIAL.
 - Updated the coverage report's generated summary. Exact-head CI pending. Section 205 is next.
+
+
+## 28 December 2026 — Section 205 police service proofs added
+
+- Formalised Section 205(1) with an explicit sphere model: national and provincial functioning are required; local-sphere functioning is conditional on local appropriateness. Positive and conditional-negative witnesses prevent the phrase “where appropriate” from being converted into an unconditional local requirement.
+- Formalised Section 205(2)'s three distinct constitutional requirements: national legislation establishes police powers/functions, enables effective discharge of responsibilities, and takes provincial requirements into account. Added positive and negative witnesses for each failure mode. The model does not inspect the contents of any implementing legislation.
+- Section 205(3)'s four police-service objects are represented as a closed, ordered, duplicate-free enumeration, with an exact source-proof declaration.
+- Added the three source-proof declarations required by the Chapter 11 clause audit. The audit already classifies the three Section 205 records as MODELLED; this work now supplies the previously missing proof declarations. Exact-head Lean and repository validation are pending.
+- Work remains confined to the Constitution and enacted constitutional amendments. No police legislation, regulations, policies, case law or administrative practice are being formalised.
