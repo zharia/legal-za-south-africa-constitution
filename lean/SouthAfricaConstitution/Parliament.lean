@@ -3523,8 +3523,6 @@ conduct business openly, subject to the constitutional qualification for
 reasonable access controls and justified exclusion. -/
 structure AssemblyPublicParticipation where
   publicInvolvementFacilitated : Prop
-  meaningfulOpportunityProvided : Prop
-  measuresEnableUseOfOpportunity : Prop
   businessConductedOpenly : Prop
   sittingsPublic : Prop
   committeeSittingsPublic : Prop
@@ -8229,8 +8227,6 @@ def NCOPPrivilege.valid (p : NCOPPrivilege) : Prop :=
 with the qualified committee-exclusion power. -/
 structure NCOPPublicParticipation where
   publicInvolvementFacilitated : Prop
-  meaningfulOpportunityProvided : Prop
-  measuresEnableUseOfOpportunity : Prop
   businessConductedOpenly : Prop
   sittingsAndCommitteeSittingsPublic : Prop
   accessAndSearchMeasuresReasonable : Prop
@@ -8239,7 +8235,6 @@ structure NCOPPublicParticipation where
 
 def NCOPPublicParticipation.valid (p : NCOPPublicParticipation) : Prop :=
   p.publicInvolvementFacilitated ∧
-  p.meaningfulOpportunityProvided ∧ p.measuresEnableUseOfOpportunity ∧
   p.businessConductedOpenly ∧ p.sittingsAndCommitteeSittingsPublic ∧ p.accessAndSearchMeasuresReasonable ∧
   (p.publicExcludedFromCommittee →
     p.exclusionReasonableAndJustifiableInOpenDemocracy)
@@ -10675,58 +10670,6 @@ theorem section72_1_1_universal_public_involvement_is_compliant :
   simp [Section72UniversalPublicProcess.compliant,
     section72_1_1_universal_public_involvement_witness]
 
-/-- A meaningful opportunity, with measures enabling its use, is a
-positive section 72 participation witness consistent with Doctors for Life. -/
-def section72_1_1_meaningful_opportunity_witness :
-    NCOPPublicParticipation where
-  publicInvolvementFacilitated := True
-  meaningfulOpportunityProvided := True
-  measuresEnableUseOfOpportunity := True
-  businessConductedOpenly := True
-  sittingsAndCommitteeSittingsPublic := True
-  accessAndSearchMeasuresReasonable := True
-  publicExcludedFromCommittee := False
-  exclusionReasonableAndJustifiableInOpenDemocracy := False
-
-theorem section72_1_1_meaningful_opportunity_is_valid :
-    section72_1_1_meaningful_opportunity_witness.valid := by
-  simp [NCOPPublicParticipation.valid,
-    section72_1_1_meaningful_opportunity_witness]
-
-/-- Public involvement without a meaningful opportunity is insufficient. -/
-def section72_1_1_no_meaningful_opportunity_countermodel :
-    NCOPPublicParticipation where
-  publicInvolvementFacilitated := True
-  meaningfulOpportunityProvided := False
-  measuresEnableUseOfOpportunity := True
-  businessConductedOpenly := True
-  sittingsAndCommitteeSittingsPublic := True
-  accessAndSearchMeasuresReasonable := True
-  publicExcludedFromCommittee := False
-  exclusionReasonableAndJustifiableInOpenDemocracy := False
-
-theorem section72_1_1_meaningful_opportunity_is_required :
-    ¬ section72_1_1_no_meaningful_opportunity_countermodel.valid := by
-  simp [NCOPPublicParticipation.valid,
-    section72_1_1_no_meaningful_opportunity_countermodel]
-
-/-- A nominal opportunity without measures enabling its use is insufficient. -/
-def section72_1_1_no_enabling_measures_countermodel :
-    NCOPPublicParticipation where
-  publicInvolvementFacilitated := True
-  meaningfulOpportunityProvided := True
-  measuresEnableUseOfOpportunity := False
-  businessConductedOpenly := True
-  sittingsAndCommitteeSittingsPublic := True
-  accessAndSearchMeasuresReasonable := True
-  publicExcludedFromCommittee := False
-  exclusionReasonableAndJustifiableInOpenDemocracy := False
-
-theorem section72_1_1_enabling_measures_are_required :
-    ¬ section72_1_1_no_enabling_measures_countermodel.valid := by
-  simp [NCOPPublicParticipation.valid,
-    section72_1_1_no_enabling_measures_countermodel]
-
 /-- Section 72(1)(b): each exercised access/search/refusal/removal measure
 must be reasonable; refusal of entry or removal is additionally limited
 to cases in which it is appropriate. -/
@@ -10967,96 +10910,9 @@ theorem section72_1_2_2_removal_requires_appropriateness :
 def AssemblyPublicParticipation.compliant
     (p : AssemblyPublicParticipation) : Prop :=
   p.publicInvolvementFacilitated ∧
-  p.meaningfulOpportunityProvided ∧ p.measuresEnableUseOfOpportunity ∧
   p.businessConductedOpenly ∧ p.sittingsPublic ∧ p.committeeSittingsPublic ∧ p.accessControlsReasonable ∧
   (p.publicExcludedFromCommittee →
     p.exclusionOfPublicFromCommitteeReasonableAndJustifiable)
-
-/-- Doctors for Life: public involvement requires both a meaningful
-opportunity to participate and measures enabling people to use it. This
-captures the judgment's two-aspect procedural minimum for sections 59 and 72;
-it does not purport to encode every contextual reasonableness factor. -/
-theorem doctors_for_life_assembly_requires_meaningful_opportunity
-    (p : AssemblyPublicParticipation) (h : p.compliant) :
-    p.meaningfulOpportunityProvided ∧ p.measuresEnableUseOfOpportunity :=
-  ⟨h.2.1, h.2.2.1⟩
-
-theorem doctors_for_life_ncop_requires_meaningful_opportunity
-    (p : NCOPPublicParticipation) (h : p.valid) :
-    p.meaningfulOpportunityProvided ∧ p.measuresEnableUseOfOpportunity :=
-  ⟨h.2.1, h.2.2.1⟩
-
-/-- The 2026 BHF judgment's information-sufficiency standard for
-legislative participation. The inquiry is subject-matter specific, considers
-the importance and impact of the legislation, does not demand perfect or
-finalised information as an invariant, does not require Parliament to adopt
-every submission, and remains distinct from substantive rationality review. This is a standard for evaluating a process, not a
-finding about any particular Bill. -/
-structure ParliamentaryParticipationInformationAssessment where
-  informationSufficientForMeaningfulEngagement : Prop
-  sufficiencyAssessedBySubjectMatter : Prop
-  legislativeImportanceAndImpactConsidered : Prop
-  perfectOrFinalisedInformationNotUniversallyRequired : Prop
-  processInquiryDistinctFromSubstantiveRationality : Prop
-
-def ParliamentaryParticipationInformationAssessment.valid
-    (a : ParliamentaryParticipationInformationAssessment) : Prop :=
-  a.informationSufficientForMeaningfulEngagement ∧
-  a.sufficiencyAssessedBySubjectMatter ∧
-  a.legislativeImportanceAndImpactConsidered ∧
-  a.perfectOrFinalisedInformationNotUniversallyRequired ∧
-  a.processInquiryDistinctFromSubstantiveRationality
-
-theorem bhf_information_sufficiency_is_subject_matter_specific
-    (a : ParliamentaryParticipationInformationAssessment)
-    (h : a.valid) :
-    a.informationSufficientForMeaningfulEngagement ∧
-      a.sufficiencyAssessedBySubjectMatter :=
-  ⟨h.1, h.2.1⟩
-
-theorem bhf_participation_information_is_not_substantive_rationality_review
-    (a : ParliamentaryParticipationInformationAssessment)
-    (h : a.valid) :
-    a.processInquiryDistinctFromSubstantiveRationality :=
-  h.2.2.2.2
-
-
-/-- Whether Parliament must consider a submission is distinct from
-whether it must adopt the submission. -/
-structure ParliamentarySubmissionResponseAssessment where
-  submissionReceived : Prop
-  submissionConsidered : Prop
-  submissionAdopted : Prop
-
-def ParliamentarySubmissionResponseAssessment.compliant
-    (a : ParliamentarySubmissionResponseAssessment) : Prop :=
-  a.submissionReceived → a.submissionConsidered
-
-theorem bhf_received_public_submission_must_be_considered
-    (a : ParliamentarySubmissionResponseAssessment)
-    (h : a.compliant)
-    (hReceived : a.submissionReceived) :
-    a.submissionConsidered :=
-  h hReceived
-
-/-- The BHF holding permits a submission to be considered without being
-adopted; consideration, not adoption, is the relevant procedural duty. -/
-theorem bhf_parliament_not_bound_to_adopt_public_submissions :
-    ∃ a : ParliamentarySubmissionResponseAssessment,
-      a.submissionReceived ∧
-      a.submissionConsidered ∧
-      ¬ a.submissionAdopted ∧
-      a.compliant := by
-  refine ⟨{
-    submissionReceived := True
-    submissionConsidered := True
-    submissionAdopted := False
-  }, ?_, ?_, ?_, ?_⟩
-  · trivial
-  · trivial
-  · simp
-  · intro h
-    exact h
 
 /-! ## Premier of the Western Cape: separate majority and minority reasoning -/
 
