@@ -1,0 +1,96 @@
+"use strict";
+const assert = require("node:assert/strict");
+const { chromium } = require("playwright");
+
+(async () => {
+  const base = process.env.ATLAS_BASE_URL ||
+    "http://127.0.0.1:4173/legal-za-south-africa-constitution/explore/";
+  const browser = await chromium.launch({ headless: true, args: ["--no-sandbox"] });
+  const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+  const pageErrors = [];
+  page.on("pageerror", error => pageErrors.push(error.message));
+  page.on("console", message => {
+    if (message.type() === "error" && !message.text().includes("favicon")) {
+      pageErrors.push(message.text());
+    }
+  });
+
+  try {
+    await page.goto(base, { waitUntil: "networkidle", timeout: 60000 });
+    await page.waitForFunction(
+      () => document.querySelector("#atlas-status")?.textContent.includes("244 sections"),
+      { timeout: 45000 }
+    );
+    await page.waitForSelector("#atlas-chart canvas", { timeout: 30000 });
+
+    const semanticCount = await page.locator("#atlas-semantic-list button").count();
+    assert.equal(semanticCount, 244, "semantic section list must expose all 244 sections");
+
+    const initialCounts = await page.locator("#atlas-status").innerText();
+    assert.match(initialCounts, /192 defined-term occurrences/);
+    assert.match(initialCounts, /18 enacted Amendment Acts/);
+    assert.match(initialCounts, /101 amendment effects/);
+
+    await page.locator('[data-atlas-view="structure"]').click();
+    assert.equal(await page.locator('[data-atlas-view="structure"]').getAttribute("aria-pressed"), "true");
+    const structureType = await page.evaluate(() =>
+      window.echarts.getInstanceByDom(document.querySelector("#atlas-chart")).getOption().series[0].type
+    );
+    assert.equal(structureType, "sunburst");
+
+    await page.locator('[data-atlas-view="read"]').click();
+    await page.waitForSelector("#atlas-reader-view pre");
+    const initialText = await page.locator("#atlas-reader-view pre").innerText();
+    assert.match(initialText, /9\. Equality/);
+    assert.match(initialText, /Everyone is equal before the law/);
+
+    await page.locator("#atlas-search").fill("Constitutional Court");
+    await page.waitForSelector(".atlas-search-result");
+    await page.locator(".atlas-search-result").first().click();
+    await page.waitForFunction(() => new URL(location.href).searchParams.has("section"));
+    assert.match(await page.locator("#atlas-reader-view pre").innerText(), /Constitutional Court/i);
+
+    await page.locator('[data-atlas-view="amendments"]').click();
+    const timelineType = await page.evaluate(() =>
+      window.echarts.getInstanceByDom(document.querySelector("#atlas-chart")).getOption().series[0].type
+    );
+    assert.equal(timelineType, "scatter");
+
+    await page.locator('[data-atlas-view="matrix"]').click();
+    const matrixType = await page.evaluate(() =>
+      window.echarts.getInstanceByDom(document.querySelector("#atlas-chart")).getOption().series[0].type
+    );
+    assert.equal(matrixType, "heatmap");
+
+    await page.locator('[data-atlas-view="chord"]').click();
+    const chordType = await page.evaluate(() =>
+      window.echarts.getInstanceByDom(document.querySelector("#atlas-chart")).getOption().series[0].type
+    );
+    assert.equal(chordType, "chord", "chapter relationship view must use native ECharts chord series");
+
+    await page.locator('[data-atlas-view="atlas"]').click();
+    await page.locator("#atlas-defined-terms").uncheck();
+    await page.locator("#atlas-defined-terms").check();
+    await page.locator("#atlas-depth").selectOption("2");
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.waitForTimeout(300);
+    const mobileWidths = await page.evaluate(() => ({
+      viewport: document.documentElement.clientWidth,
+      document: document.documentElement.scrollWidth
+    }));
+    assert.ok(mobileWidths.document <= mobileWidths.viewport + 2,
+      "mobile Atlas must not introduce horizontal page overflow");
+
+    await page.locator('[data-atlas-view="read"]').click();
+    assert.equal(await page.locator("#atlas-reader-view").isVisible(), true);
+    assert.equal(pageErrors.length, 0, "browser console/page errors: " + pageErrors.join(" | "));
+
+    console.log("Atlas browser journeys passed: source search, reader, six views, native chord, defined-term toggle, URL state and mobile layout.");
+  } finally {
+    await browser.close();
+  }
+})().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});
