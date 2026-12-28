@@ -1,4 +1,7 @@
-[object Object]
+# Constitutional text and amendment audit chronology
+
+This file records dated source-to-model reconciliation work for the Constitution and its enacted constitutional amendments only. Historical entries describe the state at their recorded checkpoint; the accepted consolidated position is maintained in `FORMALIZATION_STATUS.md`, `COVERAGE_REPORT.md` and `SCOPE_AUDIT.md`.
+
 
 ## 28 December 2026 — Sections 202–204 source reconciliation
 
