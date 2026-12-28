@@ -212,7 +212,7 @@ def main() -> None:
             if row["clause_path"] == "4":
                 required |= {"section21_every_citizen_has_right_to_a_passport"}
             if not required.issubset(set(declarations)):
-                fail(f"line {line}: section 21 must preserve each right and its exact holder class")
+                fail("section 21 must preserve each right and its exact holder class")
         if row["section"] == "19":
             required = {
                 "Section19PoliticalRights",
