@@ -65,6 +65,10 @@ Every numbered operative constitutional clause is represented as MODELLED; every
 
 This does not assert factual implementation, resolve commencement dates that the Amendment Act texts leave open, or determine case-specific application. Those are not missing source-to-model provisions.
 
+### Recorded pinned-text discrepancies
+
+Three differences between the pinned English transcription and enacted constitutional amendment text remain explicit in `lean/SOURCE_BASELINE.md`: section 6 (Eighteenth Amendment), section 169(2) (Seventeenth Amendment), and Schedule 3 Part B item 3 (Fourteenth Amendment). Their amendment payloads are represented in the formal model; the historical transcription is preserved rather than silently rewritten.
+
 ### Maintenance boundary
 
 No further clause expansion is queued. Future work is restricted to demonstrable constitutional-source transcription corrections, improvements to proofs of existing constitutional conditions, amendment-lineage integrity, and maintenance of source and coverage validators. The sole source scope remains the Constitution of the Republic of South Africa, 1996, and the provisions of its enacted constitutional amendments that alter it.
