@@ -17,6 +17,9 @@ This repository brings together the constitutional source corpus, a public-facin
 - **[Progress chronology](lean/PROGRESS.md)**
 - **[Milestones chronology](MILESTONES.md)**
 - **[Constitutional Atlas — complete product specification and 16-week program increment](docs/CONSTITUTIONAL_ATLAS_PROGRAM_INCREMENT.md)**
+- **[Constitutional Atlas user guide](docs/CONSTITUTIONAL_ATLAS_USER_GUIDE.md)**
+- **[Constitutional Atlas data model and evidence rules](docs/CONSTITUTIONAL_ATLAS_DATA_MODEL.md)**
+- **[Constitutional Atlas implementation log](docs/CONSTITUTIONAL_ATLAS_EXECUTION_LOG.md)**
 
 ## Accepted formalisation inventory
 
@@ -64,4 +67,4 @@ The [Lean GitHub Actions workflow](.github/workflows/lean.yml) runs the build an
 
 ## Maintenance boundary
 
-Formalisation acceptance is complete. Further work is limited to demonstrable corrections to the constitutional source transcription, improvements to existing constitutional proofs, amendment-lineage integrity, and validator/documentation maintenance. Do not expand the project into ordinary Acts, separate commencement instruments, regulations, proclamations, notices, judgments, case law, policies or administrative practice.
+The accepted Lean formalisation remains complete and unchanged. The Constitutional Atlas is an active public-product implementation workstream. Its legal data boundary remains the Constitution and enacted constitutional Amendment Acts only; its relationship counts are evidence-backed textual references, not thematic or inferred associations. See the [Atlas user guide](docs/CONSTITUTIONAL_ATLAS_USER_GUIDE.md), [data model](docs/CONSTITUTIONAL_ATLAS_DATA_MODEL.md) and [execution log](docs/CONSTITUTIONAL_ATLAS_EXECUTION_LOG.md). Do not expand the project into ordinary Acts, separate commencement instruments, regulations, proclamations, notices, judgments, case law, policies or administrative practice.
