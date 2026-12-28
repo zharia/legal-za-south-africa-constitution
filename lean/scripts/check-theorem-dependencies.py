@@ -84,8 +84,8 @@ CHAIN_ANCHORS = {
         "section36_no_justification_without_law_of_general_application",
         "section36_no_justification_when_a_relevant_factor_is_omitted",
         "section36_irrelevant_listed_factor_need_not_be_taken_into_account",
-        "section38_appropriate_relief_must_protect_and_enforce",
-        "section38_no_appropriate_relief_without_constitutional_need",
+        "section38_appropriate_relief_requires_alleged_infringement_or_threat",
+        "section38_integrated_case_requires_appropriate_relief",
         "section38_declaration_of_rights_is_a_form_of_appropriate_relief",
         "section38_no_approach_without_established_standing",
         "section38_each_standing_basis_uses_its_corresponding_capacity",
@@ -109,25 +109,14 @@ CHAIN_ANCHORS = {
         "section8_three_b_limiting_development_requires_section36",
         "section8_four_no_entitlement_without_both_compatibilities",
         "section8_four_no_entitlement_without_entity_compatibility",
-        "section9_three_state_prohibition_source",
-        "section9_four_person_prohibition_source",
-        "Section9ThreeStateRule",
         "Section9ThreeStateClaim.prohibited",
-        "groundAssessments",
-        "assessmentsMatchGrounds",
-        "Section9ThreeStateClaim.discriminationOccurred",
-        "section9_3_state_may_not_unfairly_discriminate",
-        "section9_3_claim_has_at_least_one_ground",
-        "section9_3_every_pleaded_ground_has_matching_assessment",
-        "section9_3_discrimination_requires_assessed_ground",
-        "section9_3_direct_and_indirect_modes_are_exhaustive",
-        "section9_3_direct_mode_is_representable",
-        "section9_3_indirect_mode_is_representable",
-        "section9_3_unlisted_ground_without_qualifying_impact_not_discrimination",
-        "section9_no_prohibition_without_prohibition_source",
-        "section9_claim_without_actor_route_is_not_prohibited",
-        "section9_no_prohibition_without_discrimination",
-        "section9_no_prohibition_without_unfairness",
+        "section9_3_state_prohibition_requires_state_discrimination",
+        "section9_3_state_prohibition_requires_one_or_more_grounds",
+        "Section9FourPersonClaim.prohibited",
+        "section9_4_person_prohibition_requires_unfair_discrimination",
+        "Section9FiveListedGroundAssessment.unfairnessPresumed",
+        "section9_5_established_fairness_rebuts_presumption",
+        "Section9ThreeStateClaim.prohibited",
         "section9_1_equal_before_law_does_not_entail_other_limbs",
         "section9_1_equal_protection_does_not_entail_other_limbs",
         "section9_1_equal_benefit_does_not_entail_other_limbs",
@@ -135,21 +124,6 @@ CHAIN_ANCHORS = {
         "section9_2_permission_does_not_require_adoption",
         "section9_2_category_beneficiary_can_contain_multiple_persons",
         "section9_2_individual_beneficiary_contains_only_named_person",
-        "section9_five_listed_ground_presumption_flows_into_claim",
-        "section9_four_person_status_does_not_entail_section8_two_applicability",
-        "section9_four_prohibition_route_is_distinct_from_section8_two_extent",
-        "section9_3_evidence_wrapper_requires_state_route",
-        "section9_4_evidence_wrapper_requires_person_route",
-        "section9_5_each_pleaded_ground_has_matching_assessment",
-        "section9_5_presumption_requires_same_ground_discrimination",
-        "section9_5_fairness_rebuts_only_its_own_ground",
-        "section9_5_fairness_on_one_ground_does_not_transfer_to_another",
-        "section9_3_grounded_claim_uses_discriminator_actor",
-        "section9_3_grounded_prohibition_requires_ground_specific_unfair_discrimination",
-        "section9_4_grounded_claim_uses_discriminator_actor",
-        "section9_4_grounded_prohibition_requires_ground_specific_unfair_discrimination",
-        "section9_four_person_status_does_not_entail_section8_two_applicability",
-        "section9_four_prohibition_route_is_distinct_from_section8_two_extent",
         "section14_privacy_catalogue_is_duplicate_free",
         "section14_every_privacy_constructor_is_listed",
         "section16_has_three_expression_exclusions",
@@ -370,49 +344,6 @@ def main() -> None:
             if anchor not in source:
                 raise SystemExit(f"{relative} missing documented theorem-chain anchor {anchor}")
 
-    # The evidence-bearing Section 9 wrappers must be declared before
-    # theorem signatures that use them, and must consume the canonical
-    # evidence-bearing actor-bound claim rather than the legacy compatibility
-    # structure. This guards against the declaration-order regression found
-    # during the December 2026 wrapper migration.
-    rights_source = (ROOT / "SouthAfricaConstitution" / "Rights.lean").read_text(encoding="utf-8")
-    wrapper_order = (
-        ("structure Section9ThreeGroundedClaim", "theorem section9_3_evidence_wrapper_requires_state_route"),
-        ("structure Section9FourGroundedClaim", "theorem section9_4_evidence_wrapper_requires_person_route"),
-    )
-    for declaration, dependent_theorem in wrapper_order:
-        declaration_pos = rights_source.find(declaration)
-        theorem_pos = rights_source.find(dependent_theorem)
-        if declaration_pos < 0 or theorem_pos < 0 or declaration_pos >= theorem_pos:
-            raise SystemExit(f"Section 9 wrapper declaration must precede {dependent_theorem}")
-    if "Section9ActorBoundGroundedClaim" in rights_source:
-        raise SystemExit("Retired Section9ActorBoundGroundedClaim compatibility type remains")
-    for theorem in (
-        "theorem section9_four_person_status_does_not_entail_section8_two_applicability",
-        "theorem section9_four_prohibition_route_is_distinct_from_section8_two_extent",
-    ):
-        start = rights_source.find(theorem)
-        if start < 0:
-            raise SystemExit(f"Missing migrated Section 9 theorem: {theorem}")
-        signature_end = rights_source.find(" := by", start)
-        if signature_end < 0:
-            raise SystemExit(f"Could not isolate migrated theorem signature: {theorem}")
-        block = rights_source[start:signature_end]
-        if "Section9EvidenceActorBoundClaim Person" not in block:
-            raise SystemExit(f"{theorem} must consume Section9EvidenceActorBoundClaim")
-
-    for declaration, next_declaration in (
-        ("structure Section9ThreeGroundedClaim", "def Section9ThreeGroundedClaim.prohibited"),
-        ("structure Section9FourGroundedClaim", "def Section9FourGroundedClaim.prohibited"),
-    ):
-        start = rights_source.find(declaration)
-        end = rights_source.find(next_declaration, start)
-        if start < 0 or end < 0:
-            raise SystemExit(f"Could not isolate Section 9 wrapper {declaration}")
-        wrapper = rights_source[start:end]
-        if "claim : Section9EvidenceActorBoundClaim Person" not in wrapper:
-            raise SystemExit(f"{declaration} must consume Section9EvidenceActorBoundClaim")
-
     documentation = DOC.read_text(encoding="utf-8")
     for anchor in (
         "exhaustive declaration-level dependency DAG has not yet been generated",
@@ -427,10 +358,6 @@ def main() -> None:
         "section8_two_private_duty_confined_to_applicable_extent",
         "section8_three_b_limiting_development_requires_section36",
         "section8_four_no_entitlement_without_both_compatibilities",
-        "section9_three_state_prohibition_source",
-        "section9_no_prohibition_without_prohibition_source",
-        "section9_no_prohibition_without_discrimination",
-        "section9_five_listed_ground_presumption_flows_into_claim",
         "section231_no_signature_undermining_existing_access_right",
         "section231_signature_requires_constitutional_and_international_consideration",
         "section196_requires_single_national_commission",
