@@ -100,7 +100,7 @@ theorem section7_duty_catalogue_preserves_source_order :
       [.respect, .protect, .promote, .fulfil] := by
   rfl
 
-/-- Section 7(2) enumerates four distinct duty verbs. The model preserves
+/- Section 7(2) enumerates four distinct duty verbs. The model preserves
 their separate identity and source order without assigning additional
 positive/negative classifications not stated in the constitutional text. -/
 
