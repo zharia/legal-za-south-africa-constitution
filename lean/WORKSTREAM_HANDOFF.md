@@ -27,3 +27,8 @@ Read [SCOPE_AUDIT.md](SCOPE_AUDIT.md). The earlier completion ledger was not sco
 6. Run exact-head Lean CI and verify the source-scope guard as well as the build.
 
 Continue directly on `master`; do not create branches or pull requests. Never weaken proof or source guards to obtain a green build. Do not consult external instruments to resolve commencement.
+
+
+## Current coverage reset
+
+Sections 12–35 of the Bill of Rights are explicitly PARTIAL pending source-only re-formalisation. The former detailed module and external research registers are archived. The current clause/text register is 1,438 MODELLED / 182 PARTIAL / 80 UNASSESSED; numbered clauses are 1,397 MODELLED / 182 PARTIAL. Do not claim completion until those 182 PARTIAL clauses have source-only models, all other active modules have completed premise review, and exact-head CI passes.
