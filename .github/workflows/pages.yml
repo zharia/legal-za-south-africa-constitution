@@ -85,7 +85,7 @@ jobs:
           node --check pages/assets/js/constitution-atlas.js
       - name: Install Chromium browser-test runtime
         run: |
-          npm install --no-save playwright
+          npm install --no-save playwright axe-core
           npx playwright install --with-deps chromium
       - name: Run Constitutional Atlas browser journeys
         run: |
