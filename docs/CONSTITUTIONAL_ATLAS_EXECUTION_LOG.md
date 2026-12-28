@@ -101,3 +101,23 @@ The accepted Lean formalisation was not modified. No ordinary legislation, separ
 ## Maintenance
 
 The implementation increment is closed. Future changes are maintenance-only: source refresh, evidence-backed extraction improvements, defect corrections, accessibility/performance regression and documentation updates. Any change to relationship semantics or schema requires an explicit versioned decision and regenerated evidence.
+
+
+## 28 December 2026 — Main navigation overflow correction
+
+A reported usability defect affected the main navigation on viewports shorter than the combined height of the chapter/provision index and the surrounding menu chrome. The menu frame had a maximum height, but its inner grid did not have a definite flex-constrained height; consequently, the intended chapter-list overflow region could fail to acquire a bounded scrollport.
+
+**Correction committed directly to master:**
+
+- The open menu is now a viewport-bounded flex column, with its heading and footer retained outside the scrolling content.
+- The desktop chapter/provision list is constrained to the remaining central-column height and uses native vertical overflow, touch momentum scrolling and contained scroll chaining.
+- On narrow screens, the project-navigation column receives its own bounded scroll area and the constitutional column scrolls as a whole, keeping the chapter list, schedules and annexures reachable on short displays.
+- The page behind the open menu remains locked; menu close behaviour and the existing search remain unchanged.
+
+**Regression coverage added to the existing Chromium browser journey:**
+
+- Desktop 1440×800: verifies all fourteen chapters load, the chapter list has real vertical overflow, and the scroll position can reach the final chapters.
+- Short mobile 390×640: verifies the constitutional column has real vertical overflow, can reach its end, and the final appendix link remains visible/reachable.
+- Verifies the menu close control still closes the dialog.
+
+Files changed: pages/assets/css/site.css, scripts/test-constitutional-atlas-browser.js. The existing Pages workflow invokes this browser suite; its next run is the acceptance gate for this maintenance correction.
