@@ -6,6 +6,8 @@ on:
     paths:
       - "pages/**"
       - ".github/workflows/pages.yml"
+      - "scripts/build-constitutional-atlas.py"
+      - "scripts/test-constitutional-atlas.py"
   workflow_dispatch:
 
 permissions:
