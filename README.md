@@ -1,6 +1,6 @@
 # South Africa's Constitution — made explorable and formally inspectable
 
-**Status — 28 December 2026:** Constitution-only source-to-model formalisation is complete and exact-head Lean CI passed on the current `master` head, `b09d8bbd6fc74b7d0d9e5b3c41a761e5a2b53315` (workflow run [52315153875](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52315153875)).
+**Status — 28 December 2026:** Constitution-only source-to-model formalisation is complete. Lean CI passed on verification commit `ed12da619e94e4f51a3eeaf3f8bee48c0ae73046` ([workflow 52319107333](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52319107333)). Current `master` is `280f328214addfd874bd010ebeaaf5ff6c3beb0b`; its only change after that Lean run is the public-site project-page copy. GitHub Pages built, passed rendered-asset checks and deployed successfully on the current head ([workflow 52319187888](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52319187888)).
 
 The project covers only the Constitution of the Republic of South Africa, 1996, and provisions of enacted constitutional Amendment Acts that alter it. Ordinary legislation, subordinate instruments, separate commencement instruments, judgments, case law, policy and commentary are excluded. A reference in the Constitution to external law remains an opaque textual dependency; its contents are not modelled.
 
@@ -35,7 +35,7 @@ This repository brings together the constitutional source corpus, a public-facin
 
 The 80 UNASSESSED records are non-operative amendment/commencement annotations, one structural caption and one superseded placeholder. They are not missing operative constitutional provisions. Of 124 unnumbered source spans, 41 standalone operative spans are modelled; the remaining records are classified as source metadata, structure or superseded material.
 
-The latest exact-head workflow passed on `b09d8bbd6fc74b7d0d9e5b3c41a761e5a2b53315`, after the final source-to-model reconciliation. The immediately preceding accepted source-to-model run is also recorded in the progress history. The current-head result—not an earlier successful run—is the acceptance evidence.
+The exact-head Lean verification is `ed12da619e94e4f51a3eeaf3f8bee48c0ae73046` ([run 52319107333](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52319107333)). The only subsequent commit before current repository head `280f328214addfd874bd010ebeaaf5ff6c3beb0b` changes `pages/project.md`; no Lean source, model, validator or formalisation record changed. The Pages deployment for that current head passed ([run 52319187888](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52319187888)).
 
 ## Source and amendment qualifications
 
