@@ -1,7 +1,7 @@
 # Constitutional formalisation status
 
 **Date:** 28 December 2026  
-**Status:** SOURCE-TO-MODEL FORMALISATION COMPLETE — exact-head CI verification pending.  
+**Status:** SOURCE-TO-MODEL FORMALISATION COMPLETE — exact-head CI PASSED.  
 **Repository:** `zharia/legal-za-south-africa-constitution`
 
 ## Exclusive source boundary
@@ -43,10 +43,10 @@ The active model preserves express holders, enumerated rights, conditions, excep
 - Six pinned English source-heading defects remain explicitly registered.
 - Three pinned text-to-amendment discrepancies remain recorded: section 6 / Eighteenth Amendment; section 169(2) / Seventeenth Amendment; Schedule 3 Part B item 3 / Fourteenth Amendment. Enacted amendment payloads are represented separately; historical pinned transcription is not silently rewritten.
 
-## Remaining acceptance gate
+## Accepted verification
 
-The current source-to-model inventory has no PARTIAL operative constitutional clause. The exact-head Lean CI workflow must pass all source, amendment-lineage, coverage, ontology and scope validators before the final operational acceptance is declared.
+Exact-head Lean workflow [52315153875](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52315153875) passed on the current master head `b09d8bbd6fc74b7d0d9e5b3c41a761e5a2b53315`. The accepted run built all 33 Lean targets and passed source, amendment-lineage, coverage, ontology, chapter, schedule/annexure and scope validators. This is the final operational acceptance for the current head.
 
-Thereafter, work is restricted to demonstrable source-transcription corrections, improvements to existing constitutional proofs, amendment-lineage integrity and validator maintenance. No expansion into ordinary legislation, external instruments or case law is permitted.
+After acceptance, work is restricted to demonstrable source-transcription corrections, improvements to existing constitutional proofs, amendment-lineage integrity and validator maintenance. No expansion into ordinary legislation, external instruments or case law is permitted.
 
 See [PROGRESS.md](PROGRESS.md), [SCOPE_AUDIT.md](SCOPE_AUDIT.md) and [COVERAGE_REPORT.md](COVERAGE_REPORT.md).
