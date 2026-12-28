@@ -460,3 +460,12 @@ Sections 195, 196 and 197 now have 63/63 numbered records MODELLED. Section 197'
 3. Review imported Lean modules for premises not supported by constitutional text; no judicial, ordinary-legislation or separate-instrument premise may be used.
 4. Pass exact-head CI with reproducible generated coverage and no unproven placeholders.
 5. Publish the final source-to-model concordance and a precise list of unresolved text/commencement boundaries.
+
+
+## 28 December 2026 — Constitution-only root and amendment concordance
+
+The canonical root now imports fourteen Constitution-text modules. The detailed-rights and judicial-interpretation modules are no longer imported by the root; Section 29(2)'s constitutional text model has been moved into `Rights.lean`. The active dependency map and guard now concern constitutional text and enacted constitutional amendments only.
+
+The amendment-register validator now scans only canonical root imports and uses identifier-token boundary checks. All 101 replay rows have been checked against the fourteen root modules with zero missing anchor tokens. Ninety-seven commencement dates remain unresolved where the Amendment Act text does not establish them. Exact-head CI is pending.
+
+Next work is confined to reconstructing historical Schedule 6A/6B text from the Eighth and Tenth constitutional Amendment Acts, reconciling the historical states with the amendment replay, and completing the 124-span unnumbered-text audit.
