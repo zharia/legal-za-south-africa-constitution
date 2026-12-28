@@ -88,6 +88,14 @@ const axePath = require.resolve("axe-core/axe.min.js");
     assert.ok(!graphOption.links.some(link => link.kind === "amendment_effect"), "amendment-effect toggle must remove those edges");
     await page.locator("#atlas-amendment-effects").check();
     await page.locator("#atlas-depth").selectOption("2");
+    await page.locator("#atlas-semantic-list button").first().focus();
+    await page.keyboard.press("Enter");
+    await page.waitForFunction(() => new URL(location.href).searchParams.get("section") === "1");
+    const bundleBytes = await page.evaluate(async () => {
+      const url = document.querySelector("[data-constitutional-atlas]").dataset.bundleUrl;
+      return (await (await fetch(url)).arrayBuffer()).byteLength;
+    });
+    assert.ok(bundleBytes <= 1500000, "Atlas data bundle exceeds 1.5 MB: " + bundleBytes);
 
     await page.setViewportSize({ width: 390, height: 844 });
     await page.waitForTimeout(300);
@@ -101,8 +109,12 @@ const axePath = require.resolve("axe-core/axe.min.js");
     await page.locator('[data-atlas-view="read"]').click();
     assert.equal(await page.locator("#atlas-reader-view").isVisible(), true);
     await page.addScriptTag({ path: axePath });
-    const accessibility = await page.evaluate(async () => axe.run(document.querySelector(".atlas-page"), { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] } }));
-    assert.equal(accessibility.violations.length, 0, "Atlas accessibility violations: " + JSON.stringify(accessibility.violations.map(v => ({ id: v.id, impact: v.impact, nodes: v.nodes.map(n => ({ target: n.target, html: n.html, summary: n.failureSummary })) }))));
+    await page.locator('[data-atlas-view="atlas"]').click();
+    const graphAccessibility = await page.evaluate(async () => axe.run(document.querySelector(".atlas-page"), { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] } }));
+    assert.equal(graphAccessibility.violations.length, 0, "Graph-view accessibility violations: " + JSON.stringify(graphAccessibility.violations.map(v => ({ id: v.id, impact: v.impact, nodes: v.nodes.map(n => ({ target: n.target, html: n.html, summary: n.failureSummary })) }))));
+    await page.locator('[data-atlas-view="read"]').click();
+    const readerAccessibility = await page.evaluate(async () => axe.run(document.querySelector(".atlas-page"), { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] } }));
+    assert.equal(readerAccessibility.violations.length, 0, "Reader-view accessibility violations: " + JSON.stringify(readerAccessibility.violations.map(v => ({ id: v.id, impact: v.impact, nodes: v.nodes.map(n => ({ target: n.target, html: n.html, summary: n.failureSummary })) }))));
     assert.equal(pageErrors.length, 0, "browser console/page errors: " + pageErrors.join(" | "));
 
     console.log("Atlas browser journeys passed: source search, reader, six views, native chord, defined-term toggle, URL state and mobile layout.");
