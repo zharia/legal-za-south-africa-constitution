@@ -121,3 +121,20 @@ A reported usability defect affected the main navigation on viewports shorter th
 - Verifies the menu close control still closes the dialog.
 
 Files changed: pages/assets/css/site.css, scripts/test-constitutional-atlas-browser.js. The existing Pages workflow invokes this browser suite; its next run is the acceptance gate for this maintenance correction.
+
+
+## 28 December 2026 — Constitutional structure and provision-reader redesign
+
+A user review identified two unacceptable usability defects in the Atlas: the 244-section sunburst presented an unreadable mass of labels, and the provision source action sent readers out to a raw Markdown file rather than opening the selected provision in the application.
+
+**Implemented directly on master:**
+
+- Replaced the sunburst in the Chapters & provisions view with a two-level, keyboard-operable chapter/provision index. Fourteen chapter cards expose their provision counts and ranges; choosing a chapter presents its provisions in canonical order.
+- Deep links such as `?view=structure&section=28` resolve to the correct chapter and highlight the requested provision.
+- Choosing a provision opens the Atlas Read view and preserves the selected section in URL state. The inspector now offers an explicit in-app “Read § n in the Atlas” action; GitHub source links are retained only as provenance links.
+- Replaced the raw Markdown `<pre>` reader with formatted constitutional text: canonical section heading, semantic numbered/nested lists, paragraphs, block quotations and HTML tables. Template/audio directives and source heading markup are not exposed as reader content. The pinned source path, exact line range and repository link remain available below the text.
+- Added a return path from the reader to the structural index.
+
+**Regression coverage:** Chromium now checks the fourteen-chapter directory, all 33 Bill of Rights provisions, direct section 28 deep-link selection, in-app reader navigation, canonical heading and exact source lines (`en/02.md`, lines 184–202), semantic nested lists, absence of raw Markdown, and the section 37 non-derogable-rights table.
+
+This is a functional navigation and presentation correction; it does not change the constitutional source corpus, relationship classifications, amendment replay or Lean formalisation. The Pages browser journey is the release gate.
