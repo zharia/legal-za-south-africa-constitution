@@ -521,6 +521,7 @@ def schedule1_textual_flag_geometry : FlagGeometry where
 
 theorem schedule1_textual_flag_geometry_is_valid :
     schedule1_textual_flag_geometry.valid := by
+  classical
   decide
 
 theorem schedule1_textual_flag_geometry_has_exact_ratios :
