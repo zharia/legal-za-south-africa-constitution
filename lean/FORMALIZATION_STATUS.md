@@ -1,44 +1,52 @@
 # Constitutional formalisation status
 
 **Date:** 28 December 2026  
-**Status:** INCOMPLETE — source-scope remediation and final audit in progress.  
+**Status:** SOURCE-TO-MODEL FORMALISATION COMPLETE — exact-head CI verification pending.  
 **Repository:** `zharia/legal-za-south-africa-constitution`
-
-The previous completion declaration is withdrawn. The active-source sweep has now removed the identified EFF v Speaker and CCT 269/25 overlays, the remaining Section 10/11 authority pointers, and the external detailed-rights modules. Section 7(2) duty content is represented as an opaque textual criterion rather than an imported test. A source-scope audit found that parts of the earlier Lean implementation and its supporting registers relied on case-law doctrine, ordinary statutes and separate instruments. Those materials have been removed from the active model and validation path where identified; a complete source-only audit and regenerated coverage are still required.
 
 ## Exclusive source boundary
 
-Only the Constitution of the Republic of South Africa, 1996, and the provisions of enacted constitutional Amendment Acts that alter it may supply model content or proof premises. References to external law or instruments in constitutional text remain opaque. No ordinary Acts, regulations, proclamations, separate commencement instruments, notices, errata, judgments or case law may be imported.
+Only the Constitution of the Republic of South Africa, 1996, and provisions of enacted constitutional Amendment Acts that amend it supply model content or proof premises. A reference within the constitutional text to another law or instrument remains an opaque textual dependency. No ordinary Acts, regulations, proclamations, separate commencement instruments, notices, errata, judgments, case law, policy, administrative practice or external commentary may be imported.
 
-## Corrective model changes
+## Current source-to-model inventory
 
-- Removed the separate commencement-evidence block from the Eighteenth Amendment section 6 model; the enacted replacement payload remains, and commencement is unresolved.
-- Removed the Pridwin case-law overlay from Section 8.
-- Replaced judgment-derived Section 9 doctrine with a text-only model of subsections (1)–(5); unlisted-ground qualification and unfairness remain open inputs.
-- Replaced the Fose-derived Section 38 remedy test with the Constitution's own open-textured appropriate-relief formulation.
-- Removed EFF v Speaker-derived Section 83 remedial-action and interpretive-guidepost overlays; reconciled the Chapter 5 Section 83 audit to the text-only model.
-- Moved the unimported detailed-rights and interpretation Lean modules, together with case-law/current-law/health-consent/commencement research registers, into `archive/excluded-legal-research/`.
-- Removed those artefacts from the active ontology mapping and validator required-path set.
-- Reconciled Section 8/9 review records, Chapter 2 Section 9 clause rows and theorem dependency checks.
+| Inventory | Status |
+|---|---:|
+| Numbered constitutional clauses | 1,579 |
+| Numbered clauses MODELLED | 1,579 |
+| Numbered clauses PARTIAL | 0 |
+| Clause/text records MODELLED | 1,620 |
+| Clause/text records PARTIAL | 0 |
+| Clause/text records UNASSESSED | 80 |
+| Canonical section records | 243 |
+| Canonical clause/text records | 1,700 |
+| Standalone unnumbered operative text spans | 41 MODELLED |
+| Chapter 2 audit rows | 239 MODELLED / 0 PARTIAL |
+| Enacted constitutional Amendment Acts | 18 source-validated |
+| Amendment effects | 101 linked to Lean declarations |
+| Schedules | 10/10 covered |
+| Annexures | 4/4 covered |
 
-See [SCOPE_AUDIT.md](SCOPE_AUDIT.md) for exact file-level findings and remaining gates.
+The 80 UNASSESSED records are non-operative amendment/commencement annotations, one structural caption and one superseded placeholder. They are not missing constitutional provisions. U123, the Section 24(1) lead-in, is linked to the same source-only model and counted within its numbered clause.
 
-## Coverage status
+## Bill of Rights completion
 
-The current reconciled clause/text register contains 1,620 MODELLED, 0 PARTIAL and 80 UNASSESSED records. All 1,579 numbered constitutional clauses and all 41 standalone unnumbered operative text spans are MODELLED. U123 (the Section 24(1) lead-in) is reconciled to the same source-only model and counted within its numbered clause. The 80 UNASSESSED records are non-operative metadata, structural and superseded records, not missing constitutional provisions.
+The former detailed-rights module and its ordinary-law, external-instrument and judgment-derived overlays remain quarantined under `archive/excluded-legal-research/`. The active `SouthAfricaConstitution/Rights.lean` models the Bill of Rights from constitutional text only. All 239 Chapter 2 audit rows are MODELLED, including the formerly partial rows in sections 12–35. The clause review log, clause coverage register, generated report and exact-parity remediation queues have been reconciled.
 
-## Build verification
+The active model preserves express holders, enumerated rights, conditions, exceptions and qualifications. Open-textured meaning and fact-specific application remain explicit inputs; no external legal test is invented to close a gap.
 
-The full clause and review ledgers have been reconciled to the active source-only models. The latest exact-head workflow is the remaining acceptance gate; no passing CI claim is made until the complete workflow succeeds.
+## Amendment lineage and source residuals
 
-## Completion criteria
+- The amendment replay records 101 ordered effects across 18 enacted constitutional Amendment Acts.
+- Every replay anchor resolves within the fourteen canonical constitutional modules.
+- Four commencement records are established by Amendment Act text. Ninety-seven commencement dates remain unresolved where the Amendment Act text does not establish them. No separate commencement instrument is consulted.
+- Six pinned English source-heading defects remain explicitly registered.
+- Three pinned text-to-amendment discrepancies remain recorded: section 6 / Eighteenth Amendment; section 169(2) / Seventeenth Amendment; Schedule 3 Part B item 3 / Fourteenth Amendment. Enacted amendment payloads are represented separately; historical pinned transcription is not silently rewritten.
 
-Completion requires every active declaration and proof premise to trace exclusively to the Constitution or an enacted constitutional Amendment Act; no external legal model in the active dependency graph; constitution-only ontology and CI; complete and honest source coverage; amendment lineage with unresolved commencement left unresolved; and successful exact-head CI.
+## Remaining acceptance gate
 
+The current source-to-model inventory has no PARTIAL operative constitutional clause. The exact-head Lean CI workflow must pass all source, amendment-lineage, coverage, ontology and scope validators before the final operational acceptance is declared.
 
-The remediation work is tracked explicitly in `CLAUSE_REMEDIATION_QUEUE.tsv` (129 numbered clauses) and `UNNUMBERED_TEXT_REMEDIATION_QUEUE.tsv` (0 remaining partial unnumbered text spans). Their exact-parity validators are part of the active CI workflow; no PARTIAL clause or text span may disappear from the queue without a source-traceable completion record.
+Thereafter, work is restricted to demonstrable source-transcription corrections, improvements to existing constitutional proofs, amendment-lineage integrity and validator maintenance. No expansion into ordinary legislation, external instruments or case law is permitted.
 
-
-## Current implementation tranche
-
-Source-only Lean model candidates have now been added for Bill of Rights sections 12–16 and 23–35 in `SouthAfricaConstitution/Rights.lean`. Their existence does not itself change the audit classifications: the Chapter 2 audit remains at 129 numbered PARTIAL clauses until each clause row is reconciled against the source, model and proof, the seven unnumbered PARTIAL spans are separately resolved, generated coverage is refreshed, and exact-head CI passes. The active work remains confined to the Constitution and enacted constitutional amendments.
+See [PROGRESS.md](PROGRESS.md), [SCOPE_AUDIT.md](SCOPE_AUDIT.md) and [COVERAGE_REPORT.md](COVERAGE_REPORT.md).
