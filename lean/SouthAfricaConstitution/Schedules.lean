@@ -1316,6 +1316,23 @@ theorem fourteenth_amendment_schedule3_item3_uses_descending_votes_outside_excep
     t.allocationFollowsDescendingLastElectionVotes :=
   ((h ⟨hEqualSurplus, hUndistributed⟩).2.2 hNotNewParty).2 hDifferentVotes
 
+
+theorem fourteenth_amendment_schedule3_item3_complete_branch_partition
+    (t : FourteenthAmendmentNCOPResidualDelegateTieBreak) (h : t.valid)
+    (hEqualSurplus : t.competingSurplusesEqual)
+    (hUndistributed : t.undistributedDelegatesRemain) :
+    t.partiesHaveSameSurplus ∧
+      ((t.qualifyingNewPartyFromMembershipChangeOrSubdivision ∧
+        t.qualifyingNewPartyDidNotContestLastElection) →
+          t.allocationConsistentWithDemocracy) ∧
+      (¬ (t.qualifyingNewPartyFromMembershipChangeOrSubdivision ∧
+          t.qualifyingNewPartyDidNotContestLastElection) →
+        ((t.tiedPartiesRecordedSameVotes →
+            t.allocationConsistentWithDemocracy) ∧
+         (¬ t.tiedPartiesRecordedSameVotes →
+            t.allocationFollowsDescendingLastElectionVotes))) := by
+  exact h ⟨hEqualSurplus, hUndistributed⟩
+
 /-- Aggregate Part B allocation: the full provincial delegation is accounted
 for across the complete party set, with base entitlements and residual seats
 summing to ten delegates. -/
