@@ -1137,9 +1137,7 @@ theorem schedule3_national_assembly_nomination_uses_two_members
     n.signedByTwoNationalAssemblyMembers ∧
       n.nationalAssemblySignatoriesAreMembers := by
   rcases h with ⟨_, hRoute, _⟩
-  have hRoute' := hRoute
-  rw [hForum] at hRoute'
-  simpa [Schedule3NominationFormalities.signatureRouteValid] using hRoute'
+  simpa [Schedule3NominationFormalities.signatureRouteValid, hForum] using hRoute
 
 theorem schedule3_ncop_nomination_uses_two_delegations
     (n : Schedule3NominationFormalities) (h : n.valid)
@@ -1147,9 +1145,7 @@ theorem schedule3_ncop_nomination_uses_two_delegations
     n.signedOnBehalfOfTwoProvincialDelegations ∧
       n.ncopSignatoriesAuthorisedByProvincialDelegations := by
   rcases h with ⟨_, hRoute, _⟩
-  have hRoute' := hRoute
-  rw [hForum] at hRoute'
-  simpa [Schedule3NominationFormalities.signatureRouteValid] using hRoute'
+  simpa [Schedule3NominationFormalities.signatureRouteValid, hForum] using hRoute
 
 theorem schedule3_provincial_nomination_uses_two_members
     (n : Schedule3NominationFormalities) (h : n.valid)
@@ -1157,9 +1153,7 @@ theorem schedule3_provincial_nomination_uses_two_members
     n.signedByTwoRelevantProvincialLegislatureMembers ∧
       n.provincialLegislatureSignatoriesAreMembers := by
   rcases h with ⟨_, hRoute, _⟩
-  have hRoute' := hRoute
-  rw [hForum] at hRoute'
-  simpa [Schedule3NominationFormalities.signatureRouteValid] using hRoute'
+  simpa [Schedule3NominationFormalities.signatureRouteValid, hForum] using hRoute
 
 theorem schedule3_nomination_call_and_announcement_without_debate
     (n : ElectionNomination) (h : n.valid) :
@@ -1432,7 +1426,7 @@ theorem schedule3_partB_each_residual_award_obeys_priority
   by_cases hAvailable : party.residualDelegateAvailable
   · exact hPriority hAvailable
   · have hZero := hUnavailable hAvailable
-    exact (Nat.ne_of_gt hAwarded) hZero.symm
+    exact (Nat.ne_of_gt hAwarded) hZero
 
 theorem schedule3_partB_aggregate_requires_complete_party_set
     (a : NCOPProvincialDelegationAllocation) (h : a.valid) :
