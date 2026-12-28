@@ -16,7 +16,7 @@
 - Structural/provenance test suite added at scripts/test-constitutional-atlas.py.
 - Whole-section fragments are used as the safe baseline; the generator does not invent subsection boundaries.
 - The initial explicit-reference extraction yields 125 accepted textual-reference records and zero unresolved targets. This is a deliberately narrow extraction result, not a claim that every possible reference syntax has been discovered. Section 239 supplies three express defined terms; 192 exact occurrences are indexed with definition and occurrence evidence.
-- Amendment data includes all 18 enacted constitutional Amendment Acts and all 101 replay effects. Seventy-two effects have a numbered section target. Ninety-seven effect-level commencement records remain unresolved.
+- Amendment data includes all 18 enacted constitutional Amendment Acts and all 101 replay effects. Seventy-two effects have a numbered section target. Ninety-seven effect-level commencement records remain unresolved. Every Act record retains the primary-source URL, SHA-256 and verification fields from the amendment source manifest.
 
 ### Visual application — Sprint 4 to Sprint 6 implementation
 
