@@ -114,9 +114,11 @@ for relation in term_edges:
 matrix = bundle["aggregates"]["chapterMatrix"]["values"]
 require(len(matrix) == 14 and all(len(row) == 14 for row in matrix),
         "Chapter relationship matrix must be 14 by 14")
-require(sum(map(sum, matrix)) == sum(
+require(sum(map(sum, matrix)) == len(textual),
+        "Chapter matrix does not reconcile to all textual references")
+require(sum(link["value"] for link in bundle["aggregates"]["chapterLinks"]) == sum(
     1 for relation in textual if relation["sourceChapter"] != relation["targetChapter"]
-), "Chapter matrix does not reconcile to cross-chapter textual references")
+), "Chapter chord links do not reconcile to cross-chapter textual references")
 
 print(
     "Atlas checks passed: 14 chapters, 244 sections, "
