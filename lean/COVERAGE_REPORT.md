@@ -32,7 +32,7 @@ The 80 UNASSESSED records are non-operative amendment/commencement annotations, 
 | Chapter | MODELLED | PARTIAL |
 |---|---:|---:|
 | Chapter 1 — Founding Provisions | 24 | 0 |
-| Chapter 2 — Bill of Rights | 64 | 175 |
+| Chapter 2 — Bill of Rights | 110 | 129 |
 | Chapter 3 — Co-operative Government | 22 | 0 |
 | Chapter 4 — Parliament | 320 | 0 |
 | Chapter 5 — The President and National Executive | 97 | 0 |
@@ -45,7 +45,7 @@ The 80 UNASSESSED records are non-operative amendment/commencement annotations, 
 | Chapter 12 — Traditional Leaders | 7 | 0 |
 | Chapter 13 — Finance | 112 | 0 |
 | Chapter 14 — General Provisions | 24 | 0 |
-| **Total** | **1,404** | **175** |
+| **Total** | **1,450** | **129** |
 
 All 129 numbered PARTIAL clauses are in Bill of Rights sections 12–35. The former detailed-rights module combined constitutional provisions with ordinary statutory/regulatory material and judgment-derived overlays; it has been quarantined. The corresponding clauses are not accepted as complete until rebuilt from constitutional text and enacted constitutional amendments alone.
 
