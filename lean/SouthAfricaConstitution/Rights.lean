@@ -1382,53 +1382,35 @@ theorem section38_declaration_of_rights_is_permissive :
   · trivial
   · simp [Section38RemedialPower.declarationOfRightsAvailable]
 
-/-- Forms of relief identified in the Constitutional Court's remedial
-jurisprudence. The final category preserves the Court's ability to fashion
-other remedies where the case requires them. -/
+/-- Section 38 permits a court to grant appropriate relief, including a
+declaration of rights. Other forms remain an open category rather than a
+list supplied by external judgments. -/
 inductive AppropriateReliefForm where
   | declarationOfRights
-  | interdict
-  | mandamus
-  | otherNecessaryRelief
+  | otherAppropriateRelief
   deriving DecidableEq, Repr
 
-/-- A selected section 38 remedy must be assessed against the particular
-infringement or threat and must be necessary to protect and enforce the
-Constitution. Fose construed the predecessor provision in the interim
-Constitution; its remedial principle is treated here as interpretive lineage,
-not as a direct construction of the 1996 text. -/
+/-- The Constitution's own Section 38 trigger and remedial power. The
+appropriateness of a remedy is left as an explicit constitutional assessment;
+no judicial test is imported. -/
 structure Section38RemedyAssessment where
   allegedInfringementOrThreat : Prop
   form : AppropriateReliefForm
-  necessaryToProtectAndEnforceConstitution : Prop
-  tailoredToCircumstancesOfCase : Prop
+  withinSection38AppropriateReliefPower : Prop
 
 def Section38RemedyAssessment.appropriate
     (r : Section38RemedyAssessment) : Prop :=
-  r.allegedInfringementOrThreat →
-    (r.necessaryToProtectAndEnforceConstitution ∧
-      r.tailoredToCircumstancesOfCase)
+  r.allegedInfringementOrThreat → r.withinSection38AppropriateReliefPower
 
-theorem section38_appropriate_relief_must_protect_and_enforce
+theorem section38_appropriate_relief_requires_alleged_infringement_or_threat
     (r : Section38RemedyAssessment)
     (h : r.appropriate)
-    (hInfringement : r.allegedInfringementOrThreat) :
-    r.necessaryToProtectAndEnforceConstitution ∧
-      r.tailoredToCircumstancesOfCase :=
-  h hInfringement
+    (hAllegation : r.allegedInfringementOrThreat) :
+    r.withinSection38AppropriateReliefPower :=
+  h hAllegation
 
-theorem section38_no_appropriate_relief_without_constitutional_need
-    (r : Section38RemedyAssessment)
-    (hInfringement : r.allegedInfringementOrThreat)
-    (hNotNecessary : ¬ r.necessaryToProtectAndEnforceConstitution) :
-    ¬ r.appropriate := by
-  intro hAppropriate
-  exact hNotNecessary (hAppropriate hInfringement).1
-
-/-- An integrated section 38 enforcement case connects the grounded
-standing claim to the remedy assessment for that same alleged infringement
-or threat. This prevents a remedy predicate for one alleged violation from
-being attached to a different standing claim. -/
+/-- A grounded Section 38 enforcement case connects the constitutional
+standing route to a remedy assessment for the same alleged infringement. -/
 structure Section38GroundedEnforcementCase (Actor : Type) where
   claim : Section38GroundedEnforcementClaim Actor
   remedy : Section38RemedyAssessment
@@ -1463,16 +1445,6 @@ theorem section38_integrated_case_requires_appropriate_relief
     (h : c.compliant) :
     c.remedy.appropriate :=
   h.2
-
-theorem section38_integrated_remedy_requires_need_and_tailoring
-    {Actor : Type} (c : Section38GroundedEnforcementCase Actor)
-    (h : c.compliant)
-    (hAllegation : c.claim.allegedInfringementOrThreat) :
-    c.remedy.necessaryToProtectAndEnforceConstitution ∧
-      c.remedy.tailoredToCircumstancesOfCase := by
-  have hRemedyTrigger : c.remedy.allegedInfringementOrThreat :=
-    c.remedyAssessesSameAllegation.symm ▸ hAllegation
-  exact h.2 hRemedyTrigger
 
 /-! ## Section 39: interpretation and preservation of rights -/
 
@@ -3302,998 +3274,119 @@ theorem section9_2_individual_beneficiary_contains_only_named_person
       ↔ candidate = beneficiary := by
   rfl
 
-/-! ## Section 9(2): Van Heerden remedial-measure test -/
+/-! ## Section 9 — constitutional text model
 
-/--
-The three requirements identified by the Constitutional Court majority in
-Minister of Finance v Van Heerden [2004] ZACC 3, para 37. The third limb
-records promotion of equality as an evaluative conclusion informed by the
-measure's reasonably likely effects in context. This is a bounded model of
-the majority's internal section 9(2) test, not a universal policy formula.
+The following structures encode only the express wording of section 9.
+Open-textured questions such as whether a ground qualifies under subsection
+(3), whether discrimination is unfair, and whether fairness is established
+remain explicit inputs. No judgment-derived test is imported.
 -/
-structure VanHeerdenSection9TwoAssessment where
-  targetsPersonsDisadvantagedByUnfairDiscrimination : Prop
-  designedToProtectOrAdvanceThem : Prop
-  reasonablyLikelyToPromoteEquality : Prop
-  strictNecessityOfDifferentiationEstablished : Prop
 
-def VanHeerdenSection9TwoAssessment.satisfiesInternalTest
-    (a : VanHeerdenSection9TwoAssessment) : Prop :=
-  a.targetsPersonsDisadvantagedByUnfairDiscrimination ∧
-  a.designedToProtectOrAdvanceThem ∧
-  a.reasonablyLikelyToPromoteEquality
-
-theorem van_heerden_internal_test_requires_all_three_limbs
-    (a : VanHeerdenSection9TwoAssessment)
-    (h : a.satisfiesInternalTest) :
-    a.targetsPersonsDisadvantagedByUnfairDiscrimination ∧
-    a.designedToProtectOrAdvanceThem ∧
-    a.reasonablyLikelyToPromoteEquality := h
-
-/-- The majority rejected a strict necessity requirement. This witness
-keeps necessity visible as a diagnostic but outside the three-limb test. -/
-theorem van_heerden_section9_two_does_not_require_strict_necessity :
-    ∃ a : VanHeerdenSection9TwoAssessment,
-      a.satisfiesInternalTest ∧
-      ¬ a.strictNecessityOfDifferentiationEstablished := by
-  refine ⟨{
-    targetsPersonsDisadvantagedByUnfairDiscrimination := True
-    designedToProtectOrAdvanceThem := True
-    reasonablyLikelyToPromoteEquality := True
-    strictNecessityOfDifferentiationEstablished := False
-  }, ?_, ?_⟩
-  · exact ⟨True.intro, True.intro, True.intro⟩
-  · exact fun h => h
-
-/-- Section 9(3) gives examples of prohibited grounds; "including" makes
-the list non-exhaustive. -/
+/-- Section 9(3) includes the enumerated grounds and permits other grounds. -/
 inductive DiscriminationGround where
   | listed (ground : EqualityGround)
   | otherGround (description : String)
   deriving DecidableEq, Repr
 
-/-! ## Section 9(1), (3) and (5): Harksen discrimination sequence -/
-
-/--
-The initial Harksen differentiation inquiry: differentiation without a
-rational connection to a legitimate governmental purpose violates the
-equality-before-law guarantee. Harksen construed interim Constitution
-s 8(1); later Constitutional Court decisions use the sequence in applying
-the 1996 Constitution's s 9. It is not a substitute for the later unfairness
-and section 9(2) inquiries.
--/
-structure HarksenDifferentiationAssessment where
-  differentiatesPeopleOrCategories : Prop
-  rationalConnectionToLegitimateGovernmentPurpose : Prop
-
-def HarksenDifferentiationAssessment.violatesEqualityBeforeLaw
-    (a : HarksenDifferentiationAssessment) : Prop :=
-  a.differentiatesPeopleOrCategories ∧
-  ¬ a.rationalConnectionToLegitimateGovernmentPurpose
-
-theorem harksen_differentiation_without_rational_connection_violates_equality_before_law
-    (a : HarksenDifferentiationAssessment)
-    (hDifferent : a.differentiatesPeopleOrCategories)
-    (hNoRationalConnection : ¬ a.rationalConnectionToLegitimateGovernmentPurpose) :
-    a.violatesEqualityBeforeLaw :=
-  ⟨hDifferent, hNoRationalConnection⟩
-
-/-- Harksen's objective route for an unspecified/analogous ground. The
-ground must rest on attributes or characteristics with the potential to
-impair fundamental human dignity or to affect persons adversely in a
-comparably serious manner. -/
-structure HarksenGroundAssessment where
-  ground : DiscriminationGround
-  differentiation : Prop
-  unspecifiedGroundHasDignityOrComparableSeriousImpact : Prop
-
-def HarksenGroundAssessment.discriminationEstablished
-    (a : HarksenGroundAssessment) : Prop :=
-  a.differentiation ∧
-    (match a.ground with
-     | .listed _ => True
-     | .otherGround _ => a.unspecifiedGroundHasDignityOrComparableSeriousImpact)
-
-theorem harksen_listed_ground_establishes_discrimination
-    (a : HarksenGroundAssessment)
-    (ground : EqualityGround)
-    (hListed : a.ground = .listed ground)
-    (hDifferent : a.differentiation) :
-    a.discriminationEstablished := by
-  unfold HarksenGroundAssessment.discriminationEstablished
-  rw [hListed]
-  exact ⟨hDifferent, True.intro⟩
-
-theorem harksen_unspecified_ground_requires_dignity_or_comparable_serious_impact
-    (a : HarksenGroundAssessment)
-    (description : String)
-    (hUnspecified : a.ground = .otherGround description)
-    (hDifferent : a.differentiation)
-    (hGroundQualifies : a.unspecifiedGroundHasDignityOrComparableSeriousImpact) :
-    a.discriminationEstablished := by
-  unfold HarksenGroundAssessment.discriminationEstablished
-  rw [hUnspecified]
-  exact ⟨hDifferent, hGroundQualifies⟩
-
-/-- For an unspecified ground, the claimant must establish unfairness;
-the impact on the complainant and others in the same situation is the
-primary focus. This record makes both the burden and the impact inquiry
-visible without pretending that the assessment is mechanically decidable. -/
-structure HarksenUnspecifiedGroundUnfairnessAssessment where
-  discriminationEstablished : Prop
-  impactOnComplainantAndOthersConsidered : Prop
-  complainantEstablishesUnfairness : Prop
-
-def HarksenUnspecifiedGroundUnfairnessAssessment.supportsUnfairnessFinding
-    (a : HarksenUnspecifiedGroundUnfairnessAssessment) : Prop :=
-  a.discriminationEstablished ∧
-  a.impactOnComplainantAndOthersConsidered ∧
-  a.complainantEstablishesUnfairness
-
-/-- Ground-specific composition of Harksen's objective threshold and
-the separate claimant-borne unfairness inquiry for an unspecified ground.
-The equality field prevents the unfairness record from referring to a
-different discrimination proposition. -/
-structure HarksenUnspecifiedGroundIntegratedAssessment where
-  groundAssessment : HarksenGroundAssessment
-  unfairnessAssessment : HarksenUnspecifiedGroundUnfairnessAssessment
-  isUnspecifiedGround : ∃ description,
-    groundAssessment.ground = .otherGround description
-  discriminationAssessmentMatches :
-    unfairnessAssessment.discriminationEstablished =
-      groundAssessment.discriminationEstablished
-
-def HarksenUnspecifiedGroundIntegratedAssessment.supportsUnfairDiscrimination
-    (a : HarksenUnspecifiedGroundIntegratedAssessment) : Prop :=
-  a.groundAssessment.discriminationEstablished ∧
-    a.unfairnessAssessment.impactOnComplainantAndOthersConsidered ∧
-    a.unfairnessAssessment.complainantEstablishesUnfairness
-
-theorem harksen_unlisted_integrated_assessment_requires_qualifying_ground
-    (a : HarksenUnspecifiedGroundIntegratedAssessment) :
-    ∃ description,
-      a.groundAssessment.ground = .otherGround description :=
-  a.isUnspecifiedGround
-
-theorem harksen_unlisted_integrated_assessment_uses_same_discrimination_finding
-    (a : HarksenUnspecifiedGroundIntegratedAssessment)
-    (_h : a.supportsUnfairDiscrimination) :
-    a.unfairnessAssessment.discriminationEstablished =
-      a.groundAssessment.discriminationEstablished :=
-  a.discriminationAssessmentMatches
-
-theorem harksen_unlisted_integrated_assessment_preserves_claimant_burden
-    (a : HarksenUnspecifiedGroundIntegratedAssessment)
-    (h : a.supportsUnfairDiscrimination) :
-    a.unfairnessAssessment.complainantEstablishesUnfairness :=
-  h.2.2
-
-theorem harksen_unspecified_ground_requires_complainant_unfairness_proof
-    (a : HarksenUnspecifiedGroundUnfairnessAssessment)
-    (h : a.supportsUnfairnessFinding) :
-    a.complainantEstablishesUnfairness :=
-  h.2.2
-
-/--
-National Coalition's substantive-equality propositions: equality is not
-uniformity; it requires equal concern and respect while recognising
-difference, and difference must not become a basis for exclusion,
-marginalisation, stigma or punishment. This is a statement of the judgment's
-principle, not a complete adjudicative test.
--/
-structure NationalCoalitionSubstantiveEqualityPrinciple where
-  equalConcernAndRespect : Prop
-  uniformTreatmentNotRequired : Prop
-  differenceNotGroundForExclusionMarginalisationStigmaOrPunishment : Prop
-
-def NationalCoalitionSubstantiveEqualityPrinciple.capturesCoreProposition
-    (p : NationalCoalitionSubstantiveEqualityPrinciple) : Prop :=
-  p.equalConcernAndRespect ∧
-  p.uniformTreatmentNotRequired ∧
-  p.differenceNotGroundForExclusionMarginalisationStigmaOrPunishment
-
-theorem national_coalition_substantive_equality_has_three_distinct_propositions
-    (p : NationalCoalitionSubstantiveEqualityPrinciple)
-    (h : p.capturesCoreProposition) :
-    p.equalConcernAndRespect ∧
-    p.uniformTreatmentNotRequired ∧
-    p.differenceNotGroundForExclusionMarginalisationStigmaOrPunishment := h
-
-/-! ## Later section 9 authorities: scope, impact, statutory route and limits -/
-
-/-- Jafta J's dissent in *Mahlangu* [2020] ZACC 24, paras 152–157,
-sets out a route-specific account of the Harksen sequence. This is recorded
-as dissenting reasoning, not attributed to Victor AJ's majority judgment
-and not elevated here into a freestanding majority holding. -/
-inductive MahlanguJaftaDissentClaimBasis where
-  | section9OneAndThree
-  | section9ThreeOnly
-  deriving DecidableEq, Repr
-
-def MahlanguJaftaDissentClaimBasis.includesRationalityStage
-    (basis : MahlanguJaftaDissentClaimBasis) : Bool :=
-  match basis with
-  | .section9OneAndThree => true
-  | .section9ThreeOnly => false
-
-theorem mahlangu_jafta_dissent_combined_claim_includes_rationality_stage :
-    MahlanguJaftaDissentClaimBasis.section9OneAndThree.includesRationalityStage = true := rfl
-
-theorem mahlangu_jafta_dissent_section9_three_only_claim_omits_rationality_stage :
-    MahlanguJaftaDissentClaimBasis.section9ThreeOnly.includesRationalityStage = false := rfl
-
-/-- A context-sensitive impact record for multi-ground and structural
-disadvantage analysis. It requires the assessor to preserve each pleaded
-ground and examine their interaction; it does not presume that every
-multi-ground claim succeeds or prescribe a numerical weighting. -/
-structure MahlanguIntersectionalImpactAssessment where
-  grounds : List DiscriminationGround
-  atLeastOneGround : grounds ≠ []
-  interactionBetweenGroundsAssessed : Prop
-  structuralOrHistoricalDisadvantageConsidered : Prop
-  impactOnAffectedPersonAndGroupConsidered : Prop
-
-def MahlanguIntersectionalImpactAssessment.isContextuallyAssessed
-    (a : MahlanguIntersectionalImpactAssessment) : Prop :=
-  a.interactionBetweenGroundsAssessed ∧
-  a.structuralOrHistoricalDisadvantageConsidered ∧
-  a.impactOnAffectedPersonAndGroupConsidered
-
-theorem mahlangu_contextual_assessment_preserves_multiple_grounds
-    (a : MahlanguIntersectionalImpactAssessment) :
-    a.grounds ≠ [] :=
-  a.atLeastOneGround
-
-theorem mahlangu_contextual_assessment_requires_interaction_and_impact
-    (a : MahlanguIntersectionalImpactAssessment)
-    (h : a.isContextuallyAssessed) :
-    a.interactionBetweenGroundsAssessed ∧
-    a.structuralOrHistoricalDisadvantageConsidered ∧
-    a.impactOnAffectedPersonAndGroupConsidered := h
-
-/-- Natural and juristic persons are the private-actor classes named
-in section 8(2). This type is a classification aid, not a claim that every
-right applies horizontally to every such actor. -/
-inductive HorizontalEqualityDutyBearer where
-  | naturalPerson
-  | juristicPerson
-  deriving DecidableEq, Repr
-
-/-- Madlanga J's majority reasoning in *Daniels* [2017] ZACC 13, paras
-38–41: section 8(2) is contextual; the positive character of a duty is
-relevant but not dispositive; and the inquiry weighs the nature, history,
-purpose and essential content of the right, the potential for private
-invasion, and the practical position of private actors. -/
-structure DanielsMadlangaMajorityHorizontalApplication where
-  natureOfRightConsidered : Prop
-  historyAndPurposeOfRightConsidered : Prop
-  potentialPrivateInvasionConsidered : Prop
-  essentialContentWouldBeNegatedIfPrivateActorsExcluded : Prop
-  natureOfDutyConsideredButNotTreatedAsDispositive : Prop
-  privateActorResourcesAndPositionConsidered : Prop
-
-def DanielsMadlangaMajorityHorizontalApplication.isContextualSection8TwoInquiry
-    (a : DanielsMadlangaMajorityHorizontalApplication) : Prop :=
-  a.natureOfRightConsidered ∧
-  a.historyAndPurposeOfRightConsidered ∧
-  a.potentialPrivateInvasionConsidered ∧
-  a.essentialContentWouldBeNegatedIfPrivateActorsExcluded ∧
-  a.natureOfDutyConsideredButNotTreatedAsDispositive ∧
-  a.privateActorResourcesAndPositionConsidered
-
-theorem daniels_majority_section8_two_inquiry_is_contextual
-    (a : DanielsMadlangaMajorityHorizontalApplication)
-    (h : a.isContextualSection8TwoInquiry) :
-    a.natureOfRightConsidered ∧
-    a.historyAndPurposeOfRightConsidered ∧
-    a.potentialPrivateInvasionConsidered ∧
-    a.essentialContentWouldBeNegatedIfPrivateActorsExcluded ∧
-    a.natureOfDutyConsideredButNotTreatedAsDispositive ∧
-    a.privateActorResourcesAndPositionConsidered := h
-
-/-- Jafta J's dissent in *Daniels*, paras 156–162, accepts horizontal
-application but rejects the proposition that section 8(2) can impose a
-positive duty on a private person. The dissent's narrower position must
-not be attributed to Madlanga J's majority reasoning. -/
-structure DanielsJaftaDissentHorizontalEqualityPrinciple where
-  equalityRightAppliesVertically : Prop
-  equalityRightAppliesHorizontally : Prop
-  section9FourPrivateDutyIsNegative : Prop
-  privatePositiveDutyRejectedByDissent : Prop
-
-def DanielsJaftaDissentHorizontalEqualityPrinciple.capturesDissent
-    (p : DanielsJaftaDissentHorizontalEqualityPrinciple) : Prop :=
-  p.equalityRightAppliesVertically ∧
-  p.equalityRightAppliesHorizontally ∧
-  p.section9FourPrivateDutyIsNegative ∧
-  p.privatePositiveDutyRejectedByDissent
-
-theorem daniels_jafta_dissent_records_horizontal_negative_duty
-    (p : DanielsJaftaDissentHorizontalEqualityPrinciple)
-    (h : p.capturesDissent) :
-    p.equalityRightAppliesHorizontally ∧
-    p.section9FourPrivateDutyIsNegative ∧
-    p.privatePositiveDutyRejectedByDissent :=
-  ⟨h.2.1, h.2.2.1, h.2.2.2⟩
-
-/-- *Pillay* identifies the Equality Act as the legislation contemplated
-by section 9(4). A claim brought under that Act is determined within its
-statutory framework unless the Act itself is challenged. This record keeps
-the statutory cause of action distinct from a direct constitutional claim. -/
-structure PillayEqualityActRoute where
-  claimBroughtUnderEqualityAct : Prop
-  EqualityActItselfDirectlyChallenged : Prop
-  determinedWithinStatutoryFramework : Prop
-  ActGivesEffectToSection9Four : Prop
-
-def PillayEqualityActRoute.respectsStatutoryFramework
-    (r : PillayEqualityActRoute) : Prop :=
-  r.claimBroughtUnderEqualityAct ∧
-  (¬ r.EqualityActItselfDirectlyChallenged →
-    r.determinedWithinStatutoryFramework) ∧
-  r.ActGivesEffectToSection9Four
-
-theorem pillay_unchallenged_equality_act_claim_respects_statutory_framework
-    (r : PillayEqualityActRoute)
-    (hClaim : r.claimBroughtUnderEqualityAct)
-    (hWithinAct : r.determinedWithinStatutoryFramework)
-    (hAct : r.ActGivesEffectToSection9Four) :
-    r.respectsStatutoryFramework :=
-  ⟨hClaim, fun _ => hWithinAct, hAct⟩
-
-/-- Section 14 of the Equality Act supplies a statutory fairness framework
-that includes context, dignity, impact, disadvantage, systemic character,
-purpose, efficacy, less restrictive means and reasonable accommodation.
-This is deliberately not collapsed into the constitutional Harksen test. -/
-structure EqualityActSection14Assessment where
-  contextConsidered : Prop
-  dignityImpactConsidered : Prop
-  complainantImpactAndDisadvantageConsidered : Prop
-  systemicCharacterConsidered : Prop
-  purposeAndEfficacyConsidered : Prop
-  lessRestrictiveMeansConsidered : Prop
-  reasonableAccommodationConsidered : Prop
-
-def EqualityActSection14Assessment.hasRecordedStatutoryFactors
-    (a : EqualityActSection14Assessment) : Prop :=
-  a.contextConsidered ∧
-  a.dignityImpactConsidered ∧
-  a.complainantImpactAndDisadvantageConsidered ∧
-  a.systemicCharacterConsidered ∧
-  a.purposeAndEfficacyConsidered ∧
-  a.lessRestrictiveMeansConsidered ∧
-  a.reasonableAccommodationConsidered
-
-theorem equality_act_section14_assessment_keeps_statutory_factors_distinct
-    (a : EqualityActSection14Assessment)
-    (h : a.hasRecordedStatutoryFactors) :
-    a.contextConsidered ∧
-    a.dignityImpactConsidered ∧
-    a.complainantImpactAndDisadvantageConsidered ∧
-    a.systemicCharacterConsidered ∧
-    a.purposeAndEfficacyConsidered ∧
-    a.lessRestrictiveMeansConsidered ∧
-    a.reasonableAccommodationConsidered := h
-
-/-- Jafta J's majority judgment in *King NO v De Jager* records a
-caution, not a definitive holding, that unfair discrimination expressly
-prohibited by section 9(4) may not be capable of justification under
-section 36. The proposition remains an open interpretive issue. -/
-structure KingSection36Observation where
-  limitationMustBeInLawOfGeneralApplication : Prop
-  section9FourProhibitionConflictWithSection36Identified : Prop
-  courtExpressedDoubtRatherThanFinalHolding : Prop
-
-def KingSection36Observation.recordsCaution
-    (o : KingSection36Observation) : Prop :=
-  o.limitationMustBeInLawOfGeneralApplication ∧
-  o.section9FourProhibitionConflictWithSection36Identified ∧
-  o.courtExpressedDoubtRatherThanFinalHolding
-
-theorem king_section36_caution_preserves_nonfinal_status
-    (o : KingSection36Observation)
-    (h : o.recordsCaution) :
-    o.courtExpressedDoubtRatherThanFinalHolding :=
-  h.2.2
-
-/-- Jafta J's majority judgment in *King* [2021] ZACC 4, para 41,
-holds that the Equality Act does not codify the common-law public-policy
-standard or the limits of freedom of testation; a common-law route is not
-barred merely because the Act gives effect to section 9. -/
-structure KingJaftaMajorityCommonLawRoute where
-  EqualityActDoesNotCodifyCommonLawPublicPolicy : Prop
-  commonLawPublicPolicyRouteNotBarred : Prop
-  routeConcernsDevelopmentOrApplicationOfCommonLaw : Prop
-
-def KingJaftaMajorityCommonLawRoute.capturesMajorityReasoning
-    (r : KingJaftaMajorityCommonLawRoute) : Prop :=
-  r.EqualityActDoesNotCodifyCommonLawPublicPolicy ∧
-  r.commonLawPublicPolicyRouteNotBarred ∧
-  r.routeConcernsDevelopmentOrApplicationOfCommonLaw
-
-theorem king_jafta_majority_preserves_common_law_public_policy_route
-    (r : KingJaftaMajorityCommonLawRoute)
-    (h : r.capturesMajorityReasoning) :
-    r.commonLawPublicPolicyRouteNotBarred :=
-  h.2.1
-
-/-- Victor AJ's separate concurrence in *King*, paras 191–200, advances
-a distinct subsidiarity analysis: for private equality conduct, the
-Equality Act is the benchmark, and common-law development is available
-only if the legislation does not give effect to the right. This is kept
-separate from Jafta J's majority reasoning. -/
-structure KingVictorConcurrenceSubsidiarityRoute where
-  privateEqualityConduct : Prop
-  EqualityActIsBenchmark : Prop
-  ActNotChallenged : Prop
-  legislationGivesEffectToRight : Prop
-  constitutionalSubsidiarityPrecludesCircumvention : Prop
-
-def KingVictorConcurrenceSubsidiarityRoute.capturesConcurrence
-    (r : KingVictorConcurrenceSubsidiarityRoute) : Prop :=
-  r.privateEqualityConduct ∧
-  r.EqualityActIsBenchmark ∧
-  r.ActNotChallenged ∧
-  r.legislationGivesEffectToRight ∧
-  r.constitutionalSubsidiarityPrecludesCircumvention
-
-theorem king_victor_concurrence_records_equality_act_subsidiarity
-    (r : KingVictorConcurrenceSubsidiarityRoute)
-    (h : r.capturesConcurrence) :
-    r.EqualityActIsBenchmark ∧
-    r.constitutionalSubsidiarityPrecludesCircumvention :=
-  ⟨h.2.1, h.2.2.2.2⟩
-
-/-- Actor capacities are independent attributes, not mutually exclusive
-categories. In particular, the model does not decide by fiat whether a
-particular State entity also falls within "person" in section 9(4). That
-classification is an explicit legal input. Section 8(2) applicability is
-also recorded separately from the actor's natural/juristic classification. -/
-structure DiscriminationActor where
-  isStateActor : Bool
-  isNaturalPerson : Bool
-  isJuristicPerson : Bool
-  isPersonForSection9Four : Bool
-  section8TwoHorizontalApplicability : Prop
-
-inductive DiscriminationMode where
+/-- Section 9(3) and (4) expressly cover direct and indirect discrimination. -/
+inductive Section9DiscriminationMode where
   | direct
   | indirect
   deriving DecidableEq, Repr
 
-structure DiscriminationClaim where
-  actor : DiscriminationActor
-  mode : DiscriminationMode
-  ground : DiscriminationGround
-  discriminationOccurred : Prop
-  unfair : Prop
-
-/-- Sections 9(3)–(4) prohibit unfair discrimination, not a merely alleged
-or non-occurring act. State capacity and section 9(4) person status are
-independent inputs; both routes may apply to the same actor where the law
-supports both classifications. -/
-inductive DiscriminationProhibitionSource where
-  | section9Three
-  | section9Four
-  deriving DecidableEq, Repr
-
-def DiscriminationClaim.prohibitionSources
-    (d : DiscriminationClaim) : List DiscriminationProhibitionSource :=
-  (if d.actor.isStateActor then [.section9Three] else []) ++
-  (if d.actor.isPersonForSection9Four then [.section9Four] else [])
-
-def DiscriminationClaim.hasProhibitionSource (d : DiscriminationClaim) : Prop :=
-  d.prohibitionSources ≠ []
-
-/-- A generic discrimination claim is prohibited only where at least one
-constitutional prohibition route applies to its discriminator, and both
-discrimination and unfairness are established. A bare allegation cannot
-create a prohibition source. -/
-def DiscriminationClaim.prohibited (d : DiscriminationClaim) : Prop :=
-  d.hasProhibitionSource ∧ d.discriminationOccurred ∧ d.unfair
-
-theorem section9_three_state_prohibition_source
-    (d : DiscriminationClaim) (h : d.actor.isStateActor = true) :
-    DiscriminationProhibitionSource.section9Three ∈ d.prohibitionSources := by
-  simp [DiscriminationClaim.prohibitionSources, h]
-
-theorem section9_four_person_prohibition_source
-    (d : DiscriminationClaim) (h : d.actor.isPersonForSection9Four = true) :
-    DiscriminationProhibitionSource.section9Four ∈ d.prohibitionSources := by
-  simp [DiscriminationClaim.prohibitionSources, h]
-
-theorem section9_three_and_four_routes_can_overlap
-    (d : DiscriminationClaim)
-    (hState : d.actor.isStateActor = true)
-    (hPerson : d.actor.isPersonForSection9Four = true) :
-    d.prohibitionSources = [.section9Three, .section9Four] := by
-  simp [DiscriminationClaim.prohibitionSources, hState, hPerson]
-
-/-- LEGACY COARSE-GRAINED VIEW: this subsection-specific wrapper retains a
-claim-level `unfair` proposition. It does not scope unfairness to the same
-assessment that establishes discrimination in a multi-ground claim. Use
-`Section9IntegratedClaim` for ground-sensitive prohibition reasoning.
-
-Section 9(3) models the State's prohibition as applying to each person,
-to direct and indirect discrimination, and to one or more grounds. The
-ground list is deliberately open-ended: the constitutional list is
-illustrative, not exhaustive. -/
+/-- Section 9(3): the State may not unfairly discriminate directly or
+indirectly against anyone on one or more grounds. The unfairness and
+ground-qualification questions are inputs, not imported judicial tests. -/
 structure Section9ThreeStateClaim (Person : Type) where
-  affectedPerson : Person
+  target : Person
   grounds : List DiscriminationGround
-  atLeastOneGround : grounds ≠ []
-  groundAssessments : List HarksenGroundAssessment
-  assessmentsMatchGrounds :
-    groundAssessments.map HarksenGroundAssessment.ground = grounds
-  mode : DiscriminationMode
-  unfair : Prop
-
-/-- Discrimination is not an unconnected Boolean input: it must be
-established through at least one assessment of a pleaded ground. The exact
-assessment/ground list correspondence prevents an omitted or silently
-substituted ground. -/
-def Section9ThreeStateClaim.discriminationOccurred
-    {Person : Type} (d : Section9ThreeStateClaim Person) : Prop :=
-  ∃ assessment, assessment ∈ d.groundAssessments ∧
-    assessment.discriminationEstablished
+  mode : Section9DiscriminationMode
+  stateDiscriminatesAgainstTarget : Prop
+  discriminationOccurred : Prop
+  unfairDiscrimination : Prop
 
 def Section9ThreeStateClaim.prohibited
-    {Person : Type} (d : Section9ThreeStateClaim Person) : Prop :=
-  d.discriminationOccurred ∧ d.unfair
+    {Person : Type} (c : Section9ThreeStateClaim Person) : Prop :=
+  c.stateDiscriminatesAgainstTarget ∧
+  c.grounds ≠ [] ∧
+  c.discriminationOccurred ∧
+  c.unfairDiscrimination
 
-/-- "Against anyone" is represented by a claim supplied for every member
-of the person domain; the State may not unfairly discriminate in any such
-claim once discrimination and unfairness are established. -/
-structure Section9ThreeStateRule (Person : Type) where
-  claimAgainst : Person → Section9ThreeStateClaim Person
-  claimTargetsSubject : ∀ person, (claimAgainst person).affectedPerson = person
+theorem section9_3_state_prohibition_requires_state_discrimination
+    {Person : Type} (c : Section9ThreeStateClaim Person)
+    (h : c.prohibited) :
+    c.stateDiscriminatesAgainstTarget :=
+  h.1
 
-theorem section9_3_state_may_not_unfairly_discriminate
-    {Person : Type}
-    (rule : Section9ThreeStateRule Person)
-    (person : Person)
-    (hOccurred : (rule.claimAgainst person).discriminationOccurred)
-    (hUnfair : (rule.claimAgainst person).unfair) :
-    (rule.claimAgainst person).prohibited :=
-  ⟨hOccurred, hUnfair⟩
+theorem section9_3_state_prohibition_requires_one_or_more_grounds
+    {Person : Type} (c : Section9ThreeStateClaim Person)
+    (h : c.prohibited) :
+    c.grounds ≠ [] :=
+  h.2.1
 
-theorem section9_3_claim_has_at_least_one_ground
-    {Person : Type} (d : Section9ThreeStateClaim Person) :
-    d.grounds ≠ [] :=
-  d.atLeastOneGround
+theorem section9_3_state_prohibition_requires_unfair_discrimination
+    {Person : Type} (c : Section9ThreeStateClaim Person)
+    (h : c.prohibited) :
+    c.discriminationOccurred ∧ c.unfairDiscrimination :=
+  ⟨h.2.2.1, h.2.2.2⟩
 
-theorem section9_3_every_pleaded_ground_has_matching_assessment
-    {Person : Type} (d : Section9ThreeStateClaim Person)
-    (ground : DiscriminationGround) (hGround : ground ∈ d.grounds) :
-    ∃ assessment, assessment ∈ d.groundAssessments ∧
-      assessment.ground = ground := by
-  have hMap := d.assessmentsMatchGrounds
-  have hMem : ground ∈ d.groundAssessments.map HarksenGroundAssessment.ground := by
-    simpa [hMap] using hGround
-  exact List.mem_map.mp hMem
-
-theorem section9_3_discrimination_requires_assessed_ground
-    {Person : Type} (d : Section9ThreeStateClaim Person)
-    (hDiscrimination : d.discriminationOccurred) :
-    ∃ assessment, assessment ∈ d.groundAssessments ∧
-      assessment.discriminationEstablished :=
-  hDiscrimination
-
-theorem section9_3_direct_and_indirect_modes_are_exhaustive :
-    ∀ mode : DiscriminationMode,
-      mode = .direct ∨ mode = .indirect := by
-  intro mode
-  cases mode <;> simp
-
-theorem section9_3_direct_mode_is_representable :
-    ∃ mode : DiscriminationMode, mode = .direct := by
-  exact ⟨.direct, rfl⟩
-
-theorem section9_3_indirect_mode_is_representable :
-    ∃ mode : DiscriminationMode, mode = .indirect := by
-  exact ⟨.indirect, rfl⟩
-
-/-- An unlisted ground does not establish discrimination merely because
-the claimant labels it a ground: the Harksen dignity/comparable-seriousness
-threshold must be satisfied. -/
-theorem section9_3_unlisted_ground_without_qualifying_impact_not_discrimination :
-    ∃ assessment : HarksenGroundAssessment,
-      assessment.ground = .otherGround "unlisted attribute" ∧
-      assessment.differentiation ∧
-      ¬ assessment.unspecifiedGroundHasDignityOrComparableSeriousImpact ∧
-      ¬ assessment.discriminationEstablished := by
-  refine ⟨{
-    ground := .otherGround "unlisted attribute"
-    differentiation := True
-    unspecifiedGroundHasDignityOrComparableSeriousImpact := False
-  }, rfl, True.intro, ?_, ?_⟩
-  · exact fun h => h
-  · simp [HarksenGroundAssessment.discriminationEstablished]
-
-/-- LEGACY COARSE-GRAINED VIEW: this wrapper retains free-standing
-claim-level discrimination and unfairness propositions. It does not
-represent the Harksen assessment or the per-ground Section 9(5) presumption.
-Use the evidence-bearing `Section9ThreeGroundedClaim` / `Section9FourGroundedClaim` wrappers for clause-specific ground-sensitive prohibition reasoning.
-
-Section 9(4) applies to every person as discriminator and anyone as
-the affected target. Its grounds are one or more grounds within the
-section 9(3) framework; direct and indirect modes are both represented. -/
+/-- Section 9(4): no person may unfairly discriminate directly or
+indirectly against anyone on one or more grounds in subsection (3). -/
 structure Section9FourPersonClaim (Person : Type) where
   discriminator : Person
   target : Person
   grounds : List DiscriminationGround
-  atLeastOneGround : grounds ≠ []
-  mode : DiscriminationMode
+  mode : Section9DiscriminationMode
   discriminationOccurred : Prop
-  unfair : Prop
+  unfairDiscrimination : Prop
 
 def Section9FourPersonClaim.prohibited
-    {Person : Type} (d : Section9FourPersonClaim Person) : Prop :=
-  d.discriminationOccurred ∧ d.unfair
+    {Person : Type} (c : Section9FourPersonClaim Person) : Prop :=
+  c.grounds ≠ [] ∧ c.discriminationOccurred ∧ c.unfairDiscrimination
 
-/-- The rule ranges over every discriminator/target pair. The explicit
-party invariant prevents a claim supplied for one pair being silently
-reused as a claim about another pair. -/
-structure Section9FourPersonRule (Person : Type) where
-  claimBetween : Person → Person → Section9FourPersonClaim Person
-  claimPartiesMatch : ∀ discriminator target,
-    (claimBetween discriminator target).discriminator = discriminator ∧
-    (claimBetween discriminator target).target = target
+theorem section9_4_person_prohibition_requires_one_or_more_grounds
+    {Person : Type} (c : Section9FourPersonClaim Person)
+    (h : c.prohibited) :
+    c.grounds ≠ [] :=
+  h.1
 
-theorem section9_4_no_person_may_unfairly_discriminate
-    {Person : Type}
-    (rule : Section9FourPersonRule Person)
-    (discriminator target : Person)
-    (hOccurred :
-      (rule.claimBetween discriminator target).discriminationOccurred)
-    (hUnfair : (rule.claimBetween discriminator target).unfair) :
-    (rule.claimBetween discriminator target).prohibited :=
-  ⟨hOccurred, hUnfair⟩
+theorem section9_4_person_prohibition_requires_unfair_discrimination
+    {Person : Type} (c : Section9FourPersonClaim Person)
+    (h : c.prohibited) :
+    c.discriminationOccurred ∧ c.unfairDiscrimination :=
+  ⟨h.2.1, h.2.2⟩
 
-theorem section9_4_claim_has_at_least_one_ground
-    {Person : Type} (d : Section9FourPersonClaim Person) :
-    d.grounds ≠ [] :=
-  d.atLeastOneGround
-
-
-
-theorem section9_no_prohibition_without_prohibition_source
-    (d : DiscriminationClaim) (h : ¬ d.hasProhibitionSource) :
-    ¬ d.prohibited := by
-  intro hProhibited
-  exact h hProhibited.1
-
-/-- A concrete negative-consistency witness: even when discrimination and
-unfairness inputs are true, a claim whose actor has neither constitutional
-prohibition capacity is not classified as prohibited. -/
-theorem section9_claim_without_actor_route_is_not_prohibited :
-    ∃ d : DiscriminationClaim,
-      d.discriminationOccurred ∧ d.unfair ∧
-        ¬ d.hasProhibitionSource ∧ ¬ d.prohibited := by
-  refine ⟨{
-    actor := {
-      isStateActor := false
-      isNaturalPerson := false
-      isJuristicPerson := false
-      isPersonForSection9Four := false
-      section8TwoHorizontalApplicability := False
-    }
-    mode := .direct
-    ground := .otherGround "unclassified actor"
-    discriminationOccurred := True
-    unfair := True
-  }, ?_⟩
-  simp [DiscriminationClaim.hasProhibitionSource,
-    DiscriminationClaim.prohibitionSources, DiscriminationClaim.prohibited]
-
-theorem section9_no_prohibition_without_discrimination
-    (d : DiscriminationClaim) (h : ¬ d.discriminationOccurred) :
-    ¬ d.prohibited := by
-  intro hProhibited
-  exact h hProhibited.2.1
-
-theorem section9_no_prohibition_without_unfairness
-    (d : DiscriminationClaim) (h : ¬ d.unfair) :
-    ¬ d.prohibited := by
-  intro hProhibited
-  exact h hProhibited.2.2
-
-/-- Section 9(5): listed-ground discrimination is presumed unfair unless
-fairness is established. -/
-structure ListedGroundDiscrimination where
-  ground : EqualityGround
-  discriminationOccurred : Prop
-  fairnessEstablished : Prop
-
-def ListedGroundDiscrimination.presumedUnfair
-    (d : ListedGroundDiscrimination) : Prop :=
-  d.discriminationOccurred ∧ ¬ d.fairnessEstablished
-
-
-/-- Convert a listed-ground section 9(5) assessment into the corresponding
-section 9(3) or 9(4) claim. The rebuttable presumption is carried into the
-unfairness premise; the actor still determines the prohibition source. -/
-def ListedGroundDiscrimination.toClaim
-    (d : ListedGroundDiscrimination)
-    (actor : DiscriminationActor)
-    (mode : DiscriminationMode) : DiscriminationClaim :=
-  { actor := actor
-    mode := mode
-    ground := .listed d.ground
-    discriminationOccurred := d.discriminationOccurred
-    unfair := d.presumedUnfair }
-
-/-- A listed-ground claim is prohibited in the model when discrimination
-occurred and the presumption of unfairness has not been rebutted. -/
-theorem section9_five_listed_ground_presumption_flows_into_claim
-    (d : ListedGroundDiscrimination)
-    (actor : DiscriminationActor)
-    (mode : DiscriminationMode)
-    (hSource : (d.toClaim actor mode).hasProhibitionSource) :
-    (d.toClaim actor mode).prohibited ↔ d.presumedUnfair := by
-  constructor
-  · intro h
-    exact h.2.2
-  · intro h
-    exact ⟨hSource, h.1, h⟩
-
-/-- Section 9(5) applies to discrimination on one or more subsection
-(3) grounds. This set-level record prevents the single-ground adapter above
-from being mistaken for the full cardinality of the constitutional rule.
-The ground type itself restricts every member to the subsection (3) list. -/
-structure Section9FiveListedGroundDiscrimination where
+/-- Section 9(5): discrimination on one or more subsection (3) listed
+grounds is presumed unfair unless fairness is established. -/
+structure Section9FiveListedGroundAssessment where
   grounds : List EqualityGround
-  atLeastOneListedGround : grounds ≠ []
   discriminationOccurred : Prop
   fairnessEstablished : Prop
 
-/-- The section 9(5) presumption attaches to the discrimination event
-where at least one listed ground is present, and is rebutted when fairness
-is established. -/
-def Section9FiveListedGroundDiscrimination.presumedUnfair
-    (d : Section9FiveListedGroundDiscrimination) : Prop :=
-  d.discriminationOccurred ∧ ¬ d.fairnessEstablished
+def Section9FiveListedGroundAssessment.presumptionApplies
+    (a : Section9FiveListedGroundAssessment) : Prop :=
+  a.grounds ≠ [] ∧ a.discriminationOccurred
 
-theorem section9_5_claim_has_one_or_more_listed_grounds
-    (d : Section9FiveListedGroundDiscrimination) :
-    d.grounds ≠ [] :=
-  d.atLeastOneListedGround
+def Section9FiveListedGroundAssessment.unfairnessPresumed
+    (a : Section9FiveListedGroundAssessment) : Prop :=
+  a.presumptionApplies ∧ ¬ a.fairnessEstablished
 
-theorem section9_5_presumption_requires_discrimination
-    (d : Section9FiveListedGroundDiscrimination)
-    (hNoDiscrimination : ¬ d.discriminationOccurred) :
-    ¬ d.presumedUnfair := by
-  intro h
-  exact hNoDiscrimination h.1
+theorem section9_5_presumption_requires_listed_ground_discrimination
+    (a : Section9FiveListedGroundAssessment)
+    (h : a.presumptionApplies) :
+    a.grounds ≠ [] ∧ a.discriminationOccurred :=
+  h
 
 theorem section9_5_established_fairness_rebuts_presumption
-    (d : Section9FiveListedGroundDiscrimination)
-    (hFair : d.fairnessEstablished) :
-    ¬ d.presumedUnfair := by
+    (a : Section9FiveListedGroundAssessment)
+    (hFair : a.fairnessEstablished) :
+    ¬ a.unfairnessPresumed := by
   intro h
   exact h.2 hFair
 
-theorem section9_5_unfairness_presumed_until_fairness_established
-    (d : Section9FiveListedGroundDiscrimination)
-    (hOccurred : d.discriminationOccurred)
-    (hNotEstablishedFair : ¬ d.fairnessEstablished) :
-    d.presumedUnfair :=
-  ⟨hOccurred, hNotEstablishedFair⟩
-
-/--
-A ground-scoped Section 9(5) assessment. The discrimination predicate is
-not independently supplied: it is derived from the matching Harksen
-assessment. Fairness is assessed separately and is scoped to this same
-listed ground.
--/
-structure Section9FiveGroundAssessment where
-  ground : EqualityGround
-  harksenAssessment : HarksenGroundAssessment
-  assessmentMatchesGround :
-    harksenAssessment.ground = .listed ground
-  fairnessEstablished : Prop
-
-def Section9FiveGroundAssessment.discriminationEstablished
-    (a : Section9FiveGroundAssessment) : Prop :=
-  a.harksenAssessment.discriminationEstablished
-
-/--
-The multi-ground Section 9(5) model preserves one assessment per pleaded
-listed ground. It neither accepts a free-standing discrimination Boolean
-nor permits a fairness finding on one ground to rebut the presumption on
-another ground.
--/
-structure Section9FiveGroundClaim where
-  grounds : List EqualityGround
-  atLeastOneListedGround : grounds ≠ []
-  groundAssessments : List Section9FiveGroundAssessment
-  assessmentsMatchGrounds :
-    groundAssessments.map Section9FiveGroundAssessment.ground = grounds
-
-def Section9FiveGroundClaim.discriminationOn
-    (d : Section9FiveGroundClaim) (ground : EqualityGround) : Prop :=
-  ∃ assessment, assessment ∈ d.groundAssessments ∧
-    assessment.ground = ground ∧ assessment.discriminationEstablished
-
-def Section9FiveGroundClaim.presumedUnfairOn
-    (d : Section9FiveGroundClaim) (ground : EqualityGround) : Prop :=
-  ∃ assessment, assessment ∈ d.groundAssessments ∧
-    assessment.ground = ground ∧
-    assessment.discriminationEstablished ∧
-    ¬ assessment.fairnessEstablished
-
-def Section9FiveGroundClaim.presumedUnfair
-    (d : Section9FiveGroundClaim) : Prop :=
-  ∃ ground, ground ∈ d.grounds ∧ d.presumedUnfairOn ground
-
-theorem section9_5_each_pleaded_ground_has_matching_assessment
-    (d : Section9FiveGroundClaim) (ground : EqualityGround)
-    (hGround : ground ∈ d.grounds) :
-    ∃ assessment, assessment ∈ d.groundAssessments ∧
-      assessment.ground = ground := by
-  have hMap := d.assessmentsMatchGrounds
-  have hMem : ground ∈
-      d.groundAssessments.map Section9FiveGroundAssessment.ground := by
-    simpa [hMap] using hGround
-  exact List.mem_map.mp hMem
-
-theorem section9_5_presumption_requires_same_ground_discrimination
-    (d : Section9FiveGroundClaim) (ground : EqualityGround)
-    (h : d.presumedUnfairOn ground) :
-    d.discriminationOn ground := by
-  rcases h with ⟨assessment, hMember, hGround, hDiscrimination, _⟩
-  exact ⟨assessment, hMember, hGround, hDiscrimination⟩
-
-theorem section9_5_fairness_rebuts_only_its_own_ground
-    (d : Section9FiveGroundClaim) (ground : EqualityGround)
-    (hFair : ∀ assessment, assessment ∈ d.groundAssessments →
-      assessment.ground = ground → assessment.fairnessEstablished) :
-    ¬ d.presumedUnfairOn ground := by
-  rintro ⟨assessment, hMember, hGround, _hDiscrimination, hNotFair⟩
-  exact hNotFair (hFair assessment hMember hGround)
-
-theorem section9_5_fairness_on_one_ground_does_not_transfer_to_another
-    (first second : Section9FiveGroundAssessment)
-    (hDistinct : first.ground ≠ second.ground)
-    (hFirstFair : first.fairnessEstablished)
-    (hSecondDiscrimination : second.discriminationEstablished)
-    (hSecondNotFair : ¬ second.fairnessEstablished) :
-    first.fairnessEstablished ∧
-    second.ground ≠ first.ground ∧
-    second.discriminationEstablished ∧
-    ¬ second.fairnessEstablished := by
-  exact ⟨hFirstFair, Ne.symm hDistinct, hSecondDiscrimination,
-    hSecondNotFair⟩
-
-/--
-LEGACY COARSE-GRAINED COMPATIBILITY ASSESSMENT. This intermediate model
-predates the evidence-bearing Harksen integration below. Listed grounds use
-the Section 9(5) fairness presumption; an unlisted ground retains a free-
-standing claimant-borne unfairness proposition. It is retained for its
-historical theorem anchors, not as the canonical clause-wrapper path.
--/
-structure Section9IntegratedGroundAssessment where
-  harksenAssessment : HarksenGroundAssessment
-  fairnessEstablished : Prop
-  unlistedGroundUnfairnessEstablished : Prop
-
-def Section9IntegratedGroundAssessment.ground
-    (a : Section9IntegratedGroundAssessment) : DiscriminationGround :=
-  a.harksenAssessment.ground
-
-def Section9IntegratedGroundAssessment.discriminationEstablished
-    (a : Section9IntegratedGroundAssessment) : Prop :=
-  a.harksenAssessment.discriminationEstablished
-
-def Section9IntegratedGroundAssessment.unfairnessEstablished
-    (a : Section9IntegratedGroundAssessment) : Prop :=
-  match a.ground with
-  | .listed _ =>
-      a.discriminationEstablished ∧ ¬ a.fairnessEstablished
-  | .otherGround _ =>
-      a.discriminationEstablished ∧ a.unlistedGroundUnfairnessEstablished
-
-/-- LEGACY COARSE-GRAINED COMPATIBILITY CLAIM. A single constitutional claim
-can carry multiple independent grounds, but this representation does not
-carry the evidence-bearing unlisted-ground Harksen assessment. The canonical
-clause-specific wrappers use Section9EvidenceActorBoundClaim. -/
-structure Section9IntegratedClaim (Person : Type) where
-  discriminator : Person
-  affectedPerson : Person
-  actor : DiscriminationActor
-  mode : DiscriminationMode
-  groundAssessments : List Section9IntegratedGroundAssessment
-  atLeastOneGround : groundAssessments ≠ []
-
-def Section9IntegratedClaim.hasStateProhibitionRoute
-    {Person : Type} (d : Section9IntegratedClaim Person) : Prop :=
-  d.actor.isStateActor = true
-
-def Section9IntegratedClaim.hasSection9FourProhibitionRoute
-    {Person : Type} (d : Section9IntegratedClaim Person) : Prop :=
-  d.actor.isPersonForSection9Four = true
-
-def Section9IntegratedClaim.hasApplicableProhibitionRoute
-    {Person : Type} (d : Section9IntegratedClaim Person) : Prop :=
-  d.hasStateProhibitionRoute ∨ d.hasSection9FourProhibitionRoute
-
-def Section9IntegratedClaim.prohibited
-    {Person : Type} (d : Section9IntegratedClaim Person) : Prop :=
-  d.hasApplicableProhibitionRoute ∧
-    ∃ assessment, assessment ∈ d.groundAssessments ∧
-      assessment.discriminationEstablished ∧
-      assessment.unfairnessEstablished
-
-theorem section9_integrated_listed_ground_uses_section9_five_presumption
-    (a : Section9IntegratedGroundAssessment)
-    (ground : EqualityGround)
-    (hGround : a.ground = .listed ground) :
-    a.unfairnessEstablished ↔
-      a.discriminationEstablished ∧ ¬ a.fairnessEstablished := by
-  simp [Section9IntegratedGroundAssessment.unfairnessEstablished, hGround]
-
-theorem section9_integrated_unlisted_ground_keeps_claimant_burden
-    (a : Section9IntegratedGroundAssessment)
-    (description : String)
-    (hGround : a.ground = .otherGround description) :
-    a.unfairnessEstablished ↔
-      a.discriminationEstablished ∧
-      a.unlistedGroundUnfairnessEstablished := by
-  simp [Section9IntegratedGroundAssessment.unfairnessEstablished, hGround]
-
-theorem section9_integrated_unlisted_ground_not_rebutted_by_listed_fairness
-    (a : Section9IntegratedGroundAssessment)
-    (description : String)
-    (hGround : a.ground = .otherGround description)
-    (hDiscrimination : a.discriminationEstablished)
-    (hClaimantBurden : a.unlistedGroundUnfairnessEstablished) :
-    a.unfairnessEstablished := by
-  rw [section9_integrated_unlisted_ground_keeps_claimant_burden
-    a description hGround]
-  exact ⟨hDiscrimination, hClaimantBurden⟩
-
-theorem section9_integrated_listed_ground_fairness_defeats_presumption
-    (a : Section9IntegratedGroundAssessment)
-    (ground : EqualityGround)
-    (hGround : a.ground = .listed ground)
-    (hFair : a.fairnessEstablished) :
-    ¬ a.unfairnessEstablished := by
-  rw [section9_integrated_listed_ground_uses_section9_five_presumption
-    a ground hGround]
-  exact fun h => h.2 hFair
-
-theorem section9_integrated_state_and_person_routes_can_overlap
-    {Person : Type} (d : Section9IntegratedClaim Person)
-    (hState : d.actor.isStateActor = true)
-    (hPerson : d.actor.isPersonForSection9Four = true) :
-    d.hasStateProhibitionRoute ∧ d.hasSection9FourProhibitionRoute := by
-  exact ⟨hState, hPerson⟩
-
-theorem section9_integrated_claim_requires_actor_route
-    {Person : Type} (d : Section9IntegratedClaim Person)
-    (hNoState : d.actor.isStateActor = false)
-    (hNoPerson : d.actor.isPersonForSection9Four = false) :
-    ¬ d.prohibited := by
-  intro h
-  rcases h.1 with hState | hPerson
-  · have hFalseTrue : false = true := hNoState.symm.trans hState
-    cases hFalseTrue
-  · have hFalseTrue : false = true := hNoPerson.symm.trans hPerson
-    cases hFalseTrue
-
-theorem section9_integrated_prohibition_preserves_ground_specific_unfairness
-    {Person : Type} (d : Section9IntegratedClaim Person)
-    (h : d.prohibited) :
-    ∃ assessment, assessment ∈ d.groundAssessments ∧
-      assessment.discriminationEstablished ∧
-      assessment.unfairnessEstablished :=
-  h.2
-
-/-- Section 9(4) requires national legislation to be enacted for the
-purpose of preventing or prohibiting unfair discrimination. This record
-represents enactment and the legislation's constitutional purpose; it does
-not assert that discrimination is in fact prevented or that the legislation
-is adequate, effective or properly implemented. -/
+/-- Section 9(4) requires national legislation for the purpose of
+preventing or prohibiting unfair discrimination. This models only that
+constitutional enactment duty; it does not model any such legislation. -/
 structure EqualityLegislationDuty where
   nationalLegislationEnacted : Prop
   legislationIsDirectedToPreventOrProhibitUnfairDiscrimination : Prop
@@ -5161,307 +4254,13 @@ theorem section9_listed_ground_catalogue_has_sixteen_entries :
   rfl
 
 
-/-! ## Section 9: actor-bound, clause-specific grounded claims
+/-! ## Section 9 — source-only boundary
 
-The generic integrated claim above carries an actor classification alongside
-a discriminator value, but does not itself prove that the classification
-belongs to that discriminator. The following refinement binds the
-classification function to the discriminator identity. Clause-specific
-wrappers then require the relevant statutory route rather than accepting a
-disjunction of routes.
+Actor-specific and fact-specific claims are not assigned additional tests
+from judicial decisions. The section 9 structures above expose the
+constitutional text's State/person routes, direct/indirect modes, grounds,
+unfairness input and listed-ground presumption without importing case law.
 -/
-
-/--
-Canonical evidence-bearing ground assessment for the actor-bound Section 9
-claim path. Listed grounds retain the section 9(5) presumption route.
-Unlisted grounds require a Harksen assessment and a claimant-borne impact /
-unfairness record tied to that exact assessment. The earlier
-Section9IntegratedGroundAssessment remains as a coarse-grained compatibility
-representation; the clause-specific wrappers below use this evidence-bearing
-type.
--/
-structure Section9EvidenceGroundAssessment where
-  harksenAssessment : HarksenGroundAssessment
-  fairnessEstablished : Prop
-  unlistedGroundAssessment :
-    Option HarksenUnspecifiedGroundIntegratedAssessment
-  unlistedAssessmentMatchesGround :
-    ∀ evidence, unlistedGroundAssessment = some evidence →
-      evidence.groundAssessment = harksenAssessment
-
-def Section9EvidenceGroundAssessment.ground
-    (a : Section9EvidenceGroundAssessment) : DiscriminationGround :=
-  a.harksenAssessment.ground
-
-def Section9EvidenceGroundAssessment.discriminationEstablished
-    (a : Section9EvidenceGroundAssessment) : Prop :=
-  a.harksenAssessment.discriminationEstablished
-
-def Section9EvidenceGroundAssessment.unfairnessEstablished
-    (a : Section9EvidenceGroundAssessment) : Prop :=
-  match a.ground with
-  | .listed _ =>
-      a.discriminationEstablished ∧ ¬ a.fairnessEstablished
-  | .otherGround _ =>
-      ∃ evidence, a.unlistedGroundAssessment = some evidence ∧
-        evidence.groundAssessment = a.harksenAssessment ∧
-        evidence.supportsUnfairDiscrimination
-
-theorem section9_evidence_unlisted_requires_same_harksen_assessment
-    (a : Section9EvidenceGroundAssessment)
-    (description : String)
-    (hGround : a.ground = .otherGround description)
-    (hUnfair : a.unfairnessEstablished) :
-    ∃ evidence,
-      a.unlistedGroundAssessment = some evidence ∧
-      evidence.groundAssessment = a.harksenAssessment ∧
-      evidence.supportsUnfairDiscrimination := by
-  change a.harksenAssessment.ground = .otherGround description at hGround
-  unfold Section9EvidenceGroundAssessment.unfairnessEstablished
-    Section9EvidenceGroundAssessment.ground at hUnfair
-  rw [hGround] at hUnfair
-  exact hUnfair
-
-theorem section9_evidence_unlisted_requires_claimant_borne_unfairness
-    (a : Section9EvidenceGroundAssessment)
-    (description : String)
-    (hGround : a.ground = .otherGround description)
-    (hUnfair : a.unfairnessEstablished) :
-    ∃ evidence : HarksenUnspecifiedGroundIntegratedAssessment,
-      evidence.unfairnessAssessment.impactOnComplainantAndOthersConsidered ∧
-      evidence.unfairnessAssessment.complainantEstablishesUnfairness := by
-  obtain ⟨evidence, _hPresent, _hSame, hSupports⟩ :=
-    section9_evidence_unlisted_requires_same_harksen_assessment
-      a description hGround hUnfair
-  exact ⟨evidence, hSupports.2.1, hSupports.2.2⟩
-
-theorem section9_evidence_listed_fairness_rebuts_presumption
-    (a : Section9EvidenceGroundAssessment)
-    (ground : EqualityGround)
-    (hGround : a.ground = .listed ground)
-    (hFair : a.fairnessEstablished) :
-    ¬ a.unfairnessEstablished := by
-  change a.harksenAssessment.ground = .listed ground at hGround
-  unfold Section9EvidenceGroundAssessment.unfairnessEstablished
-    Section9EvidenceGroundAssessment.ground
-  rw [hGround]
-  exact fun h => h.2 hFair
-
-theorem section9_evidence_unlisted_without_assessment_not_unfair
-    (a : Section9EvidenceGroundAssessment)
-    (description : String)
-    (hGround : a.ground = .otherGround description)
-    (hNoEvidence : a.unlistedGroundAssessment = none) :
-    ¬ a.unfairnessEstablished := by
-  change a.harksenAssessment.ground = .otherGround description at hGround
-  unfold Section9EvidenceGroundAssessment.unfairnessEstablished
-    Section9EvidenceGroundAssessment.ground
-  rw [hGround]
-  simp [hNoEvidence]
-
-/-- Evidence-bearing actor-bound Section 9 claim used by the clause-specific
-Section 9(3) and 9(4) wrappers. The discriminator classification is explicit,
-and each ground's unfairness route is derived from its own evidence-bearing
-assessment. Section 8(2) remains a separate horizontal-applicability question.
--/
-theorem harksen_unlisted_missing_impact_consideration_blocks_unfairness
-    (a : HarksenUnspecifiedGroundIntegratedAssessment)
-    (hNoImpact :
-      ¬ a.unfairnessAssessment.impactOnComplainantAndOthersConsidered) :
-    ¬ a.supportsUnfairDiscrimination := by
-  exact fun h => hNoImpact h.2.1
-
-theorem harksen_unlisted_missing_claimant_finding_blocks_unfairness
-    (a : HarksenUnspecifiedGroundIntegratedAssessment)
-    (hNoClaimantFinding :
-      ¬ a.unfairnessAssessment.complainantEstablishesUnfairness) :
-    ¬ a.supportsUnfairDiscrimination := by
-  exact fun h => hNoClaimantFinding h.2.2
-
-structure Section9EvidenceActorBoundClaim (Person : Type) where
-  discriminator : Person
-  affectedPerson : Person
-  discriminatorActor : DiscriminationActor
-  mode : DiscriminationMode
-  groundAssessments : List Section9EvidenceGroundAssessment
-  atLeastOneGround : groundAssessments ≠ []
-
-def Section9EvidenceActorBoundClaim.hasStateRoute
-    {Person : Type} (d : Section9EvidenceActorBoundClaim Person) : Prop :=
-  d.discriminatorActor.isStateActor = true
-
-def Section9EvidenceActorBoundClaim.hasSection9FourPersonRoute
-    {Person : Type} (d : Section9EvidenceActorBoundClaim Person) : Prop :=
-  d.discriminatorActor.isPersonForSection9Four = true
-
-def Section9EvidenceActorBoundClaim.hasSection8TwoApplicableExtent
-    {Person : Type} (d : Section9EvidenceActorBoundClaim Person) : Prop :=
-  d.discriminatorActor.section8TwoHorizontalApplicability
-
-/-- Fairness established on a distinct ground is compatible with an
-unfairness finding on this ground. The per-ground assessment records remain
-independent; this theorem does not transfer either finding between grounds. -/
-theorem section9_evidence_other_ground_fairness_is_independent
-    (a b : Section9EvidenceGroundAssessment)
-    (_hDistinct : a.ground ≠ b.ground)
-    (hUnfairA : a.unfairnessEstablished)
-    (hFairB : b.fairnessEstablished) :
-    a.unfairnessEstablished ∧ b.fairnessEstablished := by
-  exact ⟨hUnfairA, hFairB⟩
-
-def Section9EvidenceActorBoundClaim.hasGroundSpecificUnfairDiscrimination
-    {Person : Type} (d : Section9EvidenceActorBoundClaim Person) : Prop :=
-  ∃ assessment, assessment ∈ d.groundAssessments ∧
-    assessment.discriminationEstablished ∧ assessment.unfairnessEstablished
-
-def Section9EvidenceActorBoundClaim.prohibitedOnStateRoute
-    {Person : Type} (d : Section9EvidenceActorBoundClaim Person) : Prop :=
-  d.hasStateRoute ∧ d.hasGroundSpecificUnfairDiscrimination
-
-def Section9EvidenceActorBoundClaim.prohibitedOnPersonRoute
-    {Person : Type} (d : Section9EvidenceActorBoundClaim Person) : Prop :=
-  d.hasSection9FourPersonRoute ∧ d.hasGroundSpecificUnfairDiscrimination
-
-def Section9EvidenceActorBoundClaim.enforceableOnPersonRoute
-    {Person : Type} (d : Section9EvidenceActorBoundClaim Person) : Prop :=
-  d.prohibitedOnPersonRoute ∧ d.hasSection8TwoApplicableExtent
-
-theorem section9_evidence_claim_no_state_route_no_state_prohibition
-    {Person : Type} (d : Section9EvidenceActorBoundClaim Person)
-    (hNoState : d.discriminatorActor.isStateActor = false) :
-    ¬ d.prohibitedOnStateRoute := by
-  intro h
-  have hFalseTrue : false = true := hNoState.symm.trans h.1
-  cases hFalseTrue
-
-theorem section9_evidence_claim_person_route_requires_section8_two_extent
-    {Person : Type} (d : Section9EvidenceActorBoundClaim Person)
-    (hNoExtent : ¬ d.hasSection8TwoApplicableExtent) :
-    ¬ d.enforceableOnPersonRoute := by
-  intro h
-  exact hNoExtent h.2
-
-/-- Ground-scoped view: a claim can establish unfair discrimination on
-a named ground only through an assessment for that same ground. -/
-def Section9EvidenceActorBoundClaim.hasUnfairDiscriminationOnGround
-    {Person : Type} (d : Section9EvidenceActorBoundClaim Person)
-    (ground : DiscriminationGround) : Prop :=
-  ∃ assessment, assessment ∈ d.groundAssessments ∧
-    assessment.ground = ground ∧
-    assessment.discriminationEstablished ∧ assessment.unfairnessEstablished
-
-theorem section9_evidence_claim_ground_specificity
-    {Person : Type} (d : Section9EvidenceActorBoundClaim Person) :
-    d.hasGroundSpecificUnfairDiscrimination ↔
-      ∃ ground, d.hasUnfairDiscriminationOnGround ground := by
-  constructor
-  · rintro ⟨assessment, hMem, hDisc, hUnfair⟩
-    exact ⟨assessment.ground, assessment, hMem, rfl, hDisc, hUnfair⟩
-  · rintro ⟨ground, assessment, hMem, _hGround, hDisc, hUnfair⟩
-    exact ⟨assessment, hMem, hDisc, hUnfair⟩
-
-/-- Evidence-bearing clause-specific Section 9(3) claim. The discriminator's own actor
-classification must establish State capacity. -/
-structure Section9ThreeGroundedClaim (Person : Type) where
-  claim : Section9EvidenceActorBoundClaim Person
-  stateRouteEstablished : claim.hasStateRoute
-
-def Section9ThreeGroundedClaim.prohibited
-    {Person : Type} (d : Section9ThreeGroundedClaim Person) : Prop :=
-  d.claim.prohibitedOnStateRoute
-
-theorem section9_3_grounded_claim_uses_discriminator_actor
-    {Person : Type} (d : Section9ThreeGroundedClaim Person) :
-    d.claim.discriminatorActor.isStateActor = true :=
-  d.stateRouteEstablished
-
-theorem section9_3_grounded_prohibition_requires_ground_specific_unfair_discrimination
-    {Person : Type} (d : Section9ThreeGroundedClaim Person)
-    (h : d.prohibited) :
-    d.claim.hasGroundSpecificUnfairDiscrimination :=
-  h.2
-
-/-- Evidence-bearing clause-specific Section 9(4) claim. The discriminator's own actor
-classification must establish person status for subsection (4). -/
-structure Section9FourGroundedClaim (Person : Type) where
-  claim : Section9EvidenceActorBoundClaim Person
-  personRouteEstablished : claim.hasSection9FourPersonRoute
-
-def Section9FourGroundedClaim.prohibited
-    {Person : Type} (d : Section9FourGroundedClaim Person) : Prop :=
-  d.claim.prohibitedOnPersonRoute
-
-theorem section9_4_grounded_claim_uses_discriminator_actor
-    {Person : Type} (d : Section9FourGroundedClaim Person) :
-    d.claim.discriminatorActor.isPersonForSection9Four = true :=
-  d.personRouteEstablished
-
-theorem section9_4_grounded_prohibition_requires_ground_specific_unfair_discrimination
-    {Person : Type} (d : Section9FourGroundedClaim Person)
-    (h : d.prohibited) :
-    d.claim.hasGroundSpecificUnfairDiscrimination :=
-  h.2
-
-theorem section9_3_evidence_wrapper_requires_state_route
-    {Person : Type} (d : Section9ThreeGroundedClaim Person)
-    (h : d.prohibited) : d.claim.hasStateRoute :=
-  h.1
-
-theorem section9_4_evidence_wrapper_requires_person_route
-    {Person : Type} (d : Section9FourGroundedClaim Person)
-    (h : d.prohibited) : d.claim.hasSection9FourPersonRoute :=
-  h.1
-
-theorem section9_grounded_routes_remain_independent
-    {Person : Type} (d : Section9EvidenceActorBoundClaim Person)
-    (hState : d.hasStateRoute)
-    (hPerson : d.hasSection9FourPersonRoute) :
-    d.prohibitedOnStateRoute ∧ d.prohibitedOnPersonRoute ↔
-      d.hasGroundSpecificUnfairDiscrimination := by
-  constructor
-  · intro h
-    exact h.1.2
-  · intro h
-    exact ⟨⟨hState, h⟩, ⟨hPerson, h⟩⟩
-
-theorem section9_grounded_no_state_route_no_section9_three_prohibition
-    {Person : Type} (d : Section9EvidenceActorBoundClaim Person)
-    (hNoState : d.discriminatorActor.isStateActor = false) :
-    ¬ d.prohibitedOnStateRoute := by
-  intro h
-  have hFalseTrue : false = true := hNoState.symm.trans h.1
-  cases hFalseTrue
-
-theorem section9_grounded_no_person_route_no_section9_four_prohibition
-    {Person : Type} (d : Section9EvidenceActorBoundClaim Person)
-    (hNoPerson : d.discriminatorActor.isPersonForSection9Four = false) :
-    ¬ d.prohibitedOnPersonRoute := by
-  intro h
-  have hFalseTrue : false = true := hNoPerson.symm.trans h.1
-  cases hFalseTrue
-
-
-/-- Person status alone does not establish section 8(2) applicability. -/
-theorem section9_four_person_status_does_not_entail_section8_two_applicability
-    {Person : Type} (d : Section9EvidenceActorBoundClaim Person)
-    (_hPerson : d.hasSection9FourPersonRoute)
-    (hNotApplicable : ¬ d.hasSection8TwoApplicableExtent) :
-    ¬ d.enforceableOnPersonRoute := by
-  intro h
-  exact hNotApplicable h.2
-
-/-- The model keeps the section 9(4) prohibition route available as a
-separate proposition even where section 8(2) applicability is unresolved. -/
-theorem section9_four_prohibition_route_is_distinct_from_section8_two_extent
-    {Person : Type} (d : Section9EvidenceActorBoundClaim Person) :
-    d.prohibitedOnPersonRoute →
-      (d.enforceableOnPersonRoute ↔ d.hasSection8TwoApplicableExtent) := by
-  intro hProhibited
-  constructor
-  · exact fun h => h.2
-  · exact fun hApplicable => ⟨hProhibited, hApplicable⟩
-
-
 
 /-! ## Section 17: assembly, demonstration, picket and petition
 
