@@ -4913,3 +4913,344 @@ theorem section16_2_three_constitutional_exclusions
     ¬ r.propagandaForWar e ∧ ¬ r.incitementOfImminentViolence e ∧
     ¬ (r.advocacyOfHatredOnListedGrounds e → r.constitutesIncitementToCauseHarm e) :=
   r.excludedFromSection16_1Right e
+
+
+/-! ## Sections 23–28: labour, environmental, property and social rights
+
+These models preserve the express constitutional holders, conditions and
+qualifications. External circumstances remain inputs; statutory references
+are opaque constitutional conditions, not invitations to model other Acts.
+-/
+
+/-- Section 23: distinct holders and enumerated labour-relations rights. -/
+structure Section23LabourRelations
+    (Person Union EmployersOrganisation Federation : Type) where
+  isWorker : Person → Prop
+  isEmployer : Person → Prop
+  isTradeUnion : Union → Prop
+  isEmployersOrganisation : EmployersOrganisation → Prop
+  fairLabourPractices : Person → Prop
+  formOrJoinTradeUnion : Person → Union → Prop
+  participateInTradeUnionActivities : Person → Union → Prop
+  strike : Person → Prop
+  formOrJoinEmployersOrganisation : Person → EmployersOrganisation → Prop
+  participateInEmployersOrganisationActivities : Person → EmployersOrganisation → Prop
+  determineUnionAdministrationProgrammesActivities : Union → Prop
+  organiseUnion : Union → Prop
+  formOrJoinFederation : Union → Federation → Prop
+  unionCollectiveBargaining : Union → Prop
+  organisationCollectiveBargaining : EmployersOrganisation → Prop
+  employerCollectiveBargaining : Person → Prop
+  everyoneHasFairLabourPractices : ∀ p, fairLabourPractices p
+  everyWorkerHasThreeRights : ∀ p, isWorker p →
+    (∃ u, formOrJoinTradeUnion p u) ∧
+    (∃ u, participateInTradeUnionActivities p u) ∧ strike p
+  everyEmployerHasTwoRights : ∀ p, isEmployer p →
+    (∃ o, formOrJoinEmployersOrganisation p o) ∧
+    (∃ o, participateInEmployersOrganisationActivities p o)
+  everyTradeUnionHasThreeRights : ∀ u, isTradeUnion u →
+    determineUnionAdministrationProgrammesActivities u ∧ organiseUnion u ∧
+    (∃ f, formOrJoinFederation u f)
+  everyNamedCollectiveBargainingHolderHasRight :
+    (∀ u, isTradeUnion u → unionCollectiveBargaining u) ∧
+    (∀ o, isEmployersOrganisation o → organisationCollectiveBargaining o) ∧
+    (∀ p, isEmployer p → employerCollectiveBargaining p)
+  collectiveBargainingMayBeRegulatedByNationalLegislation : Prop
+  anyChapterRightLimitationByThatLegislationCompliesWithSection36_1 : Prop
+  unionSecurityArrangementsInCollectiveAgreementsMayBeRecognisedByNationalLegislation : Prop
+  anyChapterRightLimitationByThatRecognitionCompliesWithSection36_1 : Prop
+
+theorem section23_everyone_has_fair_labour_practices_right
+    {P U O F : Type} (r : Section23LabourRelations P U O F) (p : P) :
+    r.fairLabourPractices p := r.everyoneHasFairLabourPractices p
+
+theorem section23_every_worker_has_three_enumerated_rights
+    {P U O F : Type} (r : Section23LabourRelations P U O F) (p : P)
+    (h : r.isWorker p) :
+    (∃ u, r.formOrJoinTradeUnion p u) ∧
+    (∃ u, r.participateInTradeUnionActivities p u) ∧ r.strike p :=
+  r.everyWorkerHasThreeRights p h
+
+theorem section23_every_employer_has_two_organisation_rights
+    {P U O F : Type} (r : Section23LabourRelations P U O F) (p : P)
+    (h : r.isEmployer p) :
+    (∃ o, r.formOrJoinEmployersOrganisation p o) ∧
+    (∃ o, r.participateInEmployersOrganisationActivities p o) :=
+  r.everyEmployerHasTwoRights p h
+
+theorem section23_collective_bargaining_rights_have_three_holder_routes
+    {P U O F : Type} (r : Section23LabourRelations P U O F) :
+    (∀ u, r.isTradeUnion u → r.unionCollectiveBargaining u) ∧
+    (∀ o, r.isEmployersOrganisation o → r.organisationCollectiveBargaining o) ∧
+    (∀ p, r.isEmployer p → r.employerCollectiveBargaining p) :=
+  r.everyNamedCollectiveBargainingHolderHasRight
+
+/-- Section 24: the universal non-harmful-environment entitlement and the
+separate intergenerational protection/measure duty. -/
+structure Section24EnvironmentalRight (Person : Type) where
+  environmentNotHarmfulToHealthOrWellbeing : Person → Prop
+  environmentProtectedForPresentAndFutureGenerations : Person → Prop
+  reasonableLegislativeAndOtherMeasures : Prop
+  measuresPreventPollutionAndEcologicalDegradation : Prop
+  measuresPromoteConservation : Prop
+  measuresSecureEcologicallySustainableDevelopmentAndResourceUse : Prop
+  measuresPromoteJustifiableEconomicAndSocialDevelopment : Prop
+  everyoneHasBothEnvironmentalRights : ∀ p,
+    environmentNotHarmfulToHealthOrWellbeing p ∧
+    environmentProtectedForPresentAndFutureGenerations p
+  protectionDutyHasAllTextualMeasureConditions :
+    reasonableLegislativeAndOtherMeasures →
+    measuresPreventPollutionAndEcologicalDegradation ∧
+    measuresPromoteConservation ∧
+    measuresSecureEcologicallySustainableDevelopmentAndResourceUse ∧
+    measuresPromoteJustifiableEconomicAndSocialDevelopment
+
+theorem section24_everyone_has_both_environmental_rights
+    {P : Type} (r : Section24EnvironmentalRight P) (p : P) :
+    r.environmentNotHarmfulToHealthOrWellbeing p ∧
+    r.environmentProtectedForPresentAndFutureGenerations p :=
+  r.everyoneHasBothEnvironmentalRights p
+
+theorem section24_protection_measures_preserve_all_four_source_conditions
+    {P : Type} (r : Section24EnvironmentalRight P)
+    (h : r.reasonableLegislativeAndOtherMeasures) :
+    r.measuresPreventPollutionAndEcologicalDegradation ∧
+    r.measuresPromoteConservation ∧
+    r.measuresSecureEcologicallySustainableDevelopmentAndResourceUse ∧
+    r.measuresPromoteJustifiableEconomicAndSocialDevelopment :=
+  r.protectionDutyHasAllTextualMeasureConditions h
+
+/-- Section 25(1)–(2): deprivation and expropriation are separate routes;
+compensation and public-purpose conditions are not conflated. -/
+structure Section25PropertyProtection (Property Event : Type) where
+  deprivation : Event → Property → Prop
+  expropriation : Event → Property → Prop
+  lawOfGeneralApplication : Event → Prop
+  arbitraryDeprivation : Event → Property → Prop
+  publicPurposeOrPublicInterest : Event → Property → Prop
+  compensationProvided : Event → Property → Prop
+  compensationAmountTimeAndMannerAgreedOrCourtDetermined : Event → Property → Prop
+  noDeprivationOutsideGeneralLaw : ∀ e p, deprivation e p → lawOfGeneralApplication e
+  noArbitraryDeprivation : ∀ e p, ¬ arbitraryDeprivation e p
+  expropriationHasGeneralLawAndPurpose : ∀ e p, expropriation e p →
+    lawOfGeneralApplication e ∧ publicPurposeOrPublicInterest e
+  expropriationHasCompensationRoute : ∀ e p, expropriation e p →
+    compensationProvided e p ∧ compensationAmountTimeAndMannerAgreedOrCourtDetermined e p
+
+theorem section25_1_deprivation_requires_general_law_and_may_not_be_arbitrary
+    {P E : Type} (r : Section25PropertyProtection P E) (e : E) (p : P)
+    (h : r.deprivation e p) :
+    r.lawOfGeneralApplication e ∧ ¬ r.arbitraryDeprivation e p :=
+  ⟨r.noDeprivationOutsideGeneralLaw e p h, r.noArbitraryDeprivation e p⟩
+
+theorem section25_2_expropriation_requires_purpose_and_compensation_route
+    {P E : Type} (r : Section25PropertyProtection P E) (e : E) (p : P)
+    (h : r.expropriation e p) :
+    r.lawOfGeneralApplication e ∧ r.publicPurposeOrPublicInterest e ∧
+    r.compensationProvided e p ∧
+    r.compensationAmountTimeAndMannerAgreedOrCourtDetermined e p := by
+  obtain ⟨hlaw, hpurpose⟩ := r.expropriationHasGeneralLawAndPurpose e p h
+  obtain ⟨hcomp, hroute⟩ := r.expropriationHasCompensationRoute e p h
+  exact ⟨hlaw, hpurpose, hcomp, hroute⟩
+
+/-- Section 25(3): the five express compensation circumstances are retained
+alongside the open-ended relevant-circumstances input. -/
+structure Section25CompensationAssessment (Property : Type) where
+  currentUse : Property → Prop
+  acquisitionAndUseHistory : Property → Prop
+  marketValue : Property → Prop
+  directStateInvestmentAndSubsidy : Property → Prop
+  purposeOfExpropriation : Property → Prop
+  otherRelevantCircumstances : Property → Prop
+  justAndEquitable : Property → Prop
+  equitableBalanceBetweenPublicAndAffectedInterests : Property → Prop
+  allFiveNamedCircumstancesAreRepresentable : ∀ p,
+    currentUse p ∧ acquisitionAndUseHistory p ∧ marketValue p ∧
+    directStateInvestmentAndSubsidy p ∧ purposeOfExpropriation p
+
+theorem section25_3_five_compensation_circumstances_are_distinct_inputs
+    {P : Type} (r : Section25CompensationAssessment P) (p : P) :
+    r.currentUse p ∧ r.acquisitionAndUseHistory p ∧ r.marketValue p ∧
+    r.directStateInvestmentAndSubsidy p ∧ r.purposeOfExpropriation p :=
+  r.allFiveNamedCircumstancesAreRepresentable p
+
+/-- Section 25(4): the Constitution's own explanations of public interest
+and property are kept as separate propositions. -/
+structure Section25Definitions where
+  publicInterestIncludesLandReformAndEquitableNaturalResourceAccess : Prop
+  propertyIsNotLimitedToLand : Prop
+
+/-- Section 25(5): the State's land-access measures are qualified by
+reasonableness and available resources. -/
+structure Section25LandAccessDuty where
+  citizensGainEquitableAccessToLand : Prop
+  reasonableLegislativeAndOtherMeasures : Prop
+  withinAvailableResources : Prop
+  measuresFosterEnablingConditions :
+    reasonableLegislativeAndOtherMeasures → withinAvailableResources →
+    citizensGainEquitableAccessToLand
+
+theorem section25_5_land_access_duty_retains_both_qualifications
+    (r : Section25LandAccessDuty) (hMeasures : r.reasonableLegislativeAndOtherMeasures)
+    (hResources : r.withinAvailableResources) :
+    r.citizensGainEquitableAccessToLand :=
+  r.measuresFosterEnablingConditions hMeasures hResources
+
+/-- Section 25(6)–(7): tenure insecurity and qualifying dispossession remain
+separate source routes, with the expressly stated statutory-extent qualifier
+treated as opaque rather than importing the referenced Act. -/
+structure Section25RedressRoutes (Person Property : Type) where
+  tenureLegallyInsecureDueToPastRacialDiscrimination : Person → Prop
+  legallySecureTenureToExtentProvidedByParliamentaryAct : Person → Prop
+  comparableRedressToExtentProvidedByParliamentaryAct : Person → Prop
+  dispossessedAfter19June1913DueToPastRacialDiscrimination : Person → Property → Prop
+  restitutionToExtentProvidedByParliamentaryAct : Person → Property → Prop
+  equitableRedressToExtentProvidedByParliamentaryAct : Person → Property → Prop
+  qualifyingTenureInsecurityHasRemedy : ∀ p,
+    tenureLegallyInsecureDueToPastRacialDiscrimination p →
+    legallySecureTenureToExtentProvidedByParliamentaryAct p ∨
+    comparableRedressToExtentProvidedByParliamentaryAct p
+  qualifyingDispossessionHasRemedy : ∀ p property,
+    dispossessedAfter19June1913DueToPastRacialDiscrimination p property →
+    restitutionToExtentProvidedByParliamentaryAct p property ∨
+    equitableRedressToExtentProvidedByParliamentaryAct p property
+
+theorem section25_6_qualifying_tenure_insecurity_has_either_textual_remedy
+    {P R : Type} (r : Section25RedressRoutes P R) (p : P)
+    (h : r.tenureLegallyInsecureDueToPastRacialDiscrimination p) :
+    r.legallySecureTenureToExtentProvidedByParliamentaryAct p ∨
+    r.comparableRedressToExtentProvidedByParliamentaryAct p :=
+  r.qualifyingTenureInsecurityHasRemedy p h
+
+theorem section25_7_qualifying_dispossession_has_either_textual_remedy
+    {P R : Type} (r : Section25RedressRoutes P R) (p : P) (property : R)
+    (h : r.dispossessedAfter19June1913DueToPastRacialDiscrimination p property) :
+    r.restitutionToExtentProvidedByParliamentaryAct p property ∨
+    r.equitableRedressToExtentProvidedByParliamentaryAct p property :=
+  r.qualifyingDispossessionHasRemedy p property h
+
+/-- Section 25(8)–(9): reform measures and the express parliamentary
+enactment duty are modelled without importing the content of any Act. -/
+structure Section25ReformAndEnactment where
+  legislativeAndOtherMeasuresForLandWaterAndRelatedReform : Prop
+  redressPastRacialDiscrimination : Prop
+  anyDepartureCompliesWithSection36_1 : Prop
+  ParliamentEnactsSubsection6Legislation : Prop
+
+/-- Section 26: access to adequate housing, qualified progressive
+realisation, and the independent eviction/demolition safeguards. -/
+structure Section26Housing (Person Home : Type) where
+  accessToAdequateHousing : Person → Prop
+  everyoneHasHousingAccessRight : ∀ p, accessToAdequateHousing p
+  reasonableLegislativeAndOtherMeasures : Prop
+  withinAvailableResources : Prop
+  progressiveRealisationOfHousingRight : Prop
+  measuresAdvanceProgressiveRealisation :
+    reasonableLegislativeAndOtherMeasures → withinAvailableResources →
+    progressiveRealisationOfHousingRight
+  eviction : Person → Home → Prop
+  demolition : Person → Home → Prop
+  courtOrderAfterConsideringAllRelevantCircumstances : Person → Home → Prop
+  arbitraryEvictionPermittedByLegislation : Person → Home → Prop
+  everyEvictionHasRequiredCourtOrder : ∀ p h, eviction p h →
+    courtOrderAfterConsideringAllRelevantCircumstances p h
+  everyDemolitionHasRequiredCourtOrder : ∀ p h, demolition p h →
+    courtOrderAfterConsideringAllRelevantCircumstances p h
+  noLegislationPermitsArbitraryEviction : ∀ p h,
+    ¬ arbitraryEvictionPermittedByLegislation p h
+
+theorem section26_everyone_has_right_to_access_adequate_housing
+    {P H : Type} (r : Section26Housing P H) (p : P) :
+    r.accessToAdequateHousing p := r.everyoneHasHousingAccessRight p
+
+theorem section26_eviction_requires_court_order_after_relevant_circumstances
+    {P H : Type} (r : Section26Housing P H) (p : P) (h : H)
+    (heviction : r.eviction p h) :
+    r.courtOrderAfterConsideringAllRelevantCircumstances p h :=
+  r.everyEvictionHasRequiredCourtOrder p h heviction
+
+theorem section26_demolition_requires_court_order_after_relevant_circumstances
+    {P H : Type} (r : Section26Housing P H) (p : P) (h : H)
+    (hdemolition : r.demolition p h) :
+    r.courtOrderAfterConsideringAllRelevantCircumstances p h :=
+  r.everyDemolitionHasRequiredCourtOrder p h hdemolition
+
+/-- Section 27: three access-right categories, the State's qualified
+progressive-realisation duty, and the emergency-treatment prohibition. -/
+structure Section27HealthFoodWaterSocialSecurity (Person : Type) where
+  accessToHealthCareIncludingReproductiveCare : Person → Prop
+  accessToSufficientFoodAndWater : Person → Prop
+  accessToSocialSecurityIncludingConditionalAssistance : Person → Prop
+  unableToSupportSelfAndDependants : Person → Prop
+  appropriateSocialAssistance : Person → Prop
+  everyoneHasThreeAccessRights : ∀ p,
+    accessToHealthCareIncludingReproductiveCare p ∧
+    accessToSufficientFoodAndWater p ∧
+    accessToSocialSecurityIncludingConditionalAssistance p
+  assistanceCondition : ∀ p, unableToSupportSelfAndDependants p →
+    appropriateSocialAssistance p
+  reasonableLegislativeAndOtherMeasuresWithinAvailableResources : Prop
+  progressiveRealisationOfEachAccessRight : Prop
+  emergencyMedicalTreatmentRefused : Person → Prop
+  noOneRefusedEmergencyMedicalTreatment : ∀ p, ¬ emergencyMedicalTreatmentRefused p
+
+theorem section27_everyone_has_three_access_rights
+    {P : Type} (r : Section27HealthFoodWaterSocialSecurity P) (p : P) :
+    r.accessToHealthCareIncludingReproductiveCare p ∧
+    r.accessToSufficientFoodAndWater p ∧
+    r.accessToSocialSecurityIncludingConditionalAssistance p :=
+  r.everyoneHasThreeAccessRights p
+
+theorem section27_no_one_may_be_refused_emergency_medical_treatment
+    {P : Type} (r : Section27HealthFoodWaterSocialSecurity P) (p : P) :
+    ¬ r.emergencyMedicalTreatmentRefused p :=
+  r.noOneRefusedEmergencyMedicalTreatment p
+
+/-- Section 28(1): an explicit catalogue of the child's rights. The
+predicates retain the qualifications stated in the text; no additional
+child-protection doctrine is presumed. -/
+structure Section28ChildRights (Child : Type) where
+  isChild : Child → Prop
+  nameAndNationalityFromBirth : Child → Prop
+  familyOrParentalOrAppropriateAlternativeCare : Child → Prop
+  basicNutritionShelterBasicHealthAndSocialServices : Child → Prop
+  protectedFromMaltreatmentNeglectAbuseOrDegradation : Child → Prop
+  protectedFromExploitativeLabour : Child → Prop
+  notRequiredOrPermittedToPerformAgeInappropriateWork : Child → Prop
+  notRequiredOrPermittedToPerformWorkRiskingWellbeingOrDevelopment : Child → Prop
+  detentionOnlyAsLastResort : Child → Prop
+  shortestAppropriateDetentionPeriod : Child → Prop
+  separatedFromDetainedPersonsOver18 : Child → Prop
+  detentionTreatmentAndConditionsTakeAccountOfAge : Child → Prop
+  assignedLegalPractitionerInQualifyingCivilProceedings : Child → Prop
+  notUsedDirectlyInArmedConflict : Child → Prop
+  protectedInTimesOfArmedConflict : Child → Prop
+  bestInterestsParamountInEveryMatter : Child → Prop
+  childMeansPersonUnder18 : Child → Prop
+  everyChildHasAllListedRights : ∀ c, isChild c →
+    nameAndNationalityFromBirth c ∧
+    familyOrParentalOrAppropriateAlternativeCare c ∧
+    basicNutritionShelterBasicHealthAndSocialServices c ∧
+    protectedFromMaltreatmentNeglectAbuseOrDegradation c ∧
+    protectedFromExploitativeLabour c ∧
+    notRequiredOrPermittedToPerformAgeInappropriateWork c ∧
+    notRequiredOrPermittedToPerformWorkRiskingWellbeingOrDevelopment c ∧
+    detentionOnlyAsLastResort c ∧ shortestAppropriateDetentionPeriod c ∧
+    separatedFromDetainedPersonsOver18 c ∧ detentionTreatmentAndConditionsTakeAccountOfAge c ∧
+    assignedLegalPractitionerInQualifyingCivilProceedings c ∧
+    notUsedDirectlyInArmedConflict c ∧ protectedInTimesOfArmedConflict c
+
+theorem section28_every_child_holds_each_listed_right
+    {C : Type} (r : Section28ChildRights C) (c : C) (h : r.isChild c) :
+    r.nameAndNationalityFromBirth c ∧
+    r.familyOrParentalOrAppropriateAlternativeCare c ∧
+    r.basicNutritionShelterBasicHealthAndSocialServices c ∧
+    r.protectedFromMaltreatmentNeglectAbuseOrDegradation c ∧
+    r.protectedFromExploitativeLabour c ∧
+    r.notRequiredOrPermittedToPerformAgeInappropriateWork c ∧
+    r.notRequiredOrPermittedToPerformWorkRiskingWellbeingOrDevelopment c ∧
+    r.detentionOnlyAsLastResort c ∧ r.shortestAppropriateDetentionPeriod c ∧
+    r.separatedFromDetainedPersonsOver18 c ∧ r.detentionTreatmentAndConditionsTakeAccountOfAge c ∧
+    r.assignedLegalPractitionerInQualifyingCivilProceedings c ∧
+    r.notUsedDirectlyInArmedConflict c ∧ r.protectedInTimesOfArmedConflict c :=
+  r.everyChildHasAllListedRights c h
