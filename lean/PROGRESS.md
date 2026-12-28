@@ -83,3 +83,11 @@ Exact-head CI is pending for the schedule work. Next: Schedules 4 and 5, then Sc
 - Replaced the amendment validator with a source-bounded check of the 18 Act sources, 101 ordered effects and their Lean anchors. Removed case-law, provincial-enactment and health-consent/external-legislation checks from active CI.
 - Corrected the Second Amendment Section 159 replay anchors to the existing term-cap, election-within-90-days and continuity proofs. Section 179/180 remain closed.
 - Exact-head CI is pending. Next: complete the amendment-effect concordance audit and audit imported Lean modules for any premise not entailed by constitutional text.
+
+
+## 28 December 2026 — First Amendment Schedule 2 historical state
+
+- Corrected the First Amendment's Schedule 2 item 1 replay: its original administrator is the President of the Constitutional Court or a judge designated by that President, not the later Chief Justice formulation.
+- Added a distinct historical Lean model (`FirstAmendmentSchedule2Administrator`, `FirstAmendmentSchedule2Item1`) and positive witness theorem proving Acting President coverage and the original administrator route.
+- Kept the Sixth Amendment's replacement Schedule 2 separate: its six numbered items and current Chief Justice administration route remain independently modelled. Updated A01-02 replay and A01–A12 lineage ledger. No external commencement instrument or other legal source was used.
+- Exact-head CI is pending. The amendment replay still contains 101 effects across eighteen constitutional Amendment Acts; 97 commencement dates remain explicitly unresolved because the Amendment Act text alone does not establish them.
