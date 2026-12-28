@@ -5,11 +5,11 @@ section	title	source	lean_module	source_note
 4	National anthem	en/01.md	SouthAfricaConstitution.lean	heading located
 5	National flag	en/01.md	SouthAfricaConstitution.lean	heading located
 6	Languages	en/01.md	SouthAfricaConstitution.lean	heading located
-7	Rights	en/02.md	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	heading located
-8	Application	en/02.md	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	heading located
-9	Equality	en/02.md	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	heading located
-10	Human dignity	en/02.md	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	heading located
-11	Life	en/02.md	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	heading located
+7	Rights	en/02.md	SouthAfricaConstitution/Rights.lean	heading located
+8	Application	en/02.md	SouthAfricaConstitution/Rights.lean	heading located
+9	Equality	en/02.md	SouthAfricaConstitution/Rights.lean	heading located
+10	Human dignity	en/02.md	SouthAfricaConstitution/Rights.lean	heading located
+11	Life	en/02.md	SouthAfricaConstitution/Rights.lean	heading located
 12	Freedom and security of the person.	en/02.md	SouthAfricaConstitution/Rights.lean	heading located
 13	Slavery, servitude and forced labour	en/02.md	SouthAfricaConstitution/Rights.lean	heading located
 14	Privacy	en/02.md	SouthAfricaConstitution/Rights.lean	heading located
@@ -34,10 +34,10 @@ section	title	source	lean_module	source_note
 33	Just administrative action	en/02.md	SouthAfricaConstitution/Rights.lean	heading located
 34	Access to courts	en/02.md	SouthAfricaConstitution/Rights.lean	heading located
 35	Arrested, detained and accused persons	en/02.md	SouthAfricaConstitution/Rights.lean	heading located
-36	Limitation of rights	en/02.md	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	source heading is numbered 26; canonical section is 36
-37	States of emergency	en/02.md	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	heading located
-38	Enforcement of rights	en/02.md	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	heading located
-39	Interpretation of Bill of Rights	en/02.md	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	heading located
+36	Limitation of rights	en/02.md	SouthAfricaConstitution/Rights.lean	source heading is numbered 26; canonical section is 36
+37	States of emergency	en/02.md	SouthAfricaConstitution/Rights.lean	heading located
+38	Enforcement of rights	en/02.md	SouthAfricaConstitution/Rights.lean	heading located
+39	Interpretation of Bill of Rights	en/02.md	SouthAfricaConstitution/Rights.lean	heading located
 40	Government of the Republic	en/03.md	SouthAfricaConstitution/Government.lean	heading located
 41	Principles of co-operative government and intergovernmental relations	en/03.md	SouthAfricaConstitution/Government.lean	heading located
 42	Composition of Parliament	en/04.md	SouthAfricaConstitution/Parliament.lean	heading located
