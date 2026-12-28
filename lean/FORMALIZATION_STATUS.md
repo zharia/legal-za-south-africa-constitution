@@ -216,3 +216,8 @@ Schedule 3 CI corrections address the three forum-dependent nomination proofs, d
 - Added a concrete Schedule 1 flag-geometry witness with exact 3:2, 1:5, 1:15 and 1:3 ratios and all textual orientation/colour conditions. Promoted Schedule 1 to MODELLED at constitutional-text scope; pixel-level image matching is not claimed.
 - Section 179/180 remain fully audited; the amendment replay's Second Amendment Section 159 row has been reconciled to the existing term, election-deadline and continuity proofs rather than stale declaration names.
 - Exact-head CI is pending after these integrated changes. The next active task is the complete amendment-effect/Lean-anchor concordance audit, followed by an imported-module premise audit.
+
+
+### First Amendment Schedule 2 historical lineage closed — 28 December 2026
+
+The First Amendment's Schedule 2 item 1 is now represented as its own historical text state, preserving the original President of the Constitutional Court / designated judge administration alternatives and express Acting President coverage. The Sixth Amendment's complete replacement of Schedule 2 remains a separate current-text state with six numbered items and the Chief Justice route. The A01-02 replay anchor and A01–A12 lineage ledger now point to the historical proof rather than conflating it with current wording. No separate commencement source was consulted.
