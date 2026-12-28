@@ -25,7 +25,7 @@ See [SCOPE_AUDIT.md](SCOPE_AUDIT.md) for exact file-level findings and remaining
 
 ## Coverage status
 
-The previous 1,579/0-PARTIAL inventory is historical only. The current reconciled clause/text register contains 1,438 MODELLED, 182 PARTIAL and 80 UNASSESSED records. Of the 1,579 numbered clauses, 1,397 are MODELLED and 182 are PARTIAL; all PARTIAL numbered clauses are in Bill of Rights sections 12–35, whose former detailed module has been quarantined. These clauses must be rebuilt from constitutional text and enacted amendments only.
+The previous 1,579/0-PARTIAL inventory is historical only. The current reconciled clause/text register contains 1,438 MODELLED, 182 PARTIAL and 80 UNASSESSED records. Of the 1,579 numbered clauses, 1,404 are MODELLED and 175 are PARTIAL; seven additional unnumbered text spans are PARTIAL; all PARTIAL numbered clauses are in Bill of Rights sections 12–35, whose former detailed module has been quarantined. These clauses must be rebuilt from constitutional text and enacted amendments only.
 
 ## Build verification
 
