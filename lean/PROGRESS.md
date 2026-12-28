@@ -166,3 +166,10 @@ Exact-head workflow 10499 passed all 33 build jobs on commit `dd1db768508ca9be64
 - Applied the Section 84 scope correction to all thirteen clause-level audit records, not merely subsection (1). The audit now covers the President's express constitutional/legislative source condition and the eleven responsibilities listed in section 84(2), including the pardon responsibility as written.
 - Removed the case-law-derived Chonco auxiliary-power test, non-enumerated general-power witnesses, the President-alone/collective functionary-mode overlays, and the Chonco pardon-decision doctrine from every Section 84 audit row and the active validator requirements. No judicial decision is used to add constitutional conditions.
 - Exact-head Lean workflow [10529](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52266783562) is running against commit `5755ff3a7ad6fac7ae4ac40e5064f4747aa96c9d`. Await its result; further failures should be treated as stale out-of-scope audit/validator dependencies and reconciled to the Constitution's text, not patched by reintroducing case law.
+
+
+## 28 December 2026 — Section 85 constitutional-only audit correction
+
+- Removed the stale Chonco-derived functionary-mode anchors from all seven Section 85 clause records. The audit now states only the constitutional arrangement: executive authority vests in the President and is exercised with Cabinet, together with the enumerated executive functions, implementation duty and express exceptions.
+- This completes the Section 84/85 source-boundary correction across all 20 clause records in those two sections. Judicial decisions are not used to add conditions or interpretive doctrines to the constitutional model.
+- Exact-head workflow [10531](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52267047833) is running on commit `f7d87b5944ba0b9cb5fbf23fa291d0701a77771c`; result pending.
