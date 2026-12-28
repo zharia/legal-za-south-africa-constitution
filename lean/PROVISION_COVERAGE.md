@@ -10,39 +10,39 @@ This index accounts for sections 1–243 against the supplied English Markdown c
 | 4 | National anthem | `en/01.md` | `SouthAfricaConstitution.lean` | Heading found |
 | 5 | National flag | `en/01.md` | `SouthAfricaConstitution.lean` | Heading found |
 | 6 | Languages | `en/01.md` | `SouthAfricaConstitution.lean` | Heading found |
-| 7 | Rights | `en/02.md` | `SouthAfricaConstitution/Rights.lean + Rights/Detailed.lean` | Heading found |
-| 8 | Application | `en/02.md` | `SouthAfricaConstitution/Rights.lean + Rights/Detailed.lean` | Heading found |
-| 9 | Equality | `en/02.md` | `SouthAfricaConstitution/Rights.lean + Rights/Detailed.lean` | Heading found |
-| 10 | Human dignity | `en/02.md` | `SouthAfricaConstitution/Rights.lean + Rights/Detailed.lean` | Heading found |
-| 11 | Life | `en/02.md` | `SouthAfricaConstitution/Rights.lean + Rights/Detailed.lean` | Heading found |
-| 12 | Freedom and security of the person. | `en/02.md` | `SouthAfricaConstitution/Rights.lean + Rights/Detailed.lean` | Heading found |
-| 13 | Slavery, servitude and forced labour | `en/02.md` | `SouthAfricaConstitution/Rights.lean + Rights/Detailed.lean` | Heading found |
-| 14 | Privacy | `en/02.md` | `SouthAfricaConstitution/Rights.lean + Rights/Detailed.lean` | Heading found |
-| 15 | Freedom of religion, belief and opinion | `en/02.md` | `SouthAfricaConstitution/Rights.lean + Rights/Detailed.lean` | Heading found |
-| 16 | Freedom of expression | `en/02.md` | `SouthAfricaConstitution/Rights.lean + Rights/Detailed.lean` | Heading found |
-| 17 | Assembly, demonstration, picket and petition | `en/02.md` | `SouthAfricaConstitution/Rights.lean + Rights/Detailed.lean` | Heading found |
-| 18 | Freedom of association | `en/02.md` | `SouthAfricaConstitution/Rights.lean + Rights/Detailed.lean` | Heading found |
-| 19 | Political rights | `en/02.md` | `SouthAfricaConstitution/Rights.lean + Rights/Detailed.lean` | Heading found |
-| 20 | Citizenship | `en/02.md` | `SouthAfricaConstitution/Rights.lean + Rights/Detailed.lean` | Heading found |
-| 21 | Freedom of movement and residence | `en/02.md` | `SouthAfricaConstitution/Rights.lean + Rights/Detailed.lean` | Heading found |
-| 22 | Freedom of trade, occupation and profession | `en/02.md` | `SouthAfricaConstitution/Rights.lean + Rights/Detailed.lean` | Heading found |
-| 23 | Labour relations | `en/02.md` | `SouthAfricaConstitution/Rights.lean + Rights/Detailed.lean` | Heading found |
-| 24 | Environment | `en/02.md` | `SouthAfricaConstitution/Rights.lean + Rights/Detailed.lean` | Heading found |
-| 25 | Property | `en/02.md` | `SouthAfricaConstitution/Rights.lean + Rights/Detailed.lean` | Heading found |
-| 26 | Housing | `en/02.md` | `SouthAfricaConstitution/Rights.lean + Rights/Detailed.lean` | Heading found |
-| 27 | Health care, food, water and social security | `en/02.md` | `SouthAfricaConstitution/Rights.lean + Rights/Detailed.lean` | Heading found |
-| 28 | Children | `en/02.md` | `SouthAfricaConstitution/Rights.lean + Rights/Detailed.lean` | Heading found |
-| 29 | Education | `en/02.md` | `SouthAfricaConstitution/Rights.lean + Rights/Detailed.lean` | Heading found |
-| 30 | Language and culture | `en/02.md` | `SouthAfricaConstitution/Rights.lean + Rights/Detailed.lean` | Heading found |
-| 31 | Cultural, religious and linguistic communities | `en/02.md` | `SouthAfricaConstitution/Rights.lean + Rights/Detailed.lean` | Heading found |
-| 32 | Access to information | `en/02.md` | `SouthAfricaConstitution/Rights.lean + Rights/Detailed.lean` | Heading found |
-| 33 | Just administrative action | `en/02.md` | `SouthAfricaConstitution/Rights.lean + Rights/Detailed.lean` | Heading found |
-| 34 | Access to courts | `en/02.md` | `SouthAfricaConstitution/Rights.lean + Rights/Detailed.lean` | Heading found |
-| 35 | Arrested, detained and accused persons | `en/02.md` | `SouthAfricaConstitution/Rights.lean + Rights/Detailed.lean` | Heading found |
-| 36 | Limitation of rights | `en/02.md` | `SouthAfricaConstitution/Rights.lean + Rights/Detailed.lean` | Source heading is incorrectly numbered 26; section 26 Housing is separately present. |
-| 37 | States of emergency | `en/02.md` | `SouthAfricaConstitution/Rights.lean + Rights/Detailed.lean` | Heading found |
-| 38 | Enforcement of rights | `en/02.md` | `SouthAfricaConstitution/Rights.lean + Rights/Detailed.lean` | Heading found |
-| 39 | Interpretation of Bill of Rights | `en/02.md` | `SouthAfricaConstitution/Rights.lean + Rights/Detailed.lean` | Heading found |
+| 7 | Rights | `en/02.md` | `SouthAfricaConstitution/Rights.lean` | Heading found |
+| 8 | Application | `en/02.md` | `SouthAfricaConstitution/Rights.lean` | Heading found |
+| 9 | Equality | `en/02.md` | `SouthAfricaConstitution/Rights.lean` | Heading found |
+| 10 | Human dignity | `en/02.md` | `SouthAfricaConstitution/Rights.lean` | Heading found |
+| 11 | Life | `en/02.md` | `SouthAfricaConstitution/Rights.lean` | Heading found |
+| 12 | Freedom and security of the person. | `en/02.md` | `SouthAfricaConstitution/Rights.lean` | Heading found |
+| 13 | Slavery, servitude and forced labour | `en/02.md` | `SouthAfricaConstitution/Rights.lean` | Heading found |
+| 14 | Privacy | `en/02.md` | `SouthAfricaConstitution/Rights.lean` | Heading found |
+| 15 | Freedom of religion, belief and opinion | `en/02.md` | `SouthAfricaConstitution/Rights.lean` | Heading found |
+| 16 | Freedom of expression | `en/02.md` | `SouthAfricaConstitution/Rights.lean` | Heading found |
+| 17 | Assembly, demonstration, picket and petition | `en/02.md` | `SouthAfricaConstitution/Rights.lean` | Heading found |
+| 18 | Freedom of association | `en/02.md` | `SouthAfricaConstitution/Rights.lean` | Heading found |
+| 19 | Political rights | `en/02.md` | `SouthAfricaConstitution/Rights.lean` | Heading found |
+| 20 | Citizenship | `en/02.md` | `SouthAfricaConstitution/Rights.lean` | Heading found |
+| 21 | Freedom of movement and residence | `en/02.md` | `SouthAfricaConstitution/Rights.lean` | Heading found |
+| 22 | Freedom of trade, occupation and profession | `en/02.md` | `SouthAfricaConstitution/Rights.lean` | Heading found |
+| 23 | Labour relations | `en/02.md` | `SouthAfricaConstitution/Rights.lean` | Heading found |
+| 24 | Environment | `en/02.md` | `SouthAfricaConstitution/Rights.lean` | Heading found |
+| 25 | Property | `en/02.md` | `SouthAfricaConstitution/Rights.lean` | Heading found |
+| 26 | Housing | `en/02.md` | `SouthAfricaConstitution/Rights.lean` | Heading found |
+| 27 | Health care, food, water and social security | `en/02.md` | `SouthAfricaConstitution/Rights.lean` | Heading found |
+| 28 | Children | `en/02.md` | `SouthAfricaConstitution/Rights.lean` | Heading found |
+| 29 | Education | `en/02.md` | `SouthAfricaConstitution/Rights.lean` | Heading found |
+| 30 | Language and culture | `en/02.md` | `SouthAfricaConstitution/Rights.lean` | Heading found |
+| 31 | Cultural, religious and linguistic communities | `en/02.md` | `SouthAfricaConstitution/Rights.lean` | Heading found |
+| 32 | Access to information | `en/02.md` | `SouthAfricaConstitution/Rights.lean` | Heading found |
+| 33 | Just administrative action | `en/02.md` | `SouthAfricaConstitution/Rights.lean` | Heading found |
+| 34 | Access to courts | `en/02.md` | `SouthAfricaConstitution/Rights.lean` | Heading found |
+| 35 | Arrested, detained and accused persons | `en/02.md` | `SouthAfricaConstitution/Rights.lean` | Heading found |
+| 36 | Limitation of rights | `en/02.md` | `SouthAfricaConstitution/Rights.lean` | Source heading is incorrectly numbered 26; section 26 Housing is separately present. |
+| 37 | States of emergency | `en/02.md` | `SouthAfricaConstitution/Rights.lean` | Heading found |
+| 38 | Enforcement of rights | `en/02.md` | `SouthAfricaConstitution/Rights.lean` | Heading found |
+| 39 | Interpretation of Bill of Rights | `en/02.md` | `SouthAfricaConstitution/Rights.lean` | Heading found |
 | 40 | Government of the Republic | `en/03.md` | `SouthAfricaConstitution/Government.lean` | Heading found |
 | 41 | Principles of co-operative government and intergovernmental relations | `en/03.md` | `SouthAfricaConstitution/Government.lean` | Heading found |
 | 42 | Composition of Parliament | `en/04.md` | `SouthAfricaConstitution/Parliament.lean` | Heading found |
