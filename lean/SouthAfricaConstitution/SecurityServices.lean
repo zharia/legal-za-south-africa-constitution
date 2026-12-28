@@ -286,6 +286,21 @@ theorem section205_national_and_provincial_spheres_required :
 /-- Section 205(2): the three constitutional requirements imposed on the
 national legislative framework are kept distinct. This records the
 constitutional mandate, not the contents of an implementing Act. -/
+/-- Section 205: the police service's multi-sphere structure and statutory
+powers must account for provincial requirements. -/
+structure PoliceServiceFramework where
+  functionsInNationalProvincialAndWhereAppropriateLocalSpheres : Prop
+  powersAndFunctionsEstablishedByNationalLegislation : Prop
+  legislationEnablesEffectiveDischargeOfResponsibilities : Prop
+  provincialRequirementsTakenIntoAccount : Prop
+
+def PoliceServiceFramework.valid
+    (p : PoliceServiceFramework) : Prop :=
+  p.functionsInNationalProvincialAndWhereAppropriateLocalSpheres ∧
+  p.powersAndFunctionsEstablishedByNationalLegislation ∧
+  p.legislationEnablesEffectiveDischargeOfResponsibilities ∧
+  p.provincialRequirementsTakenIntoAccount
+
 theorem section11_clause_205_2_source_proof
     (p : PoliceServiceFramework) (h : p.valid) :
     p.powersAndFunctionsEstablishedByNationalLegislation ∧
@@ -343,21 +358,6 @@ theorem section11_clause_205_3_source_proof :
       [ .preventCombatAndInvestigateCrime, .maintainPublicOrder
       , .protectInhabitantsAndProperty, .upholdAndEnforceLaw ] :=
   section205_police_object_catalogue_is_exact
-
-/-- Section 205: the police service's multi-sphere structure and statutory
-powers must account for provincial requirements. -/
-structure PoliceServiceFramework where
-  functionsInNationalProvincialAndWhereAppropriateLocalSpheres : Prop
-  powersAndFunctionsEstablishedByNationalLegislation : Prop
-  legislationEnablesEffectiveDischargeOfResponsibilities : Prop
-  provincialRequirementsTakenIntoAccount : Prop
-
-def PoliceServiceFramework.valid
-    (p : PoliceServiceFramework) : Prop :=
-  p.functionsInNationalProvincialAndWhereAppropriateLocalSpheres ∧
-  p.powersAndFunctionsEstablishedByNationalLegislation ∧
-  p.legislationEnablesEffectiveDischargeOfResponsibilities ∧
-  p.provincialRequirementsTakenIntoAccount
 
 /-- Section 206(1)–(2): national policing policy follows provincial
 consultation and may differentiate among provinces. -/
