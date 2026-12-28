@@ -5565,3 +5565,88 @@ theorem section35_5_violative_evidence_is_excluded_when_either_condition_holds
       r.admissionWouldBeDetrimentalToAdministrationOfJustice e) :
     r.mustBeExcluded e :=
   r.exclusionWhenEitherConstitutionalConditionHolds e hViolation hCondition
+
+
+/-! ## Section 29: education rights and independent institutions
+
+Section 29(2)'s language-choice model above is retained. This additional
+record covers the separate basic/further-education guarantees, independent
+institution conditions and the non-preclusion of State subsidies.
+-/
+structure Section29EducationRights (Person Institution : Type) where
+  basicEducationIncludingAdultBasicEducation : Person → Prop
+  furtherEducation : Person → Prop
+  reasonableMeasuresForFurtherEducation : Prop
+  furtherEducationProgressivelyAvailableAndAccessible : Prop
+  measuresMakeFurtherEducationProgressivelyAvailableAndAccessible :
+    reasonableMeasuresForFurtherEducation →
+    furtherEducationProgressivelyAvailableAndAccessible
+  mayEstablishIndependentInstitutionAtOwnExpense : Person → Institution → Prop
+  mayMaintainIndependentInstitutionAtOwnExpense : Person → Institution → Prop
+  institutionDoesNotDiscriminateOnRace : Institution → Prop
+  institutionRegisteredWithState : Institution → Prop
+  institutionStandardsNotInferiorToComparablePublicInstitution : Institution → Prop
+  independentInstitutionMeetsThreeConditions : ∀ p i,
+    mayEstablishIndependentInstitutionAtOwnExpense p i →
+    mayMaintainIndependentInstitutionAtOwnExpense p i →
+    institutionDoesNotDiscriminateOnRace i ∧ institutionRegisteredWithState i ∧
+    institutionStandardsNotInferiorToComparablePublicInstitution i
+  StateSubsidyForIndependentInstitutionNotPrecluded : Institution → Prop
+
+theorem section29_1_everyone_has_basic_and_adult_basic_education
+    {P I : Type} (r : Section29EducationRights P I) (p : P) :
+    r.basicEducationIncludingAdultBasicEducation p :=
+  r.basicEducationIncludingAdultBasicEducation p
+
+theorem section29_1_further_education_is_progressively_available_and_accessible
+    {P I : Type} (r : Section29EducationRights P I)
+    (h : r.reasonableMeasuresForFurtherEducation) :
+    r.furtherEducationProgressivelyAvailableAndAccessible :=
+  r.measuresMakeFurtherEducationProgressivelyAvailableAndAccessible h
+
+theorem section29_3_independent_institutions_have_three_source_conditions
+    {P I : Type} (r : Section29EducationRights P I) (p : P) (i : I)
+    (hEstablish : r.mayEstablishIndependentInstitutionAtOwnExpense p i)
+    (hMaintain : r.mayMaintainIndependentInstitutionAtOwnExpense p i) :
+    r.institutionDoesNotDiscriminateOnRace i ∧
+    r.institutionRegisteredWithState i ∧
+    r.institutionStandardsNotInferiorToComparablePublicInstitution i :=
+  r.independentInstitutionMeetsThreeConditions p i hEstablish hMaintain
+
+/-- Section 25(8)–(9): a reform measure is not impeded by section 25, but
+any departure from section 25 must follow section 36(1); Parliament has a
+separate mandatory enactment duty for subsection (6). -/
+structure Section25ReformEnactment where
+  stateTakesLandWaterAndRelatedReformMeasures : Prop
+  measuresRedressPastRacialDiscrimination : Prop
+  departureFromSection25 : Prop
+  departureCompliesWithSection36_1 : Prop
+  departureRequiresSection36Compliance :
+    departureFromSection25 → departureCompliesWithSection36_1
+  ParliamentMustEnactSubsection6Legislation : Prop
+
+theorem section25_8_departure_requires_section36_1
+    (r : Section25ReformEnactment) (h : r.departureFromSection25) :
+    r.departureCompliesWithSection36_1 :=
+  r.departureRequiresSection36Compliance h
+
+/-- Section 28(2)–(3): the best-interests rule and the under-eighteen
+definition are independent of the subsection (1) catalogue. -/
+structure Section28BestInterestsAndDefinition (Person : Type) where
+  isChild : Person → Prop
+  under18 : Person → Prop
+  childMeansPersonUnder18 : ∀ p, isChild p ↔ under18 p
+  bestInterestsParamountInEveryMatterConcerningChild : Person → Prop
+  everyChildBestInterestsAreParamount : ∀ p, isChild p →
+    bestInterestsParamountInEveryMatterConcerningChild p
+
+theorem section28_2_best_interests_are_paramount_for_every_child
+    {P : Type} (r : Section28BestInterestsAndDefinition P) (p : P)
+    (h : r.isChild p) :
+    r.bestInterestsParamountInEveryMatterConcerningChild p :=
+  r.everyChildBestInterestsAreParamount p h
+
+theorem section28_3_child_definition_is_under_eighteen
+    {P : Type} (r : Section28BestInterestsAndDefinition P) (p : P) :
+    r.isChild p ↔ r.under18 p :=
+  r.childMeansPersonUnder18 p
