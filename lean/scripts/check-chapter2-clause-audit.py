@@ -73,7 +73,6 @@ def main() -> None:
         if not any(line.strip() for line in source_lines[start - 1:end]):
             fail(f"line {number}: expected one non-empty source line")
         expected_class = (
-            "PARTIAL" if 12 <= int(row["section"]) <= 35 and False else (
             "MODELLED"
             if (
                 (row["section"] == "7" and row["clause_path"] in {"1", "2", "3"})
@@ -102,7 +101,6 @@ def main() -> None:
                 or (row["section"] == "36" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "1.4", "1.5", "2"})
             )
             else "PARTIAL"
-            )
         )
         if row["coverage_class"] != expected_class:
             fail(f"line {number}: expected {expected_class} for Chapter 2 source clause")
