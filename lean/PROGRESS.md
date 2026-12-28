@@ -272,3 +272,12 @@ Lean workflow [10559](https://github.com/zharia/legal-za-south-africa-constituti
 - A further full-source scan found EFF v Speaker-derived Section 83(b) and 83(c) overlays in `Executive.lean`. Removed the Public Protector remedial-action rule and judicial interpretive guideposts; retained the constitutional text model of the President's titles and five express duties.
 - Reconciled the four Section 83 clause-audit rows to remove deleted judicial declarations and describe the remaining text-only model and open-textured limits.
 - Updated the scope audit and completion status. The active module scan must continue; historical authority material remains quarantined.
+
+
+## 28 December 2026 — source-only coverage reset after quarantining external rights models
+
+- Reclassified all numbered clauses in Bill of Rights sections 12–35 as PARTIAL. Their previous detailed module combined constitutional text with external statutes, regulations and judgments; it is now archived and no longer part of the active model or ontology.
+- Updated the section review log to `SCOPE_REMEDIATION_PENDING` for sections 12–35, with no active declaration anchors. Updated the Chapter 2 validator to require PARTIAL status and an explicit source-only gap for these rows.
+- Updated the Chapter 2 audit, provision map and clause register. The active Rights module is now the sole mapped module for sections 7–39.
+- Reconciled `COVERAGE_REPORT.md`: 1,397 numbered clauses MODELLED, 182 numbered clauses PARTIAL; clause/text register totals 1,438 MODELLED, 182 PARTIAL and 80 UNASSESSED.
+- The former 1,579/0-PARTIAL count is explicitly historical and is no longer used as a completion claim.
