@@ -50,7 +50,7 @@ The [scope audit](lean/SCOPE_AUDIT.md) records the findings and corrective commi
 
 The historical inventory—1,579 numbered clauses, ten schedules, four annexures, eighteen constitutional Amendment Acts and 101 amendment effects—is retained as historical coverage data only. It is not a completion claim until every active model premise and validator is source-conformant.
 
-The current reconciled clause/text register records **1,438 MODELLED, 182 PARTIAL and 80 UNASSESSED** records. Of 1,579 numbered clauses, 1,397 are MODELLED and 182 are PARTIAL. All 182 PARTIAL clauses are in Bill of Rights sections 12–35, pending a clean constitutional-text-only rebuild. The detailed-rights module and external legal research registers have been quarantined.
+The current reconciled clause/text register records **1,438 MODELLED, 182 PARTIAL and 80 UNASSESSED** records. Of 1,579 numbered clauses, 1,404 are MODELLED and 175 are PARTIAL; seven additional unnumbered text spans are PARTIAL. All 182 PARTIAL clauses are in Bill of Rights sections 12–35, pending a clean constitutional-text-only rebuild. The detailed-rights module and external legal research registers have been quarantined.
 
 **Completion acceptance:** every active declaration must trace to constitutional text or an enacted constitutional amendment; external legal models must be absent from the active dependency graph; ontology and CI must be constitution-only; source coverage must be regenerated; and exact-head CI must pass.
 
