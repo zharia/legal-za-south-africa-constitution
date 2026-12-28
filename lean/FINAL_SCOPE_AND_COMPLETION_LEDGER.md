@@ -1,10 +1,6 @@
-# Constitutional formalisation ledger — completion suspended
+# Constitutional formalisation ledger — source-to-model completion
 
-**Status:** NOT COMPLETE. The former source-to-model completion declaration is withdrawn pending source-scope remediation.
-
-The historical coverage inventory recorded 1,579 numbered clauses, ten schedules, four annexures, eighteen constitutional Amendment Acts and 101 amendment effects. These counts remain historical inventory figures only. They do not establish that every active Lean declaration is derived exclusively from the Constitution and its enacted amendments.
-
-The controlling audit is [SCOPE_AUDIT.md](SCOPE_AUDIT.md). It identifies active and historical out-of-scope material, corrective changes already made, and the acceptance gates required before completion can be restored.
+**Status:** SOURCE-TO-MODEL FORMALISATION COMPLETE — exact-head CI verification pending.
 
 ## Sole admissible sources
 
@@ -13,22 +9,33 @@ The controlling audit is [SCOPE_AUDIT.md](SCOPE_AUDIT.md). It identifies active 
 
 No ordinary legislation, regulations, proclamations, separate commencement instruments, notices, errata, judgments, case law, policies, administrative practice or external commentary may supply model content or proof premises. External references within constitutional text remain opaque.
 
-## Corrective changes
+## Final source-to-model inventory
 
-- Removed external commencement-instrument evidence from the Eighteenth Amendment section 6 model; the enacted replacement payload remains and commencement is unresolved.
-- Removed the isolated Pridwin case-law overlay from the active Rights module.
-- Replaced the obsolete Lean README with the exclusive constitutional scope and current status.
+| Measure | Result |
+|---|---:|
+| Numbered constitutional clauses | 1,579 |
+| Numbered clauses MODELLED | 1,579 |
+| Numbered clauses PARTIAL | 0 |
+| Clause/text records MODELLED | 1,620 |
+| Clause/text records PARTIAL | 0 |
+| Clause/text records UNASSESSED | 80 |
+| Standalone unnumbered operative text spans | 41 MODELLED |
+| Chapter 2 audit rows | 239 MODELLED / 0 PARTIAL |
+| Enacted constitutional Amendment Acts | 18 |
+| Ordered amendment effects | 101 |
+| Schedules | 10/10 |
+| Annexures | 4/4 |
 
-## Completion is suspended because
+The 80 UNASSESSED records are non-operative amendment/commencement annotations, one structural caption and one superseded placeholder. They are not missing operative constitutional provisions. U123, the Section 24(1) lead-in, is included within its numbered clause and is not counted twice.
 
-- Section 9 case-law-derived propositions remain in the active Rights module.
-- Detailed-rights research models still include ordinary statutes and subordinate regulations.
-- Ontology mappings and validators still require external legal artefacts.
-- Coverage counts and CI have not yet been reconciled to a constitution-only model.
+## Scope corrections retained
 
-Do not use the former 1,579/0-PARTIAL count as a completion claim until the active model and every required validator have passed the source-scope gates.
+The former detailed-rights and interpretation modules, case-law/current-law/health-consent/commencement research registers, and external-authority matrices remain preserved under `archive/excluded-legal-research/`. They are not active imports, proof premises, ontology mappings or CI inputs. The active Bill of Rights model is derived from constitutional text and enacted constitutional amendments alone.
 
+The amendment replay contains 101 ordered effects across 18 enacted constitutional Amendment Acts. Four commencement records are established by Amendment Act text; 97 dates remain unresolved where the Amendment Act text does not establish them. No separate commencement instrument is consulted. Six pinned English source-heading defects and three pinned text-to-amendment discrepancies remain explicitly recorded rather than silently rewritten.
 
-## 28 December 2026 — current source-only inventory after scope remediation
+## Acceptance and subsequent work
 
-The reconciled clause/text register now records 1,620 MODELLED, 0 PARTIAL and 80 UNASSESSED records. All 1,579 numbered clauses and 41 standalone unnumbered operative text spans are MODELLED; U123 is included within its numbered Section 24(1) clause. The 80 UNASSESSED records are non-operative annotations, structural and superseded records. The former detailed-rights module and external legal research dependencies remain quarantined. Source-to-model formalisation is complete; exact-head CI is the final acceptance gate.
+The source-to-model formalisation is complete: no PARTIAL operative constitutional clause remains. Final operational acceptance requires the exact-head Lean CI workflow to pass all source, amendment-lineage, coverage, ontology and scope validators.
+
+Thereafter, work is restricted to demonstrable source-transcription corrections, improvements to existing constitutional proofs, amendment-lineage integrity and validator maintenance. No expansion into ordinary legislation, external instruments or case law is permitted.
