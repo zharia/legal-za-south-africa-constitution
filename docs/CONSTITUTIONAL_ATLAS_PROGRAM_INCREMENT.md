@@ -4,7 +4,7 @@
 **Prepared:** 28 December 2026  
 **Repository:** zharia/legal-za-south-africa-constitution  
 **Target:** Existing Jekyll / GitHub Pages public site  
-**Visualisation engine:** Apache ECharts; current site pin is 5.5.1  
+**Visualisation engine:** Apache ECharts 6.1.0; native chord series is used  
 **Programme shape:** 8 two-week sprints; 16 weeks; one integrated release  
 **Delivery rule:** Work directly on master unless the repository owner explicitly authorises another branch. No pull request is implied by this plan.
 
@@ -1103,7 +1103,7 @@ This section is updated at the end of each sprint with commit, changed files, CI
 | ID | Decision | Baseline |
 |---|---|---|
 | ADR-ATLAS-001 | Static-site architecture | Retain Jekyll and GitHub Pages; no backend. |
-| ADR-ATLAS-002 | Visualisation library | Apache ECharts only; current pin 5.5.1 pending chord compatibility spike. |
+| ADR-ATLAS-002 | Visualisation library | Apache ECharts only; pin Apache ECharts 6.1.0; use native chord series (introduced in 6.0.0). |
 | ADR-ATLAS-003 | Relationship authority | Only explicit, evidence-backed constitutional references, verified defined terms and enacted amendment effects. |
 | ADR-ATLAS-004 | Canonical identity | Existing 14 chapters and 244 section entries; stable IDs preserve 230A. |
 | ADR-ATLAS-005 | Generated data | Deterministic checked-in JSON bundle; browser does not parse legal sources. |
