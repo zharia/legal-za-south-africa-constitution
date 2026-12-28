@@ -65,3 +65,8 @@ The initial pinned corpus yields three definitions and 192 exact occurrences. Th
 ## Amendment source manifest linkage
 
 The generator also reads **lean/AMENDMENT_SOURCE_MANIFEST.tsv**. Each of the 18 Amendment Act records retains the manifest's Act number, Gazette number/date, official primary-source URL, SHA-256, source verification status, hash status, commencement source and manifest commencement classification. Amendment-effect edges carry the corresponding primary-source URL and SHA-256. These source hashes identify the pinned source record; they do not convert a replay summary into a verbatim quotation.
+
+
+## Performance budget
+
+The uncompressed generated Atlas JSON bundle must remain at or below 1,500,000 bytes. The test suite enforces this ceiling. Browser acceptance also verifies that the semantic section list remains complete, the six visualisations initialise, and mobile layouts do not introduce horizontal page overflow. The graph only expands section-level neighbourhoods to the selected depth; the default chapter overview remains a compact chapter/Act graph.
