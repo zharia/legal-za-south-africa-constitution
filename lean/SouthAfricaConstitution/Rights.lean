@@ -5033,7 +5033,7 @@ structure Section25PropertyProtection (Property Event : Type) where
   noDeprivationOutsideGeneralLaw : ∀ e p, deprivation e p → lawOfGeneralApplication e
   noArbitraryDeprivation : ∀ e p, ¬ arbitraryDeprivation e p
   expropriationHasGeneralLawAndPurpose : ∀ e p, expropriation e p →
-    lawOfGeneralApplication e ∧ publicPurposeOrPublicInterest e
+    lawOfGeneralApplication e ∧ publicPurposeOrPublicInterest e p
   expropriationHasCompensationRoute : ∀ e p, expropriation e p →
     compensationProvided e p ∧ compensationAmountTimeAndMannerAgreedOrCourtDetermined e p
 
@@ -5046,7 +5046,7 @@ theorem section25_1_deprivation_requires_general_law_and_may_not_be_arbitrary
 theorem section25_2_expropriation_requires_purpose_and_compensation_route
     {P E : Type} (r : Section25PropertyProtection P E) (e : E) (p : P)
     (h : r.expropriation e p) :
-    r.lawOfGeneralApplication e ∧ r.publicPurposeOrPublicInterest e ∧
+    r.lawOfGeneralApplication e ∧ r.publicPurposeOrPublicInterest e p ∧
     r.compensationProvided e p ∧
     r.compensationAmountTimeAndMannerAgreedOrCourtDetermined e p := by
   obtain ⟨hlaw, hpurpose⟩ := r.expropriationHasGeneralLawAndPurpose e p h
