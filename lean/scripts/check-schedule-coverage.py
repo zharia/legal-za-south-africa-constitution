@@ -313,8 +313,31 @@ def main() -> None:
         audit = next((row for row in schedule7_rows if row["clause_path"] == f"7.{index + 1}"), None)
         if audit is None or audit["source_file"] != "en/schedule-7.md" or (int(audit["source_line_start"]), int(audit["source_line_end"])) != (source_line, source_line):
             fail(f"Schedule 7 entry {index + 1} has an incorrect source span")
-        if audit["coverage_class"] != "PARTIAL" or audit["legal_currency_status"] != "NOT_A_CURRENT_LAW_AUDIT":
-            fail(f"Schedule 7 entry {index + 1} overstates its status")
+        if audit["coverage_class"] != "MODELLED" or audit["legal_currency_status"] != "NOT_A_CURRENT_LAW_AUDIT":
+            fail(f"Schedule 7 entry {index + 1} must be MODELLED at exact constitutional catalogue scope")
+        required_schedule7 = {
+            "schedule7_has_eleven_repealed_laws",
+            "schedule7_act_identifier_count",
+            "schedule7_repealed_laws_are_distinct",
+            "schedule7_act_identifiers_are_distinct",
+            "schedule7_titles_match_constitutional_catalogue",
+            [
+                "schedule7_lists_constitution_200_1993",
+                "schedule7_lists_amendment_2_1994",
+                "schedule7_lists_amendment_3_1994",
+                "schedule7_lists_amendment_13_1994",
+                "schedule7_lists_amendment_14_1994",
+                "schedule7_lists_amendment_24_1994",
+                "schedule7_lists_amendment_29_1994",
+                "schedule7_lists_amendment_20_1995",
+                "schedule7_lists_amendment_44_1995",
+                "schedule7_lists_amendment_7_1996",
+                "schedule7_lists_amendment_26_1996",
+            ][index],
+        }
+        declarations = set(audit["lean_declarations"].split("; "))
+        if not required_schedule7.issubset(declarations):
+            fail(f"Schedule 7 entry {index + 1} lacks exact catalogue membership and uniqueness proofs")
         for declaration in audit["lean_declarations"].split("; "):
             if declaration not in schedules_source:
                 fail(f"Schedule 7 entry {index + 1} references a missing Lean declaration: {declaration}")
@@ -359,8 +382,8 @@ def main() -> None:
             if row["semantic_status"] != "MODELLED" or row["model_mapping_status"] != "CLAUSE_AUDIT_MODELLED":
                 fail("Schedule 1A must be MODELLED at constitutional map-reference level")
         elif row["source_file"] == "en/schedule-7.md":
-            if row["semantic_status"] != "PARTIAL" or row["model_mapping_status"] != "CLAUSE_AUDIT_PARTIAL":
-                fail("Schedule 7 must remain PARTIAL until its text-level repeal catalogue is closed")
+            if row["semantic_status"] != "MODELLED" or row["model_mapping_status"] != "CLAUSE_AUDIT_MODELLED":
+                fail("Schedule 7 must be MODELLED at exact constitutional catalogue scope")
         elif row["source_file"] in {"en/schedule-6a.md", "en/schedule-6b.md"}:
             if row["semantic_status"] != "PARTIAL" or row["model_mapping_status"] != "TARGETED_HISTORICAL_MODEL":
                 fail(f"{row['source_file']} must remain PARTIAL with its repeal lifecycle audit linked")
