@@ -282,3 +282,6 @@ The active task is confined to constitutional text and enacted constitutional am
 
 
 **Formalisation progress:** Chapter 9 Sections 181–194 have 84/84 numbered records MODELLED, with clause-specific proof sets. Chapter 10 Sections 195–197 have 63/63 numbered records MODELLED. The global inventory is provisionally 1,501 MODELLED / 119 PARTIAL / 80 UNASSESSED. The formalisation scope remains the Constitution and enacted constitutional amendments only.
+
+
+**Latest work:** Section 205 now has clause-specific source proofs for all three numbered clauses. The model retains conditional local-sphere functioning, the distinct national-legislation requirements, and the exact four constitutional police-service objects. Exact-head CI is pending. Scope remains the Constitution and enacted constitutional amendments only.
