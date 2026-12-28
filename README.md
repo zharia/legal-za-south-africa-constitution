@@ -177,20 +177,16 @@ The project is not complete. The existence of a declaration, index entry or data
 
 ## Current state and intellectual honesty
 
-This is an active source-to-model formalisation project. Its coverage classifications describe the degree to which the pinned constitutional text has been represented; they are not claims of legal advice, factual compliance or exhaustive interpretation.
+The Constitution's source-to-model formalisation is complete. The current verified inventory is maintained in the [final scope and completion ledger](lean/FINAL_SCOPE_AND_COMPLETION_LEDGER.md):
 
-The current inventory records:
+- 1,579 numbered clauses MODELLED; zero PARTIAL.
+- Ten schedules and four annexures covered.
+- Eighteen enacted constitutional Amendment Act sources and 101 amendment-effect records validated.
+- 124 unnumbered source spans classified.
+- 243 canonical section records and 1,700 canonical clause/text records validated.
+- Semantic inventory: 1,620 MODELLED / 0 PARTIAL / 80 UNASSESSED. The 80 records are non-operative amendment/commencement annotations, a structural caption and a superseded placeholder.
 
-- **243** section-level coverage records;
-- **1,700** clause/text records in the canonical source inventory;
-- **1,579** numbered clauses, currently **1,553 MODELLED** and **26 PARTIAL**;
-- **80 UNASSESSED** records in the semantic inventory;
-- **124** raw unnumbered source spans, including three that overlap numbered audit spans; and
-- **101** recorded amendment effects across eighteen enacted constitutional amendment Acts.
-
-The amendment replay is a chronological instrument-level ledger. It does not yet prove that every affected constitutional provision has been reconstructed from every successive amendment. The pinned English corpus remains an immutable historical snapshot; the source-to-current-text reconciliation must preserve each amendment's exact wording, commencement and express transitional effect. The Eighteenth Amendment commencement-date discrepancy remains explicitly unresolved rather than silently selected.
-
-Chapter 6's 288 numbered records and Chapter 7's 103 source-audit records are closed at their stated source-bounded scope. Chapter 8 has 124 MODELLED / 0 PARTIAL; Chapter 9 has 84 MODELLED / 0 PARTIAL; Chapter 10 has 63 MODELLED / 0 PARTIAL. Workflow 10237 completed all 37 Lean targets and all clause validators; a stale report summary was corrected and the corrected exact-head run is pending. Section 198 is next. Schedules, annexures, remaining provisions and complete amendment-to-provision lineage remain outstanding.
+The 97 commencement dates not established by the Amendment Act texts remain unresolved. Six pinned English source-heading defects remain recorded. Neither limitation represents an unformalised operative constitutional clause.
 
 ### What Lean verification means
 
@@ -280,81 +276,25 @@ The ontology is the canonical conceptual reference, not a source of law. It expr
 
 ## Project governance and milestones
 
-The repository operating rules are in [AGENTS.md](AGENTS.md). The ordered completion plan is [Golden Path — complete constitutional formalisation](lean/GOLDEN_PATH.md); the active scope and acceptance criteria are in [Constitution text and amendment audit](lean/CONSTITUTION_TEXT_AMENDMENT_AUDIT.md). The current restart point is the [workstream handoff](lean/WORKSTREAM_HANDOFF.md), supported by the [progress ledger](lean/PROGRESS.md) and [milestones](MILESTONES.md).
+The repository operating rules are in [AGENTS.md](AGENTS.md). The current maintenance boundary is defined by the [Golden Path](lean/GOLDEN_PATH.md) and [workstream handoff](lean/WORKSTREAM_HANDOFF.md). The definitive completion inventory is [FINAL_SCOPE_AND_COMPLETION_LEDGER.md](lean/FINAL_SCOPE_AND_COMPLETION_LEDGER.md); execution history is preserved in [PROGRESS.md](lean/PROGRESS.md) and [MILESTONES.md](MILESTONES.md).
 
 The constitutional source and amendment records are:
 
 - [Pinned constitutional source manifest](lean/SOURCE_MANIFEST.tsv)
-- [Constitutional amendment register](lean/AMENDMENT_REGISTER.md)
+- [Constitutional source baseline and known transcription discrepancies](lean/SOURCE_BASELINE.md)
+- [Preamble source-to-model audit](lean/PREAMBLE_AUDIT.tsv)
+- [Unnumbered constitutional text register](lean/UNNUMBERED_TEXT_REGISTER.tsv)
+- [Enacted constitutional amendment register](lean/AMENDMENT_REGISTER.md)
 - [Enacted amendment source manifest and hashes](lean/AMENDMENT_SOURCE_MANIFEST.tsv)
-- [Chronological amendment replay](lean/AMENDMENT_REPLAY.tsv)
-- [Current constitutional text reconciliation](lean/CURRENT_TEXT_SOURCE_RECONCILIATION.md)
-- [Section 6 Eighteenth Amendment concordance](lean/SECTION6_EIGHTEENTH_AMENDMENT_CONCORDANCE.md)
-- [Third-to-Twelfth Amendment concordance for sections 155 and 157](lean/SECTION155_157_THIRD_TO_TWELFTH_CONCORDANCE.md)
-- [Fourth and Fifth Amendment concordance for sections 49, 108, 221 and Schedule 3](lean/SECTION49_108_221_FOURTH_FIFTH_CONCORDANCE.md)
-- [Sixth-to-Eleventh Amendment concordance](lean/SECTION51_230A_SCHEDULE6A_SIXTH_TO_ELEVENTH_CONCORDANCE.md)
-- [Schedule coverage and clause audits](lean/SCHEDULE_COVERAGE.tsv)
+- [Chronological constitutional amendment replay](lean/AMENDMENT_REPLAY.tsv)
+- [Final scope and completion ledger](lean/FINAL_SCOPE_AND_COMPLETION_LEDGER.md)
+- [Schedule coverage](lean/SCHEDULE_COVERAGE.tsv)
+- [Theorem dependency map](lean/THEOREM_DEPENDENCIES.md)
+- [Build, proof trust and reproducibility](lean/BUILD_AND_TRUST.md)
 
-The active task is confined to constitutional text and enacted constitutional amendments. Ordinary legislation, subordinate instruments, case-law research, policy and administrative practice are not workstream targets. Where a constitutional provision refers to an external law, the model records only the constitutional reference and its boundary; it does not expand into a separate audit of that law.
+The current source scope is exclusively the Constitution of the Republic of South Africa, 1996, and the provisions of enacted constitutional Amendment Acts that alter it. Earlier progress entries are an archival record of work as it occurred; superseded task lists and broader historical research notes do not override the current scope, completion status or maintenance boundary.
 
-**Current formalisation note:** Sections 179–180 are closed at clause level. Section 179's eighteen records cover the NPA's structure, NDPP appointment and powers, DPP qualifications and jurisdiction, independence, policy/directive duties, discretionary intervention/review, consultation and representations, final ministerial responsibility and the residual legislative reservation. Section 180's four records preserve the residual competence gate and its three permissive examples. Both passed exact-head workflow 10202.
+## Latest verification
 
-**Formalisation progress:** Chapter 9 Sections 181–194 have 84/84 numbered records MODELLED, with clause-specific proof sets. Chapter 10 Sections 195–197 have 63/63 numbered records MODELLED. The global inventory is 1,594 MODELLED / 26 PARTIAL / 80 UNASSESSED. The formalisation scope remains the Constitution and enacted constitutional amendments only.
+The source-to-model completion checkpoint passed exact-head Lean workflow [10544](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52268546497) with all 33 build jobs successful on commit `9392909cd963240d6163d4382d39e13a0a1bbd0e`. The subsequent documentation reconciliation was recorded separately. Exact-head workflow [10552](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52277675806) also succeeded on commit `905945f9631dc435058d68e8ace639ff6b147e7f`. The final documentation-only commits do not claim a new Lean workflow on their exact head.
 
-The canonical Lean root now imports fourteen Constitution-text domain modules. The separate detailed-rights and judicial-interpretation modules are excluded from the root import graph; the Section 29(2) text model is housed in `Rights.lean`. The active dependency map and checker are restricted to constitutional text and enacted constitutional amendments.
-
-All 101 amendment replay rows have been checked against the fourteen root modules using identifier-token boundary matching; no anchor tokens were missing. Ninety-seven commencement dates remain unresolved where the Amendment Act text itself does not establish them. Exact-head CI is pending. The next substantive task is the historical Schedule 6A/6B source reconstruction from the Eighth and Tenth constitutional Amendment Acts, followed by the unnumbered text-register audit.
-
-
-
-## 28 December 2026 — exact-head constitutional CI passed
-
-- Exact-head workflow [10499](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52227617878) passed on commit `dd1db768508ca9be64784966fdb6d58924a433a5`. All 33 build jobs completed successfully.
-- All fourteen chapter validators passed: 1,579 numbered clauses, all MODELLED and zero PARTIAL. The semantic inventory validated at 1,620 MODELLED / 0 PARTIAL / 80 UNASSESSED across 1,700 clause/text records.
-- All eighteen constitutional Amendment Act sources and 101 amendment-effect records passed source/anchor validation. Ninety-seven commencement dates remain unresolved where the Amendment Act text itself does not establish them.
-- All 124 unnumbered source spans passed classification and scope validation; 78 provenance notes, 44 operative source-to-model reconciliations, one structural caption and one superseded placeholder. No substantive-review records remain.
-- All fourteen schedules/annexures passed bounded coverage validation (ten schedules, four annexures), including historical Schedule 6A and Schedule 6B, the Tenth Amendment's item-9 deletion and separate lifecycle proofs.
-- Schedule coverage, generated clause coverage report, amendment replay, source registers and the empty remediation queue all passed. The queue now correctly accepts its header-only state because no PARTIAL numbered clauses remain.
-- The build reports six source-heading defects in the pinned English corpus. These remain explicit source-transcription defects, not silently reconstructed legal text; the next and final audit is to identify each one, determine whether the missing heading itself is recoverable from the Constitution or an enacted Amendment Act, and document any irreducible source limitation.
-
-
-## 28 December 2026 — source-heading defect register completed
-
-The six heading anomalies reported by the generated constitutional source register are now explicitly documented in `SOURCE_BASELINE.md`: Section 36 is misnumbered 26 in `en/02.md`; Section 52 is misnumbered 53 in `en/04.md`; Section 95 lacks the period after its number in `en/05.md`; Section 146 omits its number in `en/06.md`; Section 192 is misnumbered 193 in `en/09.md`; and Section 226 omits its number in `en/13.md`. The canonical section index retains the correct provision identities and the clause audits cover their content. These are structural transcription defects, not unmodelled operative clauses; the pinned source is not silently rewritten.
-
-Exact-head workflow 10499 passed all 33 build jobs on commit `dd1db768508ca9be64784966fdb6d58924a433a5`. The six heading defects remain explicit in the generated source register. Final work is now limited to the semantic amendment-effect/source-payload concordance, the imported-module premise audit, and a final boundary ledger; no numbered clause remains PARTIAL.
-
-
-**Final integrity phase:** all numbered clauses and schedule/annexure units are classified MODELLED. The remaining work is amendment payload concordance, canonical-module premise review and final scope ledger; unresolved commencement dates are not filled from external instruments. See the latest [workstream handoff](lean/WORKSTREAM_HANDOFF.md) and [progress log](lean/PROGRESS.md).
-
-
-## 28 December 2026 — constitutional formalisation close-out
-
-- Exact-head Lean workflow [10538](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52268159352) passed on commit `67305d5d69d5a3f0147ae1588a378a12796a2367`. All 33 build jobs completed successfully.
-- All fourteen chapter audits passed: 1,579 numbered clauses, 1,579 MODELLED, zero PARTIAL. The canonical semantic inventory validated at 1,620 MODELLED / 0 PARTIAL / 80 UNASSESSED across 1,700 clause/text records.
-- All ten schedules and four annexures passed source-to-model coverage validation. The amendment source validator passed all eighteen constitutional Amendment Act sources and all 101 source-to-Lean effect records. The amendment replay contains four Act-text commencement records and 97 unresolved commencement dates; the latter remain unresolved because the Amendment Act texts alone do not establish them.
-- The 124 unnumbered source spans, 243 canonical section records, all fourteen chapter validators, the reproducible coverage report, amendment replay, source manifests and zero-PARTIAL remediation queue passed.
-- Section 231, Sections 72, 84–85 and 118 audit/validator boundaries were reconciled to the Constitution's own wording; the Eighth Amendment Schedule 6A item 7 lineage is text-only and no longer depends on a court-order model.
-- Formalisation is complete at the constitutional clause and schedule/annexure source-to-model level. Remaining limitations are explicit rather than hidden: 97 commencement dates are unresolved within the permitted source boundary; six pinned English source-heading defects remain recorded; and 80 non-operative semantic annotations/caption/superseded-placeholder records remain UNASSESSED. These do not represent missing operative constitutional clauses.
-- Scope remains exclusively the Constitution and its eighteen enacted constitutional Amendment Acts. No ordinary Act, separate proclamation/notice, regulation, judicial decision, case law, policy or administrative practice was used to complete the model.
-
-
-The definitive residual-boundary and maintenance record is [the final scope and completion ledger](lean/FINAL_SCOPE_AND_COMPLETION_LEDGER.md).
-
-## 28 December 2026 — exact-head completion verification (superseding checkpoint)
-
-Exact-head Lean workflow [10544](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52268546497) passed on `master`, commit `9392909cd963240d6163d4382d39e13a0a1bbd0e`. The workflow's `head_sha` is identical to the current master commit. All 33 build jobs succeeded.
-
-The completed source-to-model inventory is:
-
-- 1,579/1,579 numbered constitutional clauses MODELLED; zero PARTIAL, across all fourteen chapters.
-- All ten schedules and four annexures have bounded source-to-model coverage.
-- All eighteen enacted constitutional Amendment Act sources and all 101 source-to-Lean amendment-effect records validate.
-- All 124 unnumbered source spans are classified; all 243 canonical section records and the 1,700-record clause/text inventory validate.
-- The canonical semantic inventory is 1,620 MODELLED / 0 PARTIAL / 80 UNASSESSED. The 80 are non-operative amendment/commencement annotations, one structural caption and one superseded placeholder—not missing operative constitutional provisions.
-- The amendment replay contains four commencement records established by Amendment Act text and 97 commencement dates that the Amendment Act texts do not establish. Those dates remain unresolved; no separate commencement instrument is consulted.
-- Six pinned English source-heading defects remain explicitly registered. Canonical section identity and clause coverage remain intact; source text is not silently rewritten.
-
-**Completion boundary:** this closes formalisation of the Constitution's operative clause content, schedules, annexures and enacted constitutional amendment effects at source-to-model level. It does not claim factual implementation, legal currency beyond the pinned constitutional sources, or case-specific application. The separate 108-cell Section 7(2) contextual duty-assessment matrix remains an application/evidence work queue, not a missing constitutional clause: all 108 contextual applicability/discharge outcomes remain unassessed and are not prerequisites for this source-to-model completion gate.
-
-Scope is confined to the Constitution and its eighteen enacted constitutional Amendment Acts. Ordinary Acts, separate commencement instruments, regulations, proclamations/notices, case law, policies and administrative practice are excluded. No future work should expand into those sources to resolve the expressly recorded limitations.
