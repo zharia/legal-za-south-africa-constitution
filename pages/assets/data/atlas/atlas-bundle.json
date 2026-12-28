@@ -407,6 +407,7 @@
         "startLine": 11,
         "endLine": 24,
         "blobSha": "2b257a9cdb6235f20658ca029d9020984790cb8d",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/01.md#L11-L24"
@@ -429,6 +430,7 @@
         "startLine": 25,
         "endLine": 29,
         "blobSha": "2b257a9cdb6235f20658ca029d9020984790cb8d",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/01.md#L25-L29"
@@ -451,6 +453,7 @@
         "startLine": 30,
         "endLine": 37,
         "blobSha": "2b257a9cdb6235f20658ca029d9020984790cb8d",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/01.md#L30-L37"
@@ -473,6 +476,7 @@
         "startLine": 38,
         "endLine": 41,
         "blobSha": "2b257a9cdb6235f20658ca029d9020984790cb8d",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/01.md#L38-L41"
@@ -495,6 +499,7 @@
         "startLine": 42,
         "endLine": 45,
         "blobSha": "2b257a9cdb6235f20658ca029d9020984790cb8d",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/01.md#L42-L45"
@@ -517,6 +522,7 @@
         "startLine": 46,
         "endLine": 62,
         "blobSha": "2b257a9cdb6235f20658ca029d9020984790cb8d",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/01.md#L46-L62"
@@ -536,14 +542,15 @@
       "chapterTitle": "Chapter 2: Bill of rights",
       "source": {
         "path": "en/02.md",
-        "startLine": 5,
+        "startLine": 7,
         "endLine": 12,
         "blobSha": "c517cadd5896c4f6087381d310d12fe47d9f9bc0",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Rights.lean",
         "coverageNote": "heading located",
-        "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/02.md#L5-L12"
+        "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/02.md#L7-L12"
       },
-      "text": "# Chapter 2: Bill of rights (ss 7–39)\n\n## 7. Rights\n\n1.\tThis Bill of Rights is a cornerstone of democracy in South Africa. It enshrines the rights of all people in our country and affirms the democratic values of human dignity, equality and freedom.\n2.\tThe state must respect, protect, promote and fulfil the rights in the Bill of rights.\n3.\tThe rights in the Bill of Rights are subject to the limitations contained or referred to in section 36, or elsewhere in the Bill.\n",
+      "text": "## 7. Rights\n\n1.\tThis Bill of Rights is a cornerstone of democracy in South Africa. It enshrines the rights of all people in our country and affirms the democratic values of human dignity, equality and freedom.\n2.\tThe state must respect, protect, promote and fulfil the rights in the Bill of rights.\n3.\tThe rights in the Bill of Rights are subject to the limitations contained or referred to in section 36, or elsewhere in the Bill.\n",
       "fragmentMode": "whole-section",
       "fragmentIds": [
         "section-7"
@@ -561,6 +568,7 @@
         "startLine": 13,
         "endLine": 21,
         "blobSha": "c517cadd5896c4f6087381d310d12fe47d9f9bc0",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Rights.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/02.md#L13-L21"
@@ -583,6 +591,7 @@
         "startLine": 22,
         "endLine": 29,
         "blobSha": "c517cadd5896c4f6087381d310d12fe47d9f9bc0",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Rights.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/02.md#L22-L29"
@@ -605,6 +614,7 @@
         "startLine": 30,
         "endLine": 33,
         "blobSha": "c517cadd5896c4f6087381d310d12fe47d9f9bc0",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Rights.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/02.md#L30-L33"
@@ -627,6 +637,7 @@
         "startLine": 34,
         "endLine": 37,
         "blobSha": "c517cadd5896c4f6087381d310d12fe47d9f9bc0",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Rights.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/02.md#L34-L37"
@@ -649,6 +660,7 @@
         "startLine": 38,
         "endLine": 50,
         "blobSha": "c517cadd5896c4f6087381d310d12fe47d9f9bc0",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Rights.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/02.md#L38-L50"
@@ -671,6 +683,7 @@
         "startLine": 51,
         "endLine": 54,
         "blobSha": "c517cadd5896c4f6087381d310d12fe47d9f9bc0",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Rights.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/02.md#L51-L54"
@@ -693,6 +706,7 @@
         "startLine": 55,
         "endLine": 62,
         "blobSha": "c517cadd5896c4f6087381d310d12fe47d9f9bc0",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Rights.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/02.md#L55-L62"
@@ -715,6 +729,7 @@
         "startLine": 63,
         "endLine": 75,
         "blobSha": "c517cadd5896c4f6087381d310d12fe47d9f9bc0",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Rights.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/02.md#L63-L75"
@@ -737,6 +752,7 @@
         "startLine": 76,
         "endLine": 87,
         "blobSha": "c517cadd5896c4f6087381d310d12fe47d9f9bc0",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Rights.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/02.md#L76-L87"
@@ -759,6 +775,7 @@
         "startLine": 88,
         "endLine": 91,
         "blobSha": "c517cadd5896c4f6087381d310d12fe47d9f9bc0",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Rights.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/02.md#L88-L91"
@@ -781,6 +798,7 @@
         "startLine": 92,
         "endLine": 95,
         "blobSha": "c517cadd5896c4f6087381d310d12fe47d9f9bc0",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Rights.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/02.md#L92-L95"
@@ -803,6 +821,7 @@
         "startLine": 96,
         "endLine": 106,
         "blobSha": "c517cadd5896c4f6087381d310d12fe47d9f9bc0",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Rights.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/02.md#L96-L106"
@@ -825,6 +844,7 @@
         "startLine": 107,
         "endLine": 110,
         "blobSha": "c517cadd5896c4f6087381d310d12fe47d9f9bc0",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Rights.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/02.md#L107-L110"
@@ -847,6 +867,7 @@
         "startLine": 111,
         "endLine": 117,
         "blobSha": "c517cadd5896c4f6087381d310d12fe47d9f9bc0",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Rights.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/02.md#L111-L117"
@@ -869,6 +890,7 @@
         "startLine": 118,
         "endLine": 121,
         "blobSha": "c517cadd5896c4f6087381d310d12fe47d9f9bc0",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Rights.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/02.md#L118-L121"
@@ -891,6 +913,7 @@
         "startLine": 122,
         "endLine": 138,
         "blobSha": "c517cadd5896c4f6087381d310d12fe47d9f9bc0",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Rights.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/02.md#L122-L138"
@@ -913,6 +936,7 @@
         "startLine": 139,
         "endLine": 147,
         "blobSha": "c517cadd5896c4f6087381d310d12fe47d9f9bc0",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Rights.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/02.md#L139-L147"
@@ -935,6 +959,7 @@
         "startLine": 148,
         "endLine": 168,
         "blobSha": "c517cadd5896c4f6087381d310d12fe47d9f9bc0",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Rights.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/02.md#L148-L168"
@@ -957,6 +982,7 @@
         "startLine": 169,
         "endLine": 174,
         "blobSha": "c517cadd5896c4f6087381d310d12fe47d9f9bc0",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Rights.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/02.md#L169-L174"
@@ -979,6 +1005,7 @@
         "startLine": 175,
         "endLine": 183,
         "blobSha": "c517cadd5896c4f6087381d310d12fe47d9f9bc0",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Rights.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/02.md#L175-L183"
@@ -1001,6 +1028,7 @@
         "startLine": 184,
         "endLine": 202,
         "blobSha": "c517cadd5896c4f6087381d310d12fe47d9f9bc0",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Rights.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/02.md#L184-L202"
@@ -1023,6 +1051,7 @@
         "startLine": 203,
         "endLine": 217,
         "blobSha": "c517cadd5896c4f6087381d310d12fe47d9f9bc0",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Rights.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/02.md#L203-L217"
@@ -1045,6 +1074,7 @@
         "startLine": 218,
         "endLine": 221,
         "blobSha": "c517cadd5896c4f6087381d310d12fe47d9f9bc0",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Rights.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/02.md#L218-L221"
@@ -1067,6 +1097,7 @@
         "startLine": 222,
         "endLine": 228,
         "blobSha": "c517cadd5896c4f6087381d310d12fe47d9f9bc0",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Rights.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/02.md#L222-L228"
@@ -1089,6 +1120,7 @@
         "startLine": 229,
         "endLine": 235,
         "blobSha": "c517cadd5896c4f6087381d310d12fe47d9f9bc0",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Rights.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/02.md#L229-L235"
@@ -1111,6 +1143,7 @@
         "startLine": 236,
         "endLine": 244,
         "blobSha": "c517cadd5896c4f6087381d310d12fe47d9f9bc0",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Rights.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/02.md#L236-L244"
@@ -1133,6 +1166,7 @@
         "startLine": 245,
         "endLine": 248,
         "blobSha": "c517cadd5896c4f6087381d310d12fe47d9f9bc0",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Rights.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/02.md#L245-L248"
@@ -1155,6 +1189,7 @@
         "startLine": 249,
         "endLine": 291,
         "blobSha": "c517cadd5896c4f6087381d310d12fe47d9f9bc0",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Rights.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/02.md#L249-L291"
@@ -1177,6 +1212,7 @@
         "startLine": 292,
         "endLine": 301,
         "blobSha": "c517cadd5896c4f6087381d310d12fe47d9f9bc0",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Rights.lean",
         "coverageNote": "source heading is numbered 26; canonical section is 36",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/02.md#L292-L301"
@@ -1199,6 +1235,7 @@
         "startLine": 302,
         "endLine": 349,
         "blobSha": "c517cadd5896c4f6087381d310d12fe47d9f9bc0",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Rights.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/02.md#L302-L349"
@@ -1221,6 +1258,7 @@
         "startLine": 350,
         "endLine": 358,
         "blobSha": "c517cadd5896c4f6087381d310d12fe47d9f9bc0",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Rights.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/02.md#L350-L358"
@@ -1243,6 +1281,7 @@
         "startLine": 359,
         "endLine": 367,
         "blobSha": "c517cadd5896c4f6087381d310d12fe47d9f9bc0",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Rights.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/02.md#L359-L367"
@@ -1265,6 +1304,7 @@
         "startLine": 7,
         "endLine": 11,
         "blobSha": "c5fd0ea02f3902b2d87ce5a0380412db9b1353a8",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Government.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/03.md#L7-L11"
@@ -1287,6 +1327,7 @@
         "startLine": 12,
         "endLine": 34,
         "blobSha": "c5fd0ea02f3902b2d87ce5a0380412db9b1353a8",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Government.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/03.md#L12-L34"
@@ -1309,6 +1350,7 @@
         "startLine": 7,
         "endLine": 17,
         "blobSha": "eacdd3096bf7f7d8cfb7e20705d7f6af2255737c",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Parliament.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/04.md#L7-L17"
@@ -1331,6 +1373,7 @@
         "startLine": 18,
         "endLine": 24,
         "blobSha": "eacdd3096bf7f7d8cfb7e20705d7f6af2255737c",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Parliament.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/04.md#L18-L24"
@@ -1353,6 +1396,7 @@
         "startLine": 25,
         "endLine": 44,
         "blobSha": "eacdd3096bf7f7d8cfb7e20705d7f6af2255737c",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Parliament.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/04.md#L25-L44"
@@ -1375,6 +1419,7 @@
         "startLine": 45,
         "endLine": 59,
         "blobSha": "eacdd3096bf7f7d8cfb7e20705d7f6af2255737c",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Parliament.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/04.md#L45-L59"
@@ -1397,6 +1442,7 @@
         "startLine": 60,
         "endLine": 71,
         "blobSha": "eacdd3096bf7f7d8cfb7e20705d7f6af2255737c",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Parliament.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/04.md#L60-L71"
@@ -1419,6 +1465,7 @@
         "startLine": 72,
         "endLine": 92,
         "blobSha": "eacdd3096bf7f7d8cfb7e20705d7f6af2255737c",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Parliament.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/04.md#L72-L92"
@@ -1441,6 +1488,7 @@
         "startLine": 93,
         "endLine": 96,
         "blobSha": "eacdd3096bf7f7d8cfb7e20705d7f6af2255737c",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Parliament.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/04.md#L93-L96"
@@ -1463,6 +1511,7 @@
         "startLine": 97,
         "endLine": 107,
         "blobSha": "eacdd3096bf7f7d8cfb7e20705d7f6af2255737c",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Parliament.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/04.md#L97-L107"
@@ -1485,6 +1534,7 @@
         "startLine": 108,
         "endLine": 116,
         "blobSha": "eacdd3096bf7f7d8cfb7e20705d7f6af2255737c",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Parliament.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/04.md#L108-L116"
@@ -1507,6 +1557,7 @@
         "startLine": 117,
         "endLine": 126,
         "blobSha": "eacdd3096bf7f7d8cfb7e20705d7f6af2255737c",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Parliament.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/04.md#L117-L126"
@@ -1529,6 +1580,7 @@
         "startLine": 127,
         "endLine": 138,
         "blobSha": "eacdd3096bf7f7d8cfb7e20705d7f6af2255737c",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Parliament.lean",
         "coverageNote": "source heading is numbered 53; canonical section is 52",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/04.md#L127-L138"
@@ -1549,30 +1601,9 @@
       "source": {
         "path": "en/04.md",
         "startLine": 139,
-        "endLine": 138,
-        "blobSha": "eacdd3096bf7f7d8cfb7e20705d7f6af2255737c",
-        "coverageModule": "SouthAfricaConstitution/Parliament.lean",
-        "coverageNote": "heading located",
-        "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/04.md#L139-L138"
-      },
-      "text": "",
-      "fragmentMode": "whole-section",
-      "fragmentIds": [
-        "section-53"
-      ]
-    },
-    {
-      "id": "section-65",
-      "number": "65",
-      "title": "Decisions",
-      "chapter": 4,
-      "chapterId": "chapter-4",
-      "chapterTitle": "Chapter 4: Parliament",
-      "source": {
-        "path": "en/04.md",
-        "startLine": 139,
         "endLine": 148,
         "blobSha": "eacdd3096bf7f7d8cfb7e20705d7f6af2255737c",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Parliament.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/04.md#L139-L148"
@@ -1580,7 +1611,7 @@
       "text": "### 53. Decisions\n\n1.\tExcept where the Constitution provides otherwise—\n\t1.\ta majority of the members of the National Assembly must be present before a vote may be taken on a Bill or an amendment to a Bill;\n\t1.\tat least one third of the members must be present before a vote may be taken on any other question before the Assembly; and\n\t1.\tall questions before the Assembly are decided by a majority of the votes cast.\n1.\tThe member of the National Assembly presiding at a meeting of the Assembly has no deliberative vote, but—\n\t1.\tmust cast a deciding vote when there is an equal number of votes on each side of a question; and\n\t1.\tmay cast a deliberative vote when a question must be decided with a supporting vote of at least two thirds of the members of the Assembly. \n",
       "fragmentMode": "whole-section",
       "fragmentIds": [
-        "section-65"
+        "section-53"
       ]
     },
     {
@@ -1595,6 +1626,7 @@
         "startLine": 149,
         "endLine": 155,
         "blobSha": "eacdd3096bf7f7d8cfb7e20705d7f6af2255737c",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Parliament.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/04.md#L149-L155"
@@ -1617,6 +1649,7 @@
         "startLine": 156,
         "endLine": 166,
         "blobSha": "eacdd3096bf7f7d8cfb7e20705d7f6af2255737c",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Parliament.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/04.md#L156-L166"
@@ -1639,6 +1672,7 @@
         "startLine": 167,
         "endLine": 174,
         "blobSha": "eacdd3096bf7f7d8cfb7e20705d7f6af2255737c",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Parliament.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/04.md#L167-L174"
@@ -1661,6 +1695,7 @@
         "startLine": 175,
         "endLine": 185,
         "blobSha": "eacdd3096bf7f7d8cfb7e20705d7f6af2255737c",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Parliament.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/04.md#L175-L185"
@@ -1681,30 +1716,9 @@
       "source": {
         "path": "en/04.md",
         "startLine": 186,
-        "endLine": 185,
-        "blobSha": "eacdd3096bf7f7d8cfb7e20705d7f6af2255737c",
-        "coverageModule": "SouthAfricaConstitution/Parliament.lean",
-        "coverageNote": "heading located",
-        "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/04.md#L186-L185"
-      },
-      "text": "",
-      "fragmentMode": "whole-section",
-      "fragmentIds": [
-        "section-58"
-      ]
-    },
-    {
-      "id": "section-71",
-      "number": "71",
-      "title": "Privilege",
-      "chapter": 4,
-      "chapterId": "chapter-4",
-      "chapterTitle": "Chapter 4: Parliament",
-      "source": {
-        "path": "en/04.md",
-        "startLine": 186,
         "endLine": 198,
         "blobSha": "eacdd3096bf7f7d8cfb7e20705d7f6af2255737c",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Parliament.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/04.md#L186-L198"
@@ -1712,7 +1726,7 @@
       "text": "### 58. Privilege\n\n1.\tCabinet members, Deputy Ministers and members of the National Assembly—\n\t1.\thave freedom of speech in the Assembly and in its committees, subject to its rules and orders; and\n\t1.\tare not liable to civil or criminal proceedings, arrest, imprisonment or damages for—\n\t\t1.\tanything that they have said in, produced before or submitted to the Assembly or any of its committees; or\n\t\t1.\tanything revealed as a result of anything that they have said in, produced before or submitted to the Assembly or any of its committees.\n1.\tOther privileges and immunities of the National Assembly, Cabinet members and members of the Assembly may be prescribed by national legislation.\n1.\tSalaries, allowances and benefits payable to members of the National Assembly are a direct charge against the National Revenue Fund.\n\n\t> [S. 58 amended by s. 4 of the Constitution Sixth Amendment Act of 2001.]\n\t{:.note}\n",
       "fragmentMode": "whole-section",
       "fragmentIds": [
-        "section-71"
+        "section-58"
       ]
     },
     {
@@ -1727,6 +1741,7 @@
         "startLine": 199,
         "endLine": 209,
         "blobSha": "eacdd3096bf7f7d8cfb7e20705d7f6af2255737c",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Parliament.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/04.md#L199-L209"
@@ -1749,6 +1764,7 @@
         "startLine": 210,
         "endLine": 219,
         "blobSha": "eacdd3096bf7f7d8cfb7e20705d7f6af2255737c",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Parliament.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/04.md#L210-L219"
@@ -1771,6 +1787,7 @@
         "startLine": 220,
         "endLine": 237,
         "blobSha": "eacdd3096bf7f7d8cfb7e20705d7f6af2255737c",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Parliament.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/04.md#L220-L237"
@@ -1793,6 +1810,7 @@
         "startLine": 238,
         "endLine": 260,
         "blobSha": "eacdd3096bf7f7d8cfb7e20705d7f6af2255737c",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Parliament.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/04.md#L238-L260"
@@ -1815,6 +1833,7 @@
         "startLine": 261,
         "endLine": 266,
         "blobSha": "eacdd3096bf7f7d8cfb7e20705d7f6af2255737c",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Parliament.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/04.md#L261-L266"
@@ -1835,16 +1854,40 @@
       "source": {
         "path": "en/04.md",
         "startLine": 267,
-        "endLine": 287,
+        "endLine": 280,
         "blobSha": "eacdd3096bf7f7d8cfb7e20705d7f6af2255737c",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Parliament.lean",
         "coverageNote": "heading located",
-        "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/04.md#L267-L287"
+        "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/04.md#L267-L280"
       },
-      "text": "### 64. Chairperson and Deputy Chairpersons\n\n1.\tThe National Council of Provinces must elect a Chairperson and two Deputy Chairpersons from among the delegates.\n1.\tThe Chairperson and one of the Deputy Chairpersons are elected from among the permanent delegates for five years unless their terms as delegates expire earlier.\n1.\tThe other Deputy Chairperson is elected for a term of one year, and must be succeeded by a delegate from another province, so that every province is represented in turn.\n1.\tThe Chief Justice must preside over the election of the Chairperson, or designate another judge to do so. The Chairperson presides over the election of the Deputy Chairpersons.\n\n\t> [Sub-s. (4) substituted by s. 5 of the Constitution Sixth Amendment Act of 2001.]\n\t{:.note}\n\n1.\tThe procedure set out in Part A of Schedule 3 applies to the election of the Chairperson and the Deputy Chairpersons.\n1.\tThe National Council of Provinces may remove the Chairperson or a Deputy Chairperson from office.\n1.\tIn terms of its rules and orders, the National Council of Provinces may elect from among the delegates other presiding officers to assist the Chairperson and Deputy Chairpersons.\n\n### 65. Decisions\n\n1.\tExcept where the Constitution provides otherwise—\n\t1.\teach province has one vote, which is cast on behalf of the province by the head of its delegation; and\n\t1.\tall questions before the National Council of Provinces are agreed when at least five provinces vote in favour of the question.\n1.\tAn Act of Parliament, enacted in accordance with the procedure established by either subsection (1) or subsection (2) of section 76, must provide for a uniform procedure in terms of which provincial legislatures confer authority on their delegations to cast votes on their behalf.\n",
+      "text": "### 64. Chairperson and Deputy Chairpersons\n\n1.\tThe National Council of Provinces must elect a Chairperson and two Deputy Chairpersons from among the delegates.\n1.\tThe Chairperson and one of the Deputy Chairpersons are elected from among the permanent delegates for five years unless their terms as delegates expire earlier.\n1.\tThe other Deputy Chairperson is elected for a term of one year, and must be succeeded by a delegate from another province, so that every province is represented in turn.\n1.\tThe Chief Justice must preside over the election of the Chairperson, or designate another judge to do so. The Chairperson presides over the election of the Deputy Chairpersons.\n\n\t> [Sub-s. (4) substituted by s. 5 of the Constitution Sixth Amendment Act of 2001.]\n\t{:.note}\n\n1.\tThe procedure set out in Part A of Schedule 3 applies to the election of the Chairperson and the Deputy Chairpersons.\n1.\tThe National Council of Provinces may remove the Chairperson or a Deputy Chairperson from office.\n1.\tIn terms of its rules and orders, the National Council of Provinces may elect from among the delegates other presiding officers to assist the Chairperson and Deputy Chairpersons.\n",
       "fragmentMode": "whole-section",
       "fragmentIds": [
         "section-64"
+      ]
+    },
+    {
+      "id": "section-65",
+      "number": "65",
+      "title": "Decisions",
+      "chapter": 4,
+      "chapterId": "chapter-4",
+      "chapterTitle": "Chapter 4: Parliament",
+      "source": {
+        "path": "en/04.md",
+        "startLine": 281,
+        "endLine": 287,
+        "blobSha": "eacdd3096bf7f7d8cfb7e20705d7f6af2255737c",
+        "headingResolution": "ordered-title-match",
+        "coverageModule": "SouthAfricaConstitution/Parliament.lean",
+        "coverageNote": "heading located",
+        "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/04.md#L281-L287"
+      },
+      "text": "### 65. Decisions\n\n1.\tExcept where the Constitution provides otherwise—\n\t1.\teach province has one vote, which is cast on behalf of the province by the head of its delegation; and\n\t1.\tall questions before the National Council of Provinces are agreed when at least five provinces vote in favour of the question.\n1.\tAn Act of Parliament, enacted in accordance with the procedure established by either subsection (1) or subsection (2) of section 76, must provide for a uniform procedure in terms of which provincial legislatures confer authority on their delegations to cast votes on their behalf.\n",
+      "fragmentMode": "whole-section",
+      "fragmentIds": [
+        "section-65"
       ]
     },
     {
@@ -1859,6 +1902,7 @@
         "startLine": 288,
         "endLine": 292,
         "blobSha": "eacdd3096bf7f7d8cfb7e20705d7f6af2255737c",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Parliament.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/04.md#L288-L292"
@@ -1881,6 +1925,7 @@
         "startLine": 293,
         "endLine": 296,
         "blobSha": "eacdd3096bf7f7d8cfb7e20705d7f6af2255737c",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Parliament.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/04.md#L293-L296"
@@ -1903,6 +1948,7 @@
         "startLine": 297,
         "endLine": 302,
         "blobSha": "eacdd3096bf7f7d8cfb7e20705d7f6af2255737c",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Parliament.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/04.md#L297-L302"
@@ -1925,6 +1971,7 @@
         "startLine": 303,
         "endLine": 310,
         "blobSha": "eacdd3096bf7f7d8cfb7e20705d7f6af2255737c",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Parliament.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/04.md#L303-L310"
@@ -1945,16 +1992,40 @@
       "source": {
         "path": "en/04.md",
         "startLine": 311,
-        "endLine": 330,
+        "endLine": 320,
         "blobSha": "eacdd3096bf7f7d8cfb7e20705d7f6af2255737c",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Parliament.lean",
         "coverageNote": "heading located",
-        "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/04.md#L311-L330"
+        "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/04.md#L311-L320"
       },
-      "text": "### 70. Internal arrangements, proceedings and procedures of National Council\n\n1.\tThe National Council of Provinces may—\n\t1.\tdetermine and control its internal arrangements, proceedings and procedures; and\n\t1.\tmake rules and orders concerning its business, with due regard to representative and participatory democracy, accountability, transparency and public involvement.\n1.\tThe rules and orders of the National Council of Provinces must provide for—\n\t1.\tthe establishment, composition, powers, functions, procedures and duration of its committees;\n\t1.\tthe participation of all the provinces in its proceedings in a manner consistent with democracy; and\n\t1.\tthe participation in the proceedings of the Council and its committees of minority parties represented in the Council, in a manner consistent with democracy, whenever a matter is to be decided in accordance with section 75.\n\n### 71. Privilege\n\n1.\tDelegates to the National Council of Provinces and the persons referred to in sections 66 and 67—\n\t1.\thave freedom of speech in the Council and in its committees, subject to its rules and orders; and\n\t1.\tare not liable to civil or criminal proceedings, arrest, imprisonment or damages for—\n\t\t1.\tanything that they have said in, produced before or submitted to the Council or any of its committees; or\n\t\t1.\tanything revealed as a result of anything that they have said in, produced before or submitted to the Council or any of its committees.\n1.\tOther privileges and immunities of the National Council of Provinces, delegates to the Council and persons referred to in sections 66 and 67 may be prescribed by national legislation.\n1.\tSalaries, allowances and benefits payable to permanent members of the National Council of Provinces are a direct charge against the National Revenue Fund.\n",
+      "text": "### 70. Internal arrangements, proceedings and procedures of National Council\n\n1.\tThe National Council of Provinces may—\n\t1.\tdetermine and control its internal arrangements, proceedings and procedures; and\n\t1.\tmake rules and orders concerning its business, with due regard to representative and participatory democracy, accountability, transparency and public involvement.\n1.\tThe rules and orders of the National Council of Provinces must provide for—\n\t1.\tthe establishment, composition, powers, functions, procedures and duration of its committees;\n\t1.\tthe participation of all the provinces in its proceedings in a manner consistent with democracy; and\n\t1.\tthe participation in the proceedings of the Council and its committees of minority parties represented in the Council, in a manner consistent with democracy, whenever a matter is to be decided in accordance with section 75.\n",
       "fragmentMode": "whole-section",
       "fragmentIds": [
         "section-70"
+      ]
+    },
+    {
+      "id": "section-71",
+      "number": "71",
+      "title": "Privilege",
+      "chapter": 4,
+      "chapterId": "chapter-4",
+      "chapterTitle": "Chapter 4: Parliament",
+      "source": {
+        "path": "en/04.md",
+        "startLine": 321,
+        "endLine": 330,
+        "blobSha": "eacdd3096bf7f7d8cfb7e20705d7f6af2255737c",
+        "headingResolution": "ordered-title-match",
+        "coverageModule": "SouthAfricaConstitution/Parliament.lean",
+        "coverageNote": "heading located",
+        "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/04.md#L321-L330"
+      },
+      "text": "### 71. Privilege\n\n1.\tDelegates to the National Council of Provinces and the persons referred to in sections 66 and 67—\n\t1.\thave freedom of speech in the Council and in its committees, subject to its rules and orders; and\n\t1.\tare not liable to civil or criminal proceedings, arrest, imprisonment or damages for—\n\t\t1.\tanything that they have said in, produced before or submitted to the Council or any of its committees; or\n\t\t1.\tanything revealed as a result of anything that they have said in, produced before or submitted to the Council or any of its committees.\n1.\tOther privileges and immunities of the National Council of Provinces, delegates to the Council and persons referred to in sections 66 and 67 may be prescribed by national legislation.\n1.\tSalaries, allowances and benefits payable to permanent members of the National Council of Provinces are a direct charge against the National Revenue Fund.\n",
+      "fragmentMode": "whole-section",
+      "fragmentIds": [
+        "section-71"
       ]
     },
     {
@@ -1969,6 +2040,7 @@
         "startLine": 331,
         "endLine": 341,
         "blobSha": "eacdd3096bf7f7d8cfb7e20705d7f6af2255737c",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Parliament.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/04.md#L331-L341"
@@ -1991,6 +2063,7 @@
         "startLine": 342,
         "endLine": 359,
         "blobSha": "eacdd3096bf7f7d8cfb7e20705d7f6af2255737c",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Parliament.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/04.md#L342-L359"
@@ -2013,6 +2086,7 @@
         "startLine": 360,
         "endLine": 387,
         "blobSha": "eacdd3096bf7f7d8cfb7e20705d7f6af2255737c",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Parliament.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/04.md#L360-L387"
@@ -2035,6 +2109,7 @@
         "startLine": 388,
         "endLine": 404,
         "blobSha": "eacdd3096bf7f7d8cfb7e20705d7f6af2255737c",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Parliament.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/04.md#L388-L404"
@@ -2057,6 +2132,7 @@
         "startLine": 405,
         "endLine": 461,
         "blobSha": "eacdd3096bf7f7d8cfb7e20705d7f6af2255737c",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Parliament.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/04.md#L405-L461"
@@ -2079,6 +2155,7 @@
         "startLine": 462,
         "endLine": 478,
         "blobSha": "eacdd3096bf7f7d8cfb7e20705d7f6af2255737c",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Parliament.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/04.md#L462-L478"
@@ -2101,6 +2178,7 @@
         "startLine": 479,
         "endLine": 487,
         "blobSha": "eacdd3096bf7f7d8cfb7e20705d7f6af2255737c",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Parliament.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/04.md#L479-L487"
@@ -2123,6 +2201,7 @@
         "startLine": 488,
         "endLine": 499,
         "blobSha": "eacdd3096bf7f7d8cfb7e20705d7f6af2255737c",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Parliament.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/04.md#L488-L499"
@@ -2145,6 +2224,7 @@
         "startLine": 500,
         "endLine": 510,
         "blobSha": "eacdd3096bf7f7d8cfb7e20705d7f6af2255737c",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Parliament.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/04.md#L500-L510"
@@ -2167,6 +2247,7 @@
         "startLine": 511,
         "endLine": 514,
         "blobSha": "eacdd3096bf7f7d8cfb7e20705d7f6af2255737c",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Parliament.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/04.md#L511-L514"
@@ -2189,6 +2270,7 @@
         "startLine": 515,
         "endLine": 518,
         "blobSha": "eacdd3096bf7f7d8cfb7e20705d7f6af2255737c",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Parliament.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/04.md#L515-L518"
@@ -2208,14 +2290,15 @@
       "chapterTitle": "Chapter 5: The President and National Executive",
       "source": {
         "path": "en/05.md",
-        "startLine": 5,
+        "startLine": 7,
         "endLine": 13,
         "blobSha": "d55e46ea2462c5a5c5056619cc8f4cee9b4ce99a",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Executive.lean",
         "coverageNote": "heading located",
-        "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/05.md#L5-L13"
+        "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/05.md#L7-L13"
       },
-      "text": "# Chapter 5: The President and National Executive (ss 83–102)\n\n## 83. The President\n\n1.\tThe President—\n\t1.\tis the Head of State and head of the national executive;\n\t1.\tmust uphold, defend and respect the Constitution as the supreme law of the Republic; and\n\t1.\tpromotes the unity of the nation and that which will advance the Republic.\n",
+      "text": "## 83. The President\n\n1.\tThe President—\n\t1.\tis the Head of State and head of the national executive;\n\t1.\tmust uphold, defend and respect the Constitution as the supreme law of the Republic; and\n\t1.\tpromotes the unity of the nation and that which will advance the Republic.\n",
       "fragmentMode": "whole-section",
       "fragmentIds": [
         "section-83"
@@ -2233,6 +2316,7 @@
         "startLine": 14,
         "endLine": 32,
         "blobSha": "d55e46ea2462c5a5c5056619cc8f4cee9b4ce99a",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Executive.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/05.md#L14-L32"
@@ -2255,6 +2339,7 @@
         "startLine": 33,
         "endLine": 42,
         "blobSha": "d55e46ea2462c5a5c5056619cc8f4cee9b4ce99a",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Executive.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/05.md#L33-L42"
@@ -2277,6 +2362,7 @@
         "startLine": 43,
         "endLine": 56,
         "blobSha": "d55e46ea2462c5a5c5056619cc8f4cee9b4ce99a",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Executive.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/05.md#L43-L56"
@@ -2299,6 +2385,7 @@
         "startLine": 57,
         "endLine": 60,
         "blobSha": "d55e46ea2462c5a5c5056619cc8f4cee9b4ce99a",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Executive.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/05.md#L57-L60"
@@ -2321,6 +2408,7 @@
         "startLine": 61,
         "endLine": 65,
         "blobSha": "d55e46ea2462c5a5c5056619cc8f4cee9b4ce99a",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Executive.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/05.md#L61-L65"
@@ -2343,6 +2431,7 @@
         "startLine": 66,
         "endLine": 73,
         "blobSha": "d55e46ea2462c5a5c5056619cc8f4cee9b4ce99a",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Executive.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/05.md#L66-L73"
@@ -2365,6 +2454,7 @@
         "startLine": 74,
         "endLine": 88,
         "blobSha": "d55e46ea2462c5a5c5056619cc8f4cee9b4ce99a",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Executive.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/05.md#L74-L88"
@@ -2387,6 +2477,7 @@
         "startLine": 89,
         "endLine": 99,
         "blobSha": "d55e46ea2462c5a5c5056619cc8f4cee9b4ce99a",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Executive.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/05.md#L89-L99"
@@ -2409,6 +2500,7 @@
         "startLine": 100,
         "endLine": 107,
         "blobSha": "d55e46ea2462c5a5c5056619cc8f4cee9b4ce99a",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Executive.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/05.md#L100-L107"
@@ -2431,6 +2523,7 @@
         "startLine": 108,
         "endLine": 118,
         "blobSha": "d55e46ea2462c5a5c5056619cc8f4cee9b4ce99a",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Executive.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/05.md#L108-L118"
@@ -2453,6 +2546,7 @@
         "startLine": 119,
         "endLine": 122,
         "blobSha": "d55e46ea2462c5a5c5056619cc8f4cee9b4ce99a",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Executive.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/05.md#L119-L122"
@@ -2475,6 +2569,7 @@
         "startLine": 123,
         "endLine": 126,
         "blobSha": "d55e46ea2462c5a5c5056619cc8f4cee9b4ce99a",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Executive.lean",
         "coverageNote": "period omitted after section number",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/05.md#L123-L126"
@@ -2497,6 +2592,7 @@
         "startLine": 127,
         "endLine": 134,
         "blobSha": "d55e46ea2462c5a5c5056619cc8f4cee9b4ce99a",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Executive.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/05.md#L127-L134"
@@ -2519,6 +2615,7 @@
         "startLine": 135,
         "endLine": 140,
         "blobSha": "d55e46ea2462c5a5c5056619cc8f4cee9b4ce99a",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Executive.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/05.md#L135-L140"
@@ -2539,13 +2636,14 @@
       "source": {
         "path": "en/05.md",
         "startLine": 141,
-        "endLine": 140,
+        "endLine": 144,
         "blobSha": "d55e46ea2462c5a5c5056619cc8f4cee9b4ce99a",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Executive.lean",
         "coverageNote": "heading located",
-        "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/05.md#L141-L140"
+        "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/05.md#L141-L144"
       },
-      "text": "",
+      "text": "## 98. Temporary assignment of functions\n\n1.\tThe President may assign to a Cabinet member any power or function of another member who is absent from office or is unable to exercise that power or perform that function.\n",
       "fragmentMode": "whole-section",
       "fragmentIds": [
         "section-98"
@@ -2560,14 +2658,15 @@
       "chapterTitle": "Chapter 5: The President and National Executive",
       "source": {
         "path": "en/05.md",
-        "startLine": 141,
+        "startLine": 145,
         "endLine": 151,
         "blobSha": "d55e46ea2462c5a5c5056619cc8f4cee9b4ce99a",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Executive.lean",
         "coverageNote": "heading located",
-        "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/05.md#L141-L151"
+        "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/05.md#L145-L151"
       },
-      "text": "## 98. Temporary assignment of functions\n\n1.\tThe President may assign to a Cabinet member any power or function of another member who is absent from office or is unable to exercise that power or perform that function.\n\n## 99. Assignment of functions\n\n1.\tA Cabinet member may assign any power or function that is to be exercised or performed in terms of an Act of Parliament to a member of a provincial Executive Council or to a Municipal Council. An assignment—\n\t1.\tmust be in terms of an agreement between the relevant Cabinet member and the Executive Council member or Municipal Council;\n\t1.\tmust be consistent with the Act of Parliament in terms of which the relevant power or function is exercised or performed; and\n\t1.\ttakes effect upon proclamation by the President.\n",
+      "text": "## 99. Assignment of functions\n\n1.\tA Cabinet member may assign any power or function that is to be exercised or performed in terms of an Act of Parliament to a member of a provincial Executive Council or to a Municipal Council. An assignment—\n\t1.\tmust be in terms of an agreement between the relevant Cabinet member and the Executive Council member or Municipal Council;\n\t1.\tmust be consistent with the Act of Parliament in terms of which the relevant power or function is exercised or performed; and\n\t1.\ttakes effect upon proclamation by the President.\n",
       "fragmentMode": "whole-section",
       "fragmentIds": [
         "section-99"
@@ -2585,6 +2684,7 @@
         "startLine": 152,
         "endLine": 182,
         "blobSha": "d55e46ea2462c5a5c5056619cc8f4cee9b4ce99a",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Executive.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/05.md#L152-L182"
@@ -2607,6 +2707,7 @@
         "startLine": 183,
         "endLine": 193,
         "blobSha": "d55e46ea2462c5a5c5056619cc8f4cee9b4ce99a",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Executive.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/05.md#L183-L193"
@@ -2629,6 +2730,7 @@
         "startLine": 194,
         "endLine": 198,
         "blobSha": "d55e46ea2462c5a5c5056619cc8f4cee9b4ce99a",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Executive.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/05.md#L194-L198"
@@ -2648,14 +2750,15 @@
       "chapterTitle": "Chapter 6: Provinces",
       "source": {
         "path": "en/06.md",
-        "startLine": 5,
+        "startLine": 7,
         "endLine": 37,
         "blobSha": "4e9869ab165dcd274757933e3b8f357f5e500032",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Provinces.lean",
         "coverageNote": "heading located",
-        "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/06.md#L5-L37"
+        "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/06.md#L7-L37"
       },
-      "text": "# Chapter 6: Provinces\n\n## 103. Provinces\n\n1.\tThe Republic has the following provinces:\n\t1.\tEastern Cape;\n\t1.\tFree State;\n\t1.\tGauteng;\n\t1.\tKwaZulu-Natal;\n\t1.\tLimpopo;\n\t1.\tMpumalanga;\n\t1.\tNorthern Cape;\n\t1.\tNorth West;\n\t1.\tWestern Cape.\n\n\t> [Sub-s. (1) substituted by s. 3 of the Constitution Eleventh Amendment Act of 2003 and substituted by s. 1 of the Constitution Twelfth Amendment Act of 2005]\n\t{:.note}\n\n1.\tThe geographical areas of the respective provinces comprise the sum of the indicated geographical areas reflected in the various maps referred to in the Notice listed in Schedule 1A.\n\n\t> [Sub-s. (2) substituted by s. 1 of the Constitution Twelfth Amendment Act of 2005.]\n\t{:.note}\n\n1.\t\n\t1.\tWhenever the geographical area of a province is re-determined by an amendment to the Constitution, an Act of Parliament may provide for measures to regulate, within a reasonable time, the legal, practical and any other consequences of the re-determination.\n\t1.\tAn Act of Parliament envisaged in paragraph (a) may be enacted and implemented before such amendment to the Constitution takes effect, but any provincial functions, assets, rights, obligations, duties or liabilities may only be transferred in terms of that Act after that amendment to the Constitution takes effect.\n\n\t> [S.103 substituted by s. 1 of the Constitution Twelfth Amendment Act of 2005.]\n\t{:.note}\n\n\n## Provincial Legislatures\n",
+      "text": "## 103. Provinces\n\n1.\tThe Republic has the following provinces:\n\t1.\tEastern Cape;\n\t1.\tFree State;\n\t1.\tGauteng;\n\t1.\tKwaZulu-Natal;\n\t1.\tLimpopo;\n\t1.\tMpumalanga;\n\t1.\tNorthern Cape;\n\t1.\tNorth West;\n\t1.\tWestern Cape.\n\n\t> [Sub-s. (1) substituted by s. 3 of the Constitution Eleventh Amendment Act of 2003 and substituted by s. 1 of the Constitution Twelfth Amendment Act of 2005]\n\t{:.note}\n\n1.\tThe geographical areas of the respective provinces comprise the sum of the indicated geographical areas reflected in the various maps referred to in the Notice listed in Schedule 1A.\n\n\t> [Sub-s. (2) substituted by s. 1 of the Constitution Twelfth Amendment Act of 2005.]\n\t{:.note}\n\n1.\t\n\t1.\tWhenever the geographical area of a province is re-determined by an amendment to the Constitution, an Act of Parliament may provide for measures to regulate, within a reasonable time, the legal, practical and any other consequences of the re-determination.\n\t1.\tAn Act of Parliament envisaged in paragraph (a) may be enacted and implemented before such amendment to the Constitution takes effect, but any provincial functions, assets, rights, obligations, duties or liabilities may only be transferred in terms of that Act after that amendment to the Constitution takes effect.\n\n\t> [S.103 substituted by s. 1 of the Constitution Twelfth Amendment Act of 2005.]\n\t{:.note}\n\n\n## Provincial Legislatures\n",
       "fragmentMode": "whole-section",
       "fragmentIds": [
         "section-103"
@@ -2673,6 +2776,7 @@
         "startLine": 38,
         "endLine": 52,
         "blobSha": "4e9869ab165dcd274757933e3b8f357f5e500032",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Provinces.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/06.md#L38-L52"
@@ -2695,6 +2799,7 @@
         "startLine": 53,
         "endLine": 65,
         "blobSha": "4e9869ab165dcd274757933e3b8f357f5e500032",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Provinces.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/06.md#L53-L65"
@@ -2717,6 +2822,7 @@
         "startLine": 66,
         "endLine": 86,
         "blobSha": "4e9869ab165dcd274757933e3b8f357f5e500032",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Provinces.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/06.md#L66-L86"
@@ -2737,30 +2843,9 @@
       "source": {
         "path": "en/06.md",
         "startLine": 87,
-        "endLine": 86,
-        "blobSha": "4e9869ab165dcd274757933e3b8f357f5e500032",
-        "coverageModule": "SouthAfricaConstitution/Provinces.lean",
-        "coverageNote": "heading located",
-        "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/06.md#L87-L86"
-      },
-      "text": "",
-      "fragmentMode": "whole-section",
-      "fragmentIds": [
-        "section-107"
-      ]
-    },
-    {
-      "id": "section-135",
-      "number": "135",
-      "title": "Oath or affirmation",
-      "chapter": 6,
-      "chapterId": "chapter-6",
-      "chapterTitle": "Chapter 6: Provinces",
-      "source": {
-        "path": "en/06.md",
-        "startLine": 87,
         "endLine": 90,
         "blobSha": "4e9869ab165dcd274757933e3b8f357f5e500032",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Provinces.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/06.md#L87-L90"
@@ -2768,7 +2853,7 @@
       "text": "### 107. Oath or affirmation\n\n1.\tBefore members of a provincial legislature begin to perform their functions in the legislature, they must swear or affirm faithfulness to the Republic and obedience to the Constitution, in accordance with Schedule 2.\n",
       "fragmentMode": "whole-section",
       "fragmentIds": [
-        "section-135"
+        "section-107"
       ]
     },
     {
@@ -2783,6 +2868,7 @@
         "startLine": 91,
         "endLine": 101,
         "blobSha": "4e9869ab165dcd274757933e3b8f357f5e500032",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Provinces.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/06.md#L91-L101"
@@ -2805,6 +2891,7 @@
         "startLine": 102,
         "endLine": 110,
         "blobSha": "4e9869ab165dcd274757933e3b8f357f5e500032",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Provinces.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/06.md#L102-L110"
@@ -2827,6 +2914,7 @@
         "startLine": 111,
         "endLine": 120,
         "blobSha": "4e9869ab165dcd274757933e3b8f357f5e500032",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Provinces.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/06.md#L111-L120"
@@ -2849,6 +2937,7 @@
         "startLine": 121,
         "endLine": 132,
         "blobSha": "4e9869ab165dcd274757933e3b8f357f5e500032",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Provinces.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/06.md#L121-L132"
@@ -2871,6 +2960,7 @@
         "startLine": 133,
         "endLine": 142,
         "blobSha": "4e9869ab165dcd274757933e3b8f357f5e500032",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Provinces.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/06.md#L133-L142"
@@ -2893,6 +2983,7 @@
         "startLine": 143,
         "endLine": 146,
         "blobSha": "4e9869ab165dcd274757933e3b8f357f5e500032",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Provinces.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/06.md#L143-L146"
@@ -2915,6 +3006,7 @@
         "startLine": 147,
         "endLine": 157,
         "blobSha": "4e9869ab165dcd274757933e3b8f357f5e500032",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Provinces.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/06.md#L147-L157"
@@ -2937,6 +3029,7 @@
         "startLine": 158,
         "endLine": 165,
         "blobSha": "4e9869ab165dcd274757933e3b8f357f5e500032",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Provinces.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/06.md#L158-L165"
@@ -2959,6 +3052,7 @@
         "startLine": 166,
         "endLine": 176,
         "blobSha": "4e9869ab165dcd274757933e3b8f357f5e500032",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Provinces.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/06.md#L166-L176"
@@ -2981,6 +3075,7 @@
         "startLine": 177,
         "endLine": 186,
         "blobSha": "4e9869ab165dcd274757933e3b8f357f5e500032",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Provinces.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/06.md#L177-L186"
@@ -3003,6 +3098,7 @@
         "startLine": 187,
         "endLine": 195,
         "blobSha": "4e9869ab165dcd274757933e3b8f357f5e500032",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Provinces.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/06.md#L187-L195"
@@ -3025,6 +3121,7 @@
         "startLine": 196,
         "endLine": 199,
         "blobSha": "4e9869ab165dcd274757933e3b8f357f5e500032",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Provinces.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/06.md#L196-L199"
@@ -3047,6 +3144,7 @@
         "startLine": 200,
         "endLine": 217,
         "blobSha": "4e9869ab165dcd274757933e3b8f357f5e500032",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Provinces.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/06.md#L200-L217"
@@ -3069,6 +3167,7 @@
         "startLine": 218,
         "endLine": 225,
         "blobSha": "4e9869ab165dcd274757933e3b8f357f5e500032",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Provinces.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/06.md#L218-L225"
@@ -3091,6 +3190,7 @@
         "startLine": 226,
         "endLine": 236,
         "blobSha": "4e9869ab165dcd274757933e3b8f357f5e500032",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Provinces.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/06.md#L226-L236"
@@ -3113,6 +3213,7 @@
         "startLine": 237,
         "endLine": 240,
         "blobSha": "4e9869ab165dcd274757933e3b8f357f5e500032",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Provinces.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/06.md#L237-L240"
@@ -3135,6 +3236,7 @@
         "startLine": 241,
         "endLine": 246,
         "blobSha": "4e9869ab165dcd274757933e3b8f357f5e500032",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Provinces.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/06.md#L241-L246"
@@ -3157,6 +3259,7 @@
         "startLine": 247,
         "endLine": 264,
         "blobSha": "4e9869ab165dcd274757933e3b8f357f5e500032",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Provinces.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/06.md#L247-L264"
@@ -3179,6 +3282,7 @@
         "startLine": 265,
         "endLine": 271,
         "blobSha": "4e9869ab165dcd274757933e3b8f357f5e500032",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Provinces.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/06.md#L265-L271"
@@ -3201,6 +3305,7 @@
         "startLine": 272,
         "endLine": 282,
         "blobSha": "4e9869ab165dcd274757933e3b8f357f5e500032",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Provinces.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/06.md#L272-L282"
@@ -3223,6 +3328,7 @@
         "startLine": 283,
         "endLine": 296,
         "blobSha": "4e9869ab165dcd274757933e3b8f357f5e500032",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Provinces.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/06.md#L283-L296"
@@ -3245,6 +3351,7 @@
         "startLine": 297,
         "endLine": 300,
         "blobSha": "4e9869ab165dcd274757933e3b8f357f5e500032",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Provinces.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/06.md#L297-L300"
@@ -3267,6 +3374,7 @@
         "startLine": 301,
         "endLine": 310,
         "blobSha": "4e9869ab165dcd274757933e3b8f357f5e500032",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Provinces.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/06.md#L301-L310"
@@ -3289,6 +3397,7 @@
         "startLine": 311,
         "endLine": 319,
         "blobSha": "4e9869ab165dcd274757933e3b8f357f5e500032",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Provinces.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/06.md#L311-L319"
@@ -3311,6 +3420,7 @@
         "startLine": 320,
         "endLine": 324,
         "blobSha": "4e9869ab165dcd274757933e3b8f357f5e500032",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Provinces.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/06.md#L320-L324"
@@ -3333,6 +3443,7 @@
         "startLine": 325,
         "endLine": 332,
         "blobSha": "4e9869ab165dcd274757933e3b8f357f5e500032",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Provinces.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/06.md#L325-L332"
@@ -3353,16 +3464,40 @@
       "source": {
         "path": "en/06.md",
         "startLine": 333,
-        "endLine": 340,
+        "endLine": 336,
         "blobSha": "4e9869ab165dcd274757933e3b8f357f5e500032",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Provinces.lean",
         "coverageNote": "heading located",
-        "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/06.md#L333-L340"
+        "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/06.md#L333-L336"
       },
-      "text": "### 134. Continuation of Executive Councils after elections\n\n1.\tWhen an election of a provincial legislature is held, the Executive Council and its members remain competent to function until the person elected Premier by the next legislature assumes office.\n\n### 135. Oath or affirmation\n\n1.\tBefore members of the Executive Council of a province begin to perform their functions, they must swear or affirm faithfulness to the Republic and obedience to the Constitution, in accordance with Schedule 2.\n",
+      "text": "### 134. Continuation of Executive Councils after elections\n\n1.\tWhen an election of a provincial legislature is held, the Executive Council and its members remain competent to function until the person elected Premier by the next legislature assumes office.\n",
       "fragmentMode": "whole-section",
       "fragmentIds": [
         "section-134"
+      ]
+    },
+    {
+      "id": "section-135",
+      "number": "135",
+      "title": "Oath or affirmation",
+      "chapter": 6,
+      "chapterId": "chapter-6",
+      "chapterTitle": "Chapter 6: Provinces",
+      "source": {
+        "path": "en/06.md",
+        "startLine": 337,
+        "endLine": 340,
+        "blobSha": "4e9869ab165dcd274757933e3b8f357f5e500032",
+        "headingResolution": "ordered-title-match",
+        "coverageModule": "SouthAfricaConstitution/Provinces.lean",
+        "coverageNote": "heading located",
+        "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/06.md#L337-L340"
+      },
+      "text": "### 135. Oath or affirmation\n\n1.\tBefore members of the Executive Council of a province begin to perform their functions, they must swear or affirm faithfulness to the Republic and obedience to the Constitution, in accordance with Schedule 2.\n",
+      "fragmentMode": "whole-section",
+      "fragmentIds": [
+        "section-135"
       ]
     },
     {
@@ -3377,6 +3512,7 @@
         "startLine": 341,
         "endLine": 348,
         "blobSha": "4e9869ab165dcd274757933e3b8f357f5e500032",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Provinces.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/06.md#L341-L348"
@@ -3399,6 +3535,7 @@
         "startLine": 349,
         "endLine": 354,
         "blobSha": "4e9869ab165dcd274757933e3b8f357f5e500032",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Provinces.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/06.md#L349-L354"
@@ -3421,6 +3558,7 @@
         "startLine": 355,
         "endLine": 358,
         "blobSha": "4e9869ab165dcd274757933e3b8f357f5e500032",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Provinces.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/06.md#L355-L358"
@@ -3443,6 +3581,7 @@
         "startLine": 359,
         "endLine": 401,
         "blobSha": "4e9869ab165dcd274757933e3b8f357f5e500032",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Provinces.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/06.md#L359-L401"
@@ -3465,6 +3604,7 @@
         "startLine": 402,
         "endLine": 412,
         "blobSha": "4e9869ab165dcd274757933e3b8f357f5e500032",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Provinces.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/06.md#L402-L412"
@@ -3487,6 +3627,7 @@
         "startLine": 413,
         "endLine": 419,
         "blobSha": "4e9869ab165dcd274757933e3b8f357f5e500032",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Provinces.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/06.md#L413-L419"
@@ -3509,6 +3650,7 @@
         "startLine": 420,
         "endLine": 423,
         "blobSha": "4e9869ab165dcd274757933e3b8f357f5e500032",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Provinces.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/06.md#L420-L423"
@@ -3531,6 +3673,7 @@
         "startLine": 424,
         "endLine": 434,
         "blobSha": "4e9869ab165dcd274757933e3b8f357f5e500032",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Provinces.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/06.md#L424-L434"
@@ -3553,6 +3696,7 @@
         "startLine": 435,
         "endLine": 441,
         "blobSha": "4e9869ab165dcd274757933e3b8f357f5e500032",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Provinces.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/06.md#L435-L441"
@@ -3575,6 +3719,7 @@
         "startLine": 442,
         "endLine": 449,
         "blobSha": "4e9869ab165dcd274757933e3b8f357f5e500032",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Provinces.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/06.md#L442-L449"
@@ -3597,6 +3742,7 @@
         "startLine": 450,
         "endLine": 474,
         "blobSha": "4e9869ab165dcd274757933e3b8f357f5e500032",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Provinces.lean",
         "coverageNote": "number omitted in heading",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/06.md#L450-L474"
@@ -3619,6 +3765,7 @@
         "startLine": 475,
         "endLine": 482,
         "blobSha": "4e9869ab165dcd274757933e3b8f357f5e500032",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Provinces.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/06.md#L475-L482"
@@ -3641,6 +3788,7 @@
         "startLine": 483,
         "endLine": 486,
         "blobSha": "4e9869ab165dcd274757933e3b8f357f5e500032",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Provinces.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/06.md#L483-L486"
@@ -3663,6 +3811,7 @@
         "startLine": 487,
         "endLine": 490,
         "blobSha": "4e9869ab165dcd274757933e3b8f357f5e500032",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Provinces.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/06.md#L487-L490"
@@ -3685,6 +3834,7 @@
         "startLine": 491,
         "endLine": 494,
         "blobSha": "4e9869ab165dcd274757933e3b8f357f5e500032",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Provinces.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/06.md#L491-L494"
@@ -3707,6 +3857,7 @@
         "startLine": 7,
         "endLine": 13,
         "blobSha": "8a2881e764634dba404fbf4075d8f31e3378bb41",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/LocalGovernment.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/07.md#L7-L13"
@@ -3729,6 +3880,7 @@
         "startLine": 14,
         "endLine": 23,
         "blobSha": "8a2881e764634dba404fbf4075d8f31e3378bb41",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/LocalGovernment.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/07.md#L14-L23"
@@ -3751,6 +3903,7 @@
         "startLine": 24,
         "endLine": 29,
         "blobSha": "8a2881e764634dba404fbf4075d8f31e3378bb41",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/LocalGovernment.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/07.md#L24-L29"
@@ -3773,6 +3926,7 @@
         "startLine": 30,
         "endLine": 34,
         "blobSha": "8a2881e764634dba404fbf4075d8f31e3378bb41",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/LocalGovernment.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/07.md#L30-L34"
@@ -3795,6 +3949,7 @@
         "startLine": 35,
         "endLine": 58,
         "blobSha": "8a2881e764634dba404fbf4075d8f31e3378bb41",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/LocalGovernment.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/07.md#L35-L58"
@@ -3817,6 +3972,7 @@
         "startLine": 59,
         "endLine": 70,
         "blobSha": "8a2881e764634dba404fbf4075d8f31e3378bb41",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/LocalGovernment.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/07.md#L59-L70"
@@ -3839,6 +3995,7 @@
         "startLine": 71,
         "endLine": 102,
         "blobSha": "8a2881e764634dba404fbf4075d8f31e3378bb41",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/LocalGovernment.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/07.md#L71-L102"
@@ -3861,6 +4018,7 @@
         "startLine": 103,
         "endLine": 117,
         "blobSha": "8a2881e764634dba404fbf4075d8f31e3378bb41",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/LocalGovernment.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/07.md#L103-L117"
@@ -3883,6 +4041,7 @@
         "startLine": 118,
         "endLine": 127,
         "blobSha": "8a2881e764634dba404fbf4075d8f31e3378bb41",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/LocalGovernment.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/07.md#L118-L127"
@@ -3905,6 +4064,7 @@
         "startLine": 128,
         "endLine": 159,
         "blobSha": "8a2881e764634dba404fbf4075d8f31e3378bb41",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/LocalGovernment.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/07.md#L128-L159"
@@ -3927,6 +4087,7 @@
         "startLine": 160,
         "endLine": 163,
         "blobSha": "8a2881e764634dba404fbf4075d8f31e3378bb41",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/LocalGovernment.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/07.md#L160-L163"
@@ -3949,6 +4110,7 @@
         "startLine": 164,
         "endLine": 169,
         "blobSha": "8a2881e764634dba404fbf4075d8f31e3378bb41",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/LocalGovernment.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/07.md#L164-L169"
@@ -3971,6 +4133,7 @@
         "startLine": 170,
         "endLine": 182,
         "blobSha": "8a2881e764634dba404fbf4075d8f31e3378bb41",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/LocalGovernment.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/07.md#L170-L182"
@@ -3993,6 +4156,7 @@
         "startLine": 183,
         "endLine": 188,
         "blobSha": "8a2881e764634dba404fbf4075d8f31e3378bb41",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/LocalGovernment.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/07.md#L183-L188"
@@ -4015,6 +4179,7 @@
         "startLine": 7,
         "endLine": 19,
         "blobSha": "d1248e52f97345f3dc3b49f232375b659e87ef4d",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Judiciary.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/08.md#L7-L19"
@@ -4037,6 +4202,7 @@
         "startLine": 20,
         "endLine": 32,
         "blobSha": "d1248e52f97345f3dc3b49f232375b659e87ef4d",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Judiciary.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/08.md#L20-L32"
@@ -4059,6 +4225,7 @@
         "startLine": 33,
         "endLine": 67,
         "blobSha": "d1248e52f97345f3dc3b49f232375b659e87ef4d",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Judiciary.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/08.md#L33-L67"
@@ -4081,6 +4248,7 @@
         "startLine": 68,
         "endLine": 90,
         "blobSha": "d1248e52f97345f3dc3b49f232375b659e87ef4d",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Judiciary.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/08.md#L68-L90"
@@ -4103,6 +4271,7 @@
         "startLine": 91,
         "endLine": 109,
         "blobSha": "d1248e52f97345f3dc3b49f232375b659e87ef4d",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Judiciary.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/08.md#L91-L109"
@@ -4125,6 +4294,7 @@
         "startLine": 110,
         "endLine": 117,
         "blobSha": "d1248e52f97345f3dc3b49f232375b659e87ef4d",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Judiciary.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/08.md#L110-L117"
@@ -4147,6 +4317,7 @@
         "startLine": 118,
         "endLine": 121,
         "blobSha": "d1248e52f97345f3dc3b49f232375b659e87ef4d",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Judiciary.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/08.md#L118-L121"
@@ -4169,6 +4340,7 @@
         "startLine": 122,
         "endLine": 138,
         "blobSha": "d1248e52f97345f3dc3b49f232375b659e87ef4d",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Judiciary.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/08.md#L122-L138"
@@ -4191,6 +4363,7 @@
         "startLine": 139,
         "endLine": 145,
         "blobSha": "d1248e52f97345f3dc3b49f232375b659e87ef4d",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Judiciary.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/08.md#L139-L145"
@@ -4213,6 +4386,7 @@
         "startLine": 146,
         "endLine": 167,
         "blobSha": "d1248e52f97345f3dc3b49f232375b659e87ef4d",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Judiciary.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/08.md#L146-L167"
@@ -4235,6 +4409,7 @@
         "startLine": 168,
         "endLine": 176,
         "blobSha": "d1248e52f97345f3dc3b49f232375b659e87ef4d",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Judiciary.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/08.md#L168-L176"
@@ -4257,6 +4432,7 @@
         "startLine": 177,
         "endLine": 186,
         "blobSha": "d1248e52f97345f3dc3b49f232375b659e87ef4d",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Judiciary.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/08.md#L177-L186"
@@ -4279,6 +4455,7 @@
         "startLine": 187,
         "endLine": 194,
         "blobSha": "d1248e52f97345f3dc3b49f232375b659e87ef4d",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Judiciary.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/08.md#L187-L194"
@@ -4301,6 +4478,7 @@
         "startLine": 195,
         "endLine": 232,
         "blobSha": "d1248e52f97345f3dc3b49f232375b659e87ef4d",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Judiciary.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/08.md#L195-L232"
@@ -4323,6 +4501,7 @@
         "startLine": 233,
         "endLine": 253,
         "blobSha": "d1248e52f97345f3dc3b49f232375b659e87ef4d",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Judiciary.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/08.md#L233-L253"
@@ -4345,6 +4524,7 @@
         "startLine": 254,
         "endLine": 259,
         "blobSha": "d1248e52f97345f3dc3b49f232375b659e87ef4d",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Judiciary.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/08.md#L254-L259"
@@ -4367,6 +4547,7 @@
         "startLine": 7,
         "endLine": 22,
         "blobSha": "fb39e759b63f8d06d595486f55b2a4aa4f7f32a6",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Chapter9.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/09.md#L7-L22"
@@ -4389,6 +4570,7 @@
         "startLine": 23,
         "endLine": 33,
         "blobSha": "fb39e759b63f8d06d595486f55b2a4aa4f7f32a6",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Chapter9.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/09.md#L23-L33"
@@ -4409,30 +4591,9 @@
       "source": {
         "path": "en/09.md",
         "startLine": 34,
-        "endLine": 33,
-        "blobSha": "fb39e759b63f8d06d595486f55b2a4aa4f7f32a6",
-        "coverageModule": "SouthAfricaConstitution/Chapter9.lean",
-        "coverageNote": "heading located",
-        "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/09.md#L34-L33"
-      },
-      "text": "",
-      "fragmentMode": "whole-section",
-      "fragmentIds": [
-        "section-183"
-      ]
-    },
-    {
-      "id": "section-189",
-      "number": "189",
-      "title": "Tenure",
-      "chapter": 9,
-      "chapterId": "chapter-9",
-      "chapterTitle": "Chapter 9: State Institutions Supporting Constitutional Democracy",
-      "source": {
-        "path": "en/09.md",
-        "startLine": 34,
         "endLine": 39,
         "blobSha": "fb39e759b63f8d06d595486f55b2a4aa4f7f32a6",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Chapter9.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/09.md#L34-L39"
@@ -4440,7 +4601,7 @@
       "text": "### 183. Tenure\n\nThe Public Protector is appointed for a non-renewable period of seven years.\n\n## South African Human Rights Commission\n",
       "fragmentMode": "whole-section",
       "fragmentIds": [
-        "section-189"
+        "section-183"
       ]
     },
     {
@@ -4455,6 +4616,7 @@
         "startLine": 40,
         "endLine": 55,
         "blobSha": "fb39e759b63f8d06d595486f55b2a4aa4f7f32a6",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Chapter9.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/09.md#L40-L55"
@@ -4477,6 +4639,7 @@
         "startLine": 56,
         "endLine": 65,
         "blobSha": "fb39e759b63f8d06d595486f55b2a4aa4f7f32a6",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Chapter9.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/09.md#L56-L65"
@@ -4499,6 +4662,7 @@
         "startLine": 66,
         "endLine": 74,
         "blobSha": "fb39e759b63f8d06d595486f55b2a4aa4f7f32a6",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Chapter9.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/09.md#L66-L74"
@@ -4521,6 +4685,7 @@
         "startLine": 75,
         "endLine": 82,
         "blobSha": "fb39e759b63f8d06d595486f55b2a4aa4f7f32a6",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Chapter9.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/09.md#L75-L82"
@@ -4541,16 +4706,40 @@
       "source": {
         "path": "en/09.md",
         "startLine": 83,
-        "endLine": 100,
+        "endLine": 94,
         "blobSha": "fb39e759b63f8d06d595486f55b2a4aa4f7f32a6",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Chapter9.lean",
         "coverageNote": "heading located",
-        "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/09.md#L83-L100"
+        "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/09.md#L83-L94"
       },
-      "text": "### 188. Functions of Auditor-General\n\n1.\tThe Auditor-General must audit and report on the accounts, financial statements and financial management of—\n\t1.\tall national and provincial state departments and administrations;\n\t1.\tall municipalities; and\n\t1.\tany other institution or accounting entity required by national or provincial legislation to be audited by the Auditor-General.\n1.\tIn addition to the duties prescribed in subsection (1), and subject to any legislation, the Auditor-General may audit and report on the accounts, financial statements and financial management of—\n\t1.\tany institution funded from the National Revenue Fund or a Provincial Revenue Fund or by a municipality; or\n\t1.\tany institution that is authorised in terms of any law to receive money for a public purpose.\n1.\tThe Auditor-General must submit audit reports to any legislature that has a direct interest in the audit, and to any other authority prescribed by national legislation. All reports must be made public.\n1.\tThe Auditor-General has the additional powers and functions prescribed by national legislation.\n\n### 189. Tenure\n\nThe Auditor-General must be appointed for a fixed, non-renewable term of between five and ten years.\n\n## Electoral Commission\n",
+      "text": "### 188. Functions of Auditor-General\n\n1.\tThe Auditor-General must audit and report on the accounts, financial statements and financial management of—\n\t1.\tall national and provincial state departments and administrations;\n\t1.\tall municipalities; and\n\t1.\tany other institution or accounting entity required by national or provincial legislation to be audited by the Auditor-General.\n1.\tIn addition to the duties prescribed in subsection (1), and subject to any legislation, the Auditor-General may audit and report on the accounts, financial statements and financial management of—\n\t1.\tany institution funded from the National Revenue Fund or a Provincial Revenue Fund or by a municipality; or\n\t1.\tany institution that is authorised in terms of any law to receive money for a public purpose.\n1.\tThe Auditor-General must submit audit reports to any legislature that has a direct interest in the audit, and to any other authority prescribed by national legislation. All reports must be made public.\n1.\tThe Auditor-General has the additional powers and functions prescribed by national legislation.\n",
       "fragmentMode": "whole-section",
       "fragmentIds": [
         "section-188"
+      ]
+    },
+    {
+      "id": "section-189",
+      "number": "189",
+      "title": "Tenure",
+      "chapter": 9,
+      "chapterId": "chapter-9",
+      "chapterTitle": "Chapter 9: State Institutions Supporting Constitutional Democracy",
+      "source": {
+        "path": "en/09.md",
+        "startLine": 95,
+        "endLine": 100,
+        "blobSha": "fb39e759b63f8d06d595486f55b2a4aa4f7f32a6",
+        "headingResolution": "ordered-title-match",
+        "coverageModule": "SouthAfricaConstitution/Chapter9.lean",
+        "coverageNote": "heading located",
+        "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/09.md#L95-L100"
+      },
+      "text": "### 189. Tenure\n\nThe Auditor-General must be appointed for a fixed, non-renewable term of between five and ten years.\n\n## Electoral Commission\n",
+      "fragmentMode": "whole-section",
+      "fragmentIds": [
+        "section-189"
       ]
     },
     {
@@ -4565,6 +4754,7 @@
         "startLine": 101,
         "endLine": 108,
         "blobSha": "fb39e759b63f8d06d595486f55b2a4aa4f7f32a6",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Chapter9.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/09.md#L101-L108"
@@ -4587,6 +4777,7 @@
         "startLine": 109,
         "endLine": 114,
         "blobSha": "fb39e759b63f8d06d595486f55b2a4aa4f7f32a6",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Chapter9.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/09.md#L109-L114"
@@ -4609,6 +4800,7 @@
         "startLine": 115,
         "endLine": 120,
         "blobSha": "fb39e759b63f8d06d595486f55b2a4aa4f7f32a6",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Chapter9.lean",
         "coverageNote": "source heading is numbered 193; canonical section is 192",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/09.md#L115-L120"
@@ -4631,6 +4823,7 @@
         "startLine": 121,
         "endLine": 139,
         "blobSha": "fb39e759b63f8d06d595486f55b2a4aa4f7f32a6",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Chapter9.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/09.md#L121-L139"
@@ -4653,6 +4846,7 @@
         "startLine": 140,
         "endLine": 152,
         "blobSha": "fb39e759b63f8d06d595486f55b2a4aa4f7f32a6",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Chapter9.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/09.md#L140-L152"
@@ -4675,6 +4869,7 @@
         "startLine": 7,
         "endLine": 27,
         "blobSha": "f26bbdc7299e07935883b184c7f4d9d6340ddb7e",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/PublicAdministration.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/10.md#L7-L27"
@@ -4695,13 +4890,14 @@
       "source": {
         "path": "en/10.md",
         "startLine": 28,
-        "endLine": 27,
+        "endLine": 75,
         "blobSha": "f26bbdc7299e07935883b184c7f4d9d6340ddb7e",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/PublicAdministration.lean",
         "coverageNote": "heading located",
-        "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/10.md#L28-L27"
+        "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/10.md#L28-L75"
       },
-      "text": "",
+      "text": "## 196. Public Service Commission\n\n1.\tThere is a single Public Service Commission for the Republic.\n1.\tThe Commission is independent and must be impartial, and must exercise its powers and perform its functions without fear, favour or prejudice in the interest of the maintenance of effective and efficient public administration and a high standard of professional ethics in the public service. The Commission must be regulated by national legislation.\n1.\tOther organs of state, through legislative and other measures, must assist and protect the Commission to ensure the independence, impartiality, dignity and effectiveness of the Commission. No person or organ of state may interfere with the functioning of the Commission.\n1.\tThe powers and functions of the Commission are—\n\t1.\tto promote the values and principles set out in section 195, throughout the public service;\n\t1.\tto investigate, monitor and evaluate the organisation and administration, and the personnel practices, of the public service;\n\t1.\tto propose measures to ensure effective and efficient performance within the public service;\n\t1.\tto give directions aimed at ensuring that personnel procedures relating to recruitment, transfers, promotions and dismissals comply with the values and principles set out in section 195;\n\t1.\tto report in respect of its activities and the performance of its functions, including any finding it may make and directions and advice it may give, and to provide an evaluation of the extent to which the values and principles set out in section 195 are complied with; and\n\t1.\teither of its own accord or on receipt of any complaint—\n\t\t1.\tto investigate and evaluate the application of personnel and public administration practices, and to report to the relevant executive authority and legislature;\n\t\t1.\tto investigate grievances of employees in the public service concerning official acts or omissions, and recommend appropriate remedies;\n\t\t1.\tto monitor and investigate adherence to applicable procedures in the public service; and\n\t\t1.\tto advise national and provincial organs of state regarding personnel practices in the public service, including those relating to the recruitment, appointment, transfer, discharge and other aspects of the careers of employees in the public service; and\n\t1.\tto exercise or perform the additional powers or functions prescribed by an Act of Parliament.\n\n\t\t> [Para. (g) added by s. 3 of the Constitution Second Amendment Act of 1998.]\n\t\t{:.note}\n\n1.\tThe Commission is accountable to the National Assembly.\n1.\tThe Commission must report at least once a year in terms of subsection (4)(e)—\n\t1.\tto the National Assembly; and\n\t1.\tin respect of its activities in a province, to the legislature of that province.\n1.\tThe Commission has the following 14 commissioners appointed by the President:\n\t1.\tFive commissioners approved by the National Assembly in accordance with subsection (8)(a); and\n\t1.\tone commissioner for each province nominated by the Premier of the province in accordance with subsection (8)(b).\n1.\t\n\t1.\tA commissioner appointed in terms of subsection (7)(a) must be—\n\t\t1.\trecommended by a committee of the National Assembly that is proportionally composed of members of all parties represented in the Assembly; and\n\t\t1.\tapproved by the Assembly by a resolution adopted with a supporting vote of a majority of its members.\n\t1.\tA commissioner nominated by the Premier of a province must be—\n\t\t1.\trecommended by a committee of the provincial legislature that is proportionally composed of members of all parties represented in the legislature; and\n\t\t1.\tapproved by the legislature by a resolution adopted with a supporting vote of a majority of its members.\n1.\tAn Act of Parliament must regulate the procedure for the appointment of commissioners.\n1.\tA commissioner is appointed for a term of five years, which is renewable for one additional term only, and must be a woman or a man who is—\n\t1.\ta South African citizen; and\n\t1.\ta fit and proper person with knowledge of, or experience in, administration, management or the provision of public services.\n1.\tA commissioner may be removed from office only on—\n\t1.\tthe ground of misconduct, incapacity or incompetence;\n\t1.\ta finding to that effect by a committee of the National Assembly or, in the case of a commissioner nominated by the Premier of a province, by a committee of the legislature of that province; and\n\t1.\tthe adoption by the Assembly or the provincial legislature concerned, of a resolution with a supporting vote of a majority of its members calling for the commissioner’s removal from office.\n1.\tThe President must remove the relevant commissioner from office upon—\n\t1.\tthe adoption by the Assembly of a resolution calling for that commissioner’s removal; or\n\t1.\twritten notification by the Premier that the provincial legislature has adopted a resolution calling for that commissioner’s removal.\n1.\tCommissioners referred to in subsection (7)(b) may exercise the powers and perform the functions of the Commission in their provinces as prescribed by national legislation.\n",
       "fragmentMode": "whole-section",
       "fragmentIds": [
         "section-196"
@@ -4716,14 +4912,15 @@
       "chapterTitle": "Chapter 10: Public Administration",
       "source": {
         "path": "en/10.md",
-        "startLine": 28,
+        "startLine": 76,
         "endLine": 82,
         "blobSha": "f26bbdc7299e07935883b184c7f4d9d6340ddb7e",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/PublicAdministration.lean",
         "coverageNote": "heading located",
-        "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/10.md#L28-L82"
+        "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/10.md#L76-L82"
       },
-      "text": "## 196. Public Service Commission\n\n1.\tThere is a single Public Service Commission for the Republic.\n1.\tThe Commission is independent and must be impartial, and must exercise its powers and perform its functions without fear, favour or prejudice in the interest of the maintenance of effective and efficient public administration and a high standard of professional ethics in the public service. The Commission must be regulated by national legislation.\n1.\tOther organs of state, through legislative and other measures, must assist and protect the Commission to ensure the independence, impartiality, dignity and effectiveness of the Commission. No person or organ of state may interfere with the functioning of the Commission.\n1.\tThe powers and functions of the Commission are—\n\t1.\tto promote the values and principles set out in section 195, throughout the public service;\n\t1.\tto investigate, monitor and evaluate the organisation and administration, and the personnel practices, of the public service;\n\t1.\tto propose measures to ensure effective and efficient performance within the public service;\n\t1.\tto give directions aimed at ensuring that personnel procedures relating to recruitment, transfers, promotions and dismissals comply with the values and principles set out in section 195;\n\t1.\tto report in respect of its activities and the performance of its functions, including any finding it may make and directions and advice it may give, and to provide an evaluation of the extent to which the values and principles set out in section 195 are complied with; and\n\t1.\teither of its own accord or on receipt of any complaint—\n\t\t1.\tto investigate and evaluate the application of personnel and public administration practices, and to report to the relevant executive authority and legislature;\n\t\t1.\tto investigate grievances of employees in the public service concerning official acts or omissions, and recommend appropriate remedies;\n\t\t1.\tto monitor and investigate adherence to applicable procedures in the public service; and\n\t\t1.\tto advise national and provincial organs of state regarding personnel practices in the public service, including those relating to the recruitment, appointment, transfer, discharge and other aspects of the careers of employees in the public service; and\n\t1.\tto exercise or perform the additional powers or functions prescribed by an Act of Parliament.\n\n\t\t> [Para. (g) added by s. 3 of the Constitution Second Amendment Act of 1998.]\n\t\t{:.note}\n\n1.\tThe Commission is accountable to the National Assembly.\n1.\tThe Commission must report at least once a year in terms of subsection (4)(e)—\n\t1.\tto the National Assembly; and\n\t1.\tin respect of its activities in a province, to the legislature of that province.\n1.\tThe Commission has the following 14 commissioners appointed by the President:\n\t1.\tFive commissioners approved by the National Assembly in accordance with subsection (8)(a); and\n\t1.\tone commissioner for each province nominated by the Premier of the province in accordance with subsection (8)(b).\n1.\t\n\t1.\tA commissioner appointed in terms of subsection (7)(a) must be—\n\t\t1.\trecommended by a committee of the National Assembly that is proportionally composed of members of all parties represented in the Assembly; and\n\t\t1.\tapproved by the Assembly by a resolution adopted with a supporting vote of a majority of its members.\n\t1.\tA commissioner nominated by the Premier of a province must be—\n\t\t1.\trecommended by a committee of the provincial legislature that is proportionally composed of members of all parties represented in the legislature; and\n\t\t1.\tapproved by the legislature by a resolution adopted with a supporting vote of a majority of its members.\n1.\tAn Act of Parliament must regulate the procedure for the appointment of commissioners.\n1.\tA commissioner is appointed for a term of five years, which is renewable for one additional term only, and must be a woman or a man who is—\n\t1.\ta South African citizen; and\n\t1.\ta fit and proper person with knowledge of, or experience in, administration, management or the provision of public services.\n1.\tA commissioner may be removed from office only on—\n\t1.\tthe ground of misconduct, incapacity or incompetence;\n\t1.\ta finding to that effect by a committee of the National Assembly or, in the case of a commissioner nominated by the Premier of a province, by a committee of the legislature of that province; and\n\t1.\tthe adoption by the Assembly or the provincial legislature concerned, of a resolution with a supporting vote of a majority of its members calling for the commissioner’s removal from office.\n1.\tThe President must remove the relevant commissioner from office upon—\n\t1.\tthe adoption by the Assembly of a resolution calling for that commissioner’s removal; or\n\t1.\twritten notification by the Premier that the provincial legislature has adopted a resolution calling for that commissioner’s removal.\n1.\tCommissioners referred to in subsection (7)(b) may exercise the powers and perform the functions of the Commission in their provinces as prescribed by national legislation.\n\n## 197. Public Service\n\n1.\tWithin public administration there is a public service for the Republic, which must function, and be structured, in terms of national legislation, and which must loyally execute the lawful policies of the government of the day.\n1.\tThe terms and conditions of employment in the public service must be regulated by national legislation. Employees are entitled to a fair pension as regulated by national legislation.\n1.\tNo employee of the public service may be favoured or prejudiced only because that person supports a particular political party or cause.\n1.\tProvincial governments are responsible for the recruitment, appointment, promotion, transfer and dismissal of members of the public service in their administrations within a framework of uniform norms and standards applying to the public service.\n",
+      "text": "## 197. Public Service\n\n1.\tWithin public administration there is a public service for the Republic, which must function, and be structured, in terms of national legislation, and which must loyally execute the lawful policies of the government of the day.\n1.\tThe terms and conditions of employment in the public service must be regulated by national legislation. Employees are entitled to a fair pension as regulated by national legislation.\n1.\tNo employee of the public service may be favoured or prejudiced only because that person supports a particular political party or cause.\n1.\tProvincial governments are responsible for the recruitment, appointment, promotion, transfer and dismissal of members of the public service in their administrations within a framework of uniform norms and standards applying to the public service.\n",
       "fragmentMode": "whole-section",
       "fragmentIds": [
         "section-197"
@@ -4741,6 +4938,7 @@
         "startLine": 7,
         "endLine": 14,
         "blobSha": "00b967da32910e3473ba4deb60a24957dd546c49",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/SecurityServices.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/11.md#L7-L14"
@@ -4763,6 +4961,7 @@
         "startLine": 15,
         "endLine": 29,
         "blobSha": "00b967da32910e3473ba4deb60a24957dd546c49",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/SecurityServices.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/11.md#L15-L29"
@@ -4785,6 +4984,7 @@
         "startLine": 30,
         "endLine": 34,
         "blobSha": "00b967da32910e3473ba4deb60a24957dd546c49",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/SecurityServices.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/11.md#L30-L34"
@@ -4805,30 +5005,9 @@
       "source": {
         "path": "en/11.md",
         "startLine": 35,
-        "endLine": 34,
-        "blobSha": "00b967da32910e3473ba4deb60a24957dd546c49",
-        "coverageModule": "SouthAfricaConstitution/SecurityServices.lean",
-        "coverageNote": "heading located",
-        "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/11.md#L35-L34"
-      },
-      "text": "",
-      "fragmentMode": "whole-section",
-      "fragmentIds": [
-        "section-201"
-      ]
-    },
-    {
-      "id": "section-206",
-      "number": "206",
-      "title": "Political responsibility",
-      "chapter": 11,
-      "chapterId": "chapter-11",
-      "chapterTitle": "Chapter 11: Security Services",
-      "source": {
-        "path": "en/11.md",
-        "startLine": 35,
         "endLine": 48,
         "blobSha": "00b967da32910e3473ba4deb60a24957dd546c49",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/SecurityServices.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/11.md#L35-L48"
@@ -4836,7 +5015,7 @@
       "text": "### 201. Political responsibility\n\n1.\tA member of the Cabinet must be responsible for defence.\n1.\tOnly the President, as head of the national executive, may authorise the employment of the defence force—\n\t1.\tin co-operation with the police service;\n\t1.\tin defence of the Republic; or\n\t1.\tin fulfilment of an international obligation.\n1.\tWhen the defence force is employed for any purpose mentioned in subsection (2), the President must inform Parliament, promptly and in appropriate detail, of—\n\t1.\tthe reasons for the employment of the defence force;\n\t1.\tany place where the force is being employed;\n\t1.\tthe number of people involved; and\n\t1.\tthe period for which the force is expected to be employed.\n1.\tIf Parliament does not sit during the first seven days after the defence force is employed as envisaged in subsection (2), the President must provide the information required in subsection (3) to the appropriate oversight committee.\n",
       "fragmentMode": "whole-section",
       "fragmentIds": [
-        "section-206"
+        "section-201"
       ]
     },
     {
@@ -4851,6 +5030,7 @@
         "startLine": 49,
         "endLine": 53,
         "blobSha": "00b967da32910e3473ba4deb60a24957dd546c49",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/SecurityServices.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/11.md#L49-L53"
@@ -4873,6 +5053,7 @@
         "startLine": 54,
         "endLine": 62,
         "blobSha": "00b967da32910e3473ba4deb60a24957dd546c49",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/SecurityServices.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/11.md#L54-L62"
@@ -4895,6 +5076,7 @@
         "startLine": 63,
         "endLine": 68,
         "blobSha": "00b967da32910e3473ba4deb60a24957dd546c49",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/SecurityServices.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/11.md#L63-L68"
@@ -4915,16 +5097,40 @@
       "source": {
         "path": "en/11.md",
         "startLine": 69,
-        "endLine": 96,
+        "endLine": 74,
         "blobSha": "00b967da32910e3473ba4deb60a24957dd546c49",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/SecurityServices.lean",
         "coverageNote": "heading located",
-        "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/11.md#L69-L96"
+        "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/11.md#L69-L74"
       },
-      "text": "### 205. Police service\n\n1.\tThe national police service must be structured to function in the national, provincial and, where appropriate, local spheres of government.\n1.\tNational legislation must establish the powers and functions of the police service and must enable the police service to discharge its responsibilities effectively, taking into account the requirements of the provinces.\n1.\tThe objects of the police service are to prevent, combat and investigate crime, to maintain public order, to protect and secure the inhabitants of the Republic and their property, and to uphold and enforce the law.\n\n### 206. Political responsibility\n\n1.\tA member of the Cabinet must be responsible for policing and must determine national policing policy after consulting the provincial governments and taking into account the policing needs and priorities of the provinces as determined by the provincial executives.\n1.\tThe national policing policy may make provision for different policies in respect of different provinces after taking into account the policing needs and priorities of these provinces.\n1.\tEach province is entitled—\n\t1.\tto monitor police conduct;\n\t1.\tto oversee the effectiveness and efficiency of the police service, including receiving reports on the police service;\n\t1.\tto promote good relations between the police and the community;\n\t1.\tto assess the effectiveness of visible policing; and\n\t1.\tto liaise with the Cabinet member responsible for policing with respect to crime and policing in the province.\n1.\tA provincial executive is responsible for policing functions—\n\t1.\tvested in it by this Chapter;\n\t1.\tassigned to it in terms of national legislation; and\n\t1.\tallocated to it in the national policing policy.\n1.\tIn order to perform the functions set out in subsection (3), a province—\n\t1.\tmay investigate, or appoint a commission of inquiry into, any complaints of police inefficiency or a breakdown in relations between the police and any community; and\n\t1.\tmust make recommendations to the Cabinet member responsible for policing.\n1.\tOn receipt of a complaint lodged by a provincial executive, an independent police complaints body established by national legislation must investigate any alleged misconduct of, or offence committed by, a member of the police service in the province.\n1.\tNational legislation must provide a framework for the establishment, powers, functions and control of municipal police services.\n1.\tA committee composed of the Cabinet member and the members of the Executive Councils responsible for policing must be established to ensure effective coordination of the police service and effective co-operation among the spheres of government.\n1.\tA provincial legislature may require the provincial commissioner of the province to appear before it or any of its committees to answer questions.\n",
+      "text": "### 205. Police service\n\n1.\tThe national police service must be structured to function in the national, provincial and, where appropriate, local spheres of government.\n1.\tNational legislation must establish the powers and functions of the police service and must enable the police service to discharge its responsibilities effectively, taking into account the requirements of the provinces.\n1.\tThe objects of the police service are to prevent, combat and investigate crime, to maintain public order, to protect and secure the inhabitants of the Republic and their property, and to uphold and enforce the law.\n",
       "fragmentMode": "whole-section",
       "fragmentIds": [
         "section-205"
+      ]
+    },
+    {
+      "id": "section-206",
+      "number": "206",
+      "title": "Political responsibility",
+      "chapter": 11,
+      "chapterId": "chapter-11",
+      "chapterTitle": "Chapter 11: Security Services",
+      "source": {
+        "path": "en/11.md",
+        "startLine": 75,
+        "endLine": 96,
+        "blobSha": "00b967da32910e3473ba4deb60a24957dd546c49",
+        "headingResolution": "ordered-title-match",
+        "coverageModule": "SouthAfricaConstitution/SecurityServices.lean",
+        "coverageNote": "heading located",
+        "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/11.md#L75-L96"
+      },
+      "text": "### 206. Political responsibility\n\n1.\tA member of the Cabinet must be responsible for policing and must determine national policing policy after consulting the provincial governments and taking into account the policing needs and priorities of the provinces as determined by the provincial executives.\n1.\tThe national policing policy may make provision for different policies in respect of different provinces after taking into account the policing needs and priorities of these provinces.\n1.\tEach province is entitled—\n\t1.\tto monitor police conduct;\n\t1.\tto oversee the effectiveness and efficiency of the police service, including receiving reports on the police service;\n\t1.\tto promote good relations between the police and the community;\n\t1.\tto assess the effectiveness of visible policing; and\n\t1.\tto liaise with the Cabinet member responsible for policing with respect to crime and policing in the province.\n1.\tA provincial executive is responsible for policing functions—\n\t1.\tvested in it by this Chapter;\n\t1.\tassigned to it in terms of national legislation; and\n\t1.\tallocated to it in the national policing policy.\n1.\tIn order to perform the functions set out in subsection (3), a province—\n\t1.\tmay investigate, or appoint a commission of inquiry into, any complaints of police inefficiency or a breakdown in relations between the police and any community; and\n\t1.\tmust make recommendations to the Cabinet member responsible for policing.\n1.\tOn receipt of a complaint lodged by a provincial executive, an independent police complaints body established by national legislation must investigate any alleged misconduct of, or offence committed by, a member of the police service in the province.\n1.\tNational legislation must provide a framework for the establishment, powers, functions and control of municipal police services.\n1.\tA committee composed of the Cabinet member and the members of the Executive Councils responsible for policing must be established to ensure effective coordination of the police service and effective co-operation among the spheres of government.\n1.\tA provincial legislature may require the provincial commissioner of the province to appear before it or any of its committees to answer questions.\n",
+      "fragmentMode": "whole-section",
+      "fragmentIds": [
+        "section-206"
       ]
     },
     {
@@ -4939,6 +5145,7 @@
         "startLine": 97,
         "endLine": 107,
         "blobSha": "00b967da32910e3473ba4deb60a24957dd546c49",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/SecurityServices.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/11.md#L97-L107"
@@ -4961,6 +5168,7 @@
         "startLine": 108,
         "endLine": 113,
         "blobSha": "00b967da32910e3473ba4deb60a24957dd546c49",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/SecurityServices.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/11.md#L108-L113"
@@ -4983,6 +5191,7 @@
         "startLine": 114,
         "endLine": 118,
         "blobSha": "00b967da32910e3473ba4deb60a24957dd546c49",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/SecurityServices.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/11.md#L114-L118"
@@ -5005,6 +5214,7 @@
         "startLine": 119,
         "endLine": 124,
         "blobSha": "00b967da32910e3473ba4deb60a24957dd546c49",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/SecurityServices.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/11.md#L119-L124"
@@ -5027,6 +5237,7 @@
         "startLine": 7,
         "endLine": 12,
         "blobSha": "2a84901dc23e09b47d8b7804c3cb182ad9fc94b6",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/TraditionalLeadership.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/12.md#L7-L12"
@@ -5049,6 +5260,7 @@
         "startLine": 13,
         "endLine": 19,
         "blobSha": "2a84901dc23e09b47d8b7804c3cb182ad9fc94b6",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/TraditionalLeadership.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/12.md#L13-L19"
@@ -5071,6 +5283,7 @@
         "startLine": 9,
         "endLine": 20,
         "blobSha": "335af162eae0673cba3bb6c7d0e59b7c49a41299",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Finance.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/13.md#L9-L20"
@@ -5093,6 +5306,7 @@
         "startLine": 21,
         "endLine": 42,
         "blobSha": "335af162eae0673cba3bb6c7d0e59b7c49a41299",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Finance.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/13.md#L21-L42"
@@ -5115,6 +5329,7 @@
         "startLine": 43,
         "endLine": 58,
         "blobSha": "335af162eae0673cba3bb6c7d0e59b7c49a41299",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Finance.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/13.md#L43-L58"
@@ -5137,6 +5352,7 @@
         "startLine": 59,
         "endLine": 82,
         "blobSha": "335af162eae0673cba3bb6c7d0e59b7c49a41299",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Finance.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/13.md#L59-L82"
@@ -5159,6 +5375,7 @@
         "startLine": 83,
         "endLine": 94,
         "blobSha": "335af162eae0673cba3bb6c7d0e59b7c49a41299",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Finance.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/13.md#L83-L94"
@@ -5181,6 +5398,7 @@
         "startLine": 95,
         "endLine": 104,
         "blobSha": "335af162eae0673cba3bb6c7d0e59b7c49a41299",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Finance.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/13.md#L95-L104"
@@ -5203,6 +5421,7 @@
         "startLine": 105,
         "endLine": 116,
         "blobSha": "335af162eae0673cba3bb6c7d0e59b7c49a41299",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Finance.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/13.md#L105-L116"
@@ -5223,30 +5442,9 @@
       "source": {
         "path": "en/13.md",
         "startLine": 117,
-        "endLine": 116,
-        "blobSha": "335af162eae0673cba3bb6c7d0e59b7c49a41299",
-        "coverageModule": "SouthAfricaConstitution/Finance.lean",
-        "coverageNote": "heading located",
-        "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/13.md#L117-L116"
-      },
-      "text": "",
-      "fragmentMode": "whole-section",
-      "fragmentIds": [
-        "section-220"
-      ]
-    },
-    {
-      "id": "section-223",
-      "number": "223",
-      "title": "Establishment",
-      "chapter": 13,
-      "chapterId": "chapter-13",
-      "chapterTitle": "Chapter 13: Finance",
-      "source": {
-        "path": "en/13.md",
-        "startLine": 117,
         "endLine": 122,
         "blobSha": "335af162eae0673cba3bb6c7d0e59b7c49a41299",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Finance.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/13.md#L117-L122"
@@ -5254,7 +5452,7 @@
       "text": "### 220. Establishment and functions\n\n1.\tThere is a Financial and Fiscal Commission for the Republic which makes recommendations envisaged in this Chapter, or in national legislation, to Parliament, provincial legislatures and any other authorities determined by national legislation.\n1.\tThe Commission is independent and subject only to the Constitution and the law, and must be impartial.\n1.\tThe Commission must function in terms of an Act of Parliament and, in performing its functions, must consider all relevant factors, including those listed in section 214(2).\n",
       "fragmentMode": "whole-section",
       "fragmentIds": [
-        "section-223"
+        "section-220"
       ]
     },
     {
@@ -5269,6 +5467,7 @@
         "startLine": 123,
         "endLine": 144,
         "blobSha": "335af162eae0673cba3bb6c7d0e59b7c49a41299",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Finance.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/13.md#L123-L144"
@@ -5289,16 +5488,40 @@
       "source": {
         "path": "en/13.md",
         "startLine": 145,
-        "endLine": 154,
+        "endLine": 150,
         "blobSha": "335af162eae0673cba3bb6c7d0e59b7c49a41299",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Finance.lean",
         "coverageNote": "heading located",
-        "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/13.md#L145-L154"
+        "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/13.md#L145-L150"
       },
-      "text": "### 222. Reports\n\nThe Commission must report regularly both to Parliament and to the provincial legislatures.\n\n## Central Bank\n\n### 223. Establishment\n\n1.\tThe South African Reserve Bank is the central bank of the Republic and is regulated in terms of an Act of Parliament.\n",
+      "text": "### 222. Reports\n\nThe Commission must report regularly both to Parliament and to the provincial legislatures.\n\n## Central Bank\n",
       "fragmentMode": "whole-section",
       "fragmentIds": [
         "section-222"
+      ]
+    },
+    {
+      "id": "section-223",
+      "number": "223",
+      "title": "Establishment",
+      "chapter": 13,
+      "chapterId": "chapter-13",
+      "chapterTitle": "Chapter 13: Finance",
+      "source": {
+        "path": "en/13.md",
+        "startLine": 151,
+        "endLine": 154,
+        "blobSha": "335af162eae0673cba3bb6c7d0e59b7c49a41299",
+        "headingResolution": "ordered-title-match",
+        "coverageModule": "SouthAfricaConstitution/Finance.lean",
+        "coverageNote": "heading located",
+        "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/13.md#L151-L154"
+      },
+      "text": "### 223. Establishment\n\n1.\tThe South African Reserve Bank is the central bank of the Republic and is regulated in terms of an Act of Parliament.\n",
+      "fragmentMode": "whole-section",
+      "fragmentIds": [
+        "section-223"
       ]
     },
     {
@@ -5313,6 +5536,7 @@
         "startLine": 155,
         "endLine": 159,
         "blobSha": "335af162eae0673cba3bb6c7d0e59b7c49a41299",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Finance.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/13.md#L155-L159"
@@ -5335,6 +5559,7 @@
         "startLine": 160,
         "endLine": 165,
         "blobSha": "335af162eae0673cba3bb6c7d0e59b7c49a41299",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Finance.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/13.md#L160-L165"
@@ -5357,6 +5582,7 @@
         "startLine": 166,
         "endLine": 182,
         "blobSha": "335af162eae0673cba3bb6c7d0e59b7c49a41299",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Finance.lean",
         "coverageNote": "number omitted in heading",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/13.md#L166-L182"
@@ -5379,6 +5605,7 @@
         "startLine": 183,
         "endLine": 195,
         "blobSha": "335af162eae0673cba3bb6c7d0e59b7c49a41299",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Finance.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/13.md#L183-L195"
@@ -5401,6 +5628,7 @@
         "startLine": 196,
         "endLine": 212,
         "blobSha": "335af162eae0673cba3bb6c7d0e59b7c49a41299",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Finance.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/13.md#L196-L212"
@@ -5423,6 +5651,7 @@
         "startLine": 213,
         "endLine": 233,
         "blobSha": "335af162eae0673cba3bb6c7d0e59b7c49a41299",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Finance.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/13.md#L213-L233"
@@ -5445,6 +5674,7 @@
         "startLine": 234,
         "endLine": 242,
         "blobSha": "335af162eae0673cba3bb6c7d0e59b7c49a41299",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Finance.lean",
         "coverageNote": "Section 230 is provincial borrowing only; municipal loans under section 230A have a distinct provision_ref and independent clause paths in CLAUSE_COVERAGE.tsv and PROVISION_VARIANTS.tsv.",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/13.md#L234-L242"
@@ -5467,6 +5697,7 @@
         "startLine": 243,
         "endLine": 253,
         "blobSha": "335af162eae0673cba3bb6c7d0e59b7c49a41299",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/Finance.lean",
         "coverageNote": "Section 230A is separately indexed; see clause coverage and provision variants.",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/13.md#L243-L253"
@@ -5489,6 +5720,7 @@
         "startLine": 9,
         "endLine": 16,
         "blobSha": "27f454b0cf57e58b984584fc1e6daaa71d7cd966",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/GeneralProvisions.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/14.md#L9-L16"
@@ -5511,6 +5743,7 @@
         "startLine": 17,
         "endLine": 20,
         "blobSha": "27f454b0cf57e58b984584fc1e6daaa71d7cd966",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/GeneralProvisions.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/14.md#L17-L20"
@@ -5533,6 +5766,7 @@
         "startLine": 21,
         "endLine": 26,
         "blobSha": "27f454b0cf57e58b984584fc1e6daaa71d7cd966",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/GeneralProvisions.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/14.md#L21-L26"
@@ -5555,6 +5789,7 @@
         "startLine": 27,
         "endLine": 30,
         "blobSha": "27f454b0cf57e58b984584fc1e6daaa71d7cd966",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/GeneralProvisions.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/14.md#L27-L30"
@@ -5577,6 +5812,7 @@
         "startLine": 31,
         "endLine": 34,
         "blobSha": "27f454b0cf57e58b984584fc1e6daaa71d7cd966",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/GeneralProvisions.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/14.md#L31-L34"
@@ -5599,6 +5835,7 @@
         "startLine": 35,
         "endLine": 38,
         "blobSha": "27f454b0cf57e58b984584fc1e6daaa71d7cd966",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/GeneralProvisions.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/14.md#L35-L38"
@@ -5621,6 +5858,7 @@
         "startLine": 39,
         "endLine": 42,
         "blobSha": "27f454b0cf57e58b984584fc1e6daaa71d7cd966",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/GeneralProvisions.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/14.md#L39-L42"
@@ -5643,6 +5881,7 @@
         "startLine": 43,
         "endLine": 47,
         "blobSha": "27f454b0cf57e58b984584fc1e6daaa71d7cd966",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/GeneralProvisions.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/14.md#L43-L47"
@@ -5665,6 +5904,7 @@
         "startLine": 48,
         "endLine": 68,
         "blobSha": "27f454b0cf57e58b984584fc1e6daaa71d7cd966",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/GeneralProvisions.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/14.md#L48-L68"
@@ -5687,6 +5927,7 @@
         "startLine": 69,
         "endLine": 72,
         "blobSha": "27f454b0cf57e58b984584fc1e6daaa71d7cd966",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/GeneralProvisions.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/14.md#L69-L72"
@@ -5709,6 +5950,7 @@
         "startLine": 73,
         "endLine": 76,
         "blobSha": "27f454b0cf57e58b984584fc1e6daaa71d7cd966",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/GeneralProvisions.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/14.md#L73-L76"
@@ -5731,6 +5973,7 @@
         "startLine": 77,
         "endLine": 80,
         "blobSha": "27f454b0cf57e58b984584fc1e6daaa71d7cd966",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/GeneralProvisions.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/14.md#L77-L80"
@@ -5753,6 +5996,7 @@
         "startLine": 81,
         "endLine": 88,
         "blobSha": "27f454b0cf57e58b984584fc1e6daaa71d7cd966",
+        "headingResolution": "ordered-title-match",
         "coverageModule": "SouthAfricaConstitution/GeneralProvisions.lean",
         "coverageNote": "heading located",
         "repositoryUrl": "https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/14.md#L81-L88"
@@ -5824,7 +6068,7 @@
       "sectionId": "section-7",
       "kind": "section",
       "label": "Section 7",
-      "startLine": 5,
+      "startLine": 7,
       "endLine": 12,
       "sourcePath": "en/02.md"
     },
@@ -6239,15 +6483,6 @@
       "kind": "section",
       "label": "Section 53",
       "startLine": 139,
-      "endLine": 138,
-      "sourcePath": "en/04.md"
-    },
-    {
-      "id": "section-65",
-      "sectionId": "section-65",
-      "kind": "section",
-      "label": "Section 65",
-      "startLine": 139,
       "endLine": 148,
       "sourcePath": "en/04.md"
     },
@@ -6292,15 +6527,6 @@
       "sectionId": "section-58",
       "kind": "section",
       "label": "Section 58",
-      "startLine": 186,
-      "endLine": 185,
-      "sourcePath": "en/04.md"
-    },
-    {
-      "id": "section-71",
-      "sectionId": "section-71",
-      "kind": "section",
-      "label": "Section 71",
       "startLine": 186,
       "endLine": 198,
       "sourcePath": "en/04.md"
@@ -6356,6 +6582,15 @@
       "kind": "section",
       "label": "Section 64",
       "startLine": 267,
+      "endLine": 280,
+      "sourcePath": "en/04.md"
+    },
+    {
+      "id": "section-65",
+      "sectionId": "section-65",
+      "kind": "section",
+      "label": "Section 65",
+      "startLine": 281,
       "endLine": 287,
       "sourcePath": "en/04.md"
     },
@@ -6401,6 +6636,15 @@
       "kind": "section",
       "label": "Section 70",
       "startLine": 311,
+      "endLine": 320,
+      "sourcePath": "en/04.md"
+    },
+    {
+      "id": "section-71",
+      "sectionId": "section-71",
+      "kind": "section",
+      "label": "Section 71",
+      "startLine": 321,
       "endLine": 330,
       "sourcePath": "en/04.md"
     },
@@ -6508,7 +6752,7 @@
       "sectionId": "section-83",
       "kind": "section",
       "label": "Section 83",
-      "startLine": 5,
+      "startLine": 7,
       "endLine": 13,
       "sourcePath": "en/05.md"
     },
@@ -6644,7 +6888,7 @@
       "kind": "section",
       "label": "Section 98",
       "startLine": 141,
-      "endLine": 140,
+      "endLine": 144,
       "sourcePath": "en/05.md"
     },
     {
@@ -6652,7 +6896,7 @@
       "sectionId": "section-99",
       "kind": "section",
       "label": "Section 99",
-      "startLine": 141,
+      "startLine": 145,
       "endLine": 151,
       "sourcePath": "en/05.md"
     },
@@ -6688,7 +6932,7 @@
       "sectionId": "section-103",
       "kind": "section",
       "label": "Section 103",
-      "startLine": 5,
+      "startLine": 7,
       "endLine": 37,
       "sourcePath": "en/06.md"
     },
@@ -6724,15 +6968,6 @@
       "sectionId": "section-107",
       "kind": "section",
       "label": "Section 107",
-      "startLine": 87,
-      "endLine": 86,
-      "sourcePath": "en/06.md"
-    },
-    {
-      "id": "section-135",
-      "sectionId": "section-135",
-      "kind": "section",
-      "label": "Section 135",
       "startLine": 87,
       "endLine": 90,
       "sourcePath": "en/06.md"
@@ -6977,6 +7212,15 @@
       "kind": "section",
       "label": "Section 134",
       "startLine": 333,
+      "endLine": 336,
+      "sourcePath": "en/06.md"
+    },
+    {
+      "id": "section-135",
+      "sectionId": "section-135",
+      "kind": "section",
+      "label": "Section 135",
+      "startLine": 337,
       "endLine": 340,
       "sourcePath": "en/06.md"
     },
@@ -7409,15 +7653,6 @@
       "kind": "section",
       "label": "Section 183",
       "startLine": 34,
-      "endLine": 33,
-      "sourcePath": "en/09.md"
-    },
-    {
-      "id": "section-189",
-      "sectionId": "section-189",
-      "kind": "section",
-      "label": "Section 189",
-      "startLine": 34,
       "endLine": 39,
       "sourcePath": "en/09.md"
     },
@@ -7463,6 +7698,15 @@
       "kind": "section",
       "label": "Section 188",
       "startLine": 83,
+      "endLine": 94,
+      "sourcePath": "en/09.md"
+    },
+    {
+      "id": "section-189",
+      "sectionId": "section-189",
+      "kind": "section",
+      "label": "Section 189",
+      "startLine": 95,
       "endLine": 100,
       "sourcePath": "en/09.md"
     },
@@ -7526,7 +7770,7 @@
       "kind": "section",
       "label": "Section 196",
       "startLine": 28,
-      "endLine": 27,
+      "endLine": 75,
       "sourcePath": "en/10.md"
     },
     {
@@ -7534,7 +7778,7 @@
       "sectionId": "section-197",
       "kind": "section",
       "label": "Section 197",
-      "startLine": 28,
+      "startLine": 76,
       "endLine": 82,
       "sourcePath": "en/10.md"
     },
@@ -7570,15 +7814,6 @@
       "sectionId": "section-201",
       "kind": "section",
       "label": "Section 201",
-      "startLine": 35,
-      "endLine": 34,
-      "sourcePath": "en/11.md"
-    },
-    {
-      "id": "section-206",
-      "sectionId": "section-206",
-      "kind": "section",
-      "label": "Section 206",
       "startLine": 35,
       "endLine": 48,
       "sourcePath": "en/11.md"
@@ -7616,6 +7851,15 @@
       "kind": "section",
       "label": "Section 205",
       "startLine": 69,
+      "endLine": 74,
+      "sourcePath": "en/11.md"
+    },
+    {
+      "id": "section-206",
+      "sectionId": "section-206",
+      "kind": "section",
+      "label": "Section 206",
+      "startLine": 75,
       "endLine": 96,
       "sourcePath": "en/11.md"
     },
@@ -7742,15 +7986,6 @@
       "kind": "section",
       "label": "Section 220",
       "startLine": 117,
-      "endLine": 116,
-      "sourcePath": "en/13.md"
-    },
-    {
-      "id": "section-223",
-      "sectionId": "section-223",
-      "kind": "section",
-      "label": "Section 223",
-      "startLine": 117,
       "endLine": 122,
       "sourcePath": "en/13.md"
     },
@@ -7769,6 +8004,15 @@
       "kind": "section",
       "label": "Section 222",
       "startLine": 145,
+      "endLine": 150,
+      "sourcePath": "en/13.md"
+    },
+    {
+      "id": "section-223",
+      "sectionId": "section-223",
+      "kind": "section",
+      "label": "Section 223",
+      "startLine": 151,
       "endLine": 154,
       "sourcePath": "en/13.md"
     },
@@ -8348,9 +8592,9 @@
       }
     },
     {
-      "id": "ref-64-76-286-25",
+      "id": "ref-65-76-286-25",
       "kind": "textual_reference",
-      "sourceSectionId": "section-64",
+      "sourceSectionId": "section-65",
       "sourceChapter": 4,
       "targetSectionId": "section-76",
       "targetChapter": 4,
@@ -8428,9 +8672,9 @@
       }
     },
     {
-      "id": "ref-70-66-323-30",
+      "id": "ref-71-66-323-30",
       "kind": "textual_reference",
-      "sourceSectionId": "section-70",
+      "sourceSectionId": "section-71",
       "sourceChapter": 4,
       "targetSectionId": "section-66",
       "targetChapter": 4,
@@ -8444,9 +8688,9 @@
       }
     },
     {
-      "id": "ref-70-67-323-31",
+      "id": "ref-71-67-323-31",
       "kind": "textual_reference",
-      "sourceSectionId": "section-70",
+      "sourceSectionId": "section-71",
       "sourceChapter": 4,
       "targetSectionId": "section-67",
       "targetChapter": 4,
@@ -8460,9 +8704,9 @@
       }
     },
     {
-      "id": "ref-70-66-328-32",
+      "id": "ref-71-66-328-32",
       "kind": "textual_reference",
-      "sourceSectionId": "section-70",
+      "sourceSectionId": "section-71",
       "sourceChapter": 4,
       "targetSectionId": "section-66",
       "targetChapter": 4,
@@ -8476,9 +8720,9 @@
       }
     },
     {
-      "id": "ref-70-67-328-33",
+      "id": "ref-71-67-328-33",
       "kind": "textual_reference",
-      "sourceSectionId": "section-70",
+      "sourceSectionId": "section-71",
       "sourceChapter": 4,
       "targetSectionId": "section-67",
       "targetChapter": 4,
@@ -9580,9 +9824,9 @@
       }
     },
     {
-      "id": "ref-197-195-34-102",
+      "id": "ref-196-195-34-102",
       "kind": "textual_reference",
-      "sourceSectionId": "section-197",
+      "sourceSectionId": "section-196",
       "sourceChapter": 10,
       "targetSectionId": "section-195",
       "targetChapter": 10,
@@ -9596,9 +9840,9 @@
       }
     },
     {
-      "id": "ref-197-195-37-103",
+      "id": "ref-196-195-37-103",
       "kind": "textual_reference",
-      "sourceSectionId": "section-197",
+      "sourceSectionId": "section-196",
       "sourceChapter": 10,
       "targetSectionId": "section-195",
       "targetChapter": 10,
@@ -9612,9 +9856,9 @@
       }
     },
     {
-      "id": "ref-197-195-38-104",
+      "id": "ref-196-195-38-104",
       "kind": "textual_reference",
-      "sourceSectionId": "section-197",
+      "sourceSectionId": "section-196",
       "sourceChapter": 10,
       "targetSectionId": "section-195",
       "targetChapter": 10,
@@ -9708,9 +9952,9 @@
       }
     },
     {
-      "id": "ref-223-214-121-110",
+      "id": "ref-220-214-121-110",
       "kind": "textual_reference",
-      "sourceSectionId": "section-223",
+      "sourceSectionId": "section-220",
       "sourceChapter": 13,
       "targetSectionId": "section-214",
       "targetChapter": 13,
@@ -9724,9 +9968,9 @@
       }
     },
     {
-      "id": "ref-223-2-121-111",
+      "id": "ref-220-2-121-111",
       "kind": "textual_reference",
-      "sourceSectionId": "section-223",
+      "sourceSectionId": "section-220",
       "sourceChapter": 13,
       "targetSectionId": "section-2",
       "targetChapter": 1,
@@ -10276,13 +10520,13 @@
       }
     },
     {
-      "id": "term-occ-term-national-legislation-71-193-126",
+      "id": "term-occ-term-national-legislation-58-193-126",
       "kind": "defined_term_occurrence",
       "sourceSectionId": "section-239",
       "sourceChapter": 14,
-      "targetSectionId": "section-71",
+      "targetSectionId": "section-58",
       "targetChapter": 4,
-      "targetNumber": "71",
+      "targetNumber": "58",
       "definedTermId": "term-national-legislation",
       "definedTerm": "national legislation",
       "referenceText": "national legislation",
@@ -10406,13 +10650,13 @@
       }
     },
     {
-      "id": "term-occ-term-national-legislation-70-328-165",
+      "id": "term-occ-term-national-legislation-71-328-165",
       "kind": "defined_term_occurrence",
       "sourceSectionId": "section-239",
       "sourceChapter": 14,
-      "targetSectionId": "section-70",
+      "targetSectionId": "section-71",
       "targetChapter": 4,
-      "targetNumber": "70",
+      "targetNumber": "71",
       "definedTermId": "term-national-legislation",
       "definedTerm": "national legislation",
       "referenceText": "national legislation",
@@ -12642,13 +12886,13 @@
       }
     },
     {
-      "id": "term-occ-term-national-legislation-197-31-331",
+      "id": "term-occ-term-national-legislation-196-31-331",
       "kind": "defined_term_occurrence",
       "sourceSectionId": "section-239",
       "sourceChapter": 14,
-      "targetSectionId": "section-197",
+      "targetSectionId": "section-196",
       "targetChapter": 10,
-      "targetNumber": "197",
+      "targetNumber": "196",
       "definedTermId": "term-national-legislation",
       "definedTerm": "national legislation",
       "referenceText": "national legislation",
@@ -12668,13 +12912,13 @@
       }
     },
     {
-      "id": "term-occ-term-national-legislation-197-74-154",
+      "id": "term-occ-term-national-legislation-196-74-154",
       "kind": "defined_term_occurrence",
       "sourceSectionId": "section-239",
       "sourceChapter": 14,
-      "targetSectionId": "section-197",
+      "targetSectionId": "section-196",
       "targetChapter": 10,
-      "targetNumber": "197",
+      "targetNumber": "196",
       "definedTermId": "term-national-legislation",
       "definedTerm": "national legislation",
       "referenceText": "national legislation",
@@ -12928,13 +13172,13 @@
       }
     },
     {
-      "id": "term-occ-term-national-legislation-205-87-31",
+      "id": "term-occ-term-national-legislation-206-87-31",
       "kind": "defined_term_occurrence",
       "sourceSectionId": "section-239",
       "sourceChapter": 14,
-      "targetSectionId": "section-205",
+      "targetSectionId": "section-206",
       "targetChapter": 11,
-      "targetNumber": "205",
+      "targetNumber": "206",
       "definedTermId": "term-national-legislation",
       "definedTerm": "national legislation",
       "referenceText": "national legislation",
@@ -12954,13 +13198,13 @@
       }
     },
     {
-      "id": "term-occ-term-national-legislation-205-92-116",
+      "id": "term-occ-term-national-legislation-206-92-116",
       "kind": "defined_term_occurrence",
       "sourceSectionId": "section-239",
       "sourceChapter": 14,
-      "targetSectionId": "section-205",
+      "targetSectionId": "section-206",
       "targetChapter": 11,
-      "targetNumber": "205",
+      "targetNumber": "206",
       "definedTermId": "term-national-legislation",
       "definedTerm": "national legislation",
       "referenceText": "national legislation",
@@ -12980,13 +13224,13 @@
       }
     },
     {
-      "id": "term-occ-term-national-legislation-205-93-3",
+      "id": "term-occ-term-national-legislation-206-93-3",
       "kind": "defined_term_occurrence",
       "sourceSectionId": "section-239",
       "sourceChapter": 14,
-      "targetSectionId": "section-205",
+      "targetSectionId": "section-206",
       "targetChapter": 11,
-      "targetNumber": "205",
+      "targetNumber": "206",
       "definedTermId": "term-national-legislation",
       "definedTerm": "national legislation",
       "referenceText": "National legislation",
@@ -13474,13 +13718,13 @@
       }
     },
     {
-      "id": "term-occ-term-national-legislation-223-119-124",
+      "id": "term-occ-term-national-legislation-220-119-124",
       "kind": "defined_term_occurrence",
       "sourceSectionId": "section-239",
       "sourceChapter": 14,
-      "targetSectionId": "section-223",
+      "targetSectionId": "section-220",
       "targetChapter": 13,
-      "targetNumber": "223",
+      "targetNumber": "220",
       "definedTermId": "term-national-legislation",
       "definedTerm": "national legislation",
       "referenceText": "national legislation",
@@ -13500,13 +13744,13 @@
       }
     },
     {
-      "id": "term-occ-term-national-legislation-223-119-225",
+      "id": "term-occ-term-national-legislation-220-119-225",
       "kind": "defined_term_occurrence",
       "sourceSectionId": "section-239",
       "sourceChapter": 14,
-      "targetSectionId": "section-223",
+      "targetSectionId": "section-220",
       "targetChapter": 13,
-      "targetNumber": "223",
+      "targetNumber": "220",
       "definedTermId": "term-national-legislation",
       "definedTerm": "national legislation",
       "referenceText": "national legislation",
@@ -14124,13 +14368,13 @@
       }
     },
     {
-      "id": "term-occ-term-organ-of-state-197-32-205",
+      "id": "term-occ-term-organ-of-state-196-32-205",
       "kind": "defined_term_occurrence",
       "sourceSectionId": "section-239",
       "sourceChapter": 14,
-      "targetSectionId": "section-197",
+      "targetSectionId": "section-196",
       "targetChapter": 10,
-      "targetNumber": "197",
+      "targetNumber": "196",
       "definedTermId": "term-organ-of-state",
       "definedTerm": "organ of state",
       "referenceText": "organ of state",
