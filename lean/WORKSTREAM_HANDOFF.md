@@ -31,6 +31,8 @@ The definitive inventory is in [FINAL_SCOPE_AND_COMPLETION_LEDGER.md](FINAL_SCOP
 - Workflow [10544](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52268546497) passed all 33 build jobs on commit `9392909cd963240d6163d4382d39e13a0a1bbd0e`.
 - After the subsequent documentation commits, exact-head Lean workflow [10552](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52277675806) completed successfully on commit `905945f9631dc435058d68e8ace639ff6b147e7f`. Its workflow job concluded successfully.
 
+- Three pinned text-to-amendment discrepancies remain explicitly recorded: section 6 / Eighteenth Amendment; section 169(2) / Seventeenth Amendment; and Schedule 3 Part B item 3 / Fourteenth Amendment. The amendment payloads are represented in the model; the pinned historical corpus is not silently rewritten.
+
 ## Permitted remaining work
 
 There is no remaining PARTIAL numbered constitutional provision. Do not undertake further clause expansion. Work only when there is a demonstrable item in one of these categories:
