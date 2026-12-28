@@ -469,3 +469,14 @@ The canonical root now imports fourteen Constitution-text modules. The detailed-
 The amendment-register validator now scans only canonical root imports and uses identifier-token boundary checks. All 101 replay rows have been checked against the fourteen root modules with zero missing anchor tokens. Ninety-seven commencement dates remain unresolved where the Amendment Act text does not establish them. Exact-head CI is pending.
 
 Next work is confined to reconstructing historical Schedule 6A/6B text from the Eighth and Tenth constitutional Amendment Acts, reconciling the historical states with the amendment replay, and completing the 124-span unnumbered-text audit.
+
+
+## 28 December 2026 — final audit position
+
+- Numbered clauses: 1,579/1,579 MODELLED across Chapters 1–14.
+- Semantic inventory: 1,620 MODELLED / 0 PARTIAL / 80 UNASSESSED across 1,700 records. The 80 unassessed entries are 78 amendment/provenance annotations, one table caption and one superseded placeholder; they are not operative clauses awaiting formalisation.
+- Unnumbered text: all 124 records classified (44 operative source-to-model reconciliations, 78 metadata annotations, one structural caption, one superseded placeholder).
+- Schedules: all ten schedules and four annexures have MODELLED source-to-model records. Historical Schedule 6A (national/provincial) and Schedule 6B (municipal) remain distinct and their Eighth/Tenth/Fourteenth/Fifteenth Amendment lineage is represented.
+- Amendment replay: 18 constitutional Amendment Acts, 101 effect records. All anchor identifiers resolve in the canonical root's fourteen imported modules. Ninety-seven commencement dates remain unresolved because the Amendment Act texts alone do not establish them.
+- Scope remains Constitution and enacted constitutional amendments only. Separate commencement instruments, ordinary Acts, regulations, case law, policies and administrative practice are not used to complete the formalisation.
+- Current gate: exact-head Lean CI after the provenance-register guard changes, followed by imported-module premise review and final source-payload reconciliation.
