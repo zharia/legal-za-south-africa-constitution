@@ -36,6 +36,6 @@ The amendment replay contains 101 ordered effects across 18 enacted constitution
 
 ## Acceptance and subsequent work
 
-The source-to-model formalisation is complete: no PARTIAL operative constitutional clause remains. Exact-head Lean CI passed on `ed12da619e94e4f51a3eeaf3f8bee48c0ae73046` ([run 52319107333](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52319107333)). Subsequent repository commits changed documentation and public-site copy only; no Lean input or validator changed. The latest Pages build/deployment checkpoint is recorded in `PROGRESS.md`.
+The source-to-model formalisation is complete: no PARTIAL operative constitutional clause remains. Exact-head Lean CI passed on `20d5960ed3297771e915520ebeaaf5ff6c3beb0b` ([run 52322097286](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52322097286)). Subsequent repository commits changed documentation and public-site copy only; no Lean input or validator changed. The public-site build and deployment passed on site-content commit `3aaad878977fc59f3908c0540fce08c042973255` ([Pages workflow 52322550669](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52322550669)).
 
 Thereafter, work is restricted to demonstrable source-transcription corrections, improvements to existing constitutional proofs, amendment-lineage integrity and validator maintenance. No expansion into ordinary legislation, external instruments or case law is permitted.
