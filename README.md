@@ -1,6 +1,5 @@
 # South Africa's Constitution, made explorable—and formally inspectable
 
-
 **Current formalisation position — 28 December 2026:** All 1,579 numbered clauses across Chapters 1–14 are MODELLED. The semantic inventory is 1,620 MODELLED / 0 PARTIAL / 80 UNASSESSED across 1,700 records. The 80 unassessed records are non-operative source annotations/caption/superseded placeholder, not unformalised operative clauses. All 124 unnumbered spans are classified (44 operative reconciliations, 78 amendment provenance annotations, one structural caption, one superseded placeholder). All ten schedules and four annexures have MODELLED source-to-model records. The amendment replay covers eighteen constitutional Amendment Acts and 101 effect records; all anchors resolve in the canonical root's fourteen modules. Ninety-seven commencement dates remain unresolved where the Amendment Act texts alone do not establish them. Exact-head Lean CI is pending after the latest provenance-validator changes. Scope is strictly the Constitution and its enacted amendments; separate commencement instruments, ordinary Acts, regulations, case law and policies are excluded.
 
 <p align="center">
@@ -275,26 +274,11 @@ The constitutional source and amendment records are:
 
 The active task is confined to constitutional text and enacted constitutional amendments. Ordinary legislation, subordinate instruments, case-law research, policy and administrative practice are not workstream targets. Where a constitutional provision refers to an external law, the model records only the constitutional reference and its boundary; it does not expand into a separate audit of that law.
 
-
-
 **Current formalisation note:** Sections 179–180 are closed at clause level. Section 179's eighteen records cover the NPA's structure, NDPP appointment and powers, DPP qualifications and jurisdiction, independence, policy/directive duties, discretionary intervention/review, consultation and representations, final ministerial responsibility and the residual legislative reservation. Section 180's four records preserve the residual competence gate and its three permissive examples. Both passed exact-head workflow 10202.
 
-
 **Formalisation progress:** Chapter 9 Sections 181–194 have 84/84 numbered records MODELLED, with clause-specific proof sets. Chapter 10 Sections 195–197 have 63/63 numbered records MODELLED. The global inventory is 1,594 MODELLED / 26 PARTIAL / 80 UNASSESSED. The formalisation scope remains the Constitution and enacted constitutional amendments only.
-
-
-**Latest work:** Section 205 now has clause-specific source proofs for all three numbered clauses. The model retains conditional local-sphere functioning, the distinct national-legislation requirements, and the exact four constitutional police-service objects. Exact-head CI is pending. Scope remains the Constitution and enacted constitutional amendments only.
-
-
-**Current formalisation baseline (28 December 2026):** Chapter 11 Sections 198–210 is closed at clause level: 72/72 MODELLED, 0 PARTIAL. Sections 179–180 and Chapters 9, 10, 12, 13 and 14 are also closed at their numbered-clause audit scope. Global semantic inventory: 1,573 MODELLED / 47 PARTIAL / 80 UNASSESSED across 1,700 records; numbered clauses: 1,532 MODELLED / 47 PARTIAL across 1,579. Remaining numbered PARTIAL records are confined to Chapters 1, 2 and 4. Next work begins with Section 6(5), then proceeds through the remaining constitutional source gaps in Sections 37 and Chapter 4. Scope remains exclusively the Constitution and enacted constitutional amendments.
-
-
-**Current formalisation baseline (28 December 2026):** Chapter 1 is now 24/24 MODELLED, including all eight Section 6(5) records and the Eighteenth Amendment's exact Section 6(5)(a) deletion/replacement effect. Chapter 11 is 72/72 MODELLED. Global semantic inventory: 1,581 MODELLED / 39 PARTIAL / 80 UNASSESSED across 1,700 records; numbered clauses: 1,540 MODELLED / 39 PARTIAL across 1,579. The remaining numbered PARTIAL records are confined to Chapter 2 (13) and Chapter 4 (26). Next: Section 37. Scope remains exclusively the Constitution and enacted constitutional amendments.
-
-
-**Current formalisation baseline (28 December 2026):** Chapters 1, 2 and 11 are now closed at numbered-clause level: Chapter 1 24/24, Chapter 2 239/239 and Chapter 11 72/72 MODELLED. Section 37's thirteen formerly partial records are now clause-specific and modelled, including every subsection (6) detention safeguard. Global semantic inventory: 1,594 MODELLED / 26 PARTIAL / 80 UNASSESSED; numbered clauses: 1,553 MODELLED / 26 PARTIAL. All remaining numbered PARTIAL records are in Chapter 4. The next source unit is the outstanding Section 61/62 NCOP provisions, with the two source-omission records kept distinct. Scope remains exclusively the Constitution and enacted constitutional amendments.
-
 
 The canonical Lean root now imports fourteen Constitution-text domain modules. The separate detailed-rights and judicial-interpretation modules are excluded from the root import graph; the Section 29(2) text model is housed in `Rights.lean`. The active dependency map and checker are restricted to constitutional text and enacted constitutional amendments.
 
 All 101 amendment replay rows have been checked against the fourteen root modules using identifier-token boundary matching; no anchor tokens were missing. Ninety-seven commencement dates remain unresolved where the Amendment Act text itself does not establish them. Exact-head CI is pending. The next substantive task is the historical Schedule 6A/6B source reconstruction from the Eighth and Tenth constitutional Amendment Acts, followed by the unnumbered text-register audit.
+
