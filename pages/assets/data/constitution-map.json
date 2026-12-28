@@ -395,7 +395,7 @@
         },
         {
           "id": "section-4-10",
-          "number": "53",
+          "number": "52",
           "title": "Speaker and Deputy Speaker",
           "slug": "speaker-and-deputy-speaker",
           "line": 127
@@ -1101,15 +1101,11 @@
           "line": 491
         },
         {
-          "id": "source-heading-6",
-          "number": "—",
+          "id": "section-6-146",
+          "number": "146",
           "title": "Conflicts between national and provincial legislation",
-          "slug": "",
-          "line": 450,
-          "chapter": 6,
-          "file": "06.md",
-          "type": "section",
-          "sourceHeading": true
+          "slug": "conflicts-between-national-and-provincial-legislation",
+          "line": 450
         }
       ]
     },
@@ -1427,7 +1423,7 @@
         },
         {
           "id": "section-9-11",
-          "number": "193",
+          "number": "192",
           "title": "Broadcasting Authority",
           "slug": "broadcasting-authority",
           "line": 115
@@ -1445,17 +1441,6 @@
           "title": "Removal from office",
           "slug": "removal-from-office",
           "line": 140
-        },
-        {
-          "id": "source-heading-9",
-          "number": "—",
-          "title": "Independent Authority to Regulate Broadcasting",
-          "slug": "",
-          "line": 113,
-          "chapter": 9,
-          "file": "09.md",
-          "type": "section",
-          "sourceHeading": true
         }
       ]
     },
@@ -1746,15 +1731,11 @@
           "line": 243
         },
         {
-          "id": "source-heading-13",
-          "number": "—",
+          "id": "section-13-226",
+          "number": "226",
           "title": "Provincial Revenue Funds",
-          "slug": "",
-          "line": 166,
-          "chapter": 13,
-          "file": "13.md",
-          "type": "section",
-          "sourceHeading": true
+          "slug": "provincial-revenue-funds",
+          "line": 166
         }
       ]
     },
