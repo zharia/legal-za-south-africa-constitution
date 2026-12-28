@@ -240,3 +240,8 @@ Scope is confined to the Constitution and its eighteen enacted constitutional Am
 - Rechecked the three known discrepancies listed in `SOURCE_BASELINE.md`: section 6 against the Eighteenth Amendment substitution; section 169(2) against the Seventeenth Amendment replacement; and Schedule 3 Part B item 3 against the Fourteenth Amendment's qualifying-new-party democratic exception.
 - Confirmed the amendment replay retains the corresponding enacted amendment effects and Lean anchors. The historical pinned English transcription remains unchanged; the differences are visible source-reconciliation records, not missing operative clause models.
 - Added these three source-snapshot residuals explicitly to the completion ledger, formalisation status, maintenance handoff and README so that the completion statement does not conceal known transcription discrepancies.
+
+
+## 28 December 2026 — final maintenance-document CI verification
+
+Lean workflow [10559](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52278708832) completed successfully on commit `7d11ae22241d8c0ebf2f4da910550ca8e1eed363`. A commit comparison from that verified head to the later documentation head `ea62be6bdb32c34a21f3211241006d927001aa58` shows seven subsequent commits touching only `README.md` and Markdown documentation records; no Lean source, source manifest, amendment replay or validator code changed. The final documentation head therefore contains the same Lean implementation and validation logic as the successful workflow head.
