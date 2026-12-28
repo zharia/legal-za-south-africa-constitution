@@ -1,6 +1,5 @@
 import Lean
 import SouthAfricaConstitution.Rights
-import SouthAfricaConstitution.Rights.Detailed
 import SouthAfricaConstitution.Government
 import SouthAfricaConstitution.Parliament
 import SouthAfricaConstitution.Schedules
@@ -15,7 +14,6 @@ import SouthAfricaConstitution.TraditionalLeadership
 import SouthAfricaConstitution.Finance
 import SouthAfricaConstitution.GeneralProvisions
 import SouthAfricaConstitution.Schedules
-import SouthAfricaConstitution.Interpretation
 
 /-!
 # South African Constitution — formal model
@@ -247,7 +245,7 @@ twelve-language catalogue; it cannot silently admit or omit a language. -/
 structure Section29ConstitutionalLanguageEntitlement
     (Person Institution : Type) where
   entitlement :
-    Rights.Detailed.Section29UniversalPublicEducationLanguageEntitlement
+    Rights.Section29UniversalPublicEducationLanguageEntitlement
       Person Institution OfficialLanguage
   officialLanguagePredicateMatchesAmendedList :
     ∀ language : OfficialLanguage,
@@ -274,7 +272,7 @@ theorem section29_constitutional_language_choice_right_for_listed_language
       scope.entitlement.languageEducationReasonablyPracticable institution language) :
     scope.entitlement.hasRightToReceiveEducationInChosenOfficialLanguage
       person institution language :=
-  Rights.Detailed.section29_2_everyone_has_language_choice_right_when_reasonably_practicable
+  Rights.section29_2_everyone_has_language_choice_right_when_reasonably_practicable
     scope.entitlement person institution language
     ((scope.officialLanguagePredicateMatchesAmendedList language).2 hListed)
     hPublic hChoice hPracticable
