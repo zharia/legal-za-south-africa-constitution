@@ -73,3 +73,13 @@ Exact-head CI is pending for the schedule work. Next: Schedules 4 and 5, then Sc
 - Schedule 7 now has eleven exact catalogue membership witnesses, an exact count, uniqueness proofs for both entries and identifiers, and a proof of the enacted title sequence. The audit and schedule inventory have been promoted provisionally to MODELLED at catalogue scope. The model no longer contains the Interpretation Act section 12 external-law model; the listed enactments themselves are not analysed.
 - Remaining schedule work is now concentrated on the full historical text of Schedules 6A and 6B, the Schedule 7 exact-head verification, and final schedule/amendment-state concordance. The 6A/6B source pages currently contain only lifecycle annotations; their historical content must be reconstructed only from the relevant constitutional amendment text and linked to the existing amendment models.
 - Current exact-head CI is pending after the Schedule 3 and Schedule 7 updates.
+
+
+## 28 December 2026 — source-scope reset and Schedule 1 closure
+
+- Added a concrete Schedule 1 flag witness satisfying every textual geometry/colour requirement. The exact ratios are encoded as 3:2, 1:5, 1:15 and 1:3; all six Schedule 1 item audits now link to that witness. Schedule 1 is MODELLED at textual scope; no pixel-for-pixel claim is made about the explanatory raster.
+- All fourteen schedule/annexure source units are now MODELLED. The historical municipal Schedule 6A/Schedule 6B and national/provincial Schedule 6A lineages remain distinct.
+- Tightened the amendment source manifest to the eighteen Amendment Act PDFs and removed the separate commencement/erratum hash inventory. All 101 replay records now cite only their respective Amendment Act. Commencement is explicitly unresolved unless the Amendment Act itself supplies it.
+- Replaced the amendment validator with a source-bounded check of the 18 Act sources, 101 ordered effects and their Lean anchors. Removed case-law, provincial-enactment and health-consent/external-legislation checks from active CI.
+- Corrected the Second Amendment Section 159 replay anchors to the existing term-cap, election-within-90-days and continuity proofs. Section 179/180 remain closed.
+- Exact-head CI is pending. Next: complete the amendment-effect concordance audit and audit imported Lean modules for any premise not entailed by constitutional text.
