@@ -31,10 +31,10 @@ Continue directly on `master`; do not create branches or pull requests. Never we
 
 ## Current coverage reset
 
-Sections 12–35 of the Bill of Rights are explicitly PARTIAL pending source-only re-formalisation. The former detailed module and external research registers are archived. The current clause/text register is 1,445 MODELLED / 175 PARTIAL / 80 UNASSESSED; numbered clauses are 1,450 MODELLED / 129 PARTIAL, with 7 additional unnumbered text spans PARTIAL. Do not claim completion until those 175 numbered and 7 unnumbered PARTIAL spans have source-only models, all other active modules have completed premise review, and exact-head CI passes.
+Sections 12–35 of the Bill of Rights are explicitly PARTIAL pending source-only re-formalisation. The former detailed module and external research registers are archived. The current clause/text register is 1,491 MODELLED / 129 PARTIAL / 80 UNASSESSED; numbered clauses are 1,450 MODELLED / 129 PARTIAL, with zero standalone unnumbered text spans PARTIAL. Do not claim completion until those 175 numbered and zero unnumbered PARTIAL spans have source-only models, all other active modules have completed premise review, and exact-head CI passes.
 
 
-The remediation work is tracked explicitly in `CLAUSE_REMEDIATION_QUEUE.tsv` (175 numbered clauses) and `UNNUMBERED_TEXT_REMEDIATION_QUEUE.tsv` (7 unnumbered text spans). Their exact-parity validators are part of the active CI workflow; no PARTIAL clause or text span may disappear from the queue without a source-traceable completion record.
+The remediation work is tracked explicitly in `CLAUSE_REMEDIATION_QUEUE.tsv` (129 numbered clauses) and `UNNUMBERED_TEXT_REMEDIATION_QUEUE.tsv` (0 remaining partial unnumbered text spans). Their exact-parity validators are part of the active CI workflow; no PARTIAL clause or text span may disappear from the queue without a source-traceable completion record.
 
 
 The unnumbered-text register now records eight substantive spans requiring source-only model work (U006–U012 and U123). Seven are standalone unnumbered PARTIAL text records and have their own queue; U123 is the Section 24(1) lead-in and overlaps a numbered PARTIAL clause, so it is tracked in the numbered queue and not double-counted in coverage.
