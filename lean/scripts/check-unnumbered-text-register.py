@@ -78,12 +78,8 @@ def main() -> None:
         raise SystemExit("U122 must map the Section 1 founding-status and value catalogue model")
 
     section24 = next(row for row in rows if row["record_id"] == "U123")
-    if not {
-        "Section24UniversalEnvironmentalEntitlement",
-        "section24_everyone_has_right_to_environment_not_harmful_to_health_or_wellbeing",
-        "section24_everyone_has_right_to_environment_protected_for_present_and_future_generations",
-    }.issubset(model_refs(section24)):
-        raise SystemExit("U123 must map both universal Section 24 environmental entitlements")
+    if section24["review_status"] != "SUBSTANTIVE_REVIEW_REQUIRED" or section24["model_reference"]:
+        raise SystemExit("U123 must remain pending because its former model was quarantined")
 
     section38 = next(row for row in rows if row["record_id"] == "U124")
     if not {
@@ -115,12 +111,8 @@ def main() -> None:
                 )
 
     section13 = next(row for row in rows if row["record_id"] == "U006")
-    section13_anchors = {
-        "section13_every_included_prohibition_is_universal",
-        "section13_prohibition_catalogue_is_duplicate_free",
-    }
-    if not section13_anchors.issubset(model_refs(section13)):
-        raise SystemExit("U006 must map the universal Section 13 prohibition model and duplicate-free catalogue theorem")
+    if section13["review_status"] != "SUBSTANTIVE_REVIEW_REQUIRED" or section13["model_reference"]:
+        raise SystemExit("U006 must remain pending because its former model was quarantined")
 
     counts.setdefault("SUBSTANTIVE_REVIEW_REQUIRED", 0)
 
