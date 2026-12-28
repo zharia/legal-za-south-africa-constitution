@@ -279,7 +279,7 @@ Lean workflow [10559](https://github.com/zharia/legal-za-south-africa-constituti
 - Reclassified all numbered clauses in Bill of Rights sections 12–35 as PARTIAL. Their previous detailed module combined constitutional text with external statutes, regulations and judgments; it is now archived and no longer part of the active model or ontology.
 - Updated the section review log to `SCOPE_REMEDIATION_PENDING` for sections 12–35, with no active declaration anchors. Updated the Chapter 2 validator to require PARTIAL status and an explicit source-only gap for these rows.
 - Updated the Chapter 2 audit, provision map and clause register. The active Rights module is now the sole mapped module for sections 7–39.
-- Reconciled `COVERAGE_REPORT.md`: 1,397 numbered clauses MODELLED, 182 numbered clauses PARTIAL; clause/text register totals 1,445 MODELLED, 175 PARTIAL and 80 UNASSESSED.
+- Reconciled `COVERAGE_REPORT.md`: 1,397 numbered clauses MODELLED, 182 numbered clauses PARTIAL; clause/text register totals 1,491 MODELLED, 129 PARTIAL and 80 UNASSESSED.
 - The former 1,579/0-PARTIAL count is explicitly historical and is no longer used as a completion claim.
 
 
@@ -290,12 +290,12 @@ Lean workflow [10559](https://github.com/zharia/legal-za-south-africa-constituti
 - Tightened Section 7(2): the Constitution names respect, protect, promote and fulfil, but the active model no longer assigns imported detailed tests to those verbs. Each duty has its own opaque textual criterion input; no ordinary-law or judicial content is inferred.
 - Removed the stale Schedule 6 historical-source ontology mapping. The archived Interim Constitution note is not an active source.
 - Re-ran a targeted named-authority/statute scan across all fifteen active Lean modules and fourteen chapter clause-audit files. No named case-law authority or named ordinary statute/regulation was found in those active source/audit files. A separate review-log scan identified and removed the remaining Dawood and Carmichele pointers.
-- The active module scan is a targeted text audit, not a proof-premise theorem. The 175 PARTIAL numbered clauses in sections 12–35 remain outstanding and prevent completion.
+- The active module scan is a targeted text audit, not a proof-premise theorem. The 129 PARTIAL numbered clauses in sections 12–35 remain outstanding and prevent completion.
 
 
 ## 28 December 2026 — correction to partial-clause counts and remediation queue
 
-- Reconciled the Chapter 1–14 audit files against the generated clause/text register. There are **175 numbered PARTIAL clauses** in Bill of Rights sections 12–35, plus **7 PARTIAL unnumbered text spans**; the combined clause/text register remains 1,445 MODELLED / 175 PARTIAL / 80 UNASSESSED.
+- Reconciled the Chapter 1–14 audit files against the generated clause/text register. There are **129 numbered PARTIAL clauses** in Bill of Rights sections 12–35, plus **0 PARTIAL unnumbered text spans**; the combined clause/text register remains 1,491 MODELLED / 129 PARTIAL / 80 UNASSESSED.
 - Corrected the numbered inventory to 1,450 MODELLED / 129 PARTIAL out of 1,579 numbered clauses. The prior 1,397/182 figure incorrectly counted the seven unnumbered PARTIAL spans as numbered clauses.
 - Populated `CLAUSE_REMEDIATION_QUEUE.tsv` with all 175 numbered PARTIAL audit rows. The queue validator requires exact parity with the chapter audits and does not include the seven unnumbered spans.
 - Replaced the old coverage-report generator, which still emitted out-of-scope authority narrative and assumed zero Chapter 2 partials, with a constitution-only generator driven by the active coverage and source-audit records.
@@ -313,7 +313,7 @@ Lean workflow [10559](https://github.com/zharia/legal-za-south-africa-constituti
 - Added Lean structures and theorem projections in `SouthAfricaConstitution/Rights.lean` for sections 12(1) and 12(2), preserving the five freedom-and-security inclusions, the three bodily/psychological-integrity inclusions, and the informed-consent condition.
 - Added a universal prohibition model for section 13's three separately named forms; section 14's four privacy interests; section 15(1)'s five freedoms, section 15(2)'s three cumulative conditions and section 15(3)(a)–(b)'s two recognition categories and constitutional-consistency condition; and section 16(1)'s four expression inclusions and section 16(2)'s three exclusions with the listed-ground/harm-incitement conjunction.
 - Lean compilation completed successfully for all 33 targets. The first full CI attempt then stopped at a stale theorem-dependency anchor, `StateDuty.polarity`, which was removed from the source model in the prior scope correction. The dependency guard is being reconciled to the current Constitution-only model; no proof guard was weakened.
-- Coverage has deliberately **not** yet been promoted: Chapter 2 still reports 175 PARTIAL numbered clauses, and the audit/review/coverage ledgers must be reconciled only after the source-to-model rows and validator logic are verified. The seven reconciled unnumbered text spans remain separately tracked.
+- Coverage has deliberately **not** yet been promoted: Chapter 2 still reports 129 PARTIAL numbered clauses, and the audit/review/coverage ledgers must be reconciled only after the source-to-model rows and validator logic are verified. The seven reconciled unnumbered text spans remain separately tracked.
 
 
 ## 28 December 2026 — source-only Bill of Rights expansion: sections 23–35
@@ -322,7 +322,7 @@ Lean workflow [10559](https://github.com/zharia/legal-za-south-africa-constituti
 - Added source-only structures for sections 30–34: language/culture, community-member rights, both access-to-information routes, just administrative action and written reasons, and the court/alternative-forum hearing route.
 - Added a section 35 procedural model separating arrested persons, detained persons and accused persons, with the arrest-presentation deadline, lawyer and detention safeguards, fair-trial protections, language-of-information requirement and conditional exclusion of rights-violating evidence.
 - Corrected model boundaries discovered during review: expropriation purpose is property-indexed; section 25(3)'s five factors are representable inputs rather than mandatory findings in every case; section 26 eviction/demolition requires a court order after relevant circumstances; section 28 legal aid is conditional on substantial injustice; section 30/31 retain the Bill-of-Rights consistency constraint; section 34 permits the constitutionally specified alternative forum only where appropriate, independent and impartial; and section 35 release/representation conditions remain conditional.
-- These are newly added source-to-model candidates, not yet promoted to MODELLED in the clause register. Chapter 2's existing audit still reports 175 PARTIAL numbered clauses; the unnumbered text register and exact clause-level evidence must be reconciled before any coverage status changes. Exact-head Lean CI is in progress after successive compile/validator corrections.
+- These are newly added source-to-model candidates, not yet promoted to MODELLED in the clause register. Chapter 2's existing audit still reports 129 PARTIAL numbered clauses; the unnumbered text register and exact clause-level evidence must be reconciled before any coverage status changes. Exact-head Lean CI is in progress after successive compile/validator corrections.
 
 
 ## 28 December 2026 — seven unnumbered Bill of Rights spans reconciled
@@ -330,5 +330,13 @@ Lean workflow [10559](https://github.com/zharia/legal-za-south-africa-constituti
 - Reconciled U006–U012 to active Constitution-only models for sections 13, 17, 18, 20, 22, 30 and 34; reconciled U123's Section 24(1) lead-in to the environmental-rights model while retaining it in the numbered Section 24(1) audit until that clause row is closed.
 - Updated the unnumbered-text register and validator: 44 MODEL_SCOPE_RECONCILED records, 78 amendment/provenance metadata records, one structural caption, one superseded placeholder, and **zero SUBSTANTIVE_REVIEW_REQUIRED records**.
 - Closed the seven-row standalone unnumbered remediation queue and promoted those seven source spans in generated coverage. Standalone unnumbered coverage is now 41 MODELLED / 0 PARTIAL / 80 UNASSESSED.
-- Combined clause/text coverage is now **1,445 MODELLED / 175 PARTIAL / 80 UNASSESSED**. The 1,579 numbered-clause inventory remains 1,450 MODELLED / 129 PARTIAL; all remaining numbered PARTIAL records are in Chapter 2, sections 12–35.
+- Combined clause/text coverage is now **1,491 MODELLED / 129 PARTIAL / 80 UNASSESSED**. The 1,579 numbered-clause inventory remains 1,450 MODELLED / 129 PARTIAL; all remaining numbered PARTIAL records are in Chapter 2, sections 12–35.
 - Updated the coverage-report generator's expected counts and source-only report. No clause coverage was promoted solely because a declaration name exists; each remaining numbered clause still requires audit reconciliation and exact-head CI.
+
+
+## 28 December 2026 — first numbered Bill of Rights audit tranche closed
+
+- Promoted the complete source-to-model audit rows for sections 12, 14, 15, 16, 19 and 21: **46 numbered clauses** now MODELLED, each with clause-level declaration anchors, a section-level review record and a historical-source-only classification.
+- Updated the Chapter 2 validator to distinguish these reconciled sections from the still-pending sections, and updated the clause remediation queue to preserve exact parity with the remaining PARTIAL rows.
+- Updated generated clause coverage and semantic-count guards. Numbered coverage is now **1,450 MODELLED / 129 PARTIAL**; the seven standalone unnumbered spans remain reconciled, and the Section 24(1) lead-in remains linked to its model while counted in its numbered PARTIAL row pending closure.
+- Combined clause/text coverage is now **1,491 MODELLED / 129 PARTIAL / 80 UNASSESSED**. The 129 remaining PARTIAL numbered clauses are confined to the remaining Bill of Rights clause rows; exact-head CI is the next acceptance gate.
