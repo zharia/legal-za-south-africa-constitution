@@ -9432,42 +9432,6 @@ theorem section118_legislature_must_facilitate_public_involvement
     (p : ProvincialLegislaturePublicInvolvement) (h : p.valid) :
     p.facilitatesPublicInvolvementInLegislativeAndOtherProcesses := h
 
-/-- Section 118(2), as interpreted in Doctors for Life: when the legislature
-has a public-involvement facilitation duty, it must provide a meaningful
-opportunity and measures enabling the public to use that opportunity.
-This judicial procedural floor is kept distinct from the enacted sentence. -/
-structure DoctorsForLifePublicParticipation where
-  meaningfulOpportunityProvided : Prop
-  measuresEnableUseOfOpportunity : Prop
-
-def DoctorsForLifePublicParticipation.valid
-    (p : ProvincialLegislaturePublicInvolvement)
-    (d : DoctorsForLifePublicParticipation) : Prop :=
-  p.facilitatesPublicInvolvementInLegislativeAndOtherProcesses →
-    (d.meaningfulOpportunityProvided ∧ d.measuresEnableUseOfOpportunity)
-
-theorem doctors_for_life_provincial_legislature_requires_meaningful_opportunity
-    (p : ProvincialLegislaturePublicInvolvement)
-    (d : DoctorsForLifePublicParticipation)
-    (hPublicInvolvement : p.valid)
-    (hDoctrine : d.valid p) :
-    d.meaningfulOpportunityProvided ∧ d.measuresEnableUseOfOpportunity :=
-  hDoctrine hPublicInvolvement
-
-/-- Aggregate Chapter 6 openness, privilege and public-access model. -/
-structure ProvincialLegislatureOpennessAndPrivilege where
-  internalArrangements : ProvincialLegislatureInternalArrangements
-  privilege : ProvincialLegislaturePrivilege
-  publicAccess : ProvincialLegislaturePublicAccess
-  publicInvolvement : ProvincialLegislaturePublicInvolvement
-
-def ProvincialLegislatureOpennessAndPrivilege.valid
-    (p : ProvincialLegislatureOpennessAndPrivilege) : Prop :=
-  p.internalArrangements.valid ∧
-  p.privilege.valid ∧
-  p.publicAccess.valid ∧
-  p.publicInvolvement.valid
-
 /-! ## Sections 119–120: clause-specific provincial Bill controls
 
 The earlier section-level models above are retained for compatibility. These
