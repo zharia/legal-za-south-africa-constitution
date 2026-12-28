@@ -198,3 +198,12 @@ Section 205 now has a clause-specific model. Subsection (1) preserves the condit
 - Promoted all thirteen Section 37 partial records to MODELLED. The clause set now includes prospective operation and extension limits; strict necessity; the three cumulative safeguards for derogation legislation; the three subsection (5) prohibitions; all eight emergency-detention safeguards; and prior court good cause before same-ground re-detention after release.
 - Added exact proof-set gates for the thirteen records to the Chapter 2 validator, promoted canonical coverage, removed the remediation entries, and advanced the coverage generator/checker/report. No external statute, international instrument, case law or other non-constitutional source has been formalised; constitutional references remain bounded predicates.
 - Chapter 2 now has 239 MODELLED / 0 PARTIAL. Global semantic inventory: 1,594 MODELLED / 26 PARTIAL / 80 UNASSESSED; numbered records: 1,553 MODELLED / 26 PARTIAL. All remaining numbered PARTIAL records are in Chapter 4. Exact-head CI pending.
+
+
+### 28 December 2026 — Section 179/180 and Schedule 7
+
+Section 179's eighteen numbered records are provisionally MODELLED with proof sets for the NPA structure, NDPP appointment and powers, DPP qualification/jurisdiction, prosecutorial independence, policy/directives, discretionary intervention/review, review consultation and representations, ministerial final responsibility and residual legislative reservation. Section 180's four records remain MODELLED at its express permissive residual-competence scope.
+
+Schedule 7's eleven entries now have exact identifier membership witnesses, count and uniqueness proofs, and an exact title-sequence proof. Its audit and coverage inventory are provisionally MODELLED at constitutional catalogue scope only. No listed Act's contents or operation are formalised, and the external Interpretation Act savings model has been removed. Exact-head CI is pending.
+
+Schedule 3 CI corrections address the three forum-dependent nomination proofs, declaration ordering, and the residual-allocation contradiction proof. Next active task: reconstruct the full historical Schedule 6A/6B texts from the Eighth and Tenth constitutional amendment texts, reconcile them against existing LocalGovernment Lean models and amendment replay, and enforce their clause-level proof sets. Do not formalise any non-constitutional instrument or the contents of any ordinary Act.
