@@ -1268,7 +1268,11 @@ theorem schedule3_elimination_preserves_at_least_one_candidate
     (schedule3_no_majority_requires_lowest_candidate_elimination
       e h hNoMajority hNotFinalTie).2.2
   rcases h with ⟨hCandidates, _, _, _, _, _, _, _, _, _⟩
-  omega
+  have hSuccessor : Nat.succ 0 <
+      Nat.succ e.candidateCountAfterElimination := by
+    rw [← hDecrease] at hCandidates
+    simpa using hCandidates
+  exact Nat.succ_lt_succ_iff.mp hSuccessor
 
 theorem schedule3_partB_base_entitlement_and_surplus_are_exact
     (a : NCOPResidualDelegateAllocation) (h : a.valid) :
