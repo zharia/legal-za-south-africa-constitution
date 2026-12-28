@@ -503,3 +503,8 @@ Exact-head workflow 10499 passed all 33 build jobs on commit `dd1db768508ca9be64
 ## 28 December 2026 — final constitutional integrity audit
 
 The fourteen chapter models and fourteen schedule/annexure units are complete at source-to-model inventory level. Continue only with the 101-row amendment-effect/source-payload concordance, a premise audit across the fourteen modules imported by the canonical root, and a final scope/boundary ledger. Do not use non-constitutional sources to resolve the 97 commencement dates left open by the Amendment Act texts. Current scope exclusions are absolute: ordinary Acts, subordinate instruments, case law, policies and administrative practice.
+
+
+## 28 December 2026 — formalisation complete
+
+The constitutional formalisation acceptance gate passed at exact head: workflow 10538, all 33 build jobs successful, commit `67305d5d69d5a3f0147ae1588a378a12796a2367`. All 1,579 numbered clauses, ten schedules and four annexures are MODELLED; all eighteen Amendment Act sources and 101 amendment effects pass validation. No PARTIAL numbered clauses remain. The 80 UNASSESSED semantic records are non-operative source annotations/caption/superseded placeholder. The 97 commencement dates not established by Amendment Act text remain unresolved by design. This is a completed source-bounded formalisation, not a certification of legal currency or factual implementation.
