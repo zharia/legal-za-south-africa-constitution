@@ -41,8 +41,8 @@ All fourteen chapter audits now classify **1,579/1,579 numbered clauses as MODEL
 - **Global semantic inventory:** 1,620 MODELLED / 0 PARTIAL / 80 UNASSESSED across 1,700 indexed records. The 80 unassessed records are amendment/commencement annotations, a structural caption and a superseded placeholder—not operative constitutional clauses.
 - **Preamble:** 11/11 source records MODELLED.
 - **Amendment replay:** 101 recorded effects across all eighteen enacted constitutional amendment Acts. Exact provision-to-final-text concordance and unresolved commencement questions remain open.
-- **Schedules:** Schedule 1A now has nine MODELLED provincial map-reference groups and 52 distinct map identifiers. Schedule 3, Schedules 4–5, Schedule 6 Annexures A–D, repealed Schedule 6A/6B lifecycle records and Schedule 7 remain to be completed at constitutional-text scope. Schedule 1's text model is complete; the illustration is not independently interpreted.
-- **Next task:** complete Schedule 3's thirteen constitutional election-procedure items, preserving its exact thresholds, exceptions and conditional rules.
+- **Schedules:** Schedule 1A now has nine MODELLED provincial map-reference groups and 52 distinct map identifiers. Schedule 3's thirteen election-procedure and NCOP-allocation items are now MODELLED, including the Fourteenth Amendment tie-breaks; its consolidated Markdown source discrepancy is documented. Schedules 4–5, Schedule 6 Annexures A–D, repealed Schedule 6A/6B lifecycle records and Schedule 7 remain to be completed at constitutional-text scope. Schedule 1's text model is complete; the illustration is not independently interpreted.
+- **Next task:** complete Schedules 4 and 5 as exact constitutional competence catalogues, preserving every listed item and express qualification without importing external scope doctrine.
 
 ### Active scope — Constitution and constitutional amendments only
 
