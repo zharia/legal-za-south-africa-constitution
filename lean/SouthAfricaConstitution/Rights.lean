@@ -5027,7 +5027,7 @@ structure Section25PropertyProtection (Property Event : Type) where
   expropriation : Event → Property → Prop
   lawOfGeneralApplication : Event → Prop
   arbitraryDeprivation : Event → Property → Prop
-  publicPurposeOrPublicInterest : Event → Prop
+  publicPurposeOrPublicInterest : Event → Property → Prop
   compensationProvided : Event → Property → Prop
   compensationAmountTimeAndMannerAgreedOrCourtDetermined : Event → Property → Prop
   noDeprivationOutsideGeneralLaw : ∀ e p, deprivation e p → lawOfGeneralApplication e
