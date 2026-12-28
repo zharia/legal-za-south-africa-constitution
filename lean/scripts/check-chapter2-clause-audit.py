@@ -237,7 +237,7 @@ def main() -> None:
                     "section19_candidate_may_hold_office_if_elected",
                 }
             if not required.issubset(set(declarations)):
-                fail(f"line {line}: section 19 requires clause-specific citizen and electoral guarantees")
+                fail("section 19 requires clause-specific citizen and electoral guarantees")
         if row["section"] == "7" and row["clause_path"] == "2":
             required = {
                 "Section7DutyEvidenceAssessment",
