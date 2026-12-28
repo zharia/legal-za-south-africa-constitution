@@ -420,8 +420,8 @@ def main() -> None:
         if row["model_mapping_status"] not in MAPPING_STATUSES:
             fail(f"line {line}: unknown model_mapping_status")
         if row["source_file"] == "en/schedule-1.md":
-            if row["semantic_status"] != "PARTIAL" or row["model_mapping_status"] != "CLAUSE_AUDIT_MODELLED":
-                fail("Schedule 1 must remain PARTIAL with its six-item clause audit linked")
+            if row["semantic_status"] != "MODELLED" or row["model_mapping_status"] != "CLAUSE_AUDIT_MODELLED":
+                fail("Schedule 1 must be MODELLED with all six textual flag specifications linked")
         elif row["source_file"] == "en/schedule-2.md":
             if row["semantic_status"] != "MODELLED" or row["model_mapping_status"] != "CLAUSE_AUDIT_MODELLED":
                 fail("Schedule 2 must remain MODELLED with its six-item clause audit linked")
