@@ -1510,10 +1510,9 @@ theorem section11_clause_206_2_source_proof
     (p : NationalPolicingPolicy) (h : p.valid) :
     p.mayProvideDifferentPoliciesForDifferentProvinces ∧
     (p.differentPoliciesActuallyProvided →
-      p.considersProvincialNeedsAndPrioritiesDeterminedByExecutives ∧
-      p.mayProvideDifferentPoliciesForDifferentProvinces) := by
+      p.considersProvincialNeedsAndPrioritiesDeterminedByExecutives) := by
   rcases h with ⟨_, _, _, hNeeds, hPermission, hDifferentiation⟩
-  exact ⟨hPermission, fun hActual => ⟨hNeeds, hDifferentiation hActual⟩⟩
+  exact ⟨hPermission, hDifferentiation⟩
 
 /-- Section 206(3): provinces have all five enumerated oversight entitlements. -/
 theorem section11_clause_206_3_source_proof
