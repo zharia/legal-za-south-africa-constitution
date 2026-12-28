@@ -52,6 +52,12 @@ for section in sections:
     require(bool(section["text"].strip()), f"Empty source span for section {section['number']}")
     require(section["source"]["headingResolution"] == "ordered-title-match",
             f"Unexpected heading-resolution strategy for section {section['number']}")
+    heading = re.sub(r"^\s*#{1,6}\s*", "", lines[start - 1].strip())
+    heading = re.sub(r"^\d{1,3}[A-Z]?(?:\.\s*|\s+)", "", heading, flags=re.IGNORECASE)
+    heading = re.sub(r"[*_]", "", heading)
+    heading = re.sub(r"[^a-z0-9]+", " ", heading.lower()).strip()
+    title = re.sub(r"[^a-z0-9]+", " ", section["title"].lower()).strip()
+    require(heading == title, f"Resolved source heading does not match section {section['number']}")
     require("\n".join(lines[start - 1:end]) == section["text"],
             f"Source text mismatch for section {section['number']}")
     require(section["source"]["blobSha"], f"Missing source blob hash for {section['number']}")
