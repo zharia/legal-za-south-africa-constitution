@@ -36,3 +36,8 @@ Chapter 1: 24 MODELLED / 0 PARTIAL. Global semantic inventory: 1,581 MODELLED / 
 Section 37(2), (4), (4)(b), (5), (6)(a)–(h) and (7) are now MODELLED at clause level. The formalisation preserves prospective operation and extension limits; strict necessity and all three cumulative derogation safeguards; each prohibited authorisation under subsection (5); all eight emergency-detention safeguards; and the prior-good-cause condition for same-ground re-detention. The open-textured standards in the constitutional text remain explicit predicates. No external legislation, international instruments or case law have been formalised.
 
 Chapter 2 now stands 239 MODELLED / 0 PARTIAL. Global semantic inventory: 1,594 MODELLED / 26 PARTIAL / 80 UNASSESSED. Numbered inventory: 1,553 MODELLED / 26 PARTIAL. All remaining numbered PARTIAL records are confined to Chapter 4. Exact-head integrated CI pending.
+
+
+## 28 December 2026 — Chapter 4 aggregate proof-reference correction
+
+The exact-head workflow compiled all 37 Lean targets, then the Chapter 4 source-proof guard rejected the aggregate Section 62(3) audit row. The parent row contained the paragraph (a) term-expiry proof but omitted the paragraph (b) source-omission proof references already present in the Lean model and child audit row. Restored both declarations to the aggregate row; this is an audit-reference reconciliation, not a change to the constitutional model. Exact-head verification is pending.
