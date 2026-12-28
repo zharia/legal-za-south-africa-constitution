@@ -4,7 +4,7 @@
 **Status:** INCOMPLETE — source-scope remediation and final audit in progress.  
 **Repository:** `zharia/legal-za-south-africa-constitution`
 
-The previous completion declaration is withdrawn. A source-scope audit found that parts of the earlier Lean implementation and its supporting registers relied on case-law doctrine, ordinary statutes and separate instruments. Those materials have been removed from the active model and validation path where identified; a complete source-only audit and regenerated coverage are still required.
+The previous completion declaration is withdrawn. The active-source sweep has now removed the identified EFF v Speaker and CCT 269/25 overlays, the remaining Section 10/11 authority pointers, and the external detailed-rights modules. Section 7(2) duty content is represented as an opaque textual criterion rather than an imported test. A source-scope audit found that parts of the earlier Lean implementation and its supporting registers relied on case-law doctrine, ordinary statutes and separate instruments. Those materials have been removed from the active model and validation path where identified; a complete source-only audit and regenerated coverage are still required.
 
 ## Exclusive source boundary
 
