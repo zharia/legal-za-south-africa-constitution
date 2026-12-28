@@ -84,7 +84,7 @@ def main() -> None:
                 or (row["section"] == "16" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "1.4", "2", "2.1", "2.2", "2.3"})
                 or (row["section"] == "19" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "2", "3", "3.1", "3.2", "3.3", "3.4", "3.5", "3.6", "3.7", "3.8", "3.9", "3.10", "3.11", "3.12", "3.13", "3.14", "3.15"})
                 or (row["section"] == "21" and row["clause_path"] in {"1", "2", "3", "4"})
-                or (row["section"] == "37" and row["clause_path"] in {"1", "1.1", "1.2", "2.1", "2.2", "3", "3.1", "3.2", "3.3", "4.1", "4.2.1", "4.2.2", "4.2.3", "5.1", "5.2", "5.3", "6", "8"})
+                or (row["section"] == "37" and row["clause_path"] in {"1", "1.1", "1.2", "2", "2.1", "2.2", "3", "3.1", "3.2", "3.3", "4", "4.1", "4.2", "4.2.1", "4.2.2", "4.2.3", "5", "5.1", "5.2", "5.3", "6", "6.1", "6.2", "6.3", "6.4", "6.5", "6.6", "6.7", "6.8", "7", "8"})
                 or (row["section"] == "38" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "1.4", "1.5"})
                 or (row["section"] == "39" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "2", "3"})
                 or (row["section"] == "23" and row["clause_path"] in {"1", "2", "2.1", "2.2", "2.3", "3", "3.1", "3.2", "4", "4.1", "4.2", "4.3", "5", "6"})
@@ -125,6 +125,24 @@ def main() -> None:
             fail(f"line {number}: unresolved clause-level Lean declaration reference")
         if any(not declaration_resolved(declaration, lean_text) for declaration in expected):
             fail(f"line {number}: unresolved section-level Lean declaration reference")
+        section37_required = {
+            "2": {"section37_2_every_consequential_measure_is_prospective_and_time_limited", "section37_2_every_actual_extension_meets_all_conditions", "section37_2_first_extension_requires_majority_vote", "section37_2_retrospective_consequential_measure_is_invalid", "section37_2_measure_over_21_days_requires_extension"},
+            "4": {"section37_4_every_derogating_consequential_law_meets_all_conditions", "section37_4_strict_necessity_is_mandatory", "section37_4_missing_strict_necessity_countermodel"},
+            "4.2": {"section37_4_every_derogating_consequential_law_meets_all_conditions", "section37_5_every_emergency_instrument_respects_all_prohibitions", "section37_4_missing_international_law_countermodel", "section37_4_missing_subsection_five_conformity_countermodel", "section37_4_missing_gazette_publication_countermodel"},
+            "5": {"section37_5_every_emergency_instrument_respects_all_prohibitions", "section37_5_indemnity_for_unlawful_acts_is_prohibited", "section37_5_derogation_from_section37_is_prohibited", "section37_5_derogation_from_protected_extents_is_prohibited"},
+            "6.1": {"section37_6_a_qualifying_detainee_has_prompt_family_or_friend_contact"},
+            "6.2": {"section37_6_b_qualifying_detainee_has_timely_complete_gazette_notice"},
+            "6.3": {"section37_6_c_qualifying_detainee_may_choose_and_see_medical_practitioner"},
+            "6.4": {"section37_6_d_qualifying_detainee_may_choose_and_see_legal_representative"},
+            "6.5": {"section37_6_e_initial_review_is_timely_and_release_is_presumptive"},
+            "6.6": {"section37_6_f_every_eligible_detainee_has_further_review", "section37_6_f_further_review_access_is_required"},
+            "6.7": {"section37_6_g_detainee_may_appear_be_represented_and_make_representations"},
+            "6.8": {"section37_6_h_state_presents_written_reasons_and_serves_them_two_days_early"},
+            "7": {"section37_7_every_same_ground_redetention_requires_prior_good_cause", "section37_7_same_ground_redetention_requires_good_cause"},
+        }
+        if row["section"] == "37" and row["clause_path"] in section37_required:
+            if not section37_required[row["clause_path"]].issubset(set(declarations)):
+                fail(f"line {number}: Section 37 clause {row['clause_path']} lacks its clause-specific safeguard proof set")
         if row["section"] == "23":
             required = set()
             if row["clause_path"] == "1":
@@ -1443,7 +1461,7 @@ def main() -> None:
             fail(f"line {number}: must disclose clause-specific semantic gap")
     if seen != set(index_by_span):
         fail("audit does not cover the exact Chapter 2 source-index set")
-    print("Validated all 239 Chapter 2 source records: 226 MODELLED, 13 PARTIAL; all HISTORICAL_SOURCE_ONLY.")
+    print("Validated all 239 Chapter 2 source records: 239 MODELLED, 0 PARTIAL; all HISTORICAL_SOURCE_ONLY.")
 
 
 if __name__ == "__main__":
