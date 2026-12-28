@@ -25,7 +25,7 @@ Only the Constitution of the Republic of South Africa, 1996, and the provisions 
 
 ## Historical records and counters
 
-The earlier 1,579 numbered-clause / zero-PARTIAL count is retained only as a historical inventory. It is not a completion claim. The Chapter 2 audit still has 175 numbered PARTIAL clauses; seven standalone unnumbered Bill of Rights spans have now been reconciled to active source-only models, and U123 (the Section 24(1) lead-in) is linked to the model but remains counted within its numbered clause's PARTIAL status pending clause-row reconciliation. Chapter 2's remaining MODELLED rows and the Chapter 5 audit remain subject to source-only proof review. No external statute, case law or separate instrument may be used to fill a gap.
+The earlier 1,579 numbered-clause / zero-PARTIAL count is retained only as a historical inventory. It is not a completion claim. The Chapter 2 audit still has 129 numbered PARTIAL clauses; seven standalone unnumbered Bill of Rights spans have now been reconciled to active source-only models, and U123 (the Section 24(1) lead-in) is linked to the model but remains counted within its numbered clause's PARTIAL status pending clause-row reconciliation. Chapter 2's remaining MODELLED rows and the Chapter 5 audit remain subject to source-only proof review. No external statute, case law or separate instrument may be used to fill a gap.
 
 ## Remaining acceptance gates
 
@@ -50,7 +50,7 @@ The earlier 1,579 numbered-clause / zero-PARTIAL count is retained only as a his
 - Removed the CCT 269/25 majority/minority NCOP process overlay from `Parliament.lean`; the constitutional voting, quorum and participation provisions remain textually modelled. Reconciled the Chapter 5 Section 83 audit after removing the EFF overlays.
 - Quarantined the detailed-rights and interpretation modules and external legal research registers. Removed their ontology mappings and CI required-path expectations. The Section 7(2) validator now checks the 108-pair constitutional domain and four textual duty criteria in Lean rather than an authority-bearing external matrix.
 - Downgraded every numbered clause in sections 12–35 to PARTIAL pending a clean constitutional-text-only rebuild. The section-level review log now marks these 24 sections `SCOPE_REMEDIATION_PENDING`; their archived declaration links have been removed. Sections 7–11 and 36–39 retain their text-only model links.
-- Reconciled provision and clause coverage module paths to the active Rights module and updated the generated coverage register/report: 1,445 MODELLED, 175 PARTIAL and 80 UNASSESSED clause/text records. The numbered-clause inventory now has 1,450 MODELLED and 129 PARTIAL.
+- Reconciled provision and clause coverage module paths to the active Rights module and updated the generated coverage register/report: 1,491 MODELLED, 129 PARTIAL and 80 UNASSESSED clause/text records. The numbered-clause inventory now has 1,450 MODELLED and 129 PARTIAL.
 
 
 
@@ -61,10 +61,10 @@ The earlier 1,579 numbered-clause / zero-PARTIAL count is retained only as a his
 - Tightened Section 7(2): the Constitution names respect, protect, promote and fulfil, but the active model no longer assigns imported detailed tests to those verbs. Each duty has its own opaque textual criterion input; no ordinary-law or judicial content is inferred.
 - Removed the stale Schedule 6 historical-source ontology mapping. The archived Interim Constitution note is not an active source.
 - Re-ran a targeted named-authority/statute scan across all fifteen active Lean modules and fourteen chapter clause-audit files. No named case-law authority or named ordinary statute/regulation was found in those active source/audit files. A separate review-log scan identified and removed the remaining Dawood and Carmichele pointers.
-- The active module scan is a targeted text audit, not a proof-premise theorem. The 175 PARTIAL numbered clauses in sections 12–35 remain outstanding and prevent completion.
+- The active module scan is a targeted text audit, not a proof-premise theorem. The 129 PARTIAL numbered clauses in sections 12–35 remain outstanding and prevent completion.
 
 
-The remediation work is tracked explicitly in `CLAUSE_REMEDIATION_QUEUE.tsv` (175 numbered clauses) and `UNNUMBERED_TEXT_REMEDIATION_QUEUE.tsv` (7 unnumbered text spans). Their exact-parity validators are part of the active CI workflow; no PARTIAL clause or text span may disappear from the queue without a source-traceable completion record.
+The remediation work is tracked explicitly in `CLAUSE_REMEDIATION_QUEUE.tsv` (129 numbered clauses) and `UNNUMBERED_TEXT_REMEDIATION_QUEUE.tsv` (0 remaining partial unnumbered text spans). Their exact-parity validators are part of the active CI workflow; no PARTIAL clause or text span may disappear from the queue without a source-traceable completion record.
 
 
 The unnumbered-text register now records eight substantive spans requiring source-only model work (U006–U012 and U123). Seven are standalone unnumbered PARTIAL text records and have their own queue; U123 is the Section 24(1) lead-in and overlaps a numbered PARTIAL clause, so it is tracked in the numbered queue and not double-counted in coverage.
