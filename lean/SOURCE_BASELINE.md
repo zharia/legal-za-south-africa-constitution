@@ -36,6 +36,21 @@ These are source-reconciliation issues between the pinned constitutional text co
 
 Any additional discrepancy must be tied to the exact constitutional provision and the exact provision of an enacted constitutional Amendment Act. Do not use a later consolidation, court decision, implementing Act or separate instrument to fill missing text.
 
+## Known section-heading transcription defects
+
+The pinned English Markdown corpus contains 243 canonical section records. Its six heading anomalies are explicitly mapped by the generated clause register; they do not create missing numbered-clause records or justify changing operative wording:
+
+| Canonical section | Pinned source | Recorded defect | Treatment |
+|---|---|---|---|
+| 36 | `en/02.md` | Heading is numbered 26 | Canonical section 36 retained in the source index; heading defect flagged. |
+| 52 | `en/04.md` | Heading is numbered 53 | Canonical section 52 retained; heading defect flagged. |
+| 95 | `en/05.md` | Missing period after the section number | Matched by the source heading title; punctuation defect flagged. |
+| 146 | `en/06.md` | Heading omits its section number | Matched by the source heading title; omission flagged. |
+| 192 | `en/09.md` | Heading is numbered 193 | Canonical section 192 retained; heading defect flagged. |
+| 226 | `en/13.md` | Heading omits its section number | Matched by the source heading title; omission flagged. |
+
+These are structural/transcription anomalies in the pinned English corpus. They are not repaired by importing a later consolidation or another instrument. The constitutional clause content is audited under the canonical section identifiers, and the six defects remain visible as source limitations.
+
 ## Verification boundary
 
 A passing source-baseline check proves only that the recorded source files match their pinned Git object IDs and that the manifest covers the tracked English Markdown corpus. A passing amendment validator proves that the eighteen Amendment Act sources and their 101 amendment-effect records link to Lean declarations. Neither check determines commencement where the Amendment Act text itself leaves it unresolved, nor does it certify factual implementation or legal currency outside the constitutional text.
