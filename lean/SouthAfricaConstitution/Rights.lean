@@ -5203,13 +5203,13 @@ progressive-realisation duty, and the emergency-treatment prohibition. -/
 structure Section27HealthFoodWaterSocialSecurity (Person : Type) where
   accessToHealthCareIncludingReproductiveCare : Person → Prop
   accessToSufficientFoodAndWater : Person → Prop
-  accessToSocialSecurityIncludingConditionalAssistance : Person → Prop
+  accessToSocialSecurity : Person → Prop
   unableToSupportSelfAndDependants : Person → Prop
   appropriateSocialAssistance : Person → Prop
   everyoneHasThreeAccessRights : ∀ p,
     accessToHealthCareIncludingReproductiveCare p ∧
     accessToSufficientFoodAndWater p ∧
-    accessToSocialSecurityIncludingConditionalAssistance p
+    accessToSocialSecurity p
   assistanceCondition : ∀ p, unableToSupportSelfAndDependants p →
     appropriateSocialAssistance p
   reasonableLegislativeAndOtherMeasuresWithinAvailableResources : Prop
@@ -5224,7 +5224,7 @@ theorem section27_everyone_has_three_access_rights
     {P : Type} (r : Section27HealthFoodWaterSocialSecurity P) (p : P) :
     r.accessToHealthCareIncludingReproductiveCare p ∧
     r.accessToSufficientFoodAndWater p ∧
-    r.accessToSocialSecurityIncludingConditionalAssistance p :=
+    r.accessToSocialSecurity p :=
   r.everyoneHasThreeAccessRights p
 
 theorem section27_no_one_may_be_refused_emergency_medical_treatment
@@ -5524,7 +5524,7 @@ structure Section35FairTrialRights (Person Court Practitioner Language : Type) w
   notCompelledToGiveSelfIncriminatingEvidence : Person → Prop
   trialInUnderstoodLanguageOrInterpreted : Person → Language → Prop
   noRetrospectiveOffenceAbsentNationalOrInternationalOffence : Person → Prop
-  noSecondTrialAfterAcquittalOrConvictionForSameAct : Person → Prop
+  noSecondTrialAfterAcquittalOrConvictionForSameOffence : Person → Prop
   leastSeverePunishmentIfPrescribedPunishmentChanged : Person → Prop
   appealOrReviewByHigherCourt : Person → Court → Prop
   fairTrialIncludesAllListedRights : ∀ p, accusedPerson p →
@@ -5539,7 +5539,7 @@ structure Section35FairTrialRights (Person Court Practitioner Language : Type) w
     notCompelledToGiveSelfIncriminatingEvidence p ∧
     (∃ language, trialInUnderstoodLanguageOrInterpreted p language) ∧
     noRetrospectiveOffenceAbsentNationalOrInternationalOffence p ∧
-    noSecondTrialAfterAcquittalOrConvictionForSameAct p ∧
+    noSecondTrialAfterAcquittalOrConvictionForSameOffence p ∧
     leastSeverePunishmentIfPrescribedPunishmentChanged p ∧
     (∃ court, appealOrReviewByHigherCourt p court)
 
@@ -5558,7 +5558,7 @@ theorem section35_3_every_accused_person_has_fair_trial_core
     r.notCompelledToGiveSelfIncriminatingEvidence p ∧
     (∃ language, r.trialInUnderstoodLanguageOrInterpreted p language) ∧
     r.noRetrospectiveOffenceAbsentNationalOrInternationalOffence p ∧
-    r.noSecondTrialAfterAcquittalOrConvictionForSameAct p ∧
+    r.noSecondTrialAfterAcquittalOrConvictionForSameOffence p ∧
     r.leastSeverePunishmentIfPrescribedPunishmentChanged p ∧
     (∃ court, r.appealOrReviewByHigherCourt p court) :=
   r.fairTrialIncludesAllListedRights p h
