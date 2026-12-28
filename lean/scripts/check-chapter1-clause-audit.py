@@ -78,7 +78,7 @@ def main() -> None:
             "MODELLED"
             if (key[0] == "1" and 19 <= start <= 23)
             or (key[0] == "3" and 32 <= start <= 36)
-            or (key[0] == "6" and start in {48, 49, 50, 51, 52, 53})
+            or (key[0] == "6" and start in {48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61})
             else "PARTIAL"
         )
         if row["coverage_class"] != expected_class:
@@ -268,6 +268,9 @@ def main() -> None:
                 "eighteenth_amendment_section6_5_a_exact_source_text",
                 "EighteenthAmendmentSection6ChangeSet.valid",
                 "eighteenth_amendment_section6_change_set",
+                "eighteenth_amendment_section6_effects",
+                "eighteenth_amendment_section6_effects_are_valid",
+                "eighteenth_amendment_removes_former_separate_sign_language_limb",
             },
             ("6", "59"): {
                 "LanguageBoardRespectDuty.compliant",
@@ -296,7 +299,7 @@ def main() -> None:
 
     if seen != set(index_by_key):
         fail("audit does not cover the exact indexed Chapter 1 clause set")
-    print("Validated all 24 Chapter 1 clauses: 16 modelled, eight partial; historical-source-only.")
+    print("Validated all 24 Chapter 1 clauses: 24 modelled, zero partial; historical-source-only.")
 
 
 if __name__ == "__main__":
