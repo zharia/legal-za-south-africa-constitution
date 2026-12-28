@@ -299,3 +299,10 @@ Lean workflow [10559](https://github.com/zharia/legal-za-south-africa-constituti
 - Corrected the numbered inventory to 1,404 MODELLED / 175 PARTIAL out of 1,579 numbered clauses. The prior 1,397/182 figure incorrectly counted the seven unnumbered PARTIAL spans as numbered clauses.
 - Populated `CLAUSE_REMEDIATION_QUEUE.tsv` with all 175 numbered PARTIAL audit rows. The queue validator requires exact parity with the chapter audits and does not include the seven unnumbered spans.
 - Replaced the old coverage-report generator, which still emitted out-of-scope authority narrative and assumed zero Chapter 2 partials, with a constitution-only generator driven by the active coverage and source-audit records.
+
+
+## 28 December 2026 — unnumbered text register reconciled with quarantined detailed module
+
+- Removed every active `Rights/Detailed.lean` reference from `UNNUMBERED_TEXT_REGISTER.tsv`. Eight substantive spans (U006–U012 and U123) are now explicitly pending source-only models with no declaration claims; 36 other model-scope reconciliations remain linked to active modules.
+- Seven of those spans are standalone unnumbered PARTIAL text records and remain in `UNNUMBERED_TEXT_REMEDIATION_QUEUE.tsv`. U123 is the Section 24(1) lead-in and overlaps a numbered PARTIAL clause, so it is tracked in `CLAUSE_REMEDIATION_QUEUE.tsv` and is not counted twice.
+- Updated the unnumbered-text validator to require the new 78/8/1/36/1 classification counts and prohibit archived detailed-module references.
