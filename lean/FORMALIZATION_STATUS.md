@@ -174,3 +174,11 @@ Section 205 now has a clause-specific model. Subsection (1) preserves the condit
 - Sections 207–210 already had complete clause-specific models and source proofs. Their fourteen audit records were incorrectly left PARTIAL because the Chapter 11 validator had not yet required those exact proof declarations. The audit now promotes all fourteen records to MODELLED, the validator requires all fourteen exact source proofs, canonical coverage is updated, and the remediation queue entries are removed.
 - Chapter 11 now has 72 MODELLED / 0 PARTIAL numbered records. Global semantic inventory: 1,573 MODELLED / 47 PARTIAL / 80 UNASSESSED; numbered records: 1,532 MODELLED / 47 PARTIAL. Coverage-report generator and report have been advanced to these totals. Exact-head CI for the integrated close-out is pending.
 - The remaining numbered PARTIAL records are confined to Chapters 1, 2 and 4. Resume at the first outstanding constitutional source unit, Section 6(5). No external Acts, instruments, case law, policy or administrative practice are in scope.
+
+
+### 28 December 2026 — Chapter 1 Section 6(5) closed
+
+- Promoted all eight Section 6(5) records to MODELLED and removed their remediation entries. The clause model distinguishes the Board's establishment, the two subsection (a) domains and their separate promotion/condition-creation duties, and the subsection (b) community/religious-language domains with separate promotion/respect duties.
+- Added a positive Eighteenth Amendment Section 6 change-set witness. The exact amendment payload preserves the former separate sign-language limb as a printed omission; the witness proves that limb's removal while South African Sign Language appears in the amended twelve-language list. The historical commencement-date discrepancy remains explicit and is not silently resolved.
+- Updated the Chapter 1 validator, canonical coverage, remediation queue, global coverage checker, generator and generated report. Chapter 1 now has 24 MODELLED / 0 PARTIAL.
+- Global semantic inventory: 1,581 MODELLED / 39 PARTIAL / 80 UNASSESSED; numbered clauses: 1,540 MODELLED / 39 PARTIAL. Remaining partial numbered records are in Chapter 2 (13) and Chapter 4 (26). Next source unit: Section 37. Exact-head CI pending.
