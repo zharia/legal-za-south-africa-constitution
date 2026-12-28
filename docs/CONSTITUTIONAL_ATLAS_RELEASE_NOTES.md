@@ -1,7 +1,7 @@
 # Constitutional Atlas — Release Notes
 
 **Release:** 1.0.0  
-**State:** Release candidate — awaiting exact-head Pages CI and public deployment acceptance  
+**State:** Released and deployed  
 **Date:** 28 December 2026  
 **Scope:** Constitution of the Republic of South Africa, 1996, and enacted constitutional Amendment Acts only.
 
@@ -54,7 +54,7 @@ These are inventory counts for the pinned repository source corpus and its exist
 
 ## Accessibility and responsive behaviour
 
-The release candidate includes native HTML controls, URL-addressable selections, a semantic section index, reduced-motion support, responsive layouts, a mobile horizontal-overflow check, a 1.5 MB uncompressed bundle budget and axe-core WCAG 2.2 AA checks on both graph and reader views in Chromium.
+The release includes native HTML controls, URL-addressable selections, a semantic section index, reduced-motion support, responsive layouts, a mobile horizontal-overflow check, a 1.5 MB uncompressed bundle budget and axe-core WCAG 2.2 AA checks on both graph and reader views in Chromium.
 
 ## Known limitations
 
@@ -76,3 +76,8 @@ From the repository root:
 The Pages workflow additionally builds the site, runs Chromium journeys over all six views, checks URL state and mobile layout, and runs axe-core accessibility rules.
 
 See the [user guide](CONSTITUTIONAL_ATLAS_USER_GUIDE.md), [data model](CONSTITUTIONAL_ATLAS_DATA_MODEL.md), [programme specification](CONSTITUTIONAL_ATLAS_PROGRAM_INCREMENT.md) and [execution log](CONSTITUTIONAL_ATLAS_EXECUTION_LOG.md).
+
+
+## Final release acceptance
+
+Pages run [52339695950](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52339695950) completed successfully. Its deployed artifact was downloaded and inspected: 190,410 bytes, SHA-256 f2606fa4efb7912dfda730235d0a50184c23c7ec8b0d8ae1297c3fc06d8d45b7. The built Atlas bundle is 990,174 bytes uncompressed. All deterministic data, browser, keyboard, mobile and accessibility gates passed.
