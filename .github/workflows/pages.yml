@@ -8,6 +8,7 @@ on:
       - ".github/workflows/pages.yml"
       - "scripts/build-constitutional-atlas.py"
       - "scripts/test-constitutional-atlas.py"
+      - "scripts/test-constitutional-atlas-browser.js"
   workflow_dispatch:
 
 permissions:
@@ -82,6 +83,25 @@ jobs:
           python3 scripts/build-constitutional-atlas.py --check
           python3 scripts/test-constitutional-atlas.py
           node --check pages/assets/js/constitution-atlas.js
+      - name: Install Chromium browser-test runtime
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Run Constitutional Atlas browser journeys
+        run: |
+          rm -rf /tmp/atlas-site
+          mkdir -p /tmp/atlas-site
+          cp -a ./_site/. /tmp/atlas-site/
+          mkdir -p ./_site/legal-za-south-africa-constitution
+          cp -a /tmp/atlas-site/. ./_site/legal-za-south-africa-constitution/
+          python3 -m http.server 4173 --directory ./_site > /tmp/atlas-http.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:4173/legal-za-south-africa-constitution/explore/ >/dev/null; then break; fi
+            sleep 1
+          done
+          ATLAS_BASE_URL=http://127.0.0.1:4173/legal-za-south-africa-constitution/explore/ node scripts/test-constitutional-atlas-browser.js
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
