@@ -3703,27 +3703,49 @@ def EighthAmendmentCouncilWindow.valid
   w.councillorOrPartyActsOnlyOnce ∧
   w.partyCannotSuspendOrTerminateWithoutCouncillorConsent
 
-/-- The Constitutional Court's UDM v President order deemed the initial
-15-day Schedule 6A item 7 window to commence on 8 October 2002, following
-the interim suspension of the floor-crossing package. -/
-structure EighthAmendmentCourtOrderedTransition where
-  actPublishedAndCommenced20June2002 : Prop
-  operationSuspendedByHighCourt20June2002 : Prop
-  constitutionalCourtInterimOrder4July2002 : Prop
-  eighthAmendmentValidityUpheld4October2002 : Prop
-  initialWindowDeemedToCommence8October2002 : Prop
-  initialWindowAllowsFloorCrossingWithoutTenPercentThreshold : Prop
-  interimProtectionsContinueThroughInitialWindow : Prop
+/-- Schedule 6A item 7, as inserted by the Eighth Amendment: the
+first fifteen days after commencement formed a distinct transitional route
+for the specified councillor changes and party reorganisations. The model
+records only the enacted schedule text; it does not import later judicial
+orders or calendar dates. -/
+structure EighthAmendmentInitialTransitionText where
+  first15DaysImmediatelyAfterScheduleCommencement : Prop
+  partyListCouncillorMayJoinNewParty : Prop
+  wardPartyNomineeMayChangeOrLeaveParty : Prop
+  independentWardCouncillorMayJoinParty : Prop
+  representedPartyMayMergeOrSubdivide : Prop
+  affectedCouncillorsRemainCouncilMembers : Prop
+  seatsOrWardsAllocatedToResultingPartyOrCouncillor : Prop
+  item4Subitem2ProcedureApplies : Prop
+  item5CompositionContinuityApplies : Prop
+  item6ReconstitutionApplies : Prop
 
-def EighthAmendmentCourtOrderedTransition.valid
-    (t : EighthAmendmentCourtOrderedTransition) : Prop :=
-  t.actPublishedAndCommenced20June2002 ∧
-  t.operationSuspendedByHighCourt20June2002 ∧
-  t.constitutionalCourtInterimOrder4July2002 ∧
-  t.eighthAmendmentValidityUpheld4October2002 ∧
-  t.initialWindowDeemedToCommence8October2002 ∧
-  t.initialWindowAllowsFloorCrossingWithoutTenPercentThreshold ∧
-  t.interimProtectionsContinueThroughInitialWindow
+def EighthAmendmentInitialTransitionText.valid
+    (t : EighthAmendmentInitialTransitionText) : Prop :=
+  t.first15DaysImmediatelyAfterScheduleCommencement →
+    t.partyListCouncillorMayJoinNewParty ∧
+    t.wardPartyNomineeMayChangeOrLeaveParty ∧
+    t.independentWardCouncillorMayJoinParty ∧
+    t.representedPartyMayMergeOrSubdivide ∧
+    t.affectedCouncillorsRemainCouncilMembers ∧
+    t.seatsOrWardsAllocatedToResultingPartyOrCouncillor ∧
+    t.item4Subitem2ProcedureApplies ∧
+    t.item5CompositionContinuityApplies ∧
+    t.item6ReconstitutionApplies
+
+theorem eighth_amendment_initial_transition_preserves_item7_text
+    (t : EighthAmendmentInitialTransitionText) (h : t.valid)
+    (hWindow : t.first15DaysImmediatelyAfterScheduleCommencement) :
+    t.partyListCouncillorMayJoinNewParty ∧
+    t.wardPartyNomineeMayChangeOrLeaveParty ∧
+    t.independentWardCouncillorMayJoinParty ∧
+    t.representedPartyMayMergeOrSubdivide ∧
+    t.affectedCouncillorsRemainCouncilMembers ∧
+    t.seatsOrWardsAllocatedToResultingPartyOrCouncillor ∧
+    t.item4Subitem2ProcedureApplies ∧
+    t.item5CompositionContinuityApplies ∧
+    t.item6ReconstitutionApplies :=
+  h hWindow
 
 /-- Schedule 6A items 5 and 6: Council composition produced by a
 permitted reconstitution continued until the next general election, a later
