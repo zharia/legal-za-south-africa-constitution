@@ -73,6 +73,7 @@ def main() -> None:
         if not any(line.strip() for line in source_lines[start - 1:end]):
             fail(f"line {number}: expected one non-empty source line")
         expected_class = (
+            "PARTIAL" if 12 <= int(row["section"]) <= 35 else (
             "MODELLED"
             if (
                 (row["section"] == "7" and row["clause_path"] in {"1", "2", "3"})
@@ -101,6 +102,7 @@ def main() -> None:
                 or (row["section"] == "36" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "1.4", "1.5", "2"})
             )
             else "PARTIAL"
+            )
         )
         if row["coverage_class"] != expected_class:
             fail(f"line {number}: expected {expected_class} for Chapter 2 source clause")
@@ -125,6 +127,12 @@ def main() -> None:
             fail(f"line {number}: unresolved clause-level Lean declaration reference")
         if any(not declaration_resolved(declaration, lean_text) for declaration in expected):
             fail(f"line {number}: unresolved section-level Lean declaration reference")
+        if 12 <= int(row["section"]) <= 35:
+            if row["coverage_class"] != "PARTIAL" or declarations or expected:
+                fail(f"line {number}: sections 12–35 must remain explicitly PARTIAL with no archived declaration anchors")
+            if not row["unresolved_gap"].strip():
+                fail(f"line {number}: source-only remediation gap must be recorded")
+            continue
         section37_required = {
             "2": {"section37_2_every_consequential_measure_is_prospective_and_time_limited", "section37_2_every_actual_extension_meets_all_conditions", "section37_2_first_extension_requires_majority_vote", "section37_2_retrospective_consequential_measure_is_invalid", "section37_2_measure_over_21_days_requires_extension"},
             "4": {"section37_4_every_derogating_consequential_law_meets_all_conditions", "section37_4_strict_necessity_is_mandatory", "section37_4_missing_strict_necessity_countermodel"},
