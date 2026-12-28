@@ -1234,7 +1234,7 @@ def main() -> None:
                 "1": {"section118_legislature_must_facilitate_public_involvement",
                       "section118_legislative_business_and_sittings_must_be_open_to_public"},
                 "1.1": {"section118_legislature_must_facilitate_public_involvement",
-                        "doctors_for_life_provincial_legislature_requires_meaningful_opportunity"},
+                        "section118_legislature_must_facilitate_public_involvement"},
                 "1.2": {"section118_legislative_business_and_sittings_must_be_open_to_public",
                         "section118_reasonable_access_and_security_measures_are_permitted"},
                 "1.2.1": {"section118_reasonable_access_and_security_measures_are_permitted"},
