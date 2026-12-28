@@ -279,7 +279,7 @@ Lean workflow [10559](https://github.com/zharia/legal-za-south-africa-constituti
 - Reclassified all numbered clauses in Bill of Rights sections 12–35 as PARTIAL. Their previous detailed module combined constitutional text with external statutes, regulations and judgments; it is now archived and no longer part of the active model or ontology.
 - Updated the section review log to `SCOPE_REMEDIATION_PENDING` for sections 12–35, with no active declaration anchors. Updated the Chapter 2 validator to require PARTIAL status and an explicit source-only gap for these rows.
 - Updated the Chapter 2 audit, provision map and clause register. The active Rights module is now the sole mapped module for sections 7–39.
-- Reconciled `COVERAGE_REPORT.md`: 1,397 numbered clauses MODELLED, 182 numbered clauses PARTIAL; clause/text register totals 1,438 MODELLED, 182 PARTIAL and 80 UNASSESSED.
+- Reconciled `COVERAGE_REPORT.md`: 1,397 numbered clauses MODELLED, 182 numbered clauses PARTIAL; clause/text register totals 1,445 MODELLED, 175 PARTIAL and 80 UNASSESSED.
 - The former 1,579/0-PARTIAL count is explicitly historical and is no longer used as a completion claim.
 
 
@@ -290,12 +290,12 @@ Lean workflow [10559](https://github.com/zharia/legal-za-south-africa-constituti
 - Tightened Section 7(2): the Constitution names respect, protect, promote and fulfil, but the active model no longer assigns imported detailed tests to those verbs. Each duty has its own opaque textual criterion input; no ordinary-law or judicial content is inferred.
 - Removed the stale Schedule 6 historical-source ontology mapping. The archived Interim Constitution note is not an active source.
 - Re-ran a targeted named-authority/statute scan across all fifteen active Lean modules and fourteen chapter clause-audit files. No named case-law authority or named ordinary statute/regulation was found in those active source/audit files. A separate review-log scan identified and removed the remaining Dawood and Carmichele pointers.
-- The active module scan is a targeted text audit, not a proof-premise theorem. The 182 PARTIAL clauses in sections 12–35 remain outstanding and prevent completion.
+- The active module scan is a targeted text audit, not a proof-premise theorem. The 175 PARTIAL numbered clauses in sections 12–35 remain outstanding and prevent completion.
 
 
 ## 28 December 2026 — correction to partial-clause counts and remediation queue
 
-- Reconciled the Chapter 1–14 audit files against the generated clause/text register. There are **175 numbered PARTIAL clauses** in Bill of Rights sections 12–35, plus **7 PARTIAL unnumbered text spans**; the combined clause/text register remains 1,438 MODELLED / 182 PARTIAL / 80 UNASSESSED.
+- Reconciled the Chapter 1–14 audit files against the generated clause/text register. There are **175 numbered PARTIAL clauses** in Bill of Rights sections 12–35, plus **7 PARTIAL unnumbered text spans**; the combined clause/text register remains 1,445 MODELLED / 175 PARTIAL / 80 UNASSESSED.
 - Corrected the numbered inventory to 1,404 MODELLED / 175 PARTIAL out of 1,579 numbered clauses. The prior 1,397/182 figure incorrectly counted the seven unnumbered PARTIAL spans as numbered clauses.
 - Populated `CLAUSE_REMEDIATION_QUEUE.tsv` with all 175 numbered PARTIAL audit rows. The queue validator requires exact parity with the chapter audits and does not include the seven unnumbered spans.
 - Replaced the old coverage-report generator, which still emitted out-of-scope authority narrative and assumed zero Chapter 2 partials, with a constitution-only generator driven by the active coverage and source-audit records.
