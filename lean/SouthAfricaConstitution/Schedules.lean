@@ -183,6 +183,61 @@ theorem schedule5_partB_has_twentyThree_areas :
     schedule5PartB.length = 23 := by rfl
 
 
+/-! ## Schedule 4–5: exhaustive constitutional catalogues -/
+
+theorem schedule4_partA_catalogue_contains_every_area
+    (area : Schedule4PartA) : area ∈ schedule4PartA := by
+  cases area <;> decide
+
+theorem schedule4_partB_catalogue_contains_every_area
+    (area : Schedule4PartB) : area ∈ schedule4PartB := by
+  cases area <;> decide
+
+theorem schedule5_partA_catalogue_contains_every_area
+    (area : Schedule5PartA) : area ∈ schedule5PartA := by
+  cases area <;> decide
+
+theorem schedule5_partB_catalogue_contains_every_area
+    (area : Schedule5PartB) : area ∈ schedule5PartB := by
+  cases area <;> decide
+
+theorem schedule4_partA_catalogue_is_duplicate_free :
+    schedule4PartA.Nodup := by decide
+
+theorem schedule4_partB_catalogue_is_duplicate_free :
+    schedule4PartB.Nodup := by decide
+
+theorem schedule5_partA_catalogue_is_duplicate_free :
+    schedule5PartA.Nodup := by decide
+
+theorem schedule5_partB_catalogue_is_duplicate_free :
+    schedule5PartB.Nodup := by decide
+
+theorem schedule45_catalogue_cardinalities_are_exact :
+    schedule4PartA.length = 33 ∧
+    schedule4PartB.length = 15 ∧
+    schedule5PartA.length = 12 ∧
+    schedule5PartB.length = 23 := by
+  exact ⟨schedule4_partA_has_thirtyThree_areas,
+    schedule4_partB_has_fifteen_areas,
+    schedule5_partA_has_twelve_areas,
+    schedule5_partB_has_twentyThree_areas⟩
+
+theorem schedule45_all_four_catalogues_are_duplicate_free :
+    schedule4PartA.Nodup ∧ schedule4PartB.Nodup ∧
+    schedule5PartA.Nodup ∧ schedule5PartB.Nodup := by
+  exact ⟨schedule4_partA_catalogue_is_duplicate_free,
+    schedule4_partB_catalogue_is_duplicate_free,
+    schedule5_partA_catalogue_is_duplicate_free,
+    schedule5_partB_catalogue_is_duplicate_free⟩
+
+theorem schedule45_express_boundary_catalogue_is_complete :
+    schedule45ExpressBoundaries.length = 11 ∧
+      schedule45ExpressBoundaries.Nodup := by
+  exact ⟨schedule45_express_boundary_count,
+    schedule45_express_boundaries_are_distinct⟩
+
+
 
 /-! ## Schedules 4–5: express competence boundaries
 
