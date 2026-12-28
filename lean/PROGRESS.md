@@ -91,3 +91,10 @@ Exact-head CI is pending for the schedule work. Next: Schedules 4 and 5, then Sc
 - Added a distinct historical Lean model (`FirstAmendmentSchedule2Administrator`, `FirstAmendmentSchedule2Item1`) and positive witness theorem proving Acting President coverage and the original administrator route.
 - Kept the Sixth Amendment's replacement Schedule 2 separate: its six numbered items and current Chief Justice administration route remain independently modelled. Updated A01-02 replay and A01–A12 lineage ledger. No external commencement instrument or other legal source was used.
 - Exact-head CI is pending. The amendment replay still contains 101 effects across eighteen constitutional Amendment Acts; 97 commencement dates remain explicitly unresolved because the Amendment Act text alone does not establish them.
+
+
+## 28 December 2026 — Twelfth Amendment section 103 boundary proof close-out
+
+- Added the positive advance-implementation witness and pre-effect transfer countermodel to the A12-02 amendment replay anchors.
+- The formal model proves the consequential Act may be enacted and implemented before the constitutional amendment takes effect, but no listed provincial function, asset, right, obligation, duty or liability may transfer until the amendment takes effect. The model does not formalise the contents of that implementing Act.
+- Updated the A01–A12 lineage ledger and theorem dependency map. No non-constitutional instrument was consulted.
