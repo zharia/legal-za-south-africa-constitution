@@ -45,7 +45,7 @@ The active model preserves express holders, enumerated rights, conditions, excep
 
 ## Accepted verification
 
-Exact-head Lean workflow [52315153875](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52315153875) passed on source-to-model acceptance commit `b09d8bbd6fc74b7d0d9e5b3c41a761e5a2b53315`. The accepted run built all 33 Lean targets and passed source, amendment-lineage, coverage, ontology, chapter, schedule/annexure and scope validators. This is the final operational acceptance for the current head.
+Exact-head Lean workflow [52319107333](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52319107333) passed on verification commit `ed12da619e94e4f51a3eeaf3f8bee48c0ae73046`. All Lean build and repository-validation steps succeeded. The current repository head is `280f328214addfd874bd010ebeaaf5ff6c3beb0b`; its only subsequent change is to `pages/project.md`, so the accepted Lean inputs and validators are unchanged. GitHub Pages deployed successfully from the current head in [workflow 52319187888](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52319187888).
 
 After acceptance, work is restricted to demonstrable source-transcription corrections, improvements to existing constitutional proofs, amendment-lineage integrity and validator maintenance. No expansion into ordinary legislation, external instruments or case law is permitted.
 
