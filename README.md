@@ -16,6 +16,7 @@ This repository brings together the constitutional source corpus, a public-facin
 - **[Scope audit](lean/SCOPE_AUDIT.md)**
 - **[Progress chronology](lean/PROGRESS.md)**
 - **[Milestones chronology](MILESTONES.md)**
+- **[Constitutional Atlas — complete product specification and 16-week program increment](docs/CONSTITUTIONAL_ATLAS_PROGRAM_INCREMENT.md)**
 
 ## Accepted formalisation inventory
 
