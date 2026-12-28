@@ -1571,8 +1571,10 @@ theorem section206_complaint_triggers_investigation
 /-- Section 205(1): the national police service must function in the national,
 provincial and, where appropriate, local spheres. -/
 theorem section11_clause_205_1_source_proof
-    (p : PoliceServiceFramework) (h : p.valid) :
-    p.functionsInNationalProvincialAndWhereAppropriateLocalSpheres := h.1
+    (s : PoliceServiceSpheres) (h : s.valid) :
+    s.functionsInNationalSphere ∧
+    s.functionsInProvincialSphere ∧
+    (s.localSphereAppropriate → s.functionsInLocalSphere) := h
 
 /-- Section 205(2): national legislation must establish police powers and
 functions, enable effective discharge of responsibilities and take
