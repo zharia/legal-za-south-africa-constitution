@@ -223,3 +223,13 @@ The completed source-to-model inventory is:
 **Completion boundary:** this closes formalisation of the Constitution's operative clause content, schedules, annexures and enacted constitutional amendment effects at source-to-model level. It does not claim factual implementation, legal currency beyond the pinned constitutional sources, or case-specific application. The separate 108-cell Section 7(2) contextual duty-assessment matrix remains an application/evidence work queue, not a missing constitutional clause: all 108 contextual applicability/discharge outcomes remain unassessed and are not prerequisites for this source-to-model completion gate.
 
 Scope is confined to the Constitution and its eighteen enacted constitutional Amendment Acts. Ordinary Acts, separate commencement instruments, regulations, proclamations/notices, case law, policies and administrative practice are excluded. No future work should expand into those sources to resolve the expressly recorded limitations.
+
+
+## 28 December 2026 — final documentation reconciliation after constitutional completion
+
+- Reconciled the README's formalisation status with the definitive completion ledger. Removed obsolete statements that Schedule 6A/6B reconstruction, Schedule 6 work, numbered-clause formalisation or final schedule concordance remained open.
+- Replaced the workstream handoff's superseded clause-expansion instructions and long obsolete PARTIAL snapshots with a concise maintenance handoff. It now identifies only demonstrable source transcription corrections, improvements to existing proofs, amendment-lineage integrity and validator maintenance.
+- Recast the Golden Path as a maintenance policy. No new clause expansion is authorised; the exact source boundary, residuals and stop condition are explicit.
+- Recorded the final exact-head verification after the documentation updates: Lean workflow 10552 succeeded on commit `905945f9631dc435058d68e8ace639ff6b147e7f`. The earlier workflow 10544 had passed all 33 build jobs on its exact head.
+- Preserved the 97 unresolved commencement dates, six pinned English heading defects and 80 non-operative UNASSESSED records. None is misrepresented as an unfinished operative constitutional provision.
+- No ordinary legislation, external instrument or case law was consulted or imported. No constitutional model or proof was weakened to manufacture a passing build.
