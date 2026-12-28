@@ -51,7 +51,7 @@ def render() -> str:
     semantic = Counter(r["semantic_assessment"] for r in clauses)
     if len(clauses) != 1700 or len(sections) != 243:
         raise SystemExit(f"Unexpected canonical coverage inventory: {len(clauses)} clauses/text, {len(sections)} sections")
-    if semantic != Counter({"MODELLED": 1620, "PARTIAL": 0, "UNASSESSED": 80}:
+    if semantic != Counter({"MODELLED": 1620, "PARTIAL": 0, "UNASSESSED": 80}):
         raise SystemExit(f"Unexpected semantic coverage: {semantic}")
 
     chapter_rows: list[tuple[int, Counter[str]]] = []
