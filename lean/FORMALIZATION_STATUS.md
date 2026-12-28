@@ -230,3 +230,12 @@ The canonical Lean root now imports fourteen Constitution-text domain modules. T
 The amendment-register validator now scans only the canonical root's imported modules and requires exact identifier-token matches. All 101 amendment replay rows were checked against the fourteen imported modules; no anchor token was missing. This is a reference-presence check, not a claim that every historical wording transition has been semantically certified. Ninety-seven commencement dates remain explicitly unresolved where the Amendment Act text alone does not establish them.
 
 Exact-head CI is pending. Next: reconstruct the full historical Schedule 6A/6B text from the Eighth and Tenth constitutional Amendment Acts, reconcile those historical states to the amendment replay, then complete the source-to-model review of all 124 unnumbered text-register spans.
+
+
+## 28 December 2026 — unnumbered-text and provenance audit close-out
+
+The 124 unnumbered source spans are now fully classified: 44 operative spans are source-to-model reconciled; 78 amendment/provenance annotations are metadata-classified; one table caption is structurally linked; and one deleted Section 155(6A) placeholder is marked superseded. No substantive-review queue remains. The 78 metadata notes now refer only to the relevant enacted constitutional Amendment Act and its replay row. The Section 10 case-law pointer has been removed, and the validator rejects case-law references and provenance notes that rely on separate instruments or ordinary legislation.
+
+The 80 UNASSESSED semantic records are limited to those 78 annotations, one structural caption and one superseded placeholder. They are not unmodelled operative constitutional provisions. All 101 amendment-effect rows have identifier-token matches in the fourteen canonical-root modules; this is an anchor-presence check, not by itself a semantic certification of each historical transition. Ninety-seven commencement dates remain unresolved from the Amendment Act texts alone.
+
+The numbered constitutional clause baseline remains 1,579/1,579 MODELLED. The semantic register remains 1,620 MODELLED / 0 PARTIAL / 80 UNASSESSED across 1,700 records. The schedule inventory records ten schedules and four annexures as MODELLED. Exact-head CI is pending after the strengthened unnumbered-text guards.
