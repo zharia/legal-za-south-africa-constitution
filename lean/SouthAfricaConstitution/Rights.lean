@@ -5762,3 +5762,18 @@ theorem section35_2_d_unlawful_detention_requires_release
     (hUnlawful : r.unlawfulDetention p) :
     r.releaseRequiredForUnlawfulDetention p :=
   r.unlawfulDetentionRequiresRelease p hUnlawful
+
+
+theorem section19_every_citizen_may_participate_in_party_activities
+    {Person LegislativeBody : Type}
+    (r : Section19PoliticalRights Person LegislativeBody)
+    (person : Person) (hCitizen : r.isCitizen person) :
+    r.politicalChoice person .participateInPoliticalPartyActivities :=
+  r.citizenHasEveryPoliticalChoice person hCitizen .participateInPoliticalPartyActivities
+
+theorem section19_every_citizen_may_recruit_party_members
+    {Person LegislativeBody : Type}
+    (r : Section19PoliticalRights Person LegislativeBody)
+    (person : Person) (hCitizen : r.isCitizen person) :
+    r.politicalChoice person .recruitMembersForPoliticalParty :=
+  r.citizenHasEveryPoliticalChoice person hCitizen .recruitMembersForPoliticalParty
