@@ -2993,3 +2993,8 @@ Section 205(1)–(3) now has explicit Lean source proofs. The model preserves th
 The 72 numbered Chapter 11 records (Sections 198–210) are now MODELLED. Section 205's model expressly preserves the conditional local-sphere qualifier and all three objects of subsection (2)'s national-legislation mandate; the four subsection (3) objects are exact and duplicate-free. Sections 207–210's existing clause-specific source proofs are now enforced by the audit validator, their audit and coverage rows are MODELLED, and their fourteen remediation entries have been removed. Section 204 remains separately classified as unnumbered operative text U091.
 
 The canonical semantic inventory now stands at 1,573 MODELLED / 47 PARTIAL / 80 UNASSESSED; the numbered inventory stands at 1,532 MODELLED / 47 PARTIAL. Remaining numbered PARTIAL records occur only in Chapters 1, 2 and 4. Next: Section 6(5). The formalisation remains strictly limited to constitutional text and enacted constitutional amendments.
+
+
+## 28 December 2026 — Section 6(5) closed; Section 37 next
+
+All eight Section 6(5) records are MODELLED. The amendment-aware model preserves the exact Eighteenth Amendment replacement payload and proves removal of the historical separate sign-language limb, while the amended official-language catalogue includes South African Sign Language. The commencement evidence remains explicitly unresolved; no date is selected by inference. Chapter 1 now stands 24/24 MODELLED. Chapter 11 stands 72/72 MODELLED. Global semantic inventory: 1,581 MODELLED / 39 PARTIAL / 80 UNASSESSED; numbered records: 1,540 MODELLED / 39 PARTIAL. Remaining partial numbered records are confined to Section 37 and Chapter 4. Next task: Section 37.
