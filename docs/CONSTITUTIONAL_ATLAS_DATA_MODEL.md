@@ -36,7 +36,7 @@ The extractor recognises explicit section-reference syntax in constitutional pro
 
 The current extraction rule is intentionally narrow. It does not infer relationships from shared subject matter, common vocabulary, institutional similarity, presumed legal dependency, or external sources. It does not claim that every possible cross-reference syntax has been detected; improvements require fixtures and source review.
 
-Amendment-effect relationships are separately typed. They link a replay effect to a constitutional section target when the effect's target field names a section. They do not masquerade as section-to-section textual references and are excluded from matrix/chord counts.
+Amendment-effect relationships are separately typed. They link an Amendment Act node to a constitutional section target when the effect's target field names a section. They do not masquerade as section-to-section textual references and are excluded from matrix/chord counts. The relationship graph renders these edges in gold and provides an independent visibility toggle.
 
 ## Amendment records
 
