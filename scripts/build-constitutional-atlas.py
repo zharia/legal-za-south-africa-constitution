@@ -212,6 +212,14 @@ def build() -> dict:
                 continue
             for offset, line in enumerate(section["text"].split("\n")):
                 trimmed = line.strip()
+                if (
+                    not trimmed
+                    or trimmed.startswith("#")
+                    or trimmed.startswith(">")
+                    or trimmed.startswith("{:")
+                    or re.search(r"\[Sub-s\\.|\[S\\.|\[Date of commencement", trimmed, re.IGNORECASE)
+                ):
+                    continue
                 for match in occurrence_pattern.finditer(line):
                     defined_term_edges.append({
                         "id": (
