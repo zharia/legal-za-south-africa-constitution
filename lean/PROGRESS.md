@@ -54,3 +54,12 @@ Schedule 3's thirteen Part A and Part B items are now provisionally MODELLED. Ad
 A source discrepancy is recorded: the pinned consolidated Markdown transcription omits the qualifying-new-party democratic exception printed in section 5(a) of the Fourteenth Amendment. The model retains the amendment text; the discrepancy is not silently repaired in the pinned source. No ordinary Act, separate commencement instrument, notice, case or external legal material is being formalised.
 
 Exact-head CI is pending for the schedule work. Next: Schedules 4 and 5, then Schedule 6 Annexures A–D, Schedule 7 and the remaining schedule/amendment concordance work.
+
+
+## 28 December 2026 — Schedules 4 and 5 closed at catalogue level
+
+- Added Lean proofs that every constructor in each of the four Schedule 4/5 catalogues is present in its corresponding list; all four lists have exact constitutional cardinalities (33, 15, 12 and 23) and are duplicate-free.
+- Added a combined catalogue cardinality/uniqueness proof and linked the catalogue models to the constitutional positive-scope and express-exclusion predicates. Schedule 5 Part B retains its constitutional position as local-government matters within the provincial framework.
+- Promoted all 83 Schedule 4/5 audit rows to MODELLED at exact catalogue-and-qualification scope. The audit descriptions explicitly do not decide the full scope of a concrete functional area; no external Act, case law or dispute doctrine is imported.
+- Updated the Schedule 4/5 proof-enforcing validator and the schedule coverage inventory. Exact-head CI is pending.
+- Next: Schedule 6 Annexures A–D, followed by Schedule 7 and the lifecycle records for repealed Schedules 6A/6B.
