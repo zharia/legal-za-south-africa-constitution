@@ -83,37 +83,23 @@ def PresidentialPowers.valid (p : PresidentialPowers) : Prop :=
    | _ => True)
 
 
-/-- The broader Section 84(1) power universe. A power is available
-either because it is expressly entrusted by the Constitution or legislation,
-or as an auxiliary power reasonably necessary to fulfil a function assigned
-by the Constitution or legislation. This is the narrow Chonco [2009] ZACC 25
-rule (paras 29, 31–33). The two presidential-capacity assessments remain
-separate; none means unassessed, not false. An absent enumerated responsibility
-means the power is not one of subsection (2)'s eleven classes. -/
+/-- Section 84(1) preserves the express source boundary: presidential
+powers and functions are those entrusted by the Constitution or legislation.
+The model does not infer additional powers from judicial doctrine or from a
+general notion of necessity. -/
 structure Section84GeneralPower where
   powersEntrustedByConstitutionOrLegislation : Prop
-  functionAssignedByConstitutionOrLegislation : Prop
-  reasonablyNecessaryForAssignedFunction : Option Bool
-  necessaryForHeadOfStateFunctions : Option Bool
-  necessaryForHeadOfNationalExecutiveFunctions : Option Bool
   enumeratedResponsibility : Option PresidentialFunction
 
 def Section84GeneralPower.valid (p : Section84GeneralPower) : Prop :=
-  p.powersEntrustedByConstitutionOrLegislation ∨
-    (p.functionAssignedByConstitutionOrLegislation ∧
-      p.reasonablyNecessaryForAssignedFunction = some true)
+  p.powersEntrustedByConstitutionOrLegislation
 
-/-- Project a subsection (2) responsibility into the broader subsection (1)
-power universe. The listed responsibility is assigned, but no separate
-necessity assessment is inferred from its enumeration. -/
+/-- A responsibility expressly listed in subsection (2) is also represented
+within subsection (1)'s source-bounded power universe. -/
 def PresidentialPowers.asSection84GeneralPower (p : PresidentialPowers) :
     Section84GeneralPower where
   powersEntrustedByConstitutionOrLegislation :=
     p.powersEntrustedByConstitutionOrLegislation
-  functionAssignedByConstitutionOrLegislation := True
-  reasonablyNecessaryForAssignedFunction := none
-  necessaryForHeadOfStateFunctions := none
-  necessaryForHeadOfNationalExecutiveFunctions := none
   enumeratedResponsibility := some p.function
 
 inductive ExecutiveFunction where
@@ -3106,211 +3092,27 @@ theorem section84_other_appointment_in_executive_head_capacity_is_invalid :
 
 
 
-/-- Every enumerated subsection (2) responsibility is also represented in
-the broader subsection (1) source-backed power universe. -/
+/-- Every subsection (2) responsibility is represented within the
+source-bounded subsection (1) power universe. -/
 theorem section84_enumerated_responsibility_projects_to_general_power
     (p : PresidentialPowers) (h : p.valid) :
     p.asSection84GeneralPower.valid ∧
     p.asSection84GeneralPower.enumeratedResponsibility = some p.function := by
-  exact ⟨Or.inl h.1, rfl⟩
+  exact ⟨h.1, rfl⟩
 
-/-- An unlisted power may be necessary for Head-of-State functions without
-being a subsection (2) enumerated responsibility. -/
-def section84_unlisted_head_of_state_necessary_power_witness :
+/-- Subsection (2) does not limit the generality of subsection (1). This
+witness represents an additional constitutionally or legislatively entrusted
+power without misclassifying it as one of the eleven listed responsibilities. -/
+def section84_unlisted_source_entrusted_power_witness :
     Section84GeneralPower where
-  powersEntrustedByConstitutionOrLegislation := False
-  functionAssignedByConstitutionOrLegislation := True
-  reasonablyNecessaryForAssignedFunction := some true
-  necessaryForHeadOfStateFunctions := some true
-  necessaryForHeadOfNationalExecutiveFunctions := some false
+  powersEntrustedByConstitutionOrLegislation := True
   enumeratedResponsibility := none
 
-/-- An unlisted power may instead be necessary for head-of-national-executive
-functions. The two capacity assessments are not collapsed. -/
-def section84_unlisted_head_of_national_executive_necessary_power_witness :
-    Section84GeneralPower where
-  powersEntrustedByConstitutionOrLegislation := False
-  functionAssignedByConstitutionOrLegislation := True
-  reasonablyNecessaryForAssignedFunction := some true
-  necessaryForHeadOfStateFunctions := some false
-  necessaryForHeadOfNationalExecutiveFunctions := some true
-  enumeratedResponsibility := none
-
-theorem section84_unlisted_necessary_power_witnesses_are_valid :
-    section84_unlisted_head_of_state_necessary_power_witness.valid ∧
-    section84_unlisted_head_of_national_executive_necessary_power_witness.valid ∧
-    section84_unlisted_head_of_state_necessary_power_witness.enumeratedResponsibility = none ∧
-    section84_unlisted_head_of_national_executive_necessary_power_witness.enumeratedResponsibility = none := by
+theorem section84_subsection2_does_not_limit_subsection1 :
+    section84_unlisted_source_entrusted_power_witness.valid ∧
+    section84_unlisted_source_entrusted_power_witness.enumeratedResponsibility = none := by
   simp [Section84GeneralPower.valid,
-    section84_unlisted_head_of_state_necessary_power_witness,
-    section84_unlisted_head_of_national_executive_necessary_power_witness]
-
-theorem section84_necessity_assessments_separate_both_capacities :
-    section84_unlisted_head_of_state_necessary_power_witness.necessaryForHeadOfStateFunctions = some true ∧
-    section84_unlisted_head_of_state_necessary_power_witness.necessaryForHeadOfNationalExecutiveFunctions = some false ∧
-    section84_unlisted_head_of_national_executive_necessary_power_witness.necessaryForHeadOfStateFunctions = some false ∧
-    section84_unlisted_head_of_national_executive_necessary_power_witness.necessaryForHeadOfNationalExecutiveFunctions = some true := by
-  simp [section84_unlisted_head_of_state_necessary_power_witness,
-    section84_unlisted_head_of_national_executive_necessary_power_witness]
-
-/-- Subsection (2)'s eleven responsibilities do not exhaust subsection (1)'s
-broader source-backed power universe. -/
-theorem section84_subsection2_is_not_exhaustive_of_subsection1_powers :
-    ∃ p : Section84GeneralPower, p.valid ∧ p.enumeratedResponsibility = none :=
-  ⟨section84_unlisted_head_of_state_necessary_power_witness,
-    by simp [Section84GeneralPower.valid,
-      section84_unlisted_head_of_state_necessary_power_witness], rfl⟩
-
-/-- Necessity for either presidential capacity does not create an
-unentrusted power independently of the constitutional/statutory source. -/
-def section84_necessity_without_source_countermodel :
-    Section84GeneralPower where
-  powersEntrustedByConstitutionOrLegislation := False
-  functionAssignedByConstitutionOrLegislation := False
-  reasonablyNecessaryForAssignedFunction := some true
-  necessaryForHeadOfStateFunctions := some true
-  necessaryForHeadOfNationalExecutiveFunctions := some true
-  enumeratedResponsibility := none
-
-theorem section84_necessity_alone_does_not_create_presidential_power :
-    ¬ section84_necessity_without_source_countermodel.valid := by
-  simp [Section84GeneralPower.valid,
-    section84_necessity_without_source_countermodel]
-
-/-- An auxiliary Section 84(1) power cannot be justified by necessity
-alone: it must fulfil a function assigned by the Constitution or legislation
-and be reasonably necessary to fulfil that function. -/
-def section84_assigned_but_not_reasonably_necessary_countermodel :
-    Section84GeneralPower where
-  powersEntrustedByConstitutionOrLegislation := False
-  functionAssignedByConstitutionOrLegislation := True
-  reasonablyNecessaryForAssignedFunction := some false
-  necessaryForHeadOfStateFunctions := some true
-  necessaryForHeadOfNationalExecutiveFunctions := some false
-  enumeratedResponsibility := none
-
-theorem section84_assigned_but_not_reasonably_necessary_is_invalid :
-    ¬ section84_assigned_but_not_reasonably_necessary_countermodel.valid := by
-  simp [Section84GeneralPower.valid,
-    section84_assigned_but_not_reasonably_necessary_countermodel]
-
-theorem section84_auxiliary_power_requires_reasonable_necessity
-    (p : Section84GeneralPower)
-    (hNoExplicitSource : ¬ p.powersEntrustedByConstitutionOrLegislation)
-    (hValid : p.valid) :
-    p.functionAssignedByConstitutionOrLegislation ∧
-      p.reasonablyNecessaryForAssignedFunction = some true := by
-  rcases hValid with hSource | hAuxiliary
-  · exact False.elim (hNoExplicitSource hSource)
-  · exact hAuxiliary
-
-theorem section84_general_power_requires_explicit_or_reasonable_auxiliary_source
-    (p : Section84GeneralPower) (h : p.valid) :
-    p.powersEntrustedByConstitutionOrLegislation ∨
-      (p.functionAssignedByConstitutionOrLegislation ∧
-        p.reasonablyNecessaryForAssignedFunction = some true) := h
-
-/-- Chonco [2009] ZACC 25 distinguishes the President-alone Head-of-State
-functions under Section 84 from the collective presidential-and-Cabinet
-functions under Section 85. -/
-inductive ExecutiveFunctionaryMode where
-  | presidentAlone
-  | presidentAndCabinet
-  deriving DecidableEq, Repr
-
-def section84FunctionaryMode : ExecutiveFunctionaryMode := .presidentAlone
-def section85FunctionaryMode : ExecutiveFunctionaryMode := .presidentAndCabinet
-
-theorem section84_functionary_mode_is_president_alone :
-    section84FunctionaryMode = .presidentAlone := rfl
-
-theorem section85_functionary_mode_is_collective :
-    section85FunctionaryMode = .presidentAndCabinet := rfl
-
-theorem section84_and_section85_functionary_modes_are_distinct :
-    section84FunctionaryMode ≠ section85FunctionaryMode := by
-  decide
-
-/-- Chonco's bounded Section 84(2)(j) pardon doctrine: no right to a pardon
-outcome, but a right to a rational, good-faith, lawful, diligent and timely
-decision. Preparatory assistance remains auxiliary to the President, advice
-is non-binding and may be bypassed, and responsibility remains with the
-President. -/
-structure Section84PardonDecisionDoctrine where
-  noRightToPardonOutcome : Prop
-  rightToDecision : Prop
-  finalDecisionReservedToPresident : Prop
-  decisionRational : Prop
-  decisionInGoodFaith : Prop
-  decisionCompliesWithLegality : Prop
-  decisionDiligent : Prop
-  decisionWithoutDelay : Prop
-  preparatoryStepsAreAuxiliaryToPresident : Prop
-  preparatoryStepsAreNotSeparateSection85CollectiveFunction : Prop
-  recommendationIsNonBinding : Prop
-  finalDecisionMayBypassOrDisregardRecommendation : Prop
-  presidentRetainsAllPowersAndObligations : Prop
-
-def Section84PardonDecisionDoctrine.valid
-    (p : Section84PardonDecisionDoctrine) : Prop :=
-  p.noRightToPardonOutcome ∧ p.rightToDecision ∧
-  p.finalDecisionReservedToPresident ∧ p.decisionRational ∧
-  p.decisionInGoodFaith ∧ p.decisionCompliesWithLegality ∧
-  p.decisionDiligent ∧ p.decisionWithoutDelay ∧
-  p.preparatoryStepsAreAuxiliaryToPresident ∧
-  p.preparatoryStepsAreNotSeparateSection85CollectiveFunction ∧
-  p.recommendationIsNonBinding ∧
-  p.finalDecisionMayBypassOrDisregardRecommendation ∧
-  p.presidentRetainsAllPowersAndObligations
-
-def section84_chonco_pardon_doctrine_witness :
-    Section84PardonDecisionDoctrine where
-  noRightToPardonOutcome := True
-  rightToDecision := True
-  finalDecisionReservedToPresident := True
-  decisionRational := True
-  decisionInGoodFaith := True
-  decisionCompliesWithLegality := True
-  decisionDiligent := True
-  decisionWithoutDelay := True
-  preparatoryStepsAreAuxiliaryToPresident := True
-  preparatoryStepsAreNotSeparateSection85CollectiveFunction := True
-  recommendationIsNonBinding := True
-  finalDecisionMayBypassOrDisregardRecommendation := True
-  presidentRetainsAllPowersAndObligations := True
-
-theorem section84_chonco_pardon_doctrine_is_valid :
-    section84_chonco_pardon_doctrine_witness.valid := by
-  simp [Section84PardonDecisionDoctrine.valid,
-    section84_chonco_pardon_doctrine_witness]
-
-theorem section84_pardon_application_right_to_decision_not_outcome :
-    section84_chonco_pardon_doctrine_witness.rightToDecision ∧
-    section84_chonco_pardon_doctrine_witness.noRightToPardonOutcome := by
-  simp [section84_chonco_pardon_doctrine_witness]
-
-theorem section84_pardon_decision_is_presidential_and_responsibility_retained :
-    section84_chonco_pardon_doctrine_witness.finalDecisionReservedToPresident ∧
-    section84_chonco_pardon_doctrine_witness.presidentRetainsAllPowersAndObligations := by
-  simp [section84_chonco_pardon_doctrine_witness]
-
-theorem section84_pardon_decision_requires_rationality_good_faith_legality_diligence_and_no_delay :
-    section84_chonco_pardon_doctrine_witness.decisionRational ∧
-    section84_chonco_pardon_doctrine_witness.decisionInGoodFaith ∧
-    section84_chonco_pardon_doctrine_witness.decisionCompliesWithLegality ∧
-    section84_chonco_pardon_doctrine_witness.decisionDiligent ∧
-    section84_chonco_pardon_doctrine_witness.decisionWithoutDelay := by
-  simp [section84_chonco_pardon_doctrine_witness]
-
-theorem section84_pardon_preparatory_steps_are_auxiliary_not_collective :
-    section84_chonco_pardon_doctrine_witness.preparatoryStepsAreAuxiliaryToPresident ∧
-    section84_chonco_pardon_doctrine_witness.preparatoryStepsAreNotSeparateSection85CollectiveFunction := by
-  simp [section84_chonco_pardon_doctrine_witness]
-
-theorem section84_pardon_recommendation_is_nonbinding_and_bypassable :
-    section84_chonco_pardon_doctrine_witness.recommendationIsNonBinding ∧
-    section84_chonco_pardon_doctrine_witness.finalDecisionMayBypassOrDisregardRecommendation := by
-  simp [section84_chonco_pardon_doctrine_witness]
+    section84_unlisted_source_entrusted_power_witness]
 
 /-- Section 85: executive authority is vested in the President and exercised
 together with the other Cabinet members. -/
