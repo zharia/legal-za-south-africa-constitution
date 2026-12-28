@@ -1,3 +1,13 @@
+
+## 28 December 2026 — current-head acceptance and repository/site reconciliation
+
+- Confirmed that the current `master` head `b09d8bbd6fc74b7d0d9e5b3c41a761e5a2b53315` passed the exact-head Lean formalisation workflow [52315153875](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52315153875). The run built all 33 Lean targets and passed the source, amendment-lineage, coverage, ontology, chapter, schedule/annexure and scope validators.
+- Confirmed the companion FTP/SSH deployment workflow completed successfully in its pre-check stage; the actual web-server deployment job was skipped because its configured deployment condition/secrets were not met. This is not evidence of a successful external FTP/SSH deployment.
+- Reconciled the root README, Lean README, formalisation status, section-level coverage index and scope audit with the accepted current-head result.
+- Corrected the standalone Pages base URL to the actual repository Pages path and aligned the Pages build guard with that path. Corrected stale repository links in the site layout, explorer source links and generated index provenance URL.
+- The Pages workflow is independently responsible for the GitHub Pages deployment. Its post-change run is the deployment acceptance check for the site; do not infer publication merely from a successful source commit.
+- Ongoing maintenance remains limited to constitutional source-transcription corrections, existing-proof improvements, amendment-lineage integrity, validator maintenance and documentation/site consistency. The constitutional source boundary is unchanged.
+
 ## 28 December 2026 — unnumbered constitutional text and provenance audit tightened
 
 - Reconciled the 124-record unnumbered-text register: 44 operative spans are MODEL_SCOPE_RECONCILED; 78 amendment/provenance annotations are SOURCE_METADATA_CLASSIFIED; one table caption is SOURCE_STRUCTURE_LINKED; and one deleted Section 155(6A) placeholder is HISTORICAL_SUPERSEDED. No record remains SUBSTANTIVE_REVIEW_REQUIRED.
