@@ -14,7 +14,7 @@ Do not claim the Constitution is fully formalised until every operative provisio
 
 - Repository: zharia/legal-za-south-africa-constitution.
 - Branch: master. Continue directly on master; do not create branches or pull requests.
-- The Constitution source corpus is indexed as 243 sections and 1,700 clause/text records. Exact-head workflow 10202 passed all 37 Lean targets and repository guards on commit `2644484d3eba6d2774cbfe4638e26eae23ddf96b`. Exact-head workflow 10245 passed all 37 Lean targets and repository guards on commit `ad6f7e106ec7db06c8b96cf225fd189acdbc767d`. Chapters 8, 9 and 10 are closed at numbered-clause level (124/124, 84/84 and 63/63 MODELLED). Sections 198–199 now have fifteen clause-specific Lean proofs, matching audit/coverage promotion and remediation removal; the integrated exact-head run for this new work is pending. Current semantic baseline before that integration: 1,529 MODELLED, 91 PARTIAL and 80 UNASSESSED; 1,579 numbered clauses comprise 1,488 MODELLED and 91 PARTIAL. Section 202 is the next unfinished numbered source unit.
+- The Constitution source corpus is indexed as 243 sections and 1,700 clause/text records. Exact-head workflow 10202 passed all 37 Lean targets and repository guards on commit `2644484d3eba6d2774cbfe4638e26eae23ddf96b`. Exact-head workflow 10245 passed all 37 Lean targets and repository guards on commit `ad6f7e106ec7db06c8b96cf225fd189acdbc767d`. Chapters 8, 9 and 10 are closed at numbered-clause level (124/124, 84/84 and 63/63 MODELLED). Sections 198–199 now have fifteen clause-specific Lean proofs, matching audit/coverage promotion and remediation removal; the integrated exact-head run for this new work is pending. Current semantic baseline before that integration: 1,537 MODELLED, 83 PARTIAL and 80 UNASSESSED; 1,579 numbered clauses comprise 1,496 MODELLED and 83 PARTIAL. Section 205 is the next unfinished numbered source unit.
 - Chapters 1–4: Chapter 1 has 16 MODELLED / 8 PARTIAL; Chapter 2 has 226 MODELLED / 13 PARTIAL; Chapter 3 has 22 MODELLED; Chapter 4 has 294 MODELLED / 26 PARTIAL numbered clauses (297 MODELLED / 26 PARTIAL audit rows including the three marker rows). All remain HISTORICAL_SOURCE_ONLY.
 - Chapter 4 sections 73–82 are complete at source-bounded semantic scope. Section 76's full House/mediation transition model passed exact-head Lean workflow 7910. Sections 77–80 passed workflow 7952. Sections 81–82 and the unnumbered operative spans 67, 81 and 82 were reconciled and verified by workflow 7983.
 - Chapter 5 has 97 numbered clauses, all MODELLED at source-bounded constitutional-text scope. Sections 83–102 have been closed; no external statutory or case-law content is included.
@@ -2963,7 +2963,7 @@ Sections 195–197 have all 63 numbered audit records classified MODELLED with c
 
 - Fifteen Chapter 11 source records across Sections 198 and 199 now have explicit Lean projection theorems tied to each operative constitutional clause. The proof set distinguishes each Section 198 principle and each Section 199 institutional/conduct/oversight limb.
 - The Chapter 11 audit validator now permits MODELLED only where the exact clause-specific proof declaration is present; it no longer holds source-text formalisation hostage to external doctrinal review. External legal sources remain prohibited.
-- The canonical coverage register now classifies these fifteen records MODELLED, and the matching queue entries have been removed. Chapter 11 stands 28 MODELLED / 44 PARTIAL; global semantic inventory 1,516 MODELLED / 104 PARTIAL / 80 UNASSESSED.
+- The canonical coverage register now classifies these fifteen records MODELLED, and the matching queue entries have been removed. Chapter 11 stands 36 MODELLED / 36 PARTIAL; global semantic inventory 1,516 MODELLED / 104 PARTIAL / 80 UNASSESSED.
 - Exact-head integration CI for this update is pending. Continue directly with Section 200; do not expand into the contents of the external statutes or international instruments referenced by the Constitution.
 
 
@@ -2973,3 +2973,11 @@ Sections 195–197 have all 63 numbered audit records classified MODELLED with c
 - Corrected a cross-section model conflation: Section 204's civilian defence secretariat is now represented by a separate `DefenceCivilianSecretariat` structure and compliance predicate. Section 200 no longer depends on the Section 204 secretariat.
 - Chapter 11 now has 28 MODELLED / 44 PARTIAL. Global semantic inventory is 1,529 MODELLED / 91 PARTIAL / 80 UNASSESSED. Audit, canonical coverage, remediation queue, validator and report generator are synchronised. Exact-head integration CI remains pending.
 - Continue with Section 202. Section 204's unnumbered operative text must be reconciled as its own constitutional record; do not leave it subsumed under Section 200. No external instruments or implementing laws are in scope.
+
+
+## 28 December 2026 — Sections 202–203 closed; Section 204 U091 reconciled
+
+- Section 202's two numbered records now have dedicated proofs for presidential Commander-in-Chief status and appointment of Military Command, and for Cabinet-member directions under presidential authority.
+- Section 203's six numbered records now have dedicated proofs for presidential declaration and parliamentary notification, each of the three required report particulars, the conditional extraordinary sitting within seven days, and lapse unless approved within seven days.
+- Section 204 remains unnumbered operative text U091. Its source register now points to a dedicated `DefenceCivilianSecretariat` type and proof; it is no longer folded into the Section 200 mandate.
+- Chapter 11: 36 MODELLED / 36 PARTIAL. Global semantic inventory: 1,537 MODELLED / 83 PARTIAL / 80 UNASSESSED. Exact-head integration CI pending; next numbered source unit Section 205.
