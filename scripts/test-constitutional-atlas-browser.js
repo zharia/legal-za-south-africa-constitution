@@ -115,6 +115,41 @@ const axePath = require.resolve("axe-core/axe.min.js");
     await page.locator('[data-atlas-view="read"]').click();
     const readerAccessibility = await page.evaluate(async () => axe.run(document.querySelector(".atlas-page"), { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] } }));
     assert.equal(readerAccessibility.violations.length, 0, "Reader-view accessibility violations: " + JSON.stringify(readerAccessibility.violations.map(v => ({ id: v.id, impact: v.impact, nodes: v.nodes.map(n => ({ target: n.target, html: n.html, summary: n.failureSummary })) }))));
+
+    // Main navigation must remain fully usable when its chapter index exceeds the viewport.
+    const homeUrl = new URL("../", base).href;
+    await page.setViewportSize({ width: 1440, height: 800 });
+    await page.goto(homeUrl, { waitUntil: "domcontentloaded", timeout: 60000 });
+    await page.locator(".menu-trigger").click();
+    await page.waitForFunction(() => document.querySelectorAll("#menu-chapters .menu-chapter").length === 14,
+      { timeout: 15000 });
+    const desktopMenuScroll = await page.locator("#menu-chapters").evaluate(el => ({
+      client: el.clientHeight, scroll: el.scrollHeight,
+      overflowY: getComputedStyle(el).overflowY
+    }));
+    assert.equal(desktopMenuScroll.overflowY, "auto", "desktop chapter index must have a vertical scroll container");
+    assert.ok(desktopMenuScroll.scroll > desktopMenuScroll.client + 100,
+      "desktop chapter index must expose overflow instead of clipping provisions");
+    await page.locator("#menu-chapters").evaluate(el => { el.scrollTop = el.scrollHeight; });
+    assert.ok(await page.locator("#menu-chapters").evaluate(el => el.scrollTop > 0),
+      "desktop chapter index must scroll to its final chapters");
+
+    await page.setViewportSize({ width: 390, height: 640 });
+    const mobileMenuScroll = await page.locator(".menu-constitution").evaluate(el => ({
+      client: el.clientHeight, scroll: el.scrollHeight,
+      overflowY: getComputedStyle(el).overflowY
+    }));
+    assert.equal(mobileMenuScroll.overflowY, "auto", "mobile chapter column must scroll vertically");
+    assert.ok(mobileMenuScroll.scroll > mobileMenuScroll.client + 100,
+      "short mobile viewport must retain access to the complete chapter list and appendices");
+    await page.locator(".menu-constitution").evaluate(el => { el.scrollTop = el.scrollHeight; });
+    assert.ok(await page.locator(".menu-constitution").evaluate(el => el.scrollTop > 0),
+      "mobile chapter column must scroll to its final entries");
+    assert.equal(await page.locator(".menu-appendix-links a").last().isVisible(), true,
+      "appendix navigation must remain reachable after scrolling");
+    await page.locator(".menu-close").click();
+    assert.equal(await page.locator("#site-menu").isVisible(), false, "menu close control must still work");
+
     assert.equal(pageErrors.length, 0, "browser console/page errors: " + pageErrors.join(" | "));
 
     console.log("Atlas browser journeys passed: source search, reader, six views, native chord, defined-term toggle, URL state and mobile layout.");
