@@ -3028,3 +3028,12 @@ The amendment source manifest contains only the eighteen constitutional Amendmen
 - The amendment validator scans only canonical root imports and checks identifier-token boundaries. All 101 replay rows have zero missing anchor tokens against the fourteen imported modules.
 - Ninety-seven commencement dates remain unresolved where the Amendment Act text itself does not establish them. No separate commencement instrument, ordinary Act or case-law source is used.
 - Exact-head CI is pending. Continue with historical Schedule 6A/6B reconstruction from the Eighth and Tenth constitutional Amendment Acts, then the unnumbered text-register audit.
+
+
+## 28 December 2026 — superseding restart point
+
+This section supersedes earlier handoff entries that identify Sections 179–180 or historical Schedules 6A/6B as open. Sections 179–180 are closed; the full ten-schedule/four-annexure inventory is MODELLED. All fourteen chapter audits classify 1,579 numbered clauses as MODELLED. The amendment replay contains 101 effect records across the eighteen enacted constitutional Amendment Acts. The current global semantic inventory is 1,620 MODELLED / 0 PARTIAL / 80 UNASSESSED; the unassessed items are non-operative annotations/caption/superseded placeholder.
+
+The present workstream is a final constitutional-text integrity audit, not clause-by-clause expansion: (1) reconcile each of the 101 amendment effects to the corresponding payload in the Amendment Act and the final constitutional text; (2) review premises in the fourteen canonical imported modules to ensure no non-constitutional legal source is embedded as a required premise; and (3) publish the final boundary ledger, retaining the 97 unresolved commencement dates where the Amendment Act itself refers to a separate instrument. External Acts, proclamations, regulations, notices, case law, policies and administrative practice remain out of scope.
+
+Judicial-overlay references removed from Section 231 and Section 72 audit records are not to be reintroduced. Exact-head workflow 10514 was initiated on commit `f4913f4d4106442b0339a4d9472846573aa910c1`; subsequent documentation commits require their own exact-head verification.
