@@ -5222,7 +5222,14 @@ structure Section28ChildRights (Child : Type) where
   shortestAppropriateDetentionPeriod : Child → Prop
   separatedFromDetainedPersonsOver18 : Child → Prop
   detentionTreatmentAndConditionsTakeAccountOfAge : Child → Prop
+  substantialInjusticeWouldOtherwiseResultInCivilProceedings : Child → Prop
   assignedLegalPractitionerInQualifyingCivilProceedings : Child → Prop
+  assignmentOnlyWhenSubstantialInjusticeWouldOtherwiseResult : ∀ c,
+    assignedLegalPractitionerInQualifyingCivilProceedings c →
+    substantialInjusticeWouldOtherwiseResultInCivilProceedings c
+  assignmentWhereSubstantialInjusticeWouldOtherwiseResult : ∀ c,
+    isChild c → substantialInjusticeWouldOtherwiseResultInCivilProceedings c →
+    assignedLegalPractitionerInQualifyingCivilProceedings c
   notUsedDirectlyInArmedConflict : Child → Prop
   protectedInTimesOfArmedConflict : Child → Prop
   bestInterestsParamountInEveryMatter : Child → Prop
@@ -5237,7 +5244,8 @@ structure Section28ChildRights (Child : Type) where
     notRequiredOrPermittedToPerformWorkRiskingWellbeingOrDevelopment c ∧
     detentionOnlyAsLastResort c ∧ shortestAppropriateDetentionPeriod c ∧
     separatedFromDetainedPersonsOver18 c ∧ detentionTreatmentAndConditionsTakeAccountOfAge c ∧
-    assignedLegalPractitionerInQualifyingCivilProceedings c ∧
+    (substantialInjusticeWouldOtherwiseResultInCivilProceedings c →
+      assignedLegalPractitionerInQualifyingCivilProceedings c) ∧
     notUsedDirectlyInArmedConflict c ∧ protectedInTimesOfArmedConflict c
 
 theorem section28_every_child_holds_each_listed_right
@@ -5251,7 +5259,8 @@ theorem section28_every_child_holds_each_listed_right
     r.notRequiredOrPermittedToPerformWorkRiskingWellbeingOrDevelopment c ∧
     r.detentionOnlyAsLastResort c ∧ r.shortestAppropriateDetentionPeriod c ∧
     r.separatedFromDetainedPersonsOver18 c ∧ r.detentionTreatmentAndConditionsTakeAccountOfAge c ∧
-    r.assignedLegalPractitionerInQualifyingCivilProceedings c ∧
+    (r.substantialInjusticeWouldOtherwiseResultInCivilProceedings c →
+      r.assignedLegalPractitionerInQualifyingCivilProceedings c) ∧
     r.notUsedDirectlyInArmedConflict c ∧ r.protectedInTimesOfArmedConflict c :=
   r.everyChildHasAllListedRights c h
 
@@ -5269,11 +5278,10 @@ subject to consistency with the Bill of Rights. -/
 structure Section30LanguageAndCulture (Person Language Culture : Type) where
   mayUseLanguage : Person → Language → Prop
   mayParticipateInCulturalLife : Person → Culture → Prop
-  exerciseConsistentWithBillOfRights : Person → Prop
+  exerciseInconsistentWithBillOfRights : Person → Prop
   everyoneMayUseChosenLanguage : ∀ p l, mayUseLanguage p l
   everyoneMayParticipateInChosenCulturalLife : ∀ p c, mayParticipateInCulturalLife p c
-  exerciseMustRemainConstitutionallyConsistent : ∀ p,
-    mayUseLanguage p (Classical.choice (Classical.propComplete _)) → exerciseConsistentWithBillOfRights p
+  noInconsistentExercise : ∀ p, ¬ exerciseInconsistentWithBillOfRights p
 
 /-- Section 31(1): community-member rights to enjoy/practise/use and to
 form/join/maintain associations and other civil-society organs. -/
@@ -5289,11 +5297,8 @@ structure Section31CommunityRights (Person Community Association : Type) where
     useLanguageWithCommunity p c
   everyCommunityMemberMayAssociate : ∀ p c a,
     belongsToCommunity p c → formJoinMaintainCommunityAssociation p c a
-  exerciseConsistentWithBillOfRights : Person → Prop
-  subsectionOneRightsExercisedConsistently : ∀ p,
-    (∀ c, belongsToCommunity p c →
-      enjoyCultureWithCommunity p c ∧ practiseReligionWithCommunity p c ∧ useLanguageWithCommunity p c) →
-    exerciseConsistentWithBillOfRights p
+  exerciseInconsistentWithBillOfRights : Person → Prop
+  noInconsistentExercise : ∀ p, ¬ exerciseInconsistentWithBillOfRights p
 
 /-- Section 32: access to State-held information and rights-related
 information held by another person are separate routes. -/
