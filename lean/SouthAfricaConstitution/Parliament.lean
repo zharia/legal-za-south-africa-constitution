@@ -1488,6 +1488,18 @@ Schedule 6B was separately repealed by the Fifteenth Amendment. These
 historical predicates do not create a present right to cross the floor.
 -/
 
+/-- The Tenth Amendment's Schedule 6A definition of "legislature"
+contains exactly these two constitutional bodies. -/
+inductive TenthAmendmentLegislature where
+  | nationalAssembly
+  | provincialLegislature
+  deriving DecidableEq, Repr
+
+theorem tenth_amendment_schedule6a_legislature_definition_is_exhaustive
+    (legislature : TenthAmendmentLegislature) :
+    legislature = .nationalAssembly ∨ legislature = .provincialLegislature := by
+  cases legislature <;> simp
+
 /-- The Tenth Amendment made the composition provisions in sections 46 and
 105 subject to its new national/provincial Schedule 6A. -/
 structure TenthAmendmentLegislatureComposition where
@@ -1690,25 +1702,6 @@ def TenthAmendmentInitialTransition.valid
     t.item4ProceduralSafeguardsApply ∧
     t.item5PostWindowReconstitutionApplies
 
-/-- Tenth Amendment transitional and consequential provisions: the previous
-Constitution's Schedule 2 vacancy and party-name rules were adjusted, Act 22
-of 2002 was repealed, and municipal legislation's Schedule 6A references
-were changed to Schedule 6B. -/
-structure TenthAmendmentConsequentialTransition where
-  previousConstitutionVacancyUsesOriginalOrUpdatedPartyList : Prop
-  dissolvedPartySeatsReallocatedToRemainingParties : Prop
-  existingPartyMayChangeNameAtAnyTime : Prop
-  lossOrRetentionAct22Of2002Repealed : Prop
-  municipalStructuresLegislationReferencesSchedule6B : Prop
-
-def TenthAmendmentConsequentialTransition.valid
-    (t : TenthAmendmentConsequentialTransition) : Prop :=
-  t.previousConstitutionVacancyUsesOriginalOrUpdatedPartyList ∧
-  t.dissolvedPartySeatsReallocatedToRemainingParties ∧
-  t.existingPartyMayChangeNameAtAnyTime ∧
-  t.lossOrRetentionAct22Of2002Repealed ∧
-  t.municipalStructuresLegislationReferencesSchedule6B
-
 /-- Schedule lineage: the Tenth Amendment inserted a new national/provincial
 Schedule 6A, amended and renumbered the municipal Schedule 6A as 6B; the
 former was repealed by the Fourteenth Amendment and the latter by the
@@ -1719,7 +1712,6 @@ structure TenthAmendmentScheduleLineage where
   municipalSchedule6AItem9DeletedByTenth : Prop
   municipalSchedule6ARenumberedAs6BByTenth : Prop
   municipalSchedule6BRepealedByFifteenth : Prop
-  fourteenthAndFifteenthRepealsEffective17April2009 : Prop
   currentConstitutionHasNoOperativeSchedule6AOr6B : Prop
 
 def TenthAmendmentScheduleLineage.valid
@@ -1729,7 +1721,6 @@ def TenthAmendmentScheduleLineage.valid
   l.municipalSchedule6AItem9DeletedByTenth ∧
   l.municipalSchedule6ARenumberedAs6BByTenth ∧
   l.municipalSchedule6BRepealedByFifteenth ∧
-  l.fourteenthAndFifteenthRepealsEffective17April2009 ∧
   l.currentConstitutionHasNoOperativeSchedule6AOr6B
 
 theorem tenth_amendment_initial_window_has_no_ten_percent_threshold
@@ -1740,9 +1731,8 @@ theorem tenth_amendment_initial_window_has_no_ten_percent_threshold
 theorem tenth_amendment_schedule_lineage_is_historical
     (l : TenthAmendmentScheduleLineage) (h : l.valid) :
     l.nationalProvincialSchedule6ARepealedByFourteenth ∧
-    l.municipalSchedule6BRepealedByFifteenth ∧
-    l.fourteenthAndFifteenthRepealsEffective17April2009 :=
-  ⟨h.2.1, h.2.2.2.2.1, h.2.2.2.2.2.1⟩
+    l.municipalSchedule6BRepealedByFifteenth :=
+  ⟨h.2.1, h.2.2.2.2.1⟩
 
 /-- Section 62(4): five independent cessation grounds. The two party
 grounds retain recall as a conjunct; absence retains the Council-rules
