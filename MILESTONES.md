@@ -5946,3 +5946,12 @@ Sections 179 and 180 have been added to the clause audit, proof validator, canon
 ## 27 December 2026 — Chapter 9 formalisation checkpoint
 
 Sections 181, 182 and 184 have been provisionally formalised with clause-specific proof sets; Section 183 remains a modelled unnumbered provision. Chapter 9 is 30 MODELLED / 54 PARTIAL, and the global semantic register is 1,384 MODELLED / 236 PARTIAL / 80 UNASSESSED. Section 185 is next. External Acts and instruments remain out of scope.
+
+
+## 28 December 2026 — formalisation scope and schedule completion
+
+- All fourteen constitutional chapter audits classify 1,579 numbered clauses as MODELLED; canonical semantic inventory 1,620 MODELLED / 0 PARTIAL / 80 UNASSESSED across 1,700 clause/text records.
+- All fourteen schedule/annexure source units are MODELLED. Schedule 1 now has a concrete witness for the exact 3:2, 1:5, 1:15 and 1:3 flag geometry and all textual colour/orientation constraints.
+- Section 179 and Section 180 are closed at clause level. The 101 amendment-effect records are linked to the eighteen enacted constitutional Amendment Acts.
+- Amendment-source and CI scope now exclude separate commencement instruments, ordinary Acts, court decisions, notices and errata. Commencement remains unresolved where the Amendment Act text itself does not determine it.
+- Next milestone: exact-head CI, then exhaustive amendment-to-Lean concordance and unnumbered-source audit.
