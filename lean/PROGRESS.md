@@ -179,3 +179,10 @@ Exact-head workflow 10499 passed all 33 build jobs on commit `dd1db768508ca9be64
 
 - Removed the final Section 84/85 functionary-boundary requirement from the Chapter 5 validator. Section 85's proof gate now checks its own text: vesting in the President, exercise with Cabinet, five executive-function classes, implementation duty and its local constitutional/statutory exception.
 - This corrects the validator itself rather than retaining a judicially sourced theorem as a prerequisite for constitutional formalisation. Exact-head workflow [10533](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52267325072) is running on commit `6ff0314a0f86fb309fcb70c927b85f59634972e6`.
+
+
+## 28 December 2026 — Section 118 constitutional-only audit correction
+
+- Removed the Doctors for Life meaningful-opportunity overlay and stale openness-structure reference from all six Section 118 audit records. The audit and validator now require the Constitution's own facilitation duty, open-business/public-sitting rules, reasonable access/security measures and the express committee-exclusion condition.
+- This preserves all six Section 118 clause records as MODELLED while removing judicially added tests from the constitutional source-to-model acceptance criteria.
+- Exact-head workflow [10536](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52267658643) is running on commit `ecce86189d3eb7b3586c17f7545e8c6009472828`.
