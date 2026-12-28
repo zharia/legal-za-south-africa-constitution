@@ -244,7 +244,7 @@ twelve-language catalogue; it cannot silently admit or omit a language. -/
 structure Section29ConstitutionalLanguageEntitlement
     (Person Institution : Type) where
   entitlement :
-    Rights.Section29UniversalPublicEducationLanguageEntitlement
+    Section29UniversalPublicEducationLanguageEntitlement
       Person Institution OfficialLanguage
   officialLanguagePredicateMatchesAmendedList :
     ∀ language : OfficialLanguage,
@@ -271,7 +271,7 @@ theorem section29_constitutional_language_choice_right_for_listed_language
       scope.entitlement.languageEducationReasonablyPracticable institution language) :
     scope.entitlement.hasRightToReceiveEducationInChosenOfficialLanguage
       person institution language :=
-  Rights.section29_2_everyone_has_language_choice_right_when_reasonably_practicable
+  section29_2_everyone_has_language_choice_right_when_reasonably_practicable
     scope.entitlement person institution language
     ((scope.officialLanguagePredicateMatchesAmendedList language).2 hListed)
     hPublic hChoice hPracticable
