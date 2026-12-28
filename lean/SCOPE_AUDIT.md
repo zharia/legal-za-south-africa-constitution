@@ -2,46 +2,42 @@
 
 **Audit date:** 28 December 2026  
 **Repository:** `zharia/legal-za-south-africa-constitution`  
-**Result:** scope non-conformance found; formalisation completion is suspended pending remediation.
+**Result:** active model substantially narrowed; completion remains suspended pending final source/validator audit and exact-head CI.
 
 ## Controlling boundary
 
-The only admissible source content is:
+Only the Constitution of the Republic of South Africa, 1996, and the provisions of enacted constitutional Amendment Acts that alter it may supply model content or proof premises. References to external law or instruments in constitutional text remain opaque textual dependencies. No ordinary legislation, separate commencement instrument, regulation, proclamation, notice, erratum, court judgment, case-law doctrine, policy, administrative practice or external commentary may be imported.
 
-1. The Constitution of the Republic of South Africa, 1996, including its Preamble, chapters, operative and unnumbered text, schedules, annexures and transitional provisions.
-2. The provisions of enacted constitutional Amendment Acts that alter that Constitution.
+## Corrective work completed
 
-No ordinary legislation, separate commencement instrument, regulation, proclamation, notice, erratum, court judgment, case-law doctrine, policy, administrative practice or external legal commentary may supply a model premise or an acceptance criterion. If the Constitution or an amending Act refers to external law, that reference is retained as an opaque textual dependency only.
+| Area | Correction |
+|---|---|
+| Eighteenth Amendment commencement | Removed the external commencement-evidence model from `SouthAfricaConstitution.lean`. The enacted section 6 replacement payload remains; commencement is unresolved. |
+| Bill of Rights Section 8 | Removed the isolated Pridwin judgment-derived overlay. The constitutional horizontal-application text remains represented without that judgment. |
+| Bill of Rights Section 9 | Replaced Van Heerden, Harksen, National Coalition, Mahlangu, Daniels, Pillay, Equality Act and King-derived tests with a text-only model of subsections (1)–(5). Listed grounds, direct/indirect modes, separate State/person routes, the listed-ground presumption and the national-legislation command are represented. Fairness and qualification of unlisted grounds remain explicit inputs. |
+| Bill of Rights Section 38 | Removed the Fose-derived necessity/tailoring test and named judicial remedy catalogue. The model now represents only the constitutional standing trigger and the open-textured appropriate-relief power, including declaration of rights. |
+| Chapter 2 audit | Reconciled Section 9 clause rows and section-level review record to the text-only model. Removed obsolete case-law declaration references. |
+| Theorem dependency guard | Removed the retired Section 9 case-law wrapper checks and replaced them with text-only Section 9 and Section 38 proof anchors. |
+| Detailed rights and interpretation modules | Moved `Rights/Detailed.lean` and `Interpretation.lean` out of the active Lean module tree into `archive/excluded-legal-research/`; their contents are preserved as disabled historical artefacts. |
+| External research registers | Moved case-law, interpretation, current-law, commencement-instrument, judicial-overlay, health-consent, Interim-Constitution, section 7 doctrinal/matrix and Chapter 14 authority artefacts into `archive/excluded-legal-research/`. They are no longer active Lean modules or ontology inputs. |
+| Ontology and CI | Removed mappings and required-path checks for the excluded external-law artefacts. Added the current scope audit, handoff and Golden Path as active governance records. |
 
-## Findings
+## Historical records and counters
 
-The previous completion ledger's statement that external law and case law were excluded did not accurately describe all repository content.
-
-| Location | Finding | Treatment required |
-|---|---|---|
-| `lean/SouthAfricaConstitution.lean` | The Eighteenth Amendment section 6 model included dated evidence and a legal dispute derived from a separate commencement instrument and an external index. | Removed in commit `8800c6de249efb4368904fecba13a84fe7dd7478`; the amendment's enacted replacement text remains, and commencement is left unresolved. |
-| `lean/SouthAfricaConstitution/Rights.lean` | The Bill of Rights module included an independent-school duty overlay derived from a Constitutional Court judgment. | Removed in commit `09103648923489a4f3d4c49d4c013dc5e005a124`. |
-| `lean/SouthAfricaConstitution/Rights.lean` | Other judgment-derived Section 9 tests remain, including Harksen, Van Heerden, National Coalition, Mahlangu, Daniels, Pillay and King overlays. These are not constitutional text and cannot remain in the constitutional model. | Outstanding: isolate/remove the judgment-derived code and all dependent model claims; retain only what can be derived from constitutional text itself. |
-| `lean/SouthAfricaConstitution/Rights/Detailed.lean` | Contains models derived from ordinary statutes and subordinate research instruments, including health-consent, data-protection and professional-registration regimes. | Outstanding: remove from the active constitutional model and its validation/mapping path. Preserve constitutional wording as text; do not formalise the external regimes. |
-| `lean/scripts/check-ontology.py` and ontology mappings | The ontology validator requires out-of-scope registers and mappings, including case-law and current-law audit artefacts. | Outstanding: narrow the ontology and validator to constitutional concepts, source records, amendment lineage, coverage and proof dependencies only. |
-| `lean/README.md` | Contains obsolete partial-schedule and current-law claims, plus detailed external-statute, proclamation and case-law research. | Replaced with the current constitutional-only scope/status guide. |
-| Historical research registers | Case-law, current-law and external authority records remain in the repository. | They must be clearly excluded from the active formalisation and must not be CI inputs, ontology requirements, model premises or completion gates. |
-
-## Verification status
-
-The source-scope cleanup changes were made directly on `master`. The Lean workflow triggered for commit `09103648923489a4f3d4c49d4c013dc5e005a124` is being checked. A successful build would verify only the changes made so far; it would not close the outstanding Section 9 and detailed-rights scope breaches.
+The earlier 1,579 numbered-clause / zero-PARTIAL count is retained only as a historical inventory. It is not a completion claim. The Chapter 2 audit still requires a full review to ensure every remaining MODELLED row is supported by the Constitution or enacted amendment text alone. No external statute, case law or separate instrument may be used to fill a gap.
 
 ## Remaining acceptance gates
 
-Completion cannot be declared until all of the following are true:
+1. Audit every active Lean module and every proof premise for external statute, judgment, regulation, proclamation or other-instrument content. Constitutional cross-references may remain opaque; the referenced contents may not be imported.
+2. Confirm that the archived disabled modules and research registers are absent from the root import graph, ontology mapping requirements and CI.
+3. Reconcile every clause audit and review ledger that formerly relied on archived artefacts. Downgrade coverage where no source-only model remains.
+4. Regenerate clause coverage and reports from the reconciled audit records.
+5. Run exact-head Lean CI and confirm all proof, source, amendment, coverage and ontology validators pass without weakening any guard.
 
-1. Every active Lean declaration is traceable to the Constitution or an enacted constitutional Amendment Act provision.
-2. Judgment-derived propositions and external statutory/regulatory regimes are absent from the active Lean dependency graph.
-3. The ontology, CI workflow, validators, README and coverage ledgers no longer require or rely on external legal materials.
-4. All numbered constitutional clauses, unnumbered operative text, schedules and annexures have source-to-model coverage that does not rely on out-of-scope premises.
-5. Amendment lineage and unresolved commencement states remain faithful to the enacted amendment text; no separate commencement instrument is consulted.
-6. The exact-head CI workflow passes without weakening or bypassing any proof or source guard.
+## Verification history
 
-## Stop rule
+- The initial source-removal build exposed a malformed Eighteenth Amendment block; it was repaired with a source-only section 6 change-set.
+- A subsequent build compiled all 33 Lean targets but failed the clause-review validator because the Section 8 ledger still named the removed Pridwin declarations; that ledger was corrected.
+- The first source-only Section 9 rewrite exposed dependent legacy structures in the subsection-architecture block; a text-only Section 9 person-route structure was restored. The current exact-head workflow is being checked.
 
-Do not relabel the repository complete merely because it compiles or because historical coverage counters show zero PARTIAL records. Scope purity is a prerequisite to completion. If a constitutional condition cannot be established from the constitutional text and enacted amendment text alone, retain it as an opaque dependency or an explicit unresolved item.
+**Completion remains suspended until all gates above pass.**
