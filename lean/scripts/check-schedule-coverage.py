@@ -175,8 +175,24 @@ def main() -> None:
         source_lines = source.read_text(encoding="utf-8").splitlines()
         if start_line != end_line or start_line < 1 or start_line > len(source_lines) or not source_lines[start_line - 1].lstrip().startswith("*"):
             fail(f"Schedule 4/5 item {item} does not point to one source list item")
-        if audit["coverage_class"] != "PARTIAL" or audit["legal_currency_status"] != "NOT_A_CURRENT_LAW_AUDIT":
-            fail(f"Schedule 4/5 item {item} overstates its status")
+        if audit["coverage_class"] != "MODELLED" or audit["legal_currency_status"] != "NOT_A_CURRENT_LAW_AUDIT":
+            fail(f"Schedule 4/5 item {item} must be modelled at exact catalogue scope")
+        required_by_group = {
+            "4.A": {"schedule4_partA_has_thirtyThree_areas", "schedule4_partA_catalogue_contains_every_area", "schedule4_partA_catalogue_is_duplicate_free"},
+            "4.B": {"schedule4_partB_has_fifteen_areas", "schedule4_partB_catalogue_contains_every_area", "schedule4_partB_catalogue_is_duplicate_free"},
+            "5.A": {"schedule5_partA_has_twelve_areas", "schedule5_partA_catalogue_contains_every_area", "schedule5_partA_catalogue_is_duplicate_free"},
+            "5.B": {"schedule5_partB_has_twentyThree_areas", "schedule5_partB_catalogue_contains_every_area", "schedule5_partB_catalogue_is_duplicate_free", "schedule5_partB_is_local_government_within_provincial_framework"},
+        }
+        declarations = set(audit["lean_declarations"].split("; "))
+        required = required_by_group[group] | {
+            "schedule45_catalogue_cardinalities_are_exact",
+            "schedule45_all_four_catalogues_are_duplicate_free",
+            "schedule45_scope_requires_positive_description_and_no_exclusion",
+            "schedule45_express_exclusion_defeats_listed_scope",
+            "schedule45_express_boundary_catalogue_is_complete",
+        }
+        if not required.issubset(declarations):
+            fail(f"Schedule 4/5 item {item} lacks exhaustive catalogue and qualification proofs")
         for declaration in audit["lean_declarations"].split("; "):
             if declaration not in schedules_source:
                 fail(f"Schedule 4/5 item {item} references a missing Lean declaration: {declaration}")
@@ -328,8 +344,8 @@ def main() -> None:
             if row["semantic_status"] != "MODELLED" or row["model_mapping_status"] != "CLAUSE_AUDIT_MODELLED":
                 fail("Schedule 3 must be MODELLED with its thirteen-item clause audit linked")
         elif row["source_file"] in {"en/schedule-4.md", "en/schedule-5.md"}:
-            if row["semantic_status"] != "PARTIAL" or row["model_mapping_status"] != "CLAUSE_AUDIT_PARTIAL":
-                fail(f"{row['source_file']} must remain PARTIAL with its functional-area audit linked")
+            if row["semantic_status"] != "MODELLED" or row["model_mapping_status"] != "CLAUSE_AUDIT_MODELLED":
+                fail(f"{row['source_file']} must be MODELLED with its exhaustive catalogue audit linked")
         elif row["source_file"] == "en/schedule-6.md":
             if row["semantic_status"] != "PARTIAL" or row["model_mapping_status"] != "TARGETED_HISTORICAL_MODEL":
                 fail("Schedule 6 must remain PARTIAL with its item-level historical model audit linked")
@@ -365,7 +381,7 @@ def main() -> None:
     print(
         f"Validated {len(rows)} schedule/annexure source files "
         f"({schedule_count} schedules, {annexure_count} annexures); "
-        "Schedules 1 and 2 have six MODELLED items each; Schedule 1A has nine MODELLED map-reference groups; Schedule 3 has thirteen MODELLED items; Schedules 4 and 5 retain 48 and 35 PARTIAL catalogue entries. All fourteen schedule and annexure source files have bounded audits. Schedule 6 has twenty-eight MODELLED items and no PARTIAL item-level entries, with no UNASSESSED item-level entries; Schedules 6A/6B are lifecycle-only because their substantive text is absent."
+        "Schedules 1 and 2 have six MODELLED items each; Schedule 1A has nine MODELLED map-reference groups; Schedule 3 has thirteen MODELLED items; Schedules 4 and 5 have 48 and 35 MODELLED catalogue entries respectively. All fourteen schedule and annexure source files have bounded audits. Schedule 6 has twenty-eight MODELLED items and no PARTIAL item-level entries, with no UNASSESSED item-level entries; Schedules 6A/6B are lifecycle-only because their substantive text is absent."
     )
 
 
