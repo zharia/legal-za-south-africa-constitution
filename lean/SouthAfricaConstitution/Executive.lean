@@ -2867,7 +2867,7 @@ theorem section83_promotion_of_republic_advancement_is_independent :
     Section83UnityAndAdvancementDuties.valid,
     section83_omits_republic_advancement_duty_countermodel]
 
-/-- Section 83 is modelled from its enacted constitutional text alone.
+/- Section 83 is modelled from its enacted constitutional text alone.
 No judgment-derived interpretation is imported. -/
 
 /-- The detailed Section 83 role projects exactly to the earlier office
