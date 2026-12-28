@@ -37,6 +37,8 @@ def main() -> None:
     }
     counts: dict[str, int] = {}
     for row in rows:
+        if "CASE_LAW_REGISTER" in row["model_reference"] or "ZACC" in row["model_reference"]:
+            raise SystemExit(f"{row['record_id']} contains an out-of-scope case-law reference")
         if row["record_kind"] not in allowed_record_kinds:
             raise SystemExit(
                 f"{row['record_id']} has invalid record_kind {row['record_kind']!r}"
