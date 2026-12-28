@@ -16,7 +16,7 @@
 
 ---
 
-> **Formalisation continuation:** the current state, verified baseline, ordered remaining work and explicit next task are maintained in the [workstream handoff](lean/WORKSTREAM_HANDOFF.md), the authoritative restart point. Chapters 6–10 are closed at numbered-clause level; Chapter 8 has 124/124, Chapter 9 has 84/84 and Chapter 10 has 63/63 MODELLED. Chapter 11 now has 36/72 MODELLED, through Section 203. Verified semantic totals: 1,537 MODELLED / 83 PARTIAL / 80 UNASSESSED across 1,700 records. Section 205 is next. Scope is confined to the Constitution and the provisions of its enacted constitutional amendments that alter it; every other Act, instrument, case, commentary and external source is excluded.
+> **Formalisation continuation:** the current state, verified baseline, ordered remaining work and explicit next task are maintained in the [workstream handoff](lean/WORKSTREAM_HANDOFF.md), the authoritative restart point. Chapters 6–10 are closed at numbered-clause level; Chapter 8 has 124/124, Chapter 9 has 84/84 and Chapter 10 has 63/63 MODELLED. Chapter 11 is now 72/72 MODELLED across Sections 198–210. Verified semantic totals: 1,573 MODELLED / 47 PARTIAL / 80 UNASSESSED across 1,700 records. The remaining numbered partial records are confined to Chapters 1, 2 and 4; Section 6(5) is next. Scope is confined to the Constitution and the provisions of its enacted constitutional amendments that alter it; every other Act, instrument, case, commentary and external source is excluded.
 
 ## Welcome
 
@@ -41,8 +41,8 @@ The latest exact-head Lean workflow [10245](https://github.com/zharia/legal-za-s
 - **Chapter 8:** 124/124 numbered clauses MODELLED; Sections 165–180 closed, including the Section 179 prosecuting authority and Section 180 residual legislative competence.
 - **Chapter 9:** 84/84 numbered clauses MODELLED; Sections 183, 189, 191 and 192 remain separately reconciled as unnumbered operative text.
 - **Chapter 10:** 63/63 numbered clauses MODELLED across Sections 195–197.
-- **Global semantic inventory:** 1,516 MODELLED / 104 PARTIAL / 80 UNASSESSED across 1,700 records.
-- **Numbered clause inventory:** 1,496 MODELLED / 83 PARTIAL across 1,579 numbered records.
+- **Global semantic inventory:** 1,573 MODELLED / 47 PARTIAL / 80 UNASSESSED across 1,700 records.
+- **Numbered clause inventory:** 1,532 MODELLED / 47 PARTIAL across 1,579 numbered records.
 - **Amendment replay:** 101 recorded effects across all eighteen enacted constitutional amendment Acts. Full provision-by-provision amendment-to-final-text concordance remains open.
 - **Next numbered source unit:** Sections 195–197 are closed at numbered-clause level; Section 200 is next. Schedules, annexures, remaining provisions and amendment-to-provision concordance remain open.
 
@@ -162,7 +162,7 @@ The current inventory records:
 
 - **243** section-level coverage records;
 - **1,700** clause/text records in the canonical source inventory;
-- **1,579** numbered clauses, currently **1,292 MODELLED** and **328 PARTIAL**;
+- **1,579** numbered clauses, currently **1,532 MODELLED** and **47 PARTIAL**;
 - **80 UNASSESSED** records in the semantic inventory;
 - **124** raw unnumbered source spans, including three that overlap numbered audit spans; and
 - **101** recorded amendment effects across eighteen enacted constitutional amendment Acts.
@@ -281,7 +281,10 @@ The active task is confined to constitutional text and enacted constitutional am
 **Current formalisation note:** Sections 179–180 are closed at clause level. Section 179's eighteen records cover the NPA's structure, NDPP appointment and powers, DPP qualifications and jurisdiction, independence, policy/directive duties, discretionary intervention/review, consultation and representations, final ministerial responsibility and the residual legislative reservation. Section 180's four records preserve the residual competence gate and its three permissive examples. Both passed exact-head workflow 10202.
 
 
-**Formalisation progress:** Chapter 9 Sections 181–194 have 84/84 numbered records MODELLED, with clause-specific proof sets. Chapter 10 Sections 195–197 have 63/63 numbered records MODELLED. The global inventory is provisionally 1,501 MODELLED / 119 PARTIAL / 80 UNASSESSED. The formalisation scope remains the Constitution and enacted constitutional amendments only.
+**Formalisation progress:** Chapter 9 Sections 181–194 have 84/84 numbered records MODELLED, with clause-specific proof sets. Chapter 10 Sections 195–197 have 63/63 numbered records MODELLED. The global inventory is 1,573 MODELLED / 47 PARTIAL / 80 UNASSESSED. The formalisation scope remains the Constitution and enacted constitutional amendments only.
 
 
 **Latest work:** Section 205 now has clause-specific source proofs for all three numbered clauses. The model retains conditional local-sphere functioning, the distinct national-legislation requirements, and the exact four constitutional police-service objects. Exact-head CI is pending. Scope remains the Constitution and enacted constitutional amendments only.
+
+
+**Current formalisation baseline (28 December 2026):** Chapter 11 Sections 198–210 is closed at clause level: 72/72 MODELLED, 0 PARTIAL. Sections 179–180 and Chapters 9, 10, 12, 13 and 14 are also closed at their numbered-clause audit scope. Global semantic inventory: 1,573 MODELLED / 47 PARTIAL / 80 UNASSESSED across 1,700 records; numbered clauses: 1,532 MODELLED / 47 PARTIAL across 1,579. Remaining numbered PARTIAL records are confined to Chapters 1, 2 and 4. Next work begins with Section 6(5), then proceeds through the remaining constitutional source gaps in Sections 37 and Chapter 4. Scope remains exclusively the Constitution and enacted constitutional amendments.
