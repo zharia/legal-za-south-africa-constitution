@@ -1137,7 +1137,8 @@ theorem schedule3_national_assembly_nomination_uses_two_members
     n.signedByTwoNationalAssemblyMembers ∧
       n.nationalAssemblySignatoriesAreMembers := by
   rcases h with ⟨_, hRoute, _⟩
-  simpa [Schedule3NominationFormalities.signatureRouteValid, hForum] using hRoute
+  simp [Schedule3NominationFormalities.signatureRouteValid, hForum] at hRoute ⊢
+  exact hRoute
 
 theorem schedule3_ncop_nomination_uses_two_delegations
     (n : Schedule3NominationFormalities) (h : n.valid)
@@ -1145,7 +1146,8 @@ theorem schedule3_ncop_nomination_uses_two_delegations
     n.signedOnBehalfOfTwoProvincialDelegations ∧
       n.ncopSignatoriesAuthorisedByProvincialDelegations := by
   rcases h with ⟨_, hRoute, _⟩
-  simpa [Schedule3NominationFormalities.signatureRouteValid, hForum] using hRoute
+  simp [Schedule3NominationFormalities.signatureRouteValid, hForum] at hRoute ⊢
+  exact hRoute
 
 theorem schedule3_provincial_nomination_uses_two_members
     (n : Schedule3NominationFormalities) (h : n.valid)
@@ -1153,7 +1155,8 @@ theorem schedule3_provincial_nomination_uses_two_members
     n.signedByTwoRelevantProvincialLegislatureMembers ∧
       n.provincialLegislatureSignatoriesAreMembers := by
   rcases h with ⟨_, hRoute, _⟩
-  simpa [Schedule3NominationFormalities.signatureRouteValid, hForum] using hRoute
+  simp [Schedule3NominationFormalities.signatureRouteValid, hForum] at hRoute ⊢
+  exact hRoute
 
 theorem schedule3_nomination_call_and_announcement_without_debate
     (n : ElectionNomination) (h : n.valid) :
