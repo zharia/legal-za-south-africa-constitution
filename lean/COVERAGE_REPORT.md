@@ -12,8 +12,8 @@ This report covers only the Constitution of the Republic of South Africa, 1996, 
 | Inventory | Current result |
 |---|---:|
 | Numbered constitutional clauses | 1,579 |
-| Numbered clauses MODELLED | 1,397 |
-| Numbered clauses PARTIAL | 182 |
+| Numbered clauses MODELLED | 1,404 |
+| Numbered clauses PARTIAL | 175 |
 | Clause/text records MODELLED | 1,438 |
 | Clause/text records PARTIAL | 182 |
 | Clause/text records UNASSESSED | 80 |
@@ -25,35 +25,35 @@ This report covers only the Constitution of the Republic of South Africa, 1996, 
 | Schedules | 10/10 covered |
 | Annexures | 4/4 covered |
 
-The 80 UNASSESSED records are non-operative amendment/commencement annotations, one structural caption and one superseded placeholder. They are not missing operative constitutional provisions.
+The 80 UNASSESSED records are non-operative amendment/commencement annotations, one structural caption and one superseded placeholder. They are not missing operative constitutional provisions. The 34 MODELLED and 7 PARTIAL unnumbered text records are separately counted above.
 
 ## Numbered clause status by chapter
 
 | Chapter | MODELLED | PARTIAL |
 |---|---:|---:|
-| 1 — Founding Provisions | 24 | 0 |
-| 2 — Bill of Rights | 57 | 182 |
-| 3 — Co-operative Government | 22 | 0 |
-| 4 — Parliament | 320 | 0 |
-| 5 — The President and National Executive | 97 | 0 |
-| 6 — Provinces | 288 | 0 |
-| 7 — Local Government | 103 | 0 |
-| 8 — Courts and Administration of Justice | 124 | 0 |
-| 9 — State Institutions Supporting Constitutional Democracy | 84 | 0 |
-| 10 — Public Administration | 63 | 0 |
-| 11 — Security Services | 72 | 0 |
-| 12 — Traditional Leaders | 7 | 0 |
-| 13 — Finance | 112 | 0 |
-| 14 — General Provisions | 24 | 0 |
-| **Total** | **1,397** | **182** |
+| Chapter 1 — Founding Provisions | 24 | 0 |
+| Chapter 2 — Bill of Rights | 64 | 175 |
+| Chapter 3 — Co-operative Government | 22 | 0 |
+| Chapter 4 — Parliament | 320 | 0 |
+| Chapter 5 — The President and National Executive | 97 | 0 |
+| Chapter 6 — Provinces | 288 | 0 |
+| Chapter 7 — Local Government | 103 | 0 |
+| Chapter 8 — Courts and Administration of Justice | 124 | 0 |
+| Chapter 9 — State Institutions Supporting Constitutional Democracy | 84 | 0 |
+| Chapter 10 — Public Administration | 63 | 0 |
+| Chapter 11 — Security Services | 72 | 0 |
+| Chapter 12 — Traditional Leaders | 7 | 0 |
+| Chapter 13 — Finance | 112 | 0 |
+| Chapter 14 — General Provisions | 24 | 0 |
+| **Total** | **1,404** | **175** |
 
-All 182 PARTIAL numbered clauses are in Bill of Rights sections 12–35. The former detailed-rights module combined constitutional provisions with ordinary statutory/regulatory material and judgment-derived overlays; it has been moved to the excluded archive. The corresponding clauses are not accepted as complete until rebuilt from constitutional text and enacted constitutional amendments alone.
+All 175 numbered PARTIAL clauses are in Bill of Rights sections 12–35. The former detailed-rights module combined constitutional provisions with ordinary statutory/regulatory material and judgment-derived overlays; it has been quarantined. The corresponding clauses are not accepted as complete until rebuilt from constitutional text and enacted constitutional amendments alone.
 
 Sections 7–11 and 36–39 retain source-bounded models. Section 9 represents subsections (1)–(5) directly from the constitutional text, leaving fairness and unlisted-ground qualification as open inputs. Section 38 models the five standing categories and the Constitution's open-textured appropriate-relief power without importing judicial remedial tests.
 
 ## Amendment lineage and source residuals
 
-- The amendment replay records 101 ordered effects across eighteen enacted constitutional Amendment Acts.
+- The amendment replay records 101 ordered effects across 18 enacted constitutional Amendment Acts.
 - Every replay anchor resolves within the fourteen canonical constitutional modules.
 - Four commencement records are established by Amendment Act text. Ninety-seven commencement dates remain unresolved where the Amendment Act text does not establish them. No separate commencement instrument is consulted.
 - Six pinned English source-heading defects remain explicitly registered.
@@ -71,7 +71,7 @@ The ontology and validation path have been narrowed to constitutional source rec
 
 Completion is not certified. It requires:
 
-1. Re-formalising the 182 PARTIAL clauses in sections 12–35 from constitutional text and enacted constitutional amendments alone.
+1. Re-formalising the 175 numbered PARTIAL clauses in sections 12–35 and the 7 PARTIAL unnumbered text spans from constitutional text and enacted constitutional amendments alone.
 2. Completing a declaration-by-declaration review of every remaining active Lean module and proof premise.
 3. Regenerating clause/provision coverage from the reconciled source audits.
 4. Passing exact-head Lean CI, including source, amendment, coverage, ontology and scope validators.
