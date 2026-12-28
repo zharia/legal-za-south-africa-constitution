@@ -4188,6 +4188,15 @@ theorem section9_three_and_four_have_distinct_prohibition_routes :
       Section9ProhibitionRoute.subsection .personRoute := by
   decide
 
+/-- A person-route rule supplies a person-to-person discrimination
+claim for the two actors named by the constitutional prohibition. -/
+structure Section9FourPersonRule (Person : Type) where
+  claimBetween : Person → Person → Section9FourPersonClaim Person
+  claimPartiesMatch :
+    ∀ discriminator target,
+      (claimBetween discriminator target).discriminator = discriminator ∧
+      (claimBetween discriminator target).target = target
+
 /-- The subsection (4) prohibition and its national-legislation command
 are independent components: the former is a person-indexed prohibition;
 the latter is an enactment obligation and is not conditional on a
