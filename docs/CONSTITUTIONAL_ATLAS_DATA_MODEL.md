@@ -53,3 +53,10 @@ The 14×14 matrix is computed from accepted textual-reference edges only. Matrix
 The generator's check mode compares the committed bundle byte-for-byte with a fresh deterministic build. The test suite checks section inventory, exact source spans, source hashes, relationship endpoints and evidence-line fidelity, amendment coverage, unresolved-date preservation, and matrix reconciliation.
 
 Schema changes require a schema version increment, a documented migration, updated fixtures, and a corresponding update to the user guide and CI validators.
+
+
+## Defined-term occurrence record
+
+The generator extracts the quoted terms followed by “means” or “includes” in Constitution section 239. For each term, it records the definition source line and finds exact, case-insensitive phrase occurrences in other constitutional sections. Each occurrence stores its target section, source path, one-based line, exact line text, zero-based character span, source blob SHA, and a reference to the definition evidence.
+
+The initial pinned corpus yields three definitions and 193 exact occurrences. This is a lexical occurrence index only: it does not assert that a term has the same legal meaning in every context, resolve contextual qualifications, or infer legal consequences. The graph displays these separately from explicit section references, and the user may toggle them off. Matrix and chord aggregates remain limited to explicit section references.
