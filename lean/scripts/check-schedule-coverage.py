@@ -273,27 +273,86 @@ def main() -> None:
 
     schedule6ab_audit = ROOT / "lean" / "SCHEDULE6AB_CLAUSE_AUDIT.tsv"
     with schedule6ab_audit.open(encoding="utf-8", newline="") as handle:
-        audit_reader = csv.DictReader(handle, delimiter="\t")
-        if audit_reader.fieldnames != expected_audit_columns:
-            fail("unexpected repealed Schedule 6A/6B audit header")
+        audit_reader = csv.DictReader(handle, delimiter="\\t")
+        schedule6ab_columns = [
+            "clause_path", "source_file", "source_line_start", "source_line_end",
+            "amendment_replay_record", "coverage_class", "lean_declarations",
+            "operative_rule_assessment", "unresolved_gap", "legal_currency_status",
+        ]
+        if audit_reader.fieldnames != schedule6ab_columns:
+            fail("unexpected historical Schedule 6A/6B item-audit header")
         schedule6ab_rows = list(audit_reader)
-    if len(schedule6ab_rows) != 2:
-        fail("repealed Schedule 6A/6B audit must contain exactly two lifecycle records")
-    for letter, source_file, constructor in [
-        ("6A", "en/schedule-6a.md", "formerSchedule6AInsertedByTenthAmendmentAndRepealedByFourteenth"),
-        ("6B", "en/schedule-6b.md", "formerSchedule6BRenumberedAndRepealedByFifteenth"),
-    ]:
-        audit = next((row for row in schedule6ab_rows if row["clause_path"] == f"{letter}.lifecycle"), None)
-        source = (ROOT / source_file).read_text(encoding="utf-8").splitlines()
-        if audit is None or audit["source_file"] != source_file or (int(audit["source_line_start"]), int(audit["source_line_end"])) != (5, len(source)):
-            fail(f"repealed Schedule {letter} lifecycle source span is incorrect")
-        if audit["coverage_class"] != "PARTIAL" or audit["legal_currency_status"] != "HISTORICAL_REPEALED_SOURCE":
-            fail(f"repealed Schedule {letter} overstates its status")
+    expected_6ab_spans = {
+        "6A.1": ("en/schedule-6a.md", 14, 16),
+        "6A.2": ("en/schedule-6a.md", 18, 20),
+        "6A.3": ("en/schedule-6a.md", 22, 24),
+        "6A.4": ("en/schedule-6a.md", 26, 28),
+        "6A.5": ("en/schedule-6a.md", 30, 32),
+        "6A.6": ("en/schedule-6a.md", 34, 36),
+        "6B.1": ("en/schedule-6b.md", 14, 16),
+        "6B.2": ("en/schedule-6b.md", 18, 20),
+        "6B.3": ("en/schedule-6b.md", 22, 24),
+        "6B.4": ("en/schedule-6b.md", 26, 28),
+        "6B.5": ("en/schedule-6b.md", 30, 32),
+        "6B.6": ("en/schedule-6b.md", 34, 36),
+        "6B.7": ("en/schedule-6b.md", 38, 40),
+        "6B.8": ("en/schedule-6b.md", 42, 44),
+        "6B.9.deleted": ("en/schedule-6b.md", 46, 48),
+    }
+    lifecycle = {
+        "6A.lifecycle": ("en/schedule-6a.md", 5, 8, "formerSchedule6AInsertedByTenthAmendmentAndRepealedByFourteenth"),
+        "6B.lifecycle": ("en/schedule-6b.md", 5, 8, "formerSchedule6BRenumberedAndRepealedByFifteenth"),
+    }
+    if len(schedule6ab_rows) != 17 or {row["clause_path"] for row in schedule6ab_rows} != set(expected_6ab_spans) | set(lifecycle):
+        fail("historical Schedule 6A/6B audit must cover six Schedule 6A items, eight Schedule 6B items, the deleted municipal item 9 and both lifecycle records")
+    local_government_source = (ROOT / "lean" / "SouthAfricaConstitution" / "LocalGovernment.lean").read_text(encoding="utf-8")
+    parliament_source = (ROOT / "lean" / "SouthAfricaConstitution" / "Parliament.lean").read_text(encoding="utf-8")
+    amendment_replay_source = (ROOT / "lean" / "AMENDMENT_REPLAY.tsv").read_text(encoding="utf-8").splitlines()
+    replay_ids = {line.split("\\t", 1)[0] for line in amendment_replay_source[1:] if line.strip()}
+    for clause, (source_file, start_line, end_line) in expected_6ab_spans.items():
+        audit = next(row for row in schedule6ab_rows if row["clause_path"] == clause)
+        if audit["source_file"] != source_file or (int(audit["source_line_start"]), int(audit["source_line_end"])) != (start_line, end_line):
+            fail(f"historical schedule item {clause} has an incorrect source span")
+        if audit["coverage_class"] != "MODELLED" or audit["legal_currency_status"] != "HISTORICAL_REPEALED_SOURCE":
+            fail(f"historical schedule item {clause} must be MODELLED as historical constitutional text")
+        if not set(audit["amendment_replay_record"].split("; ")).issubset(replay_ids):
+            fail(f"historical schedule item {clause} references an unknown constitutional amendment replay record")
+        declarations = audit["lean_declarations"].split("; ")
+        for declaration in declarations:
+            if not any(declaration in source for source in (schedules_source, local_government_source, parliament_source)):
+                fail(f"historical schedule item {clause} references a missing Lean declaration: {declaration}")
+    required_6ab = {
+        "6A.1": {"TenthAmendmentLegislature", "tenth_amendment_schedule6a_legislature_definition_is_exhaustive"},
+        "6A.2": {"TenthAmendmentPartyChangeRetention.valid", "tenth_amendment_party_change_requires_ten_percent"},
+        "6A.3": {"TenthAmendmentPartyReorganisation.valid", "tenth_amendment_merger_is_not_subject_to_ten_percent_threshold"},
+        "6A.4": {"TenthAmendmentOrdinaryWindowAndSafeguards.valid"},
+        "6A.5": {"TenthAmendmentPostWindowReconstitution.valid"},
+        "6A.6": {"TenthAmendmentInitialTransition.valid", "tenth_amendment_initial_window_has_no_ten_percent_threshold"},
+        "6B.1": {"EighthAmendmentCouncilMembershipLoss.valid"},
+        "6B.2": {"EighthAmendmentCouncilPartyChange.valid", "eighth_amendment_party_change_requires_ten_percent"},
+        "6B.3": {"EighthAmendmentCouncilPartyReorganisation.valid", "eighth_amendment_party_reorganisation_requires_ten_percent"},
+        "6B.4": {"EighthAmendmentCouncilWindow.valid"},
+        "6B.5": {"EighthAmendmentCouncilPostWindowTransition.valid"},
+        "6B.6": {"EighthAmendmentCouncilPostWindowTransition.valid"},
+        "6B.7": {"EighthAmendmentInitialTransitionText.valid", "eighth_amendment_initial_transition_preserves_item7_text"},
+        "6B.8": {"EighthAmendmentHistoricalVacancyRule.valid"},
+        "6B.9.deleted": {"EighthAmendmentScheduleAmendmentRoute.valid", "TenthAmendmentScheduleLineage.valid", "tenth_amendment_schedule_lineage_is_historical"},
+    }
+    for clause, required in required_6ab.items():
+        audit = next(row for row in schedule6ab_rows if row["clause_path"] == clause)
+        if not required.issubset(set(audit["lean_declarations"].split("; "))):
+            fail(f"historical schedule item {clause} lacks its constitutional rule proof set")
+    for clause, (source_file, start_line, end_line, constructor) in lifecycle.items():
+        audit = next(row for row in schedule6ab_rows if row["clause_path"] == clause)
+        if audit["source_file"] != source_file or (int(audit["source_line_start"]), int(audit["source_line_end"])) != (start_line, end_line):
+            fail(f"historical Schedule {clause} lifecycle source span is incorrect")
+        if audit["coverage_class"] != "MODELLED" or audit["legal_currency_status"] != "HISTORICAL_REPEALED_SOURCE":
+            fail(f"historical Schedule {clause} lifecycle must be MODELLED")
         for declaration in audit["lean_declarations"].split("; "):
             if declaration not in schedules_source:
-                fail(f"repealed Schedule {letter} references a missing Lean declaration: {declaration}")
+                fail(f"historical Schedule {clause} references a missing lifecycle declaration: {declaration}")
         if constructor not in audit["lean_declarations"]:
-            fail(f"repealed Schedule {letter} lifecycle constructor is not linked")
+            fail(f"historical Schedule {clause} lifecycle constructor is not linked")
 
     schedule7_audit = ROOT / "lean" / "SCHEDULE7_CLAUSE_AUDIT.tsv"
     with schedule7_audit.open(encoding="utf-8", newline="") as handle:
@@ -385,8 +444,8 @@ def main() -> None:
             if row["semantic_status"] != "MODELLED" or row["model_mapping_status"] != "CLAUSE_AUDIT_MODELLED":
                 fail("Schedule 7 must be MODELLED at exact constitutional catalogue scope")
         elif row["source_file"] in {"en/schedule-6a.md", "en/schedule-6b.md"}:
-            if row["semantic_status"] != "PARTIAL" or row["model_mapping_status"] != "TARGETED_HISTORICAL_MODEL":
-                fail(f"{row['source_file']} must remain PARTIAL with its repeal lifecycle audit linked")
+            if row["semantic_status"] != "MODELLED" or row["model_mapping_status"] != "CLAUSE_AUDIT_MODELLED":
+                fail(f"{row['source_file']} must be MODELLED with its historical item-level audit linked")
         elif row["semantic_status"] != "UNASSESSED":
             fail(
                 f"line {line}: schedule-level semantic status must remain UNASSESSED "
@@ -407,7 +466,7 @@ def main() -> None:
     print(
         f"Validated {len(rows)} schedule/annexure source files "
         f"({schedule_count} schedules, {annexure_count} annexures); "
-        "Schedules 1 and 2 have six MODELLED items each; Schedule 1A has nine MODELLED map-reference groups; Schedule 3 has thirteen MODELLED items; Schedules 4 and 5 have 48 and 35 MODELLED catalogue entries respectively. All fourteen schedule and annexure source files have bounded audits. Schedule 6 has 28 MODELLED items and Annexures A–D have four MODELLED integrated text models; Schedules 6A/6B are lifecycle-only because their substantive text is absent."
+        "Schedules 1 and 2 have six MODELLED items each; Schedule 1A has nine MODELLED map-reference groups; Schedule 3 has thirteen MODELLED items; Schedules 4 and 5 have 48 and 35 MODELLED catalogue entries respectively. All fourteen schedule and annexure source files have bounded audits. Schedule 6 has 28 MODELLED items and Annexures A–D have four MODELLED integrated text models; Schedules 6A/6B have six and eight item-level historical constitutional models respectively, plus the Tenth Amendment's deletion of original municipal item 9 and separate lifecycle proofs."
     )
 
 
