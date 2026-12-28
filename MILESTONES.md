@@ -5955,3 +5955,22 @@ Sections 181, 182 and 184 have been provisionally formalised with clause-specifi
 - Section 179 and Section 180 are closed at clause level. The 101 amendment-effect records are linked to the eighteen enacted constitutional Amendment Acts.
 - Amendment-source and CI scope now exclude separate commencement instruments, ordinary Acts, court decisions, notices and errata. Commencement remains unresolved where the Amendment Act text itself does not determine it.
 - Next milestone: exact-head CI, then exhaustive amendment-to-Lean concordance and unnumbered-source audit.
+
+
+## 28 December 2026 — exact-head completion verification (superseding checkpoint)
+
+Exact-head Lean workflow [10544](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52268546497) passed on `master`, commit `9392909cd963240d6163d4382d39e13a0a1bbd0e`. The workflow's `head_sha` is identical to the current master commit. All 33 build jobs succeeded.
+
+The completed source-to-model inventory is:
+
+- 1,579/1,579 numbered constitutional clauses MODELLED; zero PARTIAL, across all fourteen chapters.
+- All ten schedules and four annexures have bounded source-to-model coverage.
+- All eighteen enacted constitutional Amendment Act sources and all 101 source-to-Lean amendment-effect records validate.
+- All 124 unnumbered source spans are classified; all 243 canonical section records and the 1,700-record clause/text inventory validate.
+- The canonical semantic inventory is 1,620 MODELLED / 0 PARTIAL / 80 UNASSESSED. The 80 are non-operative amendment/commencement annotations, one structural caption and one superseded placeholder—not missing operative constitutional provisions.
+- The amendment replay contains four commencement records established by Amendment Act text and 97 commencement dates that the Amendment Act texts do not establish. Those dates remain unresolved; no separate commencement instrument is consulted.
+- Six pinned English source-heading defects remain explicitly registered. Canonical section identity and clause coverage remain intact; source text is not silently rewritten.
+
+**Completion boundary:** this closes formalisation of the Constitution's operative clause content, schedules, annexures and enacted constitutional amendment effects at source-to-model level. It does not claim factual implementation, legal currency beyond the pinned constitutional sources, or case-specific application. The separate 108-cell Section 7(2) contextual duty-assessment matrix remains an application/evidence work queue, not a missing constitutional clause: all 108 contextual applicability/discharge outcomes remain unassessed and are not prerequisites for this source-to-model completion gate.
+
+Scope is confined to the Constitution and its eighteen enacted constitutional Amendment Acts. Ordinary Acts, separate commencement instruments, regulations, proclamations/notices, case law, policies and administrative practice are excluded. No future work should expand into those sources to resolve the expressly recorded limitations.
