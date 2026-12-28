@@ -63,7 +63,7 @@ def main() -> None:
     actual_ids = [row["instrument_id"] for row in replay]
     if actual_ids != EXPECTED_IDS:
         fail(f"expected the ordered {len(EXPECTED_IDS)} constitutional amendment effects")
-    lean_sources = "\n".join(p.read_text(encoding="utf-8") for p in (ROOT / "SouthAfricaConstitution").glob("*.lean"))
+    lean_sources = "\n".join(p.read_text(encoding="utf-8") for p in (ROOT / "SouthAfricaConstitution").rglob("*.lean"))
     lean_sources += "\n" + (ROOT / "SouthAfricaConstitution.lean").read_text(encoding="utf-8")
     for row in replay:
         act_id = row["instrument_id"].split("-")[0]
