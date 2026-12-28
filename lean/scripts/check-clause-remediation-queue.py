@@ -44,7 +44,7 @@ def main() -> None:
     if not QUEUE.is_file():
         raise ValueError("missing CLAUSE_REMEDIATION_QUEUE.tsv")
     with QUEUE.open(encoding="utf-8", newline="") as stream:
-        reader = csv.DictReader(stream, delimiter="\\t")
+        reader = csv.DictReader(stream, delimiter="\t")
         if reader.fieldnames is None or not REQUIRED.issubset(reader.fieldnames):
             raise ValueError("queue schema is incomplete")
         rows = list(reader)
