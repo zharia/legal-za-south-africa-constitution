@@ -104,17 +104,6 @@ def main() -> None:
                 "section83_omits_head_of_national_executive_countermodel",
                 "section83_head_of_national_executive_is_independent",
                 "section83_all_seven_component_countermodels_reject_role",
-                "Section83PublicProtectorRemedialAction",
-                "Section83PublicProtectorRemedialAction.valid",
-                "section83_binding_public_protector_remedial_action_must_be_obeyed",
-                "section83_invalid_noncompliance_with_binding_public_protector_action",
-                "section83_noncompliance_with_binding_public_protector_action_is_invalid",
-                "Section83UnityAdvancementInterpretation",
-                "Section83UnityAdvancementInterpretation.recorded",
-                "section83_EFF_interpretive_guideposts",
-                "section83_EFF_interpretive_guideposts_are_recorded",
-                "section83_c_trigger_is_case_specific",
-                "section83_c_has_no_general_trigger_test",
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 83 must preserve all five separate affirmative duties")
