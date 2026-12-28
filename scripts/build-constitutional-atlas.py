@@ -89,9 +89,43 @@ def build() -> dict:
         source_text = source_bytes.decode("utf-8")
         source_lines = source_text.split("\n")
         source_cache[source_path] = (source_lines, git_blob_sha(source_bytes))
-        ordered = sorted(chapter["sections"], key=lambda item: int(item["line"]))
+        def section_order(item: dict) -> tuple[int, str]:
+            number_match = re.match(r"^(\d+)([A-Z]?)$", str(item["number"]), re.IGNORECASE)
+            if not number_match:
+                raise ValueError(f"Invalid canonical section number: {item['number']}")
+            return int(number_match.group(1)), number_match.group(2).upper()
 
-        for index, section in enumerate(ordered):
+        def normalized_heading(value: str) -> str:
+            value = re.sub(r"^\s*#{1,6}\s*", "", value.strip())
+            value = re.sub(r"^\d{1,3}[A-Z]?(?:\.\s*|\s+)", "", value, flags=re.IGNORECASE)
+            value = re.sub(r"[*_]", "", value)
+            value = re.sub(r"\s+", " ", value)
+            return re.sub(r"[^a-z0-9]+", " ", value.lower()).strip()
+
+        ordered = sorted(chapter["sections"], key=section_order)
+        headings = [
+            (line_number, normalized_heading(line))
+            for line_number, line in enumerate(source_lines, start=1)
+            if re.match(r"^\s*#{1,6}\s+", line)
+        ]
+        resolved: list[tuple[dict, int]] = []
+        previous_heading_line = 0
+        for section in ordered:
+            title_key = normalized_heading(section["title"])
+            candidates = [
+                line_number for line_number, heading_key in headings
+                if line_number > previous_heading_line and heading_key == title_key
+            ]
+            if not candidates:
+                raise ValueError(
+                    f"Cannot resolve a unique in-order source heading for section "
+                    f"{section['number']} ({section['title']}) in {source_path}"
+                )
+            start = candidates[0]
+            resolved.append((section, start))
+            previous_heading_line = start
+
+        for index, (section, start) in enumerate(resolved):
             number = str(section["number"])
             coverage_row = coverage.get(number)
             if coverage_row is None and number == "230A":
@@ -99,8 +133,7 @@ def build() -> dict:
             if coverage_row is None:
                 raise ValueError(f"Canonical section {number} has no coverage mapping")
 
-            start = int(section["line"])
-            end = int(ordered[index + 1]["line"]) - 1 if index + 1 < len(ordered) else len(source_lines)
+            end = resolved[index + 1][1] - 1 if index + 1 < len(resolved) else len(source_lines)
             lines, blob_sha = source_cache[source_path]
             section_id = f"section-{number.lower()}"
             section_records.append({
