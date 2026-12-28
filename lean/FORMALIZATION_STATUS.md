@@ -37,7 +37,7 @@ All fourteen chapter validators, schedule/annexure coverage, amendment source va
 
 - Lean workflow [10544](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52268546497) passed all 33 build jobs on commit `9392909cd963240d6163d4382d39e13a0a1bbd0e`.
 - After the README reconciliation, Lean workflow [10552](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52277675806) succeeded on commit `905945f9631dc435058d68e8ace639ff6b147e7f`.
-- Later commits reconciled documentation only; they did not change Lean declarations, source manifests, amendment effects or validator logic. No new workflow is claimed on those later exact heads.
+- The later Lean workflow [10559](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52278708832) also succeeded on commit `7d11ae22241d8c0ebf2f4da910550ca8e1eed363`. The seven commits after that verified head changed only `README.md` and Markdown documentation; no Lean source, source manifest, amendment replay or validator code changed.
 
 ## Scope
 
