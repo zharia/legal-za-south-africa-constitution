@@ -521,7 +521,7 @@ def schedule1_textual_flag_geometry : FlagGeometry where
 
 theorem schedule1_textual_flag_geometry_is_valid :
     schedule1_textual_flag_geometry.valid := by
-  norm_num [FlagGeometry.valid, schedule1_textual_flag_geometry]
+  decide
 
 theorem schedule1_textual_flag_geometry_has_exact_ratios :
     schedule1_textual_flag_geometry.lengthNumerator * 2 =
@@ -532,7 +532,7 @@ theorem schedule1_textual_flag_geometry_has_exact_ratios :
         schedule1_textual_flag_geometry.edgingWidthDenominator ∧
       schedule1_textual_flag_geometry.upperAndLowerBandHeightNumerator * 3 =
         schedule1_textual_flag_geometry.upperAndLowerBandHeightDenominator := by
-  norm_num [schedule1_textual_flag_geometry]
+  decide
 
 
 /-! ## Schedule 2: Oaths and solemn affirmations -/
