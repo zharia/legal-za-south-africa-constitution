@@ -3019,3 +3019,12 @@ All fourteen chapter audits classify 1,579 numbered clauses MODELLED; all fourte
 The amendment source manifest contains only the eighteen constitutional Amendment Act PDFs. The 101 replay effects cite only their own Amendment Act and link to Lean declarations. Separate commencement instruments, other Acts, case law and external legal materials are not used. Where the Amendment Act text does not establish commencement, the date remains unresolved. Active CI has been narrowed to constitutional text, Amendment Acts, Lean source links and generated coverage checks.
 
 **Next action:** verify the current exact-head CI. Then audit every one of the 101 amendment replay anchors against the actual imported Lean declarations and compare each replacement/deletion with the final constitutional text. Follow with a source-to-model audit of all 124 unnumbered text-register spans. Do not retrieve or formalise other legal sources.
+
+
+## 28 December 2026 — canonical root boundary and amendment-anchor audit
+
+- Section 29(2)'s text model is now in `Rights.lean`; the canonical root no longer imports `Rights.Detailed` or `Interpretation`.
+- The canonical root aggregates fourteen constitutional domain modules. The dependency map has been rewritten to exclude case-law and external-law proof chains.
+- The amendment validator scans only canonical root imports and checks identifier-token boundaries. All 101 replay rows have zero missing anchor tokens against the fourteen imported modules.
+- Ninety-seven commencement dates remain unresolved where the Amendment Act text itself does not establish them. No separate commencement instrument, ordinary Act or case-law source is used.
+- Exact-head CI is pending. Continue with historical Schedule 6A/6B reconstruction from the Eighth and Tenth constitutional Amendment Acts, then the unnumbered text-register audit.
