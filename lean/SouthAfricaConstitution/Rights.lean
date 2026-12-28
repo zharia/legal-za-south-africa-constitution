@@ -5741,3 +5741,24 @@ theorem section35_4_information_is_given_in_a_language_understood
     ∃ language, r.understandsLanguage p language ∧
       r.informationGivenInLanguage p language :=
   r.requiredInformationGivenInUnderstoodLanguage p h
+
+
+theorem section23_every_trade_union_has_three_rights
+    {P U O F : Type} (r : Section23LabourRelations P U O F) (u : U)
+    (h : r.isTradeUnion u) :
+    r.determineUnionAdministrationProgrammesActivities u ∧ r.organiseUnion u ∧
+    (∃ f, r.formOrJoinFederation u f) :=
+  r.everyTradeUnionHasThreeRights u h
+
+theorem section35_1_f_release_when_interests_of_justice_permit
+    {P C : Type} (r : Section35ArrestedPersonRights P C) (p : P)
+    (hArrested : r.arrestedForAllegedOffence p)
+    (hInterests : r.interestsOfJusticePermitRelease p) :
+    r.releasedSubjectToReasonableConditions p :=
+  r.releaseWhenInterestsOfJusticePermit p hArrested hInterests
+
+theorem section35_2_d_unlawful_detention_requires_release
+    {P C L V : Type} (r : Section35DetainedPersonRights P C L V) (p : P)
+    (hUnlawful : r.unlawfulDetention p) :
+    r.releaseRequiredForUnlawfulDetention p :=
+  r.unlawfulDetentionRequiresRelease p hUnlawful
