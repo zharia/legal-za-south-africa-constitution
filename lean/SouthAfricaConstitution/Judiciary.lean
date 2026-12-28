@@ -3121,7 +3121,7 @@ def section179_intervention_without_directive_breach :
   interventionOccurs := True
 
 theorem section179_intervention_without_directive_breach_is_invalid :
-    ¬ section179_intervention_without_directive_breach.valid := by
+    ¬ (section179_intervention_without_directive_breach).valid := by
   simp [ProsecutionDirectiveIntervention.valid,
     section179_intervention_without_directive_breach]
 
