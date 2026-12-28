@@ -152,3 +152,10 @@ Exact-head workflow 10499 passed all 33 build jobs on commit `dd1db768508ca9be64
 - Section 72(1)(b), section 72(1)(c) and section 72(2) remain represented through their express constitutional conditions: reasonable access/search regulation, appropriateness of refusal/removal, and justified committee exclusion. No case-law interpretation is imported as a constitutional premise.
 - The Section 231 review and audit likewise now contain only section 231's constitutional text and its own model; removed access-to-justice judicial overlay anchors are not required.
 - Exact-head Lean workflow [10522](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52265850292) is running on commit `0a8a3c02889724a4e6142d3a9cad8acf264e112b`. Await completion before treating the correction as verified.
+
+
+## 28 December 2026 — Sections 72 and 84 source-boundary corrections
+
+- Section 72(1)(a) is now restricted to the express constitutional duty to facilitate public involvement in Council and committee processes. Case-law-only meaningful-opportunity and information-sufficiency tests have been removed from its audit and validator requirements.
+- Section 84(1) is now represented as the President's powers and functions given by the Constitution and legislation; subsection (2)'s eleven listed responsibilities remain the explicit list. Removed the Chonco-derived auxiliary-power and pardon-doctrine overlays from the Section 84 audit and its acceptance gate. No implied general power or case-law-derived pardon conditions are treated as constitutional text.
+- The scope correction is source-boundary work, not a reduction in constitutional clause coverage. Current exact-head workflow [10526](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52266255192) is queued on commit `7525be18cf3d44b8519dfa86c97a6ed0504d01e7`; validation remains pending.
