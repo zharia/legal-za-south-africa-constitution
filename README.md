@@ -1,6 +1,6 @@
 # South Africa's Constitution, made explorable—and formally inspectable
 
-**Current formalisation position — 28 December 2026:** All 1,579 numbered clauses across Chapters 1–14 are MODELLED. The semantic inventory is 1,620 MODELLED / 0 PARTIAL / 80 UNASSESSED across 1,700 records. The 80 unassessed records are non-operative source annotations/caption/superseded placeholder, not unformalised operative clauses. All 124 unnumbered spans are classified (44 operative reconciliations, 78 amendment provenance annotations, one structural caption, one superseded placeholder). All ten schedules and four annexures have MODELLED source-to-model records. The amendment replay covers eighteen constitutional Amendment Acts and 101 effect records; all anchors resolve in the canonical root's fourteen modules. Ninety-seven commencement dates remain unresolved where the Amendment Act texts alone do not establish them. Exact-head Lean workflow [10538](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52268159352) passed all 33 build jobs on commit `67305d5d69d5a3f0147ae1588a378a12796a2367`. Scope is strictly the Constitution and its enacted amendments; separate commencement instruments, ordinary Acts, regulations, case law and policies are excluded.
+**Current formalisation position — 28 December 2026:** All 1,579 numbered clauses across Chapters 1–14 are MODELLED. The semantic inventory is 1,620 MODELLED / 0 PARTIAL / 80 UNASSESSED across 1,700 records. The 80 unassessed records are non-operative source annotations/caption/superseded placeholder, not unformalised operative clauses. All 124 unnumbered spans are classified (44 operative reconciliations, 78 amendment provenance annotations, one structural caption, one superseded placeholder). All ten schedules and four annexures have MODELLED source-to-model records. The amendment replay covers eighteen constitutional Amendment Acts and 101 effect records; all anchors resolve in the canonical root's fourteen modules. Ninety-seven commencement dates remain unresolved where the Amendment Act texts alone do not establish them. Exact-head Lean workflow [10544](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52268546497) passed all 33 build jobs on current `master` commit `9392909cd963240d6163d4382d39e13a0a1bbd0e`. Scope is strictly the Constitution and its enacted amendments; separate commencement instruments, ordinary Acts, regulations, case law and policies are excluded.
 
 <p align="center">
   <strong>The supreme law of the Republic, understood as both a human document and a system of rules.</strong>
@@ -314,3 +314,22 @@ Exact-head workflow 10499 passed all 33 build jobs on commit `dd1db768508ca9be64
 - Section 231, Sections 72, 84–85 and 118 audit/validator boundaries were reconciled to the Constitution's own wording; the Eighth Amendment Schedule 6A item 7 lineage is text-only and no longer depends on a court-order model.
 - Formalisation is complete at the constitutional clause and schedule/annexure source-to-model level. Remaining limitations are explicit rather than hidden: 97 commencement dates are unresolved within the permitted source boundary; six pinned English source-heading defects remain recorded; and 80 non-operative semantic annotations/caption/superseded-placeholder records remain UNASSESSED. These do not represent missing operative constitutional clauses.
 - Scope remains exclusively the Constitution and its eighteen enacted constitutional Amendment Acts. No ordinary Act, separate proclamation/notice, regulation, judicial decision, case law, policy or administrative practice was used to complete the model.
+
+
+## 28 December 2026 — exact-head completion verification (superseding checkpoint)
+
+Exact-head Lean workflow [10544](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52268546497) passed on `master`, commit `9392909cd963240d6163d4382d39e13a0a1bbd0e`. The workflow's `head_sha` is identical to the current master commit. All 33 build jobs succeeded.
+
+The completed source-to-model inventory is:
+
+- 1,579/1,579 numbered constitutional clauses MODELLED; zero PARTIAL, across all fourteen chapters.
+- All ten schedules and four annexures have bounded source-to-model coverage.
+- All eighteen enacted constitutional Amendment Act sources and all 101 source-to-Lean amendment-effect records validate.
+- All 124 unnumbered source spans are classified; all 243 canonical section records and the 1,700-record clause/text inventory validate.
+- The canonical semantic inventory is 1,620 MODELLED / 0 PARTIAL / 80 UNASSESSED. The 80 are non-operative amendment/commencement annotations, one structural caption and one superseded placeholder—not missing operative constitutional provisions.
+- The amendment replay contains four commencement records established by Amendment Act text and 97 commencement dates that the Amendment Act texts do not establish. Those dates remain unresolved; no separate commencement instrument is consulted.
+- Six pinned English source-heading defects remain explicitly registered. Canonical section identity and clause coverage remain intact; source text is not silently rewritten.
+
+**Completion boundary:** this closes formalisation of the Constitution's operative clause content, schedules, annexures and enacted constitutional amendment effects at source-to-model level. It does not claim factual implementation, legal currency beyond the pinned constitutional sources, or case-specific application. The separate 108-cell Section 7(2) contextual duty-assessment matrix remains an application/evidence work queue, not a missing constitutional clause: all 108 contextual applicability/discharge outcomes remain unassessed and are not prerequisites for this source-to-model completion gate.
+
+Scope is confined to the Constitution and its eighteen enacted constitutional Amendment Acts. Ordinary Acts, separate commencement instruments, regulations, proclamations/notices, case law, policies and administrative practice are excluded. No future work should expand into those sources to resolve the expressly recorded limitations.
