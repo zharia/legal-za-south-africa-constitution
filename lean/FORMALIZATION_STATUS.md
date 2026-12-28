@@ -1,71 +1,35 @@
 # Constitutional formalisation status
 
 **Date:** 28 December 2026  
-**Status:** complete at source-to-model level.  
+**Status:** INCOMPLETE — source-scope remediation in progress.  
 **Repository:** `zharia/legal-za-south-africa-constitution`
 
-The [Final Scope and Completion Ledger](FINAL_SCOPE_AND_COMPLETION_LEDGER.md) is the authoritative inventory, acceptance boundary and residual register. This file is a concise status entry point; it supersedes the earlier in-progress snapshots and task lists formerly recorded here.
+The previous completion declaration is suspended. The coverage ledger reported zero PARTIAL numbered clauses, but a deeper inspection found that parts of the Lean model and its supporting validators rely on case-law-derived propositions and ordinary statutory/regulatory regimes. Those are outside the authorised source boundary.
 
-## Completed source-to-model inventory
+## Exclusive source boundary
 
-| Source unit | Result |
-|---|---:|
-| Numbered clauses, Chapters 1–14 | 1,579 MODELLED; 0 PARTIAL |
-| Schedules | 10/10 covered |
-| Annexures | 4/4 covered |
-| Enacted constitutional Amendment Acts | 18/18 source-validated |
-| Amendment effects | 101/101 linked to Lean declarations |
-| Unnumbered constitutional source spans | 124/124 classified |
-| Canonical section records | 243 validated |
-| Canonical clause/text records | 1,700 validated |
-| Semantic inventory | 1,620 MODELLED / 0 PARTIAL / 80 UNASSESSED |
-| Numbered-clause remediation queue | 0 PARTIAL records |
+Only the Constitution of the Republic of South Africa, 1996, and the provisions of enacted constitutional Amendment Acts that alter it may supply model content or proof premises. References to external law or instruments appearing in constitutional text remain opaque. No ordinary Acts, regulations, proclamations, separate commencement instruments, notices, errata, judgments or case law may be imported.
 
-The 80 UNASSESSED semantic records are 78 non-operative amendment/provenance annotations, one structural caption and one superseded placeholder. They are not missing operative constitutional provisions. The 44 operative unnumbered spans have source-to-model reconciliations.
+## Corrective changes made
 
-All fourteen chapter validators, schedule/annexure coverage, amendment source validation, source baseline, import-boundary checks and reproducible coverage reporting passed at the verified source-model checkpoint.
+- Removed the Eighteenth Amendment commencement-evidence model that incorporated dates and propositions from a separate proclamation and external index. The enacted section 6 replacement payload remains; commencement remains unresolved. Commit: `8800c6de249efb4368904fecba13a84fe7dd7478`.
+- Removed the isolated Pridwin judgment-derived overlay from the active Rights module. Commit: `09103648923489a4f3d4c49d4c013dc5e005a124`.
+- Replaced the obsolete Lean README with a constitutional-only scope and status guide.
 
-## Amendment and source integrity
+## Confirmed outstanding scope breaches
 
-- The amendment replay contains 101 ordered effects across the eighteen enacted constitutional Amendment Acts.
-- Every replay anchor resolves within the fourteen canonical constitutional modules.
-- Four commencement records are established by Amendment Act text. Ninety-seven commencement dates remain unresolved because the Amendment Act texts do not establish them.
-- Six pinned English source-heading defects remain registered. The historical source is not silently rewritten.
-- Historical amendment states and deleted/repealed constitutional text remain distinct from the later constitutional state.
+1. `Rights.lean` still contains Section 9 propositions derived from judgments (including Harksen, Van Heerden, National Coalition, Mahlangu, Daniels, Pillay and King), with dependent claims later in the module.
+2. `Rights/Detailed.lean` contains ordinary-statutory and regulatory models, including research-consent, data-protection and professional-registration regimes.
+3. The ontology validator and mapping register require external case-law/current-law artefacts.
+4. Historical research registers and audit notes still present external authorities as part of the formalisation workflow.
+5. The old completion counters have not yet been regenerated after removal of out-of-scope model content. They must not be used as proof of completion.
 
-## Exact-head verification
+See [SCOPE_AUDIT.md](SCOPE_AUDIT.md) for file-level findings and the acceptance gates.
 
-- Lean workflow [10544](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52268546497) passed all 33 build jobs on commit `9392909cd963240d6163d4382d39e13a0a1bbd0e`.
-- After the README reconciliation, Lean workflow [10552](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52277675806) succeeded on commit `905945f9631dc435058d68e8ace639ff6b147e7f`.
-- The later Lean workflow [10559](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52278708832) also succeeded on commit `7d11ae22241d8c0ebf2f4da910550ca8e1eed363`. The seven commits after that verified head changed only `README.md` and Markdown documentation; no Lean source, source manifest, amendment replay or validator code changed.
+## Build verification
 
-## Scope
+The Lean workflow triggered by the scope-remediation commits is being checked at commit `09103648923489a4f3d4c49d4c013dc5e005a124`. Until the run completes successfully, no build-success claim is made. Even a successful build will not close the outstanding source-scope breaches listed above.
 
-The only source materials admitted to this formalisation are:
+## Completion criteria
 
-1. The Constitution of the Republic of South Africa, 1996, as represented by the pinned constitutional source corpus.
-2. The enacted constitutional Amendment Acts, but only their provisions that alter the Constitution.
-
-Ordinary Acts, subordinate legislation, regulations, proclamations, notices, errata, separate commencement instruments, case law, commentary, policies, administrative practice and factual-compliance inquiries are excluded. A reference to external law or an instrument in constitutional text remains an opaque textual dependency.
-
-## Residuals — deliberately unresolved
-
-1. **Commencement:** 97 dates not established by the Amendment Act texts. Do not consult separate commencement instruments.
-2. **Pinned headings:** six source-heading defects remain explicit in `SOURCE_BASELINE.md`; do not silently rewrite the pinned historical source.
-3. **Semantic metadata:** 80 non-operative annotation/structure/history records remain UNASSESSED. They are not unfinished operative clauses.
-4. **Section 7(2) contextual application:** the 108-cell contextual matrix is not a source-to-model completion gate. Do not import judicial doctrine or invent factual applicability/discharge outcomes.
-
-## Pinned source discrepancies
-
-Three text-to-amendment discrepancies remain recorded in `SOURCE_BASELINE.md`: section 6's pinned language list versus the Eighteenth Amendment substitution; section 169(2)'s pinned wording versus the Seventeenth Amendment replacement; and Schedule 3 Part B item 3's omission of the qualifying-new-party democratic exception supplied by the Fourteenth Amendment. The amendment payloads are represented separately in the lineage/model. These source-snapshot defects are not missing operative constitutional provisions, and the pinned historical source is not silently altered.
-
-## Permitted maintenance only
-
-No further clause expansion is queued. Future changes are restricted to:
-
-- demonstrable constitutional-source transcription corrections;
-- improvements to proofs of existing constitutional conditions, without inventing obligations;
-- amendment-lineage integrity; and
-- maintenance of source, coverage and amendment validators.
-
-See [WORKSTREAM_HANDOFF.md](WORKSTREAM_HANDOFF.md) and [GOLDEN_PATH.md](GOLDEN_PATH.md) before any future work.
+Completion requires a source-only model of the Constitution and its enacted amendments, a corresponding amendment-lineage record, complete source coverage, a validator/ontology/CI path that excludes external legal materials, and successful exact-head CI. A compiling build and zero-PARTIAL counter are insufficient if model premises derive from out-of-scope sources.
