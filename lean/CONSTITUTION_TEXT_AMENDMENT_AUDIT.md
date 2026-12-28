@@ -30,3 +30,8 @@ The thirteen remaining Section 37 records have been promoted to MODELLED with ex
 The active scope is the Constitution and the text of its eighteen enacted constitutional Amendment Acts only. All 1,579 numbered clauses are classified MODELLED; all 14 schedule/annexure units are covered; the amendment replay has 101 effect records. The 80 remaining unassessed semantic records are non-operative annotations/caption/superseded placeholder, not operative clauses. Ninety-seven commencement dates remain unresolved where the Amendment Act itself does not establish them.
 
 Removed judicial-overlay proof references from the Section 231 and Section 72 audits and aligned the Section 231 review log with the surviving constitutional model. Exact-head workflow 10514 is running on commit `f4913f4d4106442b0339a4d9472846573aa910c1`; success is not yet asserted. Remaining final audit: amendment payload concordance, imported-module premise review and boundary ledger.
+
+
+## 28 December 2026 — final formalisation verification
+
+Exact-head workflow 10538 passed all 33 build jobs on commit `67305d5d69d5a3f0147ae1588a378a12796a2367`. The clause and schedule/annexure formalisation is complete: 1,579 numbered clauses MODELLED; zero PARTIAL; all ten schedules and four annexures covered. Eighteen constitutional Amendment Act sources and 101 amendment effects passed source-to-Lean validation. Unresolved commencement dates and pinned source-heading defects remain explicit limitations; no separate legal instrument or judicial source is imported.
