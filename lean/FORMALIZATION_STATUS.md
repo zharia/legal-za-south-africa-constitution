@@ -21,7 +21,7 @@ Out of scope: every other Act, regulation, proclamation, notice, erratum, subord
 - All fourteen chapter audits and schedule audits are source-bounded. Chapter 8 is 124/124 MODELLED; Sections 179 and 180 are closed. The amendment replay contains 101 effect records across the eighteen enacted constitutional Amendment Acts.
 - The pinned source discrepancies remain explicit, including the Schedule 3 Part B item 3 omission, the section 6 language-list change and the section 169(2) replacement wording. The model does not silently rewrite the pinned corpus.
 - Amendment source records now contain only the eighteen Amendment Act PDFs. Where the Amendment Act text does not itself establish commencement, the date remains unresolved; separate proclamations, notices, errata, ordinary Acts and judicial decisions are not consulted.
-- Exact-head Lean workflow 10499 passed all 33 build jobs on commit `dd1db768508ca9be64784966fdb6d58924a433a5`; the strengthened amendment, unnumbered-text, schedule and remediation validators all passed.
+- Exact-head Lean workflow 10538 passed all 33 build jobs on commit `67305d5d69d5a3f0147ae1588a378a12796a2367`; the amendment, unnumbered-text, schedule and remediation validators all passed.
 - **Next task:** complete the semantic amendment-effect/source-payload concordance and imported-module premise audit, then publish the final boundary ledger. The six source-heading defects are listed in `SOURCE_BASELINE.md`; they do not represent missing operative clauses.
 
 ### 28 December 2026 — Sections 198–199 clause close-out (integration pending)
@@ -262,3 +262,8 @@ Exact-head workflow 10499 passed all 33 build jobs on commit `dd1db768508ca9be64
 ## 28 December 2026 — superseding close-out checkpoint
 
 The operative constitutional clause model is complete at inventory level: 1,579/1,579 numbered clauses MODELLED, zero PARTIAL; all ten schedules and four annexures are MODELLED. The 101 amendment replay effects are linked to the eighteen enacted constitutional Amendment Acts. The 80 UNASSESSED semantic records are non-operative annotations/caption/superseded placeholder. Remaining work is integrity verification of amendment payload concordance, imported-module premises and the final scope ledger—not additional clause modelling. The exact-head workflow 10514 on `f4913f4d4106442b0339a4d9472846573aa910c1` was triggered before the latest documentation commits and cannot verify those later commits.
+
+
+## 28 December 2026 — final verified position
+
+**Complete at constitutional clause and schedule/annexure formalisation level.** Exact-head workflow 10538 passed all 33 build jobs on commit `67305d5d69d5a3f0147ae1588a378a12796a2367`. All 1,579 numbered clauses are MODELLED, zero PARTIAL; all ten schedules and four annexures are MODELLED; all eighteen enacted constitutional Amendment Act sources and 101 amendment-effect records passed source-to-Lean validation. Semantic inventory: 1,620 MODELLED / 0 PARTIAL / 80 UNASSESSED, where the 80 are non-operative annotations/caption/superseded placeholder. The 97 commencement dates not established by the Amendment Act texts remain explicitly unresolved. Six pinned source-heading defects remain documented. No external legal sources were used.
