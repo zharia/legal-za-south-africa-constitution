@@ -5441,7 +5441,8 @@ structure Section35ArrestedPersonRights (Person Court : Type) where
     promptlyInformedOfConsequencesOfSilence p ∧
     notCompelledToMakeUsableConfessionOrAdmission p ∧
     (∃ c, broughtBeforeCourtWithin48HoursOrFirstCourtDayAfterExpiry p c) ∧
-    (∃ c, firstAppearanceChargedOrReasonGivenOrReleased p c)
+    (∃ c, firstAppearanceChargedOrReasonGivenOrReleased p c) ∧
+    (interestsOfJusticePermitRelease p → releasedSubjectToReasonableConditions p)
 
 theorem section35_1_every_arrested_person_has_six_right_groups
     {P C : Type} (r : Section35ArrestedPersonRights P C) (p : P)
@@ -5450,7 +5451,8 @@ theorem section35_1_every_arrested_person_has_six_right_groups
     r.promptlyInformedOfConsequencesOfSilence p ∧
     r.notCompelledToMakeUsableConfessionOrAdmission p ∧
     (∃ c, r.broughtBeforeCourtWithin48HoursOrFirstCourtDayAfterExpiry p c) ∧
-    (∃ c, r.firstAppearanceChargedOrReasonGivenOrReleased p c) :=
+    (∃ c, r.firstAppearanceChargedOrReasonGivenOrReleased p c) ∧
+    (r.interestsOfJusticePermitRelease p → r.releasedSubjectToReasonableConditions p) :=
   r.everyArrestedPersonHasAllSixRights p h
 
 /-- Section 35(2): the rights of every detained person, including a
