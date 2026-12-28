@@ -1991,7 +1991,7 @@ structure RepealedLaw where
   actNumber : Nat
   year : Nat
   title : String
-  deriving Repr
+  deriving DecidableEq, Repr
 
 def schedule7RepealedLaws : List RepealedLaw :=
   [ ⟨200, 1993, "Constitution of the Republic of South Africa, 1993"⟩
@@ -2016,6 +2016,63 @@ def schedule7ActIdentifiers : List (Nat × Nat) :=
 
 theorem schedule7_act_identifier_count :
     schedule7ActIdentifiers.length = 11 := by rfl
+
+
+/-- The constitutional Schedule 7 catalogue contains eleven distinct
+Act-number/year entries; this proof concerns the catalogue only and does
+not model the contents or legal operation of any listed enactment. -/
+theorem schedule7_repealed_laws_are_distinct :
+    schedule7RepealedLaws.Nodup := by decide
+
+theorem schedule7_act_identifiers_are_distinct :
+    schedule7ActIdentifiers.Nodup := by decide
+
+theorem schedule7_lists_constitution_200_1993 :
+    (200, 1993) ∈ schedule7ActIdentifiers := by decide
+
+theorem schedule7_lists_amendment_2_1994 :
+    (2, 1994) ∈ schedule7ActIdentifiers := by decide
+
+theorem schedule7_lists_amendment_3_1994 :
+    (3, 1994) ∈ schedule7ActIdentifiers := by decide
+
+theorem schedule7_lists_amendment_13_1994 :
+    (13, 1994) ∈ schedule7ActIdentifiers := by decide
+
+theorem schedule7_lists_amendment_14_1994 :
+    (14, 1994) ∈ schedule7ActIdentifiers := by decide
+
+theorem schedule7_lists_amendment_24_1994 :
+    (24, 1994) ∈ schedule7ActIdentifiers := by decide
+
+theorem schedule7_lists_amendment_29_1994 :
+    (29, 1994) ∈ schedule7ActIdentifiers := by decide
+
+theorem schedule7_lists_amendment_20_1995 :
+    (20, 1995) ∈ schedule7ActIdentifiers := by decide
+
+theorem schedule7_lists_amendment_44_1995 :
+    (44, 1995) ∈ schedule7ActIdentifiers := by decide
+
+theorem schedule7_lists_amendment_7_1996 :
+    (7, 1996) ∈ schedule7ActIdentifiers := by decide
+
+theorem schedule7_lists_amendment_26_1996 :
+    (26, 1996) ∈ schedule7ActIdentifiers := by decide
+
+theorem schedule7_titles_match_constitutional_catalogue :
+    schedule7RepealedLaws.map RepealedLaw.title =
+      [ "Constitution of the Republic of South Africa, 1993",
+        "Constitution of the Republic of South Africa Amendment Act, 1994",
+        "Constitution of the Republic of South Africa Second Amendment Act, 1994",
+        "Constitution of the Republic of South Africa Third Amendment Act, 1994",
+        "Constitution of the Republic of South Africa Fourth Amendment Act, 1994",
+        "Constitution of the Republic of South Africa Sixth Amendment Act, 1994",
+        "Constitution of the Republic of South Africa Fifth Amendment Act, 1994",
+        "Constitution of the Republic of South Africa Amendment Act, 1995",
+        "Constitution of the Republic of South Africa Second Amendment Act, 1995",
+        "Constitution of the Republic of South Africa Amendment Act, 1996",
+        "Constitution of the Republic of South Africa Third Amendment Act, 1996" ] := by rfl
 
 /-- Section 242: a Schedule 7 repeal is subject to the commencement rules
 in section 243 and the transitional qualifications in Schedule 6. -/
@@ -2106,39 +2163,6 @@ theorem section243_5_preserves_corresponding_old_provisions_before_1_january_199
     (hBefore : d.dateIsBeforeFirstJanuary1998) :
     d.corresponding1993ProvisionRemainsInForce :=
   h hBefore
-
-/-- Interpretation Act 33 of 1957, section 12(2), supplies general repeal
-savings unless a contrary intention appears. Its application to a
-particular Schedule 7 repeal remains an explicit legal premise. -/
-structure GeneralRepealSavings where
-  interpretationActSection12Applies : Prop
-  noContraryIntentionAppears : Prop
-  previousOperationAndThingsDoneUnaffected : Prop
-  accruedRightsPrivilegesObligationsAndLiabilitiesUnaffected : Prop
-  penaltiesForfeituresAndPunishmentsUnaffected : Prop
-  investigationsProceedingsAndRemediesMayContinue : Prop
-  noRevivalOfAnythingNotInForceAtRepeal : Prop
-
-def GeneralRepealSavings.valid
-    (s : GeneralRepealSavings) : Prop :=
-  (s.interpretationActSection12Applies ∧ s.noContraryIntentionAppears) →
-    s.previousOperationAndThingsDoneUnaffected ∧
-    s.accruedRightsPrivilegesObligationsAndLiabilitiesUnaffected ∧
-    s.penaltiesForfeituresAndPunishmentsUnaffected ∧
-    s.investigationsProceedingsAndRemediesMayContinue ∧
-    s.noRevivalOfAnythingNotInForceAtRepeal
-
-theorem interpretation_act_section12_repeal_savings_are_conditional
-    (s : GeneralRepealSavings) (h : s.valid)
-    (hApplies : s.interpretationActSection12Applies)
-    (hNoContraryIntention : s.noContraryIntentionAppears) :
-    s.previousOperationAndThingsDoneUnaffected ∧
-    s.accruedRightsPrivilegesObligationsAndLiabilitiesUnaffected ∧
-    s.penaltiesForfeituresAndPunishmentsUnaffected ∧
-    s.investigationsProceedingsAndRemediesMayContinue ∧
-    s.noRevivalOfAnythingNotInForceAtRepeal :=
-  h ⟨hApplies, hNoContraryIntention⟩
-
 
 /-! ### Schedule 6: selected operative transitional rules -/
 
