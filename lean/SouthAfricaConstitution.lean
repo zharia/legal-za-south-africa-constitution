@@ -385,55 +385,13 @@ theorem south_african_sign_language_is_official :
 
 /-! ## Eighteenth Amendment: official-language change-set
 
-The Eighteenth Amendment Act 3 of 2023 changes only section 6(1) and
-section 6(5)(a). Its commencement evidence is modelled separately because
-the corrected proclamation records a March signature date but was published
-in the Gazette in June 2026, while the Justice Acts index records the former
-as the commencement date.
+The amendment's enacted replacement payload is modelled here. Its commencement
+condition is not resolved in this constitutional text model: the Amendment
+Act itself makes commencement dependent on a separate instrument, whose
+contents are outside this formalisation's source boundary.
 -/
 
 /-- The two substantive section 6 changes made by the Eighteenth Amendment. -/
-structure EighteenthAmendmentSection6ChangeSet where
-  section6OneIncludesSouthAfricanSignLanguage : Prop
-  section6OneListsTwelveOfficialLanguages : Prop
-  section6FiveAUsesAllOfficialLanguagesAndKhoiNamaSan : Prop
-  formerSeparateSignLanguageLimbRemoved : Prop
-
-def EighteenthAmendmentSection6ChangeSet.valid
-    (a : EighteenthAmendmentSection6ChangeSet) : Prop :=
-  a.section6OneIncludesSouthAfricanSignLanguage ∧
-  a.section6OneListsTwelveOfficialLanguages ∧
-  a.section6FiveAUsesAllOfficialLanguagesAndKhoiNamaSan ∧
-  a.formerSeparateSignLanguageLimbRemoved
-
-/-- Positive witness for the Eighteenth Amendment's complete Section 6
-change-set: South African Sign Language joins the twelve-language catalogue,
-the development duty covers all official languages and the Khoi/Nama/San
-languages, and the former separate sign-language limb is removed. -/
-def eighteenth_amendment_section6_effects : EighteenthAmendmentSection6ChangeSet where
-  section6OneIncludesSouthAfricanSignLanguage := True
-  section6OneListsTwelveOfficialLanguages := True
-  section6FiveAUsesAllOfficialLanguagesAndKhoiNamaSan := True
-  formerSeparateSignLanguageLimbRemoved := True
-
-theorem eighteenth_amendment_section6_effects_are_valid :
-    eighteenth_amendment_section6_effects.valid := by
-  simp [EighteenthAmendmentSection6ChangeSet.valid,
-    eighteenth_amendment_section6_effects]
-
-theorem eighteenth_amendment_removes_former_separate_sign_language_limb :
-    eighteenth_amendment_section6_effects.formerSeparateSignLanguageLimbRemoved :=
-  (eighteenth_amendment_section6_effects_are_valid).2.2.2
-
-/-- The amendment's two substantive changes are separately exposed. -/
-theorem eighteenth_amendment_section6_change_set
-    (a : EighteenthAmendmentSection6ChangeSet)
-    (h : a.valid) :
-    a.section6OneIncludesSouthAfricanSignLanguage ∧
-    a.section6OneListsTwelveOfficialLanguages ∧
-    a.section6FiveAUsesAllOfficialLanguagesAndKhoiNamaSan ∧
-    a.formerSeparateSignLanguageLimbRemoved := h
-
 /-- Dated primary-source evidence relevant to commencement. The date fields
 are YYYYMMDD. This record deliberately preserves both official dates rather
 than silently choosing between the signature date and Gazette publication. -/
