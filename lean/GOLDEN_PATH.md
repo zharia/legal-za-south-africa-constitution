@@ -26,7 +26,7 @@ Do not claim completion on the strength of compilation or historical coverage co
 
 ## Current coverage stop condition
 
-The current audit records 175 numbered PARTIAL clauses plus 7 PARTIAL unnumbered text spans in Bill of Rights sections 12–35. These cannot be upgraded by re-importing the archived detailed-rights module or external law. Each must be rebuilt from constitutional text and enacted constitutional amendment provisions alone. The 1,438/182/80 clause/text counts are the current inventory; they do not constitute completion.
+The current audit records 129 numbered PARTIAL clauses and zero PARTIAL standalone unnumbered text spans in Bill of Rights sections 12–35. These cannot be upgraded by re-importing the archived detailed-rights module or external law. Each must be rebuilt from constitutional text and enacted constitutional amendment provisions alone. The 1,491/129/80 clause/text counts are the current inventory; they do not constitute completion.
 
 
-The remediation work is tracked explicitly in `CLAUSE_REMEDIATION_QUEUE.tsv` (175 numbered clauses) and `UNNUMBERED_TEXT_REMEDIATION_QUEUE.tsv` (7 unnumbered text spans). Their exact-parity validators are part of the active CI workflow; no PARTIAL clause or text span may disappear from the queue without a source-traceable completion record.
+The remediation work is tracked explicitly in `CLAUSE_REMEDIATION_QUEUE.tsv` (129 numbered clauses) and `UNNUMBERED_TEXT_REMEDIATION_QUEUE.tsv` (0 remaining partial unnumbered text spans). Their exact-parity validators are part of the active CI workflow; no PARTIAL clause or text span may disappear from the queue without a source-traceable completion record.
