@@ -3010,3 +3010,12 @@ Chapter 2: 239 MODELLED / 0 PARTIAL. Global semantic inventory: 1,594 MODELLED /
 Section 179 is provisionally closed at all eighteen numbered audit records; Section 180 remains closed at four of four. Schedule 7 is provisionally closed at catalogue scope: eleven entries, exact Act identifiers, distinctness and exact title order. Its audit is limited to what the Constitution itself lists and its internal relationship with sections 242–243 and Schedule 6. The previously included Interpretation Act savings model was removed as out of scope.
 
 Schedule 3 proof corrections are committed; exact-head CI remains pending. The next active source unit is the historical Schedule 6A/6B material inserted by the Eighth and Tenth constitutional amendments. The consolidated source files currently preserve only lifecycle annotations, so recover and formalise the constitutional amendment text itself, bind it to the existing historical Lean models, and preserve the separate municipal and national/provincial lineages. No ordinary Acts, regulations, proclamations, notices, case law or external legal instruments are to be researched or modelled.
+
+
+## 28 December 2026 — current restart point after scope reset
+
+All fourteen chapter audits classify 1,579 numbered clauses MODELLED; all fourteen schedule/annexure sources are MODELLED. Canonical semantic inventory remains 1,620 MODELLED / 0 PARTIAL / 80 UNASSESSED across 1,700 clause/text records. Section 179 and Section 180 are closed. Schedule 1 now has a concrete valid flag-geometry witness for every textual ratio, colour and orientation condition.
+
+The amendment source manifest contains only the eighteen constitutional Amendment Act PDFs. The 101 replay effects cite only their own Amendment Act and link to Lean declarations. Separate commencement instruments, other Acts, case law and external legal materials are not used. Where the Amendment Act text does not establish commencement, the date remains unresolved. Active CI has been narrowed to constitutional text, Amendment Acts, Lean source links and generated coverage checks.
+
+**Next action:** verify the current exact-head CI. Then audit every one of the 101 amendment replay anchors against the actual imported Lean declarations and compare each replacement/deletion with the final constitutional text. Follow with a source-to-model audit of all 124 unnumbered text-register spans. Do not retrieve or formalise other legal sources.
