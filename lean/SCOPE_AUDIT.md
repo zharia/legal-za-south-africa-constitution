@@ -25,7 +25,7 @@ Only the Constitution of the Republic of South Africa, 1996, and the provisions 
 
 ## Historical records and counters
 
-The earlier 1,579 numbered-clause / zero-PARTIAL count is retained only as a historical inventory. It is not a completion claim. The Chapter 2 and Chapter 5 audits still require a full review to ensure every remaining MODELLED row is supported by the Constitution or enacted amendment text alone. No external statute, case law or separate instrument may be used to fill a gap.
+The earlier 1,579 numbered-clause / zero-PARTIAL count is retained only as a historical inventory. It is not a completion claim. The Chapter 2 audit still has 175 numbered PARTIAL clauses; seven standalone unnumbered Bill of Rights spans have now been reconciled to active source-only models, and U123 (the Section 24(1) lead-in) is linked to the model but remains counted within its numbered clause's PARTIAL status pending clause-row reconciliation. Chapter 2's remaining MODELLED rows and the Chapter 5 audit remain subject to source-only proof review. No external statute, case law or separate instrument may be used to fill a gap.
 
 ## Remaining acceptance gates
 
