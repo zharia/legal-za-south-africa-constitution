@@ -5040,12 +5040,12 @@ structure Section25PropertyProtection (Property Event : Type) where
   deprivation : Event → Property → Prop
   expropriation : Event → Property → Prop
   lawOfGeneralApplication : Event → Prop
-  arbitraryDeprivation : Event → Property → Prop
+  lawPermitsArbitraryDeprivation : Event → Property → Prop
   publicPurposeOrPublicInterest : Event → Property → Prop
   compensationProvided : Event → Property → Prop
   compensationAmountTimeAndMannerAgreedOrCourtDetermined : Event → Property → Prop
   noDeprivationOutsideGeneralLaw : ∀ e p, deprivation e p → lawOfGeneralApplication e
-  noArbitraryDeprivation : ∀ e p, ¬ arbitraryDeprivation e p
+  noLawPermitsArbitraryDeprivation : ∀ e p, ¬ lawPermitsArbitraryDeprivation e p
   expropriationHasGeneralLawAndPurpose : ∀ e p, expropriation e p →
     lawOfGeneralApplication e ∧ publicPurposeOrPublicInterest e p
   expropriationHasCompensationRoute : ∀ e p, expropriation e p →
@@ -5054,8 +5054,8 @@ structure Section25PropertyProtection (Property Event : Type) where
 theorem section25_1_deprivation_requires_general_law_and_may_not_be_arbitrary
     {P E : Type} (r : Section25PropertyProtection P E) (e : E) (p : P)
     (h : r.deprivation e p) :
-    r.lawOfGeneralApplication e ∧ ¬ r.arbitraryDeprivation e p :=
-  ⟨r.noDeprivationOutsideGeneralLaw e p h, r.noArbitraryDeprivation e p⟩
+    r.lawOfGeneralApplication e ∧ ¬ r.lawPermitsArbitraryDeprivation e p :=
+  ⟨r.noDeprivationOutsideGeneralLaw e p h, r.noLawPermitsArbitraryDeprivation e p⟩
 
 theorem section25_2_expropriation_requires_purpose_and_compensation_route
     {P E : Type} (r : Section25PropertyProtection P E) (e : E) (p : P)
@@ -5214,6 +5214,9 @@ structure Section27HealthFoodWaterSocialSecurity (Person : Type) where
     appropriateSocialAssistance p
   reasonableLegislativeAndOtherMeasuresWithinAvailableResources : Prop
   progressiveRealisationOfEachAccessRight : Prop
+  measuresAchieveProgressiveRealisation :
+    reasonableLegislativeAndOtherMeasuresWithinAvailableResources →
+    progressiveRealisationOfEachAccessRight
   emergencyMedicalTreatmentRefused : Person → Prop
   noOneRefusedEmergencyMedicalTreatment : ∀ p, ¬ emergencyMedicalTreatmentRefused p
 
@@ -5248,13 +5251,13 @@ structure Section28ChildRights (Child : Type) where
   separatedFromDetainedPersonsOver18 : Child → Prop
   detentionTreatmentAndConditionsTakeAccountOfAge : Child → Prop
   substantialInjusticeWouldOtherwiseResultInCivilProceedings : Child → Prop
-  assignedLegalPractitionerInQualifyingCivilProceedings : Child → Prop
+  assignedByStateAtStateExpenseLegalPractitionerInQualifyingCivilProceedings : Child → Prop
   assignmentOnlyWhenSubstantialInjusticeWouldOtherwiseResult : ∀ c,
-    assignedLegalPractitionerInQualifyingCivilProceedings c →
+    assignedByStateAtStateExpenseLegalPractitionerInQualifyingCivilProceedings c →
     substantialInjusticeWouldOtherwiseResultInCivilProceedings c
   assignmentWhereSubstantialInjusticeWouldOtherwiseResult : ∀ c,
     isChild c → substantialInjusticeWouldOtherwiseResultInCivilProceedings c →
-    assignedLegalPractitionerInQualifyingCivilProceedings c
+    assignedByStateAtStateExpenseLegalPractitionerInQualifyingCivilProceedings c
   notUsedDirectlyInArmedConflict : Child → Prop
   protectedInTimesOfArmedConflict : Child → Prop
   bestInterestsParamountInEveryMatter : Child → Prop
@@ -5271,7 +5274,7 @@ structure Section28ChildRights (Child : Type) where
     detentionOnlyAsLastResort c ∧ shortestAppropriateDetentionPeriod c ∧
     separatedFromDetainedPersonsOver18 c ∧ detentionTreatmentAndConditionsTakeAccountOfAge c ∧
     (substantialInjusticeWouldOtherwiseResultInCivilProceedings c →
-      assignedLegalPractitionerInQualifyingCivilProceedings c) ∧
+      assignedByStateAtStateExpenseLegalPractitionerInQualifyingCivilProceedings c) ∧
     notUsedDirectlyInArmedConflict c ∧ protectedInTimesOfArmedConflict c
 
 theorem section28_every_child_holds_each_listed_right
@@ -5317,12 +5320,15 @@ structure Section31CommunityRights (Person Community Association : Type) where
   practiseReligionWithCommunity : Person → Community → Prop
   useLanguageWithCommunity : Person → Community → Prop
   formJoinMaintainCommunityAssociation : Person → Community → Association → Prop
+  formJoinMaintainOtherCivilSocietyOrgan : Person → Community → Association → Prop
   everyCommunityMemberHasCulturalReligiousLinguisticRights : ∀ p c,
     belongsToCommunity p c →
     enjoyCultureWithCommunity p c ∧ practiseReligionWithCommunity p c ∧
     useLanguageWithCommunity p c
   everyCommunityMemberMayAssociate : ∀ p c a,
     belongsToCommunity p c → formJoinMaintainCommunityAssociation p c a
+  everyCommunityMemberMayFormJoinMaintainOtherCivilSocietyOrgan : ∀ p c a,
+    belongsToCommunity p c → formJoinMaintainOtherCivilSocietyOrgan p c a
   exerciseInconsistentWithBillOfRights : Person → Prop
   noInconsistentExercise : ∀ p, ¬ exerciseInconsistentWithBillOfRights p
 
