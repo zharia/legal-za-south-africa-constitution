@@ -16,6 +16,7 @@ Only the Constitution of the Republic of South Africa, 1996, and the provisions 
 - Removed the Pridwin case-law overlay from Section 8.
 - Replaced judgment-derived Section 9 doctrine with a text-only model of subsections (1)–(5); unlisted-ground qualification and unfairness remain open inputs.
 - Replaced the Fose-derived Section 38 remedy test with the Constitution's own open-textured appropriate-relief formulation.
+- Removed EFF v Speaker-derived Section 83 remedial-action and interpretive-guidepost overlays; reconciled the Chapter 5 Section 83 audit to the text-only model.
 - Moved the unimported detailed-rights and interpretation Lean modules, together with case-law/current-law/health-consent/commencement research registers, into `archive/excluded-legal-research/`.
 - Removed those artefacts from the active ontology mapping and validator required-path set.
 - Reconciled Section 8/9 review records, Chapter 2 Section 9 clause rows and theorem dependency checks.
