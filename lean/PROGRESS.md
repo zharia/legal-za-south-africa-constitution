@@ -29,3 +29,10 @@ Chapter 11: 72 MODELLED / 0 PARTIAL. Global semantic inventory: 1,573 MODELLED /
 Section 6(5) is now closed across all eight numbered source records. The Board's statutory establishment condition is kept distinct from its two duty groups. Subsection (a) covers all twelve official languages in the amended catalogue and all Khoi, Nama and San languages, with promotion and condition creation separate. Subsection (b) covers commonly used community languages and languages used for religious purposes in South Africa, with promotion and ensuring respect separate. The Eighteenth Amendment's exact replacement payload records the deletion of the former separate sign-language limb; an explicit positive change-set witness proves that deletion while South African Sign Language is included in amended section 6(1). The commencement evidence remains date-qualified and unresolved as already recorded.
 
 Chapter 1: 24 MODELLED / 0 PARTIAL. Global semantic inventory: 1,581 MODELLED / 39 PARTIAL / 80 UNASSESSED. Numbered inventory: 1,540 MODELLED / 39 PARTIAL. Remaining PARTIAL numbered clauses: 13 in Chapter 2 and 26 in Chapter 4. Next: Section 37. Exact-head integrated CI pending.
+
+
+## 28 December 2026 — Section 37 and Chapter 2 close-out
+
+Section 37(2), (4), (4)(b), (5), (6)(a)–(h) and (7) are now MODELLED at clause level. The formalisation preserves prospective operation and extension limits; strict necessity and all three cumulative derogation safeguards; each prohibited authorisation under subsection (5); all eight emergency-detention safeguards; and the prior-good-cause condition for same-ground re-detention. The open-textured standards in the constitutional text remain explicit predicates. No external legislation, international instruments or case law have been formalised.
+
+Chapter 2 now stands 239 MODELLED / 0 PARTIAL. Global semantic inventory: 1,594 MODELLED / 26 PARTIAL / 80 UNASSESSED. Numbered inventory: 1,553 MODELLED / 26 PARTIAL. All remaining numbered PARTIAL records are confined to Chapter 4. Exact-head integrated CI pending.
