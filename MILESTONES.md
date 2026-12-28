@@ -5974,3 +5974,12 @@ The completed source-to-model inventory is:
 **Completion boundary:** this closes formalisation of the Constitution's operative clause content, schedules, annexures and enacted constitutional amendment effects at source-to-model level. It does not claim factual implementation, legal currency beyond the pinned constitutional sources, or case-specific application. The separate 108-cell Section 7(2) contextual duty-assessment matrix remains an application/evidence work queue, not a missing constitutional clause: all 108 contextual applicability/discharge outcomes remain unassessed and are not prerequisites for this source-to-model completion gate.
 
 Scope is confined to the Constitution and its eighteen enacted constitutional Amendment Acts. Ordinary Acts, separate commencement instruments, regulations, proclamations/notices, case law, policies and administrative practice are excluded. No future work should expand into those sources to resolve the expressly recorded limitations.
+
+
+## 28 December 2026 — final constitutional formalisation documentation reconciled
+
+- Updated README, workstream handoff and Golden Path to agree with the completed source-to-model inventory and maintenance-only boundary.
+- Reconfirmed the completed counts: 1,579 numbered clauses MODELLED / 0 PARTIAL; ten schedules; four annexures; eighteen enacted constitutional Amendment Acts; 101 amendment effects; 124 unnumbered source spans; 243 canonical sections; 1,700 canonical clause/text records; semantic inventory 1,620 MODELLED / 0 PARTIAL / 80 non-operative UNASSESSED.
+- Preserved explicit residuals: 97 commencement dates not established by Amendment Act text, six pinned English source-heading defects, and 80 non-operative annotation/structure/history records. These are not open operative clause work.
+- Exact-head Lean workflow 10552 succeeded on documentation commit `905945f9631dc435058d68e8ace639ff6b147e7f`; workflow 10544 previously passed all 33 build jobs on its exact head.
+- Future work is limited to demonstrated constitutional source transcription corrections, improvements to existing constitutional proofs, amendment-lineage integrity and validator maintenance. The scope remains the Constitution and enacted constitutional amendments only.
