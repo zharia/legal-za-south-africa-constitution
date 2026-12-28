@@ -1,3 +1,5 @@
+> **Current scope and status (28 December 2026):** This file is an archival chronology. Its older entries include superseded exploratory notes and work outside the present constitutional workstream; they are not current tasks or authority to expand scope. The active project is complete at source-to-model level for the Constitution of the Republic of South Africa, 1996, and the provisions of enacted constitutional Amendment Acts that alter it. No numbered constitutional clause remains PARTIAL. Current residual work is restricted to demonstrated source transcription corrections, existing-proof improvements, amendment-lineage integrity and validator maintenance. See [the definitive completion ledger](lean/FINAL_SCOPE_AND_COMPLETION_LEDGER.md) and [maintenance handoff](lean/WORKSTREAM_HANDOFF.md). Ordinary legislation, external instruments and case law are excluded.
+
 ## 23 December 2026 — Section 17 assembly and petition rights
 
 - Added a four-constructor activity type for assembling, demonstrating, picketing and presenting petitions, preserving source order and proving distinctness.
