@@ -308,7 +308,7 @@ def main() -> None:
     local_government_source = (ROOT / "lean" / "SouthAfricaConstitution" / "LocalGovernment.lean").read_text(encoding="utf-8")
     parliament_source = (ROOT / "lean" / "SouthAfricaConstitution" / "Parliament.lean").read_text(encoding="utf-8")
     amendment_replay_source = (ROOT / "lean" / "AMENDMENT_REPLAY.tsv").read_text(encoding="utf-8").splitlines()
-    replay_ids = {line.split("\\t", 1)[0] for line in amendment_replay_source[1:] if line.strip()}
+    replay_ids = {line.split("\t", 1)[0] for line in amendment_replay_source[1:] if line.strip()}
     for clause, (source_file, start_line, end_line) in expected_6ab_spans.items():
         audit = next(row for row in schedule6ab_rows if row["clause_path"] == clause)
         if audit["source_file"] != source_file or (int(audit["source_line_start"]), int(audit["source_line_end"])) != (start_line, end_line):
