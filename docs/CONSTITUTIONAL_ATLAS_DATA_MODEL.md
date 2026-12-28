@@ -60,3 +60,8 @@ Schema changes require a schema version increment, a documented migration, updat
 The generator extracts the quoted terms followed by “means” or “includes” in Constitution section 239. For each term, it records the definition source line and finds exact, case-insensitive phrase occurrences in other constitutional sections. Each occurrence stores its target section, source path, one-based line, exact line text, zero-based character span, source blob SHA, and a reference to the definition evidence.
 
 The initial pinned corpus yields three definitions and 192 exact occurrences. This is a lexical occurrence index only: it does not assert that a term has the same legal meaning in every context, resolve contextual qualifications, or infer legal consequences. The graph displays these separately from explicit section references, and the user may toggle them off. Matrix and chord aggregates remain limited to explicit section references.
+
+
+## Amendment source manifest linkage
+
+The generator also reads **lean/AMENDMENT_SOURCE_MANIFEST.tsv**. Each of the 18 Amendment Act records retains the manifest's Act number, Gazette number/date, official primary-source URL, SHA-256, source verification status, hash status, commencement source and manifest commencement classification. Amendment-effect edges carry the corresponding primary-source URL and SHA-256. These source hashes identify the pinned source record; they do not convert a replay summary into a verbatim quotation.
