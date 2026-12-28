@@ -316,6 +316,8 @@ Exact-head workflow 10499 passed all 33 build jobs on commit `dd1db768508ca9be64
 - Scope remains exclusively the Constitution and its eighteen enacted constitutional Amendment Acts. No ordinary Act, separate proclamation/notice, regulation, judicial decision, case law, policy or administrative practice was used to complete the model.
 
 
+The definitive residual-boundary and maintenance record is [the final scope and completion ledger](lean/FINAL_SCOPE_AND_COMPLETION_LEDGER.md).
+
 ## 28 December 2026 — exact-head completion verification (superseding checkpoint)
 
 Exact-head Lean workflow [10544](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52268546497) passed on `master`, commit `9392909cd963240d6163d4382d39e13a0a1bbd0e`. The workflow's `head_sha` is identical to the current master commit. All 33 build jobs succeeded.
