@@ -21,7 +21,7 @@ The 80 UNASSESSED records are non-operative amendment/commencement annotations, 
 
 ## Final acceptance
 
-The formalisation acceptance gate is closed. Exact-head Lean CI passed on `ed12da619e94e4f51a3eeaf3f8bee48c0ae73046` ([run 52319107333](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52319107333)); the only later commit to current `master` changes `pages/project.md`. The Pages deployment for current head `280f328214addfd874bd010ebeaaf5ff6c3beb0b` passed ([run 52319187888](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52319187888)). Do not reopen completed clause coverage or weaken proof requirements. Any future change to Lean sources, source manifests, audits or validators must trigger and pass Lean CI before acceptance.
+The formalisation acceptance gate is closed. Exact-head Lean CI passed on `ed12da619e94e4f51a3eeaf3f8bee48c0ae73046` ([run 52319107333](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52319107333)); subsequent commits changed documentation and public-site copy only. The latest Pages deployment checkpoint is recorded in `PROGRESS.md`. Do not reopen completed clause coverage or weaken proof requirements. Any future change to Lean sources, source manifests, audits or validators must trigger and pass Lean CI before acceptance.
 
 After CI acceptance, further work is restricted to demonstrable source-transcription corrections, improvements to existing constitutional proofs, amendment-lineage integrity and validator maintenance. Do not expand into ordinary legislation, external instruments or case law.
 
