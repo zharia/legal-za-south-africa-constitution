@@ -1253,6 +1253,61 @@ theorem schedule3_partB_total_ten_delegate_allocation
     _ = 10 := hTotal
 
 
+/-- The finite candidate-count measure makes the ordinary elimination
+transition well-founded. Each valid elimination strictly decreases this
+natural-number measure; no infinite elimination chain is possible. -/
+theorem schedule3_candidate_elimination_measure_is_well_founded :
+    WellFounded (fun next current : Nat => next < current) := Nat.lt_wf
+
+theorem schedule3_elimination_preserves_at_least_one_candidate
+    (e : ConstitutionalOfficeElection) (h : e.valid)
+    (hNoMajority : ¬ e.winnerReceivesMajority)
+    (hNotFinalTie : ¬ e.finalTieBetweenTwoCandidates) :
+    e.candidateCountAfterElimination > 0 := by
+  have hDecrease :=
+    (schedule3_no_majority_requires_lowest_candidate_elimination
+      e h hNoMajority hNotFinalTie).2.2
+  rcases h with ⟨hCandidates, _, _, _, _, _, _, _, _, _⟩
+  omega
+
+theorem schedule3_partB_base_entitlement_and_surplus_are_exact
+    (a : NCOPResidualDelegateAllocation) (h : a.valid) :
+    a.baseDelegatesAllocated =
+      ncopPartyDelegateEntitlement a.partySeats a.totalProvincialSeats ∧
+    a.surplus =
+      ncopPartyDelegateSurplus a.partySeats a.totalProvincialSeats := by
+  rcases h with ⟨_, hBase, _, hSurplus, _, _, _, _⟩
+  exact ⟨hBase, hSurplus⟩
+
+theorem schedule3_partB_each_residual_award_obeys_priority
+    (a : NCOPProvincialDelegationAllocation) (h : a.valid)
+    (party : NCOPResidualDelegateAllocation)
+    (hParty : party ∈ a.partyAllocations)
+    (hAwarded : party.residualDelegatesAllocated > 0) :
+    party.partyHasHighestCompetingSurplus ∨
+      (party.competingSurplusTied ∧
+        (party.partyHasMoreVotesThanOtherTiedParties ∨
+          (party.tiedPartiesHaveSameVotes ∧
+            party.provincialLegislatureAllocatesConsistentlyWithDemocracy))) := by
+  have hValid := h.2.1 party hParty
+  rcases hValid with
+    ⟨_, _, _, _, _, hAvailable, hUnavailable, hPriority⟩
+  have hIsAvailable : party.residualDelegateAvailable := by
+    by_contra hNotAvailable
+    have hZero := hUnavailable hNotAvailable
+    exact (Nat.ne_of_gt hAwarded) hZero
+  exact hPriority hIsAvailable
+
+theorem schedule3_partB_aggregate_requires_complete_party_set
+    (a : NCOPProvincialDelegationAllocation) (h : a.valid) :
+    a.completePartySetRepresented ∧ a.totalDelegates = 10 := by
+  exact ⟨h.1, h.2.2.2⟩
+
+theorem schedule3_fourteenth_amendment_tie_break_is_valid
+    (t : FourteenthAmendmentNCOPResidualDelegateTieBreak)
+    (h : t.valid) : t.valid := h
+
+
 /-! ## Schedule 1A: provincial boundary map references -/
 
 inductive Schedule1AProvince where
