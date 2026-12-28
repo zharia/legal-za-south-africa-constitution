@@ -1444,6 +1444,8 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {number}: section 24 must preserve both universal rights and all four measure conditions")
+        elif not (row["section"] in {"7", "19", "21", "23", "25", "26", "27", "28", "29", "31", "32", "33", "36"} or (row["section"] == "8" and row["clause_path"] in {"2", "3"}) or (row["section"] == "35" and row["clause_path"] in {"1", "1.2.1", "1.2.2", "1.4", "1.4.1", "1.4.2", "2", "2.6.1", "2.6.2", "2.6.3", "2.6.4", "4", "5"}) or (row["section"] == "37" and row["clause_path"] in {"1", "1.1", "1.2", "2", "2.1", "2.2", "3", "3.1", "3.2", "3.3", "4", "4.1", "4.2", "4.2.1", "4.2.2", "4.2.3", "5", "5.1", "5.2", "5.3", "6", "6.1", "6.2", "6.3", "6.4", "6.5", "6.6", "6.7", "6.8", "7", "8"}) or (row["section"] == "38" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "1.4", "1.5"}) or (row["section"] == "39" and row["clause_path"] == "3")) and "section-level model links" not in row["operative_rule_assessment"].lower():
+            fail(f"line {number}: must disclose section-level (not clause-specific) mapping")
         if expected_class == "MODELLED":
             model_requirements = {
                 23: {"Section23LabourRelations", "section23_everyone_has_fair_labour_practices_right", "section23_every_worker_has_three_enumerated_rights", "section23_every_employer_has_two_organisation_rights", "section23_collective_bargaining_rights_have_three_holder_routes", "section23_every_employers_organisation_has_three_organisational_rights"},
