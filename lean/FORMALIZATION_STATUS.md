@@ -166,3 +166,11 @@ A provision is not complete merely because a Lean declaration exists or a build 
 ### Section 205 — police service (proof completion pending CI)
 
 Section 205 now has a clause-specific model. Subsection (1) preserves the conditional local-sphere qualifier while requiring national and provincial functioning. Subsection (2) separates the national-legislation mandate, effective-discharge requirement and provincial-needs requirement without auditing the contents of any Act. Subsection (3) records the four constitutional objects as an exact, ordered and duplicate-free list. Positive and negative witnesses test the mandatory conditions. The three audit-required source-proof declarations are now present; exact-head CI is pending.
+
+
+### 28 December 2026 — Chapter 11 closed at clause level
+
+- Section 205's explicit sphere model preserves mandatory national/provincial functioning and conditional local-sphere functioning; its legislative framework keeps powers/functions, effective discharge and provincial requirements separate; its four police-service objects are a closed exact enumeration. The exact-head Lean workflow passed after correcting the declaration order and strengthening the Section 205(1) proof.
+- Sections 207–210 already had complete clause-specific models and source proofs. Their fourteen audit records were incorrectly left PARTIAL because the Chapter 11 validator had not yet required those exact proof declarations. The audit now promotes all fourteen records to MODELLED, the validator requires all fourteen exact source proofs, canonical coverage is updated, and the remediation queue entries are removed.
+- Chapter 11 now has 72 MODELLED / 0 PARTIAL numbered records. Global semantic inventory: 1,573 MODELLED / 47 PARTIAL / 80 UNASSESSED; numbered records: 1,532 MODELLED / 47 PARTIAL. Coverage-report generator and report have been advanced to these totals. Exact-head CI for the integrated close-out is pending.
+- The remaining numbered PARTIAL records are confined to Chapters 1, 2 and 4. Resume at the first outstanding constitutional source unit, Section 6(5). No external Acts, instruments, case law, policy or administrative practice are in scope.
