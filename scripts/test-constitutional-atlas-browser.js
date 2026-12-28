@@ -102,7 +102,7 @@ const axePath = require.resolve("axe-core/axe.min.js");
     assert.equal(await page.locator("#atlas-reader-view").isVisible(), true);
     await page.addScriptTag({ path: axePath });
     const accessibility = await page.evaluate(async () => axe.run(document.querySelector(".atlas-page"), { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] } }));
-    assert.equal(accessibility.violations.length, 0, "Atlas accessibility violations: " + JSON.stringify(accessibility.violations.map(v => ({ id: v.id, impact: v.impact, nodes: v.nodes.length }))));
+    assert.equal(accessibility.violations.length, 0, "Atlas accessibility violations: " + JSON.stringify(accessibility.violations.map(v => ({ id: v.id, impact: v.impact, nodes: v.nodes.map(n => ({ target: n.target, html: n.html, summary: n.failureSummary })) }))));
     assert.equal(pageErrors.length, 0, "browser console/page errors: " + pageErrors.join(" | "));
 
     console.log("Atlas browser journeys passed: source search, reader, six views, native chord, defined-term toggle, URL state and mobile layout.");
