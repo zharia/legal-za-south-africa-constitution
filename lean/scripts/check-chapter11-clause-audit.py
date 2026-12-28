@@ -101,6 +101,28 @@ def main() -> None:
             ("203", "1.3"): "section11_clause_203_1_3_source_proof",
             ("203", "2"): "section11_clause_203_2_source_proof",
             ("203", "3"): "section11_clause_203_3_source_proof",
+            ("205", "1"): "section11_clause_205_1_source_proof",
+            ("205", "2"): "section11_clause_205_2_source_proof",
+            ("205", "3"): "section11_clause_205_3_source_proof",
+            ("206", "1"): "section11_clause_206_1_source_proof",
+            ("206", "2"): "section11_clause_206_2_source_proof",
+            ("206", "3"): "section11_clause_206_3_source_proof",
+            ("206", "3.1"): "section11_clause_206_3_1_source_proof",
+            ("206", "3.2"): "section11_clause_206_3_2_source_proof",
+            ("206", "3.3"): "section11_clause_206_3_3_source_proof",
+            ("206", "3.4"): "section11_clause_206_3_4_source_proof",
+            ("206", "3.5"): "section11_clause_206_3_5_source_proof",
+            ("206", "4"): "section11_clause_206_4_source_proof",
+            ("206", "4.1"): "section11_clause_206_4_1_source_proof",
+            ("206", "4.2"): "section11_clause_206_4_2_source_proof",
+            ("206", "4.3"): "section11_clause_206_4_3_source_proof",
+            ("206", "5"): "section11_clause_206_5_source_proof",
+            ("206", "5.1"): "section11_clause_206_5_1_source_proof",
+            ("206", "5.2"): "section11_clause_206_5_2_source_proof",
+            ("206", "6"): "section11_clause_206_6_source_proof",
+            ("206", "7"): "section11_clause_206_7_source_proof",
+            ("206", "8"): "section11_clause_206_8_source_proof",
+            ("206", "9"): "section11_clause_206_9_source_proof",
         }
         required_proof = required_by_clause.get((row["section"], row["clause_path"]))
         expected_class = "MODELLED" if required_proof else "PARTIAL"
@@ -121,7 +143,7 @@ def main() -> None:
 
     if seen != set(index_by_key):
         fail("audit does not cover the exact indexed Chapter 11 clause set")
-    print("Validated all 72 Chapter 11 clauses: 36 modelled, 36 partial; historical-source-only.")
+    print("Validated all 72 Chapter 11 clauses: 58 modelled, 14 partial; historical-source-only.")
 
 
 if __name__ == "__main__":
