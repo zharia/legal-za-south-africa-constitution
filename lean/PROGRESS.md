@@ -15,3 +15,10 @@
 - Section 205(3)'s four police-service objects are represented as a closed, ordered, duplicate-free enumeration, with an exact source-proof declaration.
 - Added the three source-proof declarations required by the Chapter 11 clause audit. The audit already classifies the three Section 205 records as MODELLED; this work now supplies the previously missing proof declarations. Exact-head Lean and repository validation are pending.
 - Work remains confined to the Constitution and enacted constitutional amendments. No police legislation, regulations, policies, case law or administrative practice are being formalised.
+
+
+## 28 December 2026 — Chapter 11 closed; remaining work re-baselined
+
+Section 205's explicit sphere model and positive/negative witnesses preserve the conditional local-sphere wording, the national/provincial requirements and the exact four police-service objects. The exact-head Lean workflow for the Section 205 model passed. Sections 207–210 were then reclassified from PARTIAL to MODELLED because their constitutional requirements were already represented and each had a clause-specific source proof; the Chapter 11 validator now enforces those fourteen exact proof declarations. Audit, canonical coverage, remediation queue, coverage checker, generator and generated report are synchronised.
+
+Chapter 11: 72 MODELLED / 0 PARTIAL. Global semantic inventory: 1,573 MODELLED / 47 PARTIAL / 80 UNASSESSED. Numbered clauses: 1,532 MODELLED / 47 PARTIAL. The remaining PARTIAL numbered clauses are confined to Chapters 1, 2 and 4. Next task: Section 6(5), then the remaining Section 37 and Chapter 4 gaps. External legislation and all other non-constitutional instruments remain excluded. Exact-head integrated CI is pending.
