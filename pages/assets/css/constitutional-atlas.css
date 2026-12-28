@@ -62,3 +62,6 @@
 @media(max-width:1000px){.atlas-layout{grid-template-columns:1fr}.atlas-inspector{max-height:none}.atlas-toolbar{grid-template-columns:1fr 1fr}.atlas-toolbar button{grid-column:1/-1}#atlas-chart{height:560px}}
 @media(max-width:640px){.atlas-page{padding:2.4rem 0 3.5rem}.atlas-page .wrap{width:94%}.atlas-toolbar{grid-template-columns:1fr}.atlas-toolbar button{grid-column:auto}.atlas-search-results{grid-template-columns:1fr}.atlas-main-panel{padding:.55rem}.atlas-chart-heading{align-items:flex-start;flex-direction:column}.atlas-chart-heading label{align-self:flex-end}#atlas-chart{height:480px;min-height:380px}.atlas-inspector{padding:1rem}.atlas-semantic-grid{grid-template-columns:1fr 1fr}.atlas-tabs{display:grid;grid-template-columns:repeat(3,1fr)}.atlas-tabs button{padding:.55rem .35rem;font-size:.72rem}}
 @media(prefers-reduced-motion:reduce){.atlas-page *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+.atlas-chart-heading input[type=checkbox]{accent-color:#edbd61;width:16px;height:16px}
+.atlas-chart-heading label{cursor:pointer}
