@@ -397,7 +397,7 @@ def render() -> str:
         "|---|---:|",
         f"| Partially modelled | {chapter11_classes['PARTIAL']} |",
         "",
-        "Chapter 11 sections 198–210 are linked to the SecurityServices model, covering national-security principles, the defence force, police service, civilian secretariats, provincial policing responsibilities, intelligence services and oversight. Sections 198–206 have 58 clause-specific source proofs and are MODELLED; the remaining 14 numbered records are PARTIAL pending their own clause-specific proof sets. All records remain HISTORICAL_SOURCE_ONLY; no factual application or external implementing instrument is inferred. Section 204 remains unnumbered source text and is not treated as a numbered clause.",
+        "Chapter 11 sections 198–210 are linked to the SecurityServices model, covering national-security principles, the defence force, police service, civilian secretariats, provincial policing responsibilities, intelligence services and oversight. All 72 numbered records now have clause-specific source proofs and are MODELLED, including Sections 207–210. The models preserve the constitutional appointment, control, reporting, conditionality and oversight rules without expanding references to national legislation into separate audits. All records remain HISTORICAL_SOURCE_ONLY; no factual application or external implementing instrument is inferred. Section 204 remains unnumbered source text and is not treated as a numbered clause.",
         "",
         "## Chapter 12 clause audit",
         "",
