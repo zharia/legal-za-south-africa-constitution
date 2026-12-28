@@ -1,6 +1,6 @@
 (()=>{"use strict";
 const root=document.getElementById("constitution-network");if(!root)return;
-const search=document.getElementById("constitution-search"),filter=document.getElementById("chapter-filter"),indexRoot=document.getElementById("constitution-index"),detail=document.getElementById("section-detail"),stats=document.getElementById("explorer-stats"),reset=document.getElementById("explorer-reset"),sourceBase="https://github.com/zharia/south-africa-constitution/blob/master/en/";
+const search=document.getElementById("constitution-search"),filter=document.getElementById("chapter-filter"),indexRoot=document.getElementById("constitution-index"),detail=document.getElementById("section-detail"),stats=document.getElementById("explorer-stats"),reset=document.getElementById("explorer-reset"),sourceBase="https://github.com/zharia/legal-za-south-africa-constitution/blob/master/en/";
 let chapters=[],pathways=[],chart=null,selectedId=null,query="",chapterFilter="all";
 const initialParams=new URLSearchParams(window.location.search);
 const initialChapter=initialParams.get("chapter")||"all";
