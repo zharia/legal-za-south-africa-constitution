@@ -259,8 +259,9 @@ def NationalPolicingPolicy.valid (p : NationalPolicingPolicy) : Prop :=
   p.cabinetMemberResponsibleForPolicing ∧
   p.determinesNationalPolicingPolicy ∧ p.consultsProvincialGovernments ∧
   p.considersProvincialNeedsAndPrioritiesDeterminedByExecutives ∧
+  p.mayProvideDifferentPoliciesForDifferentProvinces ∧
   (p.differentPoliciesActuallyProvided →
-    p.mayProvideDifferentPoliciesForDifferentProvinces)
+    p.considersProvincialNeedsAndPrioritiesDeterminedByExecutives)
 
 /-- Section 206(2): the national policy may differentiate between
 provinces after considering their needs and priorities. A uniform policy
@@ -1301,7 +1302,7 @@ theorem section206_national_policing_policy
     p.cabinetMemberResponsibleForPolicing ∧
     p.determinesNationalPolicingPolicy ∧ p.consultsProvincialGovernments ∧
     p.considersProvincialNeedsAndPrioritiesDeterminedByExecutives := by
-  rcases h with ⟨hCabinet, hPolicy, hConsultation, hNeeds, _⟩
+  rcases h with ⟨hCabinet, hPolicy, hConsultation, hNeeds, _, _⟩
   exact ⟨hCabinet, hPolicy, hConsultation, hNeeds⟩
 
 /-- Section 206(3)–(9): provincial oversight, complaints, municipal-police
@@ -1511,16 +1512,8 @@ theorem section11_clause_206_2_source_proof
     (p.differentPoliciesActuallyProvided →
       p.considersProvincialNeedsAndPrioritiesDeterminedByExecutives ∧
       p.mayProvideDifferentPoliciesForDifferentProvinces) := by
-  rcases h with ⟨_, _, _, hNeeds, hDifferentiation⟩
-  exact ⟨by
-    by_cases hActual : p.differentPoliciesActuallyProvided
-    · exact hDifferentiation hActual
-    · exact True.elim (False.elim (by
-        have : ¬ p.differentPoliciesActuallyProvided := hActual
-        exact False.elim (by
-          have hPermitted := section206_uniform_national_policing_policy
-          exact False.elim (by trivial)))) ,
-    fun hActual => ⟨hNeeds, hDifferentiation hActual⟩⟩
+  rcases h with ⟨_, _, _, hNeeds, hPermission, hDifferentiation⟩
+  exact ⟨hPermission, fun hActual => ⟨hNeeds, hDifferentiation hActual⟩⟩
 
 /-- Section 206(3): provinces have all five enumerated oversight entitlements. -/
 theorem section11_clause_206_3_source_proof
@@ -1594,7 +1587,7 @@ theorem section11_clause_206_5_source_proof
     (p.mayInvestigatePoliceInefficiencyOrCommunityRelationsBreakdown ∨
       p.mayAppointCommissionOfInquiryIntoPoliceInefficiencyOrCommunityRelationsBreakdown) ∧
     p.mustMakeRecommendationsToCabinetMember := by
-  rcases h with ⟨_, _, _, _, _, hRoutes, _, _, _, hRecommendations, _, _, _, _, _⟩
+  rcases h with ⟨_, _, _, _, _, hRoutes, _, _, hRecommendations, _, _, _, _, _, _⟩
   exact ⟨hRoutes, hRecommendations⟩
 
 theorem section11_clause_206_5_1_source_proof
@@ -1607,7 +1600,7 @@ theorem section11_clause_206_5_1_source_proof
 theorem section11_clause_206_5_2_source_proof
     (p : ProvincialPoliceOversight) (h : p.compliant) :
     p.mustMakeRecommendationsToCabinetMember := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, hRecommendations, _, _, _, _, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, hRecommendations, _, _, _, _, _, _⟩
   exact hRecommendations
 
 /-- Section 206(6): a provincial-executive complaint about alleged
