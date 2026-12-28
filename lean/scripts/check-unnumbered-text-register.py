@@ -78,8 +78,8 @@ def main() -> None:
         raise SystemExit("U122 must map the Section 1 founding-status and value catalogue model")
 
     section24 = next(row for row in rows if row["record_id"] == "U123")
-    if section24["review_status"] != "SUBSTANTIVE_REVIEW_REQUIRED" or section24["model_reference"]:
-        raise SystemExit("U123 must remain pending because its former model was quarantined")
+    if section24["review_status"] != "MODEL_SCOPE_RECONCILED" or "Section24EnvironmentalRight" not in section24["model_reference"]:
+        raise SystemExit("U123 must map the source-only Section 24 environmental-rights model")
 
     section38 = next(row for row in rows if row["record_id"] == "U124")
     if not {
@@ -111,16 +111,20 @@ def main() -> None:
                 )
 
     section13 = next(row for row in rows if row["record_id"] == "U006")
-    if section13["review_status"] != "SUBSTANTIVE_REVIEW_REQUIRED" or section13["model_reference"]:
-        raise SystemExit("U006 must remain pending because its former model was quarantined")
+    if section13["review_status"] != "MODEL_SCOPE_RECONCILED" or "Section13Prohibition" not in section13["model_reference"]:
+        raise SystemExit("U006 must map the source-only Section 13 prohibition model")
+    for record_id in ("U007", "U008", "U009", "U010", "U011", "U012"):
+        record = next(row for row in rows if row["record_id"] == record_id)
+        if record["review_status"] != "MODEL_SCOPE_RECONCILED" or not record["model_reference"]:
+            raise SystemExit(f"{record_id} must map its active source-only Bill of Rights model")
 
     counts.setdefault("SUBSTANTIVE_REVIEW_REQUIRED", 0)
 
     expected_counts = {
         "SOURCE_METADATA_CLASSIFIED": 78,
-        "SUBSTANTIVE_REVIEW_REQUIRED": 8,
+        "SUBSTANTIVE_REVIEW_REQUIRED": 0,
         "SOURCE_STRUCTURE_LINKED": 1,
-        "MODEL_SCOPE_RECONCILED": 36,
+        "MODEL_SCOPE_RECONCILED": 44,
         "HISTORICAL_SUPERSEDED": 1,
     }
     if counts != expected_counts:
@@ -141,6 +145,14 @@ def main() -> None:
         "Section38GroundedEnforcementClaim",
         "Section38StandingFacts.establishes",
         "section38_declaration_of_rights_is_a_form_of_appropriate_relief",
+        "Section13Prohibition",
+        "Section17AssemblyRight",
+        "Section18AssociationFreedom",
+        "Section20CitizenshipProtection",
+        "Section22VocationalFreedom",
+        "Section24EnvironmentalRight",
+        "Section30LanguageAndCulture",
+        "Section34AccessToCourts",
     ])
     require("SouthAfricaConstitution/Parliament.lean", [
         "afterPublicationEntrustedToConstitutionalCourt",
@@ -202,8 +214,7 @@ def main() -> None:
     print(
         "Validated 124 unnumbered source spans: "
         f"{counts['SOURCE_METADATA_CLASSIFIED']} amendment/commencement notes classified, "
-        f"{counts['SUBSTANTIVE_REVIEW_REQUIRED']} substantive records awaiting source-only model work "
-        f"but still requiring semantic/legal review, "
+        f"{counts['SUBSTANTIVE_REVIEW_REQUIRED']} substantive records still awaiting source-only model work, "
         f"{counts['MODEL_SCOPE_RECONCILED']} source-to-model rules reconciled within stated scope, "
         f"{counts['SOURCE_STRUCTURE_LINKED']} structural caption linked, and "
         f"{counts['HISTORICAL_SUPERSEDED']} deleted-provision placeholder classified as superseded. "
