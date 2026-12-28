@@ -37,3 +37,8 @@ Completion requires every active declaration and proof premise to trace exclusiv
 
 
 The remediation work is tracked explicitly in `CLAUSE_REMEDIATION_QUEUE.tsv` (175 numbered clauses) and `UNNUMBERED_TEXT_REMEDIATION_QUEUE.tsv` (7 unnumbered text spans). Their exact-parity validators are part of the active CI workflow; no PARTIAL clause or text span may disappear from the queue without a source-traceable completion record.
+
+
+## Current implementation tranche
+
+Source-only Lean model candidates have now been added for Bill of Rights sections 12–16 and 23–35 in `SouthAfricaConstitution/Rights.lean`. Their existence does not itself change the audit classifications: the Chapter 2 audit remains at 175 numbered PARTIAL clauses until each clause row is reconciled against the source, model and proof, the seven unnumbered PARTIAL spans are separately resolved, generated coverage is refreshed, and exact-head CI passes. The active work remains confined to the Constitution and enacted constitutional amendments.
