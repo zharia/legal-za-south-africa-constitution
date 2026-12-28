@@ -64,8 +64,16 @@ def main() -> None:
     actual_ids = [row["instrument_id"] for row in replay]
     if actual_ids != EXPECTED_IDS:
         fail(f"expected the ordered {len(EXPECTED_IDS)} constitutional amendment effects")
-    lean_sources = "\n".join(p.read_text(encoding="utf-8") for p in (ROOT / "SouthAfricaConstitution").rglob("*.lean"))
-    lean_sources += "\n" + (ROOT / "SouthAfricaConstitution.lean").read_text(encoding="utf-8")
+    root_source = (ROOT / "SouthAfricaConstitution.lean").read_text(encoding="utf-8")
+    root_modules = re.findall(
+        r"^import SouthAfricaConstitution\\.(.+)$", root_source, re.MULTILINE
+    )
+    lean_sources = "\\n".join(
+        (ROOT / "SouthAfricaConstitution" / (module.replace(".", "/") + ".lean"))
+        .read_text(encoding="utf-8")
+        for module in root_modules
+    )
+    lean_sources += "\\n" + root_source
     for row in replay:
         act_id = row["instrument_id"].split("-")[0]
         if row["primary_source"] != by_act[act_id]["official_primary_source_url"]:
