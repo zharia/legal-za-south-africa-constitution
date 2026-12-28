@@ -4938,6 +4938,9 @@ structure Section23LabourRelations
   determineUnionAdministrationProgrammesActivities : Union → Prop
   organiseUnion : Union → Prop
   formOrJoinFederation : Union → Federation → Prop
+  determineOrganisationAdministrationProgrammesActivities : EmployersOrganisation → Prop
+  organiseEmployersOrganisation : EmployersOrganisation → Prop
+  formOrJoinOrganisationFederation : EmployersOrganisation → Federation → Prop
   unionCollectiveBargaining : Union → Prop
   organisationCollectiveBargaining : EmployersOrganisation → Prop
   employerCollectiveBargaining : Person → Prop
@@ -4951,14 +4954,25 @@ structure Section23LabourRelations
   everyTradeUnionHasThreeRights : ∀ u, isTradeUnion u →
     determineUnionAdministrationProgrammesActivities u ∧ organiseUnion u ∧
     (∃ f, formOrJoinFederation u f)
+  everyEmployersOrganisationHasThreeRights : ∀ o, isEmployersOrganisation o →
+    determineOrganisationAdministrationProgrammesActivities o ∧
+    organiseEmployersOrganisation o ∧ (∃ f, formOrJoinOrganisationFederation o f)
   everyNamedCollectiveBargainingHolderHasRight :
     (∀ u, isTradeUnion u → unionCollectiveBargaining u) ∧
     (∀ o, isEmployersOrganisation o → organisationCollectiveBargaining o) ∧
     (∀ p, isEmployer p → employerCollectiveBargaining p)
   collectiveBargainingMayBeRegulatedByNationalLegislation : Prop
+  thatLegislationLimitsAChapterRight : Prop
   anyChapterRightLimitationByThatLegislationCompliesWithSection36_1 : Prop
+  collectiveBargainingLimitationRequiresSection36_1 :
+    thatLegislationLimitsAChapterRight →
+    anyChapterRightLimitationByThatLegislationCompliesWithSection36_1
   unionSecurityArrangementsInCollectiveAgreementsMayBeRecognisedByNationalLegislation : Prop
+  thatRecognitionLimitsAChapterRight : Prop
   anyChapterRightLimitationByThatRecognitionCompliesWithSection36_1 : Prop
+  unionSecurityLimitationRequiresSection36_1 :
+    thatRecognitionLimitsAChapterRight →
+    anyChapterRightLimitationByThatRecognitionCompliesWithSection36_1
 
 theorem section23_everyone_has_fair_labour_practices_right
     {P U O F : Type} (r : Section23LabourRelations P U O F) (p : P) :
@@ -5449,13 +5463,20 @@ structure Section35DetainedPersonRights (Person Court Practitioner Visitor : Typ
   nextOfKin : Person → Prop
   chosenReligiousCounsellor : Person → Prop
   chosenMedicalPractitioner : Person → Prop
+  unlawfulDetention : Person → Prop
+  everyDetainedPersonMayChallengeInPerson : ∀ p,
+    detainedIncludingSentencedPrisoner p →
+    ∃ court, mayChallengeLawfulnessInPersonBeforeCourt p court
+  unlawfulDetentionRequiresRelease : ∀ p, unlawfulDetention p →
+    unlawfulDetentionRequiresRelease p
   everyDetainedPersonHasCoreRights : ∀ p, detainedIncludingSentencedPrisoner p →
     promptlyInformedOfReasonForDetention p ∧
     (∃ practitioner, mayChooseAndConsultLegalPractitioner p practitioner) ∧
     promptlyInformedOfLegalConsultationRight p ∧
+    (substantialInjusticeWouldOtherwiseResult p →
+      ∃ practitioner, stateAssignsPractitionerIfSubstantialInjusticeOtherwise p practitioner) ∧
     promptlyInformedOfAssignedPractitionerRight p ∧
-    (∀ court, mayChallengeLawfulnessInPersonBeforeCourt p court →
-      unlawfulDetentionRequiresRelease p) ∧
+    (∃ court, mayChallengeLawfulnessInPersonBeforeCourt p court) ∧
     detentionConditionsConsistentWithHumanDignity p ∧
     adequateExerciseAtStateExpense p ∧ adequateAccommodationAtStateExpense p ∧
     adequateNutritionAtStateExpense p ∧ readingMaterialAtStateExpense p ∧
@@ -5468,9 +5489,10 @@ theorem section35_2_every_detained_person_has_core_conditions_and_information
     r.promptlyInformedOfReasonForDetention p ∧
     (∃ practitioner, r.mayChooseAndConsultLegalPractitioner p practitioner) ∧
     r.promptlyInformedOfLegalConsultationRight p ∧
+    (r.substantialInjusticeWouldOtherwiseResult p →
+      ∃ practitioner, r.stateAssignsPractitionerIfSubstantialInjusticeOtherwise p practitioner) ∧
     r.promptlyInformedOfAssignedPractitionerRight p ∧
-    (∀ court, r.mayChallengeLawfulnessInPersonBeforeCourt p court →
-      r.unlawfulDetentionRequiresRelease p) ∧
+    (∃ court, r.mayChallengeLawfulnessInPersonBeforeCourt p court) ∧
     r.detentionConditionsConsistentWithHumanDignity p ∧
     r.adequateExerciseAtStateExpense p ∧ r.adequateAccommodationAtStateExpense p ∧
     r.adequateNutritionAtStateExpense p ∧ r.readingMaterialAtStateExpense p ∧
