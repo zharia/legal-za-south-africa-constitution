@@ -182,7 +182,27 @@ function graphView(){
 }
 function structureView(){const tree=state.data.chapters.map(c=>({name:"Chapter "+c.number+" · "+c.title,chapterNumber:c.number,value:c.sectionCount,children:c.sectionIds.map(id=>{const s=sectionById().get(id);return{name:"§ "+s.number+" · "+s.title,sectionId:id,value:1,itemStyle:{color:s.chapter===2?"#70b8da":"#548eae"}};})}));return{...chartBase(),title:{text:"The Constitution · hierarchy of chapters and sections",left:8,top:4,textStyle:{color:"#f3f0e9",fontSize:15}},series:[{type:"sunburst",data:tree,radius:["12%","88%"],sort:null,emphasis:{focus:"ancestor"},label:{rotate:"radial",color:"#f4f1e9",fontSize:10},itemStyle:{borderColor:"#071a2b",borderWidth:2},levels:[{},{r0:"12%",r:"42%",label:{rotate:0,fontSize:12,fontWeight:700}},{r0:"42%",r:"88%",label:{rotate:"radial",fontSize:9}}]}]};}
 function timelineView(){const acts=state.data.amendments,labels=acts.map(a=>a.id);return{...chartBase(),title:{text:"Enacted constitutional amendments · Gazette chronology",left:8,top:4,textStyle:{color:"#f3f0e9",fontSize:15}},grid:{left:145,right:35,top:55,bottom:45},xAxis:{type:"time",axisLabel:{color:"#b9cbd7"},axisLine:{lineStyle:{color:"#49677c"}},splitLine:{lineStyle:{color:"rgba(150,180,200,.12)"}}},yAxis:{type:"category",data:labels,inverse:true,axisLabel:{color:"#d9e5ec"},axisLine:{lineStyle:{color:"#49677c"}},axisTick:{show:false}},series:[{type:"scatter",data:acts.map(a=>({value:[a.gazetteDate,a.id,a.effectCount],amendmentId:a.id,title:a.title,commencement:a.commencementStatus})),symbolSize:p=>Math.max(12,Math.min(34,10+p[2]*1.8)),itemStyle:{color:"#e7b957",borderColor:"#fff0c8",borderWidth:1},label:{show:true,position:"right",formatter:p=>p.data.value[2]+" effects",color:"#e4edf3",fontSize:9},emphasis:{scale:1.3}}]};}
-function matrixView(){const chapters=state.data.aggregates.chapterMatrix.chapters,values=state.data.aggregates.chapterMatrix.values,data=[];for(let y=0;y<14;y++)for(let x=0;x<14;x++)data.push([x,y,values[y][x],chapters[y].number,chapters[x].number]);return{...chartBase(),title:{text:"Where constitutional cross-references travel",left:8,top:4,textStyle:{color:"#f3f0e9",fontSize:15}},grid:{left:105,right:20,top:65,bottom:105},xAxis:{type:"category",data:chapters.map(c=>"Ch "+c.number),axisLabel:{color:"#d5e1e9",rotate:45}},yAxis:{type:"category",data:chapters.map(c=>"Ch "+c.number),axisLabel:{color:"#d5e1e9"}},visualMap:{min:0,max:Math.max(1,...values.flat()),calculable:true,orient:"horizontal",left:"center",bottom:5,textStyle:{color:"#c6d6e1"},inRange:{color:["#102b41","#1e5877","#63b6d7","#edbd61"]}},tooltip:{...chartBase().tooltip,formatter:p=>"Chapter "+p.data[3]+" → Chapter "+p.data[4]+"<br>"+p.data[2]+" explicit references"},series:[{type:"heatmap",data,itemStyle:{borderColor:"#071a2b",borderWidth:2},emphasis:{itemStyle:{shadowBlur:10,shadowColor:"rgba(0,0,0,.5)"}}}]};}
+function matrixView(){
+ const chapters=state.data.aggregates.chapterMatrix.chapters,values=state.data.aggregates.chapterMatrix.values,data=[];
+ for(let y=0;y<14;y++)for(let x=0;x<14;x++)data.push([x,y,values[y][x],chapters[y].number,chapters[x].number]);
+ return{...chartBase(),
+  title:{text:"Where constitutional cross-references travel",subtext:"Rows are source chapters · columns are referenced chapters · cell labels show exact counts",left:8,top:4,textStyle:{color:"#f3f0e9",fontSize:15},subtextStyle:{color:"#a9bdca",fontSize:10}},
+  grid:{left:105,right:24,top:78,bottom:118},
+  xAxis:{type:"category",name:"TARGET CHAPTER",nameLocation:"middle",nameGap:76,nameTextStyle:{color:"#a9bdca",fontSize:10,fontWeight:700},data:chapters.map(c=>"Ch "+c.number),axisLabel:{color:"#e3edf3",fontSize:11,fontWeight:600,rotate:45,margin:13},axisLine:{lineStyle:{color:"#66849a",width:1.5}},axisTick:{show:false},splitArea:{show:false}},
+  yAxis:{type:"category",name:"SOURCE CHAPTER",nameLocation:"middle",nameGap:78,nameTextStyle:{color:"#a9bdca",fontSize:10,fontWeight:700},data:chapters.map(c=>"Ch "+c.number),axisLabel:{color:"#e3edf3",fontSize:11,fontWeight:600,margin:12},axisLine:{lineStyle:{color:"#66849a",width:1.5}},axisTick:{show:false},splitArea:{show:false}},
+  visualMap:{type:"piecewise",dimension:2,orient:"horizontal",left:"center",bottom:8,itemWidth:18,itemHeight:12,itemGap:10,textStyle:{color:"#dce7ef",fontSize:10},pieces:[
+   {value:0,label:"0 · None",color:"#172d40"},
+   {value:1,label:"1",color:"#28617e"},
+   {min:2,max:3,label:"2–3",color:"#368da8"},
+   {min:4,max:6,label:"4–6",color:"#66b9b8"},
+   {min:7,max:10,label:"7–10",color:"#b2cf78"},
+   {min:11,max:15,label:"11–15",color:"#e6c45e"},
+   {min:16,label:"16+",color:"#ef8846"}
+  ]},
+  tooltip:{...chartBase().tooltip,formatter:p=>"Chapter "+p.data[3]+" → Chapter "+p.data[4]+"<br><strong>"+p.data[2]+" explicit references</strong>"},
+  series:[{type:"heatmap",data,label:{show:true,fontSize:11,fontWeight:700,formatter:p=>p.data[2]===0?"·":String(p.data[2]),rich:{light:{color:"#f5f8fa",fontWeight:700},dark:{color:"#102536",fontWeight:800},muted:{color:"#71899a",fontWeight:600}}},itemStyle:{borderColor:"#071a2b",borderWidth:2,borderRadius:2},emphasis:{label:{show:true,fontSize:13,fontWeight:800},itemStyle:{borderColor:"#fff0c8",borderWidth:2,shadowBlur:12,shadowColor:"rgba(0,0,0,.55)"}}}]
+ };
+}
 function chordView(){
  const totals=new Map();
  state.data.aggregates.chapterLinks.forEach(l=>{totals.set(l.sourceChapter,(totals.get(l.sourceChapter)||0)+l.value);totals.set(l.targetChapter,(totals.get(l.targetChapter)||0)+l.value);});
