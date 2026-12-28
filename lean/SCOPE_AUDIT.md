@@ -37,3 +37,10 @@ After exact-head acceptance, maintenance is limited to demonstrable source-trans
 ## Final acceptance status — 28 December 2026
 
 The source-to-model inventory is recorded as 1,620 MODELLED / 0 PARTIAL / 80 UNASSESSED, with 239 Chapter 2 rows MODELLED and both remediation queues empty. This is not yet an accepted build: the final Section 35(1)(f) proof repair is committed and exact-head Lean CI is pending. Do not describe the formalisation as fully verified until the workflow for that exact commit succeeds. The permitted scope remains the Constitution and enacted constitutional amendments only.
+
+
+## Final acceptance — 28 December 2026
+
+The Constitution-only source-to-model formalisation is complete: 1,579/1,579 numbered clauses and 41 standalone unnumbered operative text spans are MODELLED; all 239 Chapter 2 records are MODELLED; all 18 enacted constitutional Amendment Act sources and 101 amendment effects are validated. The 80 UNASSESSED entries are non-operative annotations, a structural caption and a superseded placeholder. Both remediation queues are empty.
+
+Exact-head Lean CI passed on commit `1c1b3267b1a4f6ed95bbea946c78791f69a34d5b` (run 52314885258), including all 33 Lean targets and source, amendment-lineage, coverage, ontology, chapter, schedule and scope validators. This closes the formalisation acceptance gate. Future work is limited to source-transcription corrections, proof improvements, amendment-lineage integrity and validator maintenance; no expansion beyond the Constitution and its enacted amendments is permitted.
