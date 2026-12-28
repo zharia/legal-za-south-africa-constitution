@@ -17,9 +17,9 @@ No browser-side parsing of source Markdown or legal instruments occurs.
 
 ## Canonical section record
 
-Each section has a stable identifier **section-{number-lowercase}**, including **section-230a**. It records its canonical number, title, chapter identity, source path, one-based start/end line, Git blob SHA, coverage module, coverage note, source URL, exact source text and fragment fallback mode.
+Each section has a stable identifier **section-{number-lowercase}**, including **section-230a**. It records its canonical number, title, chapter identity, source path, one-based start/end line, Git blob SHA, heading-resolution method, coverage module, coverage note, source URL, exact source text and fragment fallback mode. Source headings are resolved by normalized title in canonical section-number order; the older map line hint is not blindly trusted because repeated headings can share the same title.
 
-The present pinned source representation supports whole-section fragments. The generator does not fabricate subsection or paragraph identifiers where the source Markdown does not provide deterministic boundaries. The whole-section fragment is the mandatory fallback.
+The generator verifies that each resolved heading title matches its canonical section title and derives the span to the next resolved section heading. The present pinned source representation supports whole-section fragments. The generator does not fabricate subsection or paragraph identifiers where the source Markdown does not provide deterministic boundaries. The whole-section fragment is the mandatory fallback.
 
 ## Relationship record
 
