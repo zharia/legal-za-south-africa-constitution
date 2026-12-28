@@ -35,3 +35,10 @@ The public site includes a searchable chapter/section explorer at `/explore/`. I
 The next planned evolution of the explorer is specified in [docs/CONSTITUTIONAL_ATLAS_PROGRAM_INCREMENT.md](../docs/CONSTITUTIONAL_ATLAS_PROGRAM_INCREMENT.md). It defines the six-view experience (relationship Atlas, structural sunburst, section reader, amendment timeline, chapter matrix and chapter chord), shared data contracts, evidence rules, navigation state, accessibility, responsive behaviour, performance budgets, CI gates and eight two-week implementation sprints.
 
 The current explorer remains the deployed baseline until the new data bundle and views pass the programme's acceptance gates. Do not treat existing gold editorial pathways as authoritative legal cross-references. The new production relationship graph must use only evidence-backed constitutional text references, verified Constitution-defined terms and enacted constitutional amendment effects. The Constitution and its enacted constitutional Amendment Acts remain the exclusive legal source boundary.
+
+
+## Constitutional Atlas — implementation
+
+The former editorial pathway network has been superseded as the primary relationship experience by the six-view Constitutional Atlas at `/explore/`. Its generated data bundle is produced from the canonical section map, provision coverage register, pinned English source files and constitutional amendment replay. It contains 244 source-spanned section records, evidence-backed explicit references, and the 18-Act / 101-effect amendment history. See the repository's [Atlas user guide](../docs/CONSTITUTIONAL_ATLAS_USER_GUIDE.md), [data model](../docs/CONSTITUTIONAL_ATLAS_DATA_MODEL.md) and [execution log](../docs/CONSTITUTIONAL_ATLAS_EXECUTION_LOG.md).
+
+The existing `constitution-map.json` remains the canonical navigation source and the old explorer may remain available as a fallback asset, but its editorial pathways are not legal relationship edges and are not counted in the Atlas.
