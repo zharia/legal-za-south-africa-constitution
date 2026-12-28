@@ -231,12 +231,6 @@ theorem schedule45_all_four_catalogues_are_duplicate_free :
     schedule5_partA_catalogue_is_duplicate_free,
     schedule5_partB_catalogue_is_duplicate_free⟩
 
-theorem schedule45_express_boundary_catalogue_is_complete :
-    schedule45ExpressBoundaries.length = 11 ∧
-      schedule45ExpressBoundaries.Nodup := by
-  exact ⟨schedule45_express_boundary_count,
-    schedule45_express_boundaries_are_distinct⟩
-
 
 
 /-! ## Schedules 4–5: express competence boundaries
