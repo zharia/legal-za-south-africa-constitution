@@ -230,6 +230,120 @@ def section205PoliceObjects : List PoliceServiceObject :=
 theorem section205_has_four_police_objects :
     section205PoliceObjects.length = 4 := by rfl
 
+
+theorem section205_police_objects_are_distinct :
+    section205PoliceObjects.Nodup := by decide
+
+theorem section205_police_object_catalogue_is_exact :
+    section205PoliceObjects =
+      [ .preventCombatAndInvestigateCrime, .maintainPublicOrder
+      , .protectInhabitantsAndProperty, .upholdAndEnforceLaw ] := rfl
+
+/-- Section 205(1): local-sphere functioning is conditional on its being
+appropriate; national and provincial functioning remain required. -/
+structure PoliceServiceSpheres where
+  functionsInNationalSphere : Prop
+  functionsInProvincialSphere : Prop
+  localSphereAppropriate : Prop
+  functionsInLocalSphere : Prop
+
+def PoliceServiceSpheres.valid (s : PoliceServiceSpheres) : Prop :=
+  s.functionsInNationalSphere ∧
+  s.functionsInProvincialSphere ∧
+  (s.localSphereAppropriate → s.functionsInLocalSphere)
+
+/-- A national/provincial service with local functioning where appropriate. -/
+def section205_valid_police_service_spheres : PoliceServiceSpheres where
+  functionsInNationalSphere := True
+  functionsInProvincialSphere := True
+  localSphereAppropriate := True
+  functionsInLocalSphere := True
+
+/-- Section 205(1) does not make local-sphere operation unconditional. -/
+def section205_local_sphere_not_appropriate : PoliceServiceSpheres where
+  functionsInNationalSphere := True
+  functionsInProvincialSphere := True
+  localSphereAppropriate := False
+  functionsInLocalSphere := False
+
+theorem section11_clause_205_1_source_proof
+    (s : PoliceServiceSpheres) (h : s.valid) :
+    s.functionsInNationalSphere ∧
+    s.functionsInProvincialSphere ∧
+    (s.localSphereAppropriate → s.functionsInLocalSphere) := h
+
+theorem section205_local_sphere_is_conditional :
+    section205_local_sphere_not_appropriate.valid ∧
+    ¬ section205_local_sphere_not_appropriate.functionsInLocalSphere := by
+  simp [PoliceServiceSpheres.valid, section205_local_sphere_not_appropriate]
+
+theorem section205_national_and_provincial_spheres_required :
+    section205_valid_police_service_spheres.valid ∧
+    section205_valid_police_service_spheres.functionsInNationalSphere ∧
+    section205_valid_police_service_spheres.functionsInProvincialSphere := by
+  simp [PoliceServiceSpheres.valid, section205_valid_police_service_spheres]
+
+/-- Section 205(2): the three constitutional requirements imposed on the
+national legislative framework are kept distinct. This records the
+constitutional mandate, not the contents of an implementing Act. -/
+theorem section11_clause_205_2_source_proof
+    (p : PoliceServiceFramework) (h : p.valid) :
+    p.powersAndFunctionsEstablishedByNationalLegislation ∧
+    p.legislationEnablesEffectiveDischargeOfResponsibilities ∧
+    p.provincialRequirementsTakenIntoAccount :=
+  ⟨h.2.1, h.2.2.1, h.2.2.2⟩
+
+def section205_valid_police_service_framework : PoliceServiceFramework where
+  functionsInNationalProvincialAndWhereAppropriateLocalSpheres := True
+  powersAndFunctionsEstablishedByNationalLegislation := True
+  legislationEnablesEffectiveDischargeOfResponsibilities := True
+  provincialRequirementsTakenIntoAccount := True
+
+theorem section205_valid_framework_is_valid :
+    section205_valid_police_service_framework.valid := by
+  simp [PoliceServiceFramework.valid, section205_valid_police_service_framework]
+
+def section205_framework_ignores_provincial_requirements : PoliceServiceFramework where
+  functionsInNationalProvincialAndWhereAppropriateLocalSpheres := True
+  powersAndFunctionsEstablishedByNationalLegislation := True
+  legislationEnablesEffectiveDischargeOfResponsibilities := True
+  provincialRequirementsTakenIntoAccount := False
+
+theorem section205_framework_must_account_for_provincial_requirements :
+    ¬ section205_framework_ignores_provincial_requirements.valid := by
+  simp [PoliceServiceFramework.valid,
+    section205_framework_ignores_provincial_requirements]
+
+def section205_framework_without_legislative_powers_and_functions : PoliceServiceFramework where
+  functionsInNationalProvincialAndWhereAppropriateLocalSpheres := True
+  powersAndFunctionsEstablishedByNationalLegislation := False
+  legislationEnablesEffectiveDischargeOfResponsibilities := True
+  provincialRequirementsTakenIntoAccount := True
+
+theorem section205_framework_requires_national_legislation :
+    ¬ section205_framework_without_legislative_powers_and_functions.valid := by
+  simp [PoliceServiceFramework.valid,
+    section205_framework_without_legislative_powers_and_functions]
+
+def section205_framework_without_effective_discharge : PoliceServiceFramework where
+  functionsInNationalProvincialAndWhereAppropriateLocalSpheres := True
+  powersAndFunctionsEstablishedByNationalLegislation := True
+  legislationEnablesEffectiveDischargeOfResponsibilities := False
+  provincialRequirementsTakenIntoAccount := True
+
+theorem section205_framework_requires_effective_discharge :
+    ¬ section205_framework_without_effective_discharge.valid := by
+  simp [PoliceServiceFramework.valid,
+    section205_framework_without_effective_discharge]
+
+/-- Section 205(3): the four objects are a closed enumeration of the
+objects expressly listed in the constitutional text. -/
+theorem section11_clause_205_3_source_proof :
+    section205PoliceObjects =
+      [ .preventCombatAndInvestigateCrime, .maintainPublicOrder
+      , .protectInhabitantsAndProperty, .upholdAndEnforceLaw ] :=
+  section205_police_object_catalogue_is_exact
+
 /-- Section 205: the police service's multi-sphere structure and statutory
 powers must account for provincial requirements. -/
 structure PoliceServiceFramework where
