@@ -5434,7 +5434,11 @@ structure Section35ArrestedPersonRights (Person Court : Type) where
   notCompelledToMakeUsableConfessionOrAdmission : Person → Prop
   broughtBeforeCourtWithin48HoursOrFirstCourtDayAfterExpiry : Person → Court → Prop
   firstAppearanceChargedOrReasonGivenOrReleased : Person → Court → Prop
-  releasedIfInterestsOfJusticePermitSubjectToReasonableConditions : Person → Prop
+  interestsOfJusticePermitRelease : Person → Prop
+  releasedSubjectToReasonableConditions : Person → Prop
+  releaseWhenInterestsOfJusticePermit : ∀ p,
+    arrestedForAllegedOffence p → interestsOfJusticePermitRelease p →
+      releasedSubjectToReasonableConditions p
   everyArrestedPersonHasAllSixRights : ∀ p,
     arrestedForAllegedOffence p →
     remainSilent p ∧ promptlyInformedOfRightToSilence p ∧
