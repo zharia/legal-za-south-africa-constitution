@@ -62,3 +62,6 @@ The earlier 1,579 numbered-clause / zero-PARTIAL count is retained only as a his
 - Removed the stale Schedule 6 historical-source ontology mapping. The archived Interim Constitution note is not an active source.
 - Re-ran a targeted named-authority/statute scan across all fifteen active Lean modules and fourteen chapter clause-audit files. No named case-law authority or named ordinary statute/regulation was found in those active source/audit files. A separate review-log scan identified and removed the remaining Dawood and Carmichele pointers.
 - The active module scan is a targeted text audit, not a proof-premise theorem. The 182 PARTIAL clauses in sections 12–35 remain outstanding and prevent completion.
+
+
+The remediation work is tracked explicitly in `CLAUSE_REMEDIATION_QUEUE.tsv` (175 numbered clauses) and `UNNUMBERED_TEXT_REMEDIATION_QUEUE.tsv` (7 unnumbered text spans). Their exact-parity validators are part of the active CI workflow; no PARTIAL clause or text span may disappear from the queue without a source-traceable completion record.
