@@ -44,8 +44,8 @@ const axePath = require.resolve("axe-core/axe.min.js");
       "the cluttered sunburst chart must not be rendered in structure view");
 
     await page.locator('[data-atlas-view="read"]').click();
-    await page.waitForSelector("#atlas-reader-view pre");
-    const initialText = await page.locator("#atlas-reader-view pre").innerText();
+    await page.waitForSelector("#atlas-reader-view .atlas-provision-content");
+    const initialText = await page.locator("#atlas-reader-view .atlas-provision-content").innerText();
     assert.match(initialText, /9\. Equality/);
     assert.match(initialText, /Everyone is equal before the law/);
 
@@ -53,7 +53,7 @@ const axePath = require.resolve("axe-core/axe.min.js");
     await page.waitForSelector(".atlas-search-result");
     await page.locator(".atlas-search-result").first().click();
     await page.waitForFunction(() => new URL(location.href).searchParams.get("section") !== "9");
-    assert.match(await page.locator("#atlas-reader-view pre").innerText(), /Constitutional Court/i);
+    assert.match(await page.locator("#atlas-reader-view .atlas-provision-content").innerText(), /Constitutional Court/i);
 
     await page.locator('[data-atlas-view="amendments"]').click();
     const timelineType = await page.evaluate(() =>
