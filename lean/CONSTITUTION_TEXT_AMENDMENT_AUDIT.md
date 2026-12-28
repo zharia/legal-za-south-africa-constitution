@@ -18,3 +18,8 @@ Chapter 11 is now 72/72 MODELLED at numbered-clause level. The 14 formerly parti
 ## 28 December 2026 — Section 6(5) and Eighteenth Amendment reconciliation
 
 Section 6(5)'s eight records have been promoted to MODELLED. The model separately captures the Board's establishment, both subsections' full language domains and distinct duties, and the Eighteenth Amendment's deletion of the former separate sign-language limb. A concrete change-set witness now proves the amended section 6(1)/6(5)(a) state. The commencement evidence remains represented without resolving the date discrepancy. Chapter 1: 24/24 MODELLED. Chapter 11: 72/72 MODELLED. Global: 1,581 MODELLED / 39 PARTIAL / 80 UNASSESSED; numbered: 1,540 MODELLED / 39 PARTIAL. Remaining partials are in Chapter 2 (13) and Chapter 4 (26). Next: Section 37.
+
+
+## 28 December 2026 — Chapter 2/Section 37 close-out
+
+The thirteen remaining Section 37 records have been promoted to MODELLED with exact source-proof gates. This closes Chapter 2 at 239/239 numbered records. The model captures the complete text of Section 37(2), (4), (4)(b), (5), (6)(a)–(h) and (7), while leaving undefined constitutional standards as predicates. No implementing Acts, international instruments or case law have been formalised. Global semantic totals: 1,594 MODELLED / 26 PARTIAL / 80 UNASSESSED; numbered totals: 1,553 MODELLED / 26 PARTIAL. Remaining numbered PARTIAL records are confined to Chapter 4.
