@@ -161,3 +161,8 @@ A provision is not complete merely because a Lean declaration exists or a build 
 - Section 204 is unnumbered operative text. Its source-register record U091 now points to the separate `DefenceCivilianSecretariat` structure, compliance predicate and dedicated Section 204 theorem. The prior Section 200/204 conflation has been removed from the model and from the unnumbered-source trace.
 - Chapter 11: 36 MODELLED / 36 PARTIAL. Global semantic totals: 1,537 MODELLED / 83 PARTIAL / 80 UNASSESSED; numbered clauses: 1,496 MODELLED / 83 PARTIAL.
 - The report summary was corrected to the generated 1,496/83 numbered-clause totals. Exact-head integration CI is pending. Section 205 is next.
+
+
+### Section 205 — police service (proof completion pending CI)
+
+Section 205 now has a clause-specific model. Subsection (1) preserves the conditional local-sphere qualifier while requiring national and provincial functioning. Subsection (2) separates the national-legislation mandate, effective-discharge requirement and provincial-needs requirement without auditing the contents of any Act. Subsection (3) records the four constitutional objects as an exact, ordered and duplicate-free list. Positive and negative witnesses test the mandatory conditions. The three audit-required source-proof declarations are now present; exact-head CI is pending.
