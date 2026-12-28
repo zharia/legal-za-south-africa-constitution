@@ -23,7 +23,7 @@ The Constitutional Atlas is a source-traceable interface for exploring the Const
 
 ## Understanding relationship marks
 
-The Atlas distinguishes three production relationship types:
+The Atlas distinguishes three production relationship types: 125 explicit section-reference records, 192 exact occurrences of the three express section 239 definitions, and 101 amendment replay effects (72 with numbered section targets).
 
 - **Explicit textual reference:** a constitutional provision expressly names another section or sections. The inspector displays the exact source line and links to it.
 - **Defined-term occurrence:** an exact lexical occurrence of one of the three express terms defined in section 239 is linked to its occurrence section. The inspector links both the occurrence and the definition source line.
@@ -57,3 +57,10 @@ The generated bundle is built from the existing canonical section map, provision
     python3 scripts/test-constitutional-atlas.py
 
 A change to a source file or canonical register must regenerate the bundle and pass the evidence and coverage checks before publication.
+
+
+## Technology and source verification
+
+The visualisation engine is Apache ECharts 6.1.0, distributed under its Apache-2.0 licence. The chapter relationship view uses the native chord series introduced in ECharts 6.0.0. The amendment view links to each enacted Amendment Act's primary source and retains its source-manifest SHA-256 and verification status.
+
+The generated bundle is deterministic. Source spans carry the pinned Git blob SHA; amendment records carry the manifest's primary-source SHA-256. CI regenerates the bundle in check mode, validates provenance and section coverage, checks JavaScript syntax, and runs Chromium browser journeys plus automated WCAG checks.
