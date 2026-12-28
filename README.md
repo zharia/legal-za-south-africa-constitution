@@ -290,3 +290,8 @@ The active task is confined to constitutional text and enacted constitutional am
 
 
 **Current formalisation baseline (28 December 2026):** Chapters 1, 2 and 11 are now closed at numbered-clause level: Chapter 1 24/24, Chapter 2 239/239 and Chapter 11 72/72 MODELLED. Section 37's thirteen formerly partial records are now clause-specific and modelled, including every subsection (6) detention safeguard. Global semantic inventory: 1,594 MODELLED / 26 PARTIAL / 80 UNASSESSED; numbered clauses: 1,553 MODELLED / 26 PARTIAL. All remaining numbered PARTIAL records are in Chapter 4. The next source unit is the outstanding Section 61/62 NCOP provisions, with the two source-omission records kept distinct. Scope remains exclusively the Constitution and enacted constitutional amendments.
+
+
+The canonical Lean root now imports fourteen Constitution-text domain modules. The separate detailed-rights and judicial-interpretation modules are excluded from the root import graph; the Section 29(2) text model is housed in `Rights.lean`. The active dependency map and checker are restricted to constitutional text and enacted constitutional amendments.
+
+All 101 amendment replay rows have been checked against the fourteen root modules using identifier-token boundary matching; no anchor tokens were missing. Ninety-seven commencement dates remain unresolved where the Amendment Act text itself does not establish them. Exact-head CI is pending. The next substantive task is the historical Schedule 6A/6B source reconstruction from the Eighth and Tenth constitutional Amendment Acts, followed by the unnumbered text-register audit.
