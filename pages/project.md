@@ -28,7 +28,7 @@ seo_image_alt: "Union Buildings in Pretoria"
 </div></div></section>
 <section class="section"><div class="wrap"><div class="section-intro"><span class="kicker">A path to maturity</span><h2>From structural model to trusted resource.</h2></div><div class="timeline">
 <article><h3>Establish the source baseline</h3><p>Pin the text corpus, record provenance and identify known discrepancies. The repository has source manifests and integrity checks.</p></article>
-<article><h3>Complete clause-level semantics</h3><p>Review every operative clause, qualification, exception, cross-reference and temporal condition. Distinguish a source index from a legally reviewed model.</p></article>
+<article><h3>Complete clause-level source-to-model reconciliation</h3><p>Review every operative clause, qualification, exception, cross-reference and temporal condition. Distinguish a source index from a legally reviewed model.</p></article>
 <article><h3>Reconcile enacted constitutional amendments and source discrepancies</h3><p>Validate the enacted constitutional amendment texts and preserve commencement uncertainty where the Amendment Act text itself does not establish a date.</p></article>
 <article><h3>Strengthen proof quality</h3><p>Build meaningful theorems, negative tests and dependency documentation. Make the trusted computing base and assumptions clear.</p></article>
 <article><h3>Independent review and public tooling</h3><p>Invite legal academics, practitioners, civil-society organisations and technologists to review the model and develop carefully scoped public tools.</p></article>
