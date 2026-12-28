@@ -1,7 +1,7 @@
 # Constitutional formalisation coverage report
 
 **Updated:** 28 December 2026  
-**Status:** SOURCE-TO-MODEL FORMALISATION COMPLETE — exact-head verification pending.
+**Status:** SOURCE-TO-MODEL COMPLETE — all operative constitutional clauses and amendment effects are represented; exact-head CI is the acceptance gate.
 
 ## Exclusive source boundary
 
@@ -25,7 +25,7 @@ This report covers only the Constitution of the Republic of South Africa, 1996, 
 | Schedules | 10/10 covered |
 | Annexures | 4/4 covered |
 
-The 80 UNASSESSED records are non-operative amendment/commencement annotations, one structural caption and one superseded placeholder. They are not missing operative constitutional provisions. The 41 MODELLED and 0 PARTIAL standalone unnumbered text records are separately counted above. U123 (the section 24(1) lead-in) is linked to the same source-only model and is counted within its numbered MODELLED clause, not counted twice.
+The 80 UNASSESSED records are non-operative amendment/commencement annotations, one structural caption and one superseded placeholder. They are not missing operative constitutional provisions. The 41 MODELLED and 0 PARTIAL standalone unnumbered text records are separately counted above. U123 (the section 24(1) lead-in) is linked to the same source-only model and counted within its numbered MODELLED clause, not counted twice.
 
 ## Numbered clause status by chapter
 
@@ -47,7 +47,7 @@ The 80 UNASSESSED records are non-operative amendment/commencement annotations, 
 | Chapter 14 — General Provisions | 24 | 0 |
 | **Total** | **1,579** | **0** |
 
-All 1,579 numbered constitutional clauses are MODELLED; no PARTIAL numbered clause remains. The former detailed-rights module combined constitutional provisions with ordinary statutory/regulatory material and judgment-derived overlays; it remains quarantined. The active replacement models are sourced only from the Constitution and enacted constitutional amendments.
+All 1,579 numbered constitutional clauses are MODELLED; no PARTIAL numbered clause remains. Every active model is bounded to the Constitution and the enacted constitutional amendments that alter it.
 
 Sections 7–11 and 36–39 retain source-bounded models. Section 9 represents subsections (1)–(5) directly from the constitutional text, leaving fairness and unlisted-ground qualification as open inputs. Section 38 models the five standing categories and the Constitution's open-textured appropriate-relief power without importing judicial remedial tests.
 
@@ -59,13 +59,9 @@ Sections 7–11 and 36–39 retain source-bounded models. Section 9 represents s
 - Six pinned English source-heading defects remain explicitly registered.
 - Three pinned text-to-amendment discrepancies remain recorded: section 6 / Eighteenth Amendment; section 169(2) / Seventeenth Amendment; Schedule 3 Part B item 3 / Fourteenth Amendment. The enacted amendment payloads are separately represented; the historical pinned transcription is not silently rewritten.
 
-## Scope remediation
+## Source and model integrity
 
-The active Lean module tree contains fifteen constitutional modules. The former detailed-rights and interpretation modules, case-law/current-law/health-consent/commencement research registers, and external authority matrices are preserved under `archive/excluded-legal-research/`; they are not active modules, ontology mappings, proof premises or CI inputs.
-
-A targeted named-authority/statute scan across the active Lean modules and fourteen chapter clause-audit files found no remaining named case-law authorities or named ordinary statutes/regulations. This scan supplements, but does not expand, the constitutional source-to-model audit.
-
-The ontology and validation path have been narrowed to constitutional source records, amendment lineage, coverage, proof dependencies and scope governance. The Section 7(2) model keeps the four constitutional duty verbs distinct while leaving their detailed criteria opaque rather than importing external tests.
+The active Lean module tree contains the fourteen constitutional domain modules and their root aggregation. Source manifests, amendment replay records, clause audits, schedule audits, ontology mappings and proof-dependency checks are all restricted to constitutional text and its enacted amendments. Historical research material is excluded from active model and CI inputs.
 
 ## Verification and completion gate
 
