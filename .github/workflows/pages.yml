@@ -35,6 +35,9 @@ jobs:
           test -s ./_site/assets/css/site.css
           test -s ./_site/assets/js/site.js
           test -s ./_site/assets/data/constitution-map.json
+          test -s ./_site/assets/data/atlas/atlas-bundle.json
+          test -s ./_site/assets/js/constitution-atlas.js
+          test -s ./_site/assets/css/constitutional-atlas.css
           grep -F 'href="/legal-za-south-africa-constitution/assets/css/site.css"' ./_site/index.html
           grep -F 'src="/legal-za-south-africa-constitution/assets/js/site.js"' ./_site/index.html
           grep -F 'data-index-url="/legal-za-south-africa-constitution/assets/data/constitution-map.json"' ./_site/index.html
@@ -81,3 +84,9 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Verify deterministic Constitutional Atlas data bundle
+        run: |
+          python3 scripts/build-constitutional-atlas.py --check
+          python3 scripts/test-constitutional-atlas.py
+          node --check pages/assets/js/constitution-atlas.js
