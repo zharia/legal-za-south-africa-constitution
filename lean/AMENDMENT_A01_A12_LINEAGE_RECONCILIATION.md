@@ -103,3 +103,8 @@ The next gate is independent PDF extraction and literal comparison against the r
 The First Amendment's Schedule 2 item 1 is now modelled as a distinct historical text state in `Executive.lean`. `FirstAmendmentSchedule2Administrator` preserves the original alternatives—the President of the Constitutional Court, or a judge designated by that President—and `FirstAmendmentSchedule2Item1` expressly includes the Acting President. The witness theorem `first_amendment_schedule2_historical_item1_covers_acting_president` proves the historical officeholder and administrator route. This is deliberately separate from the Sixth Amendment's complete replacement of Schedule 2, whose current six numbered items and Chief Justice-based administration route are represented separately. The replay's A01-02 anchor has been corrected accordingly.
 
 This closes the previously recorded Schedule 2 historical-state gap at the level of the constitutional text changes made by the First and Sixth Amendments. It does not infer commencement from any separate instrument.
+
+
+## Follow-up: Twelfth Amendment section 103(3) temporal separation
+
+The A12-02 replay now points to the positive and negative boundary witnesses in `Provinces.lean`. The model permits the consequential Act to be enacted and implemented before the constitutional amendment takes effect, but bars transfer of provincial functions, assets, rights, obligations, duties or liabilities until the amendment takes effect. The distinction is proved by `section103_advance_implementing_act_is_permitted`, `section103_transfer_before_amendment_effect_is_invalid` and `section103_all_transfers_after_amendment_are_valid`. This closes the previously stated semantic note without inspecting the contents of the implementing Act.
