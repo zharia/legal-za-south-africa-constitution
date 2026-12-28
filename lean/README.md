@@ -1,23 +1,41 @@
 # Constitution of the Republic of South Africa, 1996 — formal model
 
-This directory contains the machine-checked formalisation of the Constitution and the provisions of enacted constitutional Amendment Acts that alter it.
+This directory contains the source-bounded Lean 4 formalisation of the Constitution and the provisions of enacted constitutional Amendment Acts that alter it.
+
+## Accepted status — 28 December 2026
+
+**SOURCE-TO-MODEL FORMALISATION COMPLETE; EXACT-HEAD CI PASSED.**
+
+The current `master` head is `b09d8bbd6fc74b7d0d9e5b3c41a761e5a2b53315`. Exact-head workflow [52315153875](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/52315153875) passed. It is the acceptance evidence for the current head.
+
+- 1,579/1,579 numbered constitutional clauses MODELLED; zero PARTIAL.
+- 41 standalone unnumbered operative text spans MODELLED; zero PARTIAL.
+- Combined inventory: 1,620 MODELLED / 0 PARTIAL / 80 UNASSESSED.
+- 239 Chapter 2 audit rows MODELLED / 0 PARTIAL.
+- 18 enacted constitutional Amendment Acts source-validated; 101 amendment effects linked to Lean declarations.
+- Ten schedules and four annexures covered.
+- All 33 Lean targets and the source, amendment-lineage, coverage, ontology, chapter, schedule, annexure and scope validators passed.
+
+The 80 UNASSESSED records are non-operative amendment/commencement annotations, one structural caption and one superseded placeholder—not missing operative constitutional provisions.
 
 ## Exclusive source boundary
 
-Admissible source content is limited to the Constitution itself: the Preamble, chapters, numbered and unnumbered operative text, schedules, annexures and transitional provisions; together with the provisions of enacted constitutional Amendment Acts that amend those texts.
+Only the Constitution itself—the Preamble, chapters, numbered and unnumbered operative text, schedules, annexures and transitional provisions—and provisions of enacted constitutional Amendment Acts that amend it may supply model content or proof premises.
 
 Ordinary legislation, subordinate legislation, regulations, proclamations, notices, errata, separate commencement instruments, judgments, case law, policy, administrative practice and external commentary are excluded. References in constitutional text to another law or instrument remain opaque textual dependencies. Their contents and operation are not modelled.
 
-## Current status
+## Residual source qualifications
 
-**Formalisation completion is not presently certified.** A source-scope audit found that parts of the historical Lean implementation and its supporting registers contain case-law-derived propositions and ordinary-statutory/regulatory models. Those materials must be removed from the active constitutional model and validation path before the project can be declared complete.
+- Four commencement records are established by Amendment Act text; 97 dates remain unresolved where the Amendment Act text does not establish them.
+- Six pinned English source-heading defects and three pinned text-to-amendment discrepancies remain explicitly registered.
+- Open-textured standards and fact-sensitive application remain explicit inputs. Formalisation does not import external legal tests to close those gaps.
 
-See [SCOPE_AUDIT.md](SCOPE_AUDIT.md) for the exact findings and acceptance gates. The previous zero-PARTIAL inventory is a coverage count, not proof of scope conformity.
+These are disclosed source and interpretation boundaries, not outstanding operative-clause coverage or a reason to reopen the completed acceptance gate.
 
 ## Active model architecture
 
 - `SouthAfricaConstitution.lean`: constitutional foundation, Preamble and general provisions.
-- `SouthAfricaConstitution/Rights.lean`: Bill of Rights text model, including source-only Section 8, Section 9 and Section 38 representations.
+- `SouthAfricaConstitution/Rights.lean`: Bill of Rights.
 - `SouthAfricaConstitution/Government.lean`: Chapter 3.
 - `SouthAfricaConstitution/Parliament.lean`: Chapter 4.
 - `SouthAfricaConstitution/Executive.lean`: Chapter 5.
@@ -30,9 +48,7 @@ See [SCOPE_AUDIT.md](SCOPE_AUDIT.md) for the exact findings and acceptance gates
 - `SouthAfricaConstitution/TraditionalLeadership.lean`: Chapter 12.
 - `SouthAfricaConstitution/Finance.lean`: Chapter 13.
 - `SouthAfricaConstitution/GeneralProvisions.lean`: Chapter 14.
-- `SouthAfricaConstitution/Schedules.lean`: constitutional schedules and annexures.
-
-These module descriptions identify subject matter only; they do not certify every declaration as source-conformant. The former detailed-rights and interpretation modules, and historical legal-research artefacts, have been moved to `../archive/excluded-legal-research/`. They are not active Lean modules or admissible sources.
+- `SouthAfricaConstitution/Schedules.lean`: schedules and annexures.
 
 ## Source and amendment integrity
 
@@ -41,11 +57,10 @@ These module descriptions identify subject matter only; they do not certify ever
 - `AMENDMENT_SOURCE_MANIFEST.tsv` pins the enacted constitutional Amendment Act texts.
 - `AMENDMENT_REPLAY.tsv` records the 101 constitutional amendment effects.
 - `UNNUMBERED_TEXT_REGISTER.tsv`, chapter audits and schedule audits record source coverage.
-- `FINAL_SCOPE_AND_COMPLETION_LEDGER.md` remains historical until the scope audit acceptance gates pass.
 
 A commencement date not established by the Amendment Act text remains unresolved. No separate commencement instrument may be consulted to fill the gap.
 
-## Build
+## Build and trust boundary
 
 From this directory:
 
@@ -53,8 +68,10 @@ From this directory:
 lake build
 ```
 
-A successful build proves Lean compilation and configured repository checks only. It does not, by itself, prove that every model premise comes exclusively from constitutional text. Scope conformance is a separate acceptance gate.
+A successful build establishes Lean compilation and the configured checks. It does not, by itself, establish that an interpretation is legally correct or that factual premises are true. See [BUILD_AND_TRUST.md](BUILD_AND_TRUST.md).
 
-## Workstream
+## Maintenance handoff
 
-Read [WORKSTREAM_HANDOFF.md](WORKSTREAM_HANDOFF.md), [GOLDEN_PATH.md](GOLDEN_PATH.md) and [SCOPE_AUDIT.md](SCOPE_AUDIT.md) before continuing. Work only on the Constitution and its enacted amendments. Do not expand into ordinary legislation, external instruments or case law.
+Read [WORKSTREAM_HANDOFF.md](WORKSTREAM_HANDOFF.md), [GOLDEN_PATH.md](GOLDEN_PATH.md), [PROGRESS.md](PROGRESS.md), [FORMALIZATION_STATUS.md](FORMALIZATION_STATUS.md), [COVERAGE_REPORT.md](COVERAGE_REPORT.md) and [SCOPE_AUDIT.md](SCOPE_AUDIT.md).
+
+After acceptance, work is restricted to demonstrable constitutional source-transcription corrections, improvements to existing proofs, amendment-lineage integrity, validator maintenance and documentation consistency. Do not reopen completed source-to-model coverage or expand beyond the Constitution and its enacted amendments.
