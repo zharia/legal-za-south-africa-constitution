@@ -3037,3 +3037,8 @@ This section supersedes earlier handoff entries that identify Sections 179–180
 The present workstream is a final constitutional-text integrity audit, not clause-by-clause expansion: (1) reconcile each of the 101 amendment effects to the corresponding payload in the Amendment Act and the final constitutional text; (2) review premises in the fourteen canonical imported modules to ensure no non-constitutional legal source is embedded as a required premise; and (3) publish the final boundary ledger, retaining the 97 unresolved commencement dates where the Amendment Act itself refers to a separate instrument. External Acts, proclamations, regulations, notices, case law, policies and administrative practice remain out of scope.
 
 Judicial-overlay references removed from Section 231 and Section 72 audit records are not to be reintroduced. Exact-head workflow 10514 was initiated on commit `f4913f4d4106442b0339a4d9472846573aa910c1`; subsequent documentation commits require their own exact-head verification.
+
+
+## 28 December 2026 — Section 72 scope correction
+
+Section 72(1)(a) is now audited against the Constitution's express duty to facilitate public involvement in all Council and committee processes. The Doctors for Life and BHF judicial proof anchors and derived meaningful-opportunity/information-sufficiency proof requirements have been removed from the audit and validator. The explicit Section 72(1)(b) access/search limits and subsection (2) exclusion condition remain. Section 231 is likewise confined to its own constitutional text. Exact-head workflow 10522 is running; verify its result before claiming the latest head passes.
